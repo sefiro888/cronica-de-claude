@@ -1,3 +1,4 @@
+import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, DoubleSide, QuadraticBezierCurve3, Vector3 } from 'three'
@@ -93,7 +94,7 @@ export function Fireball({ from, targets, tone, durationMs }: SpellProps) {
         <sphereGeometry args={[0.5, 20, 14]} />
         <meshBasicMaterial color="#ffb347" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
       </mesh>
-      <pointLight ref={light} color="#ff8a3a" intensity={0} distance={5} decay={2} />
+      <EffectGlow ref={light} color="#ff8a3a" intensity={0} distance={5} decay={2} />
     </>
   )
 }
@@ -175,7 +176,7 @@ export function HealingLight({ from, targets, durationMs }: SpellProps) {
           </sprite>
         )))}
       </group>
-      <pointLight position={[points[0]![0], 1.2, points[0]![1]]} color="#7dffb0" intensity={4} distance={4} decay={2} />
+      <EffectGlow position={[points[0]![0], 1.2, points[0]![1]]} color="#7dffb0" intensity={4} distance={4} decay={2} />
     </>
   )
 }
@@ -306,7 +307,7 @@ export function SkyJudgement({ from, targets, tone, durationMs }: SpellProps) {
           </mesh>
         ))}
       </group>
-      <pointLight ref={light} position={[points[0]![0], 1.5, points[0]![1]]} color={tone} intensity={0} distance={5} decay={2} />
+      <EffectGlow ref={light} position={[points[0]![0], 1.5, points[0]![1]]} color={tone} intensity={0} distance={5} decay={2} />
     </>
   )
 }

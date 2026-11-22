@@ -1,11 +1,12 @@
 import { factionForScenario } from './scenarioForFaction'
 import { isFactionStage } from './scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
-import { useCardFaceTexture } from './useCardFaceTexture'
-import { Html, OrbitControls, Sparkles, useCursor, useTexture } from '@react-three/drei'
+import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTexture'
+import { Html, OrbitControls, PerformanceMonitor, Sparkles, useCursor, useTexture } from '@react-three/drei'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { AdditiveBlending, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
+import { AdditiveBlending, BoxGeometry, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
 import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID } from '../game'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
@@ -189,6 +190,23 @@ const cellKey = (position: Position) => `${position.x},${position.y}`
     no se distinguía qué había desplegado sin leer el nombre. El marco mide 0.83
     de ancho, así que a esta escala sigue dejando junta libre con la casilla vecina. */
 const CARD_SCALE = CELL_SIZE / 1.0
+// La forma del soporte y de su sombra no cambia entre fichas. Compartirlas
+// evita crear y subir dos geometrías idénticas por cada carta desplegada.
+const CARD_BODY_GEOMETRY = new BoxGeometry(0.83, 0.07, 1.02)
+const CARD_SHADOW_GEOMETRY = new PlaneGeometry(0.92, 0.92)
+
+// Cada cara conserva sus UV y orientación: la trasera no puede reflejarse.
+// Al compartir geometría y material, las dos se dibujan en una sola llamada.
+const doubleCardArt = (width: number) => {
+  const front = new PlaneGeometry(width, 0.9).rotateX(-Math.PI / 2).translate(0, 0.038, 0)
+  const back = new PlaneGeometry(width, 0.9).rotateY(Math.PI).rotateX(-Math.PI / 2).translate(0, -0.038, 0)
+  const merged = mergeGeometries([front, back])!
+  front.dispose()
+  back.dispose()
+  return merged
+}
+const CARD_ART_FACTION = doubleCardArt(0.60)
+const CARD_ART_DEFAULT = doubleCardArt(0.73)
 
 /**
  * Inclinación tipo «standee»: 0 = tumbada del todo, PI/2 = de pie recta.
@@ -871,6 +889,8 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
   const strike = useRef<Group>(null)
   /** Grupo que encara la ficha hacia la cámara girando solo sobre su eje vertical. */
   const facing = useRef<Group>(null)
+  // Evita crear un vector nuevo por ficha y fotograma al orientar el arte.
+  const localCamera = useMemo(() => new Vector3(), [])
   const impulseRun = useRef<{ start: number; dx: number; dz: number; kind: Impulse['kind']; durationMs: number } | null>(null)
   useEffect(() => {
     if (!impulse || reducedMotion) return
@@ -975,7 +995,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
     // disparado en la dirección equivocada.
     const face = facing.current
     if (face && face.parent) {
-      const local = face.parent.worldToLocal(camera.position.clone())
+      const local = face.parent.worldToLocal(localCamera.copy(camera.position))
       const wanted = Math.atan2(local.x, local.z)
       // Camino más corto: sin esto, cruzar ±PI da una vuelta entera de más.
       const current = face.rotation.y
@@ -1059,7 +1079,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
       {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15, target.z]}><CardPlinth mine={mine} /></group>}
       <mesh ref={contactShadow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.103, target.z + 0.04]}>
-        <planeGeometry args={[0.92, 0.92]} />
+        <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
         <meshBasicMaterial map={contactShadowTexture()} transparent depthWrite={false} opacity={0.72} />
       </mesh>
     <group
@@ -1106,7 +1126,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
           inferior quede a ras de la casilla en vez de hundirse en ella. */}
       <group position={[0, CARD_STAND_RISE, 0]} scale={CARD_SCALE} rotation={[CARD_STAND_TILT, 0, 0]}>
         <mesh ref={frame} castShadow receiveShadow>
-          <boxGeometry args={[0.83, 0.07, 1.02]} />
+          <primitive attach="geometry" object={CARD_BODY_GEOMETRY} dispose={null} />
           <meshStandardMaterial
             color={frozen ? '#2b4a63' : frameColor}
             metalness={0.04}
@@ -1149,12 +1169,8 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
             ilustración se ve DERECHA desde los dos lados, no en espejo, que es
             lo que pasaba antes con la cara doble del plano único.
         */}
-        {[
-          { key: 'front', y: 0.038, spin: 0 },
-          { key: 'back', y: -0.038, spin: Math.PI },
-        ].map(({ key, y, spin }) => (
-          <mesh key={key} position={[0, y, 0]} rotation={[-Math.PI / 2, spin, 0]}>
-            <planeGeometry args={[factionFrame ? 0.60 : 0.73, 0.9]} />
+          <mesh>
+            <primitive attach="geometry" object={factionFrame ? CARD_ART_FACTION : CARD_ART_DEFAULT} dispose={null} />
             <meshStandardMaterial
               map={texture}
               emissiveMap={texture}
@@ -1164,7 +1180,6 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
               color={frozen ? '#9fd4ef' : spent ? '#8f8f96' : '#ffffff'}
             />
           </mesh>
-        ))}
         <CardSurfaceWear damage={Math.max(0, 1 - piece.currentHealth / maxHealth)} frozen={frozen} infected={infected}
           cursed={cursed} impact={impact} reducedMotion={reducedMotion} />
       </group>
@@ -2119,7 +2134,12 @@ function Scene(props: Board3DProps) {
 }
 
 export function Board3D(props: Board3DProps) {
-  const dpr: [number, number] = props.quality === 'high' ? [1, 2] : props.quality === 'medium' ? [1, 1.5] : [0.75, 1]
+  const [resolutionFactor, setResolutionFactor] = useState(1)
+  const baseDpr: [number, number] = props.quality === 'high' ? [1, 2] : props.quality === 'medium' ? [1, 1.5] : [0.75, 1]
+  // La escena llena limita la GPU integrada. Reducir solo el lienzo conserva
+  // nítidos los textos HTML y evita cambiar de decorado durante un combate.
+  const scale = props.photoMode ? 1 : .75 + .25 * resolutionFactor
+  const dpr = MathUtils.clamp(window.devicePixelRatio || 1, ...baseDpr) * scale
   return (
     <div
       className={styles.viewport}
@@ -2131,8 +2151,13 @@ export function Board3D(props: Board3DProps) {
           inspector por software. React y OrbitControls invalidan los cambios. */}
       <Canvas style={{ position: 'absolute', left: 'calc(-1 * var(--scene-bleed, 0px))', width: 'calc(100% + 2 * var(--scene-bleed, 0px))' }}
         frameloop={props.reducedMotion || props.renderPaused ? 'demand' : 'always'}
-        shadows={props.quality !== 'low'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low', alpha: false }}>
-        <Scene {...props} />
+        shadows={props.quality === 'low' ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low', alpha: false }}>
+        {!props.reducedMotion && !props.renderPaused && !props.photoMode && resolutionFactor === 1 && <PerformanceMonitor
+          key={props.quality} factor={1} step={.25} ms={300} iterations={10}
+          bounds={() => [26, 45]}
+          onDecline={() => setResolutionFactor(0)}
+        />}
+        <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
       </Canvas>
     </div>
   )

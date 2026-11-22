@@ -1,3 +1,4 @@
+import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, DoubleSide, MathUtils } from 'three'
@@ -114,7 +115,7 @@ function SummonRitual({ cell, tone, timing, faction }: { cell: Position; tone: s
       <group ref={particles}>{Array.from({ length: 12 }, (_, index) => <sprite key={index}>
         <spriteMaterial map={texture} color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
       </sprite>)}</group>
-      <pointLight ref={light} position={[0, 0.6, 0]} color={tone} intensity={0} distance={2.5} decay={2} />
+      <EffectGlow ref={light} position={[0, 0.6, 0]} color={tone} intensity={0} distance={2.5} decay={2} />
     </group>
     </>
   )
@@ -194,7 +195,7 @@ function LandingShock({ cell, tone, timing, heavy }: { cell: Position; tone: str
           </sprite>
         ))}
       </group>
-      <pointLight ref={light} position={[0, 0.45, 0]} color={tone} intensity={0} distance={3.4} decay={2} />
+      <EffectGlow ref={light} position={[0, 0.45, 0]} color={tone} intensity={0} distance={3.4} decay={2} />
     </group>
   )
 }
@@ -257,7 +258,7 @@ function ImpactBurst({ cell, tone, timing, power = 0 }: { cell: readonly [number
           </sprite>
         ))}
       </group>
-      <pointLight ref={light} position={[0, 0.5, 0]} color={tone} intensity={0} distance={3.2} decay={2} />
+      <EffectGlow ref={light} position={[0, 0.5, 0]} color={tone} intensity={0} distance={3.2} decay={2} />
     </group>
   )
 }
@@ -348,7 +349,7 @@ function DestroyEmbers({ cell, tone, timing, cardId }: { cell: Position; tone: s
         <ringGeometry args={[0.28, 0.42, 32]} />
         <meshBasicMaterial color={tone} transparent opacity={0.7} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
       </mesh>
-      <pointLight ref={flash} position={[0, 0.5, 0]} color={tone} intensity={8} distance={4.2} decay={2} />
+      <EffectGlow ref={flash} position={[0, 0.5, 0]} color={tone} intensity={8} distance={4.2} decay={2} />
       <group ref={group}>
         {seeds.map((_, index) => (
           <sprite key={index}>
@@ -381,7 +382,7 @@ function NexusShock({ at, tone, timing }: { at: readonly [number, number]; tone:
         <ringGeometry args={[0.5, 0.66, 42]} />
         <meshBasicMaterial color={tone} transparent opacity={1} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
       </mesh>
-      <pointLight ref={light} color={tone} intensity={34} distance={7} decay={2} />
+      <EffectGlow ref={light} color={tone} intensity={34} distance={7} decay={2} />
     </group>
   )
 }

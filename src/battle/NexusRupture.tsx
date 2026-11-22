@@ -1,3 +1,4 @@
+import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { Bone, Color, Object3D, OctahedronGeometry, Quaternion, Skeleton } from 'three'
@@ -96,6 +97,6 @@ export function NexusRupture({ durationMs, tone, stoneColors, reducedMotion }: {
       <ringGeometry args={[0.56, 0.59, 48]} />
       <meshBasicMaterial color={tone} transparent opacity={0} depthWrite={false} />
     </mesh>
-    <pointLight ref={light} position={[0, 0.5, 0]} color={tone} intensity={0} distance={4} decay={2} />
+    <EffectGlow ref={light} position={[0, 0.5, 0]} color={tone} intensity={0} distance={4} decay={2} />
   </group>
 }

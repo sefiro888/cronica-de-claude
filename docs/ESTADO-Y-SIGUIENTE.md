@@ -1,5 +1,93 @@
 # Estado del proyecto y por dónde seguir
 
+## Dirección de plataforma — 14 de noviembre de 2026
+
+El propietario ha decidido desarrollar el juego exclusivamente para PC. No
+dedicar nuevos trabajos ni recursos a la versión móvil; verificar la experiencia
+de escritorio, en particular a 1920 × 1080 y 1366 × 768. La versión instalable
+queda para más adelante. No eliminar código existente solo por ser móvil.
+
+## Fluidez en curso — 14 de noviembre de 2026
+
+La rama local `codex/fluidez-batalla` evita escrituras redundantes del
+guardado, adapta la resolución 3D cuando cae el rendimiento y espacia los
+reflejos con carga alta. La prueba dirigida `RUN_FLUIDITY=1` cubre tablero
+con 32 unidades, ataque, hechizo y un cálculo de IA a las dos resoluciones.
+La medición de IA cubre posiciones concretas y no demuestra el comportamiento
+de todas las facciones ni de todos los equipos.
+
+Los efectos de combate usan halos aditivos en lugar de luces puntuales que
+aparecen y desaparecen. Así evitan recompilar los materiales del tablero;
+la iluminación de los objetos cercanos cambia y requiere revisión visual.
+En la prueba dirigida a 1920, el máximo observado del primer ataque pasó de
+8,3 s a 568 ms y los programas gráficos permanecieron en 70. A 1366 pasó de
+618 a 200 ms. Son muestras de un equipo, no una garantía de FPS; con 32 cartas
+el tablero sigue siendo exigente. Una luz permanente y una precarga se
+descartaron por rendimiento insuficiente. La medición de IA de cinco facciones
+con 32 piezas observó un máximo de 35 ms por decisión en este equipo, sin
+cubrir todos los estados ni máquinas.
+
+La revisión de cuatro familias de ataque y hechizo pasó en las dos
+resoluciones. Una reducción adicional del lienzo a 60 % apenas mejoró el
+resultado a 1920, por lo que se conservó el límite de 75 % para no perder
+nitidez. Pendiente valoración del propietario en una partida real y seguir
+optimizando la mesa llena, que todavía puede experimentar tirones.
+
+El marco delantero y el trasero de cada ficha se unieron en una geometría
+compartida manteniendo las dos caras y sus gemas. En la misma mesa de prueba,
+las llamadas de dibujo observadas bajaron de 605 a 541 en ambas resoluciones;
+el número de triángulos se mantuvo. Las mediciones de fotogramas oscilaron,
+por lo que no se atribuye una mejora de FPS concreta a este cambio.
+
+El 19 de noviembre se combinaron también las dos caras del arte en geometrías
+compartidas, manteniendo las UV y orientaciones originales y el material de
+cada ficha. La misma prueba con 32 unidades pasó de 541 a 509 llamadas de
+dibujo y de unas 285 a 222 geometrías a 1920, sin modificar los triángulos.
+Las caras y acabados pasaron las pruebas visuales de PC; la prueba dirigida
+de combate y hechizo pasó a 1920 y 1366. Los FPS varían entre mediciones.
+La suite general dio 122 correctas y dos fallos de Fimbul porque la prueba
+contaba dos mallas por carta; se corrigió para verificar ambas caras de la
+geometría combinada y ambos casos pasaron al repetirlos. Compilación, lint
+y 814 pruebas unitarias correctas.
+
+El 22 de noviembre se compartieron las geometrías del soporte y la sombra de
+las fichas, y se reutiliza el vector de orientación. En la mesa de prueba con
+32 unidades se midieron 160 geometrías frente a unas 222; las llamadas de
+dibujo permanecieron en 509. Al quitar una ficha se comprobó que las demás
+conservan la geometría, a ambas resoluciones. Las pruebas cargadas de Fimbul
+y Caldera pasaron en ambos tamaños.
+
+Las copias de la misma carta con igual Ataque y Vida comparten la textura;
+si sus cifras cambian, reciben imágenes diferentes. En una prueba artificial
+de 32 copias iguales las texturas de la escena bajaron de 87 a 56; esto no
+representa el ahorro esperable en cualquier mazo. Las pruebas unitarias y la
+prueba real con cambio de Vida y retirada de ficha pasaron; no se infiere un
+aumento fijo de FPS. Revisar la batería completa y el multijugador antes de
+publicar.
+
+El 22 de noviembre la prueba de multijugador real falló al conectar con el
+canal de Supabase (`channel error: transport failure`) en las dos resoluciones;
+el invitado quedó esperando la selección de escenario. No se ha determinado
+si el proyecto está pausado o si es un fallo de red. La partida online larga
+quedó sin verificar en esta ejecución. La prueba contra IA funciona en local.
+
+Medición adicional de sombras a 1920 con 32 unidades: 88 fotogramas en cinco
+segundos con sombras y 93 sin ellas después de estabilizar la escena. El
+cambio inicial de configuración produjo una pausa de unos 10 segundos por la
+compilación de materiales. No se cambian sombras durante una batalla por esa
+mejora pequeña y ese coste. La medición es específica de este equipo.
+Al actualizar sombras cada tres fotogramas se midieron 76 frente a 84
+fotogramas en cinco segundos a 1920 y 59 frente a 71 a 1366. La variación de
+una ejecución a otra es considerable y podría haber saltos en las sombras;
+la alternativa queda como diagnóstico, no como cambio aplicado al juego.
+
+Las pruebas online dirigidas de escenas pasaron en ambas resoluciones. La
+partida online larga terminó con ganador, reconexión y revancha, comprobando
+la sincronización en cada acción. La prueba también consulta la repetición:
+con animación rápida la cola puede terminar antes de que la lea el invitado.
+La suite de navegador para PC terminó con 124 pruebas correctas y 133
+omitidas por configuración. No se ha publicado.
+
 ## Multijugador integrado en main — 7 de noviembre de 2026
 
 Validación adicional de partida completa del 7 de noviembre. La prueba

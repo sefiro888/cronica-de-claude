@@ -1,3 +1,4 @@
+import { EffectGlow } from '../EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { Mesh, type Euler, type Group, type MeshBasicMaterial, type PointLight, type Sprite, type Vector3 } from 'three'
@@ -121,6 +122,6 @@ export function ObstacleRupture({ event, position, terrainStyle, reducedMotion, 
     {!reducedMotion && <sprite ref={flare} position={[0, .61, 0]} raycast={() => null}>
       <spriteMaterial map={glowTexture('arcane')} color={color} transparent opacity={0} depthWrite={false} toneMapped={false} />
     </sprite>}
-    {!reducedMotion && <pointLight ref={light} color={color} position={[0, .43, 0]} intensity={0} distance={2.3} />}
+    {!reducedMotion && <EffectGlow ref={light} color={color} position={[0, .43, 0]} intensity={0} distance={2.3} />}
   </group>
 }

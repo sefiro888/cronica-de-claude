@@ -106,6 +106,7 @@ export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius 
   const surface = useRef<ShaderMaterial>(null)
   const visible = usePageVisibility()
   const lastCapture = useRef(-Infinity)
+  const frameTime = useRef(1 / 60)
   const target = useMemo(() => quality === 'low' ? undefined : new WebGLRenderTarget(quality === 'high' ? 512 : 256, quality === 'high' ? 512 : 256), [quality])
   const seaGeometry = useMemo(() => ocean ? new PlaneGeometry(radius * 2, radius * 2,
     quality === 'low' ? 48 : 128, quality === 'low' ? 48 : 128) : undefined, [ocean, radius, quality])
@@ -127,12 +128,17 @@ export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius 
   }), [target, reflection, radius, color, frozen, ocean, mood])
   useEffect(() => () => material.dispose(), [material])
   useEffect(() => () => target?.dispose(), [target])
-  useFrame(({ camera, gl, scene, clock }) => {
+  useFrame(({ camera, gl, scene, clock }, delta) => {
     if (!visible.current || !water.current || !surface.current) return
     surface.current.uniforms.uTime!.value = reducedMotion || frozen ? 0 : clock.elapsedTime
     if (!target || !(camera instanceof PerspectiveCamera) || camera.position.y <= level) return
     const now = performance.now()
-    if (!reducedMotion && now - lastCapture.current < (quality === 'high' ? 1000 / 18 : 1000 / 10)) return
+    // Cada reflejo dibuja la escena entera otra vez. En una mesa cargada se
+    // espacia esa captura secundaria; las ondas siguen animándose cada frame.
+    frameTime.current += (Math.min(delta, .1) - frameTime.current) * .05
+    const interval = Math.max(quality === 'high' ? 1000 / 18 : 1000 / 10,
+      frameTime.current > 1 / 30 ? frameTime.current * 5000 : 0)
+    if (!reducedMotion && now - lastCapture.current < interval) return
     lastCapture.current = now
     const state = reflectionState.current
     const mirror = state.camera

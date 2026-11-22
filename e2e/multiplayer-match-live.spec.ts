@@ -68,7 +68,9 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
         const path = '/src/store/match.ts'
         const { useMatchStore } = await import(path) as { useMatchStore: typeof Store }
         const state = useMatchStore.getState()
-        return [...state.pendingAnimations, ...(state.currentEvent ? [state.currentEvent] : [])].map((event) => event.type)
+        // En ritmo rápido la cola puede terminar antes de que el segundo
+        // cliente se sincronice; la repetición conserva esos mismos eventos.
+        return [...state.pendingAnimations, ...(state.currentEvent ? [state.currentEvent] : []), ...(state.lastPlay ?? [])].map((event) => event.type)
       })
       eventTypes.forEach((type) => seen.add(type))
       if (!resolved.winner) await Promise.all([host, guest].map((page) => page.evaluate(async () => {

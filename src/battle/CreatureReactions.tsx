@@ -1,3 +1,4 @@
+import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, NormalBlending } from 'three'
@@ -140,7 +141,7 @@ export function DeathFlourish({ at, cardId, durationMs }: { at: readonly [number
           </sprite>
         ))}
       </group>
-      <pointLight ref={light} position={[0, 0.7, 0]} color={kind === 'goblin' ? '#ff7a1f' : '#ffd27a'} intensity={0} distance={4} decay={2} />
+      <EffectGlow ref={light} position={[0, 0.7, 0]} color={kind === 'goblin' ? '#ff7a1f' : '#ffd27a'} intensity={0} distance={4} decay={2} />
     </group>
   )
 }

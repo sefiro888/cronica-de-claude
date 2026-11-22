@@ -29,8 +29,8 @@ const frameShape = () => {
   return shape
 }
 
-// Compartido por todas las cartas: dos draw calls por ficha y ninguna
-// geometría por remache, para que un tablero lleno conserve el rendimiento.
+// Compartido por todas las cartas, sin una geometría por remache, para que
+// un tablero lleno conserve el rendimiento.
 const trimGeometry = new ExtrudeGeometry(frameShape(), {
   depth: 0.006, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.004,
   bevelSegments: 2, steps: 1, curveSegments: 1,
@@ -61,6 +61,16 @@ const assembledFrame = (unique: boolean) => {
 }
 const regularFrame = assembledFrame(false)
 const uniqueFrame = assembledFrame(true)
+// Las dos caras comparten material: unirlas conserva ambas orientaciones y
+// evita una llamada de dibujo por cada ficha presente en la mesa.
+const doubleFrame = (frame: typeof regularFrame) => {
+  const faces = [1, -1].map(side => frame.clone().rotateX(-side * Math.PI / 2).translate(0, side * 0.037, 0))
+  const merged = mergeGeometries(faces)!
+  faces.forEach(face => face.dispose())
+  return merged
+}
+const regularDoubleFrame = doubleFrame(regularFrame)
+const uniqueDoubleFrame = doubleFrame(uniqueFrame)
 const frameMaterials = new Map<string, MeshStandardMaterial>()
 
 const frameMaterial = (mine: boolean, structure: boolean, unique = false) => {
@@ -91,9 +101,9 @@ const gemMaterial = (color: string) => {
 
 export function CardFrameTrim({ mine, unique, structure, accent = '#b5d5cb' }: { mine: boolean; unique: boolean; structure: boolean; accent?: string }) {
   return <group dispose={null}>
-    {[1, -1].map((side) => <group key={side} position={[0, side * 0.037, 0]} rotation={[-side * Math.PI / 2, 0, 0]}>
-      <mesh geometry={unique ? uniqueFrame : regularFrame} material={frameMaterial(mine, structure, unique)} castShadow receiveShadow />
-      {unique && [-1, 1].map((tip) => <mesh key={tip} geometry={gemGeometry} material={gemMaterial(accent)} position={[0, tip * 0.538, 0.026]} />)}
+    <mesh geometry={unique ? uniqueDoubleFrame : regularDoubleFrame} material={frameMaterial(mine, structure, unique)} castShadow receiveShadow />
+    {unique && [1, -1].map((side) => <group key={side} position={[0, side * 0.037, 0]} rotation={[-side * Math.PI / 2, 0, 0]}>
+      {[-1, 1].map((tip) => <mesh key={tip} geometry={gemGeometry} material={gemMaterial(accent)} position={[0, tip * 0.538, 0.026]} />)}
     </group>)}
   </group>
 }

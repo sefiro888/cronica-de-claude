@@ -1,3 +1,4 @@
+import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Line, LineBasicMaterial, QuadraticBezierCurve3, Vector3 } from 'three'
@@ -189,7 +190,7 @@ export function CrushStrike({ to, tone, durationMs, weight }: StyleProps) {
           </mesh>
         ))}
       </group>
-      <pointLight ref={light} position={[0, 0.6, 0]} color={tone} intensity={0} distance={3.5} decay={2} />
+      <EffectGlow ref={light} position={[0, 0.6, 0]} color={tone} intensity={0} distance={3.5} decay={2} />
     </group>
   )
 }
@@ -367,7 +368,7 @@ export function LightningBolt({ from, to, tone, durationMs, weight }: StyleProps
       <sprite ref={endFlash} position={[to[0], 0.9, to[1]]} visible={false}>
         <spriteMaterial map={glowTexture('arcane')} color={tone} transparent blending={AdditiveBlending} depthWrite={false} />
       </sprite>
-      <pointLight position={[to[0], 1, to[1]]} color={tone} intensity={2.5} distance={2.5} decay={2} />
+      <EffectGlow position={[to[0], 1, to[1]]} color={tone} intensity={2.5} distance={2.5} decay={2} />
     </>
   )
 }
@@ -410,7 +411,7 @@ export function DragonBreath({ from, to, tone, durationMs, weight }: StyleProps)
           </sprite>
         ))}
       </group>
-      <pointLight position={[0, 1, length * 0.6]} color="#ff8a3a" intensity={3 + weight * 3} distance={4} decay={2} />
+      <EffectGlow position={[0, 1, length * 0.6]} color="#ff8a3a" intensity={3 + weight * 3} distance={4} decay={2} />
     </group>
   )
 }

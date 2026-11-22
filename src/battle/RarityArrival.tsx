@@ -1,3 +1,4 @@
+import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferGeometry, DoubleSide, Float32BufferAttribute, Line, LineBasicMaterial } from 'three'
@@ -75,7 +76,7 @@ export function RarityArrival({ at, rarity, tone, durationMs, landing }: {
         <meshBasicMaterial color={rarity === 'mythic' ? '#ffe9a0' : rarity === 'rare' ? '#9fd0ff' : '#b8f0c0'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
       </mesh>
       {rarity === 'mythic' && <primitive ref={boltRef} object={bolt} />}
-      <pointLight ref={light} position={[at[0], 1.2, at[1]]} color={rarity === 'mythic' ? '#ffd76a' : tone} intensity={0} distance={5} decay={2} />
+      <EffectGlow ref={light} position={[at[0], 1.2, at[1]]} color={rarity === 'mythic' ? '#ffd76a' : tone} intensity={0} distance={5} decay={2} />
     </group>
   )
 }

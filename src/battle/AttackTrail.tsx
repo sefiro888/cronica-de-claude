@@ -1,3 +1,4 @@
+import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, Color, DoubleSide, QuadraticBezierCurve3, Vector3 } from 'three'
@@ -146,7 +147,7 @@ export function AttackTrail({ from, to, tone, faction, durationMs, melee, spell 
         <spriteMaterial map={glowTexture(style === 'shadow' ? 'shadow' : style === 'ember' ? 'ember' : style === 'vine' ? 'nature' : style === 'radiant' || style === 'sand' ? 'gold' : 'arcane')}
           color={tone} transparent blending={AdditiveBlending} depthWrite={false} />
       </sprite>}
-      <pointLight color={tone} intensity={2} distance={2.1} decay={2} />
+      <EffectGlow color={tone} intensity={2} distance={2.1} decay={2} />
     </group>
   </>
 }

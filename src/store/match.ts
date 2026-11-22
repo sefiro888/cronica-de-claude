@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { unchangedStorage } from './unchangedStorage'
 import {
   applyAction,
   CARD_BY_ID,
@@ -486,6 +487,7 @@ export const useMatchStore = create<MatchStore>()(
     }),
     {
       name: 'cronicas-nexo-match',
+      storage: unchangedStorage(),
       version: MATCH_PERSIST_VERSION,
       // Solo el estado necesario para retomar la partida: nunca la cola de
       // animaciones ni la selección en curso, que no tienen sentido tras recargar.

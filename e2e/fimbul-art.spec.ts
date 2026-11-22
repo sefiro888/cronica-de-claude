@@ -54,7 +54,18 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
         const map = mesh.material?.map
         const image: unknown = map?.image
         if (image instanceof HTMLImageElement && image.src.endsWith('/suelo-fimbul-v1.webp')) floor.add(map!.offset.toArray().join(','))
-        if (image instanceof HTMLCanvasElement && image.width === 512 && image.height === 768) faces += 1
+        if (image instanceof HTMLCanvasElement && image.width === 512 && image.height === 768) {
+          // Las caras comparten una geometría, pero ambas deben seguir
+          // existiendo en lados opuestos para anfitrión e invitado.
+          const positions = mesh.geometry.getAttribute('position')
+          let front = false
+          let back = false
+          for (let i = 0; i < positions.count; i++) {
+            if (positions.getY(i) > 0.037) front = true
+            if (positions.getY(i) < -0.037) back = true
+          }
+          faces += Number(front) + Number(back)
+        }
       })
       return { tiles: floor.size, faces, valid }
     }, url)
