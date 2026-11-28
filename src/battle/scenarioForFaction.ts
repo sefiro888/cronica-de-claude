@@ -31,6 +31,7 @@ const HOME: Readonly<Record<FactionId, Exclude<ScenarioId, 'auto'>>> = {
   tercios: 'baluarte-tercios',
   corsarios: 'shore',
   hongos: 'grove',
+  enanos: 'foundry',
   orcos: 'caldera',
   kalevala: 'lago-kalevala',
 }

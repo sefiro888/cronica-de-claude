@@ -50,6 +50,7 @@ const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonl
   tercios: { color: '#d9b775', glow: 'gold' },
   corsarios: { color: '#85e6bd', glow: 'arcane' },
   hongos: { color: '#a7e9e1', glow: 'nature' },
+  enanos: { color: '#efb46d', glow: 'gold' },
   orcos: { color: '#e2703a', glow: 'ember' },
   kalevala: { color: '#dfa448', glow: 'arcane' },
 }

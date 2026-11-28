@@ -30,6 +30,7 @@ export const WORLD_CREATURES: Readonly<Record<FactionId, string>> = {
   forja: 'coloso-de-la-fundicion', goblins: 'maquina-andante',
   corsarios: 'corsarios-vigia-de-la-niebla',
   hongos: 'hongos-coloso-de-la-caverna',
+  enanos: 'enanos-coloso-de-las-puertas',
   orcos: 'rufian-de-primera-linea',
   tercios: 'piquero-de-flandes', kalevala: 'aguila-de-pohjola',
 }

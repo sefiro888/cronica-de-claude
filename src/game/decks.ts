@@ -560,6 +560,14 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'nature-impact' },
     power: { name: 'Comunidad floreciente', description: 'Elige una unidad aliada; todas las unidades de su red ganan +1/+1 permanente.', cost: { generic: 2, colored: { hongos: 1 } }, effects: [{ kind: 'passive', id: 'mycelium-power-buff', value: 1 }], effectId: 'nature-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'brottor-guardian-del-umbral', name: 'Brottor', title: 'Guardián del Umbral · prueba', faction: 'enanos', nexusHealth: 35,
+    rules: 'La primera vez en cada uno de tus turnos que creas una puerta, cura 1 de Vida a tu Nexo.',
+    flavor: 'Una puerta abierta también es una promesa.',
+    art: { webp: '/assets/cards/art/brottor-guardian-del-umbral.webp', fallback: '/assets/cards/art/brottor-guardian-del-umbral.svg', alt: 'Brottor ante la fortaleza' },
+    vfx: { impactEffect: 'heavy-impact' },
+    power: { name: 'Las puertas resisten', description: 'Crea hasta dos puertas cerradas en casillas vacías y tus unidades ganan escudo 1.', cost: { generic: 2, colored: { enanos: 1 } }, effects: [{ kind: 'passive', id: 'dwarf-spell-gates-optional', value: 2 }, { kind: 'shield-all-allies', amount: 1 }], effectId: 'forge-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1232,11 +1240,17 @@ const hongosDeck = DeckDefinitionSchema.parse({
     ...['jardinero-de-esporas', 'guardian-del-micelio', 'vigia-del-puente-vivo', 'maestro-cultivador', 'caminante-de-raices', 'sanador-de-la-comunidad', 'corredor-del-estanque', 'tejedor-de-filamentos', 'coloso-de-la-caverna', 'santuario-de-esporas'].map((tail) => ({ cardId: `hongos-${tail}`, count: 3 }))],
 }) as DeckDefinition;
 
+const enanosDeck = DeckDefinitionSchema.parse({
+  id: 'enanos-puertas-prueba', name: 'Enanos de las Puertas · prueba', faction: 'enanos', commanderId: 'brottor-guardian-del-umbral',
+  cards: [{ cardId: 'enanos-fuente-del-umbral', count: 20 },
+    ...['cantero-del-porton', 'escudero-de-la-puerta', 'maestro-de-llaves', 'vigia-de-las-murallas', 'guardian-del-umbral', 'lancero-del-pasadizo', 'coloso-de-las-puertas', 'sellar-el-umbral', 'bastion-del-umbral', 'pasadizo-de-los-clanes'].map((tail) => ({ cardId: `enanos-${tail}`, count: 3 }))],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
-  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck,
+  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

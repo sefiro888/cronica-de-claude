@@ -1,8 +1,8 @@
 # Plan de integración de las siete facciones
 
-## Actualización: Orcos, Corsarios y Hongos seleccionables
+## Actualización: Orcos, Corsarios, Hongos y Enanos seleccionables
 
-Orcos está publicado en `main`: 23 diseños registrados, Ghorak y un mazo de 50 cartas. Corsarios también está publicado: nueve diseños, Marek y un mazo de 50. Hongos es el siguiente prototipo local: once diseños registrados (fuente y diez cartas), Lumino y un mazo de 50. Su red conecta piezas ortogonales, modifica Vida, alcance o Ataque según la carta, activa curaciones y escudo, y el poder de Lumino fortalece permanentemente la red elegida. En Hongos el marco se compacta para que la ilustración conserve el protagonismo. Las tres selecciones son jugables para obtener comentarios del propietario; quedan cartas del dosier, escenarios propios y revisión de equilibrio e IA. Enanos, Centauros, Minotauros y Colosos aún no tienen mazos registrados. Los originales y las alternativas de ilustración permanecen en `docs/arte-conceptual/seis-facciones/`.
+Orcos, Corsarios y Hongos están publicados en `main`: respectivamente 23, 9 y 11 diseños registrados, comandante propio y mazo de 50 cartas. Enanos es el siguiente prototipo local: once diseños registrados (fuente y diez cartas), Brottor y mazo de 50. Puede crear puertas cerradas, abrirlas o cerrarlas, defender el paso y destruirlas de un golpe con una unidad terrestre. El Cantero y el poder de Brottor se han comprobado con cartas reales; faltan las demás cartas de su dosier. Los marcos de Hongos y Enanos se compactan para conservar el protagonismo de la ilustración. Las cuatro selecciones sirven para obtener comentarios del propietario; siguen pendientes sus escenarios propios, la revisión de equilibrio e IA y partidas completas. Centauros, Minotauros y Colosos aún no tienen mazos registrados. Los originales y las alternativas de ilustración permanecen en `docs/arte-conceptual/seis-facciones/`.
 
 Objetivo: poder seleccionar y disputar partidas completas con Orcos, Corsarios, Hongos, Enanos, Centauros, Minotauros y Colosos. El propietario valorará el equilibrio jugando; comprobar previamente que los textos coinciden con las reglas y que no hay errores que impidan jugar.
 
@@ -18,7 +18,7 @@ Objetivo: poder seleccionar y disputar partidas completas con Orcos, Corsarios, 
 
 ## Estado al comenzar
 
-Al comenzar este plan los siete mazos no estaban jugables. El estado vigente está arriba: tres prototipos seleccionables, cuatro aún pendientes. Una prueba de selección y entrada a batalla no equivale a validar una partida completa ni el equilibrio.
+Al comenzar este plan los siete mazos no estaban jugables. El estado vigente está arriba: cuatro prototipos seleccionables, tres aún pendientes. Una prueba de selección y entrada a batalla no equivale a validar una partida completa ni el equilibrio.
 
 Los 155 diseños de las cinco facciones con tablas se pueden exportar mediante `python tools/exportar-borradores-facciones.py` a `tools/datos/siete-facciones-borradores.json`. Cada identificador lleva el prefijo de facción para evitar colisiones; se comprueban costes, datos y reparto de tipos. La exportación no implementa efectos, no vincula las ilustraciones y no registra cartas jugables. Orcos y Colosos aún no se exportan por esa herramienta. Comprobación: `python -m unittest discover -s tools -p test_exportar_borradores_facciones.py`.
 

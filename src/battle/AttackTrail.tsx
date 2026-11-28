@@ -13,6 +13,7 @@ const STYLES: Readonly<Record<FactionId, TrailStyle>> = {
   sol: 'radiant', bestiario: 'metal', plaga: 'vine', marea: 'tide', forja: 'metal',
   corsarios: 'tide',
   hongos: 'vine',
+  enanos: 'metal',
   orcos: 'ember',
   goblins: 'ember', tercios: 'metal', kalevala: 'crystal',
 }

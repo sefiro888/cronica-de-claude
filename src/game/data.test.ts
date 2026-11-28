@@ -10,17 +10,17 @@ import type { DeckDefinition } from './types';
 
 describe('catálogo del Nexo', () => {
   it('declara las facciones jugables y reserva las que siguen en integración', () => {
-     expect(FACTIONS).toHaveLength(22);
+     expect(FACTIONS).toHaveLength(23);
     expect(PLAYABLE_FACTIONS.map((faction) => faction.id)).toEqual([
       'fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga',
-        'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos',
+        'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos',
     ]);
     expect(FACTIONS.filter((faction) => !faction.unlocked)).toHaveLength(0);
   });
 
-  it('contiene 560 diseños únicos, incluidas las primeras selecciones nuevas', () => {
-    expect(CARDS).toHaveLength(560);
-    expect(new Set(CARDS.map((card) => card.id)).size).toBe(560);
+  it('contiene 571 diseños únicos, incluidas las primeras selecciones nuevas', () => {
+    expect(CARDS).toHaveLength(571);
+    expect(new Set(CARDS.map((card) => card.id)).size).toBe(571);
     expect(cardsForFaction('orcos')).toHaveLength(23);
     // La segunda oleada reparte exactamente 4 cartas por facción, así que
     // ninguna se queda atrás respecto a las demás.
@@ -83,8 +83,8 @@ describe('catálogo del Nexo', () => {
     });
   });
 
-  it('define 28 comandantes con la vida indicada por sus dosieres', () => {
-    expect(COMMANDERS).toHaveLength(28);
+  it('define 29 comandantes con la vida indicada por sus dosieres', () => {
+    expect(COMMANDERS).toHaveLength(29);
     expect(COMMANDERS.every((commander) => commander.nexusHealth === (['farnesio-duque-de-parma', 'ghorak-el-que-cuenta-cascos'].includes(commander.id) ? 34 : commander.id === 'vainamoinen-el-cantor-eterno' ? 32 : 35))).toBe(true);
     for (const commander of COMMANDERS) {
       expect(CommanderDefinitionSchema.safeParse(commander).success).toBe(true);
@@ -94,7 +94,7 @@ describe('catálogo del Nexo', () => {
   it('da a cada facción comandantes únicos que no colisionan con ninguna carta', () => {
     // Las seis originales tienen líder de siempre y alternativo de NEX-02.
     // Las nueve facciones nuevas son recientes y de momento solo traen el suyo.
-      const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos']);
+      const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos']);
     for (const faction of PLAYABLE_FACTIONS) {
       const owners = COMMANDERS.filter((commander) => commander.faction === faction.id);
       expect(owners, faction.id).toHaveLength(soloCommanderFactions.has(faction.id) ? 1 : 2);

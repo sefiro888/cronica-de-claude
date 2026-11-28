@@ -44,6 +44,7 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, Motif>> = {
   tercios: { color: '#c8b8a0', accent: '#fff4dc', texture: 'shadow', motion: 'rise', glow: false },
   corsarios: { color: '#4ac7ae', accent: '#d0fff0', texture: 'arcane', motion: 'splash', glow: true, ring: true },
   hongos: { color: '#8b68c4', accent: '#a7e9e1', texture: 'nature', motion: 'swirl', glow: true, ring: true },
+  enanos: { color: '#b07b4e', accent: '#ffe1a9', texture: 'gold', motion: 'burst', glow: true },
   orcos: { color: '#aa3e2c', accent: '#e6a05b', texture: 'ember', motion: 'rise', glow: true },
   kalevala: { color: '#7fd0c8', accent: '#e8fffb', texture: 'arcane', motion: 'fall', glow: false, ring: true },
 }

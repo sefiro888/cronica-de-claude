@@ -65,6 +65,13 @@ const compactFrame = (frame: CardFrame): CardFrame => {
 };
 
 const FRAMES: Partial<Record<FactionId, CardFrame>> = {
+  enanos: compactFrame({
+    id: 'enanos', asset: '/assets/cards/frames/enanos-prueba.webp',
+    art: { x: .10, y: .205, width: .80, height: .335 },
+    window: [[10, 0], [90, 0], [100, 11], [100, 88], [90, 100], [10, 100], [0, 88], [0, 11]],
+    title: [50, 15.3, 62], cost: [50, 6.8], ribbon: [50, 57, 67],
+    rules: [15, 63, 70, 18], attack: [15, 88], health: [85, 88], titleInk: '#281e17', ribbonInk: '#281e17',
+  }),
   hongos: compactFrame({
     id: 'hongos', asset: '/assets/cards/frames/hongos-prueba.webp',
     art: { x: .08, y: .185, width: .84, height: .35 },

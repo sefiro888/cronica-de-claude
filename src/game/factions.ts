@@ -167,6 +167,7 @@ export const FACTIONS = [
   { id: 'orcos', name: 'Horda de Ceniza', description: 'Una horda que acumula Trofeos y aprovecha los Despojos de cada batalla.', color: '#512c25', accentColor: '#e2703a', icon: 'axe', unlocked: true, themes: ['trofeos', 'despojos', 'horda'] },
   { id: 'corsarios', name: 'Corsarios de la Niebla', description: 'Niebla y Saqueo en un mazo de prueba.', color: '#174a48', accentColor: '#85e6bd', icon: 'wave', unlocked: true, themes: ['niebla', 'saqueo', 'piratas'] },
   { id: 'hongos', name: 'Pueblo de los Hongos Luminosos', description: 'Extiende una red de micelio para proteger y fortalecer a sus habitantes.', color: '#493765', accentColor: '#a7e9e1', icon: 'nature', unlocked: true, themes: ['micelio', 'red', 'caverna'] },
+  { id: 'enanos', name: 'Enanos de las Puertas Profundas', description: 'Levanta puertas, ciérralas para defenderte y ábrelas cuando llegue el momento de avanzar.', color: '#4e3730', accentColor: '#efb46d', icon: 'shield', unlocked: true, themes: ['puertas', 'fortaleza', 'umbral'] },
 ] as const satisfies readonly FactionDefinition[];
 
 export const FACTION_BY_ID = Object.freeze({
@@ -192,6 +193,7 @@ export const FACTION_BY_ID = Object.freeze({
   orcos: FACTIONS[19],
   corsarios: FACTIONS[20],
   hongos: FACTIONS[21],
+  enanos: FACTIONS[22],
 }) satisfies Readonly<Record<FactionId, FactionDefinition>>;
 
 export const PLAYABLE_FACTIONS = FACTIONS.filter((faction) => faction.unlocked);

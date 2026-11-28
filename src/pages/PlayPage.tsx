@@ -31,6 +31,7 @@ const showcase: Record<string, readonly string[]> = {
   kalevala: ['aguila-de-pohjola', 'ilmarinen-el-herrero', 'louhi-senora-de-pohjola'],
   corsarios: ['corsarios-capitan-de-la-quilla-negra', 'corsarios-abordador-del-velo', 'corsarios-navio-de-la-quilla-negra'],
   hongos: ['hongos-coloso-de-la-caverna', 'hongos-tejedor-de-filamentos', 'hongos-santuario-de-esporas'],
+  enanos: ['enanos-coloso-de-las-puertas', 'enanos-cantero-del-porton', 'enanos-bastion-del-umbral'],
   orcos: ['portador-de-cascos', 'berserker-de-la-pira', 'rinoceronte-de-guerra'],
 }
 
@@ -56,6 +57,7 @@ const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   kalevala: 'Acumula Runo con tus hechizos para fortalecer al ejército. El Canto hunde al enemigo y retrasa su regreso.',
   corsarios: 'Versión de prueba: protege tus tropas con Niebla y activa Saqueo al destruir unidades rivales.',
   hongos: 'Versión de prueba: conecta tus unidades mediante el Micelio para curar y fortalecer la red.',
+  enanos: 'Versión de prueba: levanta puertas, ábrelas para avanzar y ciérralas para resistir.',
   orcos: 'Versión de prueba: acumula Trofeos por las bajas y devora Despojos para fortalecer a tus Orcos.',
 }
 

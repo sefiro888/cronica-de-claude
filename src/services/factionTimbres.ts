@@ -23,6 +23,7 @@ export const FACTION_TIMBRES: Readonly<Record<FactionId, { transpose: number; ta
   tercios: { transpose: 0, tail: .82, harmonic: 262, wave: 'triangle' },
   corsarios: { transpose: -2, tail: 1.6, harmonic: 294, wave: 'sine' },
   hongos: { transpose: 5, tail: 1.5, harmonic: 587, wave: 'sine' },
+  enanos: { transpose: -4, tail: .95, harmonic: 185, wave: 'triangle' },
   orcos: { transpose: -3, tail: 1.1, harmonic: 110, wave: 'sawtooth' },
   kalevala: { transpose: 8, tail: 1.7, harmonic: 784, wave: 'sine' },
 }

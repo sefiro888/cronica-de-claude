@@ -19,6 +19,7 @@ export const FACTION_LABELS: Record<FactionId, string> = {
   forja: 'Forja',
   corsarios: 'Corsarios de la Niebla',
   hongos: 'Pueblo de los Hongos',
+  enanos: 'Enanos de las Puertas',
   orcos: 'Horda de Ceniza',
   goblins: 'Goblins', tercios: 'Tercios', kalevala: 'Kalevala',
 }
