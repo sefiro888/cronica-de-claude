@@ -326,7 +326,9 @@ export function Card({
       onPointerMove={tiltEnabled ? handlePointerMove : undefined}
       onPointerLeave={tiltEnabled ? resetTilt : undefined}
     >
-      {frame && <img className={styles.factionFrame} src={withBase(frame.asset)} alt="" aria-hidden="true" draggable={false} />}
+      {frame && (frame.slices ? frame.slices.map((slice, index) => <span key={index} aria-hidden="true" className={styles.frameSlice} style={{ top: `${slice.top * 100}%`, height: `${(slice.bottom - slice.top) * 100}%` }}>
+        <img src={withBase(frame.asset)} alt="" draggable={false} style={{ position: 'absolute', maxWidth: 'none', width: `${100 / (1 - 2 * (frame.cropX ?? 0))}%`, left: `${-(frame.cropX ?? 0) / (1 - 2 * (frame.cropX ?? 0)) * 100}%`, height: `${100 / (slice.sourceBottom - slice.sourceTop)}%`, top: `${-slice.sourceTop / (slice.sourceBottom - slice.sourceTop) * 100}%` }} />
+      </span>) : <img className={styles.factionFrame} src={withBase(frame.asset)} alt="" aria-hidden="true" draggable={false} />)}
       <span className={styles.frameFiligree} aria-hidden="true" />
       <span className={styles.foil} aria-hidden="true" />
       <ManaCostBadge cost={cost} baseCost={card.cost} affordable={affordable} framed={Boolean(frame)} />

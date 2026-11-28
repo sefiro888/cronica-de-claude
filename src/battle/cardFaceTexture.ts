@@ -18,7 +18,13 @@ export function drawCardFace(canvas: HTMLCanvasElement, frame: HTMLImageElement,
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const w = canvas.width, h = canvas.height
-  ctx.drawImage(frame, 0, 0, w, h)
+  if (layout.slices) {
+    const crop = layout.cropX ?? 0;
+    for (const slice of layout.slices) ctx.drawImage(frame,
+      frame.naturalWidth * crop, frame.naturalHeight * slice.sourceTop,
+      frame.naturalWidth * (1 - 2 * crop), frame.naturalHeight * (slice.sourceBottom - slice.sourceTop),
+      0, h * slice.top, w, h * (slice.bottom - slice.top));
+  } else ctx.drawImage(frame, 0, 0, w, h)
   const window = layout.art
   const x = window.x * w, y = window.y * h, width = window.width * w, height = window.height * h
   ctx.save()

@@ -15,6 +15,8 @@ export interface CardFrame {
   readonly rules: Panel
   readonly attack: Point
   readonly health: Point
+  readonly slices?: readonly { sourceTop: number; sourceBottom: number; top: number; bottom: number }[]
+  readonly cropX?: number
   readonly titleInk?: string
   readonly ribbonInk?: string
   readonly costInk?: string
@@ -38,21 +40,45 @@ const FIMBUL_FRAME: CardFrame = {
     [11, 89], [6, 83], [2, 27], [0, 17]],
 } as const
 
+/** Compacta los adornos del prototipo para reservar al arte el área de los marcos actuales.
+ * El mismo reparto se usa en HTML y en la textura de las fichas 3D. */
+const compactFrame = (frame: CardFrame): CardFrame => {
+  const start = frame.art.y, end = start + frame.art.height;
+  const slices = [
+    { sourceTop: 0, sourceBottom: start, top: 0, bottom: .135 },
+    { sourceTop: start, sourceBottom: end, top: .135, bottom: .55 },
+    { sourceTop: end, sourceBottom: 1, top: .55, bottom: 1 },
+  ];
+  const y = (value: number): number => {
+    const part = slices.find((slice) => value / 100 <= slice.sourceBottom) ?? slices[2]!;
+    return (part.top + (value / 100 - part.sourceTop) / (part.sourceBottom - part.sourceTop) * (part.bottom - part.top)) * 100;
+  };
+  const x = (value: number): number => (value - 3) / .94;
+  return { ...frame, slices, cropX: .03,
+    art: { x: .055, y: .135, width: .89, height: .415 },
+    title: [x(frame.title[0]), y(frame.title[1]), frame.title[2] / .94],
+    cost: [x(frame.cost[0]), y(frame.cost[1])],
+    ribbon: [x(frame.ribbon[0]), y(frame.ribbon[1]), frame.ribbon[2] / .94],
+    rules: [x(frame.rules[0]), y(frame.rules[1]), frame.rules[2] / .94, y(frame.rules[1] + frame.rules[3]) - y(frame.rules[1])],
+    attack: [x(frame.attack[0]), y(frame.attack[1])], health: [x(frame.health[0]), y(frame.health[1])],
+  };
+};
+
 const FRAMES: Partial<Record<FactionId, CardFrame>> = {
-  corsarios: {
+  corsarios: compactFrame({
     id: 'corsarios', asset: '/assets/cards/frames/corsarios-prueba.webp',
     art: { x: .10, y: .195, width: .79, height: .345 },
     window: [[9, 0], [89, 0], [100, 12], [100, 82], [89, 100], [9, 100], [0, 84], [0, 12]],
     title: [50, 15.3, 61], cost: [50, 6.8], ribbon: [50, 56.5, 60],
     rules: [15, 62, 69, 18], attack: [13, 88.5], health: [87, 88.5], titleInk: '#281f16', ribbonInk: '#281f16',
-  },
-  orcos: {
+  }),
+  orcos: compactFrame({
     id: 'orcos', asset: '/assets/cards/frames/horda-propuesta-v3.webp',
     art: { x: 0.09, y: 0.23, width: 0.82, height: 0.30 },
     window: [[8, 8], [92, 8], [100, 18], [99, 87], [91, 100], [9, 100], [1, 87], [0, 18]],
     title: [50, 18.4, 62], cost: [50, 6], ribbon: [50, 56, 60],
     rules: [15, 61, 70, 18], attack: [17, 88], health: [83, 88],
-  },
+  }),
   fimbul: FIMBUL_FRAME,
   order: {
     id: 'order', asset: '/assets/cards/frames/order-v2.webp',

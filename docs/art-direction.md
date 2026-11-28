@@ -1,5 +1,11 @@
 # Dirección artística — Crónicas del Nexo
 
+## Proporción de los marcos nuevos — decisión del propietario
+
+Aplicar a todas las facciones en preparación y a las futuras: la ilustración debe ocupar una proporción comparable a los marcos actuales del juego, conservando el tamaño exterior de la carta. La identidad se expresa mediante materiales, símbolos y adornos compactos, no mediante cabeceras gigantes, bordes gruesos ni espacio exterior sobrante.
+
+Comparar siempre una carta real montada con Naturaleza y Orden, a igual tamaño. Como referencia de integración actual: ventana de arte de aproximadamente 80–89 % del ancho y 39–43 % de la altura. No es suficiente ampliar el dibujo dentro de una ventana pequeña: hay que reservar espacio real en el marco. Verificar título, coste, reglas y estadísticas en mano, inspección y ficha 3D, a 1920 × 1080 y 1366 × 768. Conservar propuestas anteriores como alternativas.
+
 ## Propósito visual
 
 La superficie de mármol de Ciudadela y Sol usa una textura original generada

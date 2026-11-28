@@ -28,6 +28,10 @@ va en inglés como es costumbre.
 - No introduzcas arte, audio, marcas o textos de terceros sin licencia
   verificable.
 
+## Marcos de facciones nuevas
+
+Por petición expresa del propietario, todas las facciones nuevas y futuras deben conservar una proporción de ilustración comparable a los marcos actuales, sin cabeceras sobredimensionadas ni espacio exterior sobrante. Leer la sección de proporción de marcos en `docs/art-direction.md` y `docs/GUIA-PROMPTS-ARTE.md`. Comparar cartas reales a igual tamaño y aplicar el mismo encuadre en interfaz y fichas 3D.
+
 ## Contenido
 
 - Los mazos iniciales deben seguir teniendo 50 cartas: 20 de maná y 30 no maná.
