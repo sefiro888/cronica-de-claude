@@ -52,6 +52,7 @@ const SOURCE_BY_FACTION: Record<FactionId, string> = {
   hongos: 'hongos-fuente-de-micelio',
   enanos: 'enanos-fuente-del-umbral',
   centauros: 'centauros-fuente-del-horizonte',
+  minotauros: 'minotauros-fuente-del-laberinto',
   orcos: 'fuente-orcos',
   goblins: 'fuente-goblin', tercios: 'fuente-tercios', kalevala: 'fuente-kalevala',
 };

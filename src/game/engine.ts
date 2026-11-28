@@ -1254,6 +1254,9 @@ const resolveSpell = (
     } else if (effect.kind === 'passive' && effect.id === 'centaur-power-march') {
       next = { ...next, board: next.board.map((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit'
         ? { ...piece, attackModifier: piece.attackModifier + 1, movementModifier: (piece.movementModifier ?? 0) - 1 } : piece) };
+    } else if (effect.kind === 'passive' && effect.id === 'minotaur-power-challenge') {
+      next = { ...next, board: next.board.map((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit'
+        ? { ...piece, attackModifier: piece.attackModifier + 1, movementModifier: (piece.movementModifier ?? 0) - 1 } : piece) };
     } else if (effect.kind === 'passive' && (effect.id === 'dwarf-spell-gate' || effect.id === 'dwarf-spell-gates-optional')) {
       next = queueDecision(next, caster, card.id, { kind: 'gate', remaining: effect.value ?? 1, optional: effect.id === 'dwarf-spell-gates-optional' });
     } else if (effect.kind === 'grant-formation' && targetPiece) {

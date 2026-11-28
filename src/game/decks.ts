@@ -576,6 +576,14 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'heavy-impact' },
     power: { name: 'La llanura despierta', description: 'Tus unidades ganan +1 Ataque y +1 Movimiento hasta el final del turno. Roba 1 carta.', cost: { generic: 2, colored: { centauros: 1 } }, effects: [{ kind: 'passive', id: 'centaur-power-march' }, { kind: 'draw', amount: 1 }], effectId: 'nature-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'dhorak-rey-del-umbral-de-arena', name: 'Dhorak', title: 'Rey del Umbral de Arena · prueba', faction: 'minotauros', nexusHealth: 35,
+    rules: 'La primera vez en cada uno de tus turnos que una unidad aliada carga, gana escudo 1.',
+    flavor: 'El honor se demuestra avanzando.',
+    art: { webp: '/assets/cards/art/dhorak-rey-del-umbral-de-arena.webp', fallback: '/assets/cards/art/dhorak-rey-del-umbral-de-arena.svg', alt: 'Dhorak ante la arena del laberinto' },
+    vfx: { impactEffect: 'heavy-impact' },
+    power: { name: 'El desafío del rey', description: 'Tus unidades ganan +1 Ataque y +1 Movimiento hasta el final del turno y tu Nexo recupera 2 de Vida.', cost: { generic: 2, colored: { minotauros: 1 } }, effects: [{ kind: 'passive', id: 'minotaur-power-challenge' }, { kind: 'heal-nexus', amount: 2 }], effectId: 'fury-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1260,11 +1268,17 @@ const centaurosDeck = DeckDefinitionSchema.parse({
     ...['mensajero-de-la-llanura', 'arquero-de-la-colina', 'lancero-del-campamento', 'corredor-del-rio', 'jinete-de-la-tormenta', 'arquero-de-la-luna', 'defensor-de-la-caravana', 'senor-de-las-grandes-llanuras', 'estandarte-del-viento', 'alarma-de-la-caravana'].map((tail) => ({ cardId: `centauros-${tail}`, count: 3 }))],
 }) as DeckDefinition;
 
+const minotaurosDeck = DeckDefinitionSchema.parse({
+  id: 'minotauros-carga-prueba', name: 'Reyes Minotauro · prueba', faction: 'minotauros', commanderId: 'dhorak-rey-del-umbral-de-arena',
+  cards: [{ cardId: 'minotauros-fuente-del-laberinto', count: 20 },
+    ...['guerrero-del-umbral', 'veterano-de-la-arena', 'campeon-de-bronce', 'lancero-del-corredor', 'caminante-del-laberinto', 'guardia-del-pasaje', 'senor-de-la-puerta', 'titan-de-los-pasajes', 'desafio-de-honor', 'arena-de-los-reyes'].map((tail) => ({ cardId: `minotauros-${tail}`, count: 3 }))],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
-  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck, centaurosDeck,
+  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck, centaurosDeck, minotaurosDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

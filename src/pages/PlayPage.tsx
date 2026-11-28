@@ -33,6 +33,7 @@ const showcase: Record<string, readonly string[]> = {
   hongos: ['hongos-coloso-de-la-caverna', 'hongos-tejedor-de-filamentos', 'hongos-santuario-de-esporas'],
   enanos: ['enanos-coloso-de-las-puertas', 'enanos-cantero-del-porton', 'enanos-bastion-del-umbral'],
   centauros: ['centauros-senor-de-las-grandes-llanuras', 'centauros-jinete-de-la-tormenta', 'centauros-arquero-de-la-luna'],
+  minotauros: ['minotauros-titan-de-los-pasajes', 'minotauros-campeon-de-bronce', 'minotauros-desafio-de-honor'],
   orcos: ['portador-de-cascos', 'berserker-de-la-pira', 'rinoceronte-de-guerra'],
 }
 
@@ -60,6 +61,7 @@ const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   hongos: 'Versión de prueba: conecta tus unidades mediante el Micelio para curar y fortalecer la red.',
   enanos: 'Versión de prueba: levanta puertas, ábrelas para avanzar y ciérralas para resistir.',
   centauros: 'Versión de prueba: muévete antes de atacar y retírate para cambiar la línea de batalla.',
+  minotauros: 'Versión de prueba: avanza dos casillas en línea recta para cargar; despeja corredores antes de atacar.',
   orcos: 'Versión de prueba: acumula Trofeos por las bajas y devora Despojos para fortalecer a tus Orcos.',
 }
 

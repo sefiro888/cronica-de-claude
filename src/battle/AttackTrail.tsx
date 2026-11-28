@@ -15,6 +15,7 @@ const STYLES: Readonly<Record<FactionId, TrailStyle>> = {
   hongos: 'vine',
   enanos: 'metal',
   centauros: 'sand',
+  minotauros: 'metal',
   orcos: 'ember',
   goblins: 'ember', tercios: 'metal', kalevala: 'crystal',
 }

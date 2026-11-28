@@ -53,6 +53,7 @@ const STORIES: Readonly<Record<FactionId, readonly [place: string, threat: strin
     hongos: ['la Caverna Luminosa', 'un silencio que separa las raíces', 'La red volverá a responder'],
     enanos: ['las Puertas Profundas', 'una bisagra rota que amenaza al salón', 'El umbral no caerá'],
     centauros: ['las Grandes Llanuras', 'una tormenta que borra los caminos', 'Seguiremos en marcha'],
+    minotauros: ['la Arena de los Reyes', 'un laberinto sin salida visible', 'Abrid el pasaje'],
     orcos: ['el campamento de ceniza', 'una horda en marcha', 'La Horda recuerda a sus caídos'],
     fury: [
       'las puertas de la Caldera',

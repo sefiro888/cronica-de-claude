@@ -169,6 +169,7 @@ export const FACTIONS = [
   { id: 'hongos', name: 'Pueblo de los Hongos Luminosos', description: 'Extiende una red de micelio para proteger y fortalecer a sus habitantes.', color: '#493765', accentColor: '#a7e9e1', icon: 'nature', unlocked: true, themes: ['micelio', 'red', 'caverna'] },
   { id: 'enanos', name: 'Enanos de las Puertas Profundas', description: 'Levanta puertas, ciérralas para defenderte y ábrelas cuando llegue el momento de avanzar.', color: '#4e3730', accentColor: '#efb46d', icon: 'shield', unlocked: true, themes: ['puertas', 'fortaleza', 'umbral'] },
   { id: 'centauros', name: 'Centauros de las Grandes Llanuras', description: 'Atacan en marcha y cambian de posición después del golpe.', color: '#5b4639', accentColor: '#e7c885', icon: 'arrow', unlocked: true, themes: ['marcha', 'retirada', 'llanuras'] },
+  { id: 'minotauros', name: 'Reyes Minotauro', description: 'Abren corredores para cargar en línea recta y dominar la arena.', color: '#623d30', accentColor: '#e5ad69', icon: 'shield', unlocked: true, themes: ['carga', 'arena', 'laberinto'] },
 ] as const satisfies readonly FactionDefinition[];
 
 export const FACTION_BY_ID = Object.freeze({
@@ -196,6 +197,7 @@ export const FACTION_BY_ID = Object.freeze({
   hongos: FACTIONS[21],
   enanos: FACTIONS[22],
   centauros: FACTIONS[23],
+  minotauros: FACTIONS[24],
 }) satisfies Readonly<Record<FactionId, FactionDefinition>>;
 
 export const PLAYABLE_FACTIONS = FACTIONS.filter((faction) => faction.unlocked);

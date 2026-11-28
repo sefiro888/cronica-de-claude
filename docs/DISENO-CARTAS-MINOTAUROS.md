@@ -1,6 +1,6 @@
 # Reyes Minotauro: diseño propuesto
 
-**No implementado ni probado.** `G+L`: esencias genéricas y del Laberinto. A/V: ataque/vida; ALC: alcance; MOV: movimiento; RES: resistencia. Las frases son sabor.
+**Prototipo jugable parcial.** Hay once diseños registrados, Dhorak y una baraja de 50 cartas. Carga, Arena de los Reyes, Desafío de Honor y el poder de Dhorak tienen reglas conectadas al motor y pruebas con cartas reales. El escenario automático usa provisionalmente la Acrópolis de Olimpo. Las demás cartas del dossier siguen siendo propuestas; faltan escenario propio, revisión de IA y equilibrio. `G+L`: esencias genéricas y del Laberinto. A/V: ataque/vida; ALC: alcance; MOV: movimiento; RES: resistencia. Las frases son sabor.
 
 Avance parcial: el motor registra una Carga tras un movimiento propio recto de al menos dos casillas con recorrido despejado y admite el marcador experimental `minotaur-charge-attack`. El bono solo se aplica al primer ataque posterior. Hay marcadores para la primera Carga potenciada por la arena, la pasiva propuesta de Dhorak y el daño adicional del hechizo condicionado a haber cargado, incluso después del ataque. Las pruebas usan cartas sintéticas y comprueban empujes, trayectos cortos y obstáculos; faltan las cartas reales, las demás habilidades, indicadores e IA. La facción todavía no está jugable.
 

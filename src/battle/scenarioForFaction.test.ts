@@ -15,7 +15,7 @@ describe('escenario según la facción', () => {
 
   it('«auto» le da a cada facción un escenario, y a Furia y Duna el suyo', () => {
     const maps = FACTION_IDS.map((faction) => resolveScenario('auto', faction))
-    expect(new Set(maps).size).toBe(FACTION_IDS.length - 5) // Cinco prototipos comparten un escenario existente.
+    expect(new Set(maps).size).toBe(FACTION_IDS.length - 6) // Seis prototipos comparten un escenario existente.
     expect(resolveScenario('auto', 'orcos')).toBe('caldera')
     expect(resolveScenario('auto', 'fury')).toBe('caldera')
     expect(resolveScenario('auto', 'duna')).toBe('duna')

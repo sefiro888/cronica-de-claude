@@ -1,5 +1,9 @@
 # Dirección artística — Crónicas del Nexo
 
+## Reyes Minotauro · prototipo
+
+Piedra rojiza, bronce gastado y astas forman una silueta propia de arena y laberinto. El marco conceptual se adapta con la misma ventana amplia que las otras facciones nuevas: el arte ocupa el centro de la carta y el borde exterior no reduce a los personajes. Se conservan las variantes originales en `docs/arte-conceptual/seis-facciones/minotauros/`; las imágenes elegidas para el mazo de prueba están en `public/assets/cards/art/`.
+
 ## Proporción de los marcos nuevos — decisión del propietario
 
 Aplicar a todas las facciones en preparación y a las futuras: la ilustración debe ocupar una proporción comparable a los marcos actuales del juego, conservando el tamaño exterior de la carta. La identidad se expresa mediante materiales, símbolos y adornos compactos, no mediante cabeceras gigantes, bordes gruesos ni espacio exterior sobrante.

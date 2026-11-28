@@ -33,6 +33,7 @@ const HOME: Readonly<Record<FactionId, Exclude<ScenarioId, 'auto'>>> = {
   hongos: 'grove',
   enanos: 'foundry',
   centauros: 'bestiary-ravine',
+  minotauros: 'acropolis-olimpo',
   orcos: 'caldera',
   kalevala: 'lago-kalevala',
 }

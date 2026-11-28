@@ -18,6 +18,7 @@ const FORMS: Readonly<Record<FactionId, readonly [number, number, number, number
   hongos: [8, 0.7, 1, 0],
   enanos: [4, 0, 0, 1],
   centauros: [6, 0.5, 1, 0],
+  minotauros: [4, 0.2, 0, 1],
   orcos: [5, 1, 0, 1],
   goblins: [5, 1, 0, 1], tercios: [4, 0, 0, 0], kalevala: [8, 1, 1, 0],
 }

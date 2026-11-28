@@ -15,6 +15,7 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
   hongos: { power: ['La red despierta.', 'Creced juntos.'], hurt: ['Una raíz herida llama a las demás.', 'Aún quedan hilos de luz.'], win: ['La luz encontró otro camino.', 'Ninguna raíz luchó sola.'] },
   enanos: { power: ['Cerrad las puertas.', 'La montaña nos sostiene.'], hurt: ['La piedra todavía aguanta.', 'Una grieta se puede reparar.'], win: ['Quedamos en pie.', 'Las puertas siguen siendo nuestras.'] },
   centauros: { power: ['Que despierte la llanura.', 'Galopad antes del alba.'], hurt: ['Seguimos en marcha.', 'Aún queda cielo por cruzar.'], win: ['El horizonte es nuestro.', 'Ninguna muralla alcanzó nuestro paso.'] },
+  minotauros: { power: ['La arena exige valor.', 'Abrid el corredor.'], hurt: ['La piedra recuerda este golpe.', 'Todavía sostengo la puerta.'], win: ['La arena ha elegido.', 'Nuestras astas abren el camino.'] },
   corsarios: { power: ['Que la bruma borre nuestro rumbo.', 'Apagad los faroles; seguimos adelante.'], hurt: ['El mar aún no nos reclama.', 'Mantened la quilla a flote.'], win: ['Nadie vio llegar nuestro barco.', 'Otro puerto conoce nuestro nombre.'] },
   orcos: { power: ['¡Otra vez!', '¡Que no pare la carga!'], hurt: ['¡Aguantad!', '¡La Horda resiste!'], win: ['La Horda sigue en pie.', '¡Alzad los trofeos!'] },
   fury: {

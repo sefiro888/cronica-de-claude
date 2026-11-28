@@ -25,6 +25,7 @@ export const FACTION_TIMBRES: Readonly<Record<FactionId, { transpose: number; ta
   hongos: { transpose: 5, tail: 1.5, harmonic: 587, wave: 'sine' },
   enanos: { transpose: -4, tail: .95, harmonic: 185, wave: 'triangle' },
   centauros: { transpose: 2, tail: 1.0, harmonic: 440, wave: 'triangle' },
+  minotauros: { transpose: -3, tail: 1.2, harmonic: 250, wave: 'sawtooth' },
   orcos: { transpose: -3, tail: 1.1, harmonic: 110, wave: 'sawtooth' },
   kalevala: { transpose: 8, tail: 1.7, harmonic: 784, wave: 'sine' },
 }

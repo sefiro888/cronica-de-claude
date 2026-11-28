@@ -6,6 +6,7 @@ export const NEXUS_FORMS = {
   hongos: { name: 'Corazón del Micelio', tint: '#a7e9e1', metal: '#493765', outline: '0,1 .28,.68 .76,.82 .92,.44 .6,.05 .85,-.4 .48,-.62 .25,-1 -.25,-1 -.48,-.62 -.85,-.4 -.6,.05 -.92,.44 -.76,.82 -.28,.68' },
   enanos: { name: 'Portal de las Profundidades', tint: '#efb46d', metal: '#4e3730', hole: .31, outline: '-1,-.9 -1,.5 -.72,.5 -.72,.8 -.3,.8 0,1 .3,.8 .72,.8 .72,.5 1,.5 1,-.9 .55,-.9 .55,-.58 -.55,-.58 -.55,-.9' },
   centauros: { name: 'Estandarte del Horizonte', tint: '#e7c885', metal: '#5b4639', outline: '-.75,-1 -.7,.8 -.4,.72 -.1,1 .2,.72 .75,.8 .67,.15 .9,-.25 .3,-.28 .45,-.8 -.3,-.8 -.9,-.25 -.67,.15' },
+  minotauros: { name: 'Corona de la Arena', tint: '#e5ad69', metal: '#623d30', outline: '-1,.84 -.64,.5 -.87,.25 -.52,-.1 -.28,.27 0,1 .28,.27 .52,-.1 .87,.25 .64,.5 1,.84 .75,-.7 .2,-1 -.2,-1 -.75,-.7' },
   corsarios: { name: 'Farol de la Quilla', tint: '#85e6bd', metal: '#174a48', outline: '0,.9 .3,.5 -1,-.8 -.85,.2 -.52,-.2 -.55,.8 0,.45 .5,.8 .55,-.2 .85,.2 1,-.8 .45,-1 -.45,-1' },
   orcos: { name: 'Hoguera de la Horda', tint: '#e2703a', metal: '#512c25', outline: '-1,-.8 -.85,.2 -.52,-.2 -.55,.8 0,.45 .5,.8 .55,-.2 .85,.2 1,-.8 .45,-1 -.45,-1' },
   fury: { name: 'Corazón de la Caldera', tint: '#ff702c', metal: '#61342e', outline: '-1,-.7 -.8,.1 -.5,-.05 -.53,.72 -.12,.35 .17,1 .32,.28 .73,.61 .68,.03 1,-.42 .63,-.86 -.58,-.91' },
