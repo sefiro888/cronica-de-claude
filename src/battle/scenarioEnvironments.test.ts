@@ -8,10 +8,10 @@ import { MOOD_LIGHT } from '../store/scenarioMood'
 
 describe('atlas y materiales propios de cada territorio', () => {
   it('cada facción conserva un escenario, un suelo y un panorama distintos y disponibles', () => {
-    expect(SCENARIO_ATLAS).toHaveLength(FACTION_IDS.length - 1)
-    expect(new Set(SCENARIO_ATLAS.map((entry) => entry.floor)).size).toBe(FACTION_IDS.length - 1)
-    expect(new Set(SCENARIO_ATLAS.map((entry) => entry.panorama)).size).toBe(FACTION_IDS.length - 1)
-    for (const faction of FACTION_IDS.filter((id) => id !== 'orcos')) {
+    expect(SCENARIO_ATLAS).toHaveLength(FACTION_IDS.length - 2)
+    expect(new Set(SCENARIO_ATLAS.map((entry) => entry.floor)).size).toBe(FACTION_IDS.length - 2)
+    expect(new Set(SCENARIO_ATLAS.map((entry) => entry.panorama)).size).toBe(FACTION_IDS.length - 2)
+    for (const faction of FACTION_IDS.filter((id) => id !== 'orcos' && id !== 'corsarios')) {
       const scene = SCENARIO_ENVIRONMENTS[resolveScenario('auto', faction)]
       expect(scene.faction).toBe(faction)
       expect(existsSync(resolve('public', scene.floor.slice(1)))).toBe(true)

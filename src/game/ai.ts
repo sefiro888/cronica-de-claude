@@ -619,7 +619,11 @@ const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefi
     const action: GameAction = { type: 'resolve-choice', playerId: me, decisionId: decision.id, ...option };
     const result = applyAction(state, action);
     if (!result.ok) continue;
-    const value = score(result.state);
+    const mistValue = decision.kind === 'mist' ? result.state.board.reduce((sum, piece) => {
+      if (CARD_BY_ID[piece.cardId]?.type !== 'unit' || !result.state.mist?.some((marker) => marker.position.x === piece.position.x && marker.position.y === piece.position.y)) return sum;
+      return sum + (piece.owner === me ? .5 : -.5);
+    }, 0) : 0;
+    const value = score(result.state) + mistValue;
     if (!best || value > best.value) best = { action, value };
   }
   return best?.action ?? skip;

@@ -39,6 +39,13 @@ const FIMBUL_FRAME: CardFrame = {
 } as const
 
 const FRAMES: Partial<Record<FactionId, CardFrame>> = {
+  corsarios: {
+    id: 'corsarios', asset: '/assets/cards/frames/corsarios-prueba.webp',
+    art: { x: .10, y: .195, width: .79, height: .345 },
+    window: [[9, 0], [89, 0], [100, 12], [100, 82], [89, 100], [9, 100], [0, 84], [0, 12]],
+    title: [50, 15.3, 61], cost: [50, 6.8], ribbon: [50, 56.5, 60],
+    rules: [15, 62, 69, 18], attack: [13, 88.5], health: [87, 88.5], titleInk: '#281f16', ribbonInk: '#281f16',
+  },
   orcos: {
     id: 'orcos', asset: '/assets/cards/frames/horda-propuesta-v3.webp',
     art: { x: 0.09, y: 0.23, width: 0.82, height: 0.30 },

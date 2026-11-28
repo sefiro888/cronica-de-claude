@@ -7,7 +7,7 @@ import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structur
 import { isChallenge, isFurious } from './fimbul';
 import { attackSinksDefender, gainRuno, returnSunkenUnits, runoAttackBonus, runoFromSpell, sinkUnit } from './kalevala';
 import { consumeAdjacentSpoils, consumeSpoilsOnArrival, hordeContinuousAttackBonus, hordeDrummerImpulse, hordeThresholdCount, registerHordeUnitDeath, spendTrophies } from './horda';
-import { applyEntryMist, expireMistAtTurnStart, mistRangedReduction } from './newFactionMechanics';
+import { applyEntryMist, createMist, expireMistAtTurnStart, mistRangedReduction } from './newFactionMechanics';
 import { grantPredation, herdHealthBonus, packAttackBonus } from './colosos';
 import { myceliumNetwork } from './mycelium';
 import { createGate, extraGateSource, hasGateSpace } from './gates';
@@ -418,6 +418,15 @@ export interface DecisionOption {
 }
 
 export const decisionOptions = (state: MatchState, decision: BoardDecision): readonly DecisionOption[] => {
+  if (decision.kind === 'mist') {
+    const options: DecisionOption[] = [];
+    for (let y = 0; y < BOARD_SIZE; y += 1) for (let x = 0; x < BOARD_SIZE; x += 1) {
+      const to = { x, y };
+      if (!isBlocked(state, to) && !decision.chosenIds.includes(`${x},${y}`)) options.push({ to });
+    }
+    return options;
+  }
+
   if (decision.kind === 'mycelium') {
     const source = state.board.find((piece) => piece.instanceId === decision.networkSourceId && piece.owner === decision.owner);
     if (!source) return [];
@@ -1232,6 +1241,10 @@ const resolveSpell = (
       next = withPlayer(next, caster, { ...player, hordeWarCryTurn: next.turn, hordeWarCryBonus: previous + amount });
     } else if (effect.kind === 'passive' && effect.id === 'horde-double-trophies-this-turn') {
       next = withPlayer(next, caster, { ...next.players[caster], hordeDoubleTrophiesTurn: next.turn });
+    } else if (effect.kind === 'passive' && effect.id === 'corsair-choose-mist') {
+      next = queueDecision(next, caster, card.id, { kind: 'mist', remaining: effect.value ?? 2, optional: true });
+    } else if (effect.kind === 'passive' && effect.id === 'corsair-heal-if-looted') {
+      if (next.players[caster].corsairLootActivatedTurn === next.turn) next = healNexus(next, caster, effect.value ?? 2);
     } else if (effect.kind === 'passive' && (effect.id === 'dwarf-spell-gate' || effect.id === 'dwarf-spell-gates-optional')) {
       next = queueDecision(next, caster, card.id, { kind: 'gate', remaining: effect.value ?? 1, optional: effect.id === 'dwarf-spell-gates-optional' });
     } else if (effect.kind === 'grant-formation' && targetPiece) {
@@ -1632,6 +1645,8 @@ const resolveSpell = (
         next = damagePiece(next, weakest.instanceId, effect.amount, caster, card.vfx.impactEffect, undefined, card);
         damageDealt += Math.min(effect.amount, before);
       }
+    } else if (effect.kind === 'passive' && effect.id === 'corsair-entry-mist') {
+      next = queueDecision(next, caster, card.id, { kind: 'mist', remaining: effect.value ?? 2, optional: true });
     } else if (effect.kind === 'passive' && effect.id === 'entry-damage-strongest') {
       // Poder de Vaelith (Bestiario): mismo id que el disparador de entrada
       // de unidad, cableado también al contexto de hechizo/poder de comandante.
@@ -1840,6 +1855,8 @@ const resolveEntryEffects = (
         type: 'spell', actorId: piece.owner, targetId: piece.instanceId,
         amount: effect.amount, effectId: 'scry-top-cards', durationMs: 300,
       });
+    } else if (effect.kind === 'passive' && effect.id === 'corsair-entry-mist') {
+      next = queueDecision(next, piece.owner, card.id, { kind: 'mist', remaining: effect.value ?? 2, optional: true });
     } else if (effect.kind === 'passive' && effect.id === 'entry-damage-strongest') {
       const victim = next.board
         .filter((candidate) => candidate.owner !== piece.owner && pieceDefinition(candidate)?.type === 'unit')
@@ -3926,7 +3943,9 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
     for (const effect of effects) {
       if (effect.kind !== 'passive') continue;
       const value = effect.value ?? 1;
-      if (effect.id === 'start-sampo') {
+      if (effect.id === 'corsair-start-mist') {
+        next = queueDecision(next, owner, source.cardId, { kind: 'mist', remaining: value, optional: true });
+      } else if (effect.id === 'start-sampo') {
         const id = `sampo-mana-${next.nextId}`;
         next = { ...next, nextId: next.nextId + 1 };
         next = withPlayer(next, owner, { ...next.players[owner], resources: [...next.players[owner].resources, { instanceId: id, cardId: 'fuente-kalevala', faction: 'kalevala', exhausted: false, temporary: true }] });
@@ -4198,7 +4217,9 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     if (updated.remaining > 0 && decisionOptions(state, updated).length) return success({ ...state, pendingDecisions: [updated, ...rest] });
     return success(sinkChosenUnits(next, updated));
   }
-  if (decision.kind === 'gate' && action.to) {
+  if (decision.kind === 'mist' && action.to) {
+    next = { ...next, mist: createMist(next.mist ?? [], action.to, decision.owner) };
+  } else if (decision.kind === 'gate' && action.to) {
     const created = createGate(next, decision.owner, action.to);
     if (!created) return fail(state, 'target-required', 'Esa casilla ya no admite una puerta.');
     next = created;
@@ -4230,7 +4251,7 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
   }
   next = stabilizeFormation(next);
   if (decision.remaining > 1) {
-    const updated: BoardDecision = { ...decision, remaining: decision.remaining - 1, chosenIds: [...decision.chosenIds, ...(piece ? [piece.instanceId] : [])], anchor: decision.anchor ?? piece?.position };
+    const updated: BoardDecision = { ...decision, remaining: decision.remaining - 1, chosenIds: [...decision.chosenIds, ...(piece ? [piece.instanceId] : []), ...(decision.kind === 'mist' && action.to ? [`${action.to.x},${action.to.y}`] : [])], anchor: decision.anchor ?? piece?.position };
     if (decisionOptions(next, updated).length) next = { ...next, pendingDecisions: [updated, ...rest] };
   }
   return success(next);

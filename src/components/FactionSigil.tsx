@@ -21,6 +21,7 @@ export const FACTION_LABELS: Readonly<Record<FactionId, string>> = {
   plaga: 'Plaga',
   marea: 'Marea',
   forja: 'Forja',
+  corsarios: 'Corsarios de la Niebla',
   orcos: 'Horda de Ceniza',
   goblins: 'Goblins', tercios: 'Tercios', kalevala: 'Kalevala',
 };

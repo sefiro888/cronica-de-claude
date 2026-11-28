@@ -14,6 +14,7 @@ interface Signature {
 // Trazos originales en una cuadrícula común. Cada mundo tiene su propio
 // relieve, recorrido y cadencia, además de los colores del marco.
 const SIGNATURES = {
+  corsarios: { name: 'Huellas de ceniza', ink: '#c34a32', light: '#ffcf8c', rhythm: 'strike', motif: 'M12 50 24 15 35 50 48 15 60 50 M15 42 H57', trail: 'M4 45 35 36 60 42 90 24 120 34 150 19 196 26' },
   orcos: { name: 'Huellas de ceniza', ink: '#c34a32', light: '#ffcf8c', rhythm: 'strike', motif: 'M12 50 24 15 35 50 48 15 60 50 M15 42 H57', trail: 'M4 45 35 36 60 42 90 24 120 34 150 19 196 26' },
   fury: {
     name: 'Escoria ardiente', ink: '#fa6129', light: '#ffe299', rhythm: 'surge',

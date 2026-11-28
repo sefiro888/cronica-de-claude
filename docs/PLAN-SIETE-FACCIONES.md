@@ -2,7 +2,7 @@
 
 ## Actualización: primer mazo de Orcos para pruebas
 
-Ya existe una versión local seleccionable, `La Horda de Ceniza · prueba`, con Ghorak, su fuente y 22 cartas distintas adicionales registradas. El mazo suma 50 cartas y usa el marco elegido. La selección inicial no incluye las nueve cartas del dosier que aún necesitan implementar su efecto. El escenario automático usa Caldera provisionalmente y la IA y el aspecto deben revisarse jugando; no es la facción terminada. Las otras seis facciones siguen sin mazos registrados. La partida local se abre desde Jugar, eligiendo el mazo de Ghorak.
+Ya existe una versión local seleccionable, `La Horda de Ceniza · prueba`, con Ghorak, su fuente y 22 cartas distintas adicionales registradas. El mazo suma 50 cartas y usa el marco elegido. La selección inicial no incluye las nueve cartas del dosier que aún necesitan implementar su efecto. El escenario automático usa Caldera provisionalmente y la IA y el aspecto deben revisarse jugando; no es la facción terminada. Corsarios tiene también una selección inicial local de nueve diseños y un mazo de 50; su pasiva de comandante y escenario propio están pendientes. Las otras cinco facciones siguen sin mazos registrados. La partida local se abre desde Jugar, eligiendo el mazo de Ghorak.
 
 Objetivo: poder seleccionar y disputar partidas completas con Orcos, Corsarios, Hongos, Enanos, Centauros, Minotauros y Colosos. El propietario valorará el equilibrio jugando; comprobar previamente que los textos coinciden con las reglas y que no hay errores que impidan jugar.
 

@@ -29,6 +29,7 @@ const showcase: Record<string, readonly string[]> = {
   goblins: ['maquina-andante', 'el-gran-petardo', 'ingeniera-jefa'],
   tercios: ['piquero-de-flandes', 'el-gran-capitan', 'mosquetero-veterano'],
   kalevala: ['aguila-de-pohjola', 'ilmarinen-el-herrero', 'louhi-senora-de-pohjola'],
+  corsarios: ['corsarios-capitan-de-la-quilla-negra', 'corsarios-abordador-del-velo', 'corsarios-navio-de-la-quilla-negra'],
   orcos: ['portador-de-cascos', 'berserker-de-la-pira', 'rinoceronte-de-guerra'],
 }
 
@@ -52,6 +53,7 @@ const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   goblins: 'Tienta a la suerte con Chispa y convierte cada baja en una explosión. Bromuro te deja elegir entre dos resultados.',
   tercios: 'Mantén unidas tus filas: Formación refuerza tus tropas y Descarga permite disparar a través de tus aliados.',
   kalevala: 'Acumula Runo con tus hechizos para fortalecer al ejército. El Canto hunde al enemigo y retrasa su regreso.',
+  corsarios: 'Versión de prueba: protege tus tropas con Niebla y activa Saqueo al destruir unidades rivales.',
   orcos: 'Versión de prueba: acumula Trofeos por las bajas y devora Despojos para fortalecer a tus Orcos.',
 }
 

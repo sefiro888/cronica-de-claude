@@ -15,7 +15,7 @@ describe('escenario según la facción', () => {
 
   it('«auto» le da a cada facción un escenario, y a Furia y Duna el suyo', () => {
     const maps = FACTION_IDS.map((faction) => resolveScenario('auto', faction))
-    expect(new Set(maps).size).toBe(FACTION_IDS.length - 1) // Orcos usa Caldera provisionalmente.
+    expect(new Set(maps).size).toBe(FACTION_IDS.length - 2) // Orcos usa Caldera provisionalmente.
     expect(resolveScenario('auto', 'orcos')).toBe('caldera')
     expect(resolveScenario('auto', 'fury')).toBe('caldera')
     expect(resolveScenario('auto', 'duna')).toBe('duna')

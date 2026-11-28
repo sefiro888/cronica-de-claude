@@ -1,12 +1,14 @@
 # Corsarios de la Niebla: diseño de cartas
 
-**Estado: diseño propuesto, no implementado ni probado en partida.** Los valores pueden cambiar tras las partidas del propietario. La ilustración existente de cada nombre debe revisarse antes de incorporarla. No borrar alternativas.
+**Estado: primera selección de nueve cartas registrada para pruebas locales; faltan el resto del dosier y el escenario propio.** Los valores pueden cambiar tras las partidas del propietario. La ilustración existente de cada nombre debe revisarse antes de incorporarla. No borrar alternativas.
 
 Avance técnico parcial: el motor dispone de los marcadores experimentales `corsair-loot-draw`, `corsair-loot-shield` y `corsair-loot-nexus`: cada copia con una de estas habilidades puede robar, ganar escudo 1 o infligir 1 de daño al Nexo enemigo una vez por turno propio al destruir una unidad enemiga mediante daño atribuible. Las pruebas usan cartas sintéticas y comprueban bajas repetidas, silencio, contraataque en turno rival y activaciones simultáneas; el Capitán, el Guardián, el Navío y el resto del mazo todavía no están registrados. Quedan por implementar las otras variantes de Saqueo, sus elecciones y el comportamiento completo de todas las cartas.
 
 La variante de Saqueo que escruta sigue pendiente: el Escrutinio actual se abre desde un evento visual después de resolver la acción. Si otro efecto simultáneo roba antes de abrirlo, puede presentar una carta distinta de la que correspondía al dispararse. Hay que definir el orden y preservar la elección real antes de activar esa variante.
 
 El marcador experimental `corsair-mist-attack` aplica el bono al calcular un ataque iniciado en Niebla, sin modificar permanentemente la ficha. Una prueba con carta sintética contrasta previsión y combate y comprueba que el silencio elimina el bono. El Abordador todavía no está registrado.
+
+Avance de elecciones: el motor y el panel táctico permiten elegir varias casillas distintas de Niebla y renunciar a las restantes. Hay pruebas sintéticas de resolución y de renuncia. Se han preparado también el marcador de curación tras Saqueo y una valoración básica de protección para la IA. Las cartas y el mazo de Corsarios aún no están registrados; este avance no equivale a una facción jugable.
 
 ## Reglas comunes propuestas
 
@@ -71,3 +73,7 @@ Las columnas de unidad son coste, ataque/vida, alcance y movimiento. Las frases 
 **Marek, el Sin Puerto** · Nexo 35. Pasiva: la primera vez cada turno que una de tus unidades entra en Niebla, gana +1 Ataque hasta el final del turno. **Poder único — Marea de velos:** coste 2G+1B; crea Niebla en hasta tres casillas y roba 1 carta. Sabor: «El hogar es la cubierta que elegimos defender».
 
 Pendiente: definir en el motor las decisiones de casilla, la caducidad de Niebla por creador, la interacción con ataques simultáneos, los eventos de Saqueo y la elección de la IA; implementar y probar cada texto antes de activar estas cartas.
+
+## Selección inicial para probar
+
+El mazo `Corsarios de la Niebla · prueba` contiene 50 cartas: 20 fuentes de Bruma y 30 cartas de ocho diseños. Están registrados Vigía, Abordador, Espadachín, Guardián, Capitán, Manto, Tesoro y Navío, además de la fuente. Marek tiene activo el poder de elegir tres casillas de Niebla y robar; su pasiva de entrada en Niebla está expresamente desactivada en esta primera prueba. El Capitán permite elegir cualquier casilla no bloqueada, en lugar de exigir casilla vacía: variación provisional que figura en su texto. El escenario automático usa la costa de Marea provisionalmente. El marco y las ilustraciones se copiaron sin borrar los originales. No equivale al dosier completo.

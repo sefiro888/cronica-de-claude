@@ -165,6 +165,7 @@ export const FACTIONS = [
   { id: 'tercios', name: 'Tercios', description: 'El cuadro de picas: sostiene la formación y dispara por encima de tus aliados.', color: '#56392e', accentColor: '#d9b775', icon: 'pike', unlocked: true, themes: ['formación', 'descarga', 'asedio'] },
   { id: 'kalevala', name: 'Kalevala', description: 'Los Cantores de Pohjola: acumula Runo y hunde al rival con Canto.', color: '#685438', accentColor: '#dfa448', icon: 'rune', unlocked: true, themes: ['runo', 'canto', 'ámbar'] },
   { id: 'orcos', name: 'Horda de Ceniza', description: 'Una horda que acumula Trofeos y aprovecha los Despojos de cada batalla.', color: '#512c25', accentColor: '#e2703a', icon: 'axe', unlocked: true, themes: ['trofeos', 'despojos', 'horda'] },
+  { id: 'corsarios', name: 'Corsarios de la Niebla', description: 'Niebla y Saqueo en un mazo de prueba.', color: '#174a48', accentColor: '#85e6bd', icon: 'wave', unlocked: true, themes: ['niebla', 'saqueo', 'piratas'] },
 ] as const satisfies readonly FactionDefinition[];
 
 export const FACTION_BY_ID = Object.freeze({
@@ -188,6 +189,7 @@ export const FACTION_BY_ID = Object.freeze({
   tercios: FACTIONS[17],
   kalevala: FACTIONS[18],
   orcos: FACTIONS[19],
+  corsarios: FACTIONS[20],
 }) satisfies Readonly<Record<FactionId, FactionDefinition>>;
 
 export const PLAYABLE_FACTIONS = FACTIONS.filter((faction) => faction.unlocked);

@@ -545,6 +545,13 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'fury-impact' },
     power: { name: 'Otra vez', description: 'Quema 5 Trofeos: tus unidades que han atacado este turno pueden atacar otra vez.', cost: { generic: 2, colored: { orcos: 1 } }, effects: [{ kind: 'passive', id: 'horde-spend-refresh-attacks', value: 5 }], effectId: 'fury-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'marek-el-sin-puerto', name: 'Marek', title: 'El Sin Puerto · prueba', faction: 'corsarios', nexusHealth: 35,
+    rules: 'Versión de prueba: su pasiva de entrada en Niebla todavía no está activa.', flavor: 'El hogar es la cubierta que elegimos defender.',
+    art: { webp: '/assets/cards/art/marek-el-sin-puerto.webp', fallback: '/assets/cards/art/marek-el-sin-puerto.svg', alt: 'Marek ante el puerto oculto' },
+    vfx: { impactEffect: 'water-impact' },
+    power: { name: 'Marea de velos', description: 'Crea Niebla en hasta tres casillas y roba una carta.', cost: { generic: 2, colored: { corsarios: 1 } }, effects: [{ kind: 'passive', id: 'corsair-choose-mist', value: 3 }, { kind: 'draw', amount: 1 }], effectId: 'marea-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1204,11 +1211,18 @@ const orcosDeck = DeckDefinitionSchema.parse({
   ],
 }) as DeckDefinition;
 
+const corsariosDeck = DeckDefinitionSchema.parse({
+  id: 'corsarios-niebla-prueba', name: 'Corsarios de la Niebla · prueba', faction: 'corsarios', commanderId: 'marek-el-sin-puerto',
+  cards: [{ cardId: 'corsarios-fuente-de-bruma', count: 20 },
+    ...['vigia-de-la-niebla', 'abordador-del-velo', 'espadachin-del-muelle', 'guardian-del-botin', 'capitan-de-la-quilla-negra', 'manto-de-niebla', 'tesoro-del-naufragio'].map((tail) => ({ cardId: `corsarios-${tail}`, count: 4 })),
+    { cardId: 'corsarios-navio-de-la-quilla-negra', count: 2 }],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
-  terciosDeck, kalevalaDeck, orcosDeck,
+  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(
