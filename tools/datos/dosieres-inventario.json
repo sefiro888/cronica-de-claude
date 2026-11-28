@@ -1,0 +1,782 @@
+{
+  "status": "draft-not-playable",
+  "audits": [
+    {
+      "faction": "orcos",
+      "cards_and_tokens": 31,
+      "errors": [],
+      "pending_decisions": [],
+      "entries": [
+        {
+          "id": "fuente-orcos",
+          "fields": {
+            "Nombre": "Esencia de Ceniza",
+            "Tipo": "Esencia — Fuente",
+            "Rareza": "Común",
+            "Coste": "0",
+            "Reglas": "Agota esta fuente: genera 1 de Esencia de Ceniza.",
+            "Sabor": "«Lo que queda de la hoguera se lleva puesto.»"
+          }
+        },
+        {
+          "id": "rufian-de-primera-linea",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Común",
+            "Coste": "1 ceniza",
+            "ATQ/VID": "2/1",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Cuando esta unidad es destruida, ganas 1 Trofeo adicional.",
+            "Sabor": "«Nadie recuerda su nombre. Todos recuerdan dónde cayó.»"
+          }
+        },
+        {
+          "id": "cachorro-de-la-horda",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ceniza",
+            "ATQ/VID": "1/3",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Cuando devora Despojos, gana +2/+2 en vez de +1/+1.",
+            "Sabor": "«Come de todo. Crece a ojos vista.»"
+          }
+        },
+        {
+          "id": "arquera-de-colmillo",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ceniza",
+            "ATQ/VID": "2/2",
+            "Alcance": "2",
+            "Movimiento": "2",
+            "Reglas": "Con 3 Trofeos: +1 de Ataque.",
+            "Sabor": "«Cada flecha lleva un diente. Dice que así vuelven.»"
+          }
+        },
+        {
+          "id": "jinete-de-hiena-gris",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ceniza",
+            "ATQ/VID": "3/2",
+            "Alcance": "1",
+            "Movimiento": "3",
+            "Reglas": "Impulso.",
+            "Sabor": "«La hiena llega antes. La hiena siempre llega antes.»"
+          }
+        },
+        {
+          "id": "tamborilero-de-guerra",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ceniza",
+            "ATQ/VID": "1/4",
+            "Alcance": "1",
+            "Movimiento": "1",
+            "Reglas": "Las unidades aliadas adyacentes tienen +1 de Ataque. Con 6 Trofeos: también tienen Impulso.",
+            "Sabor": "«El tambor no anima a nadie. Les dice cuándo.»"
+          }
+        },
+        {
+          "id": "comedor-de-despojos",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ceniza",
+            "ATQ/VID": "2/4",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Devora también los Despojos de las casillas adyacentes.",
+            "Sabor": "«Después de la batalla pasa él. Después de él no queda nada.»"
+          }
+        },
+        {
+          "id": "portador-de-cascos",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Infrecuente",
+            "Coste": "2 gen + 1 ceniza",
+            "ATQ/VID": "2/3",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "+1/+1 por cada umbral de Trofeos alcanzado (3, 6 y 10).",
+            "Sabor": "«Cada casco pesa. Cada casco es otro brazo.»"
+          }
+        },
+        {
+          "id": "chamana-de-la-ceniza",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 2 ceniza",
+            "ATQ/VID": "1/4",
+            "Alcance": "2",
+            "Movimiento": "1",
+            "Reglas": "Al comienzo de tu turno, puedes quemar unos Despojos de cualquier casilla: tu Nexo recupera 2 de Vida.",
+            "Sabor": "«Lee el humo. Siempre dice lo mismo: más.»"
+          }
+        },
+        {
+          "id": "bruto-de-hierro-viejo",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Infrecuente",
+            "Coste": "2 gen + 1 ceniza",
+            "ATQ/VID": "3/6",
+            "Alcance": "1",
+            "Movimiento": "1",
+            "Reglas": "Guardia.",
+            "Sabor": "«Su armadura es de tres guerras distintas. Ninguna de las tres la ganó otro.»"
+          }
+        },
+        {
+          "id": "rastreadora-de-sangre",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ceniza",
+            "ATQ/VID": "2/3",
+            "Alcance": "1",
+            "Movimiento": "3",
+            "Reglas": "Inflige 2 de daño adicional al atacar a una unidad que ya esté dañada.",
+            "Sabor": "«No persigue al más fuerte. Persigue al que cojea.»"
+          }
+        },
+        {
+          "id": "berserker-de-la-pira",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 1 ceniza",
+            "ATQ/VID": "3/3",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Golpe veloz. Con 6 Trofeos: también tiene Perforar.",
+            "Sabor": "«Salta a la pira antes de cada batalla. Sale de ella.»"
+          }
+        },
+        {
+          "id": "matriarca-del-hueso",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 1 ceniza",
+            "ATQ/VID": "2/5",
+            "Alcance": "2",
+            "Movimiento": "1",
+            "Reglas": "La primera vez en cada turno que una unidad enemiga es destruida, roba 1 carta.",
+            "Sabor": "«Ha enterrado a cuatro jefes. Ha elegido a cinco.»"
+          }
+        },
+        {
+          "id": "verdugo-de-la-horda",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 2 ceniza",
+            "ATQ/VID": "4/4",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Una vez por turno, cuando esta unidad destruye a otra al atacar, puede atacar de nuevo.",
+            "Sabor": "«No grita. Ya gritan los demás.»"
+          }
+        },
+        {
+          "id": "el-que-vuelve-de-la-pila",
+          "fields": {
+            "Tipo": "Unidad — Orco",
+            "Rareza": "Mítica",
+            "Coste": "2 gen + 2 ceniza",
+            "ATQ/VID": "5/5",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Con 10 Trofeos: si esta unidad está en tu cementerio, al comienzo de tu turno vuelve al juego en una casilla con Despojos (y los devora).",
+            "Sabor": "«Lo enterraron bajo la pila de cascos. La pila se movió.»"
+          }
+        },
+        {
+          "id": "rinoceronte-de-guerra",
+          "fields": {
+            "Tipo": "Unidad — Bestia",
+            "Rareza": "Mítica",
+            "Coste": "3 gen + 2 ceniza",
+            "ATQ/VID": "6/6",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Perforar. Cuesta 1 genérico menos por cada umbral de Trofeos alcanzado.",
+            "Sabor": "«Lo trajeron para derribar puertas. Ha decidido que todo es una puerta.»"
+          }
+        },
+        {
+          "id": "grito-de-guerra",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Grito",
+            "Rareza": "Común",
+            "Coste": "1 ceniza",
+            "Reglas": "Tus unidades tienen +1 de Ataque este turno. Con 6 Trofeos, +2.",
+            "Sabor": "«Primero el grito. El miedo llega solo.»"
+          }
+        },
+        {
+          "id": "golpe-al-caido",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Grito",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ceniza",
+            "Reglas": "Inflige 2 de daño a una unidad. Si ya estaba dañada, inflige 4.",
+            "Sabor": "«No es cobardía. Es contabilidad.»"
+          }
+        },
+        {
+          "id": "reparto-del-botin",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Ritual",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ceniza",
+            "Reglas": "Roba 1 carta por cada umbral de Trofeos alcanzado (3, 6 y 10). Mínimo 1.",
+            "Sabor": "«Cada uno coge lo que ganó. Ghorza lo apunta.»"
+          }
+        },
+        {
+          "id": "carne-para-la-horda",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Ritual",
+            "Rareza": "Infrecuente",
+            "Coste": "1 ceniza",
+            "Reglas": "Destruye una unidad aliada. Hasta dos unidades Orco aliadas ganan +2/+2 permanente.",
+            "Sabor": "«Dio un paso al frente. Nadie se lo pidió dos veces.»"
+          }
+        },
+        {
+          "id": "sangre-en-la-tierra",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Grito",
+            "Rareza": "Rara",
+            "Coste": "1 gen + 2 ceniza",
+            "Reglas": "Inflige 1 de daño a **todas** las unidades del tablero, tuyas y del rival.",
+            "Sabor": "«A la horda le da igual de quién sea. Cuenta igual.»"
+          }
+        },
+        {
+          "id": "banquete-tras-la-batalla",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Ritual",
+            "Rareza": "Rara",
+            "Coste": "1 gen + 1 ceniza",
+            "Reglas": "Quema todos los Despojos del tablero. Tu Nexo recupera 2 de Vida por cada uno.",
+            "Sabor": "«Se come en silencio. Luego se canta.»"
+          }
+        },
+        {
+          "id": "la-noche-de-las-hogueras",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Ritual",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 1 ceniza",
+            "Reglas": "Hasta el final del turno, cada unidad destruida te da 2 Trofeos en vez de 1.",
+            "Sabor": "«Esa noche se encienden todas. Esa noche nadie duerme.»"
+          }
+        },
+        {
+          "id": "la-ultima-carga",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Grito",
+            "Rareza": "Mítica",
+            "Coste": "2 gen + 2 ceniza",
+            "Reglas": "Quema todos tus Trofeos. Por cada 3 quemados, tus unidades tienen +1/+0 este turno. Todas tienen Perforar este turno.",
+            "Sabor": "«No se cuenta lo que se gasta. Se cuenta lo que se gana con ello.»"
+          }
+        },
+        {
+          "id": "tambor-de-la-horda",
+          "fields": {
+            "Tipo": "Estructura — Campamento",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ceniza",
+            "Resistencia": "4",
+            "Reglas": "Con 3 Trofeos: tus unidades Orco tienen +1 de Ataque. Con 6: también tienen Impulso.",
+            "Sabor": "«Cuando suena de noche, el valle entero se despierta. Los dos valles.»"
+          }
+        },
+        {
+          "id": "empalizada-de-huesos",
+          "fields": {
+            "Tipo": "Estructura — Campamento",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ceniza",
+            "Resistencia": "5",
+            "Reglas": "Guardia. Cada vez que una unidad es destruida en una casilla adyacente, gana +1 de Resistencia.",
+            "Sabor": "«Cada vez que cae alguien al pie, la levantan un palmo.»"
+          }
+        },
+        {
+          "id": "hoguera-del-campamento",
+          "fields": {
+            "Tipo": "Estructura — Campamento",
+            "Rareza": "Común",
+            "Coste": "1 ceniza",
+            "Resistencia": "3",
+            "Reglas": "Al comienzo de tu turno, una unidad aliada adyacente recupera 2 de Vida.",
+            "Sabor": "«Alrededor del fuego se cuenta la batalla. Cada vez es más larga.»"
+          }
+        },
+        {
+          "id": "pozo-de-despojos",
+          "fields": {
+            "Tipo": "Estructura — Campamento",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ceniza",
+            "Resistencia": "4",
+            "Reglas": "Cuando una unidad es destruida en cualquier parte del tablero, crea también Despojos en una casilla libre adyacente a esta estructura (una vez por turno).",
+            "Sabor": "«Todo lo que sobra acaba aquí. Nada sobra mucho tiempo.»"
+          }
+        },
+        {
+          "id": "estandarte-de-cascos",
+          "fields": {
+            "Tipo": "Estructura — Campamento",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ceniza",
+            "Resistencia": "3",
+            "Reglas": "Mientras esté en juego, cuentas con 2 Trofeos más para los umbrales.",
+            "Sabor": "«Se ve desde lejos. Para eso está.»"
+          }
+        },
+        {
+          "id": "arena-de-desafios",
+          "fields": {
+            "Tipo": "Estructura — Campamento",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 1 ceniza",
+            "Resistencia": "5",
+            "Reglas": "Tus unidades adyacentes tienen +1/+1 mientras atacan a unidades enemigas también adyacentes a esta estructura.",
+            "Sabor": "«Aquí se decide quién manda. Se decide a menudo.»"
+          }
+        },
+        {
+          "id": "el-gran-tumulo",
+          "fields": {
+            "Tipo": "Estructura — Monumento",
+            "Rareza": "Mítica",
+            "Coste": "2 gen + 2 ceniza",
+            "Resistencia": "7",
+            "Reglas": "Al final de tu turno, si tienes 10 Trofeos o más, inflige 2 de daño al Nexo rival.",
+            "Sabor": "«Allí están todos los que no volvieron. Y los cascos de los que los mataron.»"
+          }
+        }
+      ]
+    },
+    {
+      "faction": "colosos",
+      "cards_and_tokens": 33,
+      "errors": [],
+      "pending_decisions": [
+        "cria-de-cazador: el dosier no especifica Alcance",
+        "cria-de-herbivoro: el dosier no especifica Alcance"
+      ],
+      "entries": [
+        {
+          "id": "fuente-colosos",
+          "fields": {
+            "Nombre": "Esencia de Ámbar",
+            "Tipo": "Esencia — Fuente",
+            "Rareza": "Común",
+            "Coste": "0",
+            "Reglas": "Agota esta fuente: genera 1 de Esencia de Ámbar.",
+            "Sabor": "«El bosque llora resina. La resina lo recuerda todo.»"
+          }
+        },
+        {
+          "id": "pelecanimimo-de-las-hoyas",
+          "fields": {
+            "Tipo": "Unidad — Cazador",
+            "Rareza": "Común",
+            "Coste": "1 ámbar",
+            "ATQ/VID": "2/1",
+            "Alcance": "1",
+            "Movimiento": "3",
+            "Reglas": "Impulso. Manada.",
+            "Sabor": "«Más de doscientos dientes y ninguna prisa por usarlos. Hasta que la tiene.»",
+            "Inspiración": "*Pelecanimimus*, hallado en Las Hoyas (Cuenca)."
+          }
+        },
+        {
+          "id": "aragosaurio-joven",
+          "fields": {
+            "Tipo": "Unidad — Herbívoro",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ámbar",
+            "ATQ/VID": "1/4",
+            "Alcance": "1",
+            "Movimiento": "1",
+            "Reglas": "Rebaño.",
+            "Sabor": "«Ya es más grande que casi todo lo que quiere comérselo. Casi.»",
+            "Inspiración": "*Aragosaurus*, de Galve (Teruel)."
+          }
+        },
+        {
+          "id": "repenomamo-ladron-de-huevos",
+          "fields": {
+            "Tipo": "Unidad — Cazador · Mamífero",
+            "Rareza": "Común",
+            "Coste": "1 ámbar",
+            "ATQ/VID": "1/2",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Inflige el doble de daño a estructuras y a Crías.",
+            "Sabor": "«Lo encontraron con la cena todavía dentro: una cría de dinosaurio.»"
+          }
+        },
+        {
+          "id": "iberomesornis-de-cuenca",
+          "fields": {
+            "Tipo": "Unidad — Cazador · Ave",
+            "Rareza": "Común",
+            "Coste": "1 ámbar",
+            "ATQ/VID": "1/1",
+            "Alcance": "1",
+            "Movimiento": "3",
+            "Reglas": "Volador. Cuando entra, si controlas un Nido, roba 1 carta.",
+            "Sabor": "«Del tamaño de un gorrión. Ya volaba cuando los gigantes caminaban.»",
+            "Inspiración": "*Iberomesornis*, una de las aves más antiguas, de Las Hoyas (Cuenca)."
+          }
+        },
+        {
+          "id": "demandasaurio-de-la-sierra",
+          "fields": {
+            "Tipo": "Unidad — Herbívoro",
+            "Rareza": "Infrecuente",
+            "Coste": "2 gen + 1 ámbar",
+            "ATQ/VID": "2/5",
+            "Alcance": "1",
+            "Movimiento": "1",
+            "Reglas": "Guardia. Rebaño.",
+            "Sabor": "«En la Sierra de la Demanda, la tierra aún recuerda su peso.»",
+            "Inspiración": "*Demandasaurus*, de la Sierra de la Demanda (Burgos)."
+          }
+        },
+        {
+          "id": "proa-de-teruel",
+          "fields": {
+            "Tipo": "Unidad — Herbívoro",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ámbar",
+            "ATQ/VID": "2/4",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Rebaño. Cuando un Herbívoro aliado adyacente es atacado, esta unidad inflige 1 de daño al atacante.",
+            "Sabor": "«Le pusieron nombre de barco por la mandíbula. Embiste igual.»",
+            "Inspiración": "*Proa*, de Teruel, llamado así por su mandíbula en forma de proa."
+          }
+        },
+        {
+          "id": "raptor-emplumado",
+          "fields": {
+            "Tipo": "Unidad — Cazador",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ámbar",
+            "ATQ/VID": "3/2",
+            "Alcance": "1",
+            "Movimiento": "3",
+            "Reglas": "Golpe veloz. Manada.",
+            "Sabor": "«Si ves uno, los otros tres ya te han visto a ti.»"
+          }
+        },
+        {
+          "id": "lohuecosuco-de-la-orilla",
+          "fields": {
+            "Tipo": "Unidad — Cazador · Cocodrilo",
+            "Rareza": "Infrecuente",
+            "Coste": "2 gen + 1 ámbar",
+            "ATQ/VID": "3/4",
+            "Alcance": "1",
+            "Movimiento": "1",
+            "Reglas": "La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.",
+            "Sabor": "«Eso de la orilla no es un tronco.»",
+            "Inspiración": "*Lohuecosuchus*, del yacimiento de Lo Hueco (Cuenca)."
+          }
+        },
+        {
+          "id": "europejara-de-cresta",
+          "fields": {
+            "Tipo": "Unidad — Cazador · Pterosaurio",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ámbar",
+            "ATQ/VID": "2/2",
+            "Alcance": "1",
+            "Movimiento": "3",
+            "Reglas": "Volador. Después de atacar, puede moverse 1 casilla.",
+            "Sabor": "«Ni un solo diente. Le basta el pico.»",
+            "Inspiración": "*Europejara*, un pterosaurio de cresta alta hallado en Cuenca."
+          }
+        },
+        {
+          "id": "rana-del-diablo",
+          "fields": {
+            "Tipo": "Unidad — Cazador · Anfibio",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ámbar",
+            "ATQ/VID": "2/3",
+            "Alcance": "1",
+            "Movimiento": "1",
+            "Reglas": "Cuando destruye a una Cría o a una unidad de coste 1, recupera toda su Vida y gana +1/+1 permanente.",
+            "Sabor": "«Le cabe en la boca más de lo que debería.»",
+            "Inspiración": "*Beelzebufo*, la «rana del diablo», capaz de comerse crías de dinosaurio."
+          }
+        },
+        {
+          "id": "concavenator-el-jorobado",
+          "fields": {
+            "Tipo": "Unidad — Cazador",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 1 ámbar",
+            "ATQ/VID": "4/3",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Superdepredador. Manada.",
+            "Sabor": "«La joroba se ve venir desde lejos. Para entonces ya es tarde.»",
+            "Inspiración": "*Concavenator*, el «cazador jorobado de Cuenca», de Las Hoyas."
+          }
+        },
+        {
+          "id": "sanajeh-la-que-espera-en-el-nido",
+          "fields": {
+            "Tipo": "Unidad — Cazador · Serpiente",
+            "Rareza": "Rara",
+            "Coste": "1 gen + 1 ámbar",
+            "ATQ/VID": "2/3",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Al comienzo de tu turno, destruye las Crías enemigas adyacentes e inflige 2 de daño a una estructura enemiga adyacente.",
+            "Sabor": "«La encontraron enroscada en un nido. Llevaba sesenta y siete millones de años esperando.»",
+            "Inspiración": "*Sanajeh*, la serpiente fósil hallada dentro de un nido de saurópodo."
+          }
+        },
+        {
+          "id": "lohuecotitan-el-gigante-de-cuenca",
+          "fields": {
+            "Tipo": "Unidad — Herbívoro",
+            "Rareza": "Rara",
+            "Coste": "3 gen + 1 ámbar",
+            "ATQ/VID": "3/8",
+            "Alcance": "1",
+            "Movimiento": "1",
+            "Reglas": "Guardia. Rebaño. Las unidades aliadas adyacentes no pueden ser atacadas por unidades de coste 2 o menos.",
+            "Sabor": "«Le llamaron *pandafilandi*, por un gigante del Quijote. Se quedaron cortos.»",
+            "Inspiración": "*Lohuecotitan pandafilandi*, de Lo Hueco (Cuenca), con nombre tomado del gigante Pandafilando de la Fosca Vista."
+          }
+        },
+        {
+          "id": "el-tirano-de-las-marismas",
+          "fields": {
+            "Tipo": "Unidad — Cazador",
+            "Rareza": "Mítica",
+            "Coste": "3 gen + 2 ámbar",
+            "ATQ/VID": "6/6",
+            "Alcance": "1",
+            "Movimiento": "2",
+            "Reglas": "Superdepredador. Perforar.",
+            "Sabor": "«Las marismas callan cuando camina. Los que todavía pueden, se van.»"
+          }
+        },
+        {
+          "id": "hatzegopteryx-de-la-isla",
+          "fields": {
+            "Tipo": "Unidad — Cazador · Pterosaurio",
+            "Rareza": "Mítica",
+            "Coste": "3 gen + 1 ámbar",
+            "ATQ/VID": "5/4",
+            "Alcance": "1",
+            "Movimiento": "3",
+            "Reglas": "Volador. Superdepredador. Puede atacar a cualquier Cría o unidad de coste 2 o menos del tablero, sin importar la distancia.",
+            "Sabor": "«En su isla no había nada más grande. Caminaba. Volaba cuando le apetecía.»",
+            "Inspiración": "*Hatzegopteryx*, el superdepredador de la antigua isla de Hațeg (Rumanía)."
+          }
+        },
+        {
+          "id": "estampida-del-rebano",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Instinto",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ámbar",
+            "Reglas": "Cada Herbívoro aliado puede moverse hasta 2 casillas en línea recta. Inflige 2 de daño a cada unidad enemiga contra la que choque, y se detiene ahí.",
+            "Sabor": "«Nadie sabe quién empezó a correr. Todos saben hacia dónde.»"
+          }
+        },
+        {
+          "id": "bajo-los-helechos",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Instinto",
+            "Rareza": "Común",
+            "Coste": "1 ámbar",
+            "Reglas": "Una unidad aliada no puede ser atacada hasta tu próximo turno. Si es una Cría o un Mamífero, roba 1 carta.",
+            "Sabor": "«Los pequeños no ganan peleas. Las esquivan.»"
+          }
+        },
+        {
+          "id": "la-caza-en-manada",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Instinto",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ámbar",
+            "Reglas": "Elige una unidad enemiga. Cada Cazador aliado adyacente a ella le inflige daño igual a su Ataque.",
+            "Sabor": "«Uno distrae. Otro empuja. El tercero ya ha mordido.»"
+          }
+        },
+        {
+          "id": "puesta-de-primavera",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Ciclo",
+            "Rareza": "Infrecuente",
+            "Coste": "1 ámbar",
+            "Reglas": "Quita 1 huevo de cada uno de tus Nidos.",
+            "Sabor": "«Todos los años, en la misma ladera. Todos los años, alguno menos.»"
+          }
+        },
+        {
+          "id": "el-ambar-que-atrapa",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Ciclo",
+            "Rareza": "Rara",
+            "Coste": "1 gen + 2 ámbar",
+            "Reglas": "Una unidad enemiga queda atrapada en ámbar: durante 2 turnos no puede moverse, atacar ni ser atacada.",
+            "Sabor": "«El bosque no tiene prisa. Te espera.»"
+          }
+        },
+        {
+          "id": "el-mosasaurio-emerge",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Instinto",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 1 ámbar",
+            "Reglas": "Destruye una unidad enemiga que esté en una casilla del borde del tablero.",
+            "Sabor": "«La orilla era segura. Lo fue durante mucho tiempo.»"
+          }
+        },
+        {
+          "id": "la-ley-del-mas-grande",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Instinto",
+            "Rareza": "Rara",
+            "Coste": "1 gen + 1 ámbar",
+            "Reglas": "Un Superdepredador aliado destruye a una unidad aliada adyacente y gana +X/+X permanente, donde X es el coste de la unidad destruida (máximo +3).",
+            "Sabor": "«No hay rencor. Hay hambre.»"
+          }
+        },
+        {
+          "id": "la-larga-migracion",
+          "fields": {
+            "Tipo": "Hechizo inmediato — Ciclo",
+            "Rareza": "Mítica",
+            "Coste": "2 gen + 2 ámbar",
+            "Reglas": "Todas tus unidades pueden moverse hasta 2 casillas. Tus Herbívoros ganan +1/+1 hasta el final del turno y tu Nexo recupera 1 de Vida por cada Herbívoro aliado.",
+            "Sabor": "«Siguen el mismo camino que sus abuelas. No saben que ya no lleva a ninguna parte.»"
+          }
+        },
+        {
+          "id": "nido-de-raptores",
+          "fields": {
+            "Tipo": "Estructura — Nido",
+            "Rareza": "Común",
+            "Coste": "1 ámbar",
+            "Resistencia": "3",
+            "Reglas": "Eclosión 2: crea una Cría de Cazador.",
+            "Sabor": "«Nacen sabiendo morder.»"
+          }
+        },
+        {
+          "id": "nido-de-la-manada",
+          "fields": {
+            "Tipo": "Estructura — Nido",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ámbar",
+            "Resistencia": "4",
+            "Reglas": "Eclosión 3: crea una Cría de Herbívoro.",
+            "Sabor": "«Huevos del tamaño de una piedra. Y casi tan pacientes.»"
+          }
+        },
+        {
+          "id": "bosque-de-helechos",
+          "fields": {
+            "Tipo": "Estructura — Refugio",
+            "Rareza": "Común",
+            "Coste": "1 gen + 1 ámbar",
+            "Resistencia": "4",
+            "Reglas": "Las unidades aliadas adyacentes no pueden ser atacadas por unidades con Alcance 2 o más.",
+            "Sabor": "«Dentro no se ve más allá de un paso. Ni falta que hace.»"
+          }
+        },
+        {
+          "id": "cienaga-de-cicadas",
+          "fields": {
+            "Tipo": "Estructura — Refugio",
+            "Rareza": "Infrecuente",
+            "Coste": "1 gen + 1 ámbar",
+            "Resistencia": "4",
+            "Reglas": "Las unidades enemigas adyacentes tienen −1 de Movimiento (mínimo 1). Al comienzo de tu turno, un Herbívoro aliado adyacente recupera 2 de Vida.",
+            "Sabor": "«Para unos es comida. Para otros, barro hasta el pecho.»"
+          }
+        },
+        {
+          "id": "nidal-de-coll-de-nargo",
+          "fields": {
+            "Tipo": "Estructura — Nido",
+            "Rareza": "Infrecuente",
+            "Coste": "2 gen + 1 ámbar",
+            "Resistencia": "5",
+            "Reglas": "Tus Nidos tienen Eclosión −1 (mínimo 1).",
+            "Sabor": "«En aquella ladera todavía salen huevos de la tierra.»",
+            "Inspiración": "el yacimiento de Coll de Nargó (Lleida), uno de los mayores nidales de titanosaurio de Europa."
+          }
+        },
+        {
+          "id": "las-huellas-de-enciso",
+          "fields": {
+            "Tipo": "Estructura — Senda",
+            "Rareza": "Rara",
+            "Coste": "2 gen + 1 ámbar",
+            "Resistencia": "5",
+            "Reglas": "Tus unidades que empiezan su turno adyacentes a esta tienen +1 de Movimiento.",
+            "Sabor": "«Pasaron por aquí. Sus pasos se quedaron.»",
+            "Inspiración": "las icnitas de Enciso (La Rioja), miles de huellas de dinosaurio en la roca."
+          }
+        },
+        {
+          "id": "la-estrella-que-cae",
+          "fields": {
+            "Tipo": "Estructura — Presagio",
+            "Rareza": "Mítica",
+            "Coste": "2 gen + 2 ámbar",
+            "Resistencia": "6",
+            "Reglas": "Al entrar, empieza La Extinción con una cuenta atrás de 4 turnos. Si ya hay una cuenta atrás en marcha, la adelanta 1 turno. Si esta estructura es destruida antes de llegar a cero, la cuenta atrás se detiene.",
+            "Sabor": "«Todos miraron arriba. Fue la última vez que lo hicieron juntos.»"
+          }
+        },
+        {
+          "id": "cria-de-cazador",
+          "fields": {
+            "Tipo": "Ficha — Unidad — Cazador",
+            "ATQ/VID": "1/1",
+            "Movimiento": "2",
+            "Reglas": "Manada."
+          }
+        },
+        {
+          "id": "cria-de-herbivoro",
+          "fields": {
+            "Tipo": "Ficha — Unidad — Herbívoro",
+            "ATQ/VID": "0/3",
+            "Movimiento": "1",
+            "Reglas": "Rebaño."
+          }
+        }
+      ]
+    }
+  ]
+}

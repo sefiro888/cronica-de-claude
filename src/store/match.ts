@@ -79,6 +79,7 @@ const compactAction = (state: MatchState, action: GameAction): Pick<MatchLogEntr
     }
   }
   if (action.type === 'move') return { card: pieceCardId(state, action.pieceId), to: posKey(action.to) }
+  if (action.type === 'devour-ally') return { card: pieceCardId(state, action.attackerId), target: pieceCardId(state, action.targetId) ?? action.targetId }
   if (action.type === 'attack-piece') {
     return { card: pieceCardId(state, action.attackerId), target: pieceCardId(state, action.defenderId) ?? action.defenderId }
   }
@@ -218,6 +219,8 @@ const actionDescription = (state: MatchState, action: GameAction, events: readon
   }
   if (action.type === 'move') return `${pieceName(state, action.pieceId)} se reposiciona.`
   if (action.type === 'break-obstacle') return `${pieceName(state, action.attackerId)} derriba el obstáculo. Paso libre.`
+  if (action.type === 'toggle-gate') return 'Se cambia el estado de una puerta.'
+  if (action.type === 'devour-ally') return `${pieceName(state, action.attackerId)} se alimenta de ${pieceName(state, action.targetId)}.`
   if (action.type === 'attack-piece') {
     const dealt = damageDealt(events, action.defenderId)
     const base = `${pieceName(state, action.attackerId)} ataca a ${pieceName(state, action.defenderId)}`

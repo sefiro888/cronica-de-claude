@@ -1,5 +1,6 @@
 import { runoAttackBonus } from './kalevala';
 import { formationAttackBonus } from './tercios';
+import { hordeContinuousAttackBonus } from './horda';
 import type { BoardPiece, CardDefinition, MatchState } from './types';
 
 /**
@@ -18,7 +19,7 @@ import type { BoardPiece, CardDefinition, MatchState } from './types';
 /** Ataque efectivo de una pieza: el de su carta más los modificadores en curso. */
 export const effectiveAttack = (piece: BoardPiece, card: CardDefinition, state?: MatchState): number =>
   Math.max(0, (card.attack ?? 0) + piece.attackModifier +
-    (card.type === 'unit' && state ? runoAttackBonus(state.players[piece.owner].runo ?? 0) + formationAttackBonus(state, piece) : 0));
+    (card.type === 'unit' && state ? runoAttackBonus(state.players[piece.owner].runo ?? 0) + formationAttackBonus(state, piece) + hordeContinuousAttackBonus(state, piece) : 0));
 
 /** ¿Se cumple Desafío? El defensor iguala o supera el Ataque del atacante. */
 export const isChallenge = (
@@ -38,7 +39,7 @@ export const isChallenge = (
  */
 export const isFurious = (piece: BoardPiece, card: CardDefinition): boolean => {
   const max = (card.type === 'unit' ? card.health : card.resistance) ?? 0;
-  const bonus = (piece.permanentHealthBonus ?? piece.permanentAttackBonus ?? 0) + (piece.formationHealthApplied ?? 0) - (piece.permanentHealthPenalty ?? 0);
+  const bonus = (piece.permanentHealthBonus ?? piece.permanentAttackBonus ?? 0) + (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0) + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0) - (piece.permanentHealthPenalty ?? 0);
   if (max <= 0) return false;
   return piece.currentHealth * 2 <= max + bonus;
 };

@@ -42,7 +42,7 @@ describe('crónicas y guardianes aislados', () => {
       }
       introductions.add(chapters[0]!.introduction)
     }
-    expect(introductions.size).toBe(19)
+    expect(introductions.size).toBe(FACTION_IDS.length)
   })
   it('aplica la Vida especial únicamente al preparar el desafío', () => {
     for (const boss of ADVENTURE_BOSSES) {

@@ -39,6 +39,13 @@ const FIMBUL_FRAME: CardFrame = {
 } as const
 
 const FRAMES: Partial<Record<FactionId, CardFrame>> = {
+  orcos: {
+    id: 'orcos', asset: '/assets/cards/frames/horda-propuesta-v3.webp',
+    art: { x: 0.09, y: 0.23, width: 0.82, height: 0.30 },
+    window: [[8, 8], [92, 8], [100, 18], [99, 87], [91, 100], [9, 100], [1, 87], [0, 18]],
+    title: [50, 18.4, 62], cost: [50, 6], ribbon: [50, 56, 60],
+    rules: [15, 61, 70, 18], attack: [17, 88], health: [83, 88],
+  },
   fimbul: FIMBUL_FRAME,
   order: {
     id: 'order', asset: '/assets/cards/frames/order-v2.webp',

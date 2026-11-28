@@ -17,6 +17,7 @@ export const FACTION_LABELS: Record<FactionId, string> = {
   plaga: 'Plaga',
   marea: 'Marea',
   forja: 'Forja',
+  orcos: 'Horda de Ceniza',
   goblins: 'Goblins', tercios: 'Tercios', kalevala: 'Kalevala',
 }
 

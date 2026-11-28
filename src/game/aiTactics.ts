@@ -6,6 +6,7 @@ import {
   previewAttackNexus, spellNeedsPiece, validSpellTargets,
 } from './engine'
 import { formationAttackBonus } from './tercios'
+import { spoilsMoveValue } from './horda'
 import type { FactionId, GameAction, MatchState, PlayerId } from './types'
 
 export interface TacticalBudget {
@@ -86,7 +87,8 @@ const candidates = (state: MatchState, me: PlayerId, faction: FactionId, skipped
     if (valid.canAttackNexus) attacks.unshift({ type: 'attack-nexus', playerId: me, attackerId: piece.instanceId })
     for (const defenderId of valid.pieceIds) attacks.push({ type: 'attack-piece', playerId: me, attackerId: piece.instanceId, defenderId })
     const destinations = [...getValidMoves(state, piece.instanceId)].sort((a, b) =>
-      distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y) || a.x - b.x)
+      spoilsMoveValue(state, CARD_BY_ID[piece.cardId], b) - spoilsMoveValue(state, CARD_BY_ID[piece.cardId], a)
+      || distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y) || a.x - b.x)
     moveGroups.push(destinations.slice(0, 5).map((to) => ({ type: 'move', playerId: me, pieceId: piece.instanceId, to })))
   }
   const moves = Array.from({ length: 5 }, (_, index) => moveGroups.flatMap((group) => group[index] ?? [])).flat()

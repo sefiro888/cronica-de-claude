@@ -11,9 +11,11 @@ import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, Po
 import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID } from '../game'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
 import { runoAttackBonus } from '../game/kalevala'
+import { hordeContinuousAttackBonus } from '../game/horda'
 import { formationAttackBonus } from '../game/tercios'
 import type { MovementHazard } from '../game/movementHazard'
 import { MovementHazardMarker } from './grid/MovementHazardMarker'
+import { FactionGroundMarkers } from './grid/FactionGroundMarkers'
 import type { GraphicsQuality, ScenarioId } from '../store/preferences'
 import { withBase } from '../utils/assets'
 import { GameIcon } from '../components/GameIcon'
@@ -851,9 +853,9 @@ const preferredPiece = (event: ThreeEvent<MouseEvent | PointerEvent>): string | 
   return first
 }
 
-const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo, formationBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { deploying?: boolean; piece: BoardPiece; turn: number; runo: number; formationBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { deploying?: boolean; piece: BoardPiece; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
-  const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus)
+  const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp',
     card?.type === 'unit' ? displayedAttack : undefined, piece.currentHealth)
@@ -1063,7 +1065,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
     event.stopPropagation()
     onInspect?.(piece.cardId, piece.instanceId)
   }
-  const maxHealth = Math.max(1, (card.health ?? card.resistance ?? 1) + (piece.formationHealthApplied ?? 0) + (piece.permanentHealthBonus ?? 0) - (piece.permanentHealthPenalty ?? 0))
+  const maxHealth = Math.max(1, (card.health ?? card.resistance ?? 1) + (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0) + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0) + (piece.permanentHealthBonus ?? 0) - (piece.permanentHealthPenalty ?? 0))
   const damaged = piece.currentHealth < maxHealth
   // El marco distingue "mía" de "del rival" a simple vista (a petición del
   // usuario: costaba distinguirlas) — dorado/bronce para las propias, rojo
@@ -1986,6 +1988,7 @@ function Scene(props: Board3DProps) {
           />
         )
       })}
+      <FactionGroundMarkers mist={props.state.mist} spoils={props.state.spoils} gates={props.state.gates} board={props.state.board} />
       {!props.photoMode && props.focusedHazard && props.movementHazards?.get(cellKey(props.focusedHazard))?.losses.map((loss) => {
         const piece = props.state.board.find((candidate) => candidate.instanceId === loss.pieceId)
         if (!piece) return null
@@ -2035,6 +2038,7 @@ function Scene(props: Board3DProps) {
             turn={props.state.turn}
             runo={props.state.players[piece.owner].runo ?? 0}
             formationBonus={formationAttackBonus(props.state, piece)}
+            hordeBonus={hordeContinuousAttackBonus(props.state, piece)}
             selected={piece.instanceId === props.selectedPieceId}
             targetable={targetSet.has(piece.instanceId)}
             ready={props.readyPieceIds.has(piece.instanceId)}

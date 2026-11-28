@@ -1,0 +1,32 @@
+import { z } from 'zod'
+
+// Los mensajes llegan de la red, por lo que los tipos de TypeScript no los validan.
+const id = z.string().min(1).max(200)
+const position = z.object({ x: z.number().int().min(0).max(7), y: z.number().int().min(0).max(7) }).strict()
+const target = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('piece'), pieceId: id }).strict(),
+  z.object({ kind: z.literal('nexus'), playerId: z.enum(['player', 'ai']) }).strict(),
+  z.object({ kind: z.literal('none') }).strict(),
+])
+const guest = z.literal('ai')
+const action = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('resolve-choice'), playerId: guest, decisionId: id, pieceId: id.optional(), to: position.optional(), axis: z.enum(['row', 'column']).optional(), index: z.number().int().min(0).max(7).optional(), skip: z.boolean().optional() }).strict(),
+  z.object({ type: z.literal('choose-spark'), playerId: guest, face: z.enum(['cara', 'cruz']), target: target.optional() }).strict(),
+  z.object({ type: z.literal('draw'), playerId: guest }).strict(),
+  z.object({ type: z.literal('play-resource'), playerId: guest, cardInstanceId: id }).strict(),
+  z.object({ type: z.literal('play-card'), playerId: guest, cardInstanceId: id, position: position.optional(), target: target.optional(), offering: z.boolean().optional() }).strict(),
+  z.object({ type: z.literal('move'), playerId: guest, pieceId: id, to: position }).strict(),
+  z.object({ type: z.literal('attack-piece'), playerId: guest, attackerId: id, defenderId: id }).strict(),
+  z.object({ type: z.literal('break-obstacle'), playerId: guest, attackerId: id, position }).strict(),
+  z.object({ type: z.literal('toggle-gate'), playerId: guest, gateId: id }).strict(),
+  z.object({ type: z.literal('devour-ally'), playerId: guest, attackerId: id, targetId: id }).strict(),
+  z.object({ type: z.literal('attack-nexus'), playerId: guest, attackerId: id }).strict(),
+  z.object({ type: z.literal('commander-power'), playerId: guest, target: target.optional() }).strict(),
+  z.object({ type: z.literal('end-turn'), playerId: guest }).strict(),
+])
+
+export const guestIntentSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('action'), action }).strict(),
+  z.object({ kind: z.literal('mulligan'), ids: z.array(id).max(50) }).strict(),
+  z.object({ kind: z.literal('scry'), order: z.array(id).max(50) }).strict(),
+])

@@ -5,6 +5,7 @@ import { useNetworkStore } from '../store/network'
 import { usePreferences, type ScenarioId } from '../store/preferences'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import type { Room, RoomRole } from './room'
+import { guestIntentSchema } from './guestIntent'
 
 type NetworkIntent =
   | { kind: 'action'; action: GameAction }
@@ -34,6 +35,10 @@ export type LinkStatus = 'ok' | 'reconnecting' | 'lost'
  * mataba la partida de los dos.
  */
 const RECONNECT_WINDOW_MS = 60_000
+const GUEST_ACTION_TYPES = new Set<GameAction['type']>([
+  'resolve-choice', 'choose-spark', 'draw', 'play-resource', 'play-card', 'move',
+  'break-obstacle', 'toggle-gate', 'devour-ally', 'attack-piece', 'attack-nexus', 'commander-power', 'end-turn',
+])
 
 /**
  * Presentación de un jugador: con qué mazo juega y a quién pone al mando.
@@ -65,6 +70,20 @@ const presentationFor = (state: ReturnType<typeof useMatchStore.getState>) => ({
   matchLog: state.matchLog,
   history: state.history,
 })
+
+/** La vista del invitado conserva los tamaños públicos, no los identificadores
+ * ni modificadores de las cartas ocultas del anfitrión. La autoridad conserva
+ * el estado real. La semilla y el mazo propio del invitado requieren aún una
+ * revisión separada para impedir inferencias y permitir Escrutinio privado. */
+export const guestMatchView = (match: MatchState): MatchState => {
+  const host = match.players.player
+  const hidden = (size: number, zone: string) => Array.from({ length: size }, (_, index) => ({
+    instanceId: `hidden-host-${zone}-${index}`, cardId: 'hidden-card',
+  }))
+  return { ...match, players: { ...match.players, player: {
+    ...host, hand: hidden(host.hand.length, 'hand'), deck: hidden(host.deck.length, 'deck'),
+  } } }
+}
 
 export const useNetworkSync = (
   room: Room | undefined,
@@ -195,7 +214,7 @@ export const useNetworkSync = (
       if (role !== 'host') return
       const store = useMatchStore.getState()
       room.send('deck', presentacion)
-      if (store.match) room.send('state', { match: store.match, presentation: presentationFor(store), scenario: useNetworkStore.getState().scenario ?? usePreferences.getState().scenario })
+      if (store.match) room.send('state', { match: guestMatchView(store.match), presentation: presentationFor(store), scenario: useNetworkStore.getState().scenario ?? usePreferences.getState().scenario })
     })
 
     // Si el anfitrión rechaza la jugada del invitado (turno equivocado, ya
@@ -213,16 +232,40 @@ export const useNetworkSync = (
       const match = store.match
       if (!match) return
       const intent = payload as NetworkIntent
+      if (!intent || typeof intent !== 'object') {
+        room.send('error', 'La petición recibida no es válida.')
+        return
+      }
+      // Mantener mensajes específicos de compatibilidad sin confiar todavía en
+      // el resto del contenido: faltan campos y posiciones por comprobar.
       if (intent.kind === 'action') {
-        if (!store.dispatch(intent.action)) {
+        // El asiento del invitado es siempre «ai»: aceptar el asiento enviado
+        // sin comprobarlo le permitiría actuar durante el turno del anfitrión.
+        if (!intent.action || intent.action.playerId !== 'ai') {
+          room.send('error', 'La acción no corresponde al asiento del invitado.')
+          return
+        }
+        if (!GUEST_ACTION_TYPES.has(intent.action.type)) {
+          room.send('error', 'El tipo de acción recibido no es válido.')
+          return
+        }
+      }
+      const validated = guestIntentSchema.safeParse(payload)
+      if (!validated.success) {
+        room.send('error', 'La petición recibida no es válida.')
+        return
+      }
+      const safeIntent = validated.data
+      if (safeIntent.kind === 'action') {
+        if (!store.dispatch(safeIntent.action)) {
           room.send('error', useMatchStore.getState().message ?? 'La acción no es válida.')
         }
         return
       }
-      if (intent.kind === 'mulligan') {
-        const result = mulliganOpeningHand(match, 'ai', intent.ids)
+      if (safeIntent.kind === 'mulligan') {
+        const result = mulliganOpeningHand(match, 'ai', safeIntent.ids)
         if (result.ok) {
-          store.replaceMatch(result.state, intent.ids.length > 0 ? 'Se ajusta la mano inicial.' : 'Se conserva la mano inicial.')
+          store.replaceMatch(result.state, safeIntent.ids.length > 0 ? 'Se ajusta la mano inicial.' : 'Se conserva la mano inicial.')
         } else {
           // Sin este aviso, un mulligan rechazado (p. ej. por una petición
           // duplicada tras un reintento) dejaba al invitado con el modal
@@ -232,8 +275,8 @@ export const useNetworkSync = (
         }
         return
       }
-      if (intent.kind === 'scry') {
-        const result = reorderTopCards(match, 'ai', intent.order)
+      if (safeIntent.kind === 'scry') {
+        const result = reorderTopCards(match, 'ai', safeIntent.order)
         if (result.ok) {
           store.replaceMatch(result.state, 'Se resuelve el escrutinio del mazo.')
         } else {
@@ -251,7 +294,7 @@ export const useNetworkSync = (
             // dispatch ya extrajo los eventos del motor para la presentación local.
             // Transportamos únicamente los nuevos para que el invitado los presente también.
             const events = state.pendingAnimations.filter((event) => !previousIds.has(event.id))
-            room.send('state', { match: { ...state.match, animations: events }, presentation: presentationFor(state), message: state.history[state.history.length - 1], scenario: useNetworkStore.getState().scenario ?? usePreferences.getState().scenario })
+            room.send('state', { match: guestMatchView({ ...state.match, animations: events }), presentation: presentationFor(state), message: state.history[state.history.length - 1], scenario: useNetworkStore.getState().scenario ?? usePreferences.getState().scenario })
           }
         })
       : undefined

@@ -4,29 +4,9 @@ import { CARD_TYPES, ELEMENTS, FACTION_IDS, KEYWORDS, RARITIES } from './types';
 export const ManaCostSchema = z
   .object({
     generic: z.number().int().nonnegative(),
-    colored: z
-      .object({
-        fury: z.number().int().nonnegative().optional(),
-        arcane: z.number().int().nonnegative().optional(),
-        nature: z.number().int().nonnegative().optional(),
-        order: z.number().int().nonnegative().optional(),
-        shadow: z.number().int().nonnegative().optional(),
-        void: z.number().int().nonnegative().optional(),
-        duna: z.number().int().nonnegative().optional(),
-        fimbul: z.number().int().nonnegative().optional(),
-        samsara: z.number().int().nonnegative().optional(),
-        jade: z.number().int().nonnegative().optional(),
-        olimpo: z.number().int().nonnegative().optional(),
-        sol: z.number().int().nonnegative().optional(),
-        bestiario: z.number().int().nonnegative().optional(),
-        plaga: z.number().int().nonnegative().optional(),
-        marea: z.number().int().nonnegative().optional(),
-        forja: z.number().int().nonnegative().optional(),
-        goblins: z.number().int().nonnegative().optional(),
-        tercios: z.number().int().nonnegative().optional(),
-        kalevala: z.number().int().nonnegative().optional(),
-      })
-      .strict(),
+    // Derivar las claves evita que una facción registrada tenga costes que el
+    // validador rechace por mantener dos listas distintas de esencias.
+    colored: z.partialRecord(z.enum(FACTION_IDS), z.number().int().nonnegative()),
   })
   .strict();
 

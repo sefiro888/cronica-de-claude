@@ -1,5 +1,7 @@
 import { isInsideBoard } from './board';
 import { CARD_BY_ID } from './cards';
+import { consumeSpoilsOnArrival } from './horda';
+import { isBlocked } from './terrain';
 import type { BoardPiece, MatchState, PlayerId, Position } from './types';
 
 /**
@@ -99,11 +101,33 @@ export const pushDestination = (
   for (let step = 0; step < amount; step += 1) {
     const next = { x: current.x, y: current.y + direction };
     if (!isInsideBoard(next)) break;
+    if (isBlocked(state, next)) break;
     if (state.board.some((other) => other.position.x === next.x && other.position.y === next.y)) break;
     current = next;
     moved += 1;
   }
   return moved === 0 ? null : current;
+};
+
+/** Un empuje atraviesa las casillas intermedias: cada llegada puede activar Despojos. */
+const movePushedPiece = (state: MatchState, piece: BoardPiece, destination: Position): MatchState => {
+  const definition = CARD_BY_ID[piece.cardId];
+  // Solo los orcos pueden consumir restos durante el recorrido; el resto se
+  // mueve de una vez para no reconstruir el tablero en cada casilla.
+  if (!state.spoils?.length || definition?.type !== 'unit' || definition.subtype !== 'Orco') return {
+    ...state,
+    board: state.board.map((item) => item.instanceId === piece.instanceId ? { ...item, position: destination } : item),
+  };
+  let next = state;
+  const step = Math.sign(destination.y - piece.position.y);
+  for (let y = piece.position.y + step; step !== 0 && (step > 0 ? y <= destination.y : y >= destination.y); y += step) {
+    next = {
+      ...next,
+      board: next.board.map((item) => item.instanceId === piece.instanceId ? { ...item, position: { x: destination.x, y } } : item),
+    };
+    next = consumeSpoilsOnArrival(next, piece.instanceId, definition);
+  }
+  return next;
 };
 
 /**
@@ -140,12 +164,7 @@ export const pushAll = (
       blocked.push(current.instanceId);
       continue;
     }
-    next = {
-      ...next,
-      board: next.board.map((piece) =>
-        piece.instanceId === current.instanceId ? { ...piece, position: destination } : piece,
-      ),
-    };
+    next = movePushedPiece(next, current, destination);
     if (afterMove) next = afterMove(next);
   }
   return { state: next, blocked };
@@ -164,8 +183,5 @@ export const pushOne = (
   const direction = toward === 'away' ? retreatStep(pusher) : -retreatStep(pusher);
   const destination = pushDestination(state, piece, amount, direction);
   if (!destination) return state;
-  return {
-    ...state,
-    board: state.board.map((item) => (item.instanceId === pieceId ? { ...item, position: destination } : item)),
-  };
+  return movePushedPiece(state, piece, destination);
 };

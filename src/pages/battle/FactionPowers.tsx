@@ -6,11 +6,12 @@ import { FactionBattleArt } from './FactionBattleArt'
 import styles from './FactionPowers.module.css'
 
 interface Readout {
-  readonly faction: FactionId
+  readonly faction: FactionId | 'horda'
   readonly label: string
   readonly value: string
   readonly side?: string
   readonly owner?: PlayerId
+  readonly title?: string
 }
 
 export function FactionPowers({ match, me, ownFaction, rivalFaction }: {
@@ -44,13 +45,17 @@ export function FactionPowers({ match, me, ownFaction, rivalFaction }: {
     if (faction === 'duna') {
       readouts.push({ faction: 'duna', label: 'Juicio', value: player.nexusHealth < other.nexusHealth ? 'Activo' : 'Inactivo', side })
     }
+    if (player.commanderId === 'ghorak-el-que-cuenta-cascos' || player.trophies !== undefined) {
+      readouts.push({ faction: 'horda', label: 'Trofeos', value: String(player.trophies ?? 0), side,
+        title: 'Trofeos reales disponibles. Los umbrales se alcanzan en 3, 6 y 10; algunos efectos pueden añadir Trofeos virtuales solo para esos umbrales.' })
+    }
   }
   if (!readouts.length) return null
   return (
     <div className={styles.powers} aria-label="Poderes de facción" role="region" tabIndex={0}>
-      {readouts.map(({ faction, label, value, side, owner }) => (
-        <span key={`${faction}-${side ?? 'común'}`} className={styles.power} data-mandate={owner ? owner === me ? 'own' : 'rival' : undefined} style={{ '--seal': FACTION_BY_ID[faction].accentColor } as CSSProperties}>
-          <FactionBattleArt faction={faction} kind="seal" />
+      {readouts.map(({ faction, label, value, side, owner, title }) => (
+        <span key={`${faction}-${side ?? 'común'}`} className={styles.power} title={title} data-mandate={owner ? owner === me ? 'own' : 'rival' : undefined} style={{ '--seal': faction === 'horda' ? '#e39562' : FACTION_BY_ID[faction].accentColor } as CSSProperties}>
+          {faction === 'horda' ? <span aria-hidden="true" className={styles.hordeMark}>◆</span> : <FactionBattleArt faction={faction} kind="seal" />}
           {side && <small>{side}</small>}
           <span>{label}</span>
           <strong key={value}>{value}</strong>

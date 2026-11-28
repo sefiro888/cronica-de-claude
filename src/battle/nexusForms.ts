@@ -3,6 +3,7 @@ import type { FactionId } from '../game'
 /** Contorno compartido por la corona 3D y el relieve de duelo, en un plano
  * de −1 a +1. El hueco de las piezas anulares es geometría real. */
 export const NEXUS_FORMS = {
+  orcos: { name: 'Hoguera de la Horda', tint: '#e2703a', metal: '#512c25', outline: '-1,-.8 -.85,.2 -.52,-.2 -.55,.8 0,.45 .5,.8 .55,-.2 .85,.2 1,-.8 .45,-1 -.45,-1' },
   fury: { name: 'Corazón de la Caldera', tint: '#ff702c', metal: '#61342e', outline: '-1,-.7 -.8,.1 -.5,-.05 -.53,.72 -.12,.35 .17,1 .32,.28 .73,.61 .68,.03 1,-.42 .63,-.86 -.58,-.91' },
   arcane: { name: 'Prisma del Éter', tint: '#6bc9ff', metal: '#3b6490', outline: '0,1 .44,.59 .95,.3 .67,-.18 .5,-.64 0,-1 -.5,-.64 -.67,-.18 -.95,.3 -.44,.59' },
   nature: { name: 'Semilla Primigenia', tint: '#b3e674', metal: '#415b35', outline: '-.83,-.7 -.96,-.28 -.86,.21 -.58,.51 -.23,.51 .2,1 .68,.69 .91,.23 .88,-.27 .57,-.74 .03,-1' },

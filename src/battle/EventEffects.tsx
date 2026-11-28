@@ -48,6 +48,7 @@ const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonl
   forja: { color: '#ffb347', glow: 'ember' },
   goblins: { color: '#ffd34d', glow: 'ember' },
   tercios: { color: '#d9b775', glow: 'gold' },
+  orcos: { color: '#e2703a', glow: 'ember' },
   kalevala: { color: '#dfa448', glow: 'arcane' },
 }
 

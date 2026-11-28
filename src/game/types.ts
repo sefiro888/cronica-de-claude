@@ -1,4 +1,4 @@
-export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala'] as const;
+export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos'] as const;
 export type FactionId = (typeof FACTION_IDS)[number];
 
 export const CARD_TYPES = [
@@ -360,7 +360,30 @@ export interface TerrainTile {
   readonly position: Position;
 }
 
+export interface GateState {
+  readonly id: string;
+  readonly owner: PlayerId;
+  readonly position: Position;
+  readonly open: boolean;
+  readonly toggledOnTurn?: number;
+}
+
 export interface BoardPiece {
+  /** Turno de su último movimiento propio, incluidos movimientos por efecto. */
+  readonly ownMoveOnTurn?: number;
+  readonly chargeOnTurn?: number;
+  readonly chargedOnTurn?: number;
+  readonly chargeUsedOnTurn?: number;
+  /** Los obstáculos y alimentarse gastan ataque, pero no cuentan como atacar. */
+  readonly attackedOnTurn?: number;
+  readonly hordeExecutionUsedTurn?: number;
+  readonly minotaurArenaUsedTurn?: number;
+  readonly centaurBannerUsedTurn?: number;
+  readonly centaurRetreatUsedTurn?: number;
+  readonly dwarfExtraGateUsedTurn?: number;
+  readonly dwarfMoveShieldUsedTurn?: number;
+  /** Turno en que esta copia resolvió su habilidad de Saqueo. */
+  readonly corsairLootUsedTurn?: number;
   readonly sparkFace?: 'cara' | 'cruz';
   readonly instanceId: string;
   readonly cardId: string;
@@ -398,6 +421,17 @@ export interface BoardPiece {
   readonly grantedFormation?: boolean;
   /** Vida temporal de Formación ya incorporada a currentHealth. */
   readonly formationHealthApplied?: number;
+  /** Vida continua de Rebaño ya incorporada a currentHealth. */
+  readonly herdHealthApplied?: number;
+  /** Vida continua añadida por la red de Micelio. */
+  readonly myceliumHealthApplied?: number;
+  readonly hordeHealthApplied?: number;
+  readonly myceliumEntryUsedTurn?: number;
+  /** Bonificaciones permanentes obtenidas específicamente mediante Depredar. */
+  readonly predationGrowth?: number;
+  /** Diferencia el ataque real de gastar la acción de ataque para alimentarse. */
+  readonly predatorAttackedOnTurn?: number;
+  readonly predatorAteOnTurn?: number;
   readonly grantedDischarge?: boolean;
   readonly formationMarch?: boolean;
   readonly permanentHealthPenalty?: number;
@@ -412,6 +446,21 @@ export interface PlayerStats {
 
 export interface PlayerState {
   readonly id: PlayerId;
+  readonly saironMoveTurn?: number;
+  readonly dhorakChargeTurn?: number;
+  readonly luminoNetworkTurn?: number;
+  readonly brottorGateTurn?: number;
+  /** Turno propio en que se activó Saqueo, para efectos condicionales. */
+  readonly corsairLootActivatedTurn?: number;
+  /** La Horda: los trofeos son una reserva gastable, independiente de los umbrales virtuales. */
+  readonly trophies?: number;
+  /** Turno compartido en que Ghorak cobró su primera baja enemiga. */
+  readonly ghorakEnemyDeathTurn?: number;
+  /** Se conserva aunque la Matriarca entre más tarde ese turno. */
+  readonly firstEnemyUnitDeathTurn?: number;
+  readonly hordeWarCryTurn?: number;
+  readonly hordeWarCryBonus?: number;
+  readonly hordeDoubleTrophiesTurn?: number;
   readonly commanderId: string;
   readonly nexusHealth: number;
   readonly deck: readonly CardInstance[];
@@ -534,6 +583,11 @@ export interface AnimationEvent {
 }
 
 export interface MatchState {
+  readonly gates?: readonly GateState[];
+  /** Marcas temporales: cada una caduca al comenzar el siguiente turno de su creador. */
+  readonly mist?: readonly { readonly position: Position; readonly creator: PlayerId }[];
+  /** Restos de unidades destruidas; no bloquean la casilla. */
+  readonly spoils?: readonly Position[];
   readonly pendingDecisions?: readonly BoardDecision[];
   readonly pendingSpark?: { readonly owner: PlayerId; readonly cardInstanceId: string; readonly position?: Position; readonly offering: boolean; readonly faces: readonly ('cara' | 'cruz')[] };
   readonly seed: number;
@@ -602,6 +656,8 @@ export type GameAction =
       readonly defenderId: string;
     }
   | { readonly type: 'break-obstacle'; readonly playerId: PlayerId; readonly attackerId: string; readonly position: Position }
+  | { readonly type: 'toggle-gate'; readonly playerId: PlayerId; readonly gateId: string }
+  | { readonly type: 'devour-ally'; readonly playerId: PlayerId; readonly attackerId: string; readonly targetId: string }
   | { readonly type: 'attack-nexus'; readonly playerId: PlayerId; readonly attackerId: string }
   | {
       readonly type: 'commander-power';
@@ -621,7 +677,7 @@ export interface BoardDecision {
   readonly id: string;
   readonly owner: PlayerId;
   readonly sourceCardId: string;
-  readonly kind: 'formation' | 'move' | 'sink' | 'line';
+  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium';
   readonly remaining: number;
   readonly chosenIds: readonly string[];
   readonly optional: boolean;
@@ -632,6 +688,9 @@ export interface BoardDecision {
   readonly enemiesOnly?: boolean;
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
+  readonly onlyPieceId?: string;
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff';
+  readonly networkSourceId?: string;
 }
 
 export type GameErrorCode =

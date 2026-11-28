@@ -7,16 +7,19 @@ import {
   applyAction,
   effectiveCost,
   getValidAttacks,
+  getValidDevourTargets,
   getBreakableObstacles,
   getValidDeploymentPositions,
   getValidMoves,
   spellNeedsPiece,
   validSpellTargets,
   decisionOptions,
+  stabilizeFormation,
 } from './engine';
 import { planManaPayment } from './mana';
 import { attackSinksDefender, runoAttackBonus } from './kalevala';
 import { sparkEffects } from './goblins';
+import { spendTrophies, spoilsMoveValue } from './horda';
 import { dischargeLine, formationAttackBonus, hasDischarge } from './tercios';
 import type {
   BoardPiece,
@@ -452,13 +455,15 @@ const chooseBestAttack = (state: MatchState, me: PlayerId): GameAction | undefin
 const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position | undefined => {
   const moves = getValidMoves(state, pieceId);
   const rival = rivalOf(me);
+  const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
+  const card = piece ? CARD_BY_ID[piece.cardId] : undefined;
   return [...moves].sort((left, right) => {
     // Avanza hacia el Nexo rival y prefiere casillas con objetivos adyacentes.
     const leftDistance = distanceToEnemyNexusRow(me, left.y);
     const rightDistance = distanceToEnemyNexusRow(me, right.y);
     const leftTargets = state.board.filter((piece) => piece.owner === rival && Math.abs(piece.position.x - left.x) + Math.abs(piece.position.y - left.y) === 1).length;
     const rightTargets = state.board.filter((piece) => piece.owner === rival && Math.abs(piece.position.x - right.x) + Math.abs(piece.position.y - right.y) === 1).length;
-    return rightTargets - leftTargets || leftDistance - rightDistance || left.x - right.x;
+    return rightTargets - leftTargets || spoilsMoveValue(state, card, right) - spoilsMoveValue(state, card, left) || leftDistance - rightDistance || left.x - right.x;
   })[0];
 };
 
@@ -518,12 +523,31 @@ const POWER_PATIENCE_TURN = 8;
  * rival jamás respondía. Aquí se decide cuándo merece la pena, mirando qué
  * hace el poder en concreto y no solo si se puede pagar.
  */
+export const shouldUseHordeRally = (state: MatchState, me: PlayerId, cost: number): boolean => {
+  const paid = spendTrophies(state, me, cost);
+  if (!paid) return false;
+  // Bajar de umbral puede retirar Vida máxima y destruir a la unidad que se
+  // pretendía reactivar; primero se simula esa consecuencia real.
+  const stabilized = stabilizeFormation(paid);
+  const eligible = stabilized.board.filter((piece) => piece.owner === me && piece.attackedOnTurn === state.turn && piece.attackedThisTurn);
+  if (!eligible.length) return false;
+  const restored = { ...stabilized, board: stabilized.board.map((piece) => eligible.some((unit) => unit.instanceId === piece.instanceId)
+    ? { ...piece, attackedThisTurn: false } : piece) };
+  return eligible.some((piece) => {
+    const attacks = getValidAttacks(restored, piece.instanceId);
+    return attacks.canAttackNexus || attacks.pieceIds.length > 0;
+  });
+};
+
 const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
   const player = state.players[me];
   if (player.commanderPowerUsed) return undefined;
   const power = COMMANDER_BY_ID[player.commanderId]?.power;
   if (!power) return undefined;
   if (!planManaPayment(player.resources, power.cost).payable) return undefined;
+  const rally = power.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-spend-refresh-attacks');
+  if (rally?.kind === 'passive') return shouldUseHordeRally(state, me, rally.value ?? 5)
+    ? { type: 'commander-power', playerId: me } : undefined;
 
   const enemyId: PlayerId = me === 'player' ? 'ai' : 'player';
   const enemyUnits = state.board.filter(
@@ -682,6 +706,45 @@ export const chooseBaselineAiAction = (
       }
     }
   }
+  // Solo sacrifica una presa pequeña si la curación es sustancial y no había
+  // un ataque disponible: alimentarse no debe convertirse en la jugada por defecto.
+  for (const predator of pieces) {
+    const card = CARD_BY_ID[predator.cardId];
+    if (!card || predator.currentHealth > 2) continue;
+    const maxHealth = (card.health ?? 0) + (predator.permanentHealthBonus ?? 0)
+      + (predator.formationHealthApplied ?? 0) + (predator.herdHealthApplied ?? 0) + (predator.myceliumHealthApplied ?? 0) + (predator.hordeHealthApplied ?? 0)
+      - (predator.permanentHealthPenalty ?? 0);
+    const recovered = maxHealth - predator.currentHealth;
+    // Comer no cuenta como ataque: todavía perderá 1 Vida por Hambre.
+    if (recovered < 3 && !(predator.currentHealth === 1 && recovered >= 2)) continue;
+    const target = getValidDevourTargets(state, predator.instanceId)
+      .map((id) => state.board.find((piece) => piece.instanceId === id))
+      .filter((piece): piece is BoardPiece => Boolean(piece && piece.currentHealth <= 2))
+      .sort((a, b) => a.currentHealth - b.currentHealth || a.instanceId.localeCompare(b.instanceId))[0];
+    if (target) return { type: 'devour-ally', playerId: me, attackerId: predator.instanceId, targetId: target.instanceId };
+  }
+  // Abrir una puerta propia no gasta el ataque: hacerlo antes de mover evita
+  // que la IA rompa su propia defensa para despejar el camino.
+  for (const gate of state.gates ?? []) {
+    if (gate.owner !== me || gate.open || gate.toggledOnTurn === state.turn) continue;
+    const action: GameAction = { type: 'toggle-gate', playerId: me, gateId: gate.id };
+    const opened = applyAction(state, action);
+    if (!opened.ok) continue;
+    const gainsAttack = pieces.some((piece) => {
+      const before = getValidAttacks(state, piece.instanceId);
+      const after = getValidAttacks(opened.state, piece.instanceId);
+      return (!before.canAttackNexus && after.canAttackNexus) || after.pieceIds.some((id) => !before.pieceIds.includes(id));
+    });
+    const enemyNear = state.board.some((piece) => piece.owner !== me
+      && Math.abs(piece.position.x - gate.position.x) + Math.abs(piece.position.y - gate.position.y) <= 1);
+    const gainsForwardMove = !enemyNear && pieces.some((piece) => {
+      const before = getValidMoves(state, piece.instanceId);
+      const after = getValidMoves(opened.state, piece.instanceId);
+      const forward = (cell: Position) => distanceToEnemyNexusRow(me, cell.y) < distanceToEnemyNexusRow(me, piece.position.y);
+      return !before.some(forward) && after.some(forward);
+    });
+    if (gainsAttack || gainsForwardMove) return action;
+  }
   for (const piece of pieces) {
     if (piece.movedThisTurn) continue;
     const move = chooseMove(state, piece.instanceId, me);
@@ -690,7 +753,8 @@ export const chooseBaselineAiAction = (
   // Abrir una ruta es útil cuando ya no hay un ataque ni un avance mejores.
   for (const piece of pieces) {
     const forward = getBreakableObstacles(state, piece.instanceId)
-      .find((cell) => Math.abs(cell.y - nexusRow(rivalOf(me))) < Math.abs(piece.position.y - nexusRow(rivalOf(me))));
+      .find((cell) => !(state.gates ?? []).some((gate) => gate.owner === me && gate.position.x === cell.x && gate.position.y === cell.y)
+        && Math.abs(cell.y - nexusRow(rivalOf(me))) < Math.abs(piece.position.y - nexusRow(rivalOf(me))));
     if (forward) return { type: 'break-obstacle', playerId: me, attackerId: piece.instanceId, position: forward };
   }
   return endTurn;

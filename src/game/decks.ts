@@ -537,6 +537,14 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'kalevala-impact' },
     power: { name: 'El canto que hunde', description: 'Hunde hasta dos unidades enemigas con Canto y gana 3 contadores de Runo.', cost: { generic: 2, colored: { kalevala: 1 } }, effects: [{ kind: 'choose-sinks', count: 2, adjacent: false }, { kind: 'gain-runo', amount: 3 }], effectId: 'kalevala-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'ghorak-el-que-cuenta-cascos', name: 'Ghorak', title: 'El que Cuenta Cascos', faction: 'orcos', nexusHealth: 34,
+    rules: 'La primera unidad enemiga destruida cada turno te da 1 Trofeo adicional.',
+    flavor: 'Se sabe de memoria de quién es cada casco.',
+    art: { webp: '/assets/cards/art/ghorak-el-que-cuenta-cascos.webp', fallback: '/assets/cards/art/ghorak-el-que-cuenta-cascos.svg', alt: 'Ghorak, comandante de la Horda' },
+    vfx: { impactEffect: 'fury-impact' },
+    power: { name: 'Otra vez', description: 'Quema 5 Trofeos: tus unidades que han atacado este turno pueden atacar otra vez.', cost: { generic: 2, colored: { orcos: 1 } }, effects: [{ kind: 'passive', id: 'horde-spend-refresh-attacks', value: 5 }], effectId: 'fury-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1186,11 +1194,21 @@ const kalevalaDeck = DeckDefinitionSchema.parse({
   ],
 }) as DeckDefinition;
 
+const orcosDeck = DeckDefinitionSchema.parse({
+  id: 'horda-ceniza-prueba', name: 'La Horda de Ceniza · prueba', faction: 'orcos', commanderId: 'ghorak-el-que-cuenta-cascos',
+  cards: [
+    { cardId: 'fuente-orcos', count: 20 },
+    ...['rufian-de-primera-linea', 'cachorro-de-la-horda', 'arquera-de-colmillo', 'jinete-de-hiena-gris', 'tamborilero-de-guerra', 'comedor-de-despojos', 'portador-de-cascos', 'bruto-de-hierro-viejo', 'rastreadora-de-sangre', 'berserker-de-la-pira'].map((cardId) => ({ cardId, count: 2 })),
+    ...['matriarca-del-hueso', 'verdugo-de-la-horda', 'rinoceronte-de-guerra', 'reparto-del-botin', 'sangre-en-la-tierra', 'tambor-de-la-horda', 'empalizada-de-huesos', 'estandarte-de-cascos'].map((cardId) => ({ cardId, count: 1 })),
+    { cardId: 'grito-de-guerra', count: 2 },
+  ],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
-  terciosDeck, kalevalaDeck,
+  terciosDeck, kalevalaDeck, orcosDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

@@ -26,6 +26,53 @@ beforeEach(() => { useMatchStore.getState().reset(); useNetworkStore.getState().
 afterEach(cleanup)
 
 describe('presentación de partidas en red', () => {
+  it('rechaza una intención del invitado que intenta actuar por el anfitrión', () => {
+    const initial = match()
+    useMatchStore.getState().startFromMatch(initial)
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('intent', { kind: 'action', action: { type: 'end-turn', playerId: 'player' } })
+    expect(useMatchStore.getState().match?.activePlayer).toBe('player')
+    expect(send).toHaveBeenCalledWith('error', 'La acción no corresponde al asiento del invitado.')
+  })
+
+  it('acepta una intención válida del invitado cuando es su turno', () => {
+    const initial = { ...match(), activePlayer: 'ai' as const }
+    useMatchStore.getState().startFromMatch(initial)
+    const { room, receive } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('intent', { kind: 'action', action: { type: 'end-turn', playerId: 'ai' } })
+    expect(useMatchStore.getState().match?.activePlayer).toBe('player')
+  })
+
+  it('rechaza un tipo de acción desconocido sin interrumpir al anfitrión', () => {
+    const initial = { ...match(), activePlayer: 'ai' as const }
+    useMatchStore.getState().startFromMatch(initial)
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('intent', { kind: 'action', action: { type: 'accion-desconocida', playerId: 'ai' } })
+    expect(useMatchStore.getState().match?.activePlayer).toBe('ai')
+    expect(send).toHaveBeenCalledWith('error', 'El tipo de acción recibido no es válido.')
+  })
+
+  it('rechaza mensajes incompletos o con datos incorrectos antes de llegar al motor', () => {
+    const initial = { ...match(), activePlayer: 'ai' as const }
+    useMatchStore.getState().startFromMatch(initial)
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    const invalid = [
+      { kind: 'action', action: { type: 'move', playerId: 'ai', pieceId: 'p' } },
+      { kind: 'action', action: { type: 'move', playerId: 'ai', pieceId: 'p', to: { x: 9, y: 0 } } },
+      { kind: 'action', action: { type: 'devour-ally', playerId: 'ai', attackerId: 'p', targetId: 3 } },
+      { kind: 'mulligan', ids: null },
+      { kind: 'scry', order: ['carta', 2] },
+      { kind: 'desconocido' },
+    ]
+    for (const message of invalid) receive('intent', message)
+    expect(useMatchStore.getState().match).toEqual(initial)
+    expect(send.mock.calls.filter(([event, message]) => event === 'error' && message === 'La petición recibida no es válida.')).toHaveLength(invalid.length)
+  })
+
   it('el anfitrión envía los eventos drenados, sin repetir los de jugadas anteriores', () => {
     const initial = match()
     useMatchStore.getState().startFromMatch(initial)
@@ -34,9 +81,26 @@ describe('presentación de partidas en red', () => {
     act(() => useMatchStore.getState().replaceMatch({ ...initial, animations: [attack, death] }))
     const first = send.mock.calls.filter(([event]) => event === 'state').at(-1)![1]
     expect(first.match.animations).toEqual([attack, death])
+    expect(first.match.players.player.hand).toHaveLength(initial.players.player.hand.length)
+    expect(first.match.players.player.hand.every((card: { cardId: string }) => card.cardId === 'hidden-card')).toBe(true)
+    expect(first.match.players.player.deck.every((card: { cardId: string }) => card.cardId === 'hidden-card')).toBe(true)
+    expect(first.match.players.ai.hand).toEqual(initial.players.ai.hand)
+    expect(useMatchStore.getState().match?.players.player.hand).toEqual(initial.players.player.hand)
     expect(first.presentation.lastPlay).toEqual([attack, death])
     act(() => useMatchStore.getState().replaceMatch({ ...initial, turn: 3, animations: [] }))
     expect(send.mock.calls.filter(([event]) => event === 'state').at(-1)![1].match.animations).toEqual([])
+  })
+
+  it('también oculta mano y mazo del anfitrión al atender una reconexión', () => {
+    const initial = match()
+    useMatchStore.getState().startFromMatch(initial)
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('resync', {})
+    const packet = send.mock.calls.filter(([event]) => event === 'state').at(-1)![1]
+    expect(packet.match.players.player.hand.every((card: { cardId: string }) => card.cardId === 'hidden-card')).toBe(true)
+    expect(packet.match.players.player.deck.every((card: { cardId: string }) => card.cardId === 'hidden-card')).toBe(true)
+    expect(packet.match.players.ai.deck).toEqual(initial.players.ai.deck)
   })
 
   it('el invitado conserva ataque, muerte y repetición y evita eventos duplicados', () => {

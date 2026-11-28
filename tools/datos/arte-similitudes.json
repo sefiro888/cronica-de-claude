@@ -1,0 +1,403 @@
+{
+  "method": "dHash de 64 bits; menor distancia indica composición posiblemente similar",
+  "warning": "Solo orientativo: no detecta todas las similitudes de personaje, postura ni escena; requiere revisión humana.",
+  "max_distance": 10,
+  "examined": 187,
+  "missing": [
+    "colosos-pelecanimimo-de-las-hoyas",
+    "colosos-aragosaurio-joven",
+    "colosos-repenomamo-ladron-de-huevos",
+    "colosos-iberomesornis-de-cuenca",
+    "colosos-demandasaurio-de-la-sierra",
+    "colosos-proa-de-teruel",
+    "colosos-raptor-emplumado",
+    "colosos-lohuecosuco-de-la-orilla",
+    "colosos-europejara-de-cresta",
+    "colosos-rana-del-diablo",
+    "colosos-concavenator-el-jorobado",
+    "colosos-sanajeh-la-que-espera-en-el-nido",
+    "colosos-lohuecotitan-el-gigante-de-cuenca",
+    "colosos-el-tirano-de-las-marismas",
+    "colosos-hatzegopteryx-de-la-isla",
+    "colosos-estampida-del-rebano",
+    "colosos-bajo-los-helechos",
+    "colosos-la-caza-en-manada",
+    "colosos-puesta-de-primavera",
+    "colosos-el-ambar-que-atrapa",
+    "colosos-el-mosasaurio-emerge",
+    "colosos-la-ley-del-mas-grande",
+    "colosos-la-larga-migracion",
+    "colosos-nido-de-raptores",
+    "colosos-nido-de-la-manada",
+    "colosos-bosque-de-helechos",
+    "colosos-cienaga-de-cicadas",
+    "colosos-nidal-de-coll-de-nargo",
+    "colosos-las-huellas-de-enciso",
+    "colosos-la-estrella-que-cae",
+    "colosos-cria-de-cazador",
+    "colosos-cria-de-herbivoro"
+  ],
+  "pairs": [],
+  "closest_by_faction": [
+    {
+      "faction": "centauros",
+      "distance": 16,
+      "cards": [
+        "centauros-carga-de-las-llanuras",
+        "centauros-lluvia-de-flechas"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/centauros/carga-de-las-llanuras.webp",
+        "docs/arte-conceptual/seis-facciones/centauros/lluvia-de-flechas.webp"
+      ]
+    },
+    {
+      "faction": "centauros",
+      "distance": 19,
+      "cards": [
+        "centauros-mensajero-de-la-llanura",
+        "centauros-constructor-de-estandartes"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/centauros/mensajero.webp",
+        "docs/arte-conceptual/seis-facciones/centauros/constructor-de-estandartes.webp"
+      ]
+    },
+    {
+      "faction": "centauros",
+      "distance": 19,
+      "cards": [
+        "centauros-sanador-del-rebano",
+        "centauros-refugio-del-horizonte"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/centauros/sanador-del-rebano.webp",
+        "docs/arte-conceptual/seis-facciones/centauros/refugio-del-horizonte.webp"
+      ]
+    },
+    {
+      "faction": "centauros",
+      "distance": 20,
+      "cards": [
+        "centauros-fuente-del-horizonte",
+        "centauros-retirada-fingida"
+      ],
+      "images": [
+        "docs/arte-conceptual/fuentes-siete-facciones/fuente-del-horizonte-propuesta.webp",
+        "docs/arte-conceptual/seis-facciones/centauros/retirada-fingida.webp"
+      ]
+    },
+    {
+      "faction": "centauros",
+      "distance": 21,
+      "cards": [
+        "centauros-guardian-de-las-tiendas",
+        "centauros-carga-de-las-llanuras"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/centauros/guardian-de-las-tiendas.webp",
+        "docs/arte-conceptual/seis-facciones/centauros/carga-de-las-llanuras.webp"
+      ]
+    },
+    {
+      "faction": "corsarios",
+      "distance": 20,
+      "cards": [
+        "corsarios-astillero-de-niebla",
+        "corsarios-navio-de-la-quilla-negra"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/corsarios/astillero-de-niebla-corregida.webp",
+        "docs/arte-conceptual/seis-facciones/corsarios/navio-de-la-quilla-negra.webp"
+      ]
+    },
+    {
+      "faction": "corsarios",
+      "distance": 20,
+      "cards": [
+        "corsarios-navegante-del-faro-roto",
+        "corsarios-guardian-del-botin"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/corsarios/navegante-del-faro-roto.webp",
+        "docs/arte-conceptual/seis-facciones/corsarios/guardian-del-botin.webp"
+      ]
+    },
+    {
+      "faction": "corsarios",
+      "distance": 21,
+      "cards": [
+        "corsarios-cartografo-de-mareas-viejas",
+        "corsarios-buzo-del-naufragio"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/corsarios/cartografo.webp",
+        "docs/arte-conceptual/seis-facciones/corsarios/buzo-del-naufragio.webp"
+      ]
+    },
+    {
+      "faction": "corsarios",
+      "distance": 21,
+      "cards": [
+        "corsarios-tesoro-del-naufragio",
+        "corsarios-taberna-del-sin-puerto"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/corsarios/tesoro-del-naufragio.webp",
+        "docs/arte-conceptual/seis-facciones/corsarios/taberna-del-sin-puerto-corregida.webp"
+      ]
+    },
+    {
+      "faction": "corsarios",
+      "distance": 21,
+      "cards": [
+        "corsarios-timonel-del-arrecife",
+        "corsarios-guardian-del-botin"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/corsarios/timonel.webp",
+        "docs/arte-conceptual/seis-facciones/corsarios/guardian-del-botin.webp"
+      ]
+    },
+    {
+      "faction": "enanos",
+      "distance": 18,
+      "cards": [
+        "enanos-tallador-de-runas-de-piedra",
+        "enanos-muralla-del-salon"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/enanos/tallador-de-runas-de-piedra.webp",
+        "docs/arte-conceptual/seis-facciones/enanos/muralla-del-salon.webp"
+      ]
+    },
+    {
+      "faction": "enanos",
+      "distance": 19,
+      "cards": [
+        "enanos-cantero-del-porton",
+        "enanos-pasadizo-de-los-clanes"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/enanos/cantero.webp",
+        "docs/arte-conceptual/seis-facciones/enanos/pasadizo-de-los-clanes.webp"
+      ]
+    },
+    {
+      "faction": "enanos",
+      "distance": 20,
+      "cards": [
+        "enanos-sellar-el-umbral",
+        "enanos-camino-seguro"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/enanos/sellar-el-umbral.webp",
+        "docs/arte-conceptual/seis-facciones/enanos/camino-seguro.webp"
+      ]
+    },
+    {
+      "faction": "enanos",
+      "distance": 22,
+      "cards": [
+        "enanos-alarma-del-baluarte",
+        "enanos-muralla-del-salon"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/enanos/alarma-del-baluarte.webp",
+        "docs/arte-conceptual/seis-facciones/enanos/muralla-del-salon.webp"
+      ]
+    },
+    {
+      "faction": "enanos",
+      "distance": 22,
+      "cards": [
+        "enanos-alarma-del-baluarte",
+        "enanos-pasadizo-de-los-clanes"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/enanos/alarma-del-baluarte.webp",
+        "docs/arte-conceptual/seis-facciones/enanos/pasadizo-de-los-clanes.webp"
+      ]
+    },
+    {
+      "faction": "hongos",
+      "distance": 14,
+      "cards": [
+        "hongos-maestro-cultivador",
+        "hongos-corazon-del-micelio"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/hongos/maestro-cultivador.webp",
+        "docs/arte-conceptual/seis-facciones/hongos/corazon-del-micelio.webp"
+      ]
+    },
+    {
+      "faction": "hongos",
+      "distance": 16,
+      "cards": [
+        "hongos-tejedor-de-filamentos",
+        "hongos-nido-de-luz"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/hongos/tejedor-de-filamentos.webp",
+        "docs/arte-conceptual/seis-facciones/hongos/nido-de-luz.webp"
+      ]
+    },
+    {
+      "faction": "hongos",
+      "distance": 18,
+      "cards": [
+        "hongos-defensor-de-las-laminas",
+        "hongos-nido-de-luz"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/hongos/defensor-de-las-laminas.webp",
+        "docs/arte-conceptual/seis-facciones/hongos/nido-de-luz.webp"
+      ]
+    },
+    {
+      "faction": "hongos",
+      "distance": 19,
+      "cards": [
+        "hongos-anciano-de-las-geodas",
+        "hongos-resplandor-subterraneo"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/hongos/anciano-de-las-geodas-alternativa.webp",
+        "docs/arte-conceptual/seis-facciones/hongos/resplandor-subterraneo.webp"
+      ]
+    },
+    {
+      "faction": "hongos",
+      "distance": 19,
+      "cards": [
+        "hongos-enlace-vivo",
+        "hongos-floracion-del-valle"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/hongos/enlace-vivo.webp",
+        "docs/arte-conceptual/seis-facciones/hongos/floracion-del-valle.webp"
+      ]
+    },
+    {
+      "faction": "minotauros",
+      "distance": 15,
+      "cards": [
+        "minotauros-guardia-del-pasaje",
+        "minotauros-campeon-de-bronce"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/minotauros/guardia-del-pasaje.webp",
+        "docs/arte-conceptual/seis-facciones/minotauros/campeon-de-bronce-variado-v2.webp"
+      ]
+    },
+    {
+      "faction": "minotauros",
+      "distance": 18,
+      "cards": [
+        "minotauros-guardia-del-pasaje",
+        "minotauros-portador-del-gran-escudo"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/minotauros/guardia-del-pasaje.webp",
+        "docs/arte-conceptual/seis-facciones/minotauros/portador-del-gran-escudo.webp"
+      ]
+    },
+    {
+      "faction": "minotauros",
+      "distance": 19,
+      "cards": [
+        "minotauros-veterano-de-la-arena",
+        "minotauros-arena-de-los-reyes"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/minotauros/veterano.webp",
+        "docs/arte-conceptual/seis-facciones/minotauros/arena-de-los-reyes.webp"
+      ]
+    },
+    {
+      "faction": "minotauros",
+      "distance": 20,
+      "cards": [
+        "minotauros-arquitecto-del-laberinto",
+        "minotauros-titan-de-los-pasajes"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/minotauros/arquitecto-del-laberinto.webp",
+        "docs/arte-conceptual/seis-facciones/minotauros/titan-de-los-pasajes.webp"
+      ]
+    },
+    {
+      "faction": "minotauros",
+      "distance": 20,
+      "cards": [
+        "minotauros-veterano-de-la-arena",
+        "minotauros-campeon-de-bronce"
+      ],
+      "images": [
+        "docs/arte-conceptual/seis-facciones/minotauros/veterano.webp",
+        "docs/arte-conceptual/seis-facciones/minotauros/campeon-de-bronce-variado-v2.webp"
+      ]
+    },
+    {
+      "faction": "orcos",
+      "distance": 14,
+      "cards": [
+        "orcos-carne-para-la-horda",
+        "orcos-la-noche-de-las-hogueras"
+      ],
+      "images": [
+        "public/assets/cards/art/carne-para-la-horda.webp",
+        "public/assets/cards/art/la-noche-de-las-hogueras.webp"
+      ]
+    },
+    {
+      "faction": "orcos",
+      "distance": 15,
+      "cards": [
+        "orcos-berserker-de-la-pira",
+        "orcos-carne-para-la-horda"
+      ],
+      "images": [
+        "public/assets/cards/art/berserker-de-la-pira.webp",
+        "public/assets/cards/art/carne-para-la-horda.webp"
+      ]
+    },
+    {
+      "faction": "orcos",
+      "distance": 16,
+      "cards": [
+        "orcos-bruto-de-hierro-viejo",
+        "orcos-berserker-de-la-pira"
+      ],
+      "images": [
+        "public/assets/cards/art/bruto-de-hierro-viejo.webp",
+        "public/assets/cards/art/berserker-de-la-pira.webp"
+      ]
+    },
+    {
+      "faction": "orcos",
+      "distance": 18,
+      "cards": [
+        "orcos-grito-de-guerra",
+        "orcos-hoguera-del-campamento"
+      ],
+      "images": [
+        "public/assets/cards/art/grito-de-guerra.webp",
+        "public/assets/cards/art/hoguera-del-campamento.webp"
+      ]
+    },
+    {
+      "faction": "orcos",
+      "distance": 20,
+      "cards": [
+        "orcos-arquera-de-colmillo",
+        "orcos-estandarte-de-cascos"
+      ],
+      "images": [
+        "public/assets/cards/art/arquera-de-colmillo.webp",
+        "public/assets/cards/art/estandarte-de-cascos.webp"
+      ]
+    }
+  ]
+}

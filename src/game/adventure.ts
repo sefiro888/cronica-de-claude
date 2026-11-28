@@ -49,6 +49,7 @@ export const bossById = (id?: string): BossDefinition | undefined =>
 
 const STORIES: Readonly<Record<FactionId, readonly [place: string, threat: string, vow: string]>> =
   {
+    orcos: ['el campamento de ceniza', 'una horda en marcha', 'La Horda recuerda a sus caídos'],
     fury: [
       'las puertas de la Caldera',
       'una fragua que late bajo la montaña',

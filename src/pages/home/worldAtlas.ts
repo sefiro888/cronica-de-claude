@@ -28,5 +28,6 @@ export const WORLD_CREATURES: Readonly<Record<FactionId, string>> = {
   olimpo: 'titan-encadenado', sol: 'serpiente-emplumada', bestiario: 'behemot',
   plaga: 'titan-de-la-plaga', marea: 'leviatan-de-las-simas',
   forja: 'coloso-de-la-fundicion', goblins: 'maquina-andante',
+  orcos: 'rufian-de-primera-linea',
   tercios: 'piquero-de-flandes', kalevala: 'aguila-de-pohjola',
 }

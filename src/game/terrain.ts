@@ -90,7 +90,7 @@ export const terrainAt = (state: MatchState, position: Position): TerrainKind | 
 
 /** Las ruinas no se pisan: ni para mover, ni para desplegar, ni para caer empujado. */
 export const isBlocked = (state: MatchState, position: Position): boolean =>
-  terrainAt(state, position) === 'rubble';
+  terrainAt(state, position) === 'rubble' || (state.gates ?? []).some((gate) => !gate.open && gate.position.x === position.x && gate.position.y === position.y);
 
 /** Cuánto daño a distancia ahorra la cobertura al que está encima. */
 export const COVER_REDUCTION = 1;

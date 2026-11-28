@@ -1,0 +1,922 @@
+{
+  "status": "draft-not-playable",
+  "decks": [
+    {
+      "id": "borrador-corsarios",
+      "faction": "corsarios",
+      "commanderId": "marek-el-sin-puerto",
+      "cards": [
+        {
+          "cardId": "corsarios-fuente-de-bruma",
+          "count": 20
+        },
+        {
+          "cardId": "corsarios-vigia-de-la-niebla",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-timonel-del-arrecife",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-cartografo-de-mareas-viejas",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-abordador-del-velo",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-contramaestre-del-puerto-oculto",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-artillero-de-la-bruma",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-buzo-del-naufragio",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-cocinero-de-a-bordo",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-navegante-del-faro-roto",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-espadachin-del-muelle",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-grumete-de-la-campana",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-guardian-del-botin",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-capitan-de-la-quilla-negra",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-cazador-de-recompensas",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-corsario-de-las-mil-tormentas",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-manto-de-niebla",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-abordaje-entre-brumas",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-rumbo-desconocido",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-tesoro-del-naufragio",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-emboscada-del-faro",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-senal-de-la-campana",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-escape-entre-arrecifes",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-la-ultima-travesia",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-faro-del-puerto-oculto",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-muelle-de-las-cadenas",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-almacen-de-botin",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-taberna-del-sin-puerto",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-astillero-de-niebla",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-observatorio-de-las-rocas",
+          "count": 1
+        },
+        {
+          "cardId": "corsarios-navio-de-la-quilla-negra",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "borrador-hongos",
+      "faction": "hongos",
+      "commanderId": "lumino-voz-de-la-red",
+      "cards": [
+        {
+          "cardId": "hongos-fuente-de-micelio",
+          "count": 20
+        },
+        {
+          "cardId": "hongos-jardinero-de-esporas",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-explorador-de-las-geodas",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-guardian-del-micelio",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-constructor-del-micelio",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-portador-de-luz-esporada",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-vigia-del-puente-vivo",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-maestro-cultivador",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-caminante-de-raices",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-sanador-de-la-comunidad",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-corredor-del-estanque",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-anciano-de-las-geodas",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-defensor-de-las-laminas",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-mensajero-de-la-red",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-tejedor-de-filamentos",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-coloso-de-la-caverna",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-espora-protectora",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-canto-de-los-filamentos",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-resplandor-subterraneo",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-enlace-vivo",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-ecos-de-la-comunidad",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-luz-entre-sombras",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-floracion-del-valle",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-la-gran-conexion",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-torre-de-las-raices",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-huerto-de-la-caverna",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-puente-de-filamentos",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-santuario-de-esporas",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-observatorio-de-geodas",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-nido-de-luz",
+          "count": 1
+        },
+        {
+          "cardId": "hongos-corazon-del-micelio",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "borrador-enanos",
+      "faction": "enanos",
+      "commanderId": "brottor-guardian-del-umbral",
+      "cards": [
+        {
+          "cardId": "enanos-fuente-del-umbral",
+          "count": 20
+        },
+        {
+          "cardId": "enanos-cantero-del-porton",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-escudero-de-la-puerta",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-explorador-del-umbral",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-maestro-de-llaves",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-vigia-de-las-murallas",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-heraldo-del-porton",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-veterano-de-las-profundidades",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-guardian-del-umbral",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-tallador-de-runas-de-piedra",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-constructor-de-murallas",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-lancero-del-pasadizo",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-centinela-del-salon",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-portador-del-gran-escudo",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-defensor-de-los-ancestros",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-coloso-de-las-puertas",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-sellar-el-umbral",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-abrir-las-puertas",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-alarma-del-baluarte",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-cerco-de-escudos",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-ultima-linea",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-camino-seguro",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-juramento-del-portero",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-la-puerta-resiste",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-puerta-de-los-ancestros",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-sala-de-las-llaves",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-muralla-del-salon",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-atalaya-de-piedra",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-bastion-del-umbral",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-pasadizo-de-los-clanes",
+          "count": 1
+        },
+        {
+          "cardId": "enanos-gran-puerta-profunda",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "borrador-centauros",
+      "faction": "centauros",
+      "commanderId": "sairon-explorador-del-horizonte",
+      "cards": [
+        {
+          "cardId": "centauros-fuente-del-horizonte",
+          "count": 20
+        },
+        {
+          "cardId": "centauros-mensajero-de-la-llanura",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-arquero-de-la-colina",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-lancero-del-campamento",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-rastreador-de-las-hierbas",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-guardian-de-las-tiendas",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-sanador-del-rebano",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-vigia-del-horizonte",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-constructor-de-estandartes",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-corredor-del-rio",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-jinete-de-la-tormenta",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-arquero-de-la-luna",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-heraldo-de-las-tribus",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-defensor-de-la-caravana",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-veterano-del-alba",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-senor-de-las-grandes-llanuras",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-carga-de-las-llanuras",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-flecha-en-movimiento",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-rumbo-al-horizonte",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-vuelta-entre-hierbas",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-alarma-de-la-caravana",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-lluvia-de-flechas",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-retirada-fingida",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-el-gran-galope",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-campamento-de-las-tribus",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-estandarte-del-viento",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-tienda-del-sanador",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-mirador-de-la-llanura",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-corral-de-la-caravana",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-circulo-de-los-ancianos",
+          "count": 1
+        },
+        {
+          "cardId": "centauros-refugio-del-horizonte",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "borrador-minotauros",
+      "faction": "minotauros",
+      "commanderId": "dhorak-rey-del-umbral-de-arena",
+      "cards": [
+        {
+          "cardId": "minotauros-fuente-del-laberinto",
+          "count": 20
+        },
+        {
+          "cardId": "minotauros-guerrero-del-umbral",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-heraldo-de-los-reyes",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-veterano-de-la-arena",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-arquitecto-del-laberinto",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-guardia-del-pasaje",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-campeon-de-bronce",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-juez-de-los-desafios",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-lancero-del-corredor",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-defensor-de-las-puertas",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-portador-del-gran-escudo",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-caminante-del-laberinto",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-heredero-del-asta-rota",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-vigia-de-la-arena",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-senor-de-la-puerta",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-titan-de-los-pasajes",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-el-ultimo-desafio",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-carga-del-rey",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-grito-de-la-arena",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-cerrar-el-pasaje",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-furia-del-campeon",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-desafio-de-honor",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-rugido-del-laberinto",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-la-gran-embestida",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-arena-de-los-reyes",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-puerta-del-laberinto",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-salon-de-los-escudos",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-corredor-de-bronce",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-gradas-de-los-clanes",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-tumba-de-los-campeones",
+          "count": 1
+        },
+        {
+          "cardId": "minotauros-corazon-del-laberinto",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "borrador-orcos",
+      "faction": "orcos",
+      "commanderId": "ghorak-el-que-cuenta-cascos",
+      "cards": [
+        {
+          "cardId": "orcos-fuente-orcos",
+          "count": 20
+        },
+        {
+          "cardId": "orcos-rufian-de-primera-linea",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-cachorro-de-la-horda",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-arquera-de-colmillo",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-jinete-de-hiena-gris",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-tamborilero-de-guerra",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-comedor-de-despojos",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-portador-de-cascos",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-chamana-de-la-ceniza",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-bruto-de-hierro-viejo",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-rastreadora-de-sangre",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-berserker-de-la-pira",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-matriarca-del-hueso",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-verdugo-de-la-horda",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-el-que-vuelve-de-la-pila",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-rinoceronte-de-guerra",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-grito-de-guerra",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-golpe-al-caido",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-reparto-del-botin",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-carne-para-la-horda",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-sangre-en-la-tierra",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-banquete-tras-la-batalla",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-la-noche-de-las-hogueras",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-la-ultima-carga",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-tambor-de-la-horda",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-empalizada-de-huesos",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-hoguera-del-campamento",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-pozo-de-despojos",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-estandarte-de-cascos",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-arena-de-desafios",
+          "count": 1
+        },
+        {
+          "cardId": "orcos-el-gran-tumulo",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "borrador-colosos",
+      "faction": "colosos",
+      "commanderId": "turia-la-madre-de-la-manada",
+      "cards": [
+        {
+          "cardId": "colosos-fuente-colosos",
+          "count": 20
+        },
+        {
+          "cardId": "colosos-pelecanimimo-de-las-hoyas",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-aragosaurio-joven",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-repenomamo-ladron-de-huevos",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-iberomesornis-de-cuenca",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-demandasaurio-de-la-sierra",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-proa-de-teruel",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-raptor-emplumado",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-lohuecosuco-de-la-orilla",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-europejara-de-cresta",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-rana-del-diablo",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-concavenator-el-jorobado",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-sanajeh-la-que-espera-en-el-nido",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-lohuecotitan-el-gigante-de-cuenca",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-el-tirano-de-las-marismas",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-hatzegopteryx-de-la-isla",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-estampida-del-rebano",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-bajo-los-helechos",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-la-caza-en-manada",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-puesta-de-primavera",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-el-ambar-que-atrapa",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-el-mosasaurio-emerge",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-la-ley-del-mas-grande",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-la-larga-migracion",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-nido-de-raptores",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-nido-de-la-manada",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-bosque-de-helechos",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-cienaga-de-cicadas",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-nidal-de-coll-de-nargo",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-las-huellas-de-enciso",
+          "count": 1
+        },
+        {
+          "cardId": "colosos-la-estrella-que-cae",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

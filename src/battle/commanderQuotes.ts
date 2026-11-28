@@ -12,6 +12,7 @@ export type QuoteMoment = 'power' | 'hurt' | 'win'
 type Quotes = Readonly<Record<QuoteMoment, readonly string[]>>
 
 export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
+  orcos: { power: ['¡Otra vez!', '¡Que no pare la carga!'], hurt: ['¡Aguantad!', '¡La Horda resiste!'], win: ['La Horda sigue en pie.', '¡Alzad los trofeos!'] },
   fury: {
     power: ['¡Que arda todo lo que se mueva!', 'La caldera ha despertado.'],
     hurt: ['¿Eso es todo? Me has hecho cosquillas.', 'Cada golpe aviva el fuego.'],

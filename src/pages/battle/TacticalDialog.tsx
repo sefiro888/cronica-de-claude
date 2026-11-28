@@ -3,7 +3,7 @@ import { CARD_BY_ID, COMMANDER_BY_ID, decisionOptions, type GameAction, type Mat
 import { withBase } from '../../utils/assets';
 import styles from '../BattlePage.module.css';
 
-const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna' };
+const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mycelium: 'Elige una unidad de tu red' };
 
 export function TacticalDialog({ match, onChoose }: { readonly match: MatchState; readonly onChoose: (action: GameAction) => void }) {
   const [selectedPiece, setSelectedPiece] = useState('');
@@ -38,19 +38,19 @@ export function TacticalDialog({ match, onChoose }: { readonly match: MatchState
     <section ref={dialog} className={`${styles.scry} ${styles.decisionDialog}`} role="dialog" aria-modal="true" aria-label="Elección táctica" onKeyDown={trapFocus}>
       <header className={styles.decisionHeader}>
         {sourceArt && <img src={withBase(sourceArt)} alt="" />}
-        <div><small>{sourceName}</small><h2>{descriptions[decision.kind]}</h2></div>
+        <div><small>{sourceName}</small><h2>{decision.reason === 'centaur-retreat' ? 'Elige dónde retirarte' : descriptions[decision.kind]}</h2></div>
       </header>
-      {decision.remaining > 1 && <p className={styles.decisionRules}>Puedes seleccionar hasta {decision.remaining} unidades distintas.</p>}
+      {decision.remaining > 1 && <p className={styles.decisionRules}>{decision.kind === 'gate' ? `Puedes construir hasta ${decision.remaining} puertas.` : `Puedes seleccionar hasta ${decision.remaining} unidades distintas.`}</p>}
       {decision.kind === 'line' ? <label className={styles.decisionField}>Zona <select aria-label="Fila o columna" value={`${line?.axis}-${line?.index}`} onChange={(event) => setSelectedLine(event.target.value)}>
         {options.map((option) => <option key={`${option.axis}-${option.index}`} value={`${option.axis}-${option.index}`}>{option.axis === 'row' ? 'Fila' : 'Columna'} {(option.index ?? 0) + 1}</option>)}
-      </select></label> : <label className={styles.decisionField}>Unidad <select aria-label="Unidad de la elección" value={pieceId ?? ''} onChange={(event) => setSelectedPiece(event.target.value)}>
+      </select></label> : decision.kind === 'gate' ? null : <label className={styles.decisionField}>Unidad <select aria-label="Unidad de la elección" value={pieceId ?? ''} onChange={(event) => setSelectedPiece(event.target.value)}>
         {pieceIds.map((id) => { const piece = match.board.find((unit) => unit.instanceId === id)!; return <option key={id} value={id}>{CARD_BY_ID[piece.cardId]?.name} · casilla {piece.position.x + 1}, {piece.position.y + 1}</option>; })}
       </select></label>}
-      {decision.kind === 'move' && <label className={styles.decisionField}>Destino <select aria-label="Destino de la unidad" value={destination?.to ? `${destination.to.x},${destination.to.y}` : ''} onChange={(event) => setSelectedDestination(event.target.value)}>
+      {(decision.kind === 'move' || decision.kind === 'gate') && <label className={styles.decisionField}>Destino <select aria-label={decision.kind === 'gate' ? 'Casilla de la puerta' : 'Destino de la unidad'} value={destination?.to ? `${destination.to.x},${destination.to.y}` : ''} onChange={(event) => setSelectedDestination(event.target.value)}>
         {destinations.map((option) => <option key={`${option.to!.x},${option.to!.y}`} value={`${option.to!.x},${option.to!.y}`}>Casilla {option.to!.x + 1}, {option.to!.y + 1}</option>)}
       </select></label>}
       <div className={styles.decisionActions}><button className={styles.confirmMulligan} disabled={!options.length} onClick={() => onChoose({ type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id,
-        ...(decision.kind === 'line' ? line : decision.kind === 'move' ? destination : { pieceId }),
+        ...(decision.kind === 'line' ? line : decision.kind === 'move' || decision.kind === 'gate' ? destination : { pieceId }),
       })}>Confirmar selección</button>
       {(decision.optional || !options.length) && <button className={styles.decisionSkip} onClick={() => onChoose({ type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id, skip: true })}>Continuar sin otra selección</button>}</div>
     </section>

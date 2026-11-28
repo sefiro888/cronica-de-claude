@@ -73,6 +73,14 @@
 .rightPanel { right: 12px; display: flex; flex-direction: column; }
 .rightPanel[data-context-empty] { bottom: auto; }
 .panelSection { padding: 15px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.gateControls { padding: 12px 15px; border-top: 1px solid #765e38; color: #eadbb8; background: linear-gradient(145deg, #292016, #11151d); }
+.gateControls h3 { margin: 0; color: #f3ce86; font-size: 14px; }
+.gateControls p { margin: 4px 0 8px; color: #c3b59d; font-size: 11px; }
+.gateRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11px; }
+.gateRow small { display: block; color: #d4b77b; }
+.gateRow button { padding: 5px 8px; border: 1px solid #9b7945; border-radius: 4px; color: #f7e5b8; background: #302416; cursor: pointer; }
+.gateRow button:disabled { opacity: .45; cursor: not-allowed; }
+.gateRow button:focus-visible { outline: 2px solid #ffe8a4; outline-offset: 2px; }
 /* Duna — Ofrenda: interruptor de pagar Vida por el efecto mejorado. Va en rojo
    apagado y no en dorado a propósito: lo que se gasta aquí es tu Nexo. */
 .offering {
@@ -141,6 +149,11 @@
 @keyframes hintIn { from { opacity: 0; transform: translateY(3px); } }
 .cast { width: 100%; margin-top: 12px; padding: 9px; border: 1px solid var(--line-bright); color: #161006; background: linear-gradient(#dfc06f,#a97931); font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
 .cast:hover { filter: brightness(1.08); }
+.devourChoices { display: grid; gap: 7px; padding: 12px 14px; border-top: 1px solid #b97f4055; background: linear-gradient(135deg, #312019, #11161a); }
+.devourChoices strong { color: #ffd58a; font-family: Georgia, serif; font-size: 15px; }
+.devourChoices p { margin: 0; color: #e0d3bd; font-size: 12px; line-height: 1.4; }
+.devourChoices button { padding: 8px; border: 1px solid #ba8749; background: #261b16; color: #ffe1a6; text-align: left; cursor: pointer; }
+.devourChoices button:hover, .devourChoices button:focus-visible { background: #54321f; outline: 2px solid #f6d58c; outline-offset: 1px; }
 
 /* Botón de turno: placa rúnica compacta con estados claros. */
 .turnDock { padding: 12px 14px 14px; border-top: 1px solid rgba(255,255,255,.07); }

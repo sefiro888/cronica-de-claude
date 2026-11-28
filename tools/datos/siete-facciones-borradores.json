@@ -1,0 +1,2355 @@
+{
+  "status": "draft-not-playable",
+  "cards": [
+    {
+      "id": "corsarios-fuente-de-bruma",
+      "faction": "corsarios",
+      "name": "Fuente de Bruma",
+      "type": "mana",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 0
+      },
+      "rules": "Agota esta fuente: genera 1 de Esencia de Bruma.",
+      "flavor": "Hay rutas que solo el farol recuerda"
+    },
+    {
+      "id": "corsarios-vigia-de-la-niebla",
+      "faction": "corsarios",
+      "name": "Vigía de la Niebla",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "range": 2,
+      "movement": 2,
+      "rules": "Al entrar, crea Niebla en su casilla.",
+      "flavor": "«La costa no desapareció; aprendió a esconderse»."
+    },
+    {
+      "id": "corsarios-timonel-del-arrecife",
+      "faction": "corsarios",
+      "name": "Timonel del Arrecife",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, puedes mover otra unidad aliada adyacente a una casilla vacía adyacente a ella.",
+      "flavor": "«Una cuarta a estribor puede salvar una vida»."
+    },
+    {
+      "id": "corsarios-cartografo-de-mareas-viejas",
+      "faction": "corsarios",
+      "name": "Cartógrafo de Mareas Viejas",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, escruta 2. Si ocupa Niebla, roba 1 carta.",
+      "flavor": "«Aquí el mapa termina. La ruta no»."
+    },
+    {
+      "id": "corsarios-abordador-del-velo",
+      "faction": "corsarios",
+      "name": "Abordador del Velo",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 2,
+      "range": 1,
+      "movement": 2,
+      "rules": "Impulso. Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque.",
+      "flavor": "«Cuando ven el garfio, ya es tarde»."
+    },
+    {
+      "id": "corsarios-contramaestre-del-puerto-oculto",
+      "faction": "corsarios",
+      "name": "Contramaestre del Puerto Oculto",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Saqueo: otra unidad aliada gana +1 Ataque hasta el final del turno.",
+      "flavor": "«Reparte el botín antes de repartir órdenes»."
+    },
+    {
+      "id": "corsarios-artillero-de-la-bruma",
+      "faction": "corsarios",
+      "name": "Artillero de la Bruma",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 3,
+      "movement": 1,
+      "rules": "Al atacar desde Niebla, inflige 1 de daño al objetivo antes del daño de combate.",
+      "flavor": "«La detonación llega después de la sorpresa»."
+    },
+    {
+      "id": "corsarios-buzo-del-naufragio",
+      "faction": "corsarios",
+      "name": "Buzo del Naufragio",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, si tienes una carta en tu descarte, escruta 1.",
+      "flavor": "«Cada naufragio guarda una segunda oportunidad»."
+    },
+    {
+      "id": "corsarios-cocinero-de-a-bordo",
+      "faction": "corsarios",
+      "name": "Cocinero de a Bordo",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a otra unidad aliada adyacente dañada.",
+      "flavor": "«Nadie lucha bien con el estómago vacío»."
+    },
+    {
+      "id": "corsarios-navegante-del-faro-roto",
+      "faction": "corsarios",
+      "name": "Navegante del Faro Roto",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "rules": "Una vez por turno, después de moverse, puede crear Niebla en la casilla que acaba de abandonar.",
+      "flavor": "«Su brújula señala aquello que otros olvidan»."
+    },
+    {
+      "id": "corsarios-espadachin-del-muelle",
+      "faction": "corsarios",
+      "name": "Espadachín del Muelle",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 2,
+      "range": 1,
+      "movement": 2,
+      "rules": "Golpe veloz.",
+      "flavor": "«La cubierta mojada decide quién sigue en pie»."
+    },
+    {
+      "id": "corsarios-grumete-de-la-campana",
+      "faction": "corsarios",
+      "name": "Grumete de la Campana",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, una unidad aliada adyacente gana +1 Ataque hasta el final del turno.",
+      "flavor": "«Toca una vez por peligro y dos por gloria»."
+    },
+    {
+      "id": "corsarios-guardian-del-botin",
+      "faction": "corsarios",
+      "name": "Guardián del Botín",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 5,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Saqueo: gana escudo 1.",
+      "flavor": "«La llave duerme debajo de su almohada»."
+    },
+    {
+      "id": "corsarios-capitan-de-la-quilla-negra",
+      "faction": "corsarios",
+      "name": "Capitán de la Quilla Negra",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 4,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, crea Niebla en hasta dos casillas vacías. Saqueo: roba 1 carta.",
+      "flavor": "«No hay puerto capaz de encadenar su barco»."
+    },
+    {
+      "id": "corsarios-cazador-de-recompensas",
+      "faction": "corsarios",
+      "name": "Cazador de Recompensas",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 3,
+      "range": 2,
+      "movement": 2,
+      "rules": "La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.",
+      "flavor": "«Prefiere los contratos que tienen nombre»."
+    },
+    {
+      "id": "corsarios-corsario-de-las-mil-tormentas",
+      "faction": "corsarios",
+      "name": "Corsario de las Mil Tormentas",
+      "type": "unit",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "attack": 5,
+      "health": 5,
+      "range": 2,
+      "movement": 3,
+      "rules": "Impulso. Al atacar desde Niebla, inflige 2 de daño al Nexo enemigo.",
+      "flavor": "«Ninguna tormenta consiguió reclamarlo»."
+    },
+    {
+      "id": "corsarios-manto-de-niebla",
+      "faction": "corsarios",
+      "name": "Manto de Niebla",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Crea Niebla en hasta dos casillas elegidas.",
+      "flavor": "«El mar borró los testigos»."
+    },
+    {
+      "id": "corsarios-abordaje-entre-brumas",
+      "faction": "corsarios",
+      "name": "Abordaje entre Brumas",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada en Niebla gana +2 Ataque hasta el final del turno y puede moverse una casilla.",
+      "flavor": "«Tres garfios bastan para cambiar una bandera»."
+    },
+    {
+      "id": "corsarios-rumbo-desconocido",
+      "faction": "corsarios",
+      "name": "Rumbo Desconocido",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Escruta 2 y roba 1 carta.",
+      "flavor": "«No todos los tesoros figuran en un mapa»."
+    },
+    {
+      "id": "corsarios-tesoro-del-naufragio",
+      "faction": "corsarios",
+      "name": "Tesoro del Naufragio",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "rules": "Roba 2 cartas. Si activaste Saqueo este turno, cura 2 de Vida a tu Nexo.",
+      "flavor": "«El fondo del mar cobra por guardar secretos»."
+    },
+    {
+      "id": "corsarios-emboscada-del-faro",
+      "faction": "corsarios",
+      "name": "Emboscada del Faro",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Inflige 3 de daño a una unidad enemiga. Si está en Niebla, inflige 4 en su lugar.",
+      "flavor": "«La señal era para nosotros»."
+    },
+    {
+      "id": "corsarios-senal-de-la-campana",
+      "faction": "corsarios",
+      "name": "Señal de la Campana",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +2 Ataque hasta el final del turno. Crea Niebla en su casilla.",
+      "flavor": "«Una campanada y todas las velas responden»."
+    },
+    {
+      "id": "corsarios-escape-entre-arrecifes",
+      "faction": "corsarios",
+      "name": "Escape entre Arrecifes",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Mueve una unidad aliada hasta dos casillas a un destino legal y crea Niebla en su casilla final. No recupera su ataque.",
+      "flavor": "«Quien conoce las rocas no teme la persecución»."
+    },
+    {
+      "id": "corsarios-la-ultima-travesia",
+      "faction": "corsarios",
+      "name": "La Última Travesía",
+      "type": "instant",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 2
+      },
+      "rules": "Inflige 2 de daño a cada unidad enemiga. Crea Niebla en las casillas de tus unidades supervivientes.",
+      "flavor": "«No todos regresaron, pero la flota sí»."
+    },
+    {
+      "id": "corsarios-faro-del-puerto-oculto",
+      "faction": "corsarios",
+      "name": "Faro del Puerto Oculto",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 3,
+      "rules": "Al comienzo de tu turno, crea Niebla en una casilla aliada ocupada elegida.",
+      "flavor": "«Su luz se ve solo desde casa»."
+    },
+    {
+      "id": "corsarios-muelle-de-las-cadenas",
+      "faction": "corsarios",
+      "name": "Muelle de las Cadenas",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "La primera unidad aliada que entra cada turno gana +1 Vida permanente.",
+      "flavor": "«Las cadenas sujetan barcos, no voluntades»."
+    },
+    {
+      "id": "corsarios-almacen-de-botin",
+      "faction": "corsarios",
+      "name": "Almacén de Botín",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 3,
+      "rules": "Saqueo: escruta 1.",
+      "flavor": "«Hay un estante para cada historia»."
+    },
+    {
+      "id": "corsarios-taberna-del-sin-puerto",
+      "faction": "corsarios",
+      "name": "Taberna del Sin Puerto",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a una unidad aliada dañada elegida.",
+      "flavor": "«En esta mesa nadie pregunta de dónde vienes»."
+    },
+    {
+      "id": "corsarios-astillero-de-niebla",
+      "faction": "corsarios",
+      "name": "Astillero de Niebla",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "La primera vez que una unidad aliada entra en Niebla cada turno, gana escudo 1.",
+      "flavor": "«Los mejores barcos se construyen lejos de las miradas»."
+    },
+    {
+      "id": "corsarios-observatorio-de-las-rocas",
+      "faction": "corsarios",
+      "name": "Observatorio de las Rocas",
+      "type": "structure",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, escruta 1. Si controlas una unidad en Niebla, roba 1 carta.",
+      "flavor": "«Desde aquí incluso el horizonte tiene escondites»."
+    },
+    {
+      "id": "corsarios-navio-de-la-quilla-negra",
+      "faction": "corsarios",
+      "name": "Navío de la Quilla Negra",
+      "type": "structure",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "resistance": 6,
+      "rules": "Al comienzo de tu turno, crea Niebla en hasta dos casillas elegidas. Saqueo: inflige 1 de daño al Nexo enemigo.",
+      "flavor": "«Su sombra llega al puerto antes que su tripulación»."
+    },
+    {
+      "id": "hongos-fuente-de-micelio",
+      "faction": "hongos",
+      "name": "Fuente de Micelio",
+      "type": "mana",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 0
+      },
+      "rules": "Agota esta fuente: genera 1 de Esencia de Micelio.",
+      "flavor": "Bajo cada raíz, la comunidad escucha"
+    },
+    {
+      "id": "hongos-jardinero-de-esporas",
+      "faction": "hongos",
+      "name": "Jardinero de Esporas",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, cura 1 a otra unidad aliada de su red.",
+      "flavor": "«Cultiva luz donde nadie miraba»."
+    },
+    {
+      "id": "hongos-explorador-de-las-geodas",
+      "faction": "hongos",
+      "name": "Explorador de las Geodas",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, escruta 1.",
+      "flavor": "«Cada cristal guarda una dirección»."
+    },
+    {
+      "id": "hongos-guardian-del-micelio",
+      "faction": "hongos",
+      "name": "Guardián del Micelio",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Mientras comparta red con otra pieza, tiene +1 Vida máxima.",
+      "flavor": "«Sus raíces llegan antes que sus pasos»."
+    },
+    {
+      "id": "hongos-constructor-del-micelio",
+      "faction": "hongos",
+      "name": "Constructor del Micelio",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, una estructura aliada de su red recupera 2 de Resistencia.",
+      "flavor": "«Todo puente empieza por un hilo»."
+    },
+    {
+      "id": "hongos-portador-de-luz-esporada",
+      "faction": "hongos",
+      "name": "Portador de Luz Esporada",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "range": 2,
+      "movement": 2,
+      "rules": "Al entrar, otra unidad aliada de su red gana +1 Ataque hasta el final del turno.",
+      "flavor": "«Lleva el alba bajo tierra»."
+    },
+    {
+      "id": "hongos-vigia-del-puente-vivo",
+      "faction": "hongos",
+      "name": "Vigía del Puente Vivo",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 2,
+      "movement": 1,
+      "rules": "Mientras comparta red con otra pieza, tiene +1 Alcance.",
+      "flavor": "«Observa donde terminan las raíces»."
+    },
+    {
+      "id": "hongos-maestro-cultivador",
+      "faction": "hongos",
+      "name": "Maestro Cultivador",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Al comienzo de tu turno, cura 1 a otra unidad aliada dañada de su red.",
+      "flavor": "«Crecer también es una forma de cuidar»."
+    },
+    {
+      "id": "hongos-caminante-de-raices",
+      "faction": "hongos",
+      "name": "Caminante de Raíces",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "rules": "Impulso.",
+      "flavor": "«Ningún sendero permanece quieto»."
+    },
+    {
+      "id": "hongos-sanador-de-la-comunidad",
+      "faction": "hongos",
+      "name": "Sanador de la Comunidad",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, cura 2 a otra unidad aliada de su red.",
+      "flavor": "«Una herida de uno preocupa a todos»."
+    },
+    {
+      "id": "hongos-corredor-del-estanque",
+      "faction": "hongos",
+      "name": "Corredor del Estanque",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 2,
+      "range": 1,
+      "movement": 3,
+      "rules": "Si comparte red con otra pieza al atacar, gana +1 Ataque durante ese ataque.",
+      "flavor": "«La superficie apenas llega a tocarlo»."
+    },
+    {
+      "id": "hongos-anciano-de-las-geodas",
+      "faction": "hongos",
+      "name": "Anciano de las Geodas",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 5,
+      "range": 2,
+      "movement": 1,
+      "rules": "Al comienzo de tu turno, si comparte red con otra pieza, escruta 1.",
+      "flavor": "«Escuchó crecer la piedra»."
+    },
+    {
+      "id": "hongos-defensor-de-las-laminas",
+      "faction": "hongos",
+      "name": "Defensor de las Láminas",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Al entrar, gana escudo 1 si comparte red con otra pieza.",
+      "flavor": "«Sus láminas resisten como escudos»."
+    },
+    {
+      "id": "hongos-mensajero-de-la-red",
+      "faction": "hongos",
+      "name": "Mensajero de la Red",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "range": 1,
+      "movement": 3,
+      "rules": "Al entrar, otra unidad aliada de su red gana +1 Movimiento hasta el final del turno.",
+      "flavor": "«Una noticia viaja por mil raíces»."
+    },
+    {
+      "id": "hongos-tejedor-de-filamentos",
+      "faction": "hongos",
+      "name": "Tejedor de Filamentos",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 2,
+      "movement": 2,
+      "rules": "Al entrar, otra unidad aliada de su red gana +1/+1 permanente.",
+      "flavor": "«Anuda fuerzas, no destinos»."
+    },
+    {
+      "id": "hongos-coloso-de-la-caverna",
+      "faction": "hongos",
+      "name": "Coloso de la Caverna",
+      "type": "unit",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "attack": 5,
+      "health": 6,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Si comparte red con al menos otras dos piezas aliadas, tiene +2 Ataque.",
+      "flavor": "«El techo tiembla cuando protege a los suyos»."
+    },
+    {
+      "id": "hongos-espora-protectora",
+      "faction": "hongos",
+      "name": "Espora Protectora",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana escudo 2.",
+      "flavor": "«Lo frágil también sabe proteger»."
+    },
+    {
+      "id": "hongos-canto-de-los-filamentos",
+      "faction": "hongos",
+      "name": "Canto de los Filamentos",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada y hasta otra unidad aliada de su red ganan +1 Ataque hasta el final del turno.",
+      "flavor": "«Una voz encuentra a las demás»."
+    },
+    {
+      "id": "hongos-resplandor-subterraneo",
+      "faction": "hongos",
+      "name": "Resplandor Subterráneo",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Cura 3 a una unidad aliada; escruta 1.",
+      "flavor": "«La oscuridad no siempre es ausencia»."
+    },
+    {
+      "id": "hongos-enlace-vivo",
+      "faction": "hongos",
+      "name": "Enlace Vivo",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Mueve una unidad aliada una casilla a un destino legal. Si queda conectada a otra pieza, gana +1/+1 permanente.",
+      "flavor": "«El camino se forma al encontrarse»."
+    },
+    {
+      "id": "hongos-ecos-de-la-comunidad",
+      "faction": "hongos",
+      "name": "Ecos de la Comunidad",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "rules": "Roba 1 carta; roba otra si controlas una red de al menos tres piezas.",
+      "flavor": "«Una memoria pertenece a todos»."
+    },
+    {
+      "id": "hongos-luz-entre-sombras",
+      "faction": "hongos",
+      "name": "Luz entre Sombras",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Inflige 2 de daño a una unidad enemiga.",
+      "flavor": "«Hasta la sombra conoce el brillo»."
+    },
+    {
+      "id": "hongos-floracion-del-valle",
+      "faction": "hongos",
+      "name": "Floración del Valle",
+      "type": "instant",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "rules": "Cura 2 a todas tus unidades y repara 2 a tus estructuras.",
+      "flavor": "«La caverna despertó de golpe»."
+    },
+    {
+      "id": "hongos-la-gran-conexion",
+      "faction": "hongos",
+      "name": "La Gran Conexión",
+      "type": "instant",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "rules": "Elige una unidad aliada: ella y las demás unidades aliadas de su red ganan +2/+2 permanente.",
+      "flavor": "«Miles de caminos, una sola promesa»."
+    },
+    {
+      "id": "hongos-torre-de-las-raices",
+      "faction": "hongos",
+      "name": "Torre de las Raíces",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada de su red.",
+      "flavor": "«Sus cimientos buscan compañía»."
+    },
+    {
+      "id": "hongos-huerto-de-la-caverna",
+      "faction": "hongos",
+      "name": "Huerto de la Caverna",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 3,
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo.",
+      "flavor": "«Alimenta a quienes mantienen la luz»."
+    },
+    {
+      "id": "hongos-puente-de-filamentos",
+      "faction": "hongos",
+      "name": "Puente de Filamentos",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Cuenta como pieza de Hongos para conectar la red. Al entrar, escruta 1.",
+      "flavor": "«El abismo no interrumpe la conversación»."
+    },
+    {
+      "id": "hongos-santuario-de-esporas",
+      "faction": "hongos",
+      "name": "Santuario de Esporas",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "La primera unidad aliada que entra en su red cada turno gana escudo 1.",
+      "flavor": "«Cada recién llegado encuentra refugio»."
+    },
+    {
+      "id": "hongos-observatorio-de-geodas",
+      "faction": "hongos",
+      "name": "Observatorio de Geodas",
+      "type": "structure",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.",
+      "flavor": "«Las estrellas también crecen bajo la tierra»."
+    },
+    {
+      "id": "hongos-nido-de-luz",
+      "faction": "hongos",
+      "name": "Nido de Luz",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 3,
+      "rules": "La primera unidad aliada que entra en su red cada turno gana +1 Vida permanente.",
+      "flavor": "«La primera luz siempre se comparte»."
+    },
+    {
+      "id": "hongos-corazon-del-micelio",
+      "faction": "hongos",
+      "name": "Corazón del Micelio",
+      "type": "structure",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "resistance": 6,
+      "rules": "Al comienzo de tu turno, otra unidad aliada de su red elegida gana +1/+1 permanente.",
+      "flavor": "«Ninguna raíz late sola»."
+    },
+    {
+      "id": "enanos-fuente-del-umbral",
+      "faction": "enanos",
+      "name": "Fuente del Umbral",
+      "type": "mana",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 0
+      },
+      "rules": "Agota esta fuente: genera 1 de Esencia del Umbral.",
+      "flavor": "Hasta la piedra guarda una llave"
+    },
+    {
+      "id": "enanos-cantero-del-porton",
+      "faction": "enanos",
+      "name": "Cantero del Portón",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+      "flavor": "«La primera defensa es una piedra bien colocada»."
+    },
+    {
+      "id": "enanos-escudero-de-la-puerta",
+      "faction": "enanos",
+      "name": "Escudero de la Puerta",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "range": 1,
+      "movement": 2,
+      "rules": "Guardián.",
+      "flavor": "«Su escudo es mayor que sus dudas»."
+    },
+    {
+      "id": "enanos-explorador-del-umbral",
+      "faction": "enanos",
+      "name": "Explorador del Umbral",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "range": 1,
+      "movement": 3,
+      "rules": "Al entrar, escruta 1.",
+      "flavor": "«Conoce el otro lado de cada cerradura»."
+    },
+    {
+      "id": "enanos-maestro-de-llaves",
+      "faction": "enanos",
+      "name": "Maestro de Llaves",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Una vez durante tu turno puedes cambiar el estado de una puerta propia adicional.",
+      "flavor": "«Cada llave tiene su historia»."
+    },
+    {
+      "id": "enanos-vigia-de-las-murallas",
+      "faction": "enanos",
+      "name": "Vigía de las Murallas",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 2,
+      "movement": 1,
+      "rules": "Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.",
+      "flavor": "«Ve la amenaza antes que el horizonte»."
+    },
+    {
+      "id": "enanos-heraldo-del-porton",
+      "faction": "enanos",
+      "name": "Heraldo del Portón",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, otra unidad aliada adyacente gana +1 Ataque hasta el final del turno.",
+      "flavor": "«Una nota basta para despertar la montaña»."
+    },
+    {
+      "id": "enanos-veterano-de-las-profundidades",
+      "faction": "enanos",
+      "name": "Veterano de las Profundidades",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián.",
+      "flavor": "«Ha resistido más inviernos que una muralla»."
+    },
+    {
+      "id": "enanos-guardian-del-umbral",
+      "faction": "enanos",
+      "name": "Guardián del Umbral",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 5,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Mientras esté adyacente a una puerta propia cerrada tiene +1 Ataque.",
+      "flavor": "«Nadie cruza sin dar su nombre»."
+    },
+    {
+      "id": "enanos-tallador-de-runas-de-piedra",
+      "faction": "enanos",
+      "name": "Tallador de Runas de Piedra",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, una estructura aliada recupera 2 de Resistencia.",
+      "flavor": "«Cada marca sostiene otra piedra»."
+    },
+    {
+      "id": "enanos-constructor-de-murallas",
+      "faction": "enanos",
+      "name": "Constructor de Murallas",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+      "flavor": "«Levanta caminos para quienes vendrán»."
+    },
+    {
+      "id": "enanos-lancero-del-pasadizo",
+      "faction": "enanos",
+      "name": "Lancero del Pasadizo",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 2,
+      "range": 2,
+      "movement": 1,
+      "rules": "Si está adyacente a una puerta propia cerrada, tiene +1 Ataque.",
+      "flavor": "«El pasillo estrecho favorece su lanza»."
+    },
+    {
+      "id": "enanos-centinela-del-salon",
+      "faction": "enanos",
+      "name": "Centinela del Salón",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, gana escudo 1.",
+      "flavor": "«Su puesto nunca queda vacío»."
+    },
+    {
+      "id": "enanos-portador-del-gran-escudo",
+      "faction": "enanos",
+      "name": "Portador del Gran Escudo",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 6,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "flavor": "«Su sombra protege a tres»."
+    },
+    {
+      "id": "enanos-defensor-de-los-ancestros",
+      "faction": "enanos",
+      "name": "Defensor de los Ancestros",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 4,
+      "health": 5,
+      "range": 1,
+      "movement": 1,
+      "rules": "Mientras controles una puerta cerrada, tiene +1 Ataque.",
+      "flavor": "«Recuerda a quienes sostuvieron el umbral»."
+    },
+    {
+      "id": "enanos-coloso-de-las-puertas",
+      "faction": "enanos",
+      "name": "Coloso de las Puertas",
+      "type": "unit",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "attack": 5,
+      "health": 7,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Al entrar, crea hasta dos puertas cerradas en casillas vacías adyacentes.",
+      "flavor": "«Las puertas lo reconocen como hermano»."
+    },
+    {
+      "id": "enanos-sellar-el-umbral",
+      "faction": "enanos",
+      "name": "Sellar el Umbral",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Crea una puerta cerrada en una casilla vacía.",
+      "flavor": "«Esta noche no»."
+    },
+    {
+      "id": "enanos-abrir-las-puertas",
+      "faction": "enanos",
+      "name": "Abrir las Puertas",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Abre hasta dos puertas propias. Una unidad aliada gana +1 Movimiento hasta el final del turno.",
+      "flavor": "«Ahora avanzamos nosotros»."
+    },
+    {
+      "id": "enanos-alarma-del-baluarte",
+      "faction": "enanos",
+      "name": "Alarma del Baluarte",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Tus unidades ganan escudo 1.",
+      "flavor": "«La montaña respondió al cuerno»."
+    },
+    {
+      "id": "enanos-cerco-de-escudos",
+      "faction": "enanos",
+      "name": "Cerco de Escudos",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "rules": "Dos unidades aliadas elegidas ganan escudo 2 cada una.",
+      "flavor": "«Codo con codo, el acero se vuelve hogar»."
+    },
+    {
+      "id": "enanos-ultima-linea",
+      "faction": "enanos",
+      "name": "Última Línea",
+      "type": "instant",
+      "rarity": "rare",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +2/+2 permanente y Guardián.",
+      "flavor": "«La retirada termina aquí»."
+    },
+    {
+      "id": "enanos-camino-seguro",
+      "faction": "enanos",
+      "name": "Camino Seguro",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Mueve una unidad aliada una casilla a un destino legal; gana escudo 1.",
+      "flavor": "«Deja una luz para los que siguen»."
+    },
+    {
+      "id": "enanos-juramento-del-portero",
+      "faction": "enanos",
+      "name": "Juramento del Portero",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +1/+2 permanente. Si está adyacente a una puerta propia, roba 1 carta.",
+      "flavor": "«Mi turno dura hasta que regresen»."
+    },
+    {
+      "id": "enanos-la-puerta-resiste",
+      "faction": "enanos",
+      "name": "La Puerta Resiste",
+      "type": "instant",
+      "rarity": "rare",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "rules": "Repara 3 de Resistencia a una estructura aliada y cura 3 de Vida a tu Nexo.",
+      "flavor": "«Aún quedan manos para sostenerla»."
+    },
+    {
+      "id": "enanos-puerta-de-los-ancestros",
+      "faction": "enanos",
+      "name": "Puerta de los Ancestros",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+      "flavor": "«Toda bisagra recuerda»."
+    },
+    {
+      "id": "enanos-sala-de-las-llaves",
+      "faction": "enanos",
+      "name": "Sala de las Llaves",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, si controlas una puerta cerrada, escruta 1.",
+      "flavor": "«Cada llave espera a quien la merece»."
+    },
+    {
+      "id": "enanos-muralla-del-salon",
+      "faction": "enanos",
+      "name": "Muralla del Salón",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 5,
+      "rules": "Al entrar, una unidad aliada adyacente gana escudo 1.",
+      "flavor": "«La piedra protege a la piedra»."
+    },
+    {
+      "id": "enanos-atalaya-de-piedra",
+      "faction": "enanos",
+      "name": "Atalaya de Piedra",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana; en empate, eliges.",
+      "flavor": "«Sus centinelas nunca dejan de observar»."
+    },
+    {
+      "id": "enanos-bastion-del-umbral",
+      "faction": "enanos",
+      "name": "Bastión del Umbral",
+      "type": "structure",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "resistance": 5,
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo por cada puerta propia cerrada, máximo 2.",
+      "flavor": "«Cada cierre compra un amanecer»."
+    },
+    {
+      "id": "enanos-pasadizo-de-los-clanes",
+      "faction": "enanos",
+      "name": "Pasadizo de los Clanes",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "La primera unidad aliada que muevas cada turno gana escudo 1 al finalizar el movimiento.",
+      "flavor": "«Todos los clanes encuentran su camino»."
+    },
+    {
+      "id": "enanos-gran-puerta-profunda",
+      "faction": "enanos",
+      "name": "Gran Puerta Profunda",
+      "type": "structure",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "resistance": 7,
+      "rules": "Al entrar, crea hasta dos puertas cerradas en casillas vacías adyacentes. Al comienzo de tu turno, repara 1 a esta estructura.",
+      "flavor": "«Tras ella descansa una ciudad entera»."
+    },
+    {
+      "id": "centauros-fuente-del-horizonte",
+      "faction": "centauros",
+      "name": "Fuente del Horizonte",
+      "type": "mana",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 0
+      },
+      "rules": "Agota esta fuente: genera 1 de Esencia del Horizonte.",
+      "flavor": "El camino comienza donde termina la vista"
+    },
+    {
+      "id": "centauros-mensajero-de-la-llanura",
+      "faction": "centauros",
+      "name": "Mensajero de la Llanura",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 2,
+      "range": 1,
+      "movement": 3,
+      "rules": "Impulso.",
+      "flavor": "«Ninguna noticia duerme en la hierba»."
+    },
+    {
+      "id": "centauros-arquero-de-la-colina",
+      "faction": "centauros",
+      "name": "Arquero de la Colina",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "range": 2,
+      "movement": 2,
+      "rules": "En marcha: +1 Ataque durante su ataque.",
+      "flavor": "«Dispara donde estará la presa»."
+    },
+    {
+      "id": "centauros-lancero-del-campamento",
+      "faction": "centauros",
+      "name": "Lancero del Campamento",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Guardián.",
+      "flavor": "«La casa viaja con quienes la defienden»."
+    },
+    {
+      "id": "centauros-rastreador-de-las-hierbas",
+      "faction": "centauros",
+      "name": "Rastreador de las Hierbas",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "rules": "Al entrar, escruta 1.",
+      "flavor": "«Una brizna doblada cuenta una historia»."
+    },
+    {
+      "id": "centauros-guardian-de-las-tiendas",
+      "faction": "centauros",
+      "name": "Guardián de las Tiendas",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 5,
+      "range": 1,
+      "movement": 2,
+      "rules": "Guardián. Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "flavor": "«Nadie duerme solo bajo su guardia»."
+    },
+    {
+      "id": "centauros-sanador-del-rebano",
+      "faction": "centauros",
+      "name": "Sanador del Rebaño",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, cura 3 a otra unidad aliada.",
+      "flavor": "«Sabe qué raíces curan sin detener la marcha»."
+    },
+    {
+      "id": "centauros-vigia-del-horizonte",
+      "faction": "centauros",
+      "name": "Vigía del Horizonte",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 2,
+      "movement": 2,
+      "rules": "Al entrar, escruta 1.",
+      "flavor": "«La tormenta todavía es un punto»."
+    },
+    {
+      "id": "centauros-constructor-de-estandartes",
+      "faction": "centauros",
+      "name": "Constructor de Estandartes",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, otra unidad aliada gana +1 Movimiento hasta final de turno.",
+      "flavor": "«Cada cinta señala un hogar»."
+    },
+    {
+      "id": "centauros-corredor-del-rio",
+      "faction": "centauros",
+      "name": "Corredor del Río",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 2,
+      "range": 1,
+      "movement": 3,
+      "rules": "Impulso.",
+      "flavor": "«Cruza antes de que el agua vuelva a cerrarse»."
+    },
+    {
+      "id": "centauros-jinete-de-la-tormenta",
+      "faction": "centauros",
+      "name": "Jinete de la Tormenta",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 4,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "rules": "En marcha: +2 Ataque durante su ataque.",
+      "flavor": "«Galopa con el trueno a la zaga»."
+    },
+    {
+      "id": "centauros-arquero-de-la-luna",
+      "faction": "centauros",
+      "name": "Arquero de la Luna",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 2,
+      "range": 2,
+      "movement": 3,
+      "rules": "Retirada.",
+      "flavor": "«Sus flechas llegan antes que la luz»."
+    },
+    {
+      "id": "centauros-heraldo-de-las-tribus",
+      "faction": "centauros",
+      "name": "Heraldo de las Tribus",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 4,
+      "range": 1,
+      "movement": 3,
+      "rules": "Al entrar, tus otras unidades ganan +1 Movimiento hasta el final del turno.",
+      "flavor": "«Tres estandartes, una llamada»."
+    },
+    {
+      "id": "centauros-defensor-de-la-caravana",
+      "faction": "centauros",
+      "name": "Defensor de la Caravana",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 5,
+      "range": 1,
+      "movement": 2,
+      "rules": "Guardián. En marcha: gana escudo 1 tras moverse.",
+      "flavor": "«Su escudo viaja al final de la fila»."
+    },
+    {
+      "id": "centauros-veterano-del-alba",
+      "faction": "centauros",
+      "name": "Veterano del Alba",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 4,
+      "health": 4,
+      "range": 2,
+      "movement": 2,
+      "rules": "Retirada. En marcha: +1 Ataque durante su ataque.",
+      "flavor": "«Recuerda cada amanecer que mereció defender»."
+    },
+    {
+      "id": "centauros-senor-de-las-grandes-llanuras",
+      "faction": "centauros",
+      "name": "Señor de las Grandes Llanuras",
+      "type": "unit",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "attack": 5,
+      "health": 5,
+      "range": 2,
+      "movement": 3,
+      "rules": "Impulso. Tus otras unidades en marcha tienen +1 Ataque.",
+      "flavor": "«Su reino no tiene muros»."
+    },
+    {
+      "id": "centauros-carga-de-las-llanuras",
+      "faction": "centauros",
+      "name": "Carga de las Llanuras",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +2 Ataque hasta el final del turno.",
+      "flavor": "«La hierba se abre ante ellos»."
+    },
+    {
+      "id": "centauros-flecha-en-movimiento",
+      "faction": "centauros",
+      "name": "Flecha en Movimiento",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Inflige 3 de daño a una unidad enemiga. Si controlas una unidad en marcha, inflige 4 en su lugar.",
+      "flavor": "«La flecha no necesita detenerse»."
+    },
+    {
+      "id": "centauros-rumbo-al-horizonte",
+      "faction": "centauros",
+      "name": "Rumbo al Horizonte",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +2 Movimiento hasta final de turno.",
+      "flavor": "«Siempre queda terreno por descubrir»."
+    },
+    {
+      "id": "centauros-vuelta-entre-hierbas",
+      "faction": "centauros",
+      "name": "Vuelta entre Hierbas",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Mueve una unidad aliada hasta dos casillas a un destino legal. No recupera su ataque.",
+      "flavor": "«Donde hubo una huella aparecen dos»."
+    },
+    {
+      "id": "centauros-alarma-de-la-caravana",
+      "faction": "centauros",
+      "name": "Alarma de la Caravana",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Tus unidades ganan escudo 1.",
+      "flavor": "«El cuerno reúne a la familia»."
+    },
+    {
+      "id": "centauros-lluvia-de-flechas",
+      "faction": "centauros",
+      "name": "Lluvia de Flechas",
+      "type": "instant",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "rules": "Inflige 2 de daño a todas las unidades enemigas.",
+      "flavor": "«El cielo se oscureció sin nubes»."
+    },
+    {
+      "id": "centauros-retirada-fingida",
+      "faction": "centauros",
+      "name": "Retirada Fingida",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +1 Ataque y Retirada hasta el final del turno.",
+      "flavor": "«Retroceder también puede abrir camino»."
+    },
+    {
+      "id": "centauros-el-gran-galope",
+      "faction": "centauros",
+      "name": "El Gran Galope",
+      "type": "instant",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "rules": "Tus unidades ganan +2 Ataque y +1 Movimiento hasta el final del turno.",
+      "flavor": "«La llanura entera empezó a moverse»."
+    },
+    {
+      "id": "centauros-campamento-de-las-tribus",
+      "faction": "centauros",
+      "name": "Campamento de las Tribus",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo.",
+      "flavor": "«El hogar se levanta antes del alba»."
+    },
+    {
+      "id": "centauros-estandarte-del-viento",
+      "faction": "centauros",
+      "name": "Estandarte del Viento",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 3,
+      "rules": "La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.",
+      "flavor": "«Nadie pierde de vista a su tribu»."
+    },
+    {
+      "id": "centauros-tienda-del-sanador",
+      "faction": "centauros",
+      "name": "Tienda del Sanador",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada elegida.",
+      "flavor": "«Siempre queda una cama para quien vuelve»."
+    },
+    {
+      "id": "centauros-mirador-de-la-llanura",
+      "faction": "centauros",
+      "name": "Mirador de la Llanura",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, escruta 1.",
+      "flavor": "«Desde aquí se ve llegar el mañana»."
+    },
+    {
+      "id": "centauros-corral-de-la-caravana",
+      "faction": "centauros",
+      "name": "Corral de la Caravana",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "La primera unidad aliada que entra cada turno gana +1 Vida permanente.",
+      "flavor": "«Las cargas descansan bajo vigilancia»."
+    },
+    {
+      "id": "centauros-circulo-de-los-ancianos",
+      "faction": "centauros",
+      "name": "Círculo de los Ancianos",
+      "type": "structure",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, si controlas tres unidades, roba 1 carta.",
+      "flavor": "«Cada ruta se decide escuchando»."
+    },
+    {
+      "id": "centauros-refugio-del-horizonte",
+      "faction": "centauros",
+      "name": "Refugio del Horizonte",
+      "type": "structure",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "resistance": 6,
+      "rules": "Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.",
+      "flavor": "«La última tienda siempre espera a los rezagados»."
+    },
+    {
+      "id": "minotauros-fuente-del-laberinto",
+      "faction": "minotauros",
+      "name": "Fuente del Laberinto",
+      "type": "mana",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 0
+      },
+      "rules": "Agota esta fuente: genera 1 de Esencia del Laberinto.",
+      "flavor": "Toda senda empieza en el corazón de la piedra"
+    },
+    {
+      "id": "minotauros-guerrero-del-umbral",
+      "faction": "minotauros",
+      "name": "Guerrero del Umbral",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 2,
+      "range": 1,
+      "movement": 2,
+      "rules": "Carga: +1 Ataque durante el ataque.",
+      "flavor": "«El primer paso ya es un desafío»."
+    },
+    {
+      "id": "minotauros-heraldo-de-los-reyes",
+      "faction": "minotauros",
+      "name": "Heraldo de los Reyes",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, otra unidad aliada gana +1 Ataque hasta final del turno.",
+      "flavor": "«Su voz anuncia a cada casa»."
+    },
+    {
+      "id": "minotauros-veterano-de-la-arena",
+      "faction": "minotauros",
+      "name": "Veterano de la Arena",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Guardián.",
+      "flavor": "«Las cicatrices recuerdan todos sus nombres»."
+    },
+    {
+      "id": "minotauros-arquitecto-del-laberinto",
+      "faction": "minotauros",
+      "name": "Arquitecto del Laberinto",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Al entrar, una estructura aliada recupera 2 de Resistencia.",
+      "flavor": "«Diseña caminos para volver a casa»."
+    },
+    {
+      "id": "minotauros-guardia-del-pasaje",
+      "faction": "minotauros",
+      "name": "Guardia del Pasaje",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián.",
+      "flavor": "«Una puerta, un juramento»."
+    },
+    {
+      "id": "minotauros-campeon-de-bronce",
+      "faction": "minotauros",
+      "name": "Campeón de Bronce",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 4,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Carga: +2 Ataque durante el ataque.",
+      "flavor": "«El bronce conoce su forma»."
+    },
+    {
+      "id": "minotauros-juez-de-los-desafios",
+      "faction": "minotauros",
+      "name": "Juez de los Desafíos",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, una unidad aliada gana escudo 2.",
+      "flavor": "«El honor necesita testigos»."
+    },
+    {
+      "id": "minotauros-lancero-del-corredor",
+      "faction": "minotauros",
+      "name": "Lancero del Corredor",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 2,
+      "range": 2,
+      "movement": 2,
+      "rules": "Carga: +1 Ataque durante el ataque.",
+      "flavor": "«Una línea libre es una invitación»."
+    },
+    {
+      "id": "minotauros-defensor-de-las-puertas",
+      "faction": "minotauros",
+      "name": "Defensor de las Puertas",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 5,
+      "range": 1,
+      "movement": 1,
+      "rules": "Guardián. Al entrar, gana escudo 1.",
+      "flavor": "«La salida está detrás de él»."
+    },
+    {
+      "id": "minotauros-portador-del-gran-escudo",
+      "faction": "minotauros",
+      "name": "Portador del Gran Escudo",
+      "type": "unit",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "flavor": "«Un escudo puede proteger dos historias»."
+    },
+    {
+      "id": "minotauros-caminante-del-laberinto",
+      "faction": "minotauros",
+      "name": "Caminante del Laberinto",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "attack": 2,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "rules": "Impulso.",
+      "flavor": "«Conoce hasta las vueltas olvidadas»."
+    },
+    {
+      "id": "minotauros-heredero-del-asta-rota",
+      "faction": "minotauros",
+      "name": "Heredero del Asta Rota",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "attack": 3,
+      "health": 3,
+      "range": 1,
+      "movement": 2,
+      "rules": "Al recibir daño y sobrevivir por primera vez cada turno, gana +1/+1 permanente.",
+      "flavor": "«Una derrota no decide una vida»."
+    },
+    {
+      "id": "minotauros-vigia-de-la-arena",
+      "faction": "minotauros",
+      "name": "Vigía de la Arena",
+      "type": "unit",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "attack": 1,
+      "health": 3,
+      "range": 2,
+      "movement": 2,
+      "rules": "Al entrar, escruta 1.",
+      "flavor": "«Desde lo alto ve comenzar los desafíos»."
+    },
+    {
+      "id": "minotauros-senor-de-la-puerta",
+      "faction": "minotauros",
+      "name": "Señor de la Puerta",
+      "type": "unit",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "attack": 4,
+      "health": 5,
+      "range": 1,
+      "movement": 2,
+      "rules": "Guardián. Carga: +1 Ataque durante el ataque.",
+      "flavor": "«Abre sus puertas a quien se atreve»."
+    },
+    {
+      "id": "minotauros-titan-de-los-pasajes",
+      "faction": "minotauros",
+      "name": "Titán de los Pasajes",
+      "type": "unit",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "attack": 6,
+      "health": 6,
+      "range": 1,
+      "movement": 2,
+      "rules": "Perforar. Carga: +2 Ataque durante el ataque.",
+      "flavor": "«Cuando avanza, hasta la piedra escucha»."
+    },
+    {
+      "id": "minotauros-el-ultimo-desafio",
+      "faction": "minotauros",
+      "name": "El Último Desafío",
+      "type": "instant",
+      "rarity": "rare",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +3 Ataque hasta final de turno y escudo 2.",
+      "flavor": "«Un último paso ante todos»."
+    },
+    {
+      "id": "minotauros-carga-del-rey",
+      "faction": "minotauros",
+      "name": "Carga del Rey",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +2 Movimiento hasta final de turno.",
+      "flavor": "«La arena se abre ante el rey»."
+    },
+    {
+      "id": "minotauros-grito-de-la-arena",
+      "faction": "minotauros",
+      "name": "Grito de la Arena",
+      "type": "instant",
+      "rarity": "common",
+      "cost": {
+        "generic": 0,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +2 Ataque hasta final de turno.",
+      "flavor": "«Las gradas responden»."
+    },
+    {
+      "id": "minotauros-cerrar-el-pasaje",
+      "faction": "minotauros",
+      "name": "Cerrar el Pasaje",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Una unidad enemiga pierde 2 Movimiento hasta final de su próximo turno, mínimo 0.",
+      "flavor": "«El camino dejó de ser suyo»."
+    },
+    {
+      "id": "minotauros-furia-del-campeon",
+      "faction": "minotauros",
+      "name": "Furia del Campeón",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Una unidad aliada gana +2/+2 permanente.",
+      "flavor": "«La victoria empieza con una decisión»."
+    },
+    {
+      "id": "minotauros-desafio-de-honor",
+      "faction": "minotauros",
+      "name": "Desafío de Honor",
+      "type": "instant",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "rules": "Inflige 3 de daño a una unidad enemiga. Si controlas una unidad que ha cargado este turno, inflige 4 en su lugar.",
+      "flavor": "«Que la arena decida»."
+    },
+    {
+      "id": "minotauros-rugido-del-laberinto",
+      "faction": "minotauros",
+      "name": "Rugido del Laberinto",
+      "type": "instant",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "rules": "Tus unidades ganan +2 Ataque hasta final de turno.",
+      "flavor": "«La piedra devolvió mil voces»."
+    },
+    {
+      "id": "minotauros-la-gran-embestida",
+      "faction": "minotauros",
+      "name": "La Gran Embestida",
+      "type": "instant",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "rules": "Tus unidades ganan +2 Movimiento y Perforar hasta final de turno.",
+      "flavor": "«Las puertas no detienen al horizonte»."
+    },
+    {
+      "id": "minotauros-arena-de-los-reyes",
+      "faction": "minotauros",
+      "name": "Arena de los Reyes",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "La primera unidad aliada que cargas cada turno gana +1 Ataque hasta final de turno.",
+      "flavor": "«Cada casa tiene un lugar en las gradas»."
+    },
+    {
+      "id": "minotauros-puerta-del-laberinto",
+      "faction": "minotauros",
+      "name": "Puerta del Laberinto",
+      "type": "structure",
+      "rarity": "common",
+      "cost": {
+        "generic": 1,
+        "colored": 1
+      },
+      "resistance": 5,
+      "rules": "Al entrar, una unidad aliada adyacente gana escudo 1.",
+      "flavor": "«Cada puerta pregunta quién eres»."
+    },
+    {
+      "id": "minotauros-salon-de-los-escudos",
+      "faction": "minotauros",
+      "name": "Salón de los Escudos",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, una unidad aliada dañada elegida recupera 1 Vida.",
+      "flavor": "«Cada escudo guarda una historia»."
+    },
+    {
+      "id": "minotauros-corredor-de-bronce",
+      "faction": "minotauros",
+      "name": "Corredor de Bronce",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.",
+      "flavor": "«El eco anuncia su paso»."
+    },
+    {
+      "id": "minotauros-gradas-de-los-clanes",
+      "faction": "minotauros",
+      "name": "Gradas de los Clanes",
+      "type": "structure",
+      "rarity": "uncommon",
+      "cost": {
+        "generic": 2,
+        "colored": 1
+      },
+      "resistance": 4,
+      "rules": "Al comienzo de tu turno, escruta 1.",
+      "flavor": "«Ningún desafío se celebra en soledad»."
+    },
+    {
+      "id": "minotauros-tumba-de-los-campeones",
+      "faction": "minotauros",
+      "name": "Tumba de los Campeones",
+      "type": "structure",
+      "rarity": "rare",
+      "cost": {
+        "generic": 3,
+        "colored": 1
+      },
+      "resistance": 5,
+      "rules": "La primera vez cada turno que muere una unidad aliada, cura 1 de Vida a tu Nexo.",
+      "flavor": "«Sus nombres sostienen a los vivos»."
+    },
+    {
+      "id": "minotauros-corazon-del-laberinto",
+      "faction": "minotauros",
+      "name": "Corazón del Laberinto",
+      "type": "structure",
+      "rarity": "mythic",
+      "cost": {
+        "generic": 4,
+        "colored": 2
+      },
+      "resistance": 6,
+      "rules": "Al comienzo de tu turno, una unidad aliada elegida gana +1/+1 permanente.",
+      "flavor": "«Todos los caminos recuerdan su centro»."
+    }
+  ]
+}

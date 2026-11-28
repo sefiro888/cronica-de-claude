@@ -1,0 +1,1979 @@
+{
+  "status": "draft-not-approved",
+  "entries": [
+    {
+      "id": "corsarios-fuente-de-bruma",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/fuentes-siete-facciones/fuente-de-bruma-propuesta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "af95491612c0f3383c7958a6ff7c8608e8075634294e00001c162f7c04ac1f86"
+    },
+    {
+      "id": "corsarios-vigia-de-la-niebla",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/vigia.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b2ead0e10ad65152e85f3e53ecac97d6afbee3c392d5c4f9424e12276a8f9f15"
+    },
+    {
+      "id": "corsarios-timonel-del-arrecife",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/timonel.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "57006e264969e22b0a3b14b90d0d6b739909905f55d72d8b7cdc233518ad2a13"
+    },
+    {
+      "id": "corsarios-cartografo-de-mareas-viejas",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/cartografo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "4bf4cf044051651ed9466e02e8b314773ff89447a4bec902249011f6ca104504"
+    },
+    {
+      "id": "corsarios-abordador-del-velo",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/abordador-del-velo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3d4e9f892e77e8ff1cdaa22fab3102a0992b1d12f657f33af910ed8ece3f62c2"
+    },
+    {
+      "id": "corsarios-contramaestre-del-puerto-oculto",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/contramaestre-del-puerto-oculto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "4c9bc70f89c27f5bf95d81681b142dca88f8208cddb8d5147c1e77e0cf80bca4"
+    },
+    {
+      "id": "corsarios-artillero-de-la-bruma",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/artillero-de-la-bruma.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/corsarios/artillero-de-la-bruma-variado.webp"
+      ],
+      "sha256": "9a2ee7251517bbcb20f4fb5573085ae3a003bdbfc8b2790aa8fd1fb587a2d73e"
+    },
+    {
+      "id": "corsarios-buzo-del-naufragio",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/buzo-del-naufragio.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b47787b08c55eae5960c22ea2d34cab39546a6645c40ae6cde56fecfe2d92f47"
+    },
+    {
+      "id": "corsarios-cocinero-de-a-bordo",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/cocinero-de-a-bordo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "74ac9568b236f4a3ed27c20b4188cb6034d6681207d472c51adfcd832c72e38b"
+    },
+    {
+      "id": "corsarios-navegante-del-faro-roto",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/navegante-del-faro-roto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/corsarios/navegante-del-faro-roto-variado.webp"
+      ],
+      "sha256": "0e65706ed6e1309a20446cd6050193346aafd68772be24488e66009ba67a0332"
+    },
+    {
+      "id": "corsarios-espadachin-del-muelle",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/espadachin-del-muelle.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "df5e8d3156f6d78a1ce74b4251fe7b8ae9450257bca310b296213fb804f86b0a"
+    },
+    {
+      "id": "corsarios-grumete-de-la-campana",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/grumete-de-la-campana.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "7d0deafc573e938f45b708eefb698cb56d17107683a34396bb33b33681a30425"
+    },
+    {
+      "id": "corsarios-guardian-del-botin",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/guardian-del-botin.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "eb9789f3afcb30d17b45e61dd852147e2ff2823153a8ae85be50f0d177952cd8"
+    },
+    {
+      "id": "corsarios-capitan-de-la-quilla-negra",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/capitan-de-la-quilla-negra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3fa422f302078d9d3e83da9e43c4cb2caf523564f3aabd9737f628f25f57d165"
+    },
+    {
+      "id": "corsarios-cazador-de-recompensas",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/cazador-de-recompensas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e90eb0cd1086ede622ea1668fde7b7bfd3dd42f855c7d9d43dbaac5b85b08a4d"
+    },
+    {
+      "id": "corsarios-corsario-de-las-mil-tormentas",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/corsario-de-las-mil-tormentas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "2cd6129860e35cf6ba13eb618887547843f904cb8e13eebd231397e3f6837c78"
+    },
+    {
+      "id": "corsarios-manto-de-niebla",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/manto-de-niebla.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "64cb12b839bdf0264cfc2618e3b1826cca0422778d5c4bcc430ff7570bc289ed"
+    },
+    {
+      "id": "corsarios-abordaje-entre-brumas",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/abordaje-entre-brumas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0a5721dcfe34bcc349aac2f2e625ac07f91bb06b7b41858506561688bd75bae6"
+    },
+    {
+      "id": "corsarios-rumbo-desconocido",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/rumbo-desconocido.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "36c76ada8149a4c65c6082ee0b3871cdc67d0a0bcf41b6743a8217f9e55b5137"
+    },
+    {
+      "id": "corsarios-tesoro-del-naufragio",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/tesoro-del-naufragio.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "53ec92913d710e42049ce32d4e463ca0b78f3a9144d37fc91141c72ae2de1869"
+    },
+    {
+      "id": "corsarios-emboscada-del-faro",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/emboscada-del-faro.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "7d64d264508a053d869433888b96bfcd6475b656f58af29fd4fb2fc0c53e37ff"
+    },
+    {
+      "id": "corsarios-senal-de-la-campana",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/senal-de-la-campana.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "76884f705888ae130a5d9aca8b6524cff50991c8b74acf78cbdcc877684ccf18"
+    },
+    {
+      "id": "corsarios-escape-entre-arrecifes",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/escape-entre-arrecifes.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "dadba7f9f81e5c31591c22bb065f1b82d59082f25f99eecabd570c3bc7895b83"
+    },
+    {
+      "id": "corsarios-la-ultima-travesia",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/la-ultima-travesia.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "4da636d353ad189c6b4e5d01f88f667fba31fb6184681d38b565911052f1b3f5"
+    },
+    {
+      "id": "corsarios-faro-del-puerto-oculto",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/faro-del-puerto-oculto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "9257081c49097ace605c7dea6a9c255da76b4a0509c78faaa45ecb9176deb0a5"
+    },
+    {
+      "id": "corsarios-muelle-de-las-cadenas",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/muelle-de-las-cadenas-corregida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "222e4e0b16bbdeec271cca435b43447e79288589c54e1c444593856e1b7fee53"
+    },
+    {
+      "id": "corsarios-almacen-de-botin",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/almacen-de-botin-corregida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "72e26df626555d107bccb4db918ef8031a93e67772a70268803bf04437678e55"
+    },
+    {
+      "id": "corsarios-taberna-del-sin-puerto",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/taberna-del-sin-puerto-corregida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "5e0a5166b49c8445d5e3bf90c293e92d130934be17cb1a64f4bb2173abc88bfa"
+    },
+    {
+      "id": "corsarios-astillero-de-niebla",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/astillero-de-niebla-corregida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e2c010d87f78a7893f57a16caa602484008b12cb0661073e08d5a39b569833c1"
+    },
+    {
+      "id": "corsarios-observatorio-de-las-rocas",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/observatorio-de-las-rocas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "fc788ef393e2f3fe17fd1d316e102e4f2796b0e4c4aa5448c2732d45403f2746"
+    },
+    {
+      "id": "corsarios-navio-de-la-quilla-negra",
+      "faction": "corsarios",
+      "candidate": "docs/arte-conceptual/seis-facciones/corsarios/navio-de-la-quilla-negra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "726b778e9b639a38cf2cd74791d3ef0c6c70000cb88f871d653521f4328673e1"
+    },
+    {
+      "id": "hongos-fuente-de-micelio",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/fuentes-siete-facciones/fuente-de-micelio-propuesta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3cd1b8c8d649a55e975a1df33ffa7cb05e8daea95991704bd43c40975838cf72"
+    },
+    {
+      "id": "hongos-jardinero-de-esporas",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/jardinero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "561901f39f15c92f9ea48a3a92aa92e0965e95f8e0e8899be112d20f2ca3042c"
+    },
+    {
+      "id": "hongos-explorador-de-las-geodas",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/explorador.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b3a588f3b118773cf2bf1507803796cfbc5ba7850c178a19ffd01f7d18dc884f"
+    },
+    {
+      "id": "hongos-guardian-del-micelio",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/guardian.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/hongos/guardian-del-micelio-revision-v3.webp"
+      ],
+      "sha256": "67d9de107429919ddc0d6f7bc323b9a8e4ebdb097bc7f30c7071c53ff2b12b40"
+    },
+    {
+      "id": "hongos-constructor-del-micelio",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/constructor-del-micelio-alternativa.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "87af57d5b9fc88d3eec22f52e774e9716cab85d97cd29193aa0f2cc5c64ebca2"
+    },
+    {
+      "id": "hongos-portador-de-luz-esporada",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/portador-de-luz-esporada.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "6e5815c313e9504c13815a3c8280c5c02adbf110369967e3e69bbe2f2a780c68"
+    },
+    {
+      "id": "hongos-vigia-del-puente-vivo",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/vigia-del-puente-vivo-alternativa.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "98dddce0c669c0176f25d2afefdb45cad7273d746bb2b7bf3dc148efbf68f6fa"
+    },
+    {
+      "id": "hongos-maestro-cultivador",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/maestro-cultivador.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d4a606dee1fab953faa464fa7b18a208ca0a6ce2eccfadb1e75ddbb7d3668aee"
+    },
+    {
+      "id": "hongos-caminante-de-raices",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/caminante-de-raices.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b975abe2789ae153ff0d3bc3fc7c3ee4f02a62abe47a56b9feb4dc950a5f1857"
+    },
+    {
+      "id": "hongos-sanador-de-la-comunidad",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/sanador-de-la-comunidad-alternativa.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "fb84be6a3c59fcbd52467ad8d76fcf4d0358ac33667b44b2bc789eece6820711"
+    },
+    {
+      "id": "hongos-corredor-del-estanque",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/corredor-del-estanque.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0016380c8f680cd725bd9d80dc62e0b7fd5a6356f3322da11daa27df7eb7ac92"
+    },
+    {
+      "id": "hongos-anciano-de-las-geodas",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/anciano-de-las-geodas-alternativa.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "ffc5def064921d7a57e789381b0887fe3ddb237423ec8f25b826db04158bf5fb"
+    },
+    {
+      "id": "hongos-defensor-de-las-laminas",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/defensor-de-las-laminas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "9bf911f8189c0155daf212ec287bf73a1854c11a45629e78f009978bbb45eb0b"
+    },
+    {
+      "id": "hongos-mensajero-de-la-red",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/mensajero-de-la-red.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "c2b149b56e6779ab03b360506ec63c9df0c4cac87e95ffb7ad014f13f4a1fdf1"
+    },
+    {
+      "id": "hongos-tejedor-de-filamentos",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/tejedor-de-filamentos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "a3b383925bd39f89c107e04087567f70503abeec812b9f99931d2a90d7d6eb3b"
+    },
+    {
+      "id": "hongos-coloso-de-la-caverna",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/coloso-de-la-caverna-alternativa.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "5a20cf2a99f0cea8133b9ebf2db6116e226c4d4a0e0da17b5c3a7a4f9976c86b"
+    },
+    {
+      "id": "hongos-espora-protectora",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/espora-protectora-alternativa.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "7600fd072dccfd27e5b9fdc772de0b6f6619a25cf0ff5f87b8c65de3018190b1"
+    },
+    {
+      "id": "hongos-canto-de-los-filamentos",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/canto-de-los-filamentos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e5b29a026abe73e4ce270ae5e1900fb60ef1715dd4b6b0495c40d2cc09f4f256"
+    },
+    {
+      "id": "hongos-resplandor-subterraneo",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/resplandor-subterraneo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "5efb55df652c9dd94a0a242569be1b8fdb1cdf3f280f4607441972088021d6a6"
+    },
+    {
+      "id": "hongos-enlace-vivo",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/enlace-vivo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "be9b814ddd2b7d7b3e552a72f454a311e2a94cc9eb52264663e113a12cd9af85"
+    },
+    {
+      "id": "hongos-ecos-de-la-comunidad",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/ecos-de-la-comunidad.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "fec8b7244d18a0e4f726f7a7e42f46e50763b82fe5465562abb54d2fbdbfb494"
+    },
+    {
+      "id": "hongos-luz-entre-sombras",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/luz-entre-sombras.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "a04655ba55dcdb7cbfe9907911cf8135e2191e63cdfa093536fd4294e8cc10d6"
+    },
+    {
+      "id": "hongos-floracion-del-valle",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/floracion-del-valle.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d341684cd73db4764a7182d807e1d459072cbafa2ec2233e9f62bf3d32374b15"
+    },
+    {
+      "id": "hongos-la-gran-conexion",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/la-gran-conexion.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "7bbf89efe521152d7eac87294ef7456e2685c383dc42138af9c29f4d70502d41"
+    },
+    {
+      "id": "hongos-torre-de-las-raices",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/torre-de-las-raices-alternativa.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "028b691bddacb1976b249a2e586901ec03be0845c47ccfa74e37a339afb67a26"
+    },
+    {
+      "id": "hongos-huerto-de-la-caverna",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/huerto-de-la-caverna.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "fb20deeeb4393e4461842acad0208f649ec63ba1de3890be51f106ad55aee97d"
+    },
+    {
+      "id": "hongos-puente-de-filamentos",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/puente-de-filamentos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "8749ff88ef72b4fb24a09c200bab17fa1dab357858f027f38985815fc469f275"
+    },
+    {
+      "id": "hongos-santuario-de-esporas",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/santuario-de-esporas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b78ae99d65816554ad63ca5ca8725a94ad9e61f3f575ca3402f03a40fb449bfe"
+    },
+    {
+      "id": "hongos-observatorio-de-geodas",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/observatorio-de-geodas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "172832b8dd410623499c45f44908f92f7bbcfeb8cd65625fc82149d31d9d9828"
+    },
+    {
+      "id": "hongos-nido-de-luz",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/nido-de-luz.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e838a1f3ca845ec396bcd874496b7406a96a2ed81e4e30c09bb8e74a5ffb95c3"
+    },
+    {
+      "id": "hongos-corazon-del-micelio",
+      "faction": "hongos",
+      "candidate": "docs/arte-conceptual/seis-facciones/hongos/corazon-del-micelio.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "aa2062a16c08943a3eea8c88b87fd29a60e77c8d71386294192a5d79b09558c0"
+    },
+    {
+      "id": "enanos-fuente-del-umbral",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/fuentes-siete-facciones/fuente-del-umbral-propuesta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "eee4d6a330d882f439ae96443c3163e91cfc7deed7f6d90ee43c1c53fd885be2"
+    },
+    {
+      "id": "enanos-cantero-del-porton",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/cantero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "8cb0a8e0def0951b6b264a04cb62a05197d89cf07857ebd296ff3dd80f18edc9"
+    },
+    {
+      "id": "enanos-escudero-de-la-puerta",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/escudero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/enanos/escudero-de-la-puerta-revision-v3.webp"
+      ],
+      "sha256": "1c59fff4a465bcf6cb573f4e8ccbc51dae57ed236a160d55c3b421a138c27775"
+    },
+    {
+      "id": "enanos-explorador-del-umbral",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/explorador.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/enanos/explorador-del-umbral-revision-v3.webp"
+      ],
+      "sha256": "48e50e7c34a0a869a303cb572e093539674bd46acb836dd3a402ec8ff55b776d"
+    },
+    {
+      "id": "enanos-maestro-de-llaves",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/maestro-de-llaves-variado-v2.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/enanos/maestro-de-llaves-variado.webp"
+      ],
+      "sha256": "173c825d22ef62fd4270f203817e6b16a26c81733fc024d3d64b9f1f392d58e5"
+    },
+    {
+      "id": "enanos-vigia-de-las-murallas",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/vigia-de-las-murallas-variado-v2.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/enanos/vigia-de-las-murallas-variado.webp"
+      ],
+      "sha256": "2c0a425654f059f975e555d7290bd31255c017418a3807e654ecb421af80596f"
+    },
+    {
+      "id": "enanos-heraldo-del-porton",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/heraldo-del-porton.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/enanos/heraldo-del-porton-revision-v3.webp"
+      ],
+      "sha256": "715269dcd9ae6a0d9847cf86d04359492e08f799e1dfe43e965ae35d2744bc2b"
+    },
+    {
+      "id": "enanos-veterano-de-las-profundidades",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/veterano-de-las-profundidades.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "ddae6db0d7855f6f90f276cf120f0e68173bdac23b955948e57c820c49524bfb"
+    },
+    {
+      "id": "enanos-guardian-del-umbral",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/guardian-del-umbral.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0cec5733203a46f1a01af1b13c0d09bf10df8378afcd50136ad6c97ffa5a2c18"
+    },
+    {
+      "id": "enanos-tallador-de-runas-de-piedra",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/tallador-de-runas-de-piedra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "56fd646bdf94c3e7527c7e7455b052e7703f2222522f366665c72b73dd10a178"
+    },
+    {
+      "id": "enanos-constructor-de-murallas",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/constructor-de-murallas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/enanos/constructor-de-murallas-variado.webp"
+      ],
+      "sha256": "0446250bbaf400aea03ddfdea8fdc5824a12bea0d55ff29796f94745656faf81"
+    },
+    {
+      "id": "enanos-lancero-del-pasadizo",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/lancero-del-pasadizo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d0d692d8f0f203c5eba0a613851feb08bce828118d17b3a90899bfae62ff77ff"
+    },
+    {
+      "id": "enanos-centinela-del-salon",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/centinela-del-salon.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "f3904850c79f597db12415d9637b8778c633e837b3eda36ac953c9484773b7cc"
+    },
+    {
+      "id": "enanos-portador-del-gran-escudo",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/portador-del-gran-escudo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "7c8f59ab5e3a7bf16621a04a23662e8dab673ffff99831cd1e179db3d479b6d8"
+    },
+    {
+      "id": "enanos-defensor-de-los-ancestros",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/defensor-de-los-ancestros.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3810d787be9502afeccf714afc05766a8a2894d97f3bc76d8f4d706ec238411b"
+    },
+    {
+      "id": "enanos-coloso-de-las-puertas",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/coloso-de-las-puertas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e117a7b9c9eb8b70bf4d499394165d18c0b82582a86e90a21291df1c03c97bf2"
+    },
+    {
+      "id": "enanos-sellar-el-umbral",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/sellar-el-umbral.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0b5af443bb40ba04b53f3f61e14b65e1d9609fe7b5417454ca44ffa45d768049"
+    },
+    {
+      "id": "enanos-abrir-las-puertas",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/abrir-las-puertas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "48ba7f9b77c0a7aadf23540b0ab9986f2b91acf48c57e3f7ac3ea738dfc3590d"
+    },
+    {
+      "id": "enanos-alarma-del-baluarte",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/alarma-del-baluarte.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "cc2404578d8fa12f308d3bce03b51ffbf643e2d4867e1872e118c87a3dcac44e"
+    },
+    {
+      "id": "enanos-cerco-de-escudos",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/cerco-de-escudos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "cfb7f766323337be30d3ceaed202e4e0ae846fc8d97a332808cf9e3b854cf1c5"
+    },
+    {
+      "id": "enanos-ultima-linea",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/ultima-linea.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "af57a01fdc823f4d59879978f6f2beb1236da698e444dbaacc4128455aee98db"
+    },
+    {
+      "id": "enanos-camino-seguro",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/camino-seguro.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "7d80d75acba7b948439522e9c0ef69ad8373902672d1c30fd0dd8c05c866d667"
+    },
+    {
+      "id": "enanos-juramento-del-portero",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/juramento-del-portero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "26ec3e68e4c2bf6e63bcbb7e1e2da2ace9b796cc080b5e6b2a3d7dcd400b0f72"
+    },
+    {
+      "id": "enanos-la-puerta-resiste",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/la-puerta-resiste.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0692e6b5963b06cf3374adcaf57ca682ed2c526d7e2287e86b96133877cfd384"
+    },
+    {
+      "id": "enanos-puerta-de-los-ancestros",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/puerta-de-los-ancestros.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0ddec348b57791ed3922c80b656a07297a7c295fdd37118c6dd1a3282ae60b27"
+    },
+    {
+      "id": "enanos-sala-de-las-llaves",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/sala-de-las-llaves.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "a8e4f2afa6624bb4a8a5c4e5c2aeb9c20181289de1ab9b8b0d763a087e263a8a"
+    },
+    {
+      "id": "enanos-muralla-del-salon",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/muralla-del-salon.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "9ac87bc25d47fb4be9bab6b4363c2f7fe7727d42dd8225f2a994201f06f29f19"
+    },
+    {
+      "id": "enanos-atalaya-de-piedra",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/atalaya-de-piedra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "67d073c642110f4e17973a14cad3001f1f671d56445562322b6d874d8b6adc94"
+    },
+    {
+      "id": "enanos-bastion-del-umbral",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/bastion-del-umbral.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3703cd137714bdb4750ccdb9da9f108bdaf3518f76e98e8041dc1694ea33380d"
+    },
+    {
+      "id": "enanos-pasadizo-de-los-clanes",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/pasadizo-de-los-clanes.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d86f9d83ae6ad3b6aaa0ca2d4374bda7400c1bd928b51e895d46a07af3dfef79"
+    },
+    {
+      "id": "enanos-gran-puerta-profunda",
+      "faction": "enanos",
+      "candidate": "docs/arte-conceptual/seis-facciones/enanos/gran-puerta-profunda.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "584a04b125ec2c15ab503dd648c26977833122e775e60a4341ad5a47da894256"
+    },
+    {
+      "id": "centauros-fuente-del-horizonte",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/fuentes-siete-facciones/fuente-del-horizonte-propuesta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "4088e60a81ab0fc58a1c3f5544c99a7761fc7e1cc51ae2650345bca625544426"
+    },
+    {
+      "id": "centauros-mensajero-de-la-llanura",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/mensajero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/centauros/mensajero-de-la-llanura-variado.webp"
+      ],
+      "sha256": "2e5e5a4a927a067dc13f0efd6dc74bf9b606eee38a95df2f20377800d237692b"
+    },
+    {
+      "id": "centauros-arquero-de-la-colina",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/arquero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "334b273a5b19904ab4016b64bb0a7c4305ca1fe96794ec2adb1a6f42e78204f4"
+    },
+    {
+      "id": "centauros-lancero-del-campamento",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/lancero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3667ea35ed31e86d9027687c81ad98a6f6f76e76a9ffc0698d4fed011adaffba"
+    },
+    {
+      "id": "centauros-rastreador-de-las-hierbas",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/rastreador-de-las-hierbas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0c5f4178fa99e5cf63d0851b7c7a5f5523a554ef2340df786b9e0e34d1380391"
+    },
+    {
+      "id": "centauros-guardian-de-las-tiendas",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/guardian-de-las-tiendas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "0f07c93964f0cb629525779debd0a67f9739be0a4d0d92a2363a3fdc03c1bb27"
+    },
+    {
+      "id": "centauros-sanador-del-rebano",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/sanador-del-rebano.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "24dec65e79c42ecb6d78ad14c43f04cb43114cf10cf88daa159687f5ced30f0e"
+    },
+    {
+      "id": "centauros-vigia-del-horizonte",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/vigia-del-horizonte.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "99f8b4ccb16aea671ff7c5e3d7ae5f1beac40b13352bcfff70595b5138495cea"
+    },
+    {
+      "id": "centauros-constructor-de-estandartes",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/constructor-de-estandartes.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d4fed0fb9434b70956dabcae46fc3fac3ca23880b8e2466a5dce3b1b6cc621b7"
+    },
+    {
+      "id": "centauros-corredor-del-rio",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/corredor-del-rio.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "11687f5fb517d33ded01fe4225f54f668affbdd6a7348ebbae8224228f220d66"
+    },
+    {
+      "id": "centauros-jinete-de-la-tormenta",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/jinete-de-la-tormenta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "14c50dbce1e5a1c0d1942e9eeb3701db4cd05a8acc894cd0aedaa9cc1506f11f"
+    },
+    {
+      "id": "centauros-arquero-de-la-luna",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/arquero-de-la-luna.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/centauros/arquero-de-la-luna-variado.webp"
+      ],
+      "sha256": "039d1fac90d23d021576431c7095c9ad95f0494432202a44891d171a9a69471f"
+    },
+    {
+      "id": "centauros-heraldo-de-las-tribus",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/heraldo-de-las-tribus.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3e6b10279fd37ae52b7e514316be390fdf3612cadf7997fc28c8e6ec15f2ef24"
+    },
+    {
+      "id": "centauros-defensor-de-la-caravana",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/defensor-de-la-caravana.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e58694a8b84c6ea5245c263257bfe3b1e9504cf7f457b4ec8c21309a5d81598d"
+    },
+    {
+      "id": "centauros-veterano-del-alba",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/veterano-del-alba.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "78b64916eb0f7639fe092bd8c0e4fa321e223f5553196aab63bebbe383b93758"
+    },
+    {
+      "id": "centauros-senor-de-las-grandes-llanuras",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/senor-de-las-grandes-llanuras.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "ff5b8a15a33d63ccca52c099de3b8fc3b1e5cdd50ea49c6c8a49057ae13ab648"
+    },
+    {
+      "id": "centauros-carga-de-las-llanuras",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/carga-de-las-llanuras.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "f29735150ab2f86a4d4a011f585ffd04e7f1f5d326419bba3037b70bb613e75b"
+    },
+    {
+      "id": "centauros-flecha-en-movimiento",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/flecha-en-movimiento.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d9ab096a86e2092af8a8a50bb431a51c225a8b1eb1eef39e5048260199ed60ed"
+    },
+    {
+      "id": "centauros-rumbo-al-horizonte",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/rumbo-al-horizonte.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "590e5529e80f2a2cb405b2005606edd3186cb41f4bef26f6c885eabd1ecb978b"
+    },
+    {
+      "id": "centauros-vuelta-entre-hierbas",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/vuelta-entre-hierbas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "97e848c9e7ddeef75b52dd35e6457513a26f0d579a279c0e20788c6a99b03203"
+    },
+    {
+      "id": "centauros-alarma-de-la-caravana",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/alarma-de-la-caravana.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d27d4b3c0c5cdb6e5e33954e1786be1e5c3b2b1964b1740eacccba655866a175"
+    },
+    {
+      "id": "centauros-lluvia-de-flechas",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/lluvia-de-flechas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b7ba8ccd5e1804d447a4465422187aad038f85a9ada60a158126575e7b61922e"
+    },
+    {
+      "id": "centauros-retirada-fingida",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/retirada-fingida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "c58ea649d8fb98590170ba8de660cadc6852a1b07bd398e4aaab0315248947bf"
+    },
+    {
+      "id": "centauros-el-gran-galope",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/el-gran-galope.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "50990be52348e4356bfc6d84926bfcd55800346573d0f69162ea5fe1f73efa36"
+    },
+    {
+      "id": "centauros-campamento-de-las-tribus",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/campamento-de-las-tribus.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "dfa4c190c812c4e612dac1f0529e5026bfd99e8c481b0d0794ebf5c180d0cccc"
+    },
+    {
+      "id": "centauros-estandarte-del-viento",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/estandarte-del-viento.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "dbd3b623feba46830f98897f69fde2f806475481eccefee82f6e4fb9122cc4a2"
+    },
+    {
+      "id": "centauros-tienda-del-sanador",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/tienda-del-sanador.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "ba5d4cbff1b1378700d0c735dd5b2bf6009a5bbc5f67b8f45db53a368007c37a"
+    },
+    {
+      "id": "centauros-mirador-de-la-llanura",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/mirador-de-la-llanura.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3ccf5f18a3b0570e59aca4d5183e28150dc9cc407c797e015d5ebf83dfa502de"
+    },
+    {
+      "id": "centauros-corral-de-la-caravana",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/corral-de-la-caravana.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "553a403a226faabea5dc8db8d8e4e472d8c251119d7dda0977341cde6ee0b8c1"
+    },
+    {
+      "id": "centauros-circulo-de-los-ancianos",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/circulo-de-los-ancianos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "6ad880113d49d80831edbc0daf78871fca1e4ed53b758a2f2f6d7e6a104130a5"
+    },
+    {
+      "id": "centauros-refugio-del-horizonte",
+      "faction": "centauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/centauros/refugio-del-horizonte.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "41b9e205378ec2e67774fc9d73d7d8ff135fbc0a03f5a77426e71876cf918f92"
+    },
+    {
+      "id": "minotauros-fuente-del-laberinto",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/fuentes-siete-facciones/fuente-del-laberinto-propuesta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "14a81f973d4cfff56300b071b2daf5d7635ddaaa8c6dd28edeb348532771ac72"
+    },
+    {
+      "id": "minotauros-guerrero-del-umbral",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/guerrero.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "d79a9342ab1560fd32dab52bc66ad81234686701988d0e261eb17268b57ad36a"
+    },
+    {
+      "id": "minotauros-heraldo-de-los-reyes",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/heraldo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "564d7dfb505ac656f5aff988a43d11ef705cd49e58bdd8ab4d390ae9764a1c6d"
+    },
+    {
+      "id": "minotauros-veterano-de-la-arena",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/veterano.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "bded5700401db67f718c28a8ca048cbd57eeadc0ca7fc4c3aedea558ca7c5b5d"
+    },
+    {
+      "id": "minotauros-arquitecto-del-laberinto",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/arquitecto-del-laberinto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/minotauros/arquitecto-del-laberinto-variado.webp"
+      ],
+      "sha256": "d837c8d97101786d43dd35b1cdbe5cb4c1d89a3abfe7e739a679cd419b5e4bf0"
+    },
+    {
+      "id": "minotauros-guardia-del-pasaje",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/guardia-del-pasaje.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b775f33aa6ca0a0ec885d5c82d08ea03875358e3b3015f30af0858485bb238c1"
+    },
+    {
+      "id": "minotauros-campeon-de-bronce",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/campeon-de-bronce-variado-v2.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/minotauros/campeon-de-bronce-variado.webp"
+      ],
+      "sha256": "40353041452fde23125fd01949562a53d5562dbbd7864b93fabced0af84e7981"
+    },
+    {
+      "id": "minotauros-juez-de-los-desafios",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/juez-de-los-desafios.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b049d99e42d2b0e4cc44f6025a54bf0d62180ac3c2b8e57b44afc4a2c24c0dde"
+    },
+    {
+      "id": "minotauros-lancero-del-corredor",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/lancero-del-corredor.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "18795d9504a622790df31c6c6a0abe420919c28ebcaf6b8ba3a52230ef184955"
+    },
+    {
+      "id": "minotauros-defensor-de-las-puertas",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/defensor-de-las-puertas.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "55e3071b29274481870a72f3be9382acda12312ccb797f63fe6723f22f250798"
+    },
+    {
+      "id": "minotauros-portador-del-gran-escudo",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/portador-del-gran-escudo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "16d321353b1861f0500d35846b4419e2d318b6528b608627ba6f2d81276c26ae"
+    },
+    {
+      "id": "minotauros-caminante-del-laberinto",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/caminante-del-laberinto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "5aafefc896b421948f9ae189440dd2881a2e1f5538b2dbfd1e4173fa483d3ea2"
+    },
+    {
+      "id": "minotauros-heredero-del-asta-rota",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/heredero-del-asta-rota.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b2c6f118d51cdaf558704585d6fc76a266dacc4d738abb80e9a68e7d5ecc5e88"
+    },
+    {
+      "id": "minotauros-vigia-de-la-arena",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/vigia-de-la-arena.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e3e6cbb5b3d1eda4f36dbc2361bf7a186e1dbafe85dbbd0ed51d201df3c9c2cf"
+    },
+    {
+      "id": "minotauros-senor-de-la-puerta",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/senor-de-la-puerta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "1eb801dfdc0f74bdd9b0a3f5b3c0e716937af1f4576573f589d78973402c7ecc"
+    },
+    {
+      "id": "minotauros-titan-de-los-pasajes",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/titan-de-los-pasajes.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "f446eae19bdca5cdb90b2898ff4fb8f1c27c3abb470fcdfed7873d396e5e91bd"
+    },
+    {
+      "id": "minotauros-el-ultimo-desafio",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/el-ultimo-desafio.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "6bc7752fe6c09e9fef47595dc51f23517ba8f3a3a6f45ca5795914b2f453b286"
+    },
+    {
+      "id": "minotauros-carga-del-rey",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/carga-del-rey.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "9be534a301998e14948ebe7527c104f5d6523691f53a9d5b781f7013954aa476"
+    },
+    {
+      "id": "minotauros-grito-de-la-arena",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/grito-de-la-arena.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "25a8fd008338dc610ddc4acc01e2a914e04c6e5660828fe9a99d6c0419b8d2df"
+    },
+    {
+      "id": "minotauros-cerrar-el-pasaje",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/cerrar-el-pasaje.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "2510e11b1d0203e392f1fd52b0eb75aa264c6b20b0c3365bc21ac2feb385372d"
+    },
+    {
+      "id": "minotauros-furia-del-campeon",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/furia-del-campeon.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "8894304878ce70bb548d1b85d2a0d4107b31b5c92cae64f9c13937a97b415bdb"
+    },
+    {
+      "id": "minotauros-desafio-de-honor",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/desafio-de-honor.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "9c00976292a9abb45ce7a61dec2922aa837286c1e17939b184e7e0193c92bbab"
+    },
+    {
+      "id": "minotauros-rugido-del-laberinto",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/rugido-del-laberinto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "347726a4827aa8e4cd0042d6a477d945ba01b6705f1c74b12438666bbebfc385"
+    },
+    {
+      "id": "minotauros-la-gran-embestida",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/la-gran-embestida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "7ddcc010eb059978cfe3adab575e7129d8572716438184565cdf0a0ada50d64f"
+    },
+    {
+      "id": "minotauros-arena-de-los-reyes",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/arena-de-los-reyes.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "908e9a7ae1f360f449bdfe8c746eddd36187b48e8e3f3f0d01c66fb4bb8aceb1"
+    },
+    {
+      "id": "minotauros-puerta-del-laberinto",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/puerta-del-laberinto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "414df4bd423a65a03f63ce11a2070b7f1de8422c7ba13caf0aa725a223343562"
+    },
+    {
+      "id": "minotauros-salon-de-los-escudos",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/salon-de-los-escudos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "eedbdf36ff25217b34c52b233dbcd6749e1cce8e26f51d27557a8aee605e1c97"
+    },
+    {
+      "id": "minotauros-corredor-de-bronce",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/corredor-de-bronce.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "632568de6212e0937673dd38111192e2a7ee0f5e0490cb151dafb19918289edc"
+    },
+    {
+      "id": "minotauros-gradas-de-los-clanes",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/gradas-de-los-clanes.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "3f4ce3e26ea76ab5d7f9f89de60a4c37531fb64f85bb60ce7b0c57521acc2ec4"
+    },
+    {
+      "id": "minotauros-tumba-de-los-campeones",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/tumba-de-los-campeones.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b1053854243595f8ccc0dbc3ed7133005ef65287386864c8d0501ca78fafb699"
+    },
+    {
+      "id": "minotauros-corazon-del-laberinto",
+      "faction": "minotauros",
+      "candidate": "docs/arte-conceptual/seis-facciones/minotauros/corazon-del-laberinto.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "4a4324ca99376765bd751df8451210048ad15cafe849f75591eb7e0544a0e2af"
+    },
+    {
+      "id": "orcos-fuente-orcos",
+      "faction": "orcos",
+      "candidate": "docs/arte-conceptual/fuentes-siete-facciones/fuente-de-ceniza-propuesta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "a985bf259fdf640fb1ad513b8aedd4fbfdbf4ba4fb268070d14346939e7a17cb"
+    },
+    {
+      "id": "orcos-rufian-de-primera-linea",
+      "faction": "orcos",
+      "candidate": "docs/arte-conceptual/seis-facciones/orcos/rufian-de-primera-linea-corregida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "public/assets/cards/art/rufian-de-primera-linea.webp"
+      ],
+      "sha256": "1c440a500faee6e4b5e96142649b633033699fb5c678b92db111018270ed8164"
+    },
+    {
+      "id": "orcos-cachorro-de-la-horda",
+      "faction": "orcos",
+      "candidate": "docs/arte-conceptual/seis-facciones/orcos/cachorro-de-la-horda-corregida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "public/assets/cards/art/cachorro-de-la-horda.webp"
+      ],
+      "sha256": "98f91069f8cb949c99c94d443093b34f3b66e0ae84bef82d74db32d945465881"
+    },
+    {
+      "id": "orcos-arquera-de-colmillo",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/arquera-de-colmillo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "85aba6fb10a22788426c81c3ebeb1609e0675f47f0ab93e7a6c6d6547959c6a7"
+    },
+    {
+      "id": "orcos-jinete-de-hiena-gris",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/jinete-de-hiena-gris.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "8698ef4e02b132e690609b5587b0b69d29f072d620f751808a5060877c96c0a2"
+    },
+    {
+      "id": "orcos-tamborilero-de-guerra",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/tamborilero-de-guerra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "c54d5f1c1ec7820f0d7554ec2b9464f1ab8f5dcf580ddce9303f8392fdea9b55"
+    },
+    {
+      "id": "orcos-comedor-de-despojos",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/comedor-de-despojos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "docs/arte-conceptual/seis-facciones/orcos/comedor-de-despojos-variado.webp"
+      ],
+      "sha256": "35af45b01bbf2af208294e2b9d7b5905386f4ae8ba973d308c38be45f4a94ccc"
+    },
+    {
+      "id": "orcos-portador-de-cascos",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/portador-de-cascos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "fc6b59fe4aea29f1a4a970d2d432b0da0abe2a1efb574b52259ae1323396b9ac"
+    },
+    {
+      "id": "orcos-chamana-de-la-ceniza",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/chamana-de-la-ceniza.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b43be65c8887172cda95a8f000709dac654fabc50b4a2940d986569e224483e4"
+    },
+    {
+      "id": "orcos-bruto-de-hierro-viejo",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/bruto-de-hierro-viejo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "f9f2a4840f394d24bca3e2510fea0a6b5fe485443ed5988dc862369e96aa3a7a"
+    },
+    {
+      "id": "orcos-rastreadora-de-sangre",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/rastreadora-de-sangre.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "6e65b36a1af67a17df0e2b48cd70348e8ccb4df5e1c71070c28ea4b5bce23b3e"
+    },
+    {
+      "id": "orcos-berserker-de-la-pira",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/berserker-de-la-pira.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "584a4497f7c64ba88675e8d6627edcee74ff749914948731e3ed91d6567ae2fd"
+    },
+    {
+      "id": "orcos-matriarca-del-hueso",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/matriarca-del-hueso.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "53c1320c0a66268278474163aa0e3a676aa34ffaf94e6ff708dda28353cfca61"
+    },
+    {
+      "id": "orcos-verdugo-de-la-horda",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/verdugo-de-la-horda.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "826b10c602bfb47116346ba89c30dd06bf53999c2da068234b15141686cb3010"
+    },
+    {
+      "id": "orcos-el-que-vuelve-de-la-pila",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/el-que-vuelve-de-la-pila.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "ef460151991d06f12d336a15d69b1d256850cf4c0ad265b0f6f67d40c99151e7"
+    },
+    {
+      "id": "orcos-rinoceronte-de-guerra",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/rinoceronte-de-guerra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "dae5b962eb98f102f04299040a47743bfb3e31066fdd8cf2ac89c784bfb077b4"
+    },
+    {
+      "id": "orcos-grito-de-guerra",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/grito-de-guerra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "83d24a012c2b568e71aca42a1d097287d91c686f400a12bc3c45d28e556ed784"
+    },
+    {
+      "id": "orcos-golpe-al-caido",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/golpe-al-caido.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "ca44e6a91cb005d503a7624e88cd67ba915957d975a1f652b68f89a340129825"
+    },
+    {
+      "id": "orcos-reparto-del-botin",
+      "faction": "orcos",
+      "candidate": "docs/arte-conceptual/seis-facciones/orcos/reparto-del-botin-corregida.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [
+        "public/assets/cards/art/reparto-del-botin.webp"
+      ],
+      "sha256": "137715d6d7cc68d6d1d199c8758e3067a101cb7d1c8379543e7c3922d98a70a3"
+    },
+    {
+      "id": "orcos-carne-para-la-horda",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/carne-para-la-horda.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "e44e2789c91e44cb46120e34df47476abc5b09cfd4023e5ad89ca03f63e31cc5"
+    },
+    {
+      "id": "orcos-sangre-en-la-tierra",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/sangre-en-la-tierra.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "cb0cbf1013bfd52d8791ba39b7470a2b43dd9a97563f43d226cf03c25bfbde49"
+    },
+    {
+      "id": "orcos-banquete-tras-la-batalla",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/banquete-tras-la-batalla.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "a3d23b9badf0c527e4b1ee7aa00771d514980fcc6856d7df4bf85f8346d5d6b9"
+    },
+    {
+      "id": "orcos-la-noche-de-las-hogueras",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/la-noche-de-las-hogueras.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "b96efdd90e85ad9d7be81595ee32b4eb1b3582df231a99618cf31911993cca89"
+    },
+    {
+      "id": "orcos-la-ultima-carga",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/la-ultima-carga.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "ed919ee3c74a783a2e7abdf115adfc820deb45e65da01e8edada3d39b9b0e85c"
+    },
+    {
+      "id": "orcos-tambor-de-la-horda",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/tambor-de-la-horda.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "344683f35afa5f6a8c892c78b216f3c14c05c880bd104973ddd6a5365fd50421"
+    },
+    {
+      "id": "orcos-empalizada-de-huesos",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/empalizada-de-huesos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "862f21c3bca5067a96fd1e04825e38ca7d67e35c3c56523ca9d121a47bd1d912"
+    },
+    {
+      "id": "orcos-hoguera-del-campamento",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/hoguera-del-campamento.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "2898847bb33ed6ff23b77028c7a4eeb22ac8595045f3e7432c86c31916962db0"
+    },
+    {
+      "id": "orcos-pozo-de-despojos",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/pozo-de-despojos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "c447c4dd894b82b1befb5842e894ba84948dd091034cf3b139607fc08ce34fda"
+    },
+    {
+      "id": "orcos-estandarte-de-cascos",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/estandarte-de-cascos.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "6c489936fbc7b8e9b5680b7c8c3ea2d69d8e4ee413727992d991b96932a56773"
+    },
+    {
+      "id": "orcos-arena-de-desafios",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/arena-de-desafios.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "62498e435c506aa704afc97bbab0d16ce16dd0ad99651cc9ae71ea0a892b8b43"
+    },
+    {
+      "id": "orcos-el-gran-tumulo",
+      "faction": "orcos",
+      "candidate": "public/assets/cards/art/el-gran-tumulo.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "60c14e1d02e2249d20bf7b72309968f28e5bf236e85ebfe1d9cdd4eba84beb83"
+    },
+    {
+      "id": "colosos-fuente-colosos",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/fuentes-siete-facciones/fuente-colosos-propuesta.webp",
+      "exists": true,
+      "approved": false,
+      "alternatives": [],
+      "sha256": "bf9fa29ebd9f860927da64d42923a11bf5d70affbe1748b4b155b00736643397"
+    },
+    {
+      "id": "colosos-pelecanimimo-de-las-hoyas",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/pelecanimimo-de-las-hoyas.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-aragosaurio-joven",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/aragosaurio-joven.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-repenomamo-ladron-de-huevos",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/repenomamo-ladron-de-huevos.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-iberomesornis-de-cuenca",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/iberomesornis-de-cuenca.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-demandasaurio-de-la-sierra",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/demandasaurio-de-la-sierra.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-proa-de-teruel",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/proa-de-teruel.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-raptor-emplumado",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/raptor-emplumado.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-lohuecosuco-de-la-orilla",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/lohuecosuco-de-la-orilla.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-europejara-de-cresta",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/europejara-de-cresta.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-rana-del-diablo",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/rana-del-diablo.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-concavenator-el-jorobado",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/concavenator-el-jorobado.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-sanajeh-la-que-espera-en-el-nido",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/sanajeh-la-que-espera-en-el-nido.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-lohuecotitan-el-gigante-de-cuenca",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/lohuecotitan-el-gigante-de-cuenca.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-el-tirano-de-las-marismas",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/el-tirano-de-las-marismas.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-hatzegopteryx-de-la-isla",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/hatzegopteryx-de-la-isla.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-estampida-del-rebano",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/estampida-del-rebano.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-bajo-los-helechos",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/bajo-los-helechos.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-la-caza-en-manada",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/la-caza-en-manada.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-puesta-de-primavera",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/puesta-de-primavera.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-el-ambar-que-atrapa",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/el-ambar-que-atrapa.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-el-mosasaurio-emerge",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/el-mosasaurio-emerge.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-la-ley-del-mas-grande",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/la-ley-del-mas-grande.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-la-larga-migracion",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/la-larga-migracion.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-nido-de-raptores",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/nido-de-raptores.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-nido-de-la-manada",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/nido-de-la-manada.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-bosque-de-helechos",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/bosque-de-helechos.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-cienaga-de-cicadas",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/cienaga-de-cicadas.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-nidal-de-coll-de-nargo",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/nidal-de-coll-de-nargo.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-las-huellas-de-enciso",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/las-huellas-de-enciso.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-la-estrella-que-cae",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/la-estrella-que-cae.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-cria-de-cazador",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/cria-de-cazador.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    },
+    {
+      "id": "colosos-cria-de-herbivoro",
+      "faction": "colosos",
+      "candidate": "docs/arte-conceptual/colosos/cria-de-herbivoro.webp",
+      "exists": false,
+      "approved": false,
+      "alternatives": []
+    }
+  ],
+  "identical_files": []
+}

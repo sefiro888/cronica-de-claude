@@ -18,6 +18,7 @@ import {
   handCardBlockReason,
   handCardCostDetails,
   getValidAttacks,
+  getValidDevourTargets,
   getBreakableObstacles,
   getValidDeploymentPositions,
   getValidMoves,
@@ -102,6 +103,8 @@ import { TurnBanner } from './battle/TurnBanner'
 import { RecentPlays } from './battle/RecentPlays'
 import { EffectChronicle } from './battle/EffectChronicle'
 import { SelectionPanel } from './battle/SelectionPanel'
+import { DevourChoices } from './battle/DevourChoices'
+import { GateControls } from './battle/GateControls'
 import styles from './BattlePage.module.css'
 
 export function BattlePage() {
@@ -458,6 +461,11 @@ export function BattlePage() {
     () => match && selectedPiece ? getBreakableObstacles(match, selectedPiece.instanceId) : [],
     [match, selectedPiece],
   )
+  const devourTargets = useMemo(
+    () => match && selectedPiece && match.activePlayer === ME && !selectedCard
+      ? getValidDevourTargets(match, selectedPiece.instanceId) : [],
+    [match, selectedPiece, selectedCard, ME],
+  )
   const attacks = useMemo(
     () => (match && selectedPiece
       ? getValidAttacks(match, selectedPiece.instanceId)
@@ -522,7 +530,7 @@ export function BattlePage() {
     ? handCardCostDetails(match, ME, inspected, inspectedHand).reasons.join(' · ') : undefined
   const inspectedPiece = match?.board.find((piece) => piece.instanceId === store.inspectedPieceId)
   const inspectedStats = inspected && cardFrameFor(inspected.faction) && inspectedPiece && match ? {
-    maxHealth: Math.max(1, (inspected.health ?? inspected.resistance ?? 1) + (inspectedPiece.formationHealthApplied ?? 0) + (inspectedPiece.permanentHealthBonus ?? 0) - (inspectedPiece.permanentHealthPenalty ?? 0)),
+    maxHealth: Math.max(1, (inspected.health ?? inspected.resistance ?? 1) + (inspectedPiece.formationHealthApplied ?? 0) + (inspectedPiece.herdHealthApplied ?? 0) + (inspectedPiece.myceliumHealthApplied ?? 0) + (inspectedPiece.hordeHealthApplied ?? 0) + (inspectedPiece.permanentHealthBonus ?? 0) - (inspectedPiece.permanentHealthPenalty ?? 0)),
     attack: inspected.attack === undefined ? undefined : effectiveAttack(inspectedPiece, inspected, match),
     health: inspected.health === undefined ? undefined : inspectedPiece.currentHealth,
     resistance: inspected.resistance === undefined ? undefined : inspectedPiece.currentHealth,
@@ -1272,6 +1280,11 @@ export function BattlePage() {
           {/* Voz del cursor de teclado para lectores de pantalla: el tablero 3D
               es un lienzo WebGL, así que su contenido no existe como texto. */}
           <p className={styles.srOnly} role="status" aria-live="polite">{boardCursor.announcement}</p>
+          {(match.mist?.length || match.spoils?.length || match.gates?.length) ? <p className={styles.srOnly}>
+            {match.mist?.length ? `Niebla en ${match.mist.map(({ position }) => `columna ${position.x + 1}, fila ${position.y + 1}`).join('; ')}. ` : ''}
+            {match.spoils?.length ? `Despojos en ${match.spoils.map((position) => `columna ${position.x + 1}, fila ${position.y + 1}`).join('; ')}.` : ''}
+            {match.gates?.length ? ` Puertas: ${match.gates.map((gate) => `${gate.open ? 'abierta' : 'cerrada'} en columna ${gate.position.x + 1}, fila ${gate.position.y + 1}`).join('; ')}.` : ''}
+          </p> : null}
           {!photoMode && !queueBusy && !inspected && breakableObstacles.some((cell) => cell.x === focusedCell?.x && cell.y === focusedCell.y) &&
             <div className={styles.breachHint} role="status"><strong>Romper obstáculo</strong><span>Gasta el ataque · Abre el paso de un golpe</span></div>}
           {!photoMode && !queueBusy && !inspected && <MovementHazardWarning hazards={movementHazards} focused={hoveredCell ?? boardCursor.cell} />}
@@ -1507,6 +1520,16 @@ export function BattlePage() {
               ),
             }}
           />
+          {selectedPiece && <DevourChoices
+            targets={devourTargets.map((id) => {
+              const target = match.board.find((entry) => entry.instanceId === id)
+              return { id, name: target ? CARD_BY_ID[target.cardId]?.name ?? 'Unidad aliada' : 'Unidad aliada' }
+            })}
+            onSelect={(targetId) => {
+              if (doAction({ type: 'devour-ally', playerId: ME, attackerId: selectedPiece.instanceId, targetId })) finishSelection()
+            }}
+          />}
+          <GateControls match={match} owner={ME} canAct={turnState === 'ready' && !match.pendingDecisions?.length && !match.pendingSpark} onAction={doAction} />
           {/* En móvil se oculta: el aviso central de eventos ya anuncia cada
               acción, así que este registro es redundante ahí y solo le quita
               sitio al tablero. En PC se conserva, plegado por defecto. */}
