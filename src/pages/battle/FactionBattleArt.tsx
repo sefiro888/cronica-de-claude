@@ -14,6 +14,7 @@ interface Signature {
 // Trazos originales en una cuadrícula común. Cada mundo tiene su propio
 // relieve, recorrido y cadencia, además de los colores del marco.
 const SIGNATURES = {
+  centauros: { name: 'Senda del horizonte', ink: '#bb8f57', light: '#fff0bf', rhythm: 'surge', motif: 'M9 50Q24 30 37 45T62 34 M14 57H58 M23 20 33 11 46 22 M33 11V42', trail: 'M4 40Q31 51 57 31T109 39T162 29L196 35 M35 47 54 51 M109 44 126 49' },
   enanos: { name: 'Bisagras de piedra', ink: '#a8744b', light: '#ffe1a9', rhythm: 'assemble', motif: 'M13 54V18H57V54 M20 47H50V28H20Z M35 15V54 M13 37H57', trail: 'M4 34H56L69 22 82 34H128L141 46 154 34H196 M28 24V44 M168 24V44' },
   hongos: { name: 'Filamentos vivos', ink: '#8564ba', light: '#b9f2e5', rhythm: 'spiral', motif: 'M35 58V30 M16 30Q35 4 54 30 M23 44Q35 29 47 44 M17 55Q35 42 53 55', trail: 'M4 34Q32 6 58 34T112 34T166 34Q183 18 196 34 M42 34V54 M112 34V56 M166 34V52' },
   corsarios: { name: 'Bruma y quilla', ink: '#49b8a4', light: '#d0fff0', rhythm: 'surge', motif: 'M8 42Q20 19 35 42T62 42 M14 50Q35 36 56 50 M35 11V42 M26 19 35 11 44 19', trail: 'M4 38Q33 20 62 38T119 38T176 38L196 29 M45 46Q72 58 96 44T153 46' },

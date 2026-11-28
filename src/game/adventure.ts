@@ -52,6 +52,7 @@ const STORIES: Readonly<Record<FactionId, readonly [place: string, threat: strin
     corsarios: ['el campamento de ceniza', 'una horda en marcha', 'La Horda recuerda a sus caídos'],
     hongos: ['la Caverna Luminosa', 'un silencio que separa las raíces', 'La red volverá a responder'],
     enanos: ['las Puertas Profundas', 'una bisagra rota que amenaza al salón', 'El umbral no caerá'],
+    centauros: ['las Grandes Llanuras', 'una tormenta que borra los caminos', 'Seguiremos en marcha'],
     orcos: ['el campamento de ceniza', 'una horda en marcha', 'La Horda recuerda a sus caídos'],
     fury: [
       'las puertas de la Caldera',

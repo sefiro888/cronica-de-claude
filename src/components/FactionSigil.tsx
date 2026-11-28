@@ -24,6 +24,7 @@ export const FACTION_LABELS: Readonly<Record<FactionId, string>> = {
   corsarios: 'Corsarios de la Niebla',
   hongos: 'Pueblo de los Hongos',
   enanos: 'Enanos de las Puertas',
+  centauros: 'Centauros de las Llanuras',
   orcos: 'Horda de Ceniza',
   goblins: 'Goblins', tercios: 'Tercios', kalevala: 'Kalevala',
 };

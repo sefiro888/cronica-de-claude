@@ -568,6 +568,14 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'heavy-impact' },
     power: { name: 'Las puertas resisten', description: 'Crea hasta dos puertas cerradas en casillas vacías y tus unidades ganan escudo 1.', cost: { generic: 2, colored: { enanos: 1 } }, effects: [{ kind: 'passive', id: 'dwarf-spell-gates-optional', value: 2 }, { kind: 'shield-all-allies', amount: 1 }], effectId: 'forge-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'sairon-explorador-del-horizonte', name: 'Sairon', title: 'Explorador del Horizonte · prueba', faction: 'centauros', nexusHealth: 35,
+    rules: 'La primera vez en cada uno de tus turnos que mueves una unidad aliada, gana +1 Ataque hasta el final del turno.',
+    flavor: 'Un horizonte compartido nunca está lejos.',
+    art: { webp: '/assets/cards/art/sairon-explorador-del-horizonte.webp', fallback: '/assets/cards/art/sairon-explorador-del-horizonte.svg', alt: 'Sairon de las Grandes Llanuras' },
+    vfx: { impactEffect: 'heavy-impact' },
+    power: { name: 'La llanura despierta', description: 'Tus unidades ganan +1 Ataque y +1 Movimiento hasta el final del turno. Roba 1 carta.', cost: { generic: 2, colored: { centauros: 1 } }, effects: [{ kind: 'passive', id: 'centaur-power-march' }, { kind: 'draw', amount: 1 }], effectId: 'nature-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1246,11 +1254,17 @@ const enanosDeck = DeckDefinitionSchema.parse({
     ...['cantero-del-porton', 'escudero-de-la-puerta', 'maestro-de-llaves', 'vigia-de-las-murallas', 'guardian-del-umbral', 'lancero-del-pasadizo', 'coloso-de-las-puertas', 'sellar-el-umbral', 'bastion-del-umbral', 'pasadizo-de-los-clanes'].map((tail) => ({ cardId: `enanos-${tail}`, count: 3 }))],
 }) as DeckDefinition;
 
+const centaurosDeck = DeckDefinitionSchema.parse({
+  id: 'centauros-marcha-prueba', name: 'Centauros de las Llanuras · prueba', faction: 'centauros', commanderId: 'sairon-explorador-del-horizonte',
+  cards: [{ cardId: 'centauros-fuente-del-horizonte', count: 20 },
+    ...['mensajero-de-la-llanura', 'arquero-de-la-colina', 'lancero-del-campamento', 'corredor-del-rio', 'jinete-de-la-tormenta', 'arquero-de-la-luna', 'defensor-de-la-caravana', 'senor-de-las-grandes-llanuras', 'estandarte-del-viento', 'alarma-de-la-caravana'].map((tail) => ({ cardId: `centauros-${tail}`, count: 3 }))],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
-  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck,
+  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck, centaurosDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

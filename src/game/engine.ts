@@ -1251,6 +1251,9 @@ const resolveSpell = (
       if (next.players[caster].corsairLootActivatedTurn === next.turn) next = healNexus(next, caster, effect.value ?? 2);
     } else if (effect.kind === 'passive' && effect.id === 'mycelium-power-buff') {
       next = queueDecision(next, caster, card.id, { kind: 'mycelium-power', remaining: 1, optional: false, amount: effect.value ?? 1 });
+    } else if (effect.kind === 'passive' && effect.id === 'centaur-power-march') {
+      next = { ...next, board: next.board.map((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit'
+        ? { ...piece, attackModifier: piece.attackModifier + 1, movementModifier: (piece.movementModifier ?? 0) - 1 } : piece) };
     } else if (effect.kind === 'passive' && (effect.id === 'dwarf-spell-gate' || effect.id === 'dwarf-spell-gates-optional')) {
       next = queueDecision(next, caster, card.id, { kind: 'gate', remaining: effect.value ?? 1, optional: effect.id === 'dwarf-spell-gates-optional' });
     } else if (effect.kind === 'grant-formation' && targetPiece) {
