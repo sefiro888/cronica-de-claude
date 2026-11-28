@@ -30,6 +30,7 @@ const showcase: Record<string, readonly string[]> = {
   tercios: ['piquero-de-flandes', 'el-gran-capitan', 'mosquetero-veterano'],
   kalevala: ['aguila-de-pohjola', 'ilmarinen-el-herrero', 'louhi-senora-de-pohjola'],
   corsarios: ['corsarios-capitan-de-la-quilla-negra', 'corsarios-abordador-del-velo', 'corsarios-navio-de-la-quilla-negra'],
+  hongos: ['hongos-coloso-de-la-caverna', 'hongos-tejedor-de-filamentos', 'hongos-santuario-de-esporas'],
   orcos: ['portador-de-cascos', 'berserker-de-la-pira', 'rinoceronte-de-guerra'],
 }
 
@@ -54,6 +55,7 @@ const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   tercios: 'Mantén unidas tus filas: Formación refuerza tus tropas y Descarga permite disparar a través de tus aliados.',
   kalevala: 'Acumula Runo con tus hechizos para fortalecer al ejército. El Canto hunde al enemigo y retrasa su regreso.',
   corsarios: 'Versión de prueba: protege tus tropas con Niebla y activa Saqueo al destruir unidades rivales.',
+  hongos: 'Versión de prueba: conecta tus unidades mediante el Micelio para curar y fortalecer la red.',
   orcos: 'Versión de prueba: acumula Trofeos por las bajas y devora Despojos para fortalecer a tus Orcos.',
 }
 

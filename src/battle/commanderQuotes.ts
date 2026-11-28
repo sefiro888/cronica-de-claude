@@ -12,7 +12,8 @@ export type QuoteMoment = 'power' | 'hurt' | 'win'
 type Quotes = Readonly<Record<QuoteMoment, readonly string[]>>
 
 export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
-  corsarios: { power: ['¡Otra vez!', '¡Que no pare la carga!'], hurt: ['¡Aguantad!', '¡La Horda resiste!'], win: ['La Horda sigue en pie.', '¡Alzad los trofeos!'] },
+  hongos: { power: ['La red despierta.', 'Creced juntos.'], hurt: ['Una raíz herida llama a las demás.', 'Aún quedan hilos de luz.'], win: ['La luz encontró otro camino.', 'Ninguna raíz luchó sola.'] },
+  corsarios: { power: ['Que la bruma borre nuestro rumbo.', 'Apagad los faroles; seguimos adelante.'], hurt: ['El mar aún no nos reclama.', 'Mantened la quilla a flote.'], win: ['Nadie vio llegar nuestro barco.', 'Otro puerto conoce nuestro nombre.'] },
   orcos: { power: ['¡Otra vez!', '¡Que no pare la carga!'], hurt: ['¡Aguantad!', '¡La Horda resiste!'], win: ['La Horda sigue en pie.', '¡Alzad los trofeos!'] },
   fury: {
     power: ['¡Que arda todo lo que se mueva!', 'La caldera ha despertado.'],

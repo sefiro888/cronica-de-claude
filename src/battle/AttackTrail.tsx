@@ -11,7 +11,8 @@ const STYLES: Readonly<Record<FactionId, TrailStyle>> = {
   fury: 'ember', arcane: 'crystal', nature: 'vine', order: 'radiant', shadow: 'shadow', void: 'shadow',
   duna: 'sand', fimbul: 'crystal', samsara: 'ember', jade: 'vine', olimpo: 'radiant',
   sol: 'radiant', bestiario: 'metal', plaga: 'vine', marea: 'tide', forja: 'metal',
-  corsarios: 'ember',
+  corsarios: 'tide',
+  hongos: 'vine',
   orcos: 'ember',
   goblins: 'ember', tercios: 'metal', kalevala: 'crystal',
 }

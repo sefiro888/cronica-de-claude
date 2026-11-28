@@ -42,7 +42,8 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, Motif>> = {
   forja: { color: '#ff9a2a', accent: '#fff0c0', texture: 'ember', motion: 'burst', glow: true },
   goblins: { color: '#ff8a1f', accent: '#ffe066', texture: 'ember', motion: 'burst', glow: true },
   tercios: { color: '#c8b8a0', accent: '#fff4dc', texture: 'shadow', motion: 'rise', glow: false },
-  corsarios: { color: '#aa3e2c', accent: '#e6a05b', texture: 'ember', motion: 'rise', glow: true },
+  corsarios: { color: '#4ac7ae', accent: '#d0fff0', texture: 'arcane', motion: 'splash', glow: true, ring: true },
+  hongos: { color: '#8b68c4', accent: '#a7e9e1', texture: 'nature', motion: 'swirl', glow: true, ring: true },
   orcos: { color: '#aa3e2c', accent: '#e6a05b', texture: 'ember', motion: 'rise', glow: true },
   kalevala: { color: '#7fd0c8', accent: '#e8fffb', texture: 'arcane', motion: 'fall', glow: false, ring: true },
 }

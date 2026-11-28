@@ -1,6 +1,6 @@
 # Pueblo de los Hongos Luminosos: diseño propuesto
 
-**No implementado ni probado.** Coste `G+M`: genérico y Micelio. Las unidades indican ataque/vida, alcance y movimiento; las estructuras, resistencia. Las frases son ambientación.
+**Prototipo jugable parcial en local.** Hay once diseños registrados (fuente, nueve unidades y Santuario), Lumino y un mazo seleccionable de 50 cartas. Las otras veinte propuestas del dosier siguen sin registrar. Las pruebas de red y poder pasan, así como la entrada a batalla a 1920 × 1080 y 1366 × 768; falta revisar partidas completas y el equilibrio. El escenario automático usa Arboleda provisionalmente. Coste `G+M`: genérico y Micelio. Las unidades indican ataque/vida, alcance y movimiento; las estructuras, resistencia. Las frases son ambientación.
 
 Avance parcial: el motor identifica redes de unidades y estructuras propias mediante el marcador experimental `mycelium-node`, admite bonos de Ataque por redes de dos o tres piezas, alcance adicional y Vida máxima mientras haya conexión. Las pruebas usan cartas sintéticas, comprueban conexión transitiva, separación, enemigos y silencio, caída al perder el último punto de apoyo, y contrastan previsión y combate. Faltan las elecciones, el resto de habilidades y las cartas reales; la facción aún no está jugable.
 

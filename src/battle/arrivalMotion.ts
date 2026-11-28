@@ -6,7 +6,8 @@ const STYLES: Readonly<Record<FactionId, ArrivalStyle>> = {
   shadow: 'veil', void: 'veil', duna: 'weight', fimbul: 'weight',
   samsara: 'growth', jade: 'growth', olimpo: 'weight', sol: 'weight',
   bestiario: 'growth', plaga: 'growth', marea: 'tide', forja: 'weight',
-  corsarios: 'weight',
+  corsarios: 'tide',
+  hongos: 'growth',
   orcos: 'weight',
   goblins: 'weight', tercios: 'weight', kalevala: 'veil',
 }

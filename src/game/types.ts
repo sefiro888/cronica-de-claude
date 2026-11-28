@@ -1,4 +1,4 @@
-export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios'] as const;
+export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos'] as const;
 export type FactionId = (typeof FACTION_IDS)[number];
 
 export const CARD_TYPES = [
@@ -679,7 +679,7 @@ export interface BoardDecision {
   readonly id: string;
   readonly owner: PlayerId;
   readonly sourceCardId: string;
-  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mist';
+  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist';
   readonly remaining: number;
   readonly chosenIds: readonly string[];
   readonly optional: boolean;

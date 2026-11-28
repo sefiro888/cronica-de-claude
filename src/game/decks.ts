@@ -552,6 +552,14 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'water-impact' },
     power: { name: 'Marea de velos', description: 'Crea Niebla en hasta tres casillas y roba una carta.', cost: { generic: 2, colored: { corsarios: 1 } }, effects: [{ kind: 'passive', id: 'corsair-choose-mist', value: 3 }, { kind: 'draw', amount: 1 }], effectId: 'marea-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'lumino-voz-de-la-red', name: 'Lumino', title: 'Voz de la Red · prueba', faction: 'hongos', nexusHealth: 35,
+    rules: 'La primera vez en cada uno de tus turnos que una unidad aliada entra conectada a otra pieza de Hongos, cura 1 a tu Nexo.',
+    flavor: 'Un pueblo entero responde a cada llamada.',
+    art: { webp: '/assets/cards/art/lumino-voz-de-la-red.webp', fallback: '/assets/cards/art/lumino-voz-de-la-red.svg', alt: 'Lumino, voz del micelio' },
+    vfx: { impactEffect: 'nature-impact' },
+    power: { name: 'Comunidad floreciente', description: 'Elige una unidad aliada; todas las unidades de su red ganan +1/+1 permanente.', cost: { generic: 2, colored: { hongos: 1 } }, effects: [{ kind: 'passive', id: 'mycelium-power-buff', value: 1 }], effectId: 'nature-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1218,11 +1226,17 @@ const corsariosDeck = DeckDefinitionSchema.parse({
     { cardId: 'corsarios-navio-de-la-quilla-negra', count: 2 }],
 }) as DeckDefinition;
 
+const hongosDeck = DeckDefinitionSchema.parse({
+  id: 'hongos-red-prueba', name: 'Pueblo de los Hongos · prueba', faction: 'hongos', commanderId: 'lumino-voz-de-la-red',
+  cards: [{ cardId: 'hongos-fuente-de-micelio', count: 20 },
+    ...['jardinero-de-esporas', 'guardian-del-micelio', 'vigia-del-puente-vivo', 'maestro-cultivador', 'caminante-de-raices', 'sanador-de-la-comunidad', 'corredor-del-estanque', 'tejedor-de-filamentos', 'coloso-de-la-caverna', 'santuario-de-esporas'].map((tail) => ({ cardId: `hongos-${tail}`, count: 3 }))],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
-  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck,
+  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

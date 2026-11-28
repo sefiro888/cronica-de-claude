@@ -436,6 +436,9 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
       && (decision.reason !== 'mycelium-heal' || piece.currentHealth < maximumPieceHealth(piece)))
       .map((piece) => ({ pieceId: piece.instanceId }));
   }
+  if (decision.kind === 'mycelium-power') return state.board.filter((piece) => piece.owner === decision.owner
+    && pieceDefinition(piece)?.type === 'unit' && pieceDefinition(piece)?.faction === 'hongos'
+    && myceliumNetwork(state, piece).length > 0).map((piece) => ({ pieceId: piece.instanceId }));
   if (decision.kind === 'gate') {
     const options: DecisionOption[] = [];
     for (let y = 0; y < BOARD_SIZE; y += 1) for (let x = 0; x < BOARD_SIZE; x += 1) {
@@ -1246,6 +1249,8 @@ const resolveSpell = (
       next = queueDecision(next, caster, card.id, { kind: 'mist', remaining: effect.value ?? 2, optional: true });
     } else if (effect.kind === 'passive' && effect.id === 'corsair-heal-if-looted') {
       if (next.players[caster].corsairLootActivatedTurn === next.turn) next = healNexus(next, caster, effect.value ?? 2);
+    } else if (effect.kind === 'passive' && effect.id === 'mycelium-power-buff') {
+      next = queueDecision(next, caster, card.id, { kind: 'mycelium-power', remaining: 1, optional: false, amount: effect.value ?? 1 });
     } else if (effect.kind === 'passive' && (effect.id === 'dwarf-spell-gate' || effect.id === 'dwarf-spell-gates-optional')) {
       next = queueDecision(next, caster, card.id, { kind: 'gate', remaining: effect.value ?? 1, optional: effect.id === 'dwarf-spell-gates-optional' });
     } else if (effect.kind === 'grant-formation' && targetPiece) {
@@ -3305,6 +3310,11 @@ export const activateCommanderPower = (
   if (player.commanderPowerUsed) {
     return fail(state, 'cannot-attack', `${commander.name} ya ha usado su poder en esta partida.`);
   }
+  if (power.effects.some((effect) => effect.kind === 'passive' && effect.id === 'mycelium-power-buff')
+    && !state.board.some((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit'
+      && pieceDefinition(piece)?.faction === 'hongos' && myceliumNetwork(state, piece).length > 0)) {
+    return fail(state, 'target-required', 'Necesitas una unidad de Hongos en el tablero.');
+  }
   if (power.needsEnemyTarget) {
     const piece = target?.kind === 'piece'
       ? state.board.find((candidate) => candidate.instanceId === target.pieceId)
@@ -4237,6 +4247,13 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     if (decision.reason === 'mycelium-buff') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit,
       attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,
       currentHealth: unit.currentHealth + amount, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + amount }));
+  } else if (decision.kind === 'mycelium-power' && piece) {
+    for (const ally of myceliumNetwork(next, piece).filter((unit) => pieceDefinition(unit)?.type === 'unit')) {
+      const amount = decision.amount ?? 1;
+      next = updatePiece(next, ally.instanceId, (unit) => ({ ...unit,
+        attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,
+        currentHealth: unit.currentHealth + amount, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + amount }));
+    }
   } else if (decision.kind === 'formation' && piece) next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, grantedFormation: true }));
   else if (decision.kind === 'move' && piece && action.to) {
     const to = action.to;

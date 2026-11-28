@@ -49,6 +49,7 @@ const SOURCE_BY_FACTION: Record<FactionId, string> = {
   marea: 'fuente-marea',
   forja: 'fuente-forja',
   corsarios: 'corsarios-fuente-de-bruma',
+  hongos: 'hongos-fuente-de-micelio',
   orcos: 'fuente-orcos',
   goblins: 'fuente-goblin', tercios: 'fuente-tercios', kalevala: 'fuente-kalevala',
 };

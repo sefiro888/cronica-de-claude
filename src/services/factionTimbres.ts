@@ -21,7 +21,8 @@ export const FACTION_TIMBRES: Readonly<Record<FactionId, { transpose: number; ta
   forja: { transpose: -3, tail: .64, harmonic: 233, wave: 'triangle' },
   goblins: { transpose: 6, tail: .56, harmonic: 740, wave: 'square' },
   tercios: { transpose: 0, tail: .82, harmonic: 262, wave: 'triangle' },
-  corsarios: { transpose: -3, tail: 1.1, harmonic: 110, wave: 'sawtooth' },
+  corsarios: { transpose: -2, tail: 1.6, harmonic: 294, wave: 'sine' },
+  hongos: { transpose: 5, tail: 1.5, harmonic: 587, wave: 'sine' },
   orcos: { transpose: -3, tail: 1.1, harmonic: 110, wave: 'sawtooth' },
   kalevala: { transpose: 8, tail: 1.7, harmonic: 784, wave: 'sine' },
 }

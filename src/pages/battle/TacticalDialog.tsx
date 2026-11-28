@@ -3,7 +3,7 @@ import { CARD_BY_ID, COMMANDER_BY_ID, decisionOptions, type GameAction, type Mat
 import { withBase } from '../../utils/assets';
 import styles from '../BattlePage.module.css';
 
-const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red' };
+const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red', 'mycelium-power': 'Elige la red que florecerá' };
 
 export function TacticalDialog({ match, onChoose }: { readonly match: MatchState; readonly onChoose: (action: GameAction) => void }) {
   const [selectedPiece, setSelectedPiece] = useState('');

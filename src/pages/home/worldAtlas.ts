@@ -29,6 +29,7 @@ export const WORLD_CREATURES: Readonly<Record<FactionId, string>> = {
   plaga: 'titan-de-la-plaga', marea: 'leviatan-de-las-simas',
   forja: 'coloso-de-la-fundicion', goblins: 'maquina-andante',
   corsarios: 'corsarios-vigia-de-la-niebla',
+  hongos: 'hongos-coloso-de-la-caverna',
   orcos: 'rufian-de-primera-linea',
   tercios: 'piquero-de-flandes', kalevala: 'aguila-de-pohjola',
 }
