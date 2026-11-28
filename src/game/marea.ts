@@ -1,3 +1,4 @@
+import { applyMarekMistArrival } from './corsarios';
 import { isInsideBoard } from './board';
 import { CARD_BY_ID } from './cards';
 import { consumeSpoilsOnArrival } from './horda';
@@ -126,6 +127,7 @@ const movePushedPiece = (state: MatchState, piece: BoardPiece, destination: Posi
       board: next.board.map((item) => item.instanceId === piece.instanceId ? { ...item, position: { x: destination.x, y } } : item),
     };
     next = consumeSpoilsOnArrival(next, piece.instanceId, definition);
+    next = applyMarekMistArrival(next, piece.instanceId);
   }
   return next;
 };

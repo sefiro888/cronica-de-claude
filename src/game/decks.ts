@@ -547,7 +547,7 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'marek-el-sin-puerto', name: 'Marek', title: 'El Sin Puerto · prueba', faction: 'corsarios', nexusHealth: 35,
-    rules: 'Versión de prueba: su pasiva de entrada en Niebla todavía no está activa.', flavor: 'El hogar es la cubierta que elegimos defender.',
+    rules: 'La primera vez cada turno que una de tus unidades entra en Niebla, gana +1 Ataque hasta el final del turno.', flavor: 'El hogar es la cubierta que elegimos defender.',
     art: { webp: '/assets/cards/art/marek-el-sin-puerto.webp', fallback: '/assets/cards/art/marek-el-sin-puerto.svg', alt: 'Marek ante el puerto oculto' },
     vfx: { impactEffect: 'water-impact' },
     power: { name: 'Marea de velos', description: 'Crea Niebla en hasta tres casillas y roba una carta.', cost: { generic: 2, colored: { corsarios: 1 } }, effects: [{ kind: 'passive', id: 'corsair-choose-mist', value: 3 }, { kind: 'draw', amount: 1 }], effectId: 'marea-power' },

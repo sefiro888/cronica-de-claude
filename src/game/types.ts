@@ -376,6 +376,7 @@ export interface BoardPiece {
   readonly chargeUsedOnTurn?: number;
   /** Los obstáculos y alimentarse gastan ataque, pero no cuentan como atacar. */
   readonly attackedOnTurn?: number;
+  readonly marekAttackTurn?: number;
   readonly hordeExecutionUsedTurn?: number;
   readonly minotaurArenaUsedTurn?: number;
   readonly centaurBannerUsedTurn?: number;
@@ -458,6 +459,7 @@ export interface PlayerState {
   readonly ghorakEnemyDeathTurn?: number;
   /** Se conserva aunque la Matriarca entre más tarde ese turno. */
   readonly firstEnemyUnitDeathTurn?: number;
+  readonly marekMistEntryTurn?: number;
   readonly hordeWarCryTurn?: number;
   readonly hordeWarCryBonus?: number;
   readonly hordeDoubleTrophiesTurn?: number;

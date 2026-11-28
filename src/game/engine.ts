@@ -1,3 +1,4 @@
+import { applyMarekMistArrival, corsairContinuousAttackBonus } from './corsarios';
 import { BOARD_SIZE, deploymentRow, isInsideBoard, nexusRow } from './board';
 import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
@@ -2527,6 +2528,7 @@ export const playCard = (
     next = stabilizeFormation({ ...next, board: [...next.board, piece] });
     next = applyEntryMist(next, piece, card);
     next = consumeSpoilsOnArrival(next, piece.instanceId, card);
+    next = applyMarekMistArrival(next, piece.instanceId);
     const entryGate = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'dwarf-entry-gate');
     if (entryGate?.kind === 'passive' && next.board.some((candidate) => candidate.instanceId === piece.instanceId)) {
       const count = entryGate.value ?? 1;
@@ -2706,6 +2708,7 @@ export const movePiece = (
   let next = updatePiece(state, pieceId, (candidate) => ({ ...candidate, position: to, movedThisTurn: true }));
   next = recordOwnMovement(next, pieceId, piece.position);
   next = consumeSpoilsOnArrival(next, pieceId, pieceDefinition(piece));
+    next = applyMarekMistArrival(next, pieceId);
   next = enqueue(next, {
     type: 'move', actorId: pieceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360,
   });
@@ -2902,6 +2905,7 @@ const applyOnAttackExtras = (
         if (isInsideBoard(destination) && !pieceAt(next, destination)) {
           next = updatePiece(next, target.instanceId, (piece) => ({ ...piece, position: destination }));
           next = consumeSpoilsOnArrival(next, target.instanceId, pieceDefinition(target));
+    next = applyMarekMistArrival(next, target.instanceId);
         }
       }
     }
@@ -3007,7 +3011,7 @@ const computeAttackAmount = (
           ),
       ).length
     : 0;
-  const hordeThresholdAttackBonus = hordeContinuousAttackBonus(state, attacker);
+  const hordeThresholdAttackBonus = hordeContinuousAttackBonus(state, attacker) + corsairContinuousAttackBonus(state, attacker);
   const myceliumAttack = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'mycelium-network-attack');
   const myceliumLargeAttack = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'mycelium-large-network-attack');
   const networkSize = myceliumAttack || myceliumLargeAttack ? myceliumNetwork(state, attacker).length : 0;
@@ -3261,7 +3265,7 @@ export const attackPiece = (
   // estructuras (no tienen Ataque).
   if (effectiveAttackRange(state, attacker, card) === 1 && defenderCard?.attack !== undefined) {
     const retaliation = Math.max(0, defenderCard.attack + defender.attackModifier +
-      (defenderCard.type === 'unit' ? runoAttackBonus(next.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(next, defender) + hordeContinuousAttackBonus(state, defender));
+      (defenderCard.type === 'unit' ? runoAttackBonus(next.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(next, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender));
     next = damagePieceDetailed(next, attackerId, retaliation, defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
   }
   next = applyOnAttackExtras(next, playerId, attackerId, card, amount, defenderId, defenderPosition);
@@ -3581,7 +3585,7 @@ export const previewAttackPiece = (
   // cuerpo a cuerpo, incluso si el ataque recibido la mata.
   if (effectiveAttackRange(state, attacker, card) === 1 && defenderCard?.attack !== undefined) {
     const raw = Math.max(0, defenderCard.attack + defender.attackModifier +
-      (defenderCard.type === 'unit' ? runoAttackBonus(state.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(state, defender) + hordeContinuousAttackBonus(state, defender));
+      (defenderCard.type === 'unit' ? runoAttackBonus(state.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(state, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender));
     const back = damagePieceDetailed(previewState, attackerId, raw, defender.owner, defenderCard.vfx.impactEffect, defender.position, defenderCard);
     retaliationToAttacker = back.dealt;
     attackerHealthAfter = Math.max(0, attackerHealthAfter - back.dealt);
@@ -4240,6 +4244,7 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
       ...(decision.reason === 'centaur-retreat' ? { centaurRetreatUsedTurn: state.turn } : {}) }));
     if (piece.owner === decision.owner) next = recordOwnMovement(next, piece.instanceId, piece.position);
     next = consumeSpoilsOnArrival(next, piece.instanceId, pieceDefinition(piece));
+    next = applyMarekMistArrival(next, piece.instanceId);
     next = enqueue(next, { type: 'move', actorId: piece.instanceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360 });
   } else if (decision.kind === 'line' && source) {
     const victims = next.board.filter((unit) => (action.axis === 'row' ? unit.position.y : unit.position.x) === action.index
