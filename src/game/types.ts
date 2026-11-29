@@ -593,6 +593,8 @@ export interface AnimationEvent {
 }
 
 export interface MatchState {
+  /** Aportación acumulada de cada ejemplar de carta. Viaja con el estado en partidas online. */
+  readonly contributions?: Readonly<Record<string, CardContribution>>;
   /** Presagio compartido; el dueño determina qué Nidos eclosionan al caer. */
   readonly extinction?: { readonly owner: PlayerId; readonly remaining: number; readonly sourceId?: string };
   readonly gates?: readonly GateState[];
@@ -622,6 +624,18 @@ export interface MatchState {
   readonly mandate?: PlayerId;
   /** Canto: piezas retiradas sin morir, pendientes del final del turno indicado. */
   readonly sunkenUnits?: readonly SunkenUnit[];
+}
+
+export interface CardContribution {
+  readonly instanceId: string;
+  readonly cardId: string;
+  readonly owner: PlayerId;
+  readonly damage: number;
+  readonly kills: number;
+  /** Vida efectiva ganada por el Nexo o por piezas propias ya desplegadas. */
+  readonly lifeGained: number;
+  /** Ataque y Escudo concedidos a otras piezas propias. */
+  readonly support: number;
 }
 
 export interface SunkenUnit {

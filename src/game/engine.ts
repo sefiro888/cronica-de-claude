@@ -1,4 +1,5 @@
 import { applyMarekMistArrival, corsairContinuousAttackBonus } from './corsarios';
+import { recordContributions } from './contributions';
 import { BOARD_SIZE, deploymentRow, isInsideBoard, nexusRow } from './board';
 import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
@@ -180,6 +181,7 @@ export const createMatch = (
     tileEffects: [],
     terrain: generateTerrain(seed),
     animations: [],
+    contributions: {},
     startedAtTurn: 1,
   };
 };
@@ -4529,7 +4531,7 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
   return success(next);
 };
 
-export const applyAction = (state: MatchState, action: GameAction): ActionResult => {
+const applyActionBase = (state: MatchState, action: GameAction): ActionResult => {
   if (state.pendingSpark && action.type !== 'choose-spark') return fail(state, 'wrong-phase', 'Resuelve la Chispa antes de continuar.');
   if (state.pendingDecisions?.length && action.type !== 'resolve-choice') return fail(state, 'wrong-phase', 'Resuelve la elección pendiente antes de continuar.');
   switch (action.type) {
@@ -4563,6 +4565,11 @@ export const applyAction = (state: MatchState, action: GameAction): ActionResult
     case 'end-turn':
       return endTurn(state, action.playerId);
   }
+};
+
+export const applyAction = (state: MatchState, action: GameAction): ActionResult => {
+  const result = applyActionBase(state, action);
+  return result.ok ? { ...result, state: recordContributions(state, action, result.state) } : result;
 };
 
 export const clearAnimationQueue = (state: MatchState): MatchState => ({ ...state, animations: [] });

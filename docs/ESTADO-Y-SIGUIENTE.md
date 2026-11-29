@@ -1,12 +1,18 @@
 # Estado del proyecto y por dónde seguir
 
+## Mazo físico y MVP (29 de noviembre de 2026)
+
+El mazo propio se coloca junto al borde del tablero sobre una peana que toma la textura del escenario. Sus cantos muestran varias cartas y el reverso usa la ilustración de la fuente de Esencia de la facción, más su sello. Se comprobó que las 26 facciones tienen esa ilustración y que existe el archivo correspondiente. El robo sigue llevando la carta hasta su hueco de la mano. Las pruebas visuales de Furia y Jade se hicieron a 1920 × 1080 y 1366 × 768; falta la valoración del propietario sobre tamaño, posición y acabado en más escenarios.
+
+El motor registra aportaciones acumuladas por ejemplar de carta en el estado de partida: daño efectivo, bajas, Vida ganada y apoyo medible a aliados. Así el dato viaja con el estado multijugador y no depende de la interfaz de cada cliente. El resumen final enseña el MVP de la partida y conserva la vitrina separada de «Mejor jugada». El cálculo atribuye las acciones directas cuya carta de origen se conoce; algunos efectos automáticos al final del turno no tienen todavía un identificador de origen preciso y quedan fuera del MVP hasta completar esa atribución.
+
 ## Mazo visible en batalla (29 de noviembre de 2026)
 
 El mazo propio aparece boca abajo junto al tablero, con el emblema de la facción y la cantidad de cartas restante. Al robar, una carta sale del mazo, gira para enseñar su ilustración y viaja hasta su hueco real en la mano; mientras vuela, el ejemplar de la mano se oculta para evitar duplicados. También funciona para el invitado, cuyo bando local es `ai` en el motor. Con movimiento reducido se omite el vuelo y la carta aparece directamente. Las pruebas de escritorio a 1920 × 1080 y 1366 × 768 y una prueba de robo real pasaron. Falta valoración visual del propietario en partidas largas.
 
 ## Resumen final · atribución del contraataque (29 de noviembre de 2026)
 
-La vitrina «Mejor jugada» atribuye ahora un contraataque a la carta defensora y al bando que lo ejecutó, y muestra la Vida realmente perdida en lugar del exceso de daño. Es una corrección del golpe destacado; el MVP por contribución acumulada sigue pendiente y necesita registrar daño, apoyo y objetivos de cada carta durante toda la partida, también en multijugador.
+La vitrina «Mejor jugada» atribuye ahora un contraataque a la carta defensora y al bando que lo ejecutó, y muestra la Vida realmente perdida en lugar del exceso de daño. Esta fue una corrección previa a la primera versión del MVP acumulado, descrita arriba.
 
 ## IA · uso del poder único (29 de noviembre de 2026)
 
@@ -177,10 +183,10 @@ con almacenamiento independiente.
 - **Pendiente de probar.** Un duelo online completo desde dos dispositivos,
   incluida la revancha y una reconexión durante una jugada. También quedan
   pendientes las pruebas humanas de equilibrio.
-- **Pendiente de implementar.** MVP por contribución acumulada y mazo visible
-  con animación de robo (ideas 101 y 102). La IA todavía puede priorizar el
-  poder de comandante sin comparar alternativas. Consulta la auditoría de
-  equilibrio antes de ajustar cartas o mazos.
+- **Actualizado el 29 de noviembre.** El MVP y el mazo visible ya tienen una
+  primera implementación, descrita al principio de este documento. La IA
+  tiene ajustes dirigidos para varios poderes únicos, aunque la comparación
+  de secuencias y el equilibrio humano siguen pendientes.
 
 Los apartados siguientes conservan el historial. Sus estados y cifras
 corresponden a la fecha de cada entrega.

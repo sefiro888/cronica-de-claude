@@ -1,21 +1,52 @@
-.dock { --deck-accent: var(--battle-accent); position: absolute; z-index: 23; left: 205px; bottom: 7px; width: 82px; height: 114px; pointer-events: none; filter: drop-shadow(0 12px 13px #000b); }
-.stack { position: absolute; left: 4px; top: 2px; width: 73px; height: 96px; transform: rotate(-7deg); }
-.layer, .back, .flightBack, .flightFront { position: absolute; display: block; inset: 0; border-radius: 6px; }
-.layer { border: 1px solid #c9a769; background: #131c24; box-shadow: 0 2px 3px #0009; }
-.layer:first-child { transform: translate(5px, 5px); }
-.layer:nth-child(2) { transform: translate(2px, 2px); }
-.back, .flightBack { border: 2px solid #d3ae69; background: radial-gradient(circle at 50% 43%, color-mix(in srgb, var(--deck-accent) 30%, #22333c), #121723 53%, #080d16 76%); box-shadow: inset 0 0 0 3px #0b111a, inset 0 0 0 5px #ab8654, 0 3px 9px #000d; }
-.back::before, .flightBack::before { content: ''; position: absolute; inset: 9px; border: 1px solid #d0ac66a8; border-radius: 47% 47% 8px 8px; }
-.ornament { position: absolute; inset: 16px 9px 20px; display: grid; place-items: center; color: var(--deck-accent); filter: drop-shadow(0 0 7px var(--deck-accent)); }
-.ornament > span { width: 50px; height: 50px; }
-.stack[data-empty] { opacity: .42; filter: grayscale(1); }
-.readout { position: absolute; bottom: -3px; left: -2px; right: -2px; display: flex; justify-content: center; align-items: baseline; gap: 4px; padding: 3px 5px; border: 1px solid #b29158; border-radius: 6px; background: linear-gradient(120deg, #283036, #10141e 65%); color: #f7e5bf; box-shadow: 0 3px 8px #000b; text-shadow: 0 1px 2px #000; }
-.readout strong { font: 700 16px/1 Georgia, serif; }.readout small { font: 700 8px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-.flight { position: absolute; left: 4px; top: 2px; width: 73px; height: 96px; z-index: 3; animation: drawFlight var(--flight-duration) cubic-bezier(.17,.65,.24,1) both; transform-origin: center; }
-.flightBack { display: grid; place-items: center; }.flightBack > span { width: 48px; height: 48px; filter: drop-shadow(0 0 6px var(--deck-accent)); }
+.dock {
+  position: absolute; z-index: 23;
+  left: calc(50% - min(29vw, 530px)); bottom: 26px;
+  width: 136px; height: 158px; pointer-events: none;
+  filter: drop-shadow(0 13px 11px #000a);
+}
+.pedestal {
+  position: absolute; left: 0; bottom: 0; width: 136px; height: 66px;
+  border: 3px ridge color-mix(in srgb, var(--deck-accent) 40%, #554b3a); border-radius: 12px;
+  background: linear-gradient(125deg, #0005, #ffffff25 42%, #0008), var(--deck-floor) center / 230px;
+  box-shadow: inset 0 0 0 3px #05070bb5, inset 0 1px 11px #fff3, 0 13px 8px #000c;
+  transform: perspective(210px) rotateX(55deg); transform-origin: bottom center;
+}
+.dock[data-family='snow'] .pedestal { border-color: #97baca; box-shadow: inset 0 0 0 3px #06111ac0, 0 0 15px #9cdbff55, 0 13px 8px #000c; }
+.dock[data-family='embers'] .pedestal { border-color: #995937; box-shadow: inset 0 0 0 3px #1b0705c0, 0 0 13px #fd8c3d55, 0 13px 8px #000c; }
+.dock[data-family='spray'] .pedestal { border-color: #557a78; box-shadow: inset 0 0 0 3px #031517c0, 0 0 13px #8df8e555, 0 13px 8px #000c; }
+.dock[data-family='spores'] .pedestal { border-color: #566747; box-shadow: inset 0 0 0 3px #081207c0, 0 0 13px #c6ffa155, 0 13px 8px #000c; }
+.stack { position: absolute; left: 21px; top: 1px; width: 90px; height: 123px; transform: rotate(-8deg); }
+.layer, .back, .flightBack, .flightFront { position: absolute; display: block; inset: 0; border-radius: 7px; }
+.layer { border: 1px solid #9c8b6c; background: repeating-linear-gradient(to bottom, #ddd4bd 0 1px, #59564c 1px 2px, #f2e2c1 2px 3px); box-shadow: 0 2px 3px #000b; }
+.layer:first-child { transform: translate(9px, 7px) rotate(3deg); }
+.layer:nth-child(2) { transform: translate(6px, 4px) rotate(2deg); }
+.layer:nth-child(3) { transform: translate(3px, 2px) rotate(1deg); }
+.back, .flightBack { overflow: hidden; border: 3px double #dfba72; background: #11131b; box-shadow: inset 0 0 0 3px #100e12, 0 2px 7px #000e; }
+.back::before, .flightBack::before { content: ''; position: absolute; z-index: 1; inset: 6px; border: 1px solid #f2da9d; border-radius: 4px; box-shadow: inset 0 0 16px #000a, 0 0 4px #0009; }
+.back::after, .flightBack::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, #050713aa, transparent 31%, #04060a78 100%); }
+.backArt { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) brightness(1.04); }
+.ornament, .flightSigil {
+  position: absolute; z-index: 2; left: 50%; top: 25%; display: grid; place-items: center;
+  width: 39px; height: 39px; border: 2px solid #e4c27b; border-radius: 50%;
+  background: radial-gradient(circle, #1a1a1beb, #05080bea);
+  box-shadow: 0 0 0 3px #131010d9, 0 0 0 4px #d8b479, 0 3px 12px #000;
+  transform: translate(-50%, -50%);
+}
+.ornament > span, .flightSigil > span { width: 28px; height: 28px; filter: drop-shadow(0 0 5px var(--deck-accent)); }
+.stack[data-empty] { opacity: .4; filter: grayscale(1); }
+.readout {
+  position: absolute; z-index: 2; bottom: -1px; left: 23px; width: 91px;
+  display: flex; justify-content: center; align-items: baseline; gap: 5px; padding: 4px 5px;
+  border: 1px solid #bfa56d; border-radius: 5px; background: linear-gradient(120deg, #3e3026, #12131c 70%);
+  color: #f7e5bf; box-shadow: 0 3px 8px #000b; text-shadow: 0 1px 2px #000;
+}
+.readout strong { font: 700 17px/1 Georgia, serif; }
+.readout small { font: 700 8px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.flight { position: absolute; left: 21px; top: 1px; width: 90px; height: 123px; z-index: 3; animation: drawFlight var(--flight-duration) cubic-bezier(.17,.65,.24,1) both; transform-origin: center; }
 .flightFront { overflow: hidden; border: 2px solid #dbc28b; background: #1c1a1d; opacity: 0; animation: revealFace var(--flight-duration) steps(1,end) both; }
-.flightFront img { width: 100%; height: 78%; object-fit: cover; }.flightFront i { display: block; padding: 2px; color: #f3e0b7; font: 600 8px/1.1 Georgia, serif; text-align: center; font-style: normal; }
-@keyframes drawFlight { 0% { transform: translate(0,0) rotate(0) scale(1); opacity: 1; } 55% { transform: translate(calc(var(--flight-x) * .48),calc(var(--flight-y) * .48)) rotate(-3deg) scale(1.18); opacity: 1; } 100% { transform: translate(var(--flight-x),var(--flight-y)) rotate(5deg) scale(1.45); opacity: 0; } }
+.flightFront img { width: 100%; height: 79%; object-fit: cover; }
+.flightFront i { display: block; padding: 2px; color: #f3e0b7; font: 600 8px/1.1 Georgia, serif; text-align: center; font-style: normal; }
+@keyframes drawFlight { 0% { transform: translate(0,0) rotate(-8deg) scale(1); opacity: 1; } 55% { transform: translate(calc(var(--flight-x) * .48),calc(var(--flight-y) * .48)) rotate(-3deg) scale(1.18); opacity: 1; } 100% { transform: translate(var(--flight-x),var(--flight-y)) rotate(5deg) scale(1.25); opacity: 0; } }
 @keyframes revealFace { 0%, 48% { opacity: 0; } 49%, 100% { opacity: 1; } }
 @media (max-width: 760px), (max-height: 500px) { .dock { display: none; } }
 @media (prefers-reduced-motion: reduce) { .flight { display: none; } }

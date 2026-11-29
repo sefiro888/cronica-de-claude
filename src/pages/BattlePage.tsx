@@ -1574,6 +1574,7 @@ export function BattlePage() {
         {!photoMode && <BattleDeckDock
           count={player.deck.length}
           faction={commander?.faction ?? 'fury'}
+          scenario={scenario}
           reducedMotion={preferences.reducedMotion}
           draw={visualEvent?.type === 'draw' && visualEvent.actorId === ME ? (() => {
             const drawn = player.hand.find((card) => card.instanceId === visualEvent.targetId)

@@ -35,7 +35,7 @@ Las referencias a pausa, prototipos sin publicar y última entrega del
 30 de octubre en los apartados históricos siguientes deben leerse junto a
 las publicaciones del 31 de octubre recogidas en ese registro.
 
-## Estado actual
+## Inventario histórico al 1 de noviembre
 
 | Contenido integrado | Cantidad |
 | --- | --- |
@@ -50,6 +50,8 @@ El catálogo comprende 90 cartas de NEX-01, 24 de NEX-02 y 31 por cada set de
 NEX-03 a NEX-15. Las seis facciones originales tienen dos comandantes; las otras
 trece, uno. Los recuentos, esquemas y recursos de arte se comprueban en
 [`src/game/data.test.ts`](src/game/data.test.ts).
+
+Este inventario corresponde a aquella fecha. El estado actual incluye **26 facciones jugables**; los mapas de varias facciones comparten escenario. Los recuentos vigentes se verifican en las pruebas de datos y el trabajo reciente se describe al principio de [Estado y siguiente](docs/ESTADO-Y-SIGUIENTE.md).
 
 La última entrega de juego subida a `main` antes de esta revisión documental es
 [`5dd7e15`](https://github.com/sefiro888/magicfable/commit/5dd7e15): incluye

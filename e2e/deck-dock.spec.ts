@@ -32,6 +32,31 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
   })
 }
 
+test('el reverso y la peana cambian con Jade y su escenario', async ({ page }) => {
+  const jade = STARTER_DECKS.find((deck) => deck.faction === 'jade')!
+  const base = createMatch(jade, STARTER_DECKS[0]!, 44)
+  const match: MatchState = { ...base, turn: 5, animations: [], players: {
+    player: { ...base.players.player, mulliganTaken: true },
+    ai: { ...base.players.ai, mulliganTaken: true },
+  } }
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript(({ savedMatch, deckId }) => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
+      scenario: 'jade-court', selectedDeckId: deckId, opponentDeckId: 'random', graphicsQuality: 'low', muted: true, reducedMotion: true,
+    }, version: 7 }))
+    localStorage.setItem('cronicas-nexo-match', JSON.stringify({ state: {
+      match: savedMatch, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0,
+    }, version: 2 }))
+  }, { savedMatch: match, deckId: jade.id })
+  await page.goto('/battle')
+  const dock = page.getByTestId('battle-deck-dock')
+  await expect(dock).toBeVisible()
+  await expect(dock.locator('img').first()).toHaveAttribute('src', /fuente-jade/)
+  await expect.poll(() => dock.locator('img').first().evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  if (process.env.RUN_SHOTS) await page.screenshot({ path: 'tools/captures/deck-dock-jade-1366.png' })
+})
+
 test('al robar, la carta sale del mazo y llega a su hueco de la mano', async ({ page }) => {
   const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 43)
   const match: MatchState = { ...base, phase: 'draw', turn: 5, activePlayer: 'player', animations: [],

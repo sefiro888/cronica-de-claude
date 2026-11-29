@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type MatchState, type PlayerId, type PlayerStats } from '../../game'
+import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, contributionScore, matchMvp, type MatchState, type PlayerId, type PlayerStats } from '../../game'
 import type { Achievement } from '../../store/achievements'
 import type { DailyChallenge } from '../../store/dailyChallenge'
 import type { BestPlay, HealthSnapshot } from '../../store/match'
@@ -94,6 +94,8 @@ const formatDuration = (seconds: number): string => {
 export function MatchResultDialog(props: MatchResultDialogProps) {
   const { streak } = useProfile()
   const won = props.match.winner === props.me
+  const mvp = matchMvp(props.match)
+  const mvpCard = mvp && CARD_BY_ID[mvp.cardId]
   return (
     <div className={styles.resultBackdrop}>
       <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'}>
@@ -108,6 +110,16 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           <div><strong>{props.stats.cardsPlayed}</strong><span>Jugadas</span></div>
         </div>
         <HealthChart history={props.healthHistory} me={props.me} />
+        {mvp && contributionScore(mvp) > 0 && (
+          <div className={`${heroStyles.bestShowcase} ${heroStyles.mvpShowcase}`} data-mine={mvp.owner === props.me || undefined}>
+            {mvpCard && <img src={withBase(mvpCard.art.webp)} alt="" />}
+            <div>
+              <small>🏆 MVP de la partida · {mvp.owner === props.me ? 'tu bando' : 'bando rival'}</small>
+              <strong>{mvpCard?.name ?? 'Una carta'}</strong>
+              <span>{mvp.damage} daño · {mvp.kills} bajas · {mvp.lifeGained} Vida ganada · {mvp.support} apoyo</span>
+            </div>
+          </div>
+        )}
         {props.bestPlay && (() => {
           const card = CARD_BY_ID[props.bestPlay.cardId ?? '']
           // La mejor jugada, como vitrina: la carta con su arte y el dato
@@ -116,7 +128,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             <div className={heroStyles.bestShowcase} data-mine={props.bestPlay.by === props.me || undefined}>
               {card && <img src={withBase(card.art.webp)} alt="" />}
               <div>
-                <small>🏆 Mejor jugada · turno {props.bestPlay.turn}</small>
+                <small>⚔ Mejor jugada · turno {props.bestPlay.turn}</small>
                 <strong>{card?.name ?? 'Una unidad'}</strong>
                 <span>{props.bestPlay.by === props.me ? 'Tuya' : 'Del rival'}: <b>{props.bestPlay.amount}</b> de daño de un golpe</span>
               </div>

@@ -1,20 +1,24 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import type { CardDefinition, FactionId } from '../../game'
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '../../game'
 import { FactionSigil } from '../../components/FactionSigil'
+import { SCENARIO_ENVIRONMENTS, type SceneId } from '../../battle/scenarioEnvironments'
 import { withBase } from '../../utils/assets'
 import styles from './BattleDeckDock.module.css'
 
 interface BattleDeckDockProps {
   readonly count: number
   readonly faction: FactionId
+  readonly scenario: SceneId
   readonly draw?: { readonly eventId: string; readonly targetId: string; readonly card: CardDefinition; readonly durationMs: number }
   readonly reducedMotion?: boolean
 }
 
 /** El mazo es una presencia física al lado de la mesa; solo enseña la carta tras robarla. */
-export function BattleDeckDock({ count, faction, draw, reducedMotion }: BattleDeckDockProps) {
+export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }: BattleDeckDockProps) {
   const stackRef = useRef<HTMLDivElement>(null)
   const [flight, setFlight] = useState<{ eventId: string; x: number; y: number }>()
+  const sourceArt = useMemo(() => Object.values(CARD_BY_ID).find((card) => card.faction === faction && card.type === 'mana')?.art.webp, [faction])
+  const environment = SCENARIO_ENVIRONMENTS[scenario]
   const eventId = draw?.eventId
   const targetId = draw?.targetId
   useLayoutEffect(() => {
@@ -28,18 +32,26 @@ export function BattleDeckDock({ count, faction, draw, reducedMotion }: BattleDe
       x: destination.left + destination.width / 2 - origin.left - origin.width / 2,
       y: destination.top + destination.height / 3 - origin.top - origin.height / 2 })
   }, [eventId, targetId])
-  return <div className={styles.dock} data-testid="battle-deck-dock"
+  return <div className={styles.dock} data-testid="battle-deck-dock" data-family={environment.family}
+    style={{ '--deck-floor': `url("${withBase(environment.floor)}")`, '--deck-accent': FACTION_BY_ID[faction].accentColor } as CSSProperties}
     role="img" aria-label={`Tu mazo boca abajo: ${count} ${count === 1 ? 'carta' : 'cartas'}`}>
+    <span className={styles.pedestal} aria-hidden="true" />
     <div ref={stackRef} className={styles.stack} data-empty={count === 0 || undefined} aria-hidden="true">
-      <span className={styles.layer} /><span className={styles.layer} />
-      <span className={styles.back}><span className={styles.ornament}><FactionSigil faction={faction} decorative size="large" /></span></span>
+      <span className={styles.layer} /><span className={styles.layer} /><span className={styles.layer} />
+      <span className={styles.back}>
+        {sourceArt && <img className={styles.backArt} src={withBase(sourceArt)} alt="" />}
+        <span className={styles.ornament}><FactionSigil faction={faction} decorative size="medium" /></span>
+      </span>
     </div>
     <span className={styles.readout}><strong>{count}</strong><small>Mazo</small></span>
     {draw && !reducedMotion && <span key={draw.eventId} className={styles.flight} data-testid="deck-drawn-card"
       style={{ '--flight-duration': `${draw.durationMs}ms`,
         '--flight-x': `${flight?.eventId === draw.eventId ? flight.x : 190}px`,
         '--flight-y': `${flight?.eventId === draw.eventId ? flight.y : 112}px` } as CSSProperties} aria-hidden="true">
-      <span className={styles.flightBack}><FactionSigil faction={faction} decorative size="medium" /></span>
+      <span className={styles.flightBack}>
+        {sourceArt && <img className={styles.backArt} src={withBase(sourceArt)} alt="" />}
+        <span className={styles.flightSigil}><FactionSigil faction={faction} decorative size="medium" /></span>
+      </span>
       <span className={styles.flightFront}><img src={withBase(draw.card.art.webp)} alt="" /><i>{draw.card.name}</i></span>
     </span>}
   </div>

@@ -132,6 +132,10 @@
   animation: showcaseIn 700ms cubic-bezier(.2, 1.3, .4, 1) 400ms both;
 }
 .bestShowcase:not([data-mine]) { background: linear-gradient(100deg, rgba(120, 30, 20, 0.45), rgba(10, 10, 16, 0.85) 70%); border-color: rgba(255, 120, 100, 0.4); }
+.mvpShowcase { border-color: #f5d77b; background: radial-gradient(circle at 15% 50%, #8e602b91, #191424 70%); box-shadow: 0 0 25px #e8b95a47, inset 0 0 22px #f4c66b1c; }
+.mvpShowcase img { width: 76px; height: 76px; }
+.mvpShowcase strong { font-size: 21px; }
+.mvpShowcase span { line-height: 1.4; }
 .bestShowcase img {
   width: 64px;
   height: 64px;

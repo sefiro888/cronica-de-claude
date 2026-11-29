@@ -9,8 +9,8 @@ describe('reloj visual compartido', () => {
     expect(eventDuration(attack, { animationSpeed: 2, reducedMotion: false })).toBe(200)
     expect(eventDuration(attack, { animationSpeed: 0.5, reducedMotion: false })).toBe(800)
   })
-  it('acorta la contabilidad sin alterar el ritmo de los golpes', () => {
-    expect(eventDuration({ ...attack, type: 'draw' }, { animationSpeed: 1, reducedMotion: false })).toBe(240)
+  it('deja visible el robo sin alterar el ritmo de los golpes', () => {
+    expect(eventDuration({ ...attack, type: 'draw' }, { animationSpeed: 1, reducedMotion: false })).toBe(280)
     expect(eventDuration(attack, { animationSpeed: 1, reducedMotion: false })).toBe(400)
   })
   it('mantiene un mínimo visible y una duración breve con movimiento reducido', () => {

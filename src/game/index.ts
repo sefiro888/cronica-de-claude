@@ -8,4 +8,5 @@ export * from './deck-validation';
 export * from './random';
 export * from './mana';
 export * from './engine';
+export * from './contributions';
 export * from './ai';
