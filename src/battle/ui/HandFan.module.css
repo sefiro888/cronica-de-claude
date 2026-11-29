@@ -51,6 +51,8 @@
   opacity: 0.26;
   filter: grayscale(0.55);
 }
+.fanCard[data-arriving] { pointer-events: none; }
+.fanCard[data-arriving] .lift { visibility: hidden; }
 
 /* En la mano, un filete verde dice «puedes jugarla» y uno dorado «seleccionada».
    Los halos anchos de rareza competían con esas dos señales de acción. */

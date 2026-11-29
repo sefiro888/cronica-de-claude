@@ -23,5 +23,5 @@ export const eventDuration = (
   preferences: { readonly animationSpeed: number; readonly reducedMotion: boolean; readonly presentationPace?: PresentationPace },
 ): number => preferences.reducedMotion
   ? 40
-  : Math.max(70, event.durationMs * (EVENT_PACE[event.type] ?? 1) * (event.type === 'spell' && event.cast ? SPELL_CAST_STRETCH : 1) * paceScale(preferences.presentationPace, event.type)
+  : Math.max(event.type === 'draw' ? 280 : 70, event.durationMs * (EVENT_PACE[event.type] ?? 1) * (event.type === 'spell' && event.cast ? SPELL_CAST_STRETCH : 1) * paceScale(preferences.presentationPace, event.type)
     / Math.max(0.25, preferences.animationSpeed))

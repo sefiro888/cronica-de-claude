@@ -1,5 +1,9 @@
 # Estado del proyecto y por dónde seguir
 
+## Mazo visible en batalla (29 de noviembre de 2026)
+
+El mazo propio aparece boca abajo junto al tablero, con el emblema de la facción y la cantidad de cartas restante. Al robar, una carta sale del mazo, gira para enseñar su ilustración y viaja hasta su hueco real en la mano; mientras vuela, el ejemplar de la mano se oculta para evitar duplicados. También funciona para el invitado, cuyo bando local es `ai` en el motor. Con movimiento reducido se omite el vuelo y la carta aparece directamente. Las pruebas de escritorio a 1920 × 1080 y 1366 × 768 y una prueba de robo real pasaron. Falta valoración visual del propietario en partidas largas.
+
 ## Resumen final · atribución del contraataque (29 de noviembre de 2026)
 
 La vitrina «Mejor jugada» atribuye ahora un contraataque a la carta defensora y al bando que lo ejecutó, y muestra la Vida realmente perdida en lugar del exceso de daño. Es una corrección del golpe destacado; el MVP por contribución acumulada sigue pendiente y necesita registrar daño, apoyo y objetivos de cada carta durante toda la partida, también en multijugador.

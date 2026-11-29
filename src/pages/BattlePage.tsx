@@ -82,6 +82,7 @@ import { withBase } from '../utils/assets'
 import { AI_GAP_SCALE, PACE_LABELS, PRESENTATION_PACES } from '../battle/presentation'
 import { TYPE_LABELS } from '../utils/cardLabels'
 import { BattlePlate } from './battle/BattlePlate'
+import { BattleDeckDock } from './battle/BattleDeckDock'
 import { CastSpotlight } from './battle/CastSpotlight'
 import { NEXUS_DANGER_RATIO } from '../battle/NexusCrown'
 import { CombatDuel } from './battle/CombatDuel'
@@ -210,6 +211,11 @@ export function BattlePage() {
       presentationPace: preferences.presentationPace,
     }),
   } : undefined, [currentEvent, preferences.animationSpeed, preferences.reducedMotion, preferences.presentationPace])
+  const arrivingDrawId = !preferences.reducedMotion
+    ? (currentEvent?.type === 'draw' && currentEvent.actorId === ME
+      ? currentEvent.targetId
+      : store.pendingAnimations.find((event) => event.type === 'draw' && event.actorId === ME)?.targetId)
+    : undefined
   const nextSpell = !preferences.reducedMotion && store.pendingAnimations.find(({ type, cast }) => type === 'spell' && cast)
   const waitingSpell = nextSpell && !currentEvent?.cast ? store.castImpacts[nextSpell.id] : undefined
   const pendingCount = store.pendingAnimations.length
@@ -1565,6 +1571,16 @@ export function BattlePage() {
             </button>
           </div>
         </aside>
+        {!photoMode && <BattleDeckDock
+          count={player.deck.length}
+          faction={commander?.faction ?? 'fury'}
+          reducedMotion={preferences.reducedMotion}
+          draw={visualEvent?.type === 'draw' && visualEvent.actorId === ME ? (() => {
+            const drawn = player.hand.find((card) => card.instanceId === visualEvent.targetId)
+            const definition = drawn && CARD_BY_ID[drawn.cardId]
+            return definition ? { eventId: visualEvent.id, targetId: visualEvent.targetId!, card: definition, durationMs: visualEvent.durationMs } : undefined
+          })() : undefined}
+        />}
       </div>
 
       <footer ref={handBarRef} className={styles.handBar} data-tucked={handTucked || player.hand.length === 0 || undefined}>
@@ -1611,6 +1627,7 @@ export function BattlePage() {
         </section>
         <HandFan
           reducedMotion={preferences.reducedMotion}
+          arrivingId={arrivingDrawId}
           match={match}
           localPlayerId={ME}
           selectedHandId={store.selectedHandId}
