@@ -1,8 +1,9 @@
 # Facción nueva · LA ERA DE LOS COLOSOS — «Antes de que cayera la estrella»
 
-Dinosaurios y las criaturas que vivieron con ellos. Dosier completo: identidad,
-mecánicas propias, comandante, **31 cartas** y 2 fichas, cada una con su
-prompt de arte.
+Dinosaurios y otras criaturas prehistóricas. Este dosier conserva el núcleo
+mesozoico: identidad, mecánicas propias, comandante, **31 cartas** y 2 fichas,
+cada una con su prompt de arte. La ampliación de doce criaturas de otras eras,
+aprobada después, está en `docs/COLOSOS-AMPLIACION-ERAS.md`.
 
 ---
 
@@ -99,13 +100,17 @@ La lista completa de nombres está al final del documento.
 
 ### Ya ilustradas — NO repetir
 
-Las 34 ilustraciones previstas (31 cartas, comandante y 2 fichas) tienen una
+Las 34 ilustraciones del núcleo (31 cartas, comandante y 2 fichas) tienen una
 primera versión en `docs/arte-conceptual/colosos/`, con los nombres `ARCHIVO`
 de este dosier. Son arte conceptual generado y revisado en cuanto a inventario,
 formato e integridad de archivos; **todavía no son cartas integradas en el
 juego**. La primera versión de Hatzegopteryx se conserva en
 `docs/arte-conceptual/colosos/alternativas/`; la versión principal se corrigió
 para mostrar el pterosaurio con alas membranosas.
+
+Hay otras doce ilustraciones de criaturas de distintas eras y tres variantes
+feroces de depredadores existentes. Su inventario y propósito están en
+`docs/COLOSOS-AMPLIACION-ERAS.md`; las versiones originales siguen intactas.
 
 El inventario se verificó directamente porque el script
 `tools/comprobar-arte-faccion.py` citado arriba aún no existe en este
@@ -163,12 +168,13 @@ un dragón o tiene algo imposible, está mal.
 **Cuidado con Furia**: Furia es volcánica. Nada de lava ni volcanes, ni
 siquiera de fondo. El fuego del cielo es la estrella, no la tierra.
 
-**Cuidado con Marea**: el mar es suyo. El agua de esta facción es dulce y
-quieta, o la orilla. El mosasaurio aparece una sola vez y en la orilla.
+**Cuidado con Marea**: la ampliación incluye fauna marina, pero su juego debe
+seguir la cadena alimentaria de Colosos. No debe copiar mareas, empujes ni
+otras reglas acuáticas de Marea.
 
-**Cuidado con el cine**: ni raptores escamosos del tamaño de un hombre, ni
-tiranosaurios de película, ni mosquitos en ámbar. Es el aspecto de una
-franquicia concreta y `AGENTS.md` lo prohíbe.
+**Cuidado con el cine**: raptores emplumados y anatomía propia. La ampliación
+incluye un T. rex histórico por petición del propietario, con imagen original
+y sin copiar la representación de ninguna franquicia.
 
 ---
 
@@ -570,7 +576,7 @@ cria-de-cazador                    cria-de-herbivoro
 
 ---
 
-## 7. Lo que se ha evitado a propósito
+## 7. Decisiones originales y ampliación posterior
 
 Se anota para que nadie lo «restaure» creyendo que falta.
 
@@ -580,14 +586,16 @@ una franquicia concreta. `AGENTS.md` prohíbe introducir arte o marcas de
 terceros. Las plumas, además, son lo que dice la ciencia actual, y hacen que la
 facción se vea distinta.
 
-**El tiranosaurio.** No está. Es el dinosaurio más ligado a esa franquicia y,
-además, americano. El superdepredador mítico es un terópodo sin especie,
-descrito para que no se parezca, y los demás protagonistas son de la península.
+**El tiranosaurio.** El núcleo inicial lo evitaba; el propietario pidió después
+un T. rex reconocible. La ampliación lo incorpora con una escena propia,
+distinta del Tirano de las Marismas y sin referencias visuales de franquicias.
 
 **Los humanos.** Los humanos y los dinosaurios no coincidieron nunca. Si hace
 falta la mezcla, es otra facción: la Tribu del Amanecer o la Edad de las
 Cavernas, anotadas en `docs/IDEAS-FACCIONES.md`.
 
-**Los animales de otras épocas.** El *Dimetrodon*, la *Meganeura*, la
-*Titanoboa*, los mamuts y los dientes de sable no vivieron con los
-dinosaurios. Se dejan para la facción de las cavernas.
+**Los animales de otras épocas.** El núcleo era solo mesozoico. La ampliación
+reúne fauna de distintas eras mediante una fractura temporal ficticia del
+Nexo, sin afirmar que convivieron. Incluye megalodón, mamut y dientes de
+sable por petición posterior del propietario. Algunas especies de la Edad de
+Hielo sí coexistieron con humanos; esta facción no los representa.
