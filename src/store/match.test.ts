@@ -154,6 +154,22 @@ describe('store de partida: descripciones del historial', () => {
     expect(latest()).toBe('Sabueso de Brasa ataca a Duelista del Prisma (−2).')
   })
 
+  it('la mejor jugada atribuye el contraataque al defensor y cuenta daño real', () => {
+    const match = baseMatch()
+    useMatchStore.setState({
+      match: {
+        ...match,
+        terrain: [],
+        board: [
+          { ...playerPiece('atk', 'sabueso-brasa', 3, 6), movedThisTurn: true },
+          { ...aiPiece('def', 'gigante-magma', 3, 5), currentHealth: 6 },
+        ],
+      },
+    })
+    expect(useMatchStore.getState().dispatch({ type: 'attack-piece', playerId: 'player', attackerId: 'atk', defenderId: 'def' })).toBe(true)
+    expect(useMatchStore.getState().bestPlay).toEqual({ turn: match.turn, amount: 3, cardId: 'gigante-magma', by: 'ai' })
+  })
+
   it('atacar el Nexo nombra al atacante', () => {
     const match = baseMatch()
     useMatchStore.setState({

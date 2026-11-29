@@ -1,5 +1,9 @@
 # Estado del proyecto y por dónde seguir
 
+## Resumen final · atribución del contraataque (29 de noviembre de 2026)
+
+La vitrina «Mejor jugada» atribuye ahora un contraataque a la carta defensora y al bando que lo ejecutó, y muestra la Vida realmente perdida en lugar del exceso de daño. Es una corrección del golpe destacado; el MVP por contribución acumulada sigue pendiente y necesita registrar daño, apoyo y objetivos de cada carta durante toda la partida, también en multijugador.
+
 ## IA · uso del poder único (29 de noviembre de 2026)
 
 La IA conserva los poderes de daño único si el único objetivo es una presa barata: exige una amenaza de valor suficiente para el barrido de un solo blanco o el golpe dirigido. En turnos avanzados comprueba que el poder produzca un cambio real en la partida antes de gastarlo. Los casos dirigidos de Kaela, Nyxaris y Torvald pasan; esta mejora no equivale todavía a una planificación de varios turnos ni a un balance definitivo.

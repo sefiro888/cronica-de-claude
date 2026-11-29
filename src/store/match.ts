@@ -311,15 +311,31 @@ const healthSnapshot = (state: MatchState): HealthSnapshot => ({
  */
 const updateBestPlay = (
   current: BestPlay | undefined,
+  before: MatchState,
+  after: MatchState,
+  action: GameAction,
   events: readonly AnimationEvent[],
-  turn: number,
-  by: 'player' | 'ai',
-  cardId?: string,
 ): BestPlay | undefined => {
   let best = current
   for (const event of events) {
     if ((event.type !== 'damage' && event.type !== 'nexus-damage') || !event.amount) continue
-    if (!best || event.amount > best.amount) best = { turn, amount: event.amount, cardId, by }
+    const sourceId = action.type === 'attack-piece'
+      ? event.retaliation ? action.defenderId : action.attackerId
+      : action.type === 'attack-nexus' ? action.attackerId : undefined
+    const source = sourceId ? before.board.find((piece) => piece.instanceId === sourceId) : undefined
+    const played = action.type === 'play-card'
+      ? before.players[action.playerId].hand.find((card) => card.instanceId === action.cardInstanceId) : undefined
+    const by = source?.owner ?? (played ? action.playerId : undefined)
+    const cardId = source?.cardId ?? played?.cardId ?? event.cardId
+    if (!by || !cardId) continue
+    const targetOwner = event.type === 'damage'
+      ? (before.board.find((piece) => piece.instanceId === event.targetId)
+        ?? after.board.find((piece) => piece.instanceId === event.targetId))?.owner
+      : event.targetId === 'player-nexus' ? 'player' : event.targetId === 'ai-nexus' ? 'ai' : undefined
+    if (targetOwner === by) continue
+    const actualAmount = event.type === 'damage' && event.pieceHealth
+      ? Math.min(event.amount, event.pieceHealth.before) : event.amount
+    if (!best || actualAmount > best.amount) best = { turn: before.turn, amount: actualAmount, cardId, by }
   }
   return best
 }
@@ -424,9 +440,7 @@ export const useMatchStore = create<MatchStore>()(
       matchLog: [...current.matchLog, logEntry],
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],
-      bestPlay: action.playerId
-        ? updateBestPlay(current.bestPlay, events, match.turn, action.playerId, logEntry.card)
-        : current.bestPlay,
+      bestPlay: updateBestPlay(current.bestPlay, match, cleaned, action, events),
       pendingAnimations: [...current.pendingAnimations, ...events],
       castImpacts: withCastImpact(current.castImpacts, match, cleaned, events),
       lastPlay: replayable(events) ?? current.lastPlay,
