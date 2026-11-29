@@ -99,7 +99,18 @@ La lista completa de nombres está al final del documento.
 
 ### Ya ilustradas — NO repetir
 
-Ninguna todavía.
+Las 34 ilustraciones previstas (31 cartas, comandante y 2 fichas) tienen una
+primera versión en `docs/arte-conceptual/colosos/`, con los nombres `ARCHIVO`
+de este dosier. Son arte conceptual generado y revisado en cuanto a inventario,
+formato e integridad de archivos; **todavía no son cartas integradas en el
+juego**. La primera versión de Hatzegopteryx se conserva en
+`docs/arte-conceptual/colosos/alternativas/`; la versión principal se corrigió
+para mostrar el pterosaurio con alas membranosas.
+
+El inventario se verificó directamente porque el script
+`tools/comprobar-arte-faccion.py` citado arriba aún no existe en este
+repositorio. Antes de publicar las cartas, revisar el arte en contexto y
+decidir si alguna escena necesita otra pasada.
 
 ---
 
