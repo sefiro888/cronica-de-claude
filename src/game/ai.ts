@@ -521,6 +521,28 @@ const actWithPiece = (state: MatchState, pieceId: string, me: PlayerId): MatchSt
  */
 const POWER_PATIENCE_TURN = 8;
 
+const powerTargetValue = (piece: BoardPiece): number => {
+  const card = CARD_BY_ID[piece.cardId];
+  if (!card) return 0;
+  const cost = card.cost.generic + Object.values(card.cost.colored).reduce<number>((sum, amount) => sum + (amount ?? 0), 0);
+  return cost + Math.max(0, (card.attack ?? 0) + piece.attackModifier) * 0.5;
+};
+
+/** Descarta el pago de un poder que solo agota Esencia y marca su uso. */
+const powerChangesBattle = (state: MatchState, action: GameAction): boolean => {
+  const outcome = applyAction(state, action);
+  if (!outcome.ok) return false;
+  const signature = (position: MatchState) => JSON.stringify({
+    players: Object.values(position.players).map((player) => Object.fromEntries(
+      Object.entries(player).filter(([key]) => !['resources', 'commanderPowerUsed', 'stats'].includes(key)),
+    )),
+    board: position.board, gates: position.gates, mist: position.mist,
+    tileEffects: position.tileEffects, pendingDecisions: position.pendingDecisions,
+    mandate: position.mandate, sunkenUnits: position.sunkenUnits, extinction: position.extinction,
+  });
+  return signature(outcome.state) !== signature(state);
+};
+
 /**
  * El poder del comandante, una vez por partida.
  *
@@ -581,8 +603,7 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
   // Barrido: se guarda para cuando haya al menos dos unidades a las que pillar,
   // o una sola que muera con él.
   if (barrido?.kind === 'damage-all-enemies') {
-    const mata = enemyUnits.filter((piece) => piece.currentHealth <= barrido.amount).length;
-    if (enemyUnits.length >= 2 || mata >= 1) {
+    if (enemyUnits.length >= 2 || enemyUnits.some((piece) => piece.currentHealth <= barrido.amount && powerTargetValue(piece) >= 4)) {
       return { type: 'commander-power', playerId: me };
     }
   }
@@ -597,7 +618,7 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
       const atkR = (CARD_BY_ID[right.cardId]?.attack ?? 0) + right.attackModifier;
       return atkR - atkL;
     })[0];
-    if (objetivo && (objetivo.currentHealth <= golpe.amount || tarde)) {
+    if (objetivo && powerTargetValue(objetivo) >= 4 && (objetivo.currentHealth <= golpe.amount || tarde)) {
       return { type: 'commander-power', playerId: me, target: { kind: 'piece', pieceId: objetivo.instanceId } };
     }
   }
@@ -610,10 +631,15 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
 
   // Último recurso: partida larga, poder sin gastar y algo a lo que apuntar.
   if (tarde && !power.needsEnemyTarget && power.effects.length > 0) {
-    return { type: 'commander-power', playerId: me };
+    const action: GameAction = { type: 'commander-power', playerId: me };
+    return powerChangesBattle(state, action) ? action : undefined;
   }
-  if (tarde && power.needsEnemyTarget && enemyUnits[0]) {
-    return { type: 'commander-power', playerId: me, target: { kind: 'piece', pieceId: enemyUnits[0].instanceId } };
+  if (tarde && power.needsEnemyTarget) {
+    const target = [...enemyUnits].sort((a, b) => powerTargetValue(b) - powerTargetValue(a))[0];
+    if (target && powerTargetValue(target) >= 4) {
+      const action: GameAction = { type: 'commander-power', playerId: me, target: { kind: 'piece', pieceId: target.instanceId } };
+      return powerChangesBattle(state, action) ? action : undefined;
+    }
   }
   return undefined;
 };

@@ -1,8 +1,12 @@
 # Estado del proyecto y por dónde seguir
 
-## Colosos · integración local del 29 de noviembre de 2026
+## IA · uso del poder único (29 de noviembre de 2026)
 
-La rama de trabajo incorpora Colosos como facción jugable: Turia, Esencia de Ámbar, 45 entradas de catálogo (fuente, 42 cartas de juego y dos fichas de Cría) y un mazo inicial de 50 cartas, con 20 fuentes y 30 cartas de juego. El T. rex y el megalodón están en el mazo; las criaturas extra quedan en el catálogo para construir variantes. Las ilustraciones conceptuales originales se conservan.
+La IA conserva los poderes de daño único si el único objetivo es una presa barata: exige una amenaza de valor suficiente para el barrido de un solo blanco o el golpe dirigido. En turnos avanzados comprueba que el poder produzca un cambio real en la partida antes de gastarlo. Los casos dirigidos de Kaela, Nyxaris y Torvald pasan; esta mejora no equivale todavía a una planificación de varios turnos ni a un balance definitivo.
+
+## Colosos · integrado en `main` el 29 de noviembre de 2026
+
+`main` incorpora Colosos como facción jugable: Turia, Esencia de Ámbar, 45 entradas de catálogo (fuente, 42 cartas de juego y dos fichas de Cría) y un mazo inicial de 50 cartas, con 20 fuentes y 30 cartas de juego. El T. rex y el megalodón están en el mazo; las criaturas extra quedan en el catálogo para construir variantes. Las ilustraciones conceptuales originales se conservan.
 
 El motor resuelve Rebaño, Manada, Depredar, Hambre, Nidos y Extinción y los efectos particulares de las cartas; la IA puede tomar turnos y cerrar una partida completa. Cada Nido indica los turnos que faltan para su Cría. La selección muestra tres cartas de Colosos y la portada permite elegir las 26 facciones. El Valle del Ámbar tiene panorama, suelo y luz propios, aunque comparte la geometría de vestigios de Bestiario. El marco usa una ventana amplia de arte. `npm run test`, `npm run lint`, `npm run build`, las pruebas del atlas y de la portada y la prueba visual de Colosos a 1920 × 1080 y 1366 × 768 pasaron. Falta la valoración de equilibrio del propietario en partidas humanas y una prueba multijugador de Colosos; no se afirma que su balance esté cerrado.
 

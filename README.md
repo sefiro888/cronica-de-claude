@@ -1,6 +1,6 @@
 # Crónicas del Nexo
 
-**Actualización local del 29 de noviembre de 2026:** Colosos se ha integrado en la rama de trabajo con Turia, Esencia de Ámbar, mazo inicial de 50 cartas, Nidos, Extinción, marco y Valle del Ámbar. La prueba dirigida contra la IA y la revisión visual de PC pasaron; el equilibrio con jugadores sigue pendiente. El estado detallado y los pasos de prueba están en [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md). Los recuentos históricos de este README describen la versión anterior publicada en `main`.
+**Actualización del 29 de noviembre de 2026:** las 26 facciones, incluida Colosos con Turia, Esencia de Ámbar, Nidos, Extinción y Valle del Ámbar, están en `main`. El equilibrio con jugadores sigue pendiente. El estado detallado y los pasos de prueba están en [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md). Las cifras de los apartados históricos describen etapas anteriores.
 
 **[▶ Jugar en el navegador](https://sefiro888.github.io/cronicas-nube/)**
 
