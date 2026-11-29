@@ -115,6 +115,11 @@ const SIGNATURES = {
     motif: 'M19 53V16L30 25 19 35 M37 54V13 M37 26 51 17 M37 43 51 34 M47 53 57 45',
     trail: 'M4 34Q30 7 56 34T108 34T160 34Q178 22 196 34 M43 18V47L55 40 M94 20V48L106 42 M147 18V46L159 39',
   },
+  colosos: {
+    name: 'Huella del tiempo', ink: '#3f5a2e', light: '#ffd98a', rhythm: 'surge',
+    motif: 'M14 52Q13 28 23 17Q36 8 48 21Q59 31 51 51 M25 48L25 37 M38 46L38 35 M48 44L48 34',
+    trail: 'M4 40Q35 12 64 34T124 34T196 23 M29 49L36 37 M91 44L99 32 M159 41L166 29',
+  },
 } as const satisfies Record<FactionId, Signature>
 
 const ATTACK_TRACES: Record<AttackKind, string> = {

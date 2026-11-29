@@ -42,6 +42,7 @@
 .realmIntro h3 { font: 400 clamp(35px, 3.6vw, 56px)/1.08 var(--display); letter-spacing: -.025em; max-width: 430px; margin: 18px 0; text-wrap: balance; }
 .realmIntro p { max-width: 390px; color: #c0c9ca; font-size: 13px; line-height: 1.85; }
 .factions { list-style: none; padding: 35px max(28px, 7vw) 42px; margin: 0; display: grid; grid-template-columns: repeat(var(--faction-count), minmax(0, 1fr)); gap: 10px; position: relative; z-index: 2; }
+@media (min-width: 720px) { .realm:has(.factions > li:nth-child(7)) .factions { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .factions > li { min-width: 0; }
 .faction { position: relative; display: flex; align-items: end; height: 210px; overflow: hidden; border-bottom: 2px solid #c9b78b70; background: #17232c; transition: border-color .25s, translate .25s; }
 .faction > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .6s; }

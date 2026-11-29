@@ -49,6 +49,7 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, Motif>> = {
   minotauros: { color: '#ba6743', accent: '#ffe2a2', texture: 'ember', motion: 'burst', glow: true },
   orcos: { color: '#aa3e2c', accent: '#e6a05b', texture: 'ember', motion: 'rise', glow: true },
   kalevala: { color: '#7fd0c8', accent: '#e8fffb', texture: 'arcane', motion: 'fall', glow: false, ring: true },
+  colosos: { color: '#3f5a2e', accent: '#ffd98a', texture: 'nature', motion: 'rise', glow: true, ring: true },
 }
 
 const COUNT: Readonly<Record<'summon' | 'hit' | 'death', number>> = { summon: 14, hit: 9, death: 18 }

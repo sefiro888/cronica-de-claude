@@ -1,6 +1,7 @@
 import { FACTION_BY_ID } from './factions';
 import { CardDefinitionSchema } from './schemas';
 import { READY_EXPANSION_CARDS } from './expansionCards';
+import colososData from './colososData.json' with { type: 'json' };
 import type { CardDefinition, CardSfx, FactionId, ManaCost } from './types';
 
 type CardSeed = Omit<
@@ -4474,8 +4475,58 @@ const minotaurosCards: readonly CardDefinition[] = [
   defineCard({ id: 'minotauros-arena-de-los-reyes', name: 'Arena de los Reyes', faction: 'minotauros', type: 'structure', subtype: 'Arena', rarity: 'common', cost: factionCost('minotauros', 1, 1), resistance: 4, rules: 'La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.', flavor: 'Cada casa tiene un lugar en las gradas.', keywords: [], collectorNumber: 593, aiTags: ['support'], unique: false, effects: [{ kind: 'passive', id: 'minotaur-first-charge-buff' }], vfx: { persistentEffect: 'forge-anvil' }, set: 'NEX-25 · Reyes Minotauro' }),
 ];
 
+const colososCards: readonly CardDefinition[] = colososData.map((entry) => {
+  const { generic, amber, ...seed } = entry;
+  const rules = entry.rules === 'Rebaño.'
+    ? 'Rebaño: +0/+1 por cada otro Herbívoro aliado adyacente, hasta +0/+2.'
+    : entry.rules === 'Manada.'
+      ? 'Manada: +1 de Ataque contra una unidad adyacente a otro Cazador aliado.' : entry.rules;
+  const effects: CardDefinition['effects'][number][] = [];
+  if (entry.subtype === 'Herbívoro') effects.push({ kind: 'passive', id: 'colosos-herbivore' });
+  if (entry.subtype === 'Cazador') effects.push({ kind: 'passive', id: 'colosos-hunter' });
+  if (rules.includes('Rebaño')) effects.push({ kind: 'passive', id: 'colosos-herd' });
+  if (rules.includes('Manada')) effects.push({ kind: 'passive', id: 'colosos-pack' });
+  if (rules.includes('Superdepredador') || rules.includes('Depredar')) effects.push({ kind: 'passive', id: 'colosos-predation' }, { kind: 'passive', id: 'colosos-hunger' });
+  if (entry.id.startsWith('cria-')) effects.push({ kind: 'passive', id: 'colosos-hatchling' });
+  if (entry.id === 'nido-de-raptores') effects.push({ kind: 'passive', id: 'colosos-nest', value: 2 });
+  if (entry.id === 'nido-de-la-manada') effects.push({ kind: 'passive', id: 'colosos-nest', value: 3 });
+  if (entry.id === 'la-estrella-que-cae') effects.push({ kind: 'passive', id: 'colosos-extinction', value: 4 });
+  if (entry.id === 'nidal-de-coll-de-nargo') effects.push({ kind: 'passive', id: 'colosos-nest-acceleration', value: 1 });
+  if (entry.id === 'puesta-de-primavera') effects.push({ kind: 'passive', id: 'colosos-hatch-advance', value: 1 });
+  if (entry.id === 'iberomesornis-de-cuenca') effects.push({ kind: 'passive', id: 'colosos-entry-draw-with-nest' });
+  if (entry.id === 'megalodon-sombra-del-abismo') effects.push({ kind: 'adjacent-damage', amount: 1, includeAllies: false, trigger: 'attack' });
+  const special: Record<string, string> = {
+    'repenomamo-ladron-de-huevos': 'colosos-double-vs-nest', 'proa-de-teruel': 'colosos-protect-herbivore',
+    'lohuecosuco-de-la-orilla': 'colosos-ambush', 'europejara-de-cresta': 'colosos-after-attack-move',
+    'rana-del-diablo': 'colosos-small-prey', 'sanajeh-la-que-espera-en-el-nido': 'colosos-nest-hunter',
+    'lohuecotitan-el-gigante-de-cuenca': 'colosos-shelter', 'hatzegopteryx-de-la-isla': 'colosos-sky-hunter',
+    'estampida-del-rebano': 'colosos-stampede', 'bajo-los-helechos': 'colosos-hide',
+    'la-caza-en-manada': 'colosos-pack-hunt', 'el-ambar-que-atrapa': 'colosos-amber-lock',
+    'el-mosasaurio-emerge': 'colosos-edge-kill', 'la-ley-del-mas-grande': 'colosos-sacrifice-buff',
+    'la-larga-migracion': 'colosos-migration', 'bosque-de-helechos': 'colosos-ferns',
+    'cienaga-de-cicadas': 'colosos-swamp', 'las-huellas-de-enciso': 'colosos-tracks',
+    'dimetrodon-vela-del-permico': 'colosos-solitary', 'placerias-del-primer-valle': 'colosos-entry-hatchling-health',
+    'tiranosaurio-rex-el-ultimo-rey': 'colosos-weak-prey', 'estegosaurio-guardian-de-las-placas': 'colosos-spikes',
+    'cretoxyrhina-el-tiburon-de-hierro': 'colosos-wounded-prey', 'arquelon-escudo-del-mar': 'colosos-guard-ally',
+    'xiphactinus-fauces-de-plata': 'colosos-heal-on-kill', 'parapuzosia-espiral-ancestral': 'colosos-evade',
+    'smilodon-colmillos-del-ocaso': 'colosos-wounded-move', 'mamut-el-viejo-colmillo': 'colosos-anchor-herd',
+  };
+  const specialEffect = special[entry.id];
+  if (specialEffect) effects.push({ kind: 'passive', id: specialEffect });
+  const keywords: CardDefinition['keywords'][number][] = [];
+  if (rules.includes('Impulso')) keywords.push('impulse');
+  if (rules.includes('Golpe veloz')) keywords.push('swift-strike');
+  if (rules.includes('Guardia')) keywords.push('guard');
+  if (rules.includes('Volador')) keywords.push('flying');
+  if (rules.includes('Perforar')) keywords.push('pierce');
+  return defineCard({ ...seed, rules, faction: 'colosos', cost: factionCost('colosos', amber, generic),
+    keywords, effects, aiTags: entry.type === 'unit' ? ['board'] : entry.type === 'structure' ? ['support'] : [],
+    unique: entry.rarity === 'mythic', vfx: { summonEffect: 'nature-leaves', attackEffect: 'heavy-impact', impactEffect: 'heavy-impact', deathEffect: 'nature-burst' },
+    set: 'NEX-26 · La Era de los Colosos' } as CardSeed);
+});
+
 export const CARDS = Object.freeze([
-  ...minotaurosCards, ...centaurosCards, ...enanosCards, ...hongosCards, ...corsariosCards, ...orcosCards, ...furyCards, ...arcaneCards, ...natureCards, ...orderCards, ...shadowCards, ...voidCards,
+  ...colososCards, ...minotaurosCards, ...centaurosCards, ...enanosCards, ...hongosCards, ...corsariosCards, ...orcosCards, ...furyCards, ...arcaneCards, ...natureCards, ...orderCards, ...shadowCards, ...voidCards,
   ...secondWaveCards,
   ...dunaCards,
   ...fimbulCards,
@@ -4490,8 +4541,8 @@ export const CARDS = Object.freeze([
   ...READY_EXPANSION_CARDS,
 ]) as readonly CardDefinition[];
 
-if (CARDS.length !== 593 || new Set(CARDS.map((card) => card.id)).size !== 593) {
-  throw new Error('El catálogo debe contener 593 cartas con identificadores únicos.');
+if (CARDS.length !== 638 || new Set(CARDS.map((card) => card.id)).size !== 638) {
+  throw new Error('El catálogo debe contener 638 cartas con identificadores únicos.');
 }
 
 export const CARD_BY_ID: Readonly<Record<string, CardDefinition>> = Object.freeze(

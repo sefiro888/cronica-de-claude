@@ -129,6 +129,11 @@ const chooseEnemyTarget = (state: MatchState, card: CardDefinition, me: PlayerId
 };
 
 const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): SpellTarget | undefined => {
+  if (card.id === 'bajo-los-helechos' || card.id === 'la-ley-del-mas-grande') {
+    const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
+      .sort((a, b) => (CARD_BY_ID[b.cardId]?.attack ?? 0) - (CARD_BY_ID[a.cardId]?.attack ?? 0))[0];
+    return ally ? { kind: 'piece', pieceId: ally.instanceId } : undefined;
+  }
   const refreshMove = card.effects.some((effect) => effect.kind === 'refresh-move');
   if (refreshMove) {
     const movedAlly = state.board
@@ -553,6 +558,13 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
   const enemyUnits = state.board.filter(
     (piece) => piece.owner === enemyId && CARD_BY_ID[piece.cardId]?.type === 'unit',
   );
+  if (power.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-extinction')) {
+    const enemyLarge = enemyUnits.filter((piece) => piece.currentHealth >= 5).length;
+    const ownLarge = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit' && piece.currentHealth >= 5).length;
+    const nests = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.subtype === 'Nido').length;
+    return !state.extinction && enemyLarge >= 2 && enemyLarge > ownLarge + (nests ? 0 : 1)
+      ? { type: 'commander-power', playerId: me } : undefined;
+  }
   const maxHealth = COMMANDER_BY_ID[player.commanderId]?.nexusHealth ?? 35;
   const herido = player.nexusHealth <= maxHealth * 0.6;
   const tarde = state.turn >= POWER_PATIENCE_TURN;

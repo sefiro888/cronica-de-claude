@@ -26,6 +26,7 @@ export const FACTION_LABELS: Readonly<Record<FactionId, string>> = {
   enanos: 'Enanos de las Puertas',
   centauros: 'Centauros de las Llanuras',
   minotauros: 'Reyes Minotauro',
+  colosos: 'La Era de los Colosos',
   orcos: 'Horda de Ceniza',
   goblins: 'Goblins', tercios: 'Tercios', kalevala: 'Kalevala',
 };
@@ -39,6 +40,13 @@ export const FACTION_LABELS: Readonly<Record<FactionId, string>> = {
  * tema de su facción, en el mismo espíritu que un escudo o un anillo.
  */
 const CUSTOM_GLYPHS: Partial<Record<FactionId, (color: string) => ReactNode>> = {
+  colosos: (color) => <g stroke={color} strokeWidth="4" fill="none"><path d="M32 5 C8 8 8 47 32 57 C56 47 56 8 32 5Z"/><path d="M21 39 Q31 25 43 39 M24 18 L40 18 M32 9 V19"/></g>,
+  orcos: (color) => <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"><path d="M10 15 L23 21 L32 10 L41 21 L54 15 L49 45 L32 57 L15 45 Z"/><path d="M17 33 L28 39 M47 33 L36 39 M25 49 L32 45 L39 49"/></g>,
+  corsarios: (color) => <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"><path d="M32 7 V55 M13 24 Q32 10 51 24 M17 24 L20 43 Q32 52 44 43 L47 24 M8 54 Q20 47 32 54 Q44 47 56 54"/><circle cx="32" cy="26" r="5"/></g>,
+  hongos: (color) => <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"><path d="M7 31 Q10 8 32 8 Q54 8 57 31 Q46 39 32 31 Q18 39 7 31 Z M27 33 V53 M37 33 V53 M19 55 Q32 48 45 55"/><circle cx="21" cy="22" r="2" fill={color}/><circle cx="42" cy="20" r="2" fill={color}/></g>,
+  enanos: (color) => <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"><path d="M8 54 V19 L32 7 L56 19 V54 H8 Z M22 54 V30 H42 V54 M18 23 L32 16 L46 23"/><path d="M32 33 V50"/></g>,
+  centauros: (color) => <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"><path d="M12 51 Q24 36 43 37 L54 28 M17 41 L13 27 L23 32 M28 39 L30 20 M30 20 L24 10 M30 20 L40 12 M40 12 L36 10 M40 12 L37 17"/><path d="M8 56 H56"/></g>,
+  minotauros: (color) => <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"><path d="M14 14 Q9 31 23 28 L23 45 L32 56 L41 45 L41 28 Q55 31 50 14 M23 28 L32 22 L41 28 M27 39 H37"/><path d="M32 22 V8"/></g>,
   goblins: (color) => <><path d="M20 26 H44 L49 49 Q32 61 15 49 Z" fill="none" stroke={color} strokeWidth="4" /><path d="M31 26 Q24 10 42 11 M44 5 L46 12 L54 14 L46 17 L44 24 L41 17 L34 14 L41 12 Z" fill="none" stroke={color} strokeWidth="3" /></>,
   tercios: (color) => <g stroke={color} strokeWidth="4" fill="none"><path d="M15 55 L44 10 M49 55 L20 10 M32 55 V8" /><path d="M39 12 L48 6 L47 18 M16 18 L16 6 L25 12 M26 14 L32 5 L38 14" /></g>,
   kalevala: (color) => <g stroke={color} strokeWidth="4" fill="none"><path d="M16 52 V13 Q32 25 48 13 V52 M16 27 Q32 40 48 27 M16 40 Q32 53 48 40" /><path d="M32 10 V56" /></g>,
@@ -133,6 +141,8 @@ const CUSTOM_GLYPHS: Partial<Record<FactionId, (color: string) => ReactNode>> = 
   ),
 };
 
+const VECTOR_SIGILS = new Set<FactionId>(['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos']);
+
 export interface FactionSigilProps {
   readonly faction: FactionId;
   readonly size?: 'small' | 'medium' | 'large';
@@ -144,7 +154,7 @@ export interface FactionSigilProps {
 function SigilArtwork({ faction }: { readonly faction: FactionId }) {
   const [imageFailed, setImageFailed] = useState(false);
   const glyph = CUSTOM_GLYPHS[faction];
-  return imageFailed && glyph ? (
+  return (VECTOR_SIGILS.has(faction) || imageFailed) && glyph ? (
     <svg viewBox="0 0 64 64" aria-hidden="true">
       {glyph(FACTION_BY_ID[faction].accentColor)}
     </svg>

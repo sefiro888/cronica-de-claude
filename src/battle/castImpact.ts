@@ -58,6 +58,8 @@ const statusChange = (status: PieceStatus): ImpactChange => {
     case 'anchored': return { label: 'Anclada', tone: 'control' }
     case 'cursed': return { label: 'Maldita', tone: 'harm' }
     case 'infected': return { label: 'Infectada', tone: 'harm', glossaryId: 'contagio' }
+    case 'hidden': return { label: 'Oculta', tone: 'boon' }
+    case 'ambered': return { label: 'Atrapada en ámbar', tone: 'control' }
   }
 }
 

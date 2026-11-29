@@ -55,6 +55,7 @@ const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonl
   minotauros: { color: '#e5ad69', glow: 'ember' },
   orcos: { color: '#e2703a', glow: 'ember' },
   kalevala: { color: '#dfa448', glow: 'arcane' },
+  colosos: { color: '#f0b45a', glow: 'nature' },
 }
 
 /**

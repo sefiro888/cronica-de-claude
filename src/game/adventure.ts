@@ -150,6 +150,11 @@ const STORIES: Readonly<Record<FactionId, readonly [place: string, threat: strin
       'una palabra arrancada al primer canto',
       'El nombre verdadero vuelve incluso del fondo',
     ],
+    colosos: [
+      'la llanura del Bosque de Ámbar',
+      'una estrella que crece sobre las copas',
+      'La vida siempre encuentra otro camino',
+    ],
   }
 
 export interface CampaignChapter {

@@ -35,6 +35,7 @@ const showcase: Record<string, readonly string[]> = {
   centauros: ['centauros-senor-de-las-grandes-llanuras', 'centauros-jinete-de-la-tormenta', 'centauros-arquero-de-la-luna'],
   minotauros: ['minotauros-titan-de-los-pasajes', 'minotauros-campeon-de-bronce', 'minotauros-desafio-de-honor'],
   orcos: ['portador-de-cascos', 'berserker-de-la-pira', 'rinoceronte-de-guerra'],
+  colosos: ['tiranosaurio-rex-el-ultimo-rey', 'megalodon-sombra-del-abismo', 'nido-de-raptores'],
 }
 
 const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
@@ -63,6 +64,7 @@ const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   centauros: 'Versión de prueba: muévete antes de atacar y retírate para cambiar la línea de batalla.',
   minotauros: 'Versión de prueba: avanza dos casillas en línea recta para cargar; despeja corredores antes de atacar.',
   orcos: 'Versión de prueba: acumula Trofeos por las bajas y devora Despojos para fortalecer a tus Orcos.',
+  colosos: 'Cría una manada en sus Nidos, alimenta a los superdepredadores y decide cuándo desencadenar la Extinción.',
 }
 
 /** Opciones del rival: el sorteo de siempre, o cualquiera de las demás facciones. */

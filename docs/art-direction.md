@@ -1,5 +1,9 @@
 # Dirección artística — Crónicas del Nexo
 
+## Colosos · Valle del Ámbar
+
+Marco propio de ámbar fósil, piedra oscura y helechos. La ventana ilustrada ocupa el 89 % del ancho y el 44 % de la altura; en la carta montada se ven el personaje y su entorno, sin el gran margen vacío que se descartó para las facciones nuevas. El panorama del valle y el suelo de caliza con fósiles son originales generados para esta facción. El escenario reutiliza la geometría de vestigios de Bestiario, con luz cálida y sus propios materiales; las cartas y el suelo son diferentes. Los PNG conceptuales y sus alternativas siguen en `docs/arte-conceptual/colosos/`; los WebP de juego están en `public/assets/cards/art/` y `art-full/`. Revisado en una batalla a 1920 × 1080 y 1366 × 768.
+
 ## Reyes Minotauro · prototipo
 
 Piedra rojiza, bronce gastado y astas forman una silueta propia de arena y laberinto. El marco conceptual se adapta con la misma ventana amplia que las otras facciones nuevas: el arte ocupa el centro de la carta y el borde exterior no reduce a los personajes. Se conservan las variantes originales en `docs/arte-conceptual/seis-facciones/minotauros/`; las imágenes elegidas para el mazo de prueba están en `public/assets/cards/art/`.

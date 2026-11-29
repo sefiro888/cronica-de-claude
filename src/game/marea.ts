@@ -97,6 +97,11 @@ export const pushDestination = (
   direction: number,
 ): Position | null => {
   if (isPushImmune(piece)) return null;
+  if (state.activePlayer !== piece.owner
+    && CARD_BY_ID[piece.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-herbivore')
+    && state.board.some((ally) => ally.owner === piece.owner && ally.instanceId !== piece.instanceId
+      && ally.cardId === 'mamut-el-viejo-colmillo'
+      && Math.abs(ally.position.x - piece.position.x) + Math.abs(ally.position.y - piece.position.y) === 1)) return null;
   let current = piece.position;
   let moved = 0;
   for (let step = 0; step < amount; step += 1) {

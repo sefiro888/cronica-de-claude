@@ -65,6 +65,14 @@ const compactFrame = (frame: CardFrame): CardFrame => {
 };
 
 const FRAMES: Partial<Record<FactionId, CardFrame>> = {
+  colosos: {
+    id: 'colosos', asset: '/assets/cards/frames/colosos-ambar.webp',
+    art: { x: .055, y: .15, width: .89, height: .44 },
+    window: [[3, 0], [97, 0], [100, 5], [100, 95], [97, 100], [3, 100], [0, 95], [0, 5]],
+    title: [58, 11.5, 67], cost: [12, 11], ribbon: [50, 59.5, 75],
+    rules: [13, 65, 74, 17], attack: [12, 90], health: [88, 90],
+    titleInk: '#28170c', ribbonInk: '#28170c', statInk: '#ffe7a9',
+  },
   minotauros: compactFrame({
     id: 'minotauros', asset: '/assets/cards/frames/minotauros-prueba.webp',
     art: { x: .095, y: .225, width: .81, height: .33 },

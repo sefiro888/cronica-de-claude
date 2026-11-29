@@ -11,7 +11,7 @@ describe('identidad de facción en batalla', () => {
       expect(factions.has(design.faction)).toBe(false)
       factions.add(design.faction)
     }
-    expect(factions).toEqual(new Set(FACTION_IDS.filter((faction) => !['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros'].includes(faction))))
+    expect(factions).toEqual(new Set(FACTION_IDS.filter((faction) => !['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'].includes(faction))))
     expect(emblematicSpell('constructor')).toBeUndefined()
   })
 

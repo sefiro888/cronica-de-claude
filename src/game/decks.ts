@@ -584,6 +584,14 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'heavy-impact' },
     power: { name: 'El desafío del rey', description: 'Tus unidades ganan +1 Ataque y +1 Movimiento hasta el final del turno y tu Nexo recupera 2 de Vida.', cost: { generic: 2, colored: { minotauros: 1 } }, effects: [{ kind: 'passive', id: 'minotaur-power-challenge' }, { kind: 'heal-nexus', amount: 2 }], effectId: 'fury-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'turia-la-madre-de-la-manada', name: 'Turia', title: 'La Madre de la Manada', faction: 'colosos', nexusHealth: 35,
+    rules: 'Tus Herbívoros tienen +0/+1. Tus Nidos tienen +2 de Resistencia.',
+    flavor: 'Ha visto pasar cuarenta inviernos. Últimamente mira más al cielo que al suelo.',
+    art: { webp: '/assets/cards/art/turia-la-madre-de-la-manada.webp', fallback: '/assets/cards/art/turia-la-madre-de-la-manada.svg', alt: 'Turia protege a las crías bajo el cielo del presagio' },
+    vfx: { impactEffect: 'heavy-impact' },
+    power: { name: 'La Extinción', description: 'Inicia una cuenta atrás de 3 turnos. Si ya está en marcha, la adelanta un turno.', cost: { generic: 2, colored: { colosos: 1 } }, effects: [{ kind: 'passive', id: 'colosos-extinction', value: 3 }], effectId: 'nature-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1274,11 +1282,18 @@ const minotaurosDeck = DeckDefinitionSchema.parse({
     ...['guerrero-del-umbral', 'veterano-de-la-arena', 'campeon-de-bronce', 'lancero-del-corredor', 'caminante-del-laberinto', 'guardia-del-pasaje', 'senor-de-la-puerta', 'titan-de-los-pasajes', 'desafio-de-honor', 'arena-de-los-reyes'].map((tail) => ({ cardId: `minotauros-${tail}`, count: 3 }))],
 }) as DeckDefinition;
 
+const colososDeck = DeckDefinitionSchema.parse({
+  id: 'colosos-ecosistema', name: 'La Era de los Colosos', faction: 'colosos', commanderId: 'turia-la-madre-de-la-manada',
+  cards: [{ cardId: 'fuente-colosos', count: 20 },
+    ...['pelecanimimo-de-las-hoyas', 'aragosaurio-joven', 'raptor-emplumado', 'demandasaurio-de-la-sierra', 'concavenator-el-jorobado', 'nido-de-raptores', 'nido-de-la-manada'].map((cardId) => ({ cardId, count: 2 })),
+    ...['tiranosaurio-rex-el-ultimo-rey', 'megalodon-sombra-del-abismo', 'la-estrella-que-cae', 'iberomesornis-de-cuenca', 'proa-de-teruel', 'el-tirano-de-las-marismas', 'hatzegopteryx-de-la-isla', 'estegosaurio-guardian-de-las-placas', 'mamut-el-viejo-colmillo', 'bajo-los-helechos', 'la-caza-en-manada', 'puesta-de-primavera', 'nidal-de-coll-de-nargo', 'repenomamo-ladron-de-huevos', 'arquelon-escudo-del-mar', 'xiphactinus-fauces-de-plata'].map((cardId) => ({ cardId, count: 1 }))],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
-  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck, centaurosDeck, minotaurosDeck,
+  terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck, centaurosDeck, minotaurosDeck, colososDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

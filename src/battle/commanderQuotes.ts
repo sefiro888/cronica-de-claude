@@ -113,6 +113,11 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
     hurt: ['Un verso roto. Cantaré otro.', 'El canto no se calla tan fácil.'],
     win: ['El canto ha terminado. Tú también.', 'Duerme bajo el agua.'],
   },
+  colosos: {
+    power: ['El cielo ya ha elegido.', 'Proteged a las crías.'],
+    hurt: ['La manada resiste.', 'Aún nos quedan estaciones.'],
+    win: ['La vida ha encontrado camino.', 'La manada verá otro amanecer.'],
+  },
 }
 
 /** Elige una frase estable para un evento: el mismo id siempre da la misma. */

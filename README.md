@@ -1,5 +1,7 @@
 # Crónicas del Nexo
 
+**Actualización local del 29 de noviembre de 2026:** Colosos se ha integrado en la rama de trabajo con Turia, Esencia de Ámbar, mazo inicial de 50 cartas, Nidos, Extinción, marco y Valle del Ámbar. La prueba dirigida contra la IA y la revisión visual de PC pasaron; el equilibrio con jugadores sigue pendiente. El estado detallado y los pasos de prueba están en [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md). Los recuentos históricos de este README describen la versión anterior publicada en `main`.
+
 **[▶ Jugar en el navegador](https://sefiro888.github.io/cronicas-nube/)**
 
 **Estado al 6 de noviembre de 2026.** `main` de `sefiro888/cronicas-nube`

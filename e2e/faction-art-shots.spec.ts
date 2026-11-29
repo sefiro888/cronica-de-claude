@@ -59,7 +59,9 @@ for (const deck of STARTER_DECKS) {
         })
         return { tiles, faces, valid }
       }, { url, floor })
-      await expect.poll(boardState, { timeout: 15_000 }).toMatchObject({ tiles: 64, faces: frame ? 2 : 0 })
+      // Turia solo existe como comandante; su Nexo usa el retrato directamente.
+      // La unidad sí genera la cara compuesta de 512 × 768.
+      await expect.poll(boardState, { timeout: 15_000 }).toMatchObject({ tiles: 64, faces: frame ? deck.faction === 'colosos' ? 1 : 2 : 0 })
       const spot = await pieceScreenSpot(page, url, 'review')
       await page.mouse.click(spot.x, spot.y)
       await expect.poll(async () => (await boardState()).valid).toBeGreaterThan(0)

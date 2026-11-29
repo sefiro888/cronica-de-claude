@@ -1,4 +1,4 @@
-export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros'] as const;
+export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'] as const;
 export type FactionId = (typeof FACTION_IDS)[number];
 
 export const CARD_TYPES = [
@@ -312,6 +312,8 @@ export type PieceStatus =
   | { readonly kind: 'silenced'; readonly expiresOnTurn: number }
   | { readonly kind: 'anchored'; readonly expiresOnTurn: number }
   | { readonly kind: 'frozen'; readonly expiresOnTurn: number }
+  | { readonly kind: 'hidden'; readonly expiresOnTurn: number }
+  | { readonly kind: 'ambered'; readonly expiresOnTurn: number }
   | { readonly kind: 'shielded'; readonly amount: number }
   /** Maldición Sombra: pierde 1 Vida al final de cada turno hasta que muere. */
   | { readonly kind: 'cursed'; readonly amount: number }
@@ -369,6 +371,12 @@ export interface GateState {
 }
 
 export interface BoardPiece {
+  readonly damagedOnTurn?: number;
+  readonly colososTriggeredOnTurn?: number;
+  readonly colososAfterAttackMove?: boolean;
+  readonly colososMigrationTurn?: number;
+  /** Huevos restantes antes de la próxima eclosión del Nido. */
+  readonly nestEggs?: number;
   /** Turno de su último movimiento propio, incluidos movimientos por efecto. */
   readonly ownMoveOnTurn?: number;
   readonly chargeOnTurn?: number;
@@ -585,6 +593,8 @@ export interface AnimationEvent {
 }
 
 export interface MatchState {
+  /** Presagio compartido; el dueño determina qué Nidos eclosionan al caer. */
+  readonly extinction?: { readonly owner: PlayerId; readonly remaining: number; readonly sourceId?: string };
   readonly gates?: readonly GateState[];
   /** Marcas temporales: cada una caduca al comenzar el siguiente turno de su creador. */
   readonly mist?: readonly { readonly position: Position; readonly creator: PlayerId }[];
@@ -691,7 +701,7 @@ export interface BoardDecision {
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
-  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff';
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'colosos-migration' | 'colosos-stampede';
   readonly networkSourceId?: string;
 }
 

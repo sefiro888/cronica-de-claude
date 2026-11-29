@@ -20,6 +20,7 @@ export const ATLAS_MARKERS: Readonly<Record<SceneId, readonly [number, number]>>
   'desguace-goblin': [63, 39],
   'umbral-vacio': [79, 49],
   'bestiary-ravine': [12, 63],
+  'valle-colosos': [32, 68],
   sanctuary: [50, 59],
   'cripta-plaga': [74, 64],
   'solar-court': [91, 64],

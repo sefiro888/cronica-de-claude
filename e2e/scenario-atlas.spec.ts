@@ -17,7 +17,7 @@ for (const width of [1920, 1366, 390]) {
     await page.goto('/atlas')
     await expect(page.getByRole('heading', { name: 'Atlas de escenarios' })).toBeVisible()
     const places = page.getByRole('navigation', { name: 'Territorios del atlas' })
-    await expect(places.getByRole('button')).toHaveCount(19)
+    await expect(places.getByRole('button')).toHaveCount(SCENARIO_ATLAS.length)
     await places.locator('img[width="1881"]').evaluate((image: HTMLImageElement) => image.decode())
     if (width === 1920) {
       for (const scene of SCENARIO_ATLAS) {

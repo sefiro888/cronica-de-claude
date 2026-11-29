@@ -31,6 +31,12 @@ export function FactionPowers({ match, me, ownFaction, rivalFaction }: {
     const high = tidePhase(match) === 'high'
     readouts.push({ faction: 'marea', label: high ? 'Pleamar' : 'Bajamar', value: high ? '→ Bajamar' : '→ Pleamar' })
   }
+  if (ownFaction === 'colosos' || rivalFaction === 'colosos' || match.extinction) {
+    readouts.push({ faction: 'colosos', label: 'Extinción',
+      value: match.extinction ? `${match.extinction.remaining} turnos` : 'En calma',
+      side: match.extinction ? match.extinction.owner === me ? 'Tu presagio' : 'Presagio rival' : undefined,
+      title: 'Al llegar a cero, desaparecen las unidades con 5 o más de Vida actual y eclosionan los Nidos del bando que inició la cuenta.' })
+  }
   for (const [player, faction, side, other] of [[own, ownFaction, 'Tú', enemy], [enemy, rivalFaction, 'Rival', own]] as const) {
     if (faction === 'sol' || player.sunCount !== undefined) {
       readouts.push({ faction: 'sol', label: 'Cuenta del Sol', value: String(player.sunCount ?? 0), side })

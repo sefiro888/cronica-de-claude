@@ -28,6 +28,7 @@ export const NEXUS_FORMS = {
   goblins: { name: 'Reactor Chispeante', tint: '#d8f151', metal: '#798041', outline: '-.78,-.79 -.91,.29 -.55,.51 -.55,.92 -.21,.92 -.21,.47 .28,.47 .28,.72 .67,.72 .67,.48 .93,.27 .79,-.79 .42,-.94 -.42,-.94' },
   tercios: { name: 'Baluarte de las Picas', tint: '#ffd18e', metal: '#8e5451', outline: '-1,.66 -.66,.66 -.66,.34 -.39,.34 0,1 .39,.34 .66,.34 .66,.66 1,.66 1,-.28 .68,-.28 .72,-.86 -.72,-.86 -.68,-.28 -1,-.28' },
   kalevala: { name: 'Santuario del Sampo', tint: '#8bf3e0', metal: '#54796d', outline: '-.91,.76 -.4,.54 0,.94 .4,.54 .91,.76 .82,-.32 .4,-.66 0,-1 -.4,-.66 -.82,-.32' },
+  colosos: { name: 'Huevo de Ámbar', tint: '#ffd98a', metal: '#3f5a2e', outline: '0,1 .42,.83 .73,.32 .76,-.21 .51,-.73 0,-1 -.51,-.73 -.76,-.21 -.73,.32 -.42,.83' },
 } as const satisfies Record<FactionId, { readonly name: string; readonly tint: string; readonly metal: string; readonly outline: string; readonly hole?: number }>
 
 export type NexusForm = { readonly name: string; readonly tint: string; readonly metal: string; readonly outline: string; readonly hole?: number }

@@ -363,6 +363,7 @@ const TERRAIN_STYLE: Readonly<Record<Exclude<ScenarioId, 'auto'>, BoardTileStyle
   'wheel-ghat': 'sandstone',
   'solar-court': 'stone',
   'bestiary-ravine': 'forest',
+  'valle-colosos': 'forest',
   'bastion-alba': 'stone',
   'acropolis-olimpo': 'stone',
   'baluarte-tercios': 'sand',
@@ -422,6 +423,7 @@ const tileVariantsOf = (source: Texture): readonly Texture[] => {
 
 const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   arcane: 'suelo-arcane-v1.webp',
+  colosos: 'suelo-colosos-v1.webp',
   bestiario: 'suelo-bestiario-v1.webp',
   duna: 'suelo-duna-v1.webp',
   fimbul: 'suelo-fimbul-v1.webp',
@@ -1247,8 +1249,9 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
         {/* Estados: solo aparecen cuando los hay, en su propia fila para que no
             empujen a las estadísticas. «Aturdida» faltaba desde que se añadió
             la palabra clave: la unidad no podía atacar y nada lo indicaba. */}
-        {(frozen || stunned || shielded > 0 || cursed || infected || spent) && (
+        {(frozen || stunned || shielded > 0 || cursed || infected || spent || card.subtype === 'Nido') && (
           <div className={styles.cardStatuses}>
+            {card.subtype === 'Nido' && <span className={styles.nestStat} aria-label={piece.nestEggs === 0 ? 'Cría lista; necesita una casilla libre' : `Cría en ${piece.nestEggs ?? 2} turnos`} title={piece.nestEggs === 0 ? 'La cría saldrá cuando haya una casilla adyacente libre' : `Faltan ${piece.nestEggs ?? 2} turnos propios para la eclosión`}>🥚 {piece.nestEggs === 0 ? 'lista' : piece.nestEggs ?? 2}</span>}
             {frozen && <span className={styles.frozenStat} aria-label={`Congelada · ${frostTurns} ${frostTurns === 1 ? 'turno' : 'turnos'}`} title="Congelada: no puede mover ni atacar">❄ {frostTurns} t</span>}
             {stunned && <span className={styles.stunnedStat} title="Aturdida: no puede atacar este turno (sí moverse)">✷</span>}
             {shielded > 0 && <span className={styles.shieldStat} title={`Escudo: absorbe ${shielded} de daño`}>⛨ {shielded}</span>}
@@ -1944,8 +1947,8 @@ function Scene(props: Board3DProps) {
           <TidalShore quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         ) : props.scenario === 'solar-court' ? (
           <SolarCourt quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
-        ) : props.scenario === 'bestiary-ravine' ? (
-          <BestiaryRavine quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
+        ) : props.scenario === 'bestiary-ravine' || props.scenario === 'valle-colosos' ? (
+          <BestiaryRavine quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} colosos={props.scenario === 'valle-colosos'} />
         ) : props.scenario === 'grove' ? (
           <VerdantGrove quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         ) : (

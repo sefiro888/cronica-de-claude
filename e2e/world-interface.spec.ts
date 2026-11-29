@@ -60,7 +60,7 @@ test('el atlas elige el mazo y la Torre conserva la expedición y su Vida real',
   await expect(page.getByRole('button', { name: /El Cuadro de Picas/ })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: /Comenzar la subida/ }).click()
   await expect(page.getByLabel('Vida del Nexo: 34 de 34', { exact: true })).toBeVisible()
-  await expect(page.getByRole('list', { name: 'Recorrido de la Torre' }).getByRole('listitem')).toHaveCount(19)
+  await expect(page.getByRole('list', { name: 'Recorrido de la Torre' }).getByRole('listitem')).toHaveCount(PLAYABLE_FACTIONS.length)
   await expect(page.locator('[aria-current="step"]')).toContainText('Tu próximo rival')
   await page.reload()
   await expect(page.getByRole('button', { name: /Entrar al piso 1/ })).toBeVisible()

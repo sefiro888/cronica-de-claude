@@ -28,6 +28,7 @@ export const FACTION_TIMBRES: Readonly<Record<FactionId, { transpose: number; ta
   minotauros: { transpose: -3, tail: 1.2, harmonic: 250, wave: 'sawtooth' },
   orcos: { transpose: -3, tail: 1.1, harmonic: 110, wave: 'sawtooth' },
   kalevala: { transpose: 8, tail: 1.7, harmonic: 784, wave: 'sine' },
+  colosos: { transpose: -5, tail: 1.8, harmonic: 180, wave: 'triangle' },
 }
 
 export function factionVoices(voices: readonly Voice[], faction?: FactionId): readonly Voice[] {

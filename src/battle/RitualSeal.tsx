@@ -20,7 +20,7 @@ const FORMS: Readonly<Record<FactionId, readonly [number, number, number, number
   centauros: [6, 0.5, 1, 0],
   minotauros: [4, 0.2, 0, 1],
   orcos: [5, 1, 0, 1],
-  goblins: [5, 1, 0, 1], tercios: [4, 0, 0, 0], kalevala: [8, 1, 1, 0],
+  goblins: [5, 1, 0, 1], tercios: [4, 0, 0, 0], kalevala: [8, 1, 1, 0], colosos: [5, 2, 1, 0],
 }
 
 const vertexShader = `

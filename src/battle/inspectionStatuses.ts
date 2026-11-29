@@ -14,6 +14,8 @@ export function inspectionStatuses(piece?: BoardPiece): readonly CardStatus[] {
       case 'shielded': return { id: 'shielded', label: `Escudo ${status.amount}` }
       case 'cursed': return { id: 'cursed', label: `Maldición ${status.amount}`, icon: '☠', tone: 'negative' }
       case 'infected': return { id: 'infected', label: 'Infectada', icon: '☣', tone: 'negative' }
+      case 'hidden': return { id: 'hidden', label: 'Oculta', tone: 'positive' }
+      case 'ambered': return { id: 'ambered', label: 'Atrapada en ámbar', tone: 'negative' }
     }
   })
   if (piece.attackedThisTurn) statuses.push('exhausted')

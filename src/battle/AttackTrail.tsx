@@ -17,7 +17,7 @@ const STYLES: Readonly<Record<FactionId, TrailStyle>> = {
   centauros: 'sand',
   minotauros: 'metal',
   orcos: 'ember',
-  goblins: 'ember', tercios: 'metal', kalevala: 'crystal',
+  goblins: 'ember', tercios: 'metal', kalevala: 'crystal', colosos: 'vine',
 }
 
 interface AttackTrailProps {

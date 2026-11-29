@@ -1,5 +1,13 @@
 # Estado del proyecto y por dónde seguir
 
+## Colosos · integración local del 29 de noviembre de 2026
+
+La rama de trabajo incorpora Colosos como facción jugable: Turia, Esencia de Ámbar, 45 entradas de catálogo (fuente, 42 cartas de juego y dos fichas de Cría) y un mazo inicial de 50 cartas, con 20 fuentes y 30 cartas de juego. El T. rex y el megalodón están en el mazo; las criaturas extra quedan en el catálogo para construir variantes. Las ilustraciones conceptuales originales se conservan.
+
+El motor resuelve Rebaño, Manada, Depredar, Hambre, Nidos y Extinción y los efectos particulares de las cartas; la IA puede tomar turnos y cerrar una partida completa. Cada Nido indica los turnos que faltan para su Cría. La selección muestra tres cartas de Colosos y la portada permite elegir las 26 facciones. El Valle del Ámbar tiene panorama, suelo y luz propios, aunque comparte la geometría de vestigios de Bestiario. El marco usa una ventana amplia de arte. `npm run test`, `npm run lint`, `npm run build`, las pruebas del atlas y de la portada y la prueba visual de Colosos a 1920 × 1080 y 1366 × 768 pasaron. Falta la valoración de equilibrio del propietario en partidas humanas y una prueba multijugador de Colosos; no se afirma que su balance esté cerrado.
+
+Para reproducir: en **Jugar**, selecciona **La Era de los Colosos** y deja **Escenario: Automático**. Si quieres inspeccionar T. rex o megalodón sin esperar a robarlos, están en **Mazos** y **Álbum**. La suite dirigida es `npx vitest run src/game/colososPlayable.test.ts`; la visual es `RUN_FACTION_SHOTS=1 npx playwright test e2e/faction-art-shots.spec.ts --grep colosos` (en PowerShell, define `$env:RUN_FACTION_SHOTS='1'`).
+
 ## Dirección de plataforma — 14 de noviembre de 2026
 
 El propietario ha decidido desarrollar el juego exclusivamente para PC. No
