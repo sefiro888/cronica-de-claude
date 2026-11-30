@@ -2,6 +2,7 @@ import { memo, Suspense, useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { DoubleSide, Mesh } from 'three'
 import type { ScenarioId } from '../../store/preferences'
+import { withBase } from '../../utils/assets'
 
 import {
   barkTexture,
@@ -1096,7 +1097,7 @@ const scenarioScans: Partial<Record<ScenarioId, string>> = {
 /** Photo-scanned 3D pieces. Clone the hierarchy because the existing break
  * animation moves each mesh independently; materials and geometry stay shared. */
 function ScannedObstacle({ kind, position }: { kind: string; position: Position }) {
-  const { scene } = useGLTF(`/assets/obstacles/${kind}-scan.glb`)
+  const { scene } = useGLTF(withBase(`/assets/obstacles/${kind}-scan.glb`))
   const model = useMemo(() => {
     const copy = scene.clone(true)
     copy.traverse((child) => {
