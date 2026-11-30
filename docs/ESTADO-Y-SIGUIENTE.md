@@ -1,5 +1,11 @@
 # Estado del proyecto y por dónde seguir
 
+## Obstáculos y suelo de Colosos (30 de noviembre de 2026)
+
+Las ruinas rompibles tienen ahora mayor altura, una base y fragmentos irregulares para que su silueta se lea antes del ataque. Cada estilo conserva su material y color. En el Valle del Ámbar, la barrera es un resto fósil con ámbar en lugar del tronco genérico de bosque. Los cuatro campos de rutas nuevos colocan un par simétrico de obstáculos rompibles y otro de coberturas en zonas que no cortan el paso. La animación de derrumbe y la regla de gastar el ataque para abrir camino siguen siendo las mismas.
+
+Colosos usa `suelo-colosos-v2.webp`: caliza y tierra cálida con pequeñas improntas fósiles. La textura anterior `suelo-colosos-v1.webp` se conserva. Se comprobó la conexión de las rutas, una partida visual de Colosos en 1920 × 1080 y 1366 × 768 y el derrumbe con paso posterior en ambas resoluciones. La valoración estética final corresponde al propietario.
+
 ## Cuatro rutas 3D nuevas (30 de noviembre de 2026)
 
 Centauros, Minotauros y Orcos ya tienen escenario automático propio: **Sendas de la Gran Llanura**, **Laberinto de los Reyes** y **Bastión del Colmillo**. Colosos conserva **Valle del Ámbar**, ahora con una planta jugable propia. Los cuatro usan una cuadrícula 8 × 8 con seis salidas por bando, huecos reales y caminos conectados y simétricos. La estepa favorece rodeos, el laberinto escalona los corredores, el bastión abre brechas y el valle divide el avance alrededor de un sumidero fósil. La cámara conserva giro y zoom 3D. Cada escena tiene luz, panorama, suelo y detalles de borde acordes con su facción; se han conservado las ilustraciones conceptuales anteriores.

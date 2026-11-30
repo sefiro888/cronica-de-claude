@@ -442,7 +442,7 @@ const tileVariantsOf = (source: Texture): readonly Texture[] => {
 
 const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   arcane: 'suelo-arcane-v1.webp',
-  colosos: 'suelo-colosos-v1.webp',
+  colosos: 'suelo-colosos-v2.webp',
   corsarios: 'suelo-corsarios-v1.webp',
   enanos: 'suelo-enanos-v1.webp',
   hongos: 'suelo-hongos-v1.webp',
@@ -557,7 +557,7 @@ function useDeferredDecor(): boolean {
   return ready
 }
 
-const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover }: { position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
+const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, colossos, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover }: { position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; colossos: boolean; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
   const [hovered, setHovered] = useState(false)
   useCursor(hovered && (valid || breach))
   const onClick = () => onCell(position)
@@ -579,7 +579,9 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
   const slab = boardTileTexture(terrainStyle, variant)
   const rough = boardTileRoughness(terrainStyle, variant)
   const normal = boardTileNormal(terrainStyle, variant)
-  const tint = ZONE_TINTS_BY_STYLE[terrainStyle][zone][(position.x * 7 + position.y * 13) % 3]!
+  const tint = colossos
+    ? own ? '#dce0d0' : '#becdc3'
+    : ZONE_TINTS_BY_STYLE[terrainStyle][zone][(position.x * 7 + position.y * 13) % 3]!
   const hazardColor = hazard ? hazard.deaths > 0 ? '#ff5c52' : '#ffc04d' : undefined
   const color = hazardColor ?? (valid ? (hovered ? '#ffe9a8' : validColor) : scorched ? '#c96a4a' : hovered && !occupied ? '#ffe9c0' : tint)
   const emissive = hazard ? (hazard.deaths > 0 ? '#a91e19' : '#8a4e0a') : valid
@@ -634,7 +636,7 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
           <meshBasicMaterial color={hovered ? '#fff3c3' : '#ffae43'} toneMapped={false} />
         </mesh>
       </>}
-      <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} />
+      <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} colossos={colossos} />
       {scorched && <ScorchMarks position={position} reducedMotion={reducedMotion} />}
     </mesh>
   )
@@ -2031,6 +2033,7 @@ function Scene(props: Board3DProps) {
             ruinAccent={ruinAccent}
             terrainStyle={terrainStyle}
             floor={floor}
+            colossos={props.scenario === 'valle-colosos'}
             organicForest={props.scenario === 'grove'}
             own={isOwnHalf(position.y, props.localPlayerId)}
             deployRow={position.y === ownDeployRow}
@@ -2151,7 +2154,7 @@ function Scene(props: Board3DProps) {
         reducedMotion={props.reducedMotion}
         terminal={terminal}
       />
-      {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} reducedMotion={props.reducedMotion} />}
+      {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} reducedMotion={props.reducedMotion} />}
       {props.activeEvent && <EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} />}
       <FallenPieces
         event={props.activeEvent}

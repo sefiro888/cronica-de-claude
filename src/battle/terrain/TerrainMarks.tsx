@@ -999,45 +999,83 @@ function Breakwater({ position, look }: { position: Position; look: Look }) {
 }
 
 const barrierProfiles = {
-  stone:     { mesh: 'column', texture: marbleTexture, color: '#baad9c', edge: '#ddbb78', height: .47 },
-  basalt:    { mesh: 'spire', texture: basaltTexture, color: '#605054', edge: '#ff6636', height: .54 },
-  moss:      { mesh: 'stele', texture: mossStoneTexture, color: '#727d69', edge: '#b4ce81', height: .46 },
-  sand:      { mesh: 'brick', texture: sandstoneTexture, color: '#b99668', edge: '#ffcd81', height: .39 },
-  ice:       { mesh: 'spire', texture: packedSnowTexture, color: '#82bad9', edge: '#9fedff', height: .59 },
-  sandstone: { mesh: 'stele', texture: sandstoneTexture, color: '#b5825c', edge: '#fbd26b', height: .48 },
-  glaze:     { mesh: 'column', texture: marbleTexture, color: '#528575', edge: '#f8d379', height: .47 },
-  forge:     { mesh: 'brick', texture: forgeIronTexture, color: '#777c81', edge: '#ffb34e', height: .44 },
-  tide:      { mesh: 'stele', texture: basaltTexture, color: '#5e8590', edge: '#7ad8dd', height: .49 },
-  forest:    { mesh: 'timber', texture: barkTexture, color: '#846c48', edge: '#bbcc78', height: .49 },
+  stone:     { mesh: 'column', texture: marbleTexture, color: '#baad9c', edge: '#ddbb78', height: .72 },
+  basalt:    { mesh: 'spire', texture: basaltTexture, color: '#605054', edge: '#ff6636', height: .84 },
+  moss:      { mesh: 'stele', texture: mossStoneTexture, color: '#727d69', edge: '#b4ce81', height: .72 },
+  sand:      { mesh: 'brick', texture: sandstoneTexture, color: '#b99668', edge: '#ffcd81', height: .64 },
+  ice:       { mesh: 'spire', texture: packedSnowTexture, color: '#82bad9', edge: '#9fedff', height: .86 },
+  sandstone: { mesh: 'stele', texture: sandstoneTexture, color: '#b5825c', edge: '#fbd26b', height: .72 },
+  glaze:     { mesh: 'column', texture: marbleTexture, color: '#528575', edge: '#f8d379', height: .70 },
+  forge:     { mesh: 'brick', texture: forgeIronTexture, color: '#777c81', edge: '#ffb34e', height: .70 },
+  tide:      { mesh: 'stele', texture: basaltTexture, color: '#5e8590', edge: '#7ad8dd', height: .76 },
+  forest:    { mesh: 'timber', texture: barkTexture, color: '#846c48', edge: '#bbcc78', height: .73 },
 } as const
 
 function RuinCrest({ style, position, accent }: { style: BoardTileStyle; position: Position; accent?: string }) {
   const profile = barrierProfiles[style]
   const map = profile.texture()
   return <group rotation={[0, (vary(position, 213) - .5) * .65, 0]}>
+    {/* La base une las piezas al pavimento y da una silueta reconocible desde
+        arriba, donde se toma la mayoría de decisiones de movimiento. */}
+    <mesh position={[0, .055, 0]} rotation={[0, Math.PI / 4, 0]} receiveShadow castShadow>
+      <cylinderGeometry args={[.29, .34, .11, 6]} />
+      <meshStandardMaterial map={map} color={profile.color} roughness={TERRAIN_LOOK[style].rough} metalness={style === 'forge' ? .4 : .04} flatShading />
+    </mesh>
     {[-1, 0, 1].map((side) => {
-      const height = profile.height * (side ? .67 : 1)
-      return <group key={side} position={[side * .196, 0, side ? .08 : -.10]}>
+      const height = profile.height * (side ? .67 + vary(position, side + 228) * .16 : 1)
+      return <group key={side} position={[side * .218, .08, side ? .08 : -.10]}>
         <mesh position={[0, height / 2, 0]} rotation={[side * .16, side * .35, side * -.22]} castShadow receiveShadow>
-          {profile.mesh === 'spire' ? <coneGeometry args={[.154, height, 5]} />
+          {profile.mesh === 'spire' ? <coneGeometry args={[.18, height, 5]} />
             : profile.mesh === 'column' || profile.mesh === 'timber'
-              ? <cylinderGeometry args={[.094, .139, height, profile.mesh === 'column' ? 10 : 6]} />
-              : <boxGeometry args={[.18, height, .15]} />}
+              ? <cylinderGeometry args={[.12, .16, height, profile.mesh === 'column' ? 10 : 6]} />
+              : <boxGeometry args={[.22, height, .19]} />}
           <meshStandardMaterial map={map} bumpMap={map} bumpScale={.055} color={profile.color}
             roughness={TERRAIN_LOOK[style].rough} metalness={style === 'forge' ? .55 : .09} flatShading />
         </mesh>
         {side === 0 && <>
-          <mesh position={[0, height * .60, .088]} rotation={[0, 0, Math.PI / 4]}>
-            <boxGeometry args={[.13, .13, .026]} />
+          <mesh position={[0, height * .60, .135]} rotation={[0, 0, Math.PI / 4]}>
+            <boxGeometry args={[.17, .17, .032]} />
             <meshStandardMaterial color={profile.edge} metalness={.5} roughness={.36} />
           </mesh>
-          <mesh position={[0, height * .60, .108]} rotation={[0, 0, Math.PI / 4]}>
-            <ringGeometry args={[.038, .053, 4]} />
+          <mesh position={[0, height * .60, .16]} rotation={[0, 0, Math.PI / 4]}>
+            <ringGeometry args={[.051, .067, 4]} />
             <meshBasicMaterial color={accent ?? profile.edge} toneMapped={false} />
           </mesh>
         </>}
       </group>
     })}
+    {/* Una rotura lateral impide que la ruina parezca una barrera fabricada en
+        serie; su posición depende de la casilla y es estable entre clientes. */}
+    <mesh position={[(vary(position, 241) - .5) * .24, .15, .27]} rotation={[.28, vary(position, 242) * 2, .52]} castShadow>
+      <dodecahedronGeometry args={[.19, 0]} />
+      <meshStandardMaterial map={map} color={profile.color} roughness={TERRAIN_LOOK[style].rough} flatShading />
+    </mesh>
+  </group>
+}
+
+/** En el valle, la barrera es un fósil que asoma del estrato, no madera del
+ * bosque. Los arcos dejan ver el suelo y el ámbar marca su parte frágil. */
+function ColossusFossilBarrier({ position }: { position: Position }) {
+  const bend = (vary(position, 263) - .5) * .36
+  return <group rotation={[0, bend, 0]}>
+    <mesh position={[0, .09, 0]} scale={[1, .45, .7]} castShadow receiveShadow>
+      <dodecahedronGeometry args={[.32, 0]} />
+      <meshStandardMaterial color="#786f56" roughness={.96} flatShading />
+    </mesh>
+    {[-1, 0, 1].map((side) => <group key={side} position={[side * .25, .12, 0]} rotation={[0, 0, side * -.16]}>
+      <mesh position={[0, .34, 0]} castShadow>
+        <cylinderGeometry args={[.047, .072, .68 - Math.abs(side) * .13, 7]} />
+        <meshStandardMaterial color="#d7c8a3" roughness={.85} flatShading />
+      </mesh>
+      <mesh position={[0, .64 - Math.abs(side) * .08, .045]} rotation={[.27, 0, side * .22]} castShadow>
+        <coneGeometry args={[.095, .35, 6]} />
+        <meshStandardMaterial color="#e5d7b6" roughness={.82} flatShading />
+      </mesh>
+    </group>)}
+    <mesh position={[0, .34, .19]} scale={[.85, 1, .6]} castShadow>
+      <icosahedronGeometry args={[.18, 0]} />
+      <meshStandardMaterial color="#e0ad59" emissive="#a76620" emissiveIntensity={.23} roughness={.44} transparent opacity={.88} />
+    </mesh>
   </group>
 }
 
@@ -1051,20 +1089,22 @@ export const TerrainMarks = memo(function TerrainMarks({
   position,
   terrainStyle,
   accent,
+  colossos = false,
 }: {
   rubble: boolean
   cover: boolean
   position: Position
   terrainStyle: BoardTileStyle
   accent?: string
+  colossos?: boolean
 }) {
   const look = TERRAIN_LOOK[terrainStyle]
   if (rubble) {
     return (
-      <group name="ruina-bloqueante" position={[0, 0.065, 0]} scale={[1.19, 1.35, 1.19]}>
-        <RuinCrest style={terrainStyle} position={position} accent={accent} />
+      <group name="ruina-bloqueante" position={[0, 0.065, 0]} scale={[1.22, 1.55, 1.22]}>
+        {colossos ? <ColossusFossilBarrier position={position} /> : <RuinCrest style={terrainStyle} position={position} accent={accent} />}
         <mesh position={[0, .025, 0]} rotation={[0, Math.PI / 4, 0]} receiveShadow>
-          <cylinderGeometry args={[.32, .37, .062, 6]} />
+          <cylinderGeometry args={[.29, .34, .062, 6]} />
           <meshStandardMaterial color={look.rubble} roughness={look.rough} flatShading />
         </mesh>
         {[-1, 1].map((side) => (

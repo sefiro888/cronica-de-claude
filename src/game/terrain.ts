@@ -180,9 +180,22 @@ export type NewFactionRoute = keyof typeof NEW_FACTION_ROUTE_ROWS;
 export const isNewFactionVoid = (layout: NewFactionRoute, position: Position): boolean =>
   NEW_FACTION_ROUTE_ROWS[layout][position.y]?.[position.x] === '.';
 
-export const generateNewFactionTerrain = (layout: NewFactionRoute): readonly TerrainTile[] =>
-  NEW_FACTION_ROUTE_ROWS[layout].flatMap((row, y) => [...row].flatMap((cell, x) =>
-    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+const NEW_FACTION_OBSTACLES: Readonly<Record<NewFactionRoute, { rubble: Position; cover: Position }>> = {
+  'centaur-steppe': { rubble: { x: 1, y: 2 }, cover: { x: 6, y: 2 } },
+  'minotaur-maze': { rubble: { x: 2, y: 2 }, cover: { x: 5, y: 2 } },
+  'orc-bastion': { rubble: { x: 1, y: 2 }, cover: { x: 5, y: 2 } },
+  'colossus-valley': { rubble: { x: 2, y: 2 }, cover: { x: 5, y: 2 } },
+};
+
+export const generateNewFactionTerrain = (layout: NewFactionRoute): readonly TerrainTile[] => {
+  const { rubble, cover } = NEW_FACTION_OBSTACLES[layout];
+  return [
+    ...NEW_FACTION_ROUTE_ROWS[layout].flatMap((row, y) => [...row].flatMap((cell, x) =>
+      cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : [])),
+    { kind: 'rubble', position: rubble }, { kind: 'rubble', position: mirrorPosition(rubble) },
+    { kind: 'cover', position: cover }, { kind: 'cover', position: mirrorPosition(cover) },
+  ];
+};
 
 /** La ilustración goblin: cubierta de seis casillas, puente lateral y
  * plataforma del engranaje. Los puntos vacíos son el abismo de la cueva. */

@@ -32,10 +32,13 @@ describe('rutas de las cuatro facciones nuevas', () => {
       expect(rows[7]).toBe('.######.');
       expect(rows.some((row) => row.slice(1, 7).includes('.'))).toBe(true);
       const terrain = generateNewFactionTerrain(layout);
+      expect(terrain.filter((tile) => tile.kind === 'rubble')).toHaveLength(2);
+      expect(terrain.filter((tile) => tile.kind === 'cover')).toHaveLength(2);
       for (const tile of terrain) {
         expect(terrain.some((other) => other.position.x === 7 - tile.position.x && other.position.y === 7 - tile.position.y)).toBe(true);
       }
-      const open = new Set(rows.flatMap((row, y) => [...row].flatMap((cell, x) => cell === '#' ? [`${x},${y}`] : [])));
+      const blocked = new Set(terrain.filter((tile) => tile.kind === 'rubble').map((tile) => `${tile.position.x},${tile.position.y}`));
+      const open = new Set(rows.flatMap((row, y) => [...row].flatMap((cell, x) => cell === '#' && !blocked.has(`${x},${y}`) ? [`${x},${y}`] : [])));
       const seen = new Set<string>();
       const queue = ['3,0'];
       while (queue.length) {
