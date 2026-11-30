@@ -15,9 +15,10 @@ describe('escenario según la facción', () => {
 
   it('«auto» le da a cada facción un escenario, y a Furia y Duna el suyo', () => {
     const maps = FACTION_IDS.map((faction) => resolveScenario('auto', faction))
-    expect(new Set(maps).size).toBe(FACTION_IDS.length - 4) // Corsarios y Enanos ya tienen escenario propio.
+    expect(new Set(maps).size).toBe(FACTION_IDS.length - 3) // Hongos ya no comparte el bosque con Naturaleza.
     expect(resolveScenario('auto', 'corsarios')).toBe('puerto-corsarios')
     expect(resolveScenario('auto', 'enanos')).toBe('puerta-profunda')
+    expect(resolveScenario('auto', 'hongos')).toBe('caverna-micelio')
     expect(resolveScenario('auto', 'orcos')).toBe('caldera')
     expect(resolveScenario('auto', 'fury')).toBe('caldera')
     expect(resolveScenario('auto', 'duna')).toBe('duna')
@@ -32,6 +33,7 @@ describe('escenario según la facción', () => {
     expect(boardLayoutForScenario('desguace-goblin')).toBe('standard')
     expect(boardLayoutForScenario(resolveScenario('auto', 'corsarios'))).toBe('corsair-harbor')
     expect(boardLayoutForScenario(resolveScenario('auto', 'enanos'))).toBe('dwarven-gate')
+    expect(boardLayoutForScenario(resolveScenario('auto', 'hongos'))).toBe('mycelium-crossroads')
   })
 
   it('Sol y Bestiario tienen casa propia sin desplazar a Furia ni Fimbul', () => {

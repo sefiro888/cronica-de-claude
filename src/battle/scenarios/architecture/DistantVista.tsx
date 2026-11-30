@@ -11,8 +11,9 @@ import { useScenarioLight } from '../../../store/scenarioMood'
 /** Cinturón panorámico con orientación mundial. La banda sigue solo la
  * traslación de cámara, como un cielo infinito; nunca su giro. Un plano
  * distante revelaba su borde al orbitar y parecía un cartel inclinado. */
-export function DistantVista({ image }: {
+export function DistantVista({ image, tint }: {
   readonly image: string
+  readonly tint?: string
 }) {
   const dome = useRef<Mesh>(null)
   const { mood } = useScenarioLight()
@@ -35,6 +36,6 @@ export function DistantVista({ image }: {
   })
   return <mesh ref={dome} name="scenario-distant-vista" renderOrder={-20}>
     <primitive object={panoramaBandGeometry()} attach="geometry" />
-    <meshBasicMaterial map={texture} color={mood === 'moonlight' ? '#819dbd' : mood === 'dusk' ? '#c9b6c9' : mood === 'dawn' ? '#fff4e4' : '#ffffff'} alphaMap={panoramaBandMask()} side={BackSide} transparent depthWrite={false} fog={false} toneMapped={false} />
+    <meshBasicMaterial map={texture} color={mood === 'moonlight' ? '#819dbd' : mood === 'dusk' ? '#c9b6c9' : mood === 'dawn' ? '#fff4e4' : tint ?? '#ffffff'} alphaMap={panoramaBandMask()} side={BackSide} transparent depthWrite={false} fog={false} toneMapped={false} />
   </mesh>
 }

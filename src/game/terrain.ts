@@ -132,6 +132,29 @@ export const generateDwarvenTerrain = (): readonly TerrainTile[] =>
   DWARVEN_GATE_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
     cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
 
+/** Dos grietas longitudinales separan tres caminos de dos casillas. Los
+ * cruces escalonados de las filas 3 y 4 dejan cambiar de carril a mitad de
+ * campo sin convertir la ruta principal en una fila única.
+ * El mapa se refleja al girar media vuelta para que ambos Nexos tengan las
+ * mismas opciones de salida y de cruce. */
+export const MYCELIUM_CROSSROADS_ROWS = [
+  '.######.',
+  '########',
+  '##.##.##',
+  '##.#####',
+  '#####.##',
+  '##.##.##',
+  '########',
+  '.######.',
+] as const;
+
+export const isMyceliumChasm = (position: Position): boolean =>
+  MYCELIUM_CROSSROADS_ROWS[position.y]?.[position.x] === '.';
+
+export const generateMyceliumTerrain = (): readonly TerrainTile[] =>
+  MYCELIUM_CROSSROADS_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
+    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+
 /** La ilustración goblin: cubierta de seis casillas, puente lateral y
  * plataforma del engranaje. Los puntos vacíos son el abismo de la cueva. */
 export const GOBLIN_ILLUSTRATED_ROWS = [

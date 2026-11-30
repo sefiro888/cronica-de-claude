@@ -3,7 +3,7 @@ import { BOARD_SIZE } from './board';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, getValidAttacks, getValidDeploymentPositions, getValidMoves } from './engine';
-import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, dwarvenCellElevation, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, mirrorPosition, terrainAt } from './terrain';
+import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, MYCELIUM_CROSSROADS_ROWS, dwarvenCellElevation, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, isMyceliumChasm, mirrorPosition, terrainAt } from './terrain';
 import type { BoardPiece, MatchState, PlayerId, Position, TerrainTile } from './types';
 
 const pieza = (instanceId: string, cardId: string, owner: PlayerId, position: Position): BoardPiece => {
@@ -132,6 +132,39 @@ describe('Puerta Profunda jugable', () => {
       pieza('blanco', 'centinela-cristal', 'ai', { x: 5, y: 3 }),
     ] };
     expect(getValidAttacks(shot, 'tirador').pieceIds).toContain('blanco');
+  });
+});
+
+describe('Cruces del Micelio jugable', () => {
+  const crossroads = () => createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 4242, { boardLayout: 'mycelium-crossroads' });
+
+  it('ofrece tres carriles amplios, cruces escalonados y salidas simétricas', () => {
+    const state = crossroads();
+    expect(MYCELIUM_CROSSROADS_ROWS).toHaveLength(8);
+    expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
+    expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
+    expect(state.terrain.every((tile) => tile.kind === 'water')).toBe(true);
+    for (const tile of state.terrain) {
+      const mirror = mirrorPosition(tile.position);
+      expect(isMyceliumChasm(mirror)).toBe(true);
+    }
+    for (const y of [2, 5]) {
+      expect([0, 1, 3, 4, 6, 7].every((x) => !isMyceliumChasm({ x, y }))).toBe(true);
+      expect(isMyceliumChasm({ x: 2, y })).toBe(true);
+      expect(isMyceliumChasm({ x: 5, y })).toBe(true);
+    }
+    expect(isMyceliumChasm({ x: 5, y: 3 })).toBe(false);
+    expect(isMyceliumChasm({ x: 2, y: 4 })).toBe(false);
+  });
+
+  it('bloquea el salto terrestre y deja cambiar de carril por los cruces', () => {
+    const base = { ...crossroads(), turn: 3 };
+    const blocked = { ...base, board: [pieza('bloqueada', 'sabueso-brasa', 'player', { x: 1, y: 2 })] };
+    expect(getValidMoves(blocked, 'bloqueada')).not.toContainEqual({ x: 2, y: 2 });
+    const crossing = { ...base, board: [pieza('cruce', 'sabueso-brasa', 'player', { x: 4, y: 3 })] };
+    expect(getValidMoves(crossing, 'cruce')).toContainEqual({ x: 5, y: 3 });
+    const flyer = { ...base, board: [pieza('ave', 'fenix-pavesa', 'player', { x: 1, y: 2 })] };
+    expect(getValidMoves(flyer, 'ave')).toContainEqual({ x: 3, y: 2 });
   });
 });
 

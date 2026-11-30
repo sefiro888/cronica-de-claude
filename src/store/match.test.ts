@@ -77,6 +77,21 @@ describe('store de partida: descripciones del historial', () => {
     }
   })
 
+  it('Hongos usa los Cruces del Micelio en automático y al elegirlos a mano', () => {
+    const original = usePreferences.getState().scenario
+    const hongos = STARTER_DECKS.find((deck) => deck.faction === 'hongos')!
+    try {
+      usePreferences.getState().setScenario('auto')
+      useMatchStore.getState().startMatch(hongos.id, 42)
+      expect(useMatchStore.getState().match?.boardLayout).toBe('mycelium-crossroads')
+      usePreferences.getState().setScenario('caverna-micelio')
+      useMatchStore.getState().startMatch(STARTER_DECKS[0]!.id, 42)
+      expect(useMatchStore.getState().match?.boardLayout).toBe('mycelium-crossroads')
+    } finally {
+      usePreferences.getState().setScenario(original)
+    }
+  })
+
   it('startMatch nunca elige la propia facción como rival, y varía entre semillas', () => {
     const seen = new Set<string>()
     for (let seed = 0; seed < 40; seed += 1) {

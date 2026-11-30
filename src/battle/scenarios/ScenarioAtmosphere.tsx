@@ -18,6 +18,7 @@ const ATMOSPHERE: Readonly<Record<Exclude<ScenarioId, 'auto'>, Atmosphere>> = {
   shore: { background: '#34464f', fog: ['#7b9094', 22, 65] },
   'puerto-corsarios': { background: '#152b36', fog: ['#48636a', 18, 53] },
   'puerta-profunda': { background: '#211e1b', fog: ['#4d4035', 18, 52] },
+  'caverna-micelio': { background: '#201c30', fog: ['#443450', 18, 52] },
   foundry: { background: '#25292c', fog: ['#4d5151', 20, 55] },
   'jade-court': { background: '#647b87', fog: ['#8dabad', 22, 60] },
   'wheel-ghat': { background: '#344966', fog: ['#6e87a3', 22, 60] },

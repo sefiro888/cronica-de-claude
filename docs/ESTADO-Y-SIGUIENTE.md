@@ -1,10 +1,16 @@
 # Estado del proyecto y por dónde seguir
 
+## Cruces del Micelio jugable (30 de noviembre de 2026)
+
+Hongos ya tiene un escenario 3D propio en local, seleccionable automáticamente con su mazo o manualmente: **Cruces del Micelio**. Conserva `OrbitControls` y el tamaño 8 × 8. Dos grietas longitudinales abren tres corredores de dos casillas; los cruces escalonados de las filas centrales permiten cambiar de ruta. El soporte visible repite las casillas válidas: los huecos son reales al girar la cámara, no están dibujados sobre una imagen. Las unidades terrestres no pisan el vacío; las voladoras y los ataques a distancia conservan las reglas de cruce de Corsarios y Enanos. Su panorama de caverna reutiliza arte conceptual propio de Hongos y el nuevo suelo de piedra con micelio se guardó como WebP.
+
+El escenario viaja en `boardLayout`, por lo que las reglas, la IA, los guardados y el multijugador reciben el mismo mapa. Pasaron las pruebas dirigidas de terreno, la entrada a batalla y el giro de cámara en 1920 × 1080 y 1366 × 768; `npm run test`, `npm run build` y `npm run lint` también pasaron. Falta una partida humana para valorar el ritmo de los cambios de carril. Publicado en `main`.
+
 ## Puerta Profunda de los Enanos (30 de noviembre de 2026)
 
-Se añadió **en local** un escenario 3D jugable propio de Enanos, seleccionable de forma automática con su mazo o manualmente: Puerta Profunda. Mantiene los controles `OrbitControls` del tablero principal, con giro horizontal libre y zoom; no usa la prueba ilustrada de Goblins. Tiene suelo de basalto y bronce, panorama original de fortaleza subterránea y luz de forja. La planta simétrica ofrece seis casillas iniciales por bando, dos rampas anchas que unen terrazas elevadas con la zona central y una grieta escalonada que divide las rutas. Las losas, cartas y Nexos se elevan juntos, y el arrastre de cartas consulta los tres niveles del suelo.
+Se añadió un escenario 3D jugable propio de Enanos, seleccionable de forma automática con su mazo o manualmente: Puerta Profunda. Mantiene los controles `OrbitControls` del tablero principal, con giro horizontal libre y zoom; no usa la prueba ilustrada de Goblins. Tiene suelo de basalto y bronce, panorama original de fortaleza subterránea y luz de forja. La planta simétrica ofrece seis casillas iniciales por bando, dos rampas anchas que unen terrazas elevadas con la zona central y una grieta escalonada que divide las rutas. Las losas, cartas y Nexos se elevan juntos, y el arrastre de cartas consulta los tres niveles del suelo.
 
-El hueco utiliza las reglas de casilla vacía que ya se usan en Corsarios: las unidades terrestres no pueden ocuparlo, las voladoras lo cruzan y los ataques a distancia pueden pasar sobre él. La forma del campo viaja en el estado de partida, por lo que IA, guardados y multijugador usan el mismo mapa. Las pruebas dirigidas del motor, compilación, lint y entrada a batalla con giro a 1920 × 1080 y 1366 × 768 pasaron. Queda revisar con partidas largas la legibilidad de efectos sobre los niveles elevados y valorar el acabado visual. No se ha subido aún a GitHub.
+El hueco utiliza las reglas de casilla vacía que ya se usan en Corsarios: las unidades terrestres no pueden ocuparlo, las voladoras lo cruzan y los ataques a distancia pueden pasar sobre él. La forma del campo viaja en el estado de partida, por lo que IA, guardados y multijugador usan el mismo mapa. Las pruebas dirigidas del motor, compilación, lint y entrada a batalla con giro a 1920 × 1080 y 1366 × 768 pasaron. Queda revisar con partidas largas la legibilidad de efectos sobre los niveles elevados y valorar el acabado visual. Ya está publicado en `main`.
 
 ## Dirección de escenarios: rutas 3D con giro de cámara (29 de noviembre de 2026)
 

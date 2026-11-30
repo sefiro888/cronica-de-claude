@@ -594,7 +594,7 @@ export interface AnimationEvent {
 
 export interface MatchState {
   /** Forma del campo: se conserva en guardados y en la partida compartida. */
-  readonly boardLayout?: 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'goblin-illustrated';
+  readonly boardLayout?: 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads' | 'goblin-illustrated';
   /** Aportación acumulada de cada ejemplar de carta. Viaja con el estado en partidas online. */
   readonly contributions?: Readonly<Record<string, CardContribution>>;
   /** Presagio compartido; el dueño determina qué Nidos eclosionan al caer. */

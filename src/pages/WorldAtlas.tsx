@@ -15,6 +15,7 @@ export const ATLAS_MARKERS: Readonly<Record<SceneId, readonly [number, number]>>
   'bastion-alba': [20, 30],
   foundry: [33, 30],
   'puerta-profunda': [39, 25],
+  'caverna-micelio': [52, 32],
   'jade-court': [80, 27],
   'wheel-ghat': [92, 38],
   'baluarte-tercios': [25, 47],

@@ -30,7 +30,7 @@ const HOME: Readonly<Record<FactionId, Exclude<ScenarioId, 'auto'>>> = {
   goblins: 'desguace-goblin',
   tercios: 'baluarte-tercios',
   corsarios: 'puerto-corsarios',
-  hongos: 'grove',
+  hongos: 'caverna-micelio',
   enanos: 'puerta-profunda',
   centauros: 'bestiary-ravine',
   minotauros: 'acropolis-olimpo',
@@ -55,5 +55,5 @@ export const resolveScenario = (
 export const factionForScenario = (scenario: ScenarioId): FactionId | undefined =>
   FACTION_IDS.find((faction) => HOME[faction] === scenario)
 
-export const boardLayoutForScenario = (scenario: ScenarioId): 'standard' | 'corsair-harbor' | 'dwarven-gate' =>
-  scenario === 'puerto-corsarios' ? 'corsair-harbor' : scenario === 'puerta-profunda' ? 'dwarven-gate' : 'standard'
+export const boardLayoutForScenario = (scenario: ScenarioId): 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads' =>
+  scenario === 'puerto-corsarios' ? 'corsair-harbor' : scenario === 'puerta-profunda' ? 'dwarven-gate' : scenario === 'caverna-micelio' ? 'mycelium-crossroads' : 'standard'

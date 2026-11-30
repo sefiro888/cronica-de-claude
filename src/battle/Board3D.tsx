@@ -9,7 +9,7 @@ import { AdditiveBlending, BoxGeometry, DoubleSide, MathUtils, PerspectiveCamera
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
 import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID } from '../game'
-import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid } from '../game/terrain'
+import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid, isMyceliumChasm } from '../game/terrain'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
 import { runoAttackBonus } from '../game/kalevala'
 import { hordeContinuousAttackBonus } from '../game/horda'
@@ -106,6 +106,9 @@ const CorsairHarbor = lazy(() =>
 )
 const DwarvenGate = lazy(() =>
   import('./scenarios/DwarvenGate').then((m) => ({ default: m.DwarvenGate })),
+)
+const MyceliumCrossroads = lazy(() =>
+  import('./scenarios/MyceliumCrossroads').then((m) => ({ default: m.MyceliumCrossroads })),
 )
 const VerdantGrove = lazy(() =>
   import('./scenarios/VerdantGrove').then((m) => ({ default: m.VerdantGrove })),
@@ -367,6 +370,7 @@ const TERRAIN_STYLE: Readonly<Record<Exclude<ScenarioId, 'auto'>, BoardTileStyle
   shore: 'tide',
   'puerto-corsarios': 'tide',
   'puerta-profunda': 'stone',
+  'caverna-micelio': 'moss',
   foundry: 'forge',
   'jade-court': 'glaze',
   'wheel-ghat': 'sandstone',
@@ -435,6 +439,7 @@ const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   colosos: 'suelo-colosos-v1.webp',
   corsarios: 'suelo-corsarios-v1.webp',
   enanos: 'suelo-enanos-v1.webp',
+  hongos: 'suelo-hongos-v1.webp',
   bestiario: 'suelo-bestiario-v1.webp',
   duna: 'suelo-duna-v1.webp',
   fimbul: 'suelo-fimbul-v1.webp',
@@ -457,7 +462,7 @@ const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
 const DARK_FACTION_FLOORS = new Set([
   FACTION_FLOORS.forja, FACTION_FLOORS.goblins, FACTION_FLOORS.marea,
   FACTION_FLOORS.plaga, FACTION_FLOORS.shadow, FACTION_FLOORS.corsarios,
-  FACTION_FLOORS.enanos,
+  FACTION_FLOORS.enanos, FACTION_FLOORS.hongos,
 ])
 
 const factionTileMaps = new WeakMap<Texture, readonly Texture[]>()
@@ -1970,6 +1975,8 @@ function Scene(props: Board3DProps) {
           <CorsairHarbor quality={props.quality} reducedMotion={props.reducedMotion} />
         ) : props.scenario === 'puerta-profunda' ? (
           <DwarvenGate quality={props.quality} reducedMotion={props.reducedMotion} />
+        ) : props.scenario === 'caverna-micelio' ? (
+          <MyceliumCrossroads quality={props.quality} reducedMotion={props.reducedMotion} />
         ) : props.scenario === 'solar-court' ? (
           <SolarCourt quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         ) : props.scenario === 'bestiary-ravine' || props.scenario === 'valle-colosos' ? (
@@ -1992,6 +1999,7 @@ function Scene(props: Board3DProps) {
         const key = cellKey(position)
         if ((props.state.boardLayout === 'corsair-harbor' || props.photoMode && props.scenario === 'puerto-corsarios') && isCorsairWater(position)) return null
         if ((props.state.boardLayout === 'dwarven-gate' || props.photoMode && props.scenario === 'puerta-profunda') && isDwarvenVoid(position)) return null
+        if ((props.state.boardLayout === 'mycelium-crossroads' || props.photoMode && props.scenario === 'caverna-micelio') && isMyceliumChasm(position)) return null
         return (
           <BoardCell
             key={key}

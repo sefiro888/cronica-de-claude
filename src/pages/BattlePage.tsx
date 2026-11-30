@@ -292,7 +292,7 @@ export function BattlePage() {
     match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined,
   )
   // Capa ambiental generativa del escenario activo (se apaga sola al salir).
-  useSoundtrack(isFactionStage(scenario) ? factionStageMusic[scenario] : scenario === 'puerto-corsarios' ? 'shore' : scenario === 'puerta-profunda' ? 'foundry' : scenario === 'solar-court' ? 'duna' : scenario === 'bestiary-ravine' || scenario === 'valle-colosos' ? 'grove' : scenario, Boolean(match))
+  useSoundtrack(isFactionStage(scenario) ? factionStageMusic[scenario] : scenario === 'puerto-corsarios' ? 'shore' : scenario === 'puerta-profunda' ? 'foundry' : scenario === 'caverna-micelio' ? 'grove' : scenario === 'solar-court' ? 'duna' : scenario === 'bestiary-ravine' || scenario === 'valle-colosos' ? 'grove' : scenario, Boolean(match))
   // La música se intensifica con la partida: misma tensión que la luz y el clima.
   const musicTension = match ? Math.round(battleStrain(match.turn, (['player', 'ai'] as const).map((id) => ({
     health: match.players[id].nexusHealth, maxHealth: COMMANDER_BY_ID[match.players[id].commanderId]?.nexusHealth ?? 35,
@@ -375,6 +375,7 @@ export function BattlePage() {
       && selectedDeck
       && !('towerPreparation' in store.match)
       && store.match.players.player.commanderId === commanderElegido
+      && store.match.boardLayout === boardLayoutForScenario(resolveScenario(preferences.scenario, selectedDeck.faction))
       && (!chosenOpponent || store.match.players.ai.commanderId === chosenOpponent.commanderId),
     )
     if (towerRun) {
