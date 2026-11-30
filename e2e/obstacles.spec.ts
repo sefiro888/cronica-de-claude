@@ -127,11 +127,14 @@ for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'a
 for (const [scenario, scan] of [
   ['puerto-corsarios', 'corsair'], ['puerta-profunda', 'dwarf'],
   ['bastion-orcos', 'orc'], ['desguace-goblin', 'goblin'],
+  ['caverna-micelio', 'mycelium'], ['llanura-centauros', 'centaur'],
+  ['laberinto-minotauros', 'minotaur'], ['valle-colosos', 'colossos-fossil'],
 ] as const) {
   test(`muestra el obstáculo propio de ${scenario}`, async ({ page }) => {
     const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 713)
+    const position = { x: scenario === 'laberinto-minotauros' || scenario === 'valle-colosos' ? 2 : 1, y: 2 }
     const match: MatchState = { ...base, boardLayout: boardLayoutForScenario(scenario), turn: 4, activePlayer: 'player', phase: 'main', animations: [],
-      terrain: [{ kind: 'rubble', position: { x: 1, y: 2 } }],
+      terrain: [{ kind: 'rubble', position }],
       players: { ...base.players, player: { ...base.players.player, mulliganTaken: true } } }
     await page.setViewportSize({ width: 1366, height: 768 })
     await page.addInitScript(([match, scenario]) => {

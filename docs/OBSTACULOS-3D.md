@@ -4,7 +4,7 @@ La primera tanda sustituye las ruinas geométricas de piedra, basalto, musgo, ar
 
 ## Fuentes y licencia
 
-Los originales son modelos de [Poly Haven, licencia CC0](https://polyhaven.com/license): [rock_07](https://polyhaven.com/a/rock_07), [rock_moss_set_01](https://polyhaven.com/a/rock_moss_set_01), [namaqualand_rocks_01](https://polyhaven.com/a/namaqualand_rocks_01), [tree_stump_01](https://polyhaven.com/a/tree_stump_01), [wooden_barrels_01](https://polyhaven.com/a/wooden_barrels_01), [large_iron_gate](https://polyhaven.com/a/large_iron_gate), [ornate_war_hammer](https://polyhaven.com/a/ornate_war_hammer), [antique_ceramic_vase_01](https://polyhaven.com/a/antique_ceramic_vase_01), [wooden_handle_saber](https://polyhaven.com/a/wooden_handle_saber), [kite_shield](https://polyhaven.com/a/kite_shield) y [rusted_wheel_rim_01](https://polyhaven.com/a/rusted_wheel_rim_01). Las piezas, sus posiciones y sus proporciones se combinan en Blender para el tamaño de una casilla. Los originales descargados y las imágenes de revisión no se incluyen en Git; los GLB terminados sí.
+Los originales son modelos de [Poly Haven, licencia CC0](https://polyhaven.com/license): [rock_07](https://polyhaven.com/a/rock_07), [rock_moss_set_01](https://polyhaven.com/a/rock_moss_set_01), [namaqualand_rocks_01](https://polyhaven.com/a/namaqualand_rocks_01), [tree_stump_01](https://polyhaven.com/a/tree_stump_01), [wooden_barrels_01](https://polyhaven.com/a/wooden_barrels_01), [large_iron_gate](https://polyhaven.com/a/large_iron_gate), [ornate_war_hammer](https://polyhaven.com/a/ornate_war_hammer), [antique_ceramic_vase_01](https://polyhaven.com/a/antique_ceramic_vase_01), [wooden_handle_saber](https://polyhaven.com/a/wooden_handle_saber), [kite_shield](https://polyhaven.com/a/kite_shield), [rusted_wheel_rim_01](https://polyhaven.com/a/rusted_wheel_rim_01), [root_cluster_01](https://polyhaven.com/a/root_cluster_01), [dead_tree_trunk](https://polyhaven.com/a/dead_tree_trunk), [dry_branches_medium_01](https://polyhaven.com/a/dry_branches_medium_01) y [lambis_shell](https://polyhaven.com/a/lambis_shell). Las piezas, sus posiciones y sus proporciones se combinan en Blender para el tamaño de una casilla. Los originales descargados y las imágenes de revisión no se incluyen en Git; los GLB terminados sí.
 
 ## Reproducir los modelos
 
@@ -33,5 +33,9 @@ El script limita las piezas principales a unas 12 000 caras triangulares y las m
 | Puerta Profunda | piedra, hojas de puerta y martillo |
 | Bastión orco | basalto, escudo capturado y martillo de guerra |
 | Desguace goblin | escoria, rueda oxidada y hierro recuperado |
+| Caverna del Micelio | raíces entrelazadas y cuerpos fructíferos |
+| Llanura centauro | tronco caído y raíces arrancadas |
+| Laberinto minotauro | esquina derrumbada y umbral de piedra |
+| Valle de Colosos | estrato rocoso y concha marina mineralizada |
 
-Todos los estilos de suelo tienen ya una composición 3D basada en escaneos. Corsarios, enanos, orcos y goblins tienen además una versión propia que se selecciona por escenario y también aparece durante el derrumbe. Faltan variantes más reconocibles para las otras facciones que comparten un mismo suelo; los GLB actuales son la base inicial, no la revisión final de todos los obstáculos.
+Todos los estilos de suelo tienen ya una composición 3D basada en escaneos. Corsarios, enanos, orcos, goblins, hongos, centauros, minotauros y Colosos tienen además una versión propia que se selecciona por escenario y también aparece durante el derrumbe. Faltan variantes más reconocibles para las otras facciones que comparten un mismo suelo; los GLB actuales son la base inicial, no la revisión final de todos los obstáculos.

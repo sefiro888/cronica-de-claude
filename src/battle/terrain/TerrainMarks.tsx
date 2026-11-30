@@ -1087,6 +1087,10 @@ const scenarioScans: Partial<Record<ScenarioId, string>> = {
   'puerta-profunda': 'dwarf',
   'bastion-orcos': 'orc',
   'desguace-goblin': 'goblin',
+  'caverna-micelio': 'mycelium',
+  'llanura-centauros': 'centaur',
+  'laberinto-minotauros': 'minotaur',
+  'valle-colosos': 'colossos-fossil',
 }
 
 /** Photo-scanned 3D pieces. Clone the hierarchy because the existing break

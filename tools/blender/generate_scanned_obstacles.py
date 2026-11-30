@@ -119,6 +119,41 @@ def buried_vein(name, location, scale, color):
     return obj
 
 
+def small_fungus(name, x, y, height, radius):
+    stem = bpy.data.materials.new(name + ' fibrous stem')
+    stem.diffuse_color = (.30,.26,.23,1)
+    stem.use_nodes = True
+    stem.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (.30,.26,.23,1)
+    cap = bpy.data.materials.new(name + ' amethyst cap')
+    cap.diffuse_color = (.17,.09,.22,1)
+    cap.use_nodes = True
+    cap_shader = cap.node_tree.nodes.get('Principled BSDF')
+    cap_shader.inputs['Base Color'].default_value = (.17,.09,.22,1)
+    cap_shader.inputs['Roughness'].default_value = .58
+    gills = bpy.data.materials.new(name + ' phosphor gills')
+    gills.diffuse_color = (.63,.45,.28,1)
+    gills.use_nodes = True
+    shader = gills.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['Base Color'].default_value = (.63,.45,.28,1)
+    shader.inputs['Emission Color'].default_value = (.42,.24,.10,1)
+    shader.inputs['Emission Strength'].default_value = .25
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=radius*.30, radius2=radius*.17,
+                                    depth=height, location=(x,y,height/2+.03))
+    bpy.context.object.name = name + ' stalk'
+    bpy.context.object.data.materials.append(stem)
+    bpy.context.object.rotation_euler = (.09,0,.08)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=14,
+                                         location=(x,y,height+.03))
+    bpy.context.object.name = name + ' uneven cap'
+    bpy.context.object.scale = (radius,radius*.92,radius*.46)
+    bpy.context.object.data.materials.append(cap)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8,
+                                         location=(x,y,height+.005))
+    bpy.context.object.name = name + ' underside'
+    bpy.context.object.scale = (radius*.82,radius*.75,radius*.08)
+    bpy.context.object.data.materials.append(gills)
+
+
 def build(kind):
     if kind == 'stone':
         import_part('rock_moss_set_01',2,'eroded citadel stone',(0,.04,.015),(.64,.57,.65),-.22)
@@ -178,6 +213,24 @@ def build(kind):
         import_part('rock_07',0,'collapsed furnace slag',(0,.04,.01),(.60,.54,.37),-.22)
         import_part('rusted_wheel_rim_01',0,'rusted machine wheel',(-.21,-.16,.02),(.40,.16,.47),.3,.33)
         import_part('large_iron_gate',2,'salvaged iron grille',(.23,.05,.02),(.30,.15,.45),-.32,-.15)
+    elif kind == 'mycelium':
+        import_part('root_cluster_01',0,'woven mycelium roots',(0,.03,.01),(.73,.65,.49),-.12)
+        import_part('rock_moss_set_01',4,'damp cavern stone',(-.23,-.10,.01),(.36,.34,.30),.34)
+        small_fungus('elder fruiting body',.14,.06,.47,.16)
+        small_fungus('small fruiting body',-.22,-.13,.28,.11)
+    elif kind == 'centaur':
+        import_part('dead_tree_trunk',0,'fallen steppe trunk',(0,0,.01),(.77,.35,.30),.45,.16)
+        import_part('root_cluster_01',0,'uprooted grassland roots',(-.27,-.11,.01),(.42,.39,.39),-.33)
+        import_part('dry_branches_medium_01',0,'dry broken branches',(.25,.09,.01),(.32,.33,.31),.31)
+    elif kind == 'minotaur':
+        import_part('namaqualand_rocks_01',0,'labyrinth corner block',(-.12,.06,.01),(.48,.58,.59),-.08)
+        import_part('namaqualand_rocks_01',1,'fallen maze wall',(.14,.08,.01),(.45,.50,.53),.31)
+        import_part('namaqualand_rocks_01',3,'broken threshold',(.03,-.21,.01),(.53,.25,.19),-.34)
+    elif kind == 'colossos-fossil':
+        import_part('namaqualand_rocks_01',1,'exposed prehistoric stratum',(0,.05,.01),(.68,.61,.64),-.31)
+        import_part('lambis_shell',0,'marine shell fossil',(.15,-.24,.16),(.38,.34,.40),.26,.42)
+        import_part('namaqualand_rocks_01',3,'sedimentary fragment',(-.29,-.18,.01),(.28,.26,.21),.55)
+        buried_vein('amber lodged by fossil',(-.24,-.24,.36),(.04,.015,.11),(.73,.37,.09))
     else:
         raise ValueError(kind)
 
@@ -218,7 +271,7 @@ def export(kind):
 
 
 styles = ('stone','basalt','moss','sand','sandstone','tide','forest','colossos','ice','glaze','forge',
-          'corsair','dwarf','orc','goblin')
+          'corsair','dwarf','orc','goblin','mycelium','centaur','minotaur','colossos-fossil')
 selected = tuple(sys.argv[sys.argv.index('--') + 1:]) if '--' in sys.argv else styles
 for name in selected:
     export(name)
