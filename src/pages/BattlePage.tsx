@@ -68,7 +68,7 @@ import { gridToWorldX, gridToWorldZ, nexusWorldZ } from '../battle/grid/gridCoor
 import { battleStrain } from '../battle/scenarios/BattleClimate'
 import { useMatchStore } from '../store/match'
 import { canPayOffering, offeringCost, offeringOf } from '../game/duna'
-import { resolveScenario } from '../battle/scenarioForFaction'
+import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { useNetworkStore } from '../store/network'
 import { rejoinRoom } from '../multiplayer/room'
 import { clearTicket, readTicket } from '../multiplayer/ticket'
@@ -292,7 +292,7 @@ export function BattlePage() {
     match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined,
   )
   // Capa ambiental generativa del escenario activo (se apaga sola al salir).
-  useSoundtrack(isFactionStage(scenario) ? factionStageMusic[scenario] : scenario === 'solar-court' ? 'duna' : scenario === 'bestiary-ravine' || scenario === 'valle-colosos' ? 'grove' : scenario, Boolean(match))
+  useSoundtrack(isFactionStage(scenario) ? factionStageMusic[scenario] : scenario === 'puerto-corsarios' ? 'shore' : scenario === 'puerta-profunda' ? 'foundry' : scenario === 'solar-court' ? 'duna' : scenario === 'bestiary-ravine' || scenario === 'valle-colosos' ? 'grove' : scenario, Boolean(match))
   // La música se intensifica con la partida: misma tensión que la luz y el clima.
   const musicTension = match ? Math.round(battleStrain(match.turn, (['player', 'ai'] as const).map((id) => ({
     health: match.players[id].nexusHealth, maxHealth: COMMANDER_BY_ID[match.players[id].commanderId]?.nexusHealth ?? 35,
@@ -381,7 +381,10 @@ export function BattlePage() {
       if (!store.match || !towerMatchIsPrepared(store.match, towerRun)) {
         const playerDeck = STARTER_DECKS.find((deck) => deck.id === towerRun.deckId)
         if (!playerDeck || !chosenOpponent) { navigate('/tower', { replace: true }); return }
-        const prepared = createMatch(playerDeck, chosenOpponent, forcedSeed ?? towerRun.seed + towerRun.floor, towerBattleSetup(towerRun, preferences.commanderByDeck[towerRun.deckId]))
+        const prepared = createMatch(playerDeck, chosenOpponent, forcedSeed ?? towerRun.seed + towerRun.floor, {
+          ...towerBattleSetup(towerRun, preferences.commanderByDeck[towerRun.deckId]),
+          boardLayout: boardLayoutForScenario(resolveScenario(preferences.scenario, playerDeck.faction)),
+        })
         useMatchStore.getState().startFromMatch(prepareTowerMatch(prepared, towerRun))
       }
       return
@@ -394,7 +397,7 @@ export function BattlePage() {
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isAdventureMatch, navigate])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isAdventureMatch, navigate])
 
   // Los avisos de acción inválida se disuelven solos para no exigir un clic.
   useEffect(() => {

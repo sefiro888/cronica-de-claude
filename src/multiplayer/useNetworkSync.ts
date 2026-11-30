@@ -4,6 +4,7 @@ import { useMatchStore } from '../store/match'
 import { useNetworkStore } from '../store/network'
 import { usePreferences, type ScenarioId } from '../store/preferences'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
+import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import type { Room, RoomRole } from './room'
 import { guestIntentSchema } from './guestIntent'
 
@@ -178,6 +179,7 @@ export const useNetworkSync = (
       const guestDeck = STARTER_DECKS.find((deck) => deck.id === recibido.deckId)
       if (!hostDeck || !guestDeck) return
       const match = createMatch(hostDeck, guestDeck, Date.now() >>> 0, {
+        boardLayout: boardLayoutForScenario(resolveScenario(useNetworkStore.getState().scenario ?? 'auto', hostDeck.faction)),
         playerCommanderId: localCommanderId,
         aiCommanderId: recibido.commanderId,
       })
@@ -322,6 +324,7 @@ export const useNetworkSync = (
     // La revancha conserva los comandantes: cambiarlos a mitad de sesión sin
     // avisar sería otra partida distinta de la que se acaba de aceptar.
     const match = createMatch(hostDeck, guestDeck, Date.now() >>> 0, {
+      boardLayout: boardLayoutForScenario(resolveScenario(useNetworkStore.getState().scenario ?? 'auto', hostDeck.faction)),
       playerCommanderId: localCommanderId,
       aiCommanderId: peerDeck.current?.commanderId,
     })

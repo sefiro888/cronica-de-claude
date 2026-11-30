@@ -9,6 +9,7 @@ import { AdditiveBlending, BoxGeometry, DoubleSide, MathUtils, PerspectiveCamera
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
 import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID } from '../game'
+import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid } from '../game/terrain'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
 import { runoAttackBonus } from '../game/kalevala'
 import { hordeContinuousAttackBonus } from '../game/horda'
@@ -99,6 +100,12 @@ const ForgeYard = lazy(() =>
 )
 const TidalShore = lazy(() =>
   import('./scenarios/TidalShore').then((m) => ({ default: m.TidalShore })),
+)
+const CorsairHarbor = lazy(() =>
+  import('./scenarios/CorsairHarbor').then((m) => ({ default: m.CorsairHarbor })),
+)
+const DwarvenGate = lazy(() =>
+  import('./scenarios/DwarvenGate').then((m) => ({ default: m.DwarvenGate })),
 )
 const VerdantGrove = lazy(() =>
   import('./scenarios/VerdantGrove').then((m) => ({ default: m.VerdantGrove })),
@@ -327,7 +334,7 @@ const ZONE_TINTS_BY_STYLE: Readonly<Record<BoardTileStyle, { readonly own: reado
  * los realces de "casilla válida" (que son fijos) sin llamar más la atención
  * que la propia jugada; con movimiento reducido se queda quieto.
  */
-const CursorMarker = memo(function CursorMarker({ position, reducedMotion, hazard }: { position: Position; reducedMotion: boolean; hazard?: MovementHazard }) {
+const CursorMarker = memo(function CursorMarker({ position, elevation = 0, reducedMotion, hazard }: { position: Position; elevation?: number; reducedMotion: boolean; hazard?: MovementHazard }) {
   const color = hazard ? hazard.deaths > 0 ? '#ff554a' : '#ffbc4a' : '#ffe27a'
   const ring = useRef<Mesh>(null)
   useFrame(({ clock }) => {
@@ -336,7 +343,7 @@ const CursorMarker = memo(function CursorMarker({ position, reducedMotion, hazar
     ring.current.scale.setScalar(pulse)
   })
   return (
-    <group position={[boardX(position.x), 0.16, boardZ(position.y)]}>
+    <group position={[boardX(position.x), 0.16 + elevation, boardZ(position.y)]}>
       <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[TILE_SIZE * 0.46, TILE_SIZE * 0.56, 4, 1, Math.PI / 4]} />
         <meshBasicMaterial color={color} transparent opacity={0.95} depthWrite={false} depthTest={false} side={DoubleSide} />
@@ -358,6 +365,8 @@ const TERRAIN_STYLE: Readonly<Record<Exclude<ScenarioId, 'auto'>, BoardTileStyle
   fimbul: 'ice',
   grove: 'forest',
   shore: 'tide',
+  'puerto-corsarios': 'tide',
+  'puerta-profunda': 'stone',
   foundry: 'forge',
   'jade-court': 'glaze',
   'wheel-ghat': 'sandstone',
@@ -424,6 +433,8 @@ const tileVariantsOf = (source: Texture): readonly Texture[] => {
 const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   arcane: 'suelo-arcane-v1.webp',
   colosos: 'suelo-colosos-v1.webp',
+  corsarios: 'suelo-corsarios-v1.webp',
+  enanos: 'suelo-enanos-v1.webp',
   bestiario: 'suelo-bestiario-v1.webp',
   duna: 'suelo-duna-v1.webp',
   fimbul: 'suelo-fimbul-v1.webp',
@@ -445,7 +456,8 @@ const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
 
 const DARK_FACTION_FLOORS = new Set([
   FACTION_FLOORS.forja, FACTION_FLOORS.goblins, FACTION_FLOORS.marea,
-  FACTION_FLOORS.plaga, FACTION_FLOORS.shadow,
+  FACTION_FLOORS.plaga, FACTION_FLOORS.shadow, FACTION_FLOORS.corsarios,
+  FACTION_FLOORS.enanos,
 ])
 
 const factionTileMaps = new WeakMap<Texture, readonly Texture[]>()
@@ -530,7 +542,7 @@ function useDeferredDecor(): boolean {
   return ready
 }
 
-const BoardCell = memo(function BoardCell({ position, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover }: { position: Position; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
+const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover }: { position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
   const [hovered, setHovered] = useState(false)
   useCursor(hovered && (valid || breach))
   const onClick = () => onCell(position)
@@ -574,7 +586,7 @@ const BoardCell = memo(function BoardCell({ position, valid, hazard, occupied, s
   }
   return (
     <mesh
-      position={[boardX(position.x), 0, boardZ(position.y)]}
+      position={[boardX(position.x), elevation, boardZ(position.y)]}
       receiveShadow
       castShadow
       userData={{ validCell: valid, breakableObstacle: breach, cell: position }}
@@ -855,7 +867,7 @@ const preferredPiece = (event: ThreeEvent<MouseEvent | PointerEvent>): string | 
   return first
 }
 
-const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { deploying?: boolean; piece: BoardPiece; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
@@ -877,6 +889,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
   const [hovered, setHovered] = useState(false)
   useCursor(hovered)
   const target = useMemo(() => ({ x: boardX(piece.position.x), z: boardZ(piece.position.y) }), [piece.position.x, piece.position.y])
+  const cellElevation = boardLayout === 'dwarven-gate' ? dwarvenCellElevation(piece.position) : 0
   /**
    * Trayectoria de salto: antes un movimiento de varias casillas se veía como
    * un deslizamiento continuo hacia el destino final, sin distinguir cuántas
@@ -962,7 +975,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
       // aún dejaba un pequeño desplazamiento pendiente hasta otro evento.
       hop.current = null
       impulseRun.current = null
-      node.position.set(target.x, lift, target.z)
+      node.position.set(target.x, lift + cellElevation, target.z)
     } else if (path && path.index < path.cells.length - 1) {
       const elapsed = performance.now() - path.segmentStart
       const progress = Math.min(1, elapsed / HOP_STEP_MS)
@@ -972,7 +985,9 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
       node.position.z = MathUtils.lerp(boardZ(from.y), boardZ(to.y), progress)
       // Arco por salto: sube y baja dentro de cada casilla cruzada, para que
       // se lean como pasos separados en vez de un deslizamiento continuo.
-      node.position.y = MathUtils.damp(node.position.y, lift + Math.sin(progress * Math.PI) * HOP_HEIGHT, speed, delta)
+      const stepElevation = boardLayout === 'dwarven-gate'
+        ? MathUtils.lerp(dwarvenCellElevation(from), dwarvenCellElevation(to), progress) : 0
+      node.position.y = MathUtils.damp(node.position.y, lift + stepElevation + Math.sin(progress * Math.PI) * HOP_HEIGHT, speed, delta)
       if (progress >= 1) {
         path.index += 1
         path.segmentStart = performance.now()
@@ -987,7 +1002,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
       const idle = flyer
         ? 0.09 + Math.sin(clock.elapsedTime * 1.7 + idlePhase) * 0.05
         : Math.sin(clock.elapsedTime * 1.1 + idlePhase) * 0.012
-      node.position.y = MathUtils.damp(node.position.y, lift + idle, speed, delta)
+      node.position.y = MathUtils.damp(node.position.y, lift + cellElevation + idle, speed, delta)
     }
     const turnAngle = selected ? (piece.owner === 'player' ? -0.08 : 0.08) : 0
     node.rotation.y = reducedMotion ? turnAngle : MathUtils.damp(node.rotation.y, turnAngle, speed, delta)
@@ -1011,13 +1026,13 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
     if (contactShadow.current) {
       // La sombra vive en el mundo, fuera del giro y la elevación de la carta:
       // así tampoco se inclina al agotarse ni acompaña la embestida.
-      contactShadow.current.position.set(node.position.x, 0.103, node.position.z + 0.04)
-      const height = Math.max(0, node.position.y - 0.15 + (pose?.height ?? 0))
+      contactShadow.current.position.set(node.position.x, 0.103 + cellElevation, node.position.z + 0.04)
+      const height = Math.max(0, node.position.y - cellElevation - 0.15 + (pose?.height ?? 0))
       contactShadow.current.scale.setScalar(1 + height * 0.6)
       ;(contactShadow.current.material as MeshBasicMaterial).opacity = 0.72 / (1 + height * 2)
     }
     if (plinth.current) {
-      plinth.current.position.set(node.position.x, 0.15, node.position.z)
+      plinth.current.position.set(node.position.x, 0.15 + cellElevation, node.position.z)
       plinth.current.rotation.y = node.rotation.y + (facing.current?.rotation.y ?? 0)
     }
     if (frame.current && !reducedMotion) {
@@ -1081,14 +1096,14 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
   const ownershipGlow = mine ? '#caa04a' : '#ff5a4d'
   return (
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
-      {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15, target.z]}><CardPlinth mine={mine} /></group>}
-      <mesh ref={contactShadow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.103, target.z + 0.04]}>
+      {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} /></group>}
+      <mesh ref={contactShadow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.103 + cellElevation, target.z + 0.04]}>
         <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
         <meshBasicMaterial map={contactShadowTexture()} transparent depthWrite={false} opacity={0.72} />
       </mesh>
     <group
       ref={group}
-      position={[target.x, 0.15, target.z]}
+      position={[target.x, 0.15 + cellElevation, target.z]}
       onClick={(event: ThreeEvent<MouseEvent>) => {
         // Al colocar una carta desde la mano ninguna ficha es objetivo: el
         // clic sobre una carta de pie que tapa una casilla válida sigue hasta
@@ -1288,6 +1303,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, turn, runo
  */
 function Nexus({
   playerId,
+  elevation = 0,
   mine,
   health,
   maxHealth,
@@ -1303,6 +1319,7 @@ function Nexus({
   terminal,
 }: {
   playerId: PlayerId
+  elevation?: number
   /** Si este Nexo es el de quien mira la pantalla (no siempre coincide con el bando 'player' del motor: en multijugador el invitado es 'ai'). */
   mine: boolean
   health: number
@@ -1425,7 +1442,7 @@ function Nexus({
   })
 
   return (
-    <group position={[0, 0, z]}>
+    <group position={[0, elevation, z]}>
       {/* Onda expansiva del impacto, a ras de suelo. */}
       <mesh ref={shock} position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
         <ringGeometry args={[0.7, 0.95, 40]} />
@@ -1782,13 +1799,14 @@ function ActionCamera({ event, reducedMotion }: { event?: AnimationEvent; reduce
  * tablero nunca se enteraba de dónde estaba el puntero. Aquí se lanza un rayo
  * contra el plano del suelo y se traduce el punto a coordenadas de casilla.
  */
-function DropTargeting({ active, localPlayerId, onCell }: { active: boolean; localPlayerId: PlayerId; onCell: (position?: Position) => void }) {
+function DropTargeting({ active, localPlayerId, boardLayout, onCell }: { active: boolean; localPlayerId: PlayerId; boardLayout?: MatchState['boardLayout']; onCell: (position?: Position) => void }) {
   const { camera, gl } = useThree()
   useEffect(() => {
     if (!active) return
     const raycaster = new Raycaster()
     const pointer = new Vector2()
-    const ground = new Plane(new Vector3(0, 1, 0), 0)
+    const ground = (boardLayout === 'dwarven-gate' ? [.42, .21, 0] : [0])
+      .map((height) => ({ height, plane: new Plane(new Vector3(0, 1, 0), -height) }))
     const hit = new Vector3()
     const onMove = (event: PointerEvent) => {
       const rect = gl.domElement.getBoundingClientRect()
@@ -1799,21 +1817,24 @@ function DropTargeting({ active, localPlayerId, onCell }: { active: boolean; loc
         return
       }
       raycaster.setFromCamera(pointer, camera)
-      if (!raycaster.ray.intersectPlane(ground, hit)) {
-        onCell(undefined)
-        return
-      }
       // El invitado ve la escena girada 180°: el punto del mundo hay que
       // deshacerle ese giro antes de traducirlo a casilla.
       const flip = localPlayerId === 'ai' ? -1 : 1
-      onCell(worldToGrid(hit.x * flip, hit.z * flip))
+      for (const { height, plane } of ground) {
+        if (!raycaster.ray.intersectPlane(plane, hit)) continue
+        const cell = worldToGrid(hit.x * flip, hit.z * flip)
+        if (!cell || boardLayout === 'dwarven-gate' && (isDwarvenVoid(cell) || dwarvenCellElevation(cell) !== height)) continue
+        onCell(cell)
+        return
+      }
+      onCell(undefined)
     }
     window.addEventListener('pointermove', onMove)
     return () => {
       window.removeEventListener('pointermove', onMove)
       onCell(undefined)
     }
-  }, [active, camera, gl, localPlayerId, onCell])
+  }, [active, boardLayout, camera, gl, localPlayerId, onCell])
   return null
 }
 
@@ -1945,6 +1966,10 @@ function Scene(props: Board3DProps) {
           <ForgeYard quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         ) : props.scenario === 'shore' ? (
           <TidalShore quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
+        ) : props.scenario === 'puerto-corsarios' ? (
+          <CorsairHarbor quality={props.quality} reducedMotion={props.reducedMotion} />
+        ) : props.scenario === 'puerta-profunda' ? (
+          <DwarvenGate quality={props.quality} reducedMotion={props.reducedMotion} />
         ) : props.scenario === 'solar-court' ? (
           <SolarCourt quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         ) : props.scenario === 'bestiary-ravine' || props.scenario === 'valle-colosos' ? (
@@ -1965,10 +1990,13 @@ function Scene(props: Board3DProps) {
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
       {CELL_POSITIONS.map((position) => {
         const key = cellKey(position)
+        if ((props.state.boardLayout === 'corsair-harbor' || props.photoMode && props.scenario === 'puerto-corsarios') && isCorsairWater(position)) return null
+        if ((props.state.boardLayout === 'dwarven-gate' || props.photoMode && props.scenario === 'puerta-profunda') && isDwarvenVoid(position)) return null
         return (
           <BoardCell
             key={key}
             position={position}
+            elevation={props.state.boardLayout === 'dwarven-gate' || props.photoMode && props.scenario === 'puerta-profunda' ? dwarvenCellElevation(position) : 0}
             valid={validSet.has(key)}
             hazard={props.photoMode ? undefined : props.movementHazards?.get(key)}
             occupied={occupiedSet.has(key)}
@@ -2017,7 +2045,7 @@ function Scene(props: Board3DProps) {
           ))}
         </group>
       })}
-      {props.cursorCell && <CursorMarker position={props.cursorCell} reducedMotion={props.reducedMotion} hazard={props.movementHazards?.get(cellKey(props.cursorCell))} />}
+      {props.cursorCell && <CursorMarker position={props.cursorCell} elevation={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation(props.cursorCell) : 0} reducedMotion={props.reducedMotion} hazard={props.movementHazards?.get(cellKey(props.cursorCell))} />}
       {/* En la Caldera, la costura es un río de lava que parte el tablero. */}
       {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle} />}
       {decorReady && <FactionFrame
@@ -2036,6 +2064,7 @@ function Scene(props: Board3DProps) {
         {props.state.board.map((piece) => (
           <BoardCard
             key={piece.instanceId}
+            boardLayout={props.state.boardLayout}
             deploying={props.cellIntent === 'deploy' && props.validCells.length > 0}
             piece={spellOrigins.has(piece.instanceId) ? { ...piece, position: spellOrigins.get(piece.instanceId)! } : piece}
             turn={props.state.turn}
@@ -2065,6 +2094,7 @@ function Scene(props: Board3DProps) {
       <Nexus
         key={`nexus-player-${props.state.seed}`}
         playerId="player"
+        elevation={props.state.boardLayout === 'dwarven-gate' ? .42 : 0}
         mine={props.localPlayerId === 'player'}
         health={props.displayedNexusHealth?.player ?? props.state.players.player.nexusHealth}
         maxHealth={props.nexusMaxHealth?.player ?? COMMANDER_BY_ID[props.state.players.player.commanderId]?.nexusHealth ?? 35}
@@ -2082,6 +2112,7 @@ function Scene(props: Board3DProps) {
       <Nexus
         key={`nexus-ai-${props.state.seed}`}
         playerId="ai"
+        elevation={props.state.boardLayout === 'dwarven-gate' ? .42 : 0}
         mine={props.localPlayerId === 'ai'}
         health={props.displayedNexusHealth?.ai ?? props.state.players.ai.nexusHealth}
         maxHealth={props.nexusMaxHealth?.ai ?? COMMANDER_BY_ID[props.state.players.ai.commanderId]?.nexusHealth ?? 35}
@@ -2118,7 +2149,7 @@ function Scene(props: Board3DProps) {
       <ResponsiveCamera />
       <NexusFocus event={props.activeEvent} localPlayerId={props.localPlayerId} reducedMotion={props.reducedMotion} photoMode={props.photoMode} />
       {props.onCellHover && (
-        <DropTargeting active={Boolean(props.dragging)} localPlayerId={props.localPlayerId} onCell={props.onCellHover} />
+        <DropTargeting active={Boolean(props.dragging)} localPlayerId={props.localPlayerId} boardLayout={props.state.boardLayout} onCell={props.onCellHover} />
       )}
       {/* Con una carta en la mano siendo arrastrada, orbitar convertiría el
           gesto de soltarla en un giro de cámara. */}

@@ -1,5 +1,35 @@
 # Estado del proyecto y por dónde seguir
 
+## Puerta Profunda de los Enanos (30 de noviembre de 2026)
+
+Se añadió **en local** un escenario 3D jugable propio de Enanos, seleccionable de forma automática con su mazo o manualmente: Puerta Profunda. Mantiene los controles `OrbitControls` del tablero principal, con giro horizontal libre y zoom; no usa la prueba ilustrada de Goblins. Tiene suelo de basalto y bronce, panorama original de fortaleza subterránea y luz de forja. La planta simétrica ofrece seis casillas iniciales por bando, dos rampas anchas que unen terrazas elevadas con la zona central y una grieta escalonada que divide las rutas. Las losas, cartas y Nexos se elevan juntos, y el arrastre de cartas consulta los tres niveles del suelo.
+
+El hueco utiliza las reglas de casilla vacía que ya se usan en Corsarios: las unidades terrestres no pueden ocuparlo, las voladoras lo cruzan y los ataques a distancia pueden pasar sobre él. La forma del campo viaja en el estado de partida, por lo que IA, guardados y multijugador usan el mismo mapa. Las pruebas dirigidas del motor, compilación, lint y entrada a batalla con giro a 1920 × 1080 y 1366 × 768 pasaron. Queda revisar con partidas largas la legibilidad de efectos sobre los niveles elevados y valorar el acabado visual. No se ha subido aún a GitHub.
+
+## Dirección de escenarios: rutas 3D con giro de cámara (29 de noviembre de 2026)
+
+El propietario ha fijado el giro de cámara como requisito esencial. Se abandona por ahora la vía de jugar sobre una imagen plana. Los escenarios nuevos deben construirse en 3D con rutas diferenciadas, varios huecos para cartas en paralelo y una cámara que permita rodear el tablero. El Puerto de Corsarios, con un canal de agua y un paso lateral, es el primer prototipo de esta dirección. El Desguace Goblin vuelve a su escena 3D; al cargar una partida guardada en la prueba ilustrada se normaliza su campo a la mesa estándar sin perder las cartas desplegadas.
+
+La prueba ilustrada y su imagen se conservan en el proyecto para una posible revisión futura, pero ya no se abren automáticamente ni se presentan como el escenario Goblin activo. Los archivos `IllustratedGoblinBoard.*`, `illustratedGoblinGeometry.*` y `public/assets/scenarios/desguace-goblin-ilustrado-v1.png` permanecen archivados en el árbol de trabajo local.
+
+## Prototipo ilustrado de Goblins, pausado (29 de noviembre de 2026)
+
+El propietario aclaró que quiere **jugar sobre la ilustración exacta**, no reconstruir una escena 3D que se le parezca. Se añadió como prueba local el Desguace Goblin ilustrado: `public/assets/scenarios/desguace-goblin-ilustrado-v1.png` es la imagen original suministrada; la capa de juego es un SVG en perspectiva con casillas sobre la plataforma, la escalera, el puente y la plataforma del engranaje. La plataforma admite seis cartas en paralelo. Las celdas del puente tocan entre sí y sus extremos comparten exactamente el borde de la plataforma, sin el hueco del boceto anotado.
+
+La prueba guarda `boardLayout: goblin-illustrated`; el motor bloquea el abismo, permite pasar por las dos conexiones de escalera y evita golpes cuerpo a cuerpo a través del hueco. La IA utiliza las mismas opciones legales. Los controles de seleccionar, desplegar, mover, atacar e inspeccionar cartas y Nexos se conectaron al motor. **Este modo queda pausado y fuera de la selección de juego** porque no cumple el giro de cámara requerido.
+
+Se probaron las rutas por el motor y el encaje exacto de los bordes entre casillas. Las capturas anteriores están en `e2e/__shots__/desguace-goblin-ilustrado-*.png` (ignoradas por Git). El trabajo sigue local; no se ha subido este cambio ni el prototipo corsario anterior.
+
+## Puerto de Corsarios jugable (29 de noviembre de 2026)
+
+La referencia visual aprobada por el propietario está en `docs/reference/puerto-corsarios-concepto.webp`. El estado actual es un **prototipo jugable local**, todavía no una reproducción visual exacta. La dirección vigente da prioridad a la construcción 3D, las rutas alternativas y el giro de cámara. Antes de este trabajo se subió a `main` el último commit verificado (`8e961ae`); los cambios del puerto que se describen aquí siguen locales hasta su revisión.
+
+El escenario automático de Corsarios es «Puerto de la Niebla» y también se puede escoger manualmente. El motor guarda la forma del campo en la partida, de modo que IA, guardados e invitado multijugador comparten las rutas: plataformas de salida de seis casillas, cubierta central de cinco y un paso derecho de dos, separados por agua no transitable. Las unidades terrestres no pueden pasar ni desplegarse sobre el agua; las voladoras pueden cruzarla sin aterrizar y los ataques a distancia pueden disparar por encima. El dibujo del suelo, el panorama, la vela y el mascarón son arte original guardado en `public/assets`; la versión anterior del panorama se conserva.
+
+La escena tiene agua animada, casco bajo la cubierta, barandillas, faroles, cañones, vela y mascarón. Se comprobó en navegador a 1920 × 1080 y 1366 × 768 que llega a batalla sin errores, y en pruebas del motor que las rutas y los disparos sobre el canal funcionan. **Queda una pasada visual profunda** para reproducir la referencia: plataformas claramente elevadas, casco curvo más presente, escaleras y puente lateral con volumen, roca y puerto próximos, cañones y barandillas con acabado de la ilustración. La captura actual aún se ve más plana que el concepto. No presentar el prototipo como idéntico a la foto.
+
+Para probarlo: en **Jugar**, elegir **Corsarios de la Niebla**, dejar **Escenario: Automático** y entrar en batalla. En el **Atlas**, se puede inspeccionar «Puerto de la Niebla» sin empezar una partida. El campo tiene el mismo tamaño base 8 × 8, pero las casillas de agua no se juegan.
+
 ## Mazo físico y MVP (29 de noviembre de 2026)
 
 El mazo propio se coloca junto al borde del tablero sobre una peana que toma la textura del escenario. Sus cantos muestran varias cartas y el reverso usa la ilustración de la fuente de Esencia de la facción, más su sello. Se comprobó que las 26 facciones tienen esa ilustración y que existe el archivo correspondiente. El robo sigue llevando la carta hasta su hueco de la mano. Las pruebas visuales de Furia y Jade se hicieron a 1920 × 1080 y 1366 × 768; falta la valoración del propietario sobre tamaño, posición y acabado en más escenarios.

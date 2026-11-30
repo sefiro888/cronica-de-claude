@@ -14,6 +14,7 @@ export const ATLAS_MARKERS: Readonly<Record<SceneId, readonly [number, number]>>
   grove: [8, 32],
   'bastion-alba': [20, 30],
   foundry: [33, 30],
+  'puerta-profunda': [39, 25],
   'jade-court': [80, 27],
   'wheel-ghat': [92, 38],
   'baluarte-tercios': [25, 47],
@@ -25,6 +26,7 @@ export const ATLAS_MARKERS: Readonly<Record<SceneId, readonly [number, number]>>
   'cripta-plaga': [74, 64],
   'solar-court': [91, 64],
   shore: [14, 82],
+  'puerto-corsarios': [5, 75],
   duna: [42, 79],
   caldera: [65, 81],
 }

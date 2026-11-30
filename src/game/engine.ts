@@ -16,7 +16,7 @@ import { createGate, extraGateSource, hasGateSpace } from './gates';
 import { grantPetardazoAll, sparkEffects, startSpark, type SparkFace } from './goblins';
 import { continuousHealthBonus, dischargeLine, formationActive, formationAttackBonus, hasDischarge, hasFormation } from './tercios';
 import { payMana, planManaPayment, restoreMana } from './mana';
-import { COVER_REDUCTION, generateTerrain, givesCover, isBlocked } from './terrain';
+import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, terrainAt } from './terrain';
 import { ELEMENTS } from './types';
 import type { ManaCost } from './types';
 import { deriveSeed, nextRandom, shuffleSeeded } from './random';
@@ -133,6 +133,7 @@ const createPlayer = (
 /** Creates a deterministic match. Same decks + seed always produce the same opening hands. */
 /** Ajustes opcionales de partida: hoy solo los usa la Torre del Nexo. */
 export interface MatchSetup {
+  readonly boardLayout?: 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'goblin-illustrated';
   /**
    * Vida con la que empieza cada Nexo, en vez de la del comandante. La Torre
    * encadena combates conservando la Vida que te queda, así que el segundo
@@ -162,6 +163,7 @@ export const createMatch = (
     throw new Error(`No se puede iniciar una partida con mazos inválidos: ${reasons.join(' ')}`);
   }
   return {
+    boardLayout: setup.boardLayout ?? 'standard',
     seed: Math.trunc(seed) >>> 0,
     nextId: 1,
     activePlayer: 'player',
@@ -179,7 +181,9 @@ export const createMatch = (
     },
     board: [],
     tileEffects: [],
-    terrain: generateTerrain(seed),
+    terrain: setup.boardLayout === 'corsair-harbor' ? generateCorsairTerrain()
+      : setup.boardLayout === 'dwarven-gate' ? generateDwarvenTerrain()
+      : setup.boardLayout === 'goblin-illustrated' ? generateGoblinIllustratedTerrain() : generateTerrain(seed),
     animations: [],
     contributions: {},
     startedAtTurn: 1,
@@ -273,22 +277,27 @@ const pathIsClear = (
   to: Position,
   ignoredPieceId?: string,
   passAllyOwner?: PlayerId,
+  allowWater = false,
 ): boolean => {
   if (from.x !== to.x && from.y !== to.y) return false;
   const dx = Math.sign(to.x - from.x);
   const dy = Math.sign(to.y - from.y);
   let x = from.x + dx;
   let y = from.y + dy;
+  let previous = from;
   while (x !== to.x || y !== to.y) {
+    if (!allowWater && state.boardLayout === 'goblin-illustrated' && !goblinRouteConnected(previous, { x, y })) return false;
     if (state.board.some((piece) => piece.instanceId !== ignoredPieceId && piece.position.x === x && piece.position.y === y && piece.owner !== passAllyOwner)) {
       return false;
     }
     // Las ruinas son parte del mapa: tapan el paso y cortan la línea de tiro
     // igual que lo haría una unidad plantada en medio.
-    if (isBlocked(state, { x, y })) return false;
+    if (isBlocked(state, { x, y }) && (!allowWater || terrainAt(state, { x, y }) !== 'water')) return false;
+    previous = { x, y };
     x += dx;
     y += dy;
   }
+  if (!allowWater && state.boardLayout === 'goblin-illustrated' && !goblinRouteConnected(previous, to)) return false;
   return true;
 };
 
@@ -350,7 +359,9 @@ const adjacentEnemyGuards = (state: MatchState, attacker: BoardPiece): Set<strin
   const guards = new Set<string>();
   for (const piece of state.board) {
     if (piece.owner === attacker.owner) continue;
-    if (distance(piece.position, attacker.position) === 1 && hasKeyword(piece, 'guard')) {
+    if (distance(piece.position, attacker.position) === 1
+      && (state.boardLayout !== 'goblin-illustrated' || goblinRouteConnected(piece.position, attacker.position))
+      && hasKeyword(piece, 'guard')) {
       guards.add(piece.instanceId);
     }
   }
@@ -546,6 +557,9 @@ const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: Board
   if (guards.size > 0 && !guards.has(defender.instanceId) && !ignoresGuards(definition)) return false;
   const range = effectiveAttackRange(state, attacker, definition);
   const targetDistance = distance(attacker.position, defender.position);
+  // Un golpe cuerpo a cuerpo no atraviesa el hueco entre cubierta y puente.
+  if (state.boardLayout === 'goblin-illustrated' && range === 1 && targetDistance === 1
+    && !definition.keywords.includes('flying') && !goblinRouteConnected(attacker.position, defender.position)) return false;
   if (definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-sky-hunter')
     && pieceDefinition(defender)?.type === 'unit'
     && (pieceDefinition(defender)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling')
@@ -558,7 +572,7 @@ const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: Board
   if (minRange?.kind === 'passive' && targetDistance < (minRange.value ?? 2)) return false;
   return targetDistance > 0 && targetDistance <= range && (hasDischarge(state, attacker)
     ? dischargeLine(state, attacker, defender.position).clear
-    : pathIsClear(state, attacker.position, defender.position, attacker.instanceId));
+    : pathIsClear(state, attacker.position, defender.position, attacker.instanceId, undefined, true));
 };
 
 const canAttackEnemyNexus = (state: MatchState, attacker: BoardPiece): boolean => {
@@ -569,7 +583,7 @@ const canAttackEnemyNexus = (state: MatchState, attacker: BoardPiece): boolean =
   const enemy = opponentOf(attacker.owner);
   const target = { x: attacker.position.x, y: nexusRow(enemy) };
   const range = effectiveAttackRange(state, attacker, definition);
-  return distance(attacker.position, target) <= range && (pathIsClear(state, attacker.position, target, attacker.instanceId)
+  return distance(attacker.position, target) <= range && (pathIsClear(state, attacker.position, target, attacker.instanceId, undefined, true)
     || (hasDischarge(state, attacker) && dischargeLine(state, attacker, target).clear));
 };
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FACTION_IDS } from '../game'
-import { resolveScenario } from './scenarioForFaction'
+import { boardLayoutForScenario, resolveScenario } from './scenarioForFaction'
 
 /**
  * «Según tu facción» existe porque el sitio donde se peleaba no decía nada de
@@ -15,7 +15,9 @@ describe('escenario según la facción', () => {
 
   it('«auto» le da a cada facción un escenario, y a Furia y Duna el suyo', () => {
     const maps = FACTION_IDS.map((faction) => resolveScenario('auto', faction))
-    expect(new Set(maps).size).toBe(FACTION_IDS.length - 6) // Seis prototipos comparten un escenario existente.
+    expect(new Set(maps).size).toBe(FACTION_IDS.length - 4) // Corsarios y Enanos ya tienen escenario propio.
+    expect(resolveScenario('auto', 'corsarios')).toBe('puerto-corsarios')
+    expect(resolveScenario('auto', 'enanos')).toBe('puerta-profunda')
     expect(resolveScenario('auto', 'orcos')).toBe('caldera')
     expect(resolveScenario('auto', 'fury')).toBe('caldera')
     expect(resolveScenario('auto', 'duna')).toBe('duna')
@@ -23,6 +25,13 @@ describe('escenario según la facción', () => {
 
   it('sin facción todavía (la partida aún no existe) cae en un escenario válido', () => {
     expect(resolveScenario('auto', undefined)).toBe('aether-citadel')
+  })
+
+  it('Goblins vuelve al campo 3D y Corsarios conserva sus rutas sobre agua', () => {
+    expect(boardLayoutForScenario(resolveScenario('auto', 'goblins'))).toBe('standard')
+    expect(boardLayoutForScenario('desguace-goblin')).toBe('standard')
+    expect(boardLayoutForScenario(resolveScenario('auto', 'corsarios'))).toBe('corsair-harbor')
+    expect(boardLayoutForScenario(resolveScenario('auto', 'enanos'))).toBe('dwarven-gate')
   })
 
   it('Sol y Bestiario tienen casa propia sin desplazar a Furia ni Fimbul', () => {

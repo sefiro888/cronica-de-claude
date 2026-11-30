@@ -222,6 +222,7 @@ export const ATLAS_ROUTE = {
 export type AtlasRouteNode = keyof typeof ATLAS_ROUTE
 
 export interface AdventureBattleSpec {
+  readonly boardLayout?: 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'goblin-illustrated'
   readonly playerDeckId: string
   readonly opponentDeckId: string
   readonly seed: number
@@ -236,7 +237,7 @@ export const createAdventureMatch = (spec: AdventureBattleSpec): MatchState => {
   const boss = bossById(spec.bossId)
   const route = spec.routeNode && ATLAS_ROUTE[spec.routeNode]
   const health = route?.health ?? boss?.health
-  const match = createMatch(player, opponent, spec.seed, health === undefined ? {} : { aiNexusHealth: health })
+  const match = createMatch(player, opponent, spec.seed, { aiNexusHealth: health, boardLayout: spec.boardLayout })
   return route?.rivalMandate ? { ...match, mandate: 'ai' } : match
 }
 

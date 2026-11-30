@@ -84,13 +84,90 @@ export const generateTerrain = (seed: number): readonly TerrainTile[] => {
   return tiles;
 };
 
+/** Dos plataformas de seis casillas, cubierta central de cinco y paso lateral
+ * de dos: ambos bandos tienen las mismas rutas y pueden colocar varias
+ * unidades en paralelo. El agua no es
+ * un obstáculo destructible; una unidad voladora puede cruzarla sin posarse. */
+export const CORSAIR_HARBOR_ROWS = [
+  '.######.',
+  '########',
+  '#####.##',
+  '#####.##',
+  '#####.##',
+  '#####.##',
+  '########',
+  '.######.',
+] as const;
+
+export const isCorsairWater = (position: Position): boolean =>
+  CORSAIR_HARBOR_ROWS[position.y]?.[position.x] === '.';
+
+export const generateCorsairTerrain = (): readonly TerrainTile[] =>
+  CORSAIR_HARBOR_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
+    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+
+/** Dos terrazas de seis casillas, dos rampas anchas y una grieta escalonada.
+ * El campo es simétrico por rotación: ambos Nexos tienen la misma salida. */
+export const DWARVEN_GATE_ROWS = [
+  '.######.',
+  '########',
+  '###..###',
+  '####.###',
+  '###.####',
+  '###..###',
+  '########',
+  '.######.',
+] as const;
+
+export const isDwarvenVoid = (position: Position): boolean =>
+  DWARVEN_GATE_ROWS[position.y]?.[position.x] === '.';
+
+/** La rampa ocupa toda la tercera fila de cada lado, salvo el hueco central. */
+export const dwarvenCellElevation = (position: Position): number =>
+  position.y <= 1 || position.y >= 6 ? .42 : position.y === 2 || position.y === 5 ? .21 : 0;
+
+/** `water` representa aquí un vacío infranqueable para terrestres; voladoras
+ * y disparos conservan las reglas de cruce que ya usa el puerto corsario. */
+export const generateDwarvenTerrain = (): readonly TerrainTile[] =>
+  DWARVEN_GATE_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
+    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+
+/** La ilustración goblin: cubierta de seis casillas, puente lateral y
+ * plataforma del engranaje. Los puntos vacíos son el abismo de la cueva. */
+export const GOBLIN_ILLUSTRATED_ROWS = [
+  '######..',
+  '#######.',
+  '########',
+  '########',
+  '########',
+  '########',
+  '#######.',
+  '######..',
+] as const;
+
+export const isGoblinVoid = (position: Position): boolean =>
+  GOBLIN_ILLUSTRATED_ROWS[position.y]?.[position.x] === '.';
+
+export const generateGoblinIllustratedTerrain = (): readonly TerrainTile[] =>
+  GOBLIN_ILLUSTRATED_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
+    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+
+/** El abismo separa ambas rutas salvo en las escaleras. */
+export const goblinRouteConnected = (from: Position, to: Position): boolean => {
+  if (Math.abs(from.x - to.x) + Math.abs(from.y - to.y) !== 1) return false;
+  if (isGoblinVoid(from) || isGoblinVoid(to)) return false;
+  if (Math.min(from.x, to.x) === 5 && Math.max(from.x, to.x) === 6) return from.y === 1 || from.y === 6;
+  if (Math.min(from.x, to.x) === 6 && Math.max(from.x, to.x) === 7) return from.y === 3 || from.y === 4;
+  return true;
+};
+
 /** Qué terreno hay en una casilla, si hay alguno. */
 export const terrainAt = (state: MatchState, position: Position): TerrainKind | undefined =>
   state.terrain.find((tile) => tile.position.x === position.x && tile.position.y === position.y)?.kind;
 
 /** Las ruinas no se pisan: ni para mover, ni para desplegar, ni para caer empujado. */
 export const isBlocked = (state: MatchState, position: Position): boolean =>
-  terrainAt(state, position) === 'rubble' || (state.gates ?? []).some((gate) => !gate.open && gate.position.x === position.x && gate.position.y === position.y);
+  terrainAt(state, position) === 'rubble' || terrainAt(state, position) === 'water' || (state.gates ?? []).some((gate) => !gate.open && gate.position.x === position.x && gate.position.y === position.y);
 
 /** Cuánto daño a distancia ahorra la cobertura al que está encima. */
 export const COVER_REDUCTION = 1;

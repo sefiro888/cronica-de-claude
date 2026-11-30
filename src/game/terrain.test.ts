@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { BOARD_SIZE } from './board';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
-import { applyAction, createMatch, getValidDeploymentPositions, getValidMoves } from './engine';
-import { generateTerrain, mirrorPosition, terrainAt } from './terrain';
+import { applyAction, createMatch, getValidAttacks, getValidDeploymentPositions, getValidMoves } from './engine';
+import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, dwarvenCellElevation, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, mirrorPosition, terrainAt } from './terrain';
 import type { BoardPiece, MatchState, PlayerId, Position, TerrainTile } from './types';
 
 const pieza = (instanceId: string, cardId: string, owner: PlayerId, position: Position): BoardPiece => {
@@ -65,6 +65,104 @@ describe('reparto del terreno', () => {
     const match = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 4242);
     expect(match.terrain.length).toBeGreaterThan(0);
     expect(match.terrain).toEqual(generateTerrain(4242));
+  });
+});
+
+describe('puerto corsario jugable', () => {
+  const harbor = () => createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 4242, { boardLayout: 'corsair-harbor' });
+
+  it('mantiene dos salidas amplias, una cubierta central y un desvío lateral', () => {
+    const state = harbor();
+    expect(state.boardLayout).toBe('corsair-harbor');
+    expect(CORSAIR_HARBOR_ROWS).toHaveLength(8);
+    expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
+    expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
+    for (const y of [2, 3, 4, 5]) {
+      expect(isCorsairWater({ x: 5, y })).toBe(true);
+      expect([0, 1, 2, 3, 4, 6, 7].every((x) => !isCorsairWater({ x, y }))).toBe(true);
+    }
+    expect(state.terrain.every((tile) => tile.kind === 'water')).toBe(true);
+  });
+
+  it('no deja pisar el canal ni cruzarlo por tierra; se puede disparar sobre el agua', () => {
+    const state = { ...harbor(), turn: 3, board: [
+      pieza('tirador', 'elemental-tormenta', 'player', { x: 4, y: 4 }),
+      pieza('blanco', 'centinela-cristal', 'ai', { x: 6, y: 4 }),
+    ] };
+    expect(getValidMoves(state, 'tirador')).not.toContainEqual({ x: 5, y: 4 });
+    const shot = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'tirador', defenderId: 'blanco' });
+    expect(shot.ok).toBe(true);
+  });
+});
+
+describe('Puerta Profunda jugable', () => {
+  const gate = () => createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 4242, { boardLayout: 'dwarven-gate' });
+
+  it('tiene salidas de seis, dos rampas amplias y un campo simétrico', () => {
+    const state = gate();
+    expect(DWARVEN_GATE_ROWS).toHaveLength(8);
+    expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
+    expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
+    for (const tile of state.terrain) {
+      expect(tile.kind).toBe('water');
+      expect(state.terrain.some((other) => other.position.x === 7 - tile.position.x && other.position.y === 7 - tile.position.y)).toBe(true);
+    }
+    expect([0, 1, 2, 5, 6, 7].every((x) => !isDwarvenVoid({ x, y: 2 }))).toBe(true);
+    expect(isDwarvenVoid({ x: 3, y: 2 })).toBe(true);
+    expect(dwarvenCellElevation({ x: 3, y: 1 })).toBeGreaterThan(dwarvenCellElevation({ x: 2, y: 2 }));
+    expect(dwarvenCellElevation({ x: 2, y: 2 })).toBeGreaterThan(dwarvenCellElevation({ x: 2, y: 3 }));
+  });
+
+  it('permite bajar por las dos rampas y bloquea el salto sobre la grieta', () => {
+    const base = { ...gate(), turn: 3 };
+    for (const x of [1, 6]) {
+      const state = { ...base, board: [pieza(`rampa-${x}`, 'sabueso-brasa', 'player', { x, y: 1 })] };
+      expect(getValidMoves(state, `rampa-${x}`)).toContainEqual({ x, y: 2 });
+    }
+    const gap = { ...base, board: [pieza('grieta', 'sabueso-brasa', 'player', { x: 3, y: 1 })] };
+    expect(getValidMoves(gap, 'grieta')).not.toContainEqual({ x: 3, y: 2 });
+  });
+
+  it('conserva el cruce volador y el tiro a distancia sobre el hueco', () => {
+    const base = { ...gate(), turn: 3 };
+    const flyer = { ...base, board: [pieza('ave', 'fenix-pavesa', 'player', { x: 3, y: 1 })] };
+    expect(getValidMoves(flyer, 'ave')).toContainEqual({ x: 3, y: 3 });
+    const shot = { ...base, board: [
+      pieza('tirador', 'elemental-tormenta', 'player', { x: 3, y: 3 }),
+      pieza('blanco', 'centinela-cristal', 'ai', { x: 5, y: 3 }),
+    ] };
+    expect(getValidAttacks(shot, 'tirador').pieceIds).toContain('blanco');
+  });
+});
+
+describe('desguace goblin ilustrado', () => {
+  const stage = () => createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 4242, { boardLayout: 'goblin-illustrated' });
+
+  it('despliega varias cartas en ambas plataformas y deja libre la escalera', () => {
+    const state = stage();
+    expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
+    expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
+    expect(state.terrain.every((tile) => tile.kind === 'water')).toBe(true);
+    expect([2, 3, 4, 5].every((y) => !state.terrain.some((tile) => tile.position.x === 7 && tile.position.y === y))).toBe(true);
+    expect(goblinRouteConnected({ x: 5, y: 1 }, { x: 6, y: 1 })).toBe(true);
+    expect(goblinRouteConnected({ x: 5, y: 6 }, { x: 6, y: 6 })).toBe(true);
+    expect(goblinRouteConnected({ x: 5, y: 3 }, { x: 6, y: 3 })).toBe(false);
+  });
+
+  it('permite bajar al puente por la escalera y evita el salto sobre el abismo', () => {
+    const base = { ...stage(), turn: 3 };
+    const stairs = { ...base, board: [pieza('stairs', 'sabueso-brasa', 'player', { x: 5, y: 1 })] };
+    const gap = { ...base, board: [pieza('gap', 'sabueso-brasa', 'player', { x: 5, y: 3 })] };
+    expect(getValidMoves(stairs, 'stairs')).toContainEqual({ x: 6, y: 1 });
+    expect(getValidMoves(gap, 'gap')).not.toContainEqual({ x: 6, y: 3 });
+  });
+
+  it('no permite golpear cuerpo a cuerpo a través del hueco', () => {
+    const state = { ...stage(), turn: 3, board: [
+      pieza('atacante', 'sabueso-brasa', 'player', { x: 5, y: 3 }),
+      pieza('defensor', 'centinela-cristal', 'ai', { x: 6, y: 3 }),
+    ] };
+    expect(getValidAttacks(state, 'atacante').pieceIds).not.toContain('defensor');
   });
 });
 

@@ -19,6 +19,9 @@ import {
 import { castImpact, type CastImpact } from '../battle/castImpact'
 import { resolveAdventureAction } from './adventure'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
+import { usePreferences } from './preferences'
+import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
+import { generateTerrain } from '../game/terrain'
 
 /**
  * Entrada compacta del registro de partida (para el botón "Descargar
@@ -354,6 +357,17 @@ const drainAnimations = (state: MatchState): { match: MatchState; events: readon
  */
 const MATCH_PERSIST_VERSION = 2
 
+/** La prueba ilustrada queda archivada; las partidas guardadas vuelven a la mesa 3D. */
+const restoreThreeDimensionalBoard = (match: MatchState): MatchState => {
+  if (match.boardLayout !== 'goblin-illustrated') return match
+  const occupied = new Set(match.board.map(({ position }) => `${position.x},${position.y}`))
+  return {
+    ...match,
+    boardLayout: 'standard',
+    terrain: generateTerrain(match.seed).filter(({ position }) => !occupied.has(`${position.x},${position.y}`)),
+  }
+}
+
 export const useMatchStore = create<MatchStore>()(
   persist(
     (set, get) => ({
@@ -380,8 +394,12 @@ export const useMatchStore = create<MatchStore>()(
       : undefined
     const aiDeck = chosen ?? opponents[opponentIndex] ?? opponents[0]
     if (!playerDeck || !aiDeck) throw new Error('Faltan mazos iniciales para crear la partida.')
-    const match = createMatch(playerDeck, aiDeck, matchSeed, setup)
-    const cleaned = clearAnimationQueue(match)
+    const chosenScenario = resolveScenario(usePreferences.getState().scenario, playerDeck.faction)
+    const match = createMatch(playerDeck, aiDeck, matchSeed, {
+      ...setup,
+      boardLayout: setup?.boardLayout ?? boardLayoutForScenario(chosenScenario),
+    })
+    const cleaned = clearAnimationQueue(restoreThreeDimensionalBoard(match))
     set({
       ...initialState,
       match: cleaned,
@@ -397,7 +415,7 @@ export const useMatchStore = create<MatchStore>()(
     })
   },
   startFromMatch: (match, mode = 'skirmish') => {
-    const cleaned = clearAnimationQueue(match)
+    const cleaned = clearAnimationQueue(restoreThreeDimensionalBoard(match))
     set({
       ...initialState,
       match: cleaned,
@@ -506,6 +524,10 @@ export const useMatchStore = create<MatchStore>()(
       name: 'cronicas-nexo-match',
       storage: unchangedStorage(),
       version: MATCH_PERSIST_VERSION,
+      merge: (persisted, current) => {
+        const saved = persisted as Partial<MatchStore> | undefined
+        return { ...current, ...saved, match: saved?.match ? restoreThreeDimensionalBoard(saved.match) : current.match }
+      },
       // Solo el estado necesario para retomar la partida: nunca la cola de
       // animaciones ni la selección en curso, que no tienen sentido tras recargar.
       partialize: (state) => ({

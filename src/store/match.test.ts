@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { createMatch, STARTER_DECKS } from '../game'
 import type { BoardPiece, MatchState } from '../game'
 import { useMatchStore } from './match'
+import { usePreferences } from './preferences'
 
 const aiPiece = (instanceId: string, cardId: string, x: number, y: number): BoardPiece => ({
   instanceId,
@@ -44,6 +45,36 @@ describe('store de partida: descripciones del historial', () => {
   it('startMatch anota el saludo inicial', () => {
     useMatchStore.getState().startMatch(STARTER_DECKS[0]!.id, 0)
     expect(useMatchStore.getState().history).toEqual(['La escaramuza comienza. Robas diez cartas.'])
+  })
+
+  it('Corsarios usa el puerto jugable en automático y al elegirlo a mano', () => {
+    const original = usePreferences.getState().scenario
+    const corsarios = STARTER_DECKS.find((deck) => deck.faction === 'corsarios')!
+    try {
+      usePreferences.getState().setScenario('auto')
+      useMatchStore.getState().startMatch(corsarios.id, 42)
+      expect(useMatchStore.getState().match?.boardLayout).toBe('corsair-harbor')
+      usePreferences.getState().setScenario('puerto-corsarios')
+      useMatchStore.getState().startMatch(STARTER_DECKS[0]!.id, 42)
+      expect(useMatchStore.getState().match?.boardLayout).toBe('corsair-harbor')
+    } finally {
+      usePreferences.getState().setScenario(original)
+    }
+  })
+
+  it('Enanos usa la Puerta Profunda en automático y al elegirla a mano', () => {
+    const original = usePreferences.getState().scenario
+    const enanos = STARTER_DECKS.find((deck) => deck.faction === 'enanos')!
+    try {
+      usePreferences.getState().setScenario('auto')
+      useMatchStore.getState().startMatch(enanos.id, 42)
+      expect(useMatchStore.getState().match?.boardLayout).toBe('dwarven-gate')
+      usePreferences.getState().setScenario('puerta-profunda')
+      useMatchStore.getState().startMatch(STARTER_DECKS[0]!.id, 42)
+      expect(useMatchStore.getState().match?.boardLayout).toBe('dwarven-gate')
+    } finally {
+      usePreferences.getState().setScenario(original)
+    }
   })
 
   it('startMatch nunca elige la propia facción como rival, y varía entre semillas', () => {

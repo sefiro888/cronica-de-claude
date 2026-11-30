@@ -2,6 +2,8 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { STARTER_DECKS } from '../game/decks'
 import { deriveSeed } from '../game/random'
+import { usePreferences } from './preferences'
+import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import type { FactionId, MatchState, PlayerId } from '../game/types'
 import {
   ATLAS_ROUTE,
@@ -130,6 +132,7 @@ export const useAdventure = create<AdventureState>()(
           run.id * 101 + run.round * 7 + run.chapter * 31 + run.attempt * 503,
         )
         const match = createAdventureMatch({
+          boardLayout: run.kind !== 'route' ? boardLayoutForScenario(resolveScenario(usePreferences.getState().scenario, run.faction)) : 'standard',
           playerDeckId: run.playerDeckId,
           opponentDeckId: run.opponentDeckId,
           seed,

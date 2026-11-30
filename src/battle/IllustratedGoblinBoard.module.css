@@ -1,0 +1,21 @@
+.viewport { position: absolute; inset: 0; overflow: hidden; background: #061318; display: grid; place-items: center; }
+.map { width: 100%; height: 100%; display: block; }
+.cell, .stair { cursor: pointer; transition: stroke-opacity .15s, fill .15s; }
+.cell:hover, .stair:hover { stroke: #fff0b7; stroke-opacity: .9; stroke-width: 2.5; fill: #b9ead21f; }
+.cell[data-valid]:hover { fill: #ffe28c70; }
+.piece, .nexus { cursor: pointer; }
+.piece image { pointer-events: none; }
+.stats { fill: #fff0ce; font: 800 12px Georgia, serif; paint-order: stroke; stroke: #000; stroke-width: 2px; pointer-events: none; }
+.cardName { fill: #ffe8b2; font: 800 9px Georgia, serif; paint-order: stroke; stroke: #000; stroke-width: 1px; pointer-events: none; }
+.nexusLife { fill: #fff4c9; font: 900 15px Georgia, serif; pointer-events: none; }
+.rubble { fill: #f2d5a0; font: 900 21px Georgia, serif; }
+.damage { fill: #ffe6c1; font: 900 27px Georgia, serif; paint-order: stroke; stroke: #4a1511; stroke-width: 4px; }
+.ready { filter: drop-shadow(0 0 5px #ffdc67); }
+.eventTrail { stroke-dasharray: 12 8; animation: goblinTrail .55s linear infinite; filter: drop-shadow(0 0 5px #ff9b45); }
+.eventPulse { animation: goblinPulse .8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.cameraControls { position: absolute; top: 16px; right: 16px; display: flex; gap: 5px; z-index: 4; }
+.cameraControls button { width: 36px; height: 36px; border: 1px solid #c5a675a8; border-radius: 5px; background: #0b1419db; color: #f8e1a7; font: 800 22px Georgia, serif; cursor: pointer; box-shadow: 0 3px 12px #0009; }
+.cameraControls button:hover { background: #2c251c; border-color: #ffe0a0; }
+@keyframes goblinTrail { to { stroke-dashoffset: -20; } }
+@keyframes goblinPulse { 0% { opacity: .95; transform: scale(.65); } 100% { opacity: 0; transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .eventPulse, .eventTrail { animation: none; } }

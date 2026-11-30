@@ -29,9 +29,9 @@ const HOME: Readonly<Record<FactionId, Exclude<ScenarioId, 'auto'>>> = {
   forja: 'foundry',
   goblins: 'desguace-goblin',
   tercios: 'baluarte-tercios',
-  corsarios: 'shore',
+  corsarios: 'puerto-corsarios',
   hongos: 'grove',
-  enanos: 'foundry',
+  enanos: 'puerta-profunda',
   centauros: 'bestiary-ravine',
   minotauros: 'acropolis-olimpo',
   orcos: 'caldera',
@@ -54,3 +54,6 @@ export const resolveScenario = (
 /** Un mapa elegido a mano lleva el suelo de su propia facción. */
 export const factionForScenario = (scenario: ScenarioId): FactionId | undefined =>
   FACTION_IDS.find((faction) => HOME[faction] === scenario)
+
+export const boardLayoutForScenario = (scenario: ScenarioId): 'standard' | 'corsair-harbor' | 'dwarven-gate' =>
+  scenario === 'puerto-corsarios' ? 'corsair-harbor' : scenario === 'puerta-profunda' ? 'dwarven-gate' : 'standard'
