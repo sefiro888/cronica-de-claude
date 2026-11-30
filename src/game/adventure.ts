@@ -222,7 +222,7 @@ export const ATLAS_ROUTE = {
 export type AtlasRouteNode = keyof typeof ATLAS_ROUTE
 
 export interface AdventureBattleSpec {
-  readonly boardLayout?: 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads' | 'goblin-illustrated'
+  readonly boardLayout?: MatchState['boardLayout']
   readonly playerDeckId: string
   readonly opponentDeckId: string
   readonly seed: number

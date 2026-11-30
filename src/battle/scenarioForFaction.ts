@@ -1,4 +1,4 @@
-import { FACTION_IDS, type FactionId } from '../game'
+import { FACTION_IDS, type BoardLayoutId, type FactionId } from '../game'
 import type { ScenarioId } from '../store/preferences'
 
 /**
@@ -32,9 +32,9 @@ const HOME: Readonly<Record<FactionId, Exclude<ScenarioId, 'auto'>>> = {
   corsarios: 'puerto-corsarios',
   hongos: 'caverna-micelio',
   enanos: 'puerta-profunda',
-  centauros: 'bestiary-ravine',
-  minotauros: 'acropolis-olimpo',
-  orcos: 'caldera',
+  centauros: 'llanura-centauros',
+  minotauros: 'laberinto-minotauros',
+  orcos: 'bastion-orcos',
   kalevala: 'lago-kalevala',
   colosos: 'valle-colosos',
 }
@@ -55,5 +55,12 @@ export const resolveScenario = (
 export const factionForScenario = (scenario: ScenarioId): FactionId | undefined =>
   FACTION_IDS.find((faction) => HOME[faction] === scenario)
 
-export const boardLayoutForScenario = (scenario: ScenarioId): 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads' =>
-  scenario === 'puerto-corsarios' ? 'corsair-harbor' : scenario === 'puerta-profunda' ? 'dwarven-gate' : scenario === 'caverna-micelio' ? 'mycelium-crossroads' : 'standard'
+export const boardLayoutForScenario = (scenario: ScenarioId): BoardLayoutId =>
+  scenario === 'puerto-corsarios' ? 'corsair-harbor'
+    : scenario === 'puerta-profunda' ? 'dwarven-gate'
+    : scenario === 'caverna-micelio' ? 'mycelium-crossroads'
+    : scenario === 'llanura-centauros' ? 'centaur-steppe'
+    : scenario === 'laberinto-minotauros' ? 'minotaur-maze'
+    : scenario === 'bastion-orcos' ? 'orc-bastion'
+    : scenario === 'valle-colosos' ? 'colossus-valley'
+    : 'standard'

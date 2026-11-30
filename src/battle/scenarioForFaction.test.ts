@@ -15,11 +15,14 @@ describe('escenario según la facción', () => {
 
   it('«auto» le da a cada facción un escenario, y a Furia y Duna el suyo', () => {
     const maps = FACTION_IDS.map((faction) => resolveScenario('auto', faction))
-    expect(new Set(maps).size).toBe(FACTION_IDS.length - 3) // Hongos ya no comparte el bosque con Naturaleza.
+    expect(new Set(maps).size).toBe(FACTION_IDS.length)
     expect(resolveScenario('auto', 'corsarios')).toBe('puerto-corsarios')
     expect(resolveScenario('auto', 'enanos')).toBe('puerta-profunda')
     expect(resolveScenario('auto', 'hongos')).toBe('caverna-micelio')
-    expect(resolveScenario('auto', 'orcos')).toBe('caldera')
+    expect(resolveScenario('auto', 'orcos')).toBe('bastion-orcos')
+    expect(resolveScenario('auto', 'centauros')).toBe('llanura-centauros')
+    expect(resolveScenario('auto', 'minotauros')).toBe('laberinto-minotauros')
+    expect(resolveScenario('auto', 'colosos')).toBe('valle-colosos')
     expect(resolveScenario('auto', 'fury')).toBe('caldera')
     expect(resolveScenario('auto', 'duna')).toBe('duna')
   })
@@ -34,6 +37,10 @@ describe('escenario según la facción', () => {
     expect(boardLayoutForScenario(resolveScenario('auto', 'corsarios'))).toBe('corsair-harbor')
     expect(boardLayoutForScenario(resolveScenario('auto', 'enanos'))).toBe('dwarven-gate')
     expect(boardLayoutForScenario(resolveScenario('auto', 'hongos'))).toBe('mycelium-crossroads')
+    expect(boardLayoutForScenario(resolveScenario('auto', 'centauros'))).toBe('centaur-steppe')
+    expect(boardLayoutForScenario(resolveScenario('auto', 'minotauros'))).toBe('minotaur-maze')
+    expect(boardLayoutForScenario(resolveScenario('auto', 'orcos'))).toBe('orc-bastion')
+    expect(boardLayoutForScenario(resolveScenario('auto', 'colosos'))).toBe('colossus-valley')
   })
 
   it('Sol y Bestiario tienen casa propia sin desplazar a Furia ni Fimbul', () => {

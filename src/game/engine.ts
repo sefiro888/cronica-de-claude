@@ -16,7 +16,7 @@ import { createGate, extraGateSource, hasGateSpace } from './gates';
 import { grantPetardazoAll, sparkEffects, startSpark, type SparkFace } from './goblins';
 import { continuousHealthBonus, dischargeLine, formationActive, formationAttackBonus, hasDischarge, hasFormation } from './tercios';
 import { payMana, planManaPayment, restoreMana } from './mana';
-import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, terrainAt } from './terrain';
+import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
 import { ELEMENTS } from './types';
 import type { ManaCost } from './types';
 import { deriveSeed, nextRandom, shuffleSeeded } from './random';
@@ -133,7 +133,7 @@ const createPlayer = (
 /** Creates a deterministic match. Same decks + seed always produce the same opening hands. */
 /** Ajustes opcionales de partida: hoy solo los usa la Torre del Nexo. */
 export interface MatchSetup {
-  readonly boardLayout?: 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads' | 'goblin-illustrated';
+  readonly boardLayout?: MatchState['boardLayout'];
   /**
    * Vida con la que empieza cada Nexo, en vez de la del comandante. La Torre
    * encadena combates conservando la Vida que te queda, así que el segundo
@@ -184,6 +184,7 @@ export const createMatch = (
     terrain: setup.boardLayout === 'corsair-harbor' ? generateCorsairTerrain()
       : setup.boardLayout === 'dwarven-gate' ? generateDwarvenTerrain()
       : setup.boardLayout === 'mycelium-crossroads' ? generateMyceliumTerrain()
+      : setup.boardLayout && setup.boardLayout in NEW_FACTION_ROUTE_ROWS ? generateNewFactionTerrain(setup.boardLayout as keyof typeof NEW_FACTION_ROUTE_ROWS)
       : setup.boardLayout === 'goblin-illustrated' ? generateGoblinIllustratedTerrain() : generateTerrain(seed),
     animations: [],
     contributions: {},

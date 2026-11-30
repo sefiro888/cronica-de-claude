@@ -3,7 +3,7 @@ import { BOARD_SIZE } from './board';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, getValidAttacks, getValidDeploymentPositions, getValidMoves } from './engine';
-import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, MYCELIUM_CROSSROADS_ROWS, dwarvenCellElevation, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, isMyceliumChasm, mirrorPosition, terrainAt } from './terrain';
+import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, MYCELIUM_CROSSROADS_ROWS, NEW_FACTION_ROUTE_ROWS, dwarvenCellElevation, generateNewFactionTerrain, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, isMyceliumChasm, mirrorPosition, terrainAt } from './terrain';
 import type { BoardPiece, MatchState, PlayerId, Position, TerrainTile } from './types';
 
 const pieza = (instanceId: string, cardId: string, owner: PlayerId, position: Position): BoardPiece => {
@@ -23,6 +23,38 @@ const conTerreno = (terrain: readonly TerrainTile[], board: readonly BoardPiece[
   activePlayer: 'player',
   terrain,
   board,
+});
+
+describe('rutas de las cuatro facciones nuevas', () => {
+  for (const [layout, rows] of Object.entries(NEW_FACTION_ROUTE_ROWS) as [keyof typeof NEW_FACTION_ROUTE_ROWS, readonly string[]][]) {
+    it(`${layout} conserva salidas simétricas y todos sus caminos conectados`, () => {
+      expect(rows[0]).toBe('.######.');
+      expect(rows[7]).toBe('.######.');
+      expect(rows.some((row) => row.slice(1, 7).includes('.'))).toBe(true);
+      const terrain = generateNewFactionTerrain(layout);
+      for (const tile of terrain) {
+        expect(terrain.some((other) => other.position.x === 7 - tile.position.x && other.position.y === 7 - tile.position.y)).toBe(true);
+      }
+      const open = new Set(rows.flatMap((row, y) => [...row].flatMap((cell, x) => cell === '#' ? [`${x},${y}`] : [])));
+      const seen = new Set<string>();
+      const queue = ['3,0'];
+      while (queue.length) {
+        const cell = queue.shift()!;
+        if (seen.has(cell)) continue;
+        seen.add(cell);
+        const [x = 0, y = 0] = cell.split(',').map(Number);
+        for (const [dx = 0, dy = 0] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const next = `${x + dx},${y + dy}`;
+          if (open.has(next) && !seen.has(next)) queue.push(next);
+        }
+      }
+      expect(seen.size).toBe(open.size);
+      const match = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42, { boardLayout: layout });
+      expect(match.terrain).toEqual(terrain);
+      const deployments = getValidDeploymentPositions({ ...match, phase: 'main' }, 'player');
+      expect(deployments).toHaveLength(6);
+    });
+  }
 });
 
 describe('reparto del terreno', () => {

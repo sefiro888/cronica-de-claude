@@ -9,7 +9,7 @@ import { AdditiveBlending, BoxGeometry, DoubleSide, MathUtils, PerspectiveCamera
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
 import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID } from '../game'
-import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid, isMyceliumChasm } from '../game/terrain'
+import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid, isMyceliumChasm, isNewFactionVoid, NEW_FACTION_ROUTE_ROWS } from '../game/terrain'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
 import { runoAttackBonus } from '../game/kalevala'
 import { hordeContinuousAttackBonus } from '../game/horda'
@@ -109,6 +109,9 @@ const DwarvenGate = lazy(() =>
 )
 const MyceliumCrossroads = lazy(() =>
   import('./scenarios/MyceliumCrossroads').then((m) => ({ default: m.MyceliumCrossroads })),
+)
+const NewFactionRoutes = lazy(() =>
+  import('./scenarios/NewFactionRoutes').then((m) => ({ default: m.NewFactionRoutes })),
 )
 const VerdantGrove = lazy(() =>
   import('./scenarios/VerdantGrove').then((m) => ({ default: m.VerdantGrove })),
@@ -371,6 +374,9 @@ const TERRAIN_STYLE: Readonly<Record<Exclude<ScenarioId, 'auto'>, BoardTileStyle
   'puerto-corsarios': 'tide',
   'puerta-profunda': 'stone',
   'caverna-micelio': 'moss',
+  'llanura-centauros': 'forest',
+  'laberinto-minotauros': 'stone',
+  'bastion-orcos': 'basalt',
   foundry: 'forge',
   'jade-court': 'glaze',
   'wheel-ghat': 'sandstone',
@@ -440,6 +446,9 @@ const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   corsarios: 'suelo-corsarios-v1.webp',
   enanos: 'suelo-enanos-v1.webp',
   hongos: 'suelo-hongos-v1.webp',
+  centauros: 'suelo-centauros-v1.webp',
+  minotauros: 'suelo-minotauros-v1.webp',
+  orcos: 'suelo-orcos-v1.webp',
   bestiario: 'suelo-bestiario-v1.webp',
   duna: 'suelo-duna-v1.webp',
   fimbul: 'suelo-fimbul-v1.webp',
@@ -463,6 +472,7 @@ const DARK_FACTION_FLOORS = new Set([
   FACTION_FLOORS.forja, FACTION_FLOORS.goblins, FACTION_FLOORS.marea,
   FACTION_FLOORS.plaga, FACTION_FLOORS.shadow, FACTION_FLOORS.corsarios,
   FACTION_FLOORS.enanos, FACTION_FLOORS.hongos,
+  FACTION_FLOORS.orcos, FACTION_FLOORS.minotauros,
 ])
 
 const factionTileMaps = new WeakMap<Texture, readonly Texture[]>()
@@ -1977,10 +1987,12 @@ function Scene(props: Board3DProps) {
           <DwarvenGate quality={props.quality} reducedMotion={props.reducedMotion} />
         ) : props.scenario === 'caverna-micelio' ? (
           <MyceliumCrossroads quality={props.quality} reducedMotion={props.reducedMotion} />
+        ) : props.scenario === 'llanura-centauros' || props.scenario === 'laberinto-minotauros' || props.scenario === 'bastion-orcos' || props.scenario === 'valle-colosos' ? (
+          <NewFactionRoutes layout={props.scenario === 'llanura-centauros' ? 'centaur-steppe' : props.scenario === 'laberinto-minotauros' ? 'minotaur-maze' : props.scenario === 'bastion-orcos' ? 'orc-bastion' : 'colossus-valley'} quality={props.quality} reducedMotion={props.reducedMotion} />
         ) : props.scenario === 'solar-court' ? (
           <SolarCourt quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
-        ) : props.scenario === 'bestiary-ravine' || props.scenario === 'valle-colosos' ? (
-          <BestiaryRavine quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} colosos={props.scenario === 'valle-colosos'} />
+        ) : props.scenario === 'bestiary-ravine' ? (
+          <BestiaryRavine quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         ) : props.scenario === 'grove' ? (
           <VerdantGrove quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         ) : (
@@ -2000,6 +2012,10 @@ function Scene(props: Board3DProps) {
         if ((props.state.boardLayout === 'corsair-harbor' || props.photoMode && props.scenario === 'puerto-corsarios') && isCorsairWater(position)) return null
         if ((props.state.boardLayout === 'dwarven-gate' || props.photoMode && props.scenario === 'puerta-profunda') && isDwarvenVoid(position)) return null
         if ((props.state.boardLayout === 'mycelium-crossroads' || props.photoMode && props.scenario === 'caverna-micelio') && isMyceliumChasm(position)) return null
+        const routeLayout = props.state.boardLayout && props.state.boardLayout in NEW_FACTION_ROUTE_ROWS
+          ? props.state.boardLayout as keyof typeof NEW_FACTION_ROUTE_ROWS
+          : props.photoMode ? ({ 'llanura-centauros': 'centaur-steppe', 'laberinto-minotauros': 'minotaur-maze', 'bastion-orcos': 'orc-bastion', 'valle-colosos': 'colossus-valley' } as Partial<Record<ScenarioId, keyof typeof NEW_FACTION_ROUTE_ROWS>>)[props.scenario] : undefined
+        if (routeLayout && isNewFactionVoid(routeLayout, position)) return null
         return (
           <BoardCell
             key={key}

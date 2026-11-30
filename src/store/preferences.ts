@@ -10,6 +10,7 @@ export type GraphicsQuality = 'low' | 'medium' | 'high'
  */
 export type ScenarioId = 'auto' | 'aether-citadel' | 'sanctuary' | 'caldera' | 'duna' | 'fimbul' | 'grove' | 'shore' | 'puerto-corsarios' | 'puerta-profunda' | 'caverna-micelio' | 'foundry' | 'jade-court' | 'wheel-ghat' | 'solar-court' | 'bestiary-ravine'
   | 'bastion-alba' | 'acropolis-olimpo' | 'baluarte-tercios' | 'umbral-vacio' | 'cripta-plaga' | 'desguace-goblin' | 'lago-kalevala' | 'valle-colosos'
+  | 'llanura-centauros' | 'laberinto-minotauros' | 'bastion-orcos'
 export type AiDifficulty = 'easy' | 'normal' | 'hard'
 
 export interface PreferencesState {

@@ -1,5 +1,11 @@
 # Estado del proyecto y por dónde seguir
 
+## Cuatro rutas 3D nuevas (30 de noviembre de 2026)
+
+Centauros, Minotauros y Orcos ya tienen escenario automático propio: **Sendas de la Gran Llanura**, **Laberinto de los Reyes** y **Bastión del Colmillo**. Colosos conserva **Valle del Ámbar**, ahora con una planta jugable propia. Los cuatro usan una cuadrícula 8 × 8 con seis salidas por bando, huecos reales y caminos conectados y simétricos. La estepa favorece rodeos, el laberinto escalona los corredores, el bastión abre brechas y el valle divide el avance alrededor de un sumidero fósil. La cámara conserva giro y zoom 3D. Cada escena tiene luz, panorama, suelo y detalles de borde acordes con su facción; se han conservado las ilustraciones conceptuales anteriores.
+
+La forma de cada campo viaja en `boardLayout`, con terreno bloqueado para unidades terrestres y visible tanto para el motor como para la IA, guardados y partidas compartidas. Pasaron la prueba de conectividad, simetría y despliegue, 1040 pruebas unitarias, compilación, lint y diez comprobaciones de navegador que incluyen entrada a batalla y giro a **1920 × 1080** y **1366 × 768**. La valoración del propietario en partidas largas, y los ajustes finos de composición y ritmo de cada mapa, siguen pendientes.
+
 ## Cruces del Micelio jugable (30 de noviembre de 2026)
 
 Hongos ya tiene un escenario 3D propio en local, seleccionable automáticamente con su mazo o manualmente: **Cruces del Micelio**. Conserva `OrbitControls` y el tamaño 8 × 8. Dos grietas longitudinales abren tres corredores de dos casillas; los cruces escalonados de las filas centrales permiten cambiar de ruta. El soporte visible repite las casillas válidas: los huecos son reales al girar la cámara, no están dibujados sobre una imagen. Las unidades terrestres no pisan el vacío; las voladoras y los ataques a distancia conservan las reglas de cruce de Corsarios y Enanos. Su panorama de caverna reutiliza arte conceptual propio de Hongos y el nuevo suelo de piedra con micelio se guardó como WebP.

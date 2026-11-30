@@ -155,6 +155,35 @@ export const generateMyceliumTerrain = (): readonly TerrainTile[] =>
   MYCELIUM_CROSSROADS_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
     cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
 
+/** Cuatro campos de rutas simétricas. Los huecos son terreno infranqueable,
+ * pero los carriles siempre conservan varios accesos paralelos. */
+export const NEW_FACTION_ROUTE_ROWS = {
+  'centaur-steppe': [
+    '.######.', '########', '##..####', '###.####',
+    '####.###', '####..##', '########', '.######.',
+  ],
+  'minotaur-maze': [
+    '.######.', '########', '#.######', '##.#####',
+    '#####.##', '######.#', '########', '.######.',
+  ],
+  'orc-bastion': [
+    '.######.', '########', '##.#####', '##..####',
+    '####..##', '#####.##', '########', '.######.',
+  ],
+  'colossus-valley': [
+    '.######.', '########', '###.####', '##.##.##',
+    '##.##.##', '####.###', '########', '.######.',
+  ],
+} as const;
+
+export type NewFactionRoute = keyof typeof NEW_FACTION_ROUTE_ROWS;
+export const isNewFactionVoid = (layout: NewFactionRoute, position: Position): boolean =>
+  NEW_FACTION_ROUTE_ROWS[layout][position.y]?.[position.x] === '.';
+
+export const generateNewFactionTerrain = (layout: NewFactionRoute): readonly TerrainTile[] =>
+  NEW_FACTION_ROUTE_ROWS[layout].flatMap((row, y) => [...row].flatMap((cell, x) =>
+    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+
 /** La ilustración goblin: cubierta de seis casillas, puente lateral y
  * plataforma del engranaje. Los puntos vacíos son el abismo de la cueva. */
 export const GOBLIN_ILLUSTRATED_ROWS = [

@@ -592,9 +592,12 @@ export interface AnimationEvent {
   readonly durationMs: number;
 }
 
+export type BoardLayoutId = 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads'
+  | 'centaur-steppe' | 'minotaur-maze' | 'orc-bastion' | 'colossus-valley' | 'goblin-illustrated';
+
 export interface MatchState {
   /** Forma del campo: se conserva en guardados y en la partida compartida. */
-  readonly boardLayout?: 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads' | 'goblin-illustrated';
+  readonly boardLayout?: BoardLayoutId;
   /** Aportación acumulada de cada ejemplar de carta. Viaja con el estado en partidas online. */
   readonly contributions?: Readonly<Record<string, CardContribution>>;
   /** Presagio compartido; el dueño determina qué Nidos eclosionan al caer. */

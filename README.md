@@ -51,7 +51,7 @@ NEX-03 a NEX-15. Las seis facciones originales tienen dos comandantes; las otras
 trece, uno. Los recuentos, esquemas y recursos de arte se comprueban en
 [`src/game/data.test.ts`](src/game/data.test.ts).
 
-Este inventario corresponde a aquella fecha. El estado actual incluye **26 facciones jugables**; los mapas de varias facciones comparten escenario. Los recuentos vigentes se verifican en las pruebas de datos y el trabajo reciente se describe al principio de [Estado y siguiente](docs/ESTADO-Y-SIGUIENTE.md).
+Este inventario corresponde a aquella fecha. El estado actual incluye **26 facciones jugables y 26 escenarios propios**. Corsarios, Enanos, Hongos, Centauros, Minotauros, Orcos y Colosos tienen rutas 3D alternativas con giro de cámara. Los recuentos vigentes se verifican en las pruebas de datos y el trabajo reciente se describe al principio de [Estado y siguiente](docs/ESTADO-Y-SIGUIENTE.md).
 
 La última entrega de juego subida a `main` antes de esta revisión documental es
 [`5dd7e15`](https://github.com/sefiro888/magicfable/commit/5dd7e15): incluye
