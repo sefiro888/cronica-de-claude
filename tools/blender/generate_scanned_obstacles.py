@@ -1,0 +1,163 @@
+"""Assemble real 3D scans into small breakable board obstacles.
+
+Source meshes are local copies of CC0 Poly Haven models listed in
+docs/OBSTACULOS-3D.md. Exported GLBs are small and orbitable; every component
+is an independent mesh so ObstacleRupture can scatter them on impact.
+"""
+from pathlib import Path
+import math
+import sys
+
+import bpy
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / 'assets-source' / 'polyhaven'
+OUT = ROOT / 'public' / 'assets' / 'obstacles'
+PREVIEWS = ROOT / 'artifacts' / 'blender'
+OUT.mkdir(parents=True, exist_ok=True)
+PREVIEWS.mkdir(parents=True, exist_ok=True)
+MESH_CACHE = {}
+
+
+def clear():
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.object.delete(use_global=False)
+
+
+def import_part(asset, index, name, center, size, yaw=0, tilt=0):
+    """Import a mesh from a CC0 glTF and move its lowest point onto the tile."""
+    if asset not in MESH_CACHE:
+        path = SOURCE / asset / f'{asset}.gltf'
+        previous = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(path))
+        imported = [obj for obj in bpy.data.objects if obj not in previous and obj.type == 'MESH']
+        imported.sort(key=lambda item: item.name)
+        MESH_CACHE[asset] = []
+        for obj in imported:
+            mesh = obj.data.copy()
+            mesh.transform(obj.matrix_world)
+            if asset == 'rock_07':
+                for mat in mesh.materials:
+                    if mat and mat.use_nodes:
+                        shader = mat.node_tree.nodes.get('Principled BSDF')
+                        if shader:
+                            for socket, value in (('Roughness', .92), ('Metallic', 0.0)):
+                                for link in tuple(mat.node_tree.links):
+                                    if link.to_socket == shader.inputs[socket]:
+                                        mat.node_tree.links.remove(link)
+                                shader.inputs[socket].default_value = value
+            MESH_CACHE[asset].append(mesh)
+            bpy.data.objects.remove(obj, do_unlink=True)
+    if index >= len(MESH_CACHE[asset]):
+        raise ValueError(f'{asset}: expected mesh {index}, found {len(MESH_CACHE[asset])}')
+    chosen = bpy.data.objects.new(name, MESH_CACHE[asset][index].copy())
+    bpy.context.collection.objects.link(chosen)
+    chosen.dimensions = size
+    bpy.context.view_layer.objects.active = chosen
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    chosen.data.calc_loop_triangles()
+    current_tris = len(chosen.data.loop_triangles)
+    budget = 12000 if max(size) > .5 else 3500
+    if current_tris > budget:
+        bpy.ops.object.select_all(action='DESELECT')
+        chosen.select_set(True)
+        modifier = chosen.modifiers.new('game distance LOD', 'DECIMATE')
+        modifier.ratio = budget / current_tris
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+    chosen.rotation_euler = (tilt, 0, yaw)
+    bpy.context.view_layer.update()
+    corners = [chosen.matrix_world @ Vector(v) for v in chosen.bound_box]
+    bottom = min(point.z for point in corners)
+    mid_x = (min(point.x for point in corners) + max(point.x for point in corners)) / 2
+    mid_y = (min(point.y for point in corners) + max(point.y for point in corners)) / 2
+    chosen.location += Vector((center[0] - mid_x, center[1] - mid_y, center[2] - bottom))
+    return chosen
+
+
+def buried_vein(name, location, scale, color):
+    mat = bpy.data.materials.new(name)
+    mat.diffuse_color = (*color,1)
+    mat.use_nodes = True
+    shader = mat.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['Base Color'].default_value = (*color,1)
+    shader.inputs['Roughness'].default_value = .31
+    shader.inputs['Emission Color'].default_value = (*color,1)
+    shader.inputs['Emission Strength'].default_value = .38
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1, location=location)
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = scale
+    obj.data.materials.append(mat)
+    return obj
+
+
+def build(kind):
+    if kind == 'stone':
+        import_part('rock_moss_set_01',2,'eroded citadel stone',(0,.04,.015),(.64,.57,.65),-.22)
+        import_part('rock_moss_set_01',4,'fallen face',(-.28,-.20,.02),(.32,.25,.23),.67,.20)
+    elif kind == 'basalt':
+        import_part('rock_07',0,'heat fractured volcanic rock',(0,.05,.02),(.68,.59,.70),.12)
+        import_part('rock_07',0,'fractured volcanic side',(.27,-.19,.02),(.30,.27,.25),-.49)
+    elif kind == 'moss':
+        for i, loc, size, yaw in [
+            (0,(-.20,.08,.02),(.45,.43,.54),.16),
+            (2,(.22,.08,.02),(.40,.40,.46),-.47),
+            (4,(0,-.27,.02),(.32,.24,.22),.7),
+        ]: import_part('rock_moss_set_01',i,f'moss covered megalith {i}',loc,size,yaw)
+    elif kind == 'sand':
+        import_part('namaqualand_rocks_01',1,'desert sandstone outcrop',(0,.07,.02),(.69,.59,.66),-.25)
+        import_part('namaqualand_rocks_01',2,'desert fallen fragment',(-.30,-.18,.02),(.27,.25,.23),.55)
+    elif kind == 'sandstone':
+        import_part('namaqualand_rocks_01',0,'temple foundation stone',(0,.07,.02),(.66,.56,.65),.27)
+        import_part('namaqualand_rocks_01',3,'temple broken shard',(.29,-.17,.02),(.27,.28,.27),-.55)
+    elif kind == 'tide':
+        import_part('wooden_barrels_01',0,'salt stained cargo barrel',(-.15,.07,.02),(.35,.35,.69),.20)
+        import_part('wooden_barrels_01',1,'overturned cargo barrel',(.24,.06,.02),(.34,.35,.48),-.24,1.5)
+        import_part('wooden_barrels_01',2,'broken driftwood',(.03,-.25,.02),(.47,.18,.09),.48)
+    elif kind == 'forest':
+        import_part('tree_stump_01',0,'ancient rooted stump',(0,0,.015),(.80,.75,.70),.12)
+    elif kind == 'colossos':
+        import_part('namaqualand_rocks_01',1,'amber valley monolith',(0,.05,.02),(.68,.61,.71),-.31)
+        import_part('namaqualand_rocks_01',1,'broken sediment at foot',(.28,-.21,.02),(.30,.24,.22),.58)
+        buried_vein('amber lodged in the fracture',(-.07,-.225,.35),(.045,.016,.17),(.83,.37,.075))
+    else:
+        raise ValueError(kind)
+
+
+def export(kind):
+    clear()
+    MESH_CACHE.clear()
+    build(kind)
+    tris = 0
+    for obj in bpy.context.scene.objects:
+        if obj.type == 'MESH':
+            obj.data.calc_loop_triangles()
+            tris += len(obj.data.loop_triangles)
+    print('TRIANGLES',kind,tris)
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.export_scene.gltf(filepath=str(OUT / f'{kind}-scan.glb'), export_format='GLB',
+                              use_selection=True, export_apply=True, export_lights=False,
+                              export_cameras=False)
+    print('EXPORTED',kind,(OUT / f'{kind}-scan.glb').stat().st_size)
+    # Capture a clean studio reference. These objects never ship in the GLB.
+    bpy.ops.object.select_all(action='DESELECT')
+    bpy.ops.object.light_add(type='AREA', location=(-2,-3,4))
+    bpy.context.object.data.energy = 550
+    bpy.context.object.data.size = 3
+    bpy.ops.object.camera_add(location=(1.65,-2.4,1.75))
+    camera = bpy.context.object
+    camera.rotation_euler = (Vector((0,0,.32))-camera.location).to_track_quat('-Z','Y').to_euler()
+    bpy.context.scene.camera = camera
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    scene.cycles.samples = 24
+    scene.render.resolution_x = 640
+    scene.render.resolution_y = 640
+    scene.render.resolution_percentage = 100
+    scene.render.filepath = str(PREVIEWS / f'{kind}-scan.png')
+    bpy.ops.render.render(write_still=True)
+
+
+for name in ('stone','basalt','moss','sand','sandstone','tide','forest','colossos'):
+    export(name)

@@ -25,3 +25,8 @@ balance-decks.txt
 # Capturas de revisión visual del tablero (RUN_SHOTS=1)
 e2e/__shots__/
 tools/__pycache__/
+
+# Fuentes CC0 descargables y renders de comprobación; los GLB finales sí se versionan.
+assets-source/polyhaven/
+artifacts/blender/*-scan.png
+artifacts/blender/*-preview.png

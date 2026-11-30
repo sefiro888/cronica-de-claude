@@ -4,6 +4,7 @@ import { STARTER_DECKS, createMatch, type MatchState } from '../src/game'
 import { fiberModuleUrl } from './helpers/cameraSnapshot'
 import { matchStoreUrl } from './helpers/matchStoreUrl'
 import type { RootState } from '@react-three/fiber'
+import type { Mesh } from 'three'
 import type { useMatchStore as MatchStore } from '../src/store/match'
 
 for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'aether-citadel']] as const) {
@@ -36,6 +37,19 @@ for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'a
     await page.getByRole('button', { name: /Saltar guía/i }).click({ timeout: 1500 }).catch(() => {})
     const module = await store
     const world = await fiber
+    await expect.poll(() => page.evaluate(async (url) => {
+      const { _roots } = await import(url) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState(): RootState } }> }
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="battle-board"] canvas')!
+      const obstacles = _roots.get(canvas)?.store.getState().scene.getObjectsByProperty('name', 'ruina-bloqueante') ?? []
+      return obstacles.some((obstacle) => {
+        let scanned = false
+        obstacle.traverse((object) => {
+          const mesh = object as Mesh
+          if (mesh.isMesh && mesh.geometry?.attributes.position?.count > 2000) scanned = true
+        })
+        return scanned
+      })
+    }, world), { timeout: 15_000 }).toBe(true)
     const model = () => page.evaluate(async (url) => {
       const { useMatchStore } = await import(url) as { useMatchStore: typeof MatchStore }
       const match = useMatchStore.getState().match!

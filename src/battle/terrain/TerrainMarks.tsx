@@ -1,5 +1,6 @@
-import { memo } from 'react'
-import { DoubleSide } from 'three'
+import { memo, Suspense, useMemo } from 'react'
+import { useGLTF } from '@react-three/drei'
+import { DoubleSide, Mesh } from 'three'
 
 import {
   barkTexture,
@@ -1079,6 +1080,27 @@ function ColossusFossilBarrier({ position }: { position: Position }) {
   </group>
 }
 
+const scannedStyles = new Set<BoardTileStyle>(['stone', 'basalt', 'moss', 'sand', 'sandstone', 'tide', 'forest'])
+
+/** Photo-scanned 3D pieces. Clone the hierarchy because the existing break
+ * animation moves each mesh independently; materials and geometry stay shared. */
+function ScannedObstacle({ kind, position }: { kind: string; position: Position }) {
+  const { scene } = useGLTF(`/assets/obstacles/${kind}-scan.glb`)
+  const model = useMemo(() => {
+    const copy = scene.clone(true)
+    copy.traverse((child) => {
+      if (child instanceof Mesh) {
+        child.castShadow = true
+        child.receiveShadow = true
+      }
+    })
+    return copy
+  }, [scene])
+  return <group rotation={[0, (vary(position, 213) - .5) * .65, 0]}>
+    <primitive object={model} />
+  </group>
+}
+
 /**
  * Marca del terreno de una casilla. El `memo` importa: hay varias de estas en
  * pantalla toda la partida y ninguna cambia salvo que cambie la escena.
@@ -1100,6 +1122,12 @@ export const TerrainMarks = memo(function TerrainMarks({
 }) {
   const look = TERRAIN_LOOK[terrainStyle]
   if (rubble) {
+    const scanned = colossos ? 'colossos' : scannedStyles.has(terrainStyle) ? terrainStyle : null
+    if (scanned) return <group name="ruina-bloqueante" position={[0, 0.02, 0]} scale={[1.14, 1.2, 1.14]}>
+      <Suspense fallback={colossos ? <ColossusFossilBarrier position={position} /> : <RuinCrest style={terrainStyle} position={position} accent={accent} />}>
+        <ScannedObstacle kind={scanned} position={position} />
+      </Suspense>
+    </group>
     return (
       <group name="ruina-bloqueante" position={[0, 0.065, 0]} scale={[1.22, 1.55, 1.22]}>
         {colossos ? <ColossusFossilBarrier position={position} /> : <RuinCrest style={terrainStyle} position={position} accent={accent} />}
