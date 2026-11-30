@@ -557,7 +557,7 @@ function useDeferredDecor(): boolean {
   return ready
 }
 
-const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, colossos, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover }: { position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; colossos: boolean; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
+const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, colossos, scenario, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover }: { position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; colossos: boolean; scenario: ScenarioId; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
   const [hovered, setHovered] = useState(false)
   useCursor(hovered && (valid || breach))
   const onClick = () => onCell(position)
@@ -636,7 +636,7 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
           <meshBasicMaterial color={hovered ? '#fff3c3' : '#ffae43'} toneMapped={false} />
         </mesh>
       </>}
-      <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} colossos={colossos} />
+      <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} colossos={colossos} scenario={scenario} />
       {scorched && <ScorchMarks position={position} reducedMotion={reducedMotion} />}
     </mesh>
   )
@@ -2034,6 +2034,7 @@ function Scene(props: Board3DProps) {
             terrainStyle={terrainStyle}
             floor={floor}
             colossos={props.scenario === 'valle-colosos'}
+            scenario={props.scenario}
             organicForest={props.scenario === 'grove'}
             own={isOwnHalf(position.y, props.localPlayerId)}
             deployRow={position.y === ownDeployRow}
@@ -2154,7 +2155,7 @@ function Scene(props: Board3DProps) {
         reducedMotion={props.reducedMotion}
         terminal={terminal}
       />
-      {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} reducedMotion={props.reducedMotion} />}
+      {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
       {props.activeEvent && <EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} />}
       <FallenPieces
         event={props.activeEvent}

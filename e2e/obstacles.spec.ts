@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { STARTER_DECKS, createMatch, type MatchState } from '../src/game'
+import { boardLayoutForScenario } from '../src/battle/scenarioForFaction'
 import { fiberModuleUrl } from './helpers/cameraSnapshot'
 import { matchStoreUrl } from './helpers/matchStoreUrl'
 import type { RootState } from '@react-three/fiber'
@@ -120,5 +121,37 @@ for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'a
     await page.keyboard.press('Enter')
     await expect.poll(async () => (await model()).piece?.position).toEqual({ x: 5, y: 5 })
     expect(errors).toEqual([])
+  })
+}
+
+for (const [scenario, scan] of [
+  ['puerto-corsarios', 'corsair'], ['puerta-profunda', 'dwarf'],
+  ['bastion-orcos', 'orc'], ['desguace-goblin', 'goblin'],
+] as const) {
+  test(`muestra el obstáculo propio de ${scenario}`, async ({ page }) => {
+    const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 713)
+    const match: MatchState = { ...base, boardLayout: boardLayoutForScenario(scenario), turn: 4, activePlayer: 'player', phase: 'main', animations: [],
+      terrain: [{ kind: 'rubble', position: { x: 1, y: 2 } }],
+      players: { ...base.players, player: { ...base.players.player, mulliganTaken: true } } }
+    await page.setViewportSize({ width: 1366, height: 768 })
+    await page.addInitScript(([match, scenario]) => {
+      localStorage.setItem('cronicas-nexo-howto-visto', '1')
+      localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ version: 7, state: {
+        scenario, muted: true, graphicsQuality: 'medium', presentationPace: 'cinematic', animationSpeed: 1, reducedMotion: false,
+      } }))
+      localStorage.setItem('cronicas-nexo-match', JSON.stringify({ version: 2, state: {
+        match, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0,
+      } }))
+    }, [match, scenario] as const)
+    const world = fiberModuleUrl(page)
+    await page.goto('/battle')
+    await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25_000 })
+    const url = await world
+    await expect.poll(() => page.evaluate(async ({ url, scan }) => {
+      const { _roots } = await import(url) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState(): RootState } }> }
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="battle-board"] canvas')!
+      return Boolean(_roots.get(canvas)?.store.getState().scene.getObjectByName(`scanned-obstacle-${scan}`))
+    }, { url, scan }), { timeout: 25_000 }).toBe(true)
+    await page.screenshot({ path: `tools/captures/obstaculos/${scenario}-1366.png` })
   })
 }

@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { Mesh, type Euler, type Group, type MeshBasicMaterial, type PointLight, type Sprite, type Vector3 } from 'three'
 import type { AnimationEvent, Position } from '../../game'
+import type { ScenarioId } from '../../store/preferences'
 import { OBSTACLE_CONTACT } from '../eventTiming'
 import { gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
 import { glowTexture, type BoardTileStyle } from '../textures'
@@ -16,13 +17,14 @@ const accents: Record<BoardTileStyle, string> = {
 
 type Fragment = { mesh: Mesh; at: Vector3; angle: Euler }
 
-export function ObstacleRupture({ event, position, terrainStyle, reducedMotion, accent, colossos = false }: {
+export function ObstacleRupture({ event, position, terrainStyle, reducedMotion, accent, colossos = false, scenario }: {
   event: AnimationEvent
   position: Position
   terrainStyle: BoardTileStyle
   reducedMotion: boolean
   accent?: string
   colossos?: boolean
+  scenario?: ScenarioId
 }) {
   const root = useRef<Group>(null)
   const body = useRef<Group>(null)
@@ -97,7 +99,7 @@ export function ObstacleRupture({ event, position, terrainStyle, reducedMotion, 
     })
   })
   return <group ref={root} name="derrumbe-obstaculo" position={[gridToWorldX(position.x), 0, gridToWorldZ(position.y)]}>
-    <group ref={body}><TerrainMarks accent={accent} rubble cover={false} position={position} terrainStyle={terrainStyle} colossos={colossos} /></group>
+    <group ref={body}><TerrainMarks accent={accent} rubble cover={false} position={position} terrainStyle={terrainStyle} colossos={colossos} scenario={scenario} /></group>
     <group ref={shards}>
       {Array.from({ length: 23 }, (_, index) => (
         <mesh key={index} visible={false} raycast={() => null}>

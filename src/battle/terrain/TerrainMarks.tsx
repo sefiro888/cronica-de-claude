@@ -1,6 +1,7 @@
 import { memo, Suspense, useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { DoubleSide, Mesh } from 'three'
+import type { ScenarioId } from '../../store/preferences'
 
 import {
   barkTexture,
@@ -1081,6 +1082,12 @@ function ColossusFossilBarrier({ position }: { position: Position }) {
 }
 
 const scannedStyles = new Set<BoardTileStyle>(['stone', 'basalt', 'moss', 'sand', 'sandstone', 'tide', 'forest', 'ice', 'glaze', 'forge'])
+const scenarioScans: Partial<Record<ScenarioId, string>> = {
+  'puerto-corsarios': 'corsair',
+  'puerta-profunda': 'dwarf',
+  'bastion-orcos': 'orc',
+  'desguace-goblin': 'goblin',
+}
 
 /** Photo-scanned 3D pieces. Clone the hierarchy because the existing break
  * animation moves each mesh independently; materials and geometry stay shared. */
@@ -1096,7 +1103,7 @@ function ScannedObstacle({ kind, position }: { kind: string; position: Position 
     })
     return copy
   }, [scene])
-  return <group rotation={[0, (vary(position, 213) - .5) * .65, 0]}>
+  return <group name={`scanned-obstacle-${kind}`} rotation={[0, (vary(position, 213) - .5) * .65, 0]}>
     <primitive object={model} />
   </group>
 }
@@ -1112,6 +1119,7 @@ export const TerrainMarks = memo(function TerrainMarks({
   terrainStyle,
   accent,
   colossos = false,
+  scenario,
 }: {
   rubble: boolean
   cover: boolean
@@ -1119,10 +1127,11 @@ export const TerrainMarks = memo(function TerrainMarks({
   terrainStyle: BoardTileStyle
   accent?: string
   colossos?: boolean
+  scenario?: ScenarioId
 }) {
   const look = TERRAIN_LOOK[terrainStyle]
   if (rubble) {
-    const scanned = colossos ? 'colossos' : scannedStyles.has(terrainStyle) ? terrainStyle : null
+    const scanned = scenario && scenarioScans[scenario] || (colossos ? 'colossos' : scannedStyles.has(terrainStyle) ? terrainStyle : null)
     if (scanned) return <group name="ruina-bloqueante" position={[0, 0.02, 0]} scale={[1.14, 1.2, 1.14]}>
       <Suspense fallback={colossos ? <ColossusFossilBarrier position={position} /> : <RuinCrest style={terrainStyle} position={position} accent={accent} />}>
         <ScannedObstacle kind={scanned} position={position} />

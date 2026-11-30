@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / 'assets-source' / 'polyhaven'
 ASSETS = ('rock_07', 'rock_moss_set_01', 'namaqualand_rocks_01',
           'tree_stump_01', 'wooden_barrels_01', 'large_iron_gate',
-          'ornate_war_hammer', 'antique_ceramic_vase_01')
+          'ornate_war_hammer', 'antique_ceramic_vase_01',
+          'wooden_handle_saber', 'kite_shield', 'rusted_wheel_rim_01')
 
 
 def read(url):

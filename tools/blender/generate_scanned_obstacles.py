@@ -18,6 +18,7 @@ PREVIEWS = ROOT / 'artifacts' / 'blender'
 OUT.mkdir(parents=True, exist_ok=True)
 PREVIEWS.mkdir(parents=True, exist_ok=True)
 MESH_CACHE = {}
+WHOLE_CACHE = {}
 
 
 def clear():
@@ -49,9 +50,21 @@ def import_part(asset, index, name, center, size, yaw=0, tilt=0, pigment=None):
                                 shader.inputs[socket].default_value = value
             MESH_CACHE[asset].append(mesh)
             bpy.data.objects.remove(obj, do_unlink=True)
+    if index == -1 and asset not in WHOLE_CACHE:
+        parts = []
+        for mesh in MESH_CACHE[asset]:
+            item = bpy.data.objects.new('temporary joined scan', mesh.copy())
+            bpy.context.collection.objects.link(item)
+            parts.append(item)
+        bpy.ops.object.select_all(action='DESELECT')
+        for item in parts: item.select_set(True)
+        bpy.context.view_layer.objects.active = parts[0]
+        bpy.ops.object.join()
+        WHOLE_CACHE[asset] = parts[0].data.copy()
+        bpy.data.objects.remove(parts[0], do_unlink=True)
     if index >= len(MESH_CACHE[asset]):
         raise ValueError(f'{asset}: expected mesh {index}, found {len(MESH_CACHE[asset])}')
-    chosen = bpy.data.objects.new(name, MESH_CACHE[asset][index].copy())
+    chosen = bpy.data.objects.new(name, (WHOLE_CACHE[asset] if index == -1 else MESH_CACHE[asset][index]).copy())
     bpy.context.collection.objects.link(chosen)
     if pigment:
         for i, original in enumerate(chosen.data.materials):
@@ -67,6 +80,8 @@ def import_part(asset, index, name, center, size, yaw=0, tilt=0, pigment=None):
                 shader.inputs['Roughness'].default_value = .73 if pigment == 'frost' else .34
     chosen.dimensions = size
     bpy.context.view_layer.objects.active = chosen
+    if chosen.data.shape_keys:
+        chosen.shape_key_clear()
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     chosen.data.calc_loop_triangles()
     current_tris = len(chosen.data.loop_triangles)
@@ -143,9 +158,26 @@ def build(kind):
         import_part('rock_moss_set_01',4,'jade offcut',(-.29,-.20,.01),(.28,.25,.24),.4,pigment='jade')
     elif kind == 'forge':
         import_part('rock_07',0,'slag and furnace stone',(0,.04,.01),(.62,.54,.40),.24)
-        import_part('large_iron_gate',1,'fallen iron gate',(-.18,-.07,.04),(.35,.18,.65),-.19,.28)
+        import_part('large_iron_gate',2,'fallen iron gate',(-.18,-.07,.04),(.35,.18,.65),-.19,.28)
         import_part('large_iron_gate',3,'torn gate half',(.22,.04,.04),(.32,.16,.53),.52,-.23)
         import_part('ornate_war_hammer',0,'discarded smith hammer',(.11,-.28,.05),(.39,.11,.18),.65,.15)
+    elif kind == 'corsair':
+        import_part('wooden_barrels_01',0,'ship cargo barrel',(-.19,.06,.02),(.36,.34,.65),.23)
+        import_part('wooden_barrels_01',1,'tumbled supply barrel',(.24,.09,.02),(.36,.33,.41),-.46,1.35)
+        import_part('wooden_handle_saber',0,'lost corsair saber',(.03,-.28,.02),(.55,.13,.09),.33,.19)
+    elif kind == 'dwarf':
+        import_part('rock_moss_set_01',2,'deep gate foundation',(0,.04,.01),(.64,.57,.45),-.15)
+        import_part('large_iron_gate',2,'broken gate leaf',(-.15,.06,.02),(.34,.17,.62),.1,.20)
+        import_part('large_iron_gate',3,'gate ironwork',(.20,.03,.02),(.30,.14,.53),-.35,-.18)
+        import_part('ornate_war_hammer',0,'fallen gate hammer',(.03,-.29,.02),(.37,.11,.16),.49,.18)
+    elif kind == 'orc':
+        import_part('rock_07',0,'war camp basalt',(0,.04,.01),(.64,.57,.55),.18)
+        import_part('kite_shield',-1,'captured battle shield',(-.19,-.40,.02),(.38,.13,.54),.21,.32)
+        import_part('ornate_war_hammer',0,'brutal war hammer',(.26,-.39,.02),(.41,.14,.23),-.47,.33)
+    elif kind == 'goblin':
+        import_part('rock_07',0,'collapsed furnace slag',(0,.04,.01),(.60,.54,.37),-.22)
+        import_part('rusted_wheel_rim_01',0,'rusted machine wheel',(-.21,-.16,.02),(.40,.16,.47),.3,.33)
+        import_part('large_iron_gate',2,'salvaged iron grille',(.23,.05,.02),(.30,.15,.45),-.32,-.15)
     else:
         raise ValueError(kind)
 
@@ -153,6 +185,7 @@ def build(kind):
 def export(kind):
     clear()
     MESH_CACHE.clear()
+    WHOLE_CACHE.clear()
     build(kind)
     tris = 0
     for obj in bpy.context.scene.objects:
@@ -184,7 +217,8 @@ def export(kind):
     bpy.ops.render.render(write_still=True)
 
 
-styles = ('stone','basalt','moss','sand','sandstone','tide','forest','colossos','ice','glaze','forge')
+styles = ('stone','basalt','moss','sand','sandstone','tide','forest','colossos','ice','glaze','forge',
+          'corsair','dwarf','orc','goblin')
 selected = tuple(sys.argv[sys.argv.index('--') + 1:]) if '--' in sys.argv else styles
 for name in selected:
     export(name)
