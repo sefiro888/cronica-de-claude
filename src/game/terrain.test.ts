@@ -3,7 +3,7 @@ import { BOARD_SIZE } from './board';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, getValidAttacks, getValidDeploymentPositions, getValidMoves } from './engine';
-import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, MYCELIUM_CROSSROADS_ROWS, NEW_FACTION_ROUTE_ROWS, dwarvenCellElevation, generateNewFactionTerrain, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, isMyceliumChasm, mirrorPosition, terrainAt } from './terrain';
+import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, MYCELIUM_CROSSROADS_ROWS, NEW_FACTION_ROUTE_ROWS, dwarvenCellElevation, generateNewFactionTerrain, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, isGoblinVoid, isMyceliumChasm, mirrorPosition, terrainAt } from './terrain';
 import type { BoardPiece, MatchState, PlayerId, Position, TerrainTile } from './types';
 
 const pieza = (instanceId: string, cardId: string, owner: PlayerId, position: Position): BoardPiece => {
@@ -116,7 +116,9 @@ describe('puerto corsario jugable', () => {
       expect(isCorsairWater({ x: 5, y })).toBe(true);
       expect([0, 1, 2, 3, 4, 6, 7].every((x) => !isCorsairWater({ x, y }))).toBe(true);
     }
-    expect(state.terrain.every((tile) => tile.kind === 'water')).toBe(true);
+    expect(state.terrain.filter((tile) => tile.kind === 'rubble')).toHaveLength(2);
+    expect(state.terrain.filter((tile) => tile.kind === 'cover')).toHaveLength(2);
+    expect(state.terrain.filter((tile) => tile.kind === 'water').every((tile) => isCorsairWater(tile.position))).toBe(true);
   });
 
   it('no deja pisar el canal ni cruzarlo por tierra; se puede disparar sobre el agua', () => {
@@ -139,9 +141,11 @@ describe('Puerta Profunda jugable', () => {
     expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
     expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
     for (const tile of state.terrain) {
-      expect(tile.kind).toBe('water');
-      expect(state.terrain.some((other) => other.position.x === 7 - tile.position.x && other.position.y === 7 - tile.position.y)).toBe(true);
+      expect(state.terrain.some((other) => other.kind === tile.kind && other.position.x === 7 - tile.position.x && other.position.y === 7 - tile.position.y)).toBe(true);
+      if (tile.kind !== 'water') expect(isDwarvenVoid(tile.position)).toBe(false);
     }
+    expect(state.terrain.filter((tile) => tile.kind === 'rubble')).toHaveLength(2);
+    expect(state.terrain.filter((tile) => tile.kind === 'cover')).toHaveLength(2);
     expect([0, 1, 2, 5, 6, 7].every((x) => !isDwarvenVoid({ x, y: 2 }))).toBe(true);
     expect(isDwarvenVoid({ x: 3, y: 2 })).toBe(true);
     expect(dwarvenCellElevation({ x: 3, y: 1 })).toBeGreaterThan(dwarvenCellElevation({ x: 2, y: 2 }));
@@ -178,11 +182,13 @@ describe('Cruces del Micelio jugable', () => {
     expect(MYCELIUM_CROSSROADS_ROWS).toHaveLength(8);
     expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
     expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
-    expect(state.terrain.every((tile) => tile.kind === 'water')).toBe(true);
-    for (const tile of state.terrain) {
+    expect(state.terrain.filter((tile) => tile.kind === 'rubble')).toHaveLength(2);
+    expect(state.terrain.filter((tile) => tile.kind === 'cover')).toHaveLength(2);
+    for (const tile of state.terrain.filter((tile) => tile.kind === 'water')) {
       const mirror = mirrorPosition(tile.position);
       expect(isMyceliumChasm(mirror)).toBe(true);
     }
+    expect(state.terrain.filter((tile) => tile.kind !== 'water').every((tile) => !isMyceliumChasm(tile.position))).toBe(true);
     for (const y of [2, 5]) {
       expect([0, 1, 3, 4, 6, 7].every((x) => !isMyceliumChasm({ x, y }))).toBe(true);
       expect(isMyceliumChasm({ x: 2, y })).toBe(true);
@@ -210,8 +216,9 @@ describe('desguace goblin ilustrado', () => {
     const state = stage();
     expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
     expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
-    expect(state.terrain.every((tile) => tile.kind === 'water')).toBe(true);
-    expect([2, 3, 4, 5].every((y) => !state.terrain.some((tile) => tile.position.x === 7 && tile.position.y === y))).toBe(true);
+    expect(state.terrain.filter((tile) => tile.kind === 'rubble')).toHaveLength(2);
+    expect(state.terrain.filter((tile) => tile.kind === 'cover')).toHaveLength(2);
+    expect(state.terrain.filter((tile) => tile.kind !== 'water').every((tile) => !isGoblinVoid(tile.position))).toBe(true);
     expect(goblinRouteConnected({ x: 5, y: 1 }, { x: 6, y: 1 })).toBe(true);
     expect(goblinRouteConnected({ x: 5, y: 6 }, { x: 6, y: 6 })).toBe(true);
     expect(goblinRouteConnected({ x: 5, y: 3 }, { x: 6, y: 3 })).toBe(false);

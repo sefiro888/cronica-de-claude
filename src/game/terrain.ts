@@ -102,9 +102,17 @@ export const CORSAIR_HARBOR_ROWS = [
 export const isCorsairWater = (position: Position): boolean =>
   CORSAIR_HARBOR_ROWS[position.y]?.[position.x] === '.';
 
+/** Agua y un par de ruinas rompibles en cada mitad. Mantenerlas fuera de las
+ * filas de despliegue deja varios caminos abiertos desde el primer turno. */
+const routeTerrain = (rows: readonly string[], rubble: Position, cover: Position): readonly TerrainTile[] => [
+  ...rows.flatMap((row, y) => [...row].flatMap((cell, x) =>
+    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : [])),
+  { kind: 'rubble', position: rubble }, { kind: 'rubble', position: mirrorPosition(rubble) },
+  { kind: 'cover', position: cover }, { kind: 'cover', position: mirrorPosition(cover) },
+];
+
 export const generateCorsairTerrain = (): readonly TerrainTile[] =>
-  CORSAIR_HARBOR_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
-    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+  routeTerrain(CORSAIR_HARBOR_ROWS, { x: 1, y: 2 }, { x: 6, y: 2 });
 
 /** Dos terrazas de seis casillas, dos rampas anchas y una grieta escalonada.
  * El campo es simétrico por rotación: ambos Nexos tienen la misma salida. */
@@ -129,8 +137,7 @@ export const dwarvenCellElevation = (position: Position): number =>
 /** `water` representa aquí un vacío infranqueable para terrestres; voladoras
  * y disparos conservan las reglas de cruce que ya usa el puerto corsario. */
 export const generateDwarvenTerrain = (): readonly TerrainTile[] =>
-  DWARVEN_GATE_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
-    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+  routeTerrain(DWARVEN_GATE_ROWS, { x: 2, y: 2 }, { x: 6, y: 3 });
 
 /** Dos grietas longitudinales separan tres caminos de dos casillas. Los
  * cruces escalonados de las filas 3 y 4 dejan cambiar de carril a mitad de
@@ -152,8 +159,7 @@ export const isMyceliumChasm = (position: Position): boolean =>
   MYCELIUM_CROSSROADS_ROWS[position.y]?.[position.x] === '.';
 
 export const generateMyceliumTerrain = (): readonly TerrainTile[] =>
-  MYCELIUM_CROSSROADS_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
-    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+  routeTerrain(MYCELIUM_CROSSROADS_ROWS, { x: 0, y: 3 }, { x: 6, y: 2 });
 
 /** Cuatro campos de rutas simétricas. Los huecos son terreno infranqueable,
  * pero los carriles siempre conservan varios accesos paralelos. */
@@ -214,8 +220,7 @@ export const isGoblinVoid = (position: Position): boolean =>
   GOBLIN_ILLUSTRATED_ROWS[position.y]?.[position.x] === '.';
 
 export const generateGoblinIllustratedTerrain = (): readonly TerrainTile[] =>
-  GOBLIN_ILLUSTRATED_ROWS.flatMap((row, y) => [...row].flatMap((cell, x) =>
-    cell === '.' ? [{ kind: 'water' as const, position: { x, y } }] : []));
+  routeTerrain(GOBLIN_ILLUSTRATED_ROWS, { x: 2, y: 2 }, { x: 3, y: 3 });
 
 /** El abismo separa ambas rutas salvo en las escaleras. */
 export const goblinRouteConnected = (from: Position, to: Position): boolean => {

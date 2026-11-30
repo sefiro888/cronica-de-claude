@@ -158,3 +158,38 @@ for (const [scenario, scan] of [
     await page.screenshot({ path: `tools/captures/obstaculos/${scenario}-1366.png` })
   })
 }
+
+for (const [scenario, layout, scan] of [
+  ['puerto-corsarios', 'corsair-harbor', 'corsair'],
+  ['caldera', 'standard', 'basalt'],
+] as const) {
+test(`una partida nueva de ${scenario} genera y dibuja obstáculos`, async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript((selectedScenario) => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ version: 7, state: {
+      scenario: selectedScenario, muted: true, graphicsQuality: 'medium',
+      presentationPace: 'cinematic', animationSpeed: 1, reducedMotion: false,
+    } }))
+  }, scenario)
+  const world = fiberModuleUrl(page)
+  await page.goto('/battle')
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25_000 })
+  await expect.poll(() => page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? '{}') as {
+      state?: { match?: { boardLayout: string; terrain: { kind: string }[] } }
+    }
+    return {
+      layout: saved.state?.match?.boardLayout,
+      rubble: saved.state?.match?.terrain.filter((tile) => tile.kind === 'rubble').length,
+      cover: saved.state?.match?.terrain.filter((tile) => tile.kind === 'cover').length,
+    }
+  })).toEqual({ layout, rubble: layout === 'standard' ? 4 : 2, cover: layout === 'standard' ? 4 : 2 })
+  const url = await world
+  await expect.poll(() => page.evaluate(async ({ moduleUrl, scan }) => {
+    const { _roots } = await import(moduleUrl) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState(): RootState } }> }
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="battle-board"] canvas')!
+    return Boolean(_roots.get(canvas)?.store.getState().scene.getObjectByName(`scanned-obstacle-${scan}`))
+  }, { moduleUrl: url, scan }), { timeout: 25_000 }).toBe(true)
+})
+}
