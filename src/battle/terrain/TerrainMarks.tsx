@@ -1080,7 +1080,7 @@ function ColossusFossilBarrier({ position }: { position: Position }) {
   </group>
 }
 
-const scannedStyles = new Set<BoardTileStyle>(['stone', 'basalt', 'moss', 'sand', 'sandstone', 'tide', 'forest'])
+const scannedStyles = new Set<BoardTileStyle>(['stone', 'basalt', 'moss', 'sand', 'sandstone', 'tide', 'forest', 'ice', 'glaze', 'forge'])
 
 /** Photo-scanned 3D pieces. Clone the hierarchy because the existing break
  * animation moves each mesh independently; materials and geometry stay shared. */

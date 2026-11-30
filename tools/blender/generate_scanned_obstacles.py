@@ -25,7 +25,7 @@ def clear():
     bpy.ops.object.delete(use_global=False)
 
 
-def import_part(asset, index, name, center, size, yaw=0, tilt=0):
+def import_part(asset, index, name, center, size, yaw=0, tilt=0, pigment=None):
     """Import a mesh from a CC0 glTF and move its lowest point onto the tile."""
     if asset not in MESH_CACHE:
         path = SOURCE / asset / f'{asset}.gltf'
@@ -53,6 +53,18 @@ def import_part(asset, index, name, center, size, yaw=0, tilt=0):
         raise ValueError(f'{asset}: expected mesh {index}, found {len(MESH_CACHE[asset])}')
     chosen = bpy.data.objects.new(name, MESH_CACHE[asset][index].copy())
     bpy.context.collection.objects.link(chosen)
+    if pigment:
+        for i, original in enumerate(chosen.data.materials):
+            if not original or not original.use_nodes:
+                continue
+            material = original.copy()
+            chosen.data.materials[i] = material
+            for node in material.node_tree.nodes:
+                if node.type == 'TEX_IMAGE' and node.image and 'diff' in node.image.name.lower():
+                    node.image = bpy.data.images.load(str(SOURCE / asset / 'textures' / f'{pigment}_rock.png'), check_existing=True)
+            shader = material.node_tree.nodes.get('Principled BSDF')
+            if shader:
+                shader.inputs['Roughness'].default_value = .73 if pigment == 'frost' else .34
     chosen.dimensions = size
     bpy.context.view_layer.objects.active = chosen
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
@@ -121,6 +133,19 @@ def build(kind):
         import_part('namaqualand_rocks_01',1,'amber valley monolith',(0,.05,.02),(.68,.61,.71),-.31)
         import_part('namaqualand_rocks_01',1,'broken sediment at foot',(.28,-.21,.02),(.30,.24,.22),.58)
         buried_vein('amber lodged in the fracture',(-.07,-.225,.35),(.045,.016,.17),(.83,.37,.075))
+    elif kind == 'ice':
+        import_part('rock_moss_set_01',2,'glacial moraine',(0,.03,.01),(.65,.56,.64),-.19,pigment='frost')
+        import_part('rock_moss_set_01',4,'frozen broken stone',(.31,-.18,.01),(.34,.28,.25),.53,pigment='frost')
+        import_part('rock_moss_set_01',0,'leaning blue ice formation',(-.25,-.11,.02),(.31,.27,.54),.37,.19,pigment='frost')
+    elif kind == 'glaze':
+        import_part('rock_moss_set_01',2,'jade quarry boulder',(0,.04,.01),(.60,.54,.50),-.16,pigment='jade')
+        import_part('antique_ceramic_vase_01',0,'fallen imperial vessel',(.20,-.20,.01),(.32,.33,.45),.45,.95)
+        import_part('rock_moss_set_01',4,'jade offcut',(-.29,-.20,.01),(.28,.25,.24),.4,pigment='jade')
+    elif kind == 'forge':
+        import_part('rock_07',0,'slag and furnace stone',(0,.04,.01),(.62,.54,.40),.24)
+        import_part('large_iron_gate',1,'fallen iron gate',(-.18,-.07,.04),(.35,.18,.65),-.19,.28)
+        import_part('large_iron_gate',3,'torn gate half',(.22,.04,.04),(.32,.16,.53),.52,-.23)
+        import_part('ornate_war_hammer',0,'discarded smith hammer',(.11,-.28,.05),(.39,.11,.18),.65,.15)
     else:
         raise ValueError(kind)
 
@@ -159,5 +184,7 @@ def export(kind):
     bpy.ops.render.render(write_still=True)
 
 
-for name in ('stone','basalt','moss','sand','sandstone','tide','forest','colossos'):
+styles = ('stone','basalt','moss','sand','sandstone','tide','forest','colossos','ice','glaze','forge')
+selected = tuple(sys.argv[sys.argv.index('--') + 1:]) if '--' in sys.argv else styles
+for name in selected:
     export(name)

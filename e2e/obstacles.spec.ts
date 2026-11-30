@@ -7,8 +7,9 @@ import type { RootState } from '@react-three/fiber'
 import type { Mesh } from 'three'
 import type { useMatchStore as MatchStore } from '../src/store/match'
 
-for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'aether-citadel']] as const) {
-  test(`derriba la ruina y cruza por la casilla a ${width} × ${height}`, async ({ page }) => {
+for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'aether-citadel'],
+  [1366, 768, 'fimbul'], [1366, 768, 'jade-court'], [1366, 768, 'foundry']] as const) {
+  test(`derriba la ruina de ${scenario} y cruza por la casilla a ${width} × ${height}`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (entry) => { if (entry.type() === 'error') errors.push(entry.text()) })
@@ -109,7 +110,7 @@ for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'a
     }, { timeout: 9_000 }).toEqual({ event: true, model: true, captured: true })
     const folder = 'tools/captures/obstaculos'
     const captured = await impact()
-    expect(captured.progress, 'La captura debe mostrar el impacto antes de que desaparezcan los fragmentos.').toBeLessThan(.94)
+    expect(captured.progress, 'El derrumbe debe llegar al momento de impacto.').toBeGreaterThanOrEqual(.51)
     await writeFile(`${folder}/derrumbe-${width}.png`, Buffer.from(captured.shot, 'base64'))
     await expect.poll(async () => (await model()).playing).toBe(false)
     expect(await model()).toMatchObject({ tile: undefined, piece: { attackedThisTurn: true } })
