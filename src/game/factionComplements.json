@@ -1,0 +1,4161 @@
+[
+  {
+    "id": "corsarios-timonel-del-arrecife",
+    "name": "Timonel del Arrecife",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Al entrar, crea Niebla en su casilla.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [],
+    "collectorNumber": 639,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "entry-mist-self"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 2,
+    "health": 2,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "corsarios-cartografo-de-mareas-viejas",
+    "name": "Cartógrafo de Mareas Viejas",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Saqueo: roba 1 carta.",
+    "flavor": "El mar devuelve las promesas que nadie quiso cumplir.",
+    "keywords": [],
+    "collectorNumber": 640,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-draw"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 1,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "corsarios-contramaestre-del-puerto-oculto",
+    "name": "Contramaestre del Puerto Oculto",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Si ataca desde Niebla, gana +1 Ataque durante ese ataque.",
+    "flavor": "Bajo la cubierta, hasta el silencio tiene precio.",
+    "keywords": [],
+    "collectorNumber": 641,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-mist-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "corsarios-artillero-de-la-bruma",
+    "name": "Artillero de la Bruma",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Al entrar, crea Niebla en hasta dos casillas.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [],
+    "collectorNumber": 642,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-entry-mist",
+        "value": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 2,
+    "health": 3,
+    "range": 3,
+    "movement": 1
+  },
+  {
+    "id": "corsarios-buzo-del-naufragio",
+    "name": "Buzo del Naufragio",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Saqueo: gana escudo 1.",
+    "flavor": "El mar devuelve las promesas que nadie quiso cumplir.",
+    "keywords": [],
+    "collectorNumber": 643,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "corsarios-cocinero-de-a-bordo",
+    "name": "Cocinero de a Bordo",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Al entrar, crea Niebla en su casilla.",
+    "flavor": "Bajo la cubierta, hasta el silencio tiene precio.",
+    "keywords": [],
+    "collectorNumber": 644,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "entry-mist-self"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 1,
+    "health": 4,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "corsarios-navegante-del-faro-roto",
+    "name": "Navegante del Faro Roto",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Saqueo: roba 1 carta.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [],
+    "collectorNumber": 645,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-draw"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "corsarios-grumete-de-la-campana",
+    "name": "Grumete de la Campana",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Si ataca desde Niebla, gana +1 Ataque durante ese ataque.",
+    "flavor": "El mar devuelve las promesas que nadie quiso cumplir.",
+    "keywords": [],
+    "collectorNumber": 646,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-mist-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 1,
+    "health": 2,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "corsarios-cazador-de-recompensas",
+    "name": "Cazador de Recompensas",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Al entrar, crea Niebla en hasta dos casillas.",
+    "flavor": "Bajo la cubierta, hasta el silencio tiene precio.",
+    "keywords": [],
+    "collectorNumber": 647,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-entry-mist",
+        "value": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 3,
+    "health": 3,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "corsarios-corsario-de-las-mil-tormentas",
+    "name": "Corsario de las Mil Tormentas",
+    "faction": "corsarios",
+    "type": "unit",
+    "subtype": "Corsario",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "corsarios": 2
+      }
+    },
+    "rules": "Impulso. Saqueo: gana escudo 1.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [
+      "impulse"
+    ],
+    "collectorNumber": 648,
+    "aiTags": [
+      "board"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "attack": 5,
+    "health": 5,
+    "range": 2,
+    "movement": 3
+  },
+  {
+    "id": "corsarios-abordaje-entre-brumas",
+    "name": "Abordaje entre Brumas",
+    "faction": "corsarios",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Roba 2 cartas.",
+    "flavor": "El mar devuelve las promesas que nadie quiso cumplir.",
+    "keywords": [],
+    "collectorNumber": 649,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla"
+  },
+  {
+    "id": "corsarios-rumbo-desconocido",
+    "name": "Rumbo Desconocido",
+    "faction": "corsarios",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Inflige 2 de daño a una pieza enemiga.",
+    "flavor": "Bajo la cubierta, hasta el silencio tiene precio.",
+    "keywords": [],
+    "collectorNumber": 650,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 2,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla"
+  },
+  {
+    "id": "corsarios-emboscada-del-faro",
+    "name": "Emboscada del Faro",
+    "faction": "corsarios",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Crea Niebla en hasta dos casillas elegidas.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [],
+    "collectorNumber": 651,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-choose-mist",
+        "value": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla"
+  },
+  {
+    "id": "corsarios-senal-de-la-campana",
+    "name": "Señal de la Campana",
+    "faction": "corsarios",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Roba 2 cartas.",
+    "flavor": "El mar devuelve las promesas que nadie quiso cumplir.",
+    "keywords": [],
+    "collectorNumber": 652,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla"
+  },
+  {
+    "id": "corsarios-escape-entre-arrecifes",
+    "name": "Escape entre Arrecifes",
+    "faction": "corsarios",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Inflige 2 de daño a una pieza enemiga.",
+    "flavor": "Bajo la cubierta, hasta el silencio tiene precio.",
+    "keywords": [],
+    "collectorNumber": 653,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 2,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla"
+  },
+  {
+    "id": "corsarios-la-ultima-travesia",
+    "name": "La Última Travesía",
+    "faction": "corsarios",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "corsarios": 2
+      }
+    },
+    "rules": "Crea Niebla en hasta dos casillas elegidas.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [],
+    "collectorNumber": 654,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-choose-mist",
+        "value": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla"
+  },
+  {
+    "id": "corsarios-faro-del-puerto-oculto",
+    "name": "Faro del Puerto Oculto",
+    "faction": "corsarios",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Saqueo: inflige 1 de daño al Nexo enemigo.",
+    "flavor": "El mar devuelve las promesas que nadie quiso cumplir.",
+    "keywords": [],
+    "collectorNumber": 655,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-nexus"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "resistance": 3
+  },
+  {
+    "id": "corsarios-muelle-de-las-cadenas",
+    "name": "Muelle de las Cadenas",
+    "faction": "corsarios",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Saqueo: roba 1 carta.",
+    "flavor": "Bajo la cubierta, hasta el silencio tiene precio.",
+    "keywords": [],
+    "collectorNumber": 656,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-draw"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "resistance": 4
+  },
+  {
+    "id": "corsarios-almacen-de-botin",
+    "name": "Almacén de Botín",
+    "faction": "corsarios",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, crea Niebla en una casilla elegida.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [],
+    "collectorNumber": 657,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-start-mist",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "resistance": 3
+  },
+  {
+    "id": "corsarios-taberna-del-sin-puerto",
+    "name": "Taberna del Sin Puerto",
+    "faction": "corsarios",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Saqueo: inflige 1 de daño al Nexo enemigo.",
+    "flavor": "El mar devuelve las promesas que nadie quiso cumplir.",
+    "keywords": [],
+    "collectorNumber": 658,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-nexus"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "resistance": 4
+  },
+  {
+    "id": "corsarios-astillero-de-niebla",
+    "name": "Astillero de Niebla",
+    "faction": "corsarios",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Saqueo: roba 1 carta.",
+    "flavor": "Bajo la cubierta, hasta el silencio tiene precio.",
+    "keywords": [],
+    "collectorNumber": 659,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-loot-draw"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "resistance": 4
+  },
+  {
+    "id": "corsarios-observatorio-de-las-rocas",
+    "name": "Observatorio de las Rocas",
+    "faction": "corsarios",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "corsarios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, crea Niebla en una casilla elegida.",
+    "flavor": "Una luz en la bruma puede ser un puerto o una trampa.",
+    "keywords": [],
+    "collectorNumber": 660,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "corsair-start-mist",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "water-surge",
+      "attackEffect": "water-slash",
+      "impactEffect": "water-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-21 · Corsarios de la Niebla",
+    "resistance": 4
+  },
+  {
+    "id": "hongos-explorador-de-las-geodas",
+    "name": "Explorador de las Geodas",
+    "faction": "hongos",
+    "type": "unit",
+    "subtype": "Micelio",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Si comparte red con otra pieza, gana +1 Ataque durante su ataque.",
+    "flavor": "Las raíces llevan noticias que nadie pronuncia en voz alta.",
+    "keywords": [],
+    "collectorNumber": 661,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-network-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "attack": 2,
+    "health": 2,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "hongos-constructor-del-micelio",
+    "name": "Constructor del Micelio",
+    "faction": "hongos",
+    "type": "unit",
+    "subtype": "Micelio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Al entrar, cura 2 a otra unidad aliada de su red.",
+    "flavor": "La caverna respira con todos sus habitantes.",
+    "keywords": [],
+    "collectorNumber": 662,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-entry-heal",
+        "value": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "hongos-portador-de-luz-esporada",
+    "name": "Portador de Luz Esporada",
+    "faction": "hongos",
+    "type": "unit",
+    "subtype": "Micelio",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Mientras comparta red con otra pieza, tiene +1 Alcance.",
+    "flavor": "Una espora puede encontrar el camino a casa.",
+    "keywords": [],
+    "collectorNumber": 663,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-network-range",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "attack": 2,
+    "health": 2,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "hongos-anciano-de-las-geodas",
+    "name": "Anciano de las Geodas",
+    "faction": "hongos",
+    "type": "unit",
+    "subtype": "Micelio",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Al entrar, otra unidad aliada de su red gana +1/+1 permanente.",
+    "flavor": "Las raíces llevan noticias que nadie pronuncia en voz alta.",
+    "keywords": [],
+    "collectorNumber": 664,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-entry-buff",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "attack": 2,
+    "health": 5,
+    "range": 2,
+    "movement": 1
+  },
+  {
+    "id": "hongos-defensor-de-las-laminas",
+    "name": "Defensor de las Láminas",
+    "faction": "hongos",
+    "type": "unit",
+    "subtype": "Micelio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Guardián. Si comparte red con otra pieza, tiene +1 Vida máxima.",
+    "flavor": "La caverna respira con todos sus habitantes.",
+    "keywords": [
+      "guard"
+    ],
+    "collectorNumber": 665,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-network-health"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "attack": 3,
+    "health": 4,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "hongos-mensajero-de-la-red",
+    "name": "Mensajero de la Red",
+    "faction": "hongos",
+    "type": "unit",
+    "subtype": "Micelio",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Si comparte red con otra pieza, gana +1 Ataque durante su ataque.",
+    "flavor": "Una espora puede encontrar el camino a casa.",
+    "keywords": [],
+    "collectorNumber": 666,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-network-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "attack": 1,
+    "health": 2,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "hongos-espora-protectora",
+    "name": "Espora Protectora",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Cura 3 de Vida a una unidad aliada.",
+    "flavor": "Las raíces llevan noticias que nadie pronuncia en voz alta.",
+    "keywords": [],
+    "collectorNumber": 667,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "heal-unit",
+        "amount": 3
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-canto-de-los-filamentos",
+    "name": "Canto de los Filamentos",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Tus unidades ganan escudo 1.",
+    "flavor": "La caverna respira con todos sus habitantes.",
+    "keywords": [],
+    "collectorNumber": 668,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "shield-all-allies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-resplandor-subterraneo",
+    "name": "Resplandor Subterráneo",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Roba 2 cartas.",
+    "flavor": "Una espora puede encontrar el camino a casa.",
+    "keywords": [],
+    "collectorNumber": 669,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-enlace-vivo",
+    "name": "Enlace Vivo",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Cura 3 de Vida a una unidad aliada.",
+    "flavor": "Las raíces llevan noticias que nadie pronuncia en voz alta.",
+    "keywords": [],
+    "collectorNumber": 670,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "heal-unit",
+        "amount": 3
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-ecos-de-la-comunidad",
+    "name": "Ecos de la Comunidad",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Tus unidades ganan escudo 1.",
+    "flavor": "La caverna respira con todos sus habitantes.",
+    "keywords": [],
+    "collectorNumber": 671,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "shield-all-allies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-luz-entre-sombras",
+    "name": "Luz entre Sombras",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Roba 2 cartas.",
+    "flavor": "Una espora puede encontrar el camino a casa.",
+    "keywords": [],
+    "collectorNumber": 672,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-floracion-del-valle",
+    "name": "Floración del Valle",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Cura 3 de Vida a una unidad aliada.",
+    "flavor": "Las raíces llevan noticias que nadie pronuncia en voz alta.",
+    "keywords": [],
+    "collectorNumber": 673,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "heal-unit",
+        "amount": 3
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-la-gran-conexion",
+    "name": "La Gran Conexión",
+    "faction": "hongos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "hongos": 2
+      }
+    },
+    "rules": "Tus unidades ganan escudo 1.",
+    "flavor": "La caverna respira con todos sus habitantes.",
+    "keywords": [],
+    "collectorNumber": 674,
+    "aiTags": [
+      "value"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "shield-all-allies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos"
+  },
+  {
+    "id": "hongos-torre-de-las-raices",
+    "name": "Torre de las Raíces",
+    "faction": "hongos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "La primera unidad aliada que entra en su red cada turno gana escudo 1.",
+    "flavor": "Una espora puede encontrar el camino a casa.",
+    "keywords": [],
+    "collectorNumber": 675,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-entry-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "resistance": 4
+  },
+  {
+    "id": "hongos-huerto-de-la-caverna",
+    "name": "Huerto de la Caverna",
+    "faction": "hongos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.",
+    "flavor": "Las raíces llevan noticias que nadie pronuncia en voz alta.",
+    "keywords": [],
+    "collectorNumber": 676,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-start-draw-connected",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "resistance": 3
+  },
+  {
+    "id": "hongos-puente-de-filamentos",
+    "name": "Puente de Filamentos",
+    "faction": "hongos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a otra unidad aliada dañada de su red.",
+    "flavor": "La caverna respira con todos sus habitantes.",
+    "keywords": [],
+    "collectorNumber": 677,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-start-heal-network",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "resistance": 4
+  },
+  {
+    "id": "hongos-observatorio-de-geodas",
+    "name": "Observatorio de Geodas",
+    "faction": "hongos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "La primera unidad aliada que entra en su red cada turno gana escudo 1.",
+    "flavor": "Una espora puede encontrar el camino a casa.",
+    "keywords": [],
+    "collectorNumber": 678,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-entry-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "resistance": 4
+  },
+  {
+    "id": "hongos-nido-de-luz",
+    "name": "Nido de Luz",
+    "faction": "hongos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "hongos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.",
+    "flavor": "Las raíces llevan noticias que nadie pronuncia en voz alta.",
+    "keywords": [],
+    "collectorNumber": 679,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-start-draw-connected",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "resistance": 3
+  },
+  {
+    "id": "hongos-corazon-del-micelio",
+    "name": "Corazón del Micelio",
+    "faction": "hongos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "hongos": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a otra unidad aliada dañada de su red.",
+    "flavor": "La caverna respira con todos sus habitantes.",
+    "keywords": [],
+    "collectorNumber": 680,
+    "aiTags": [
+      "support"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "mycelium-node"
+      },
+      {
+        "kind": "passive",
+        "id": "mycelium-start-heal-network",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "vine-growth",
+      "attackEffect": "nature-leaves",
+      "impactEffect": "vine-growth",
+      "deathEffect": "nature-burst"
+    },
+    "set": "NEX-22 · Pueblo de los Hongos Luminosos",
+    "resistance": 6
+  },
+  {
+    "id": "enanos-explorador-del-umbral",
+    "name": "Explorador del Umbral",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+    "flavor": "La piedra guarda mejor los juramentos que la memoria.",
+    "keywords": [],
+    "collectorNumber": 681,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-entry-gate",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 2,
+    "health": 2,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "enanos-heraldo-del-porton",
+    "name": "Heraldo del Portón",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.",
+    "flavor": "Tras cada puerta hay una historia que merece defensa.",
+    "keywords": [],
+    "collectorNumber": 682,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-adjacent-gate-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "enanos-veterano-de-las-profundidades",
+    "name": "Veterano de las Profundidades",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "common",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Guardián. Puedes cambiar el estado de una puerta propia adicional durante tu turno.",
+    "flavor": "El eco anuncia a quien llega antes que sus pasos.",
+    "keywords": [
+      "guard"
+    ],
+    "collectorNumber": 683,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-extra-gate-toggle"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 3,
+    "health": 4,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "enanos-tallador-de-runas-de-piedra",
+    "name": "Tallador de Runas de Piedra",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+    "flavor": "La piedra guarda mejor los juramentos que la memoria.",
+    "keywords": [],
+    "collectorNumber": 684,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-entry-gate",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "enanos-constructor-de-murallas",
+    "name": "Constructor de Murallas",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.",
+    "flavor": "Tras cada puerta hay una historia que merece defensa.",
+    "keywords": [],
+    "collectorNumber": 685,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-adjacent-gate-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "enanos-centinela-del-salon",
+    "name": "Centinela del Salón",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Puedes cambiar el estado de una puerta propia adicional durante tu turno.",
+    "flavor": "El eco anuncia a quien llega antes que sus pasos.",
+    "keywords": [],
+    "collectorNumber": 686,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-extra-gate-toggle"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "enanos-portador-del-gran-escudo",
+    "name": "Portador del Gran Escudo",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Guardián. Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+    "flavor": "La piedra guarda mejor los juramentos que la memoria.",
+    "keywords": [
+      "guard"
+    ],
+    "collectorNumber": 687,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-entry-gate",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 2,
+    "health": 6,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "enanos-defensor-de-los-ancestros",
+    "name": "Defensor de los Ancestros",
+    "faction": "enanos",
+    "type": "unit",
+    "subtype": "Enano",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.",
+    "flavor": "Tras cada puerta hay una historia que merece defensa.",
+    "keywords": [],
+    "collectorNumber": 688,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-adjacent-gate-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "attack": 4,
+    "health": 5,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "enanos-abrir-las-puertas",
+    "name": "Abrir las Puertas",
+    "faction": "enanos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una pieza enemiga.",
+    "flavor": "El eco anuncia a quien llega antes que sus pasos.",
+    "keywords": [],
+    "collectorNumber": 689,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas"
+  },
+  {
+    "id": "enanos-alarma-del-baluarte",
+    "name": "Alarma del Baluarte",
+    "faction": "enanos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Crea una puerta cerrada en una casilla vacía.",
+    "flavor": "La piedra guarda mejor los juramentos que la memoria.",
+    "keywords": [],
+    "collectorNumber": 690,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-spell-gate",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas"
+  },
+  {
+    "id": "enanos-cerco-de-escudos",
+    "name": "Cerco de Escudos",
+    "faction": "enanos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Tus unidades ganan escudo 1.",
+    "flavor": "Tras cada puerta hay una historia que merece defensa.",
+    "keywords": [],
+    "collectorNumber": 691,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "shield-all-allies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas"
+  },
+  {
+    "id": "enanos-ultima-linea",
+    "name": "Última Línea",
+    "faction": "enanos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una pieza enemiga.",
+    "flavor": "El eco anuncia a quien llega antes que sus pasos.",
+    "keywords": [],
+    "collectorNumber": 692,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas"
+  },
+  {
+    "id": "enanos-camino-seguro",
+    "name": "Camino Seguro",
+    "faction": "enanos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Crea una puerta cerrada en una casilla vacía.",
+    "flavor": "La piedra guarda mejor los juramentos que la memoria.",
+    "keywords": [],
+    "collectorNumber": 693,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-spell-gate",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas"
+  },
+  {
+    "id": "enanos-juramento-del-portero",
+    "name": "Juramento del Portero",
+    "faction": "enanos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Tus unidades ganan escudo 1.",
+    "flavor": "Tras cada puerta hay una historia que merece defensa.",
+    "keywords": [],
+    "collectorNumber": 694,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "shield-all-allies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas"
+  },
+  {
+    "id": "enanos-la-puerta-resiste",
+    "name": "La Puerta Resiste",
+    "faction": "enanos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una pieza enemiga.",
+    "flavor": "El eco anuncia a quien llega antes que sus pasos.",
+    "keywords": [],
+    "collectorNumber": 695,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas"
+  },
+  {
+    "id": "enanos-puerta-de-los-ancestros",
+    "name": "Puerta de los Ancestros",
+    "faction": "enanos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo por puerta propia cerrada, máximo 2.",
+    "flavor": "La piedra guarda mejor los juramentos que la memoria.",
+    "keywords": [],
+    "collectorNumber": 696,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-start-heal-closed-gates",
+        "value": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "resistance": 4
+  },
+  {
+    "id": "enanos-sala-de-las-llaves",
+    "name": "Sala de las Llaves",
+    "faction": "enanos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "La primera unidad aliada que muevas cada turno gana escudo 1.",
+    "flavor": "Tras cada puerta hay una historia que merece defensa.",
+    "keywords": [],
+    "collectorNumber": 697,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-first-move-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "resistance": 4
+  },
+  {
+    "id": "enanos-muralla-del-salon",
+    "name": "Muralla del Salón",
+    "faction": "enanos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, repara 1 de Resistencia a una estructura aliada dañada.",
+    "flavor": "El eco anuncia a quien llega antes que sus pasos.",
+    "keywords": [],
+    "collectorNumber": 698,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-repair-structure",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "resistance": 5
+  },
+  {
+    "id": "enanos-atalaya-de-piedra",
+    "name": "Atalaya de Piedra",
+    "faction": "enanos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "enanos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo por puerta propia cerrada, máximo 2.",
+    "flavor": "La piedra guarda mejor los juramentos que la memoria.",
+    "keywords": [],
+    "collectorNumber": 699,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-start-heal-closed-gates",
+        "value": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "resistance": 4
+  },
+  {
+    "id": "enanos-gran-puerta-profunda",
+    "name": "Gran Puerta Profunda",
+    "faction": "enanos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "enanos": 2
+      }
+    },
+    "rules": "La primera unidad aliada que muevas cada turno gana escudo 1.",
+    "flavor": "Tras cada puerta hay una historia que merece defensa.",
+    "keywords": [],
+    "collectorNumber": 700,
+    "aiTags": [
+      "support"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-first-move-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "forge-anvil",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-23 · Puertas Profundas",
+    "resistance": 7
+  },
+  {
+    "id": "centauros-rastreador-de-las-hierbas",
+    "name": "Rastreador de las Hierbas",
+    "faction": "centauros",
+    "type": "unit",
+    "subtype": "Centauro",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "En marcha: +1 Ataque durante su ataque.",
+    "flavor": "El horizonte cambia de dueño con cada galope.",
+    "keywords": [],
+    "collectorNumber": 701,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "centaur-marching-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "centauros-guardian-de-las-tiendas",
+    "name": "Guardián de las Tiendas",
+    "faction": "centauros",
+    "type": "unit",
+    "subtype": "Centauro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Guardián. Retirada: tras atacar, puede retroceder una casilla.",
+    "flavor": "La hierba se cierra tras el paso de la caravana.",
+    "keywords": [
+      "guard"
+    ],
+    "collectorNumber": 702,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "centaur-retreat"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "attack": 2,
+    "health": 5,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "centauros-sanador-del-rebano",
+    "name": "Sanador del Rebaño",
+    "faction": "centauros",
+    "type": "unit",
+    "subtype": "Centauro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "La primera unidad aliada que se mueve cada turno gana +1 Ataque.",
+    "flavor": "Nunca apuntan al lugar donde está el enemigo.",
+    "keywords": [],
+    "collectorNumber": 703,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "centaur-first-move-buff"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "attack": 1,
+    "health": 4,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "centauros-vigia-del-horizonte",
+    "name": "Vigía del Horizonte",
+    "faction": "centauros",
+    "type": "unit",
+    "subtype": "Centauro",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Al moverse, gana escudo 1.",
+    "flavor": "El horizonte cambia de dueño con cada galope.",
+    "keywords": [],
+    "collectorNumber": 704,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "centaur-move-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "attack": 2,
+    "health": 3,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "centauros-constructor-de-estandartes",
+    "name": "Constructor de Estandartes",
+    "faction": "centauros",
+    "type": "unit",
+    "subtype": "Centauro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "En marcha: +1 Ataque durante su ataque.",
+    "flavor": "La hierba se cierra tras el paso de la caravana.",
+    "keywords": [],
+    "collectorNumber": 705,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "centaur-marching-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "centauros-heraldo-de-las-tribus",
+    "name": "Heraldo de las Tribus",
+    "faction": "centauros",
+    "type": "unit",
+    "subtype": "Centauro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Retirada: tras atacar, puede retroceder una casilla.",
+    "flavor": "Nunca apuntan al lugar donde está el enemigo.",
+    "keywords": [],
+    "collectorNumber": 706,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "centaur-retreat"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "attack": 3,
+    "health": 4,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "centauros-veterano-del-alba",
+    "name": "Veterano del Alba",
+    "faction": "centauros",
+    "type": "unit",
+    "subtype": "Centauro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "La primera unidad aliada que se mueve cada turno gana +1 Ataque.",
+    "flavor": "El horizonte cambia de dueño con cada galope.",
+    "keywords": [],
+    "collectorNumber": 707,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "centaur-first-move-buff"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "attack": 4,
+    "health": 4,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "centauros-carga-de-las-llanuras",
+    "name": "Carga de las Llanuras",
+    "faction": "centauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Tus unidades ganan +1 de Ataque hasta el final del turno.",
+    "flavor": "La hierba se cierra tras el paso de la caravana.",
+    "keywords": [],
+    "collectorNumber": 708,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras"
+  },
+  {
+    "id": "centauros-flecha-en-movimiento",
+    "name": "Flecha en Movimiento",
+    "faction": "centauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Inflige 2 de daño a una pieza enemiga.",
+    "flavor": "Nunca apuntan al lugar donde está el enemigo.",
+    "keywords": [],
+    "collectorNumber": 709,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 2,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras"
+  },
+  {
+    "id": "centauros-rumbo-al-horizonte",
+    "name": "Rumbo al Horizonte",
+    "faction": "centauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Una unidad aliada puede moverse de nuevo este turno.",
+    "flavor": "El horizonte cambia de dueño con cada galope.",
+    "keywords": [],
+    "collectorNumber": 710,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "refresh-move"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras"
+  },
+  {
+    "id": "centauros-vuelta-entre-hierbas",
+    "name": "Vuelta entre Hierbas",
+    "faction": "centauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Tus unidades ganan +1 de Ataque hasta el final del turno.",
+    "flavor": "La hierba se cierra tras el paso de la caravana.",
+    "keywords": [],
+    "collectorNumber": 711,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras"
+  },
+  {
+    "id": "centauros-lluvia-de-flechas",
+    "name": "Lluvia de Flechas",
+    "faction": "centauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Inflige 2 de daño a una pieza enemiga.",
+    "flavor": "Nunca apuntan al lugar donde está el enemigo.",
+    "keywords": [],
+    "collectorNumber": 712,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 2,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras"
+  },
+  {
+    "id": "centauros-retirada-fingida",
+    "name": "Retirada Fingida",
+    "faction": "centauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Una unidad aliada puede moverse de nuevo este turno.",
+    "flavor": "El horizonte cambia de dueño con cada galope.",
+    "keywords": [],
+    "collectorNumber": 713,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "refresh-move"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras"
+  },
+  {
+    "id": "centauros-el-gran-galope",
+    "name": "El Gran Galope",
+    "faction": "centauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "centauros": 2
+      }
+    },
+    "rules": "Tus unidades ganan +1 de Ataque hasta el final del turno.",
+    "flavor": "La hierba se cierra tras el paso de la caravana.",
+    "keywords": [],
+    "collectorNumber": 714,
+    "aiTags": [
+      "value"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras"
+  },
+  {
+    "id": "centauros-campamento-de-las-tribus",
+    "name": "Campamento de las Tribus",
+    "faction": "centauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, si controlas al menos 3 unidades, roba 1 carta.",
+    "flavor": "Nunca apuntan al lugar donde está el enemigo.",
+    "keywords": [],
+    "collectorNumber": 715,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-draw-if-three-units",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "resistance": 4
+  },
+  {
+    "id": "centauros-tienda-del-sanador",
+    "name": "Tienda del Sanador",
+    "faction": "centauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "La primera unidad aliada que muevas cada turno gana escudo 1.",
+    "flavor": "El horizonte cambia de dueño con cada galope.",
+    "keywords": [],
+    "collectorNumber": 716,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-first-move-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "resistance": 4
+  },
+  {
+    "id": "centauros-mirador-de-la-llanura",
+    "name": "Mirador de la Llanura",
+    "faction": "centauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "La hierba se cierra tras el paso de la caravana.",
+    "keywords": [],
+    "collectorNumber": 717,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "resistance": 4
+  },
+  {
+    "id": "centauros-corral-de-la-caravana",
+    "name": "Corral de la Caravana",
+    "faction": "centauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, si controlas al menos 3 unidades, roba 1 carta.",
+    "flavor": "Nunca apuntan al lugar donde está el enemigo.",
+    "keywords": [],
+    "collectorNumber": 718,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-draw-if-three-units",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "resistance": 4
+  },
+  {
+    "id": "centauros-circulo-de-los-ancianos",
+    "name": "Círculo de los Ancianos",
+    "faction": "centauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "centauros": 1
+      }
+    },
+    "rules": "La primera unidad aliada que muevas cada turno gana escudo 1.",
+    "flavor": "El horizonte cambia de dueño con cada galope.",
+    "keywords": [],
+    "collectorNumber": 719,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "dwarf-first-move-shield"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "resistance": 4
+  },
+  {
+    "id": "centauros-refugio-del-horizonte",
+    "name": "Refugio del Horizonte",
+    "faction": "centauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "centauros": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "La hierba se cierra tras el paso de la caravana.",
+    "keywords": [],
+    "collectorNumber": 720,
+    "aiTags": [
+      "support"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "nature-leaves",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-24 · Grandes Llanuras",
+    "resistance": 6
+  },
+  {
+    "id": "minotauros-heraldo-de-los-reyes",
+    "name": "Heraldo de los Reyes",
+    "faction": "minotauros",
+    "type": "unit",
+    "subtype": "Minotauro",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Carga: +1 Ataque durante el ataque.",
+    "flavor": "En la arena, cada paso puede ser el último.",
+    "keywords": [],
+    "collectorNumber": 721,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "minotaur-charge-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "minotauros-arquitecto-del-laberinto",
+    "name": "Arquitecto del Laberinto",
+    "faction": "minotauros",
+    "type": "unit",
+    "subtype": "Minotauro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "La primera unidad aliada que carga cada turno gana +1 Ataque.",
+    "flavor": "Los cuernos conocen la medida exacta de un corredor.",
+    "keywords": [],
+    "collectorNumber": 722,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "minotaur-first-charge-buff"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "minotauros-juez-de-los-desafios",
+    "name": "Juez de los Desafíos",
+    "faction": "minotauros",
+    "type": "unit",
+    "subtype": "Minotauro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Carga: +1 Ataque durante el ataque.",
+    "flavor": "Quien entra en el laberinto acepta sus leyes.",
+    "keywords": [],
+    "collectorNumber": 723,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "minotaur-charge-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "minotauros-defensor-de-las-puertas",
+    "name": "Defensor de las Puertas",
+    "faction": "minotauros",
+    "type": "unit",
+    "subtype": "Minotauro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Guardián. La primera unidad aliada que carga cada turno gana +1 Ataque.",
+    "flavor": "En la arena, cada paso puede ser el último.",
+    "keywords": [
+      "guard"
+    ],
+    "collectorNumber": 724,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "minotaur-first-charge-buff"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "attack": 2,
+    "health": 5,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "minotauros-portador-del-gran-escudo",
+    "name": "Portador del Gran Escudo",
+    "faction": "minotauros",
+    "type": "unit",
+    "subtype": "Minotauro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Carga: +1 Ataque durante el ataque.",
+    "flavor": "Los cuernos conocen la medida exacta de un corredor.",
+    "keywords": [],
+    "collectorNumber": 725,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "minotaur-charge-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "minotauros-heredero-del-asta-rota",
+    "name": "Heredero del Asta Rota",
+    "faction": "minotauros",
+    "type": "unit",
+    "subtype": "Minotauro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "La primera unidad aliada que carga cada turno gana +1 Ataque.",
+    "flavor": "Quien entra en el laberinto acepta sus leyes.",
+    "keywords": [],
+    "collectorNumber": 726,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "minotaur-first-charge-buff"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "minotauros-vigia-de-la-arena",
+    "name": "Vigía de la Arena",
+    "faction": "minotauros",
+    "type": "unit",
+    "subtype": "Minotauro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Carga: +1 Ataque durante el ataque.",
+    "flavor": "En la arena, cada paso puede ser el último.",
+    "keywords": [],
+    "collectorNumber": 727,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "minotaur-charge-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "attack": 1,
+    "health": 3,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "minotauros-el-ultimo-desafio",
+    "name": "El Último Desafío",
+    "faction": "minotauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Inflige 1 de daño a todas las unidades enemigas.",
+    "flavor": "Los cuernos conocen la medida exacta de un corredor.",
+    "keywords": [],
+    "collectorNumber": 728,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage-all-enemies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro"
+  },
+  {
+    "id": "minotauros-carga-del-rey",
+    "name": "Carga del Rey",
+    "faction": "minotauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Tus unidades ganan +1 de Ataque hasta el final del turno.",
+    "flavor": "Quien entra en el laberinto acepta sus leyes.",
+    "keywords": [],
+    "collectorNumber": 729,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro"
+  },
+  {
+    "id": "minotauros-grito-de-la-arena",
+    "name": "Grito de la Arena",
+    "faction": "minotauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una pieza enemiga.",
+    "flavor": "En la arena, cada paso puede ser el último.",
+    "keywords": [],
+    "collectorNumber": 730,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro"
+  },
+  {
+    "id": "minotauros-cerrar-el-pasaje",
+    "name": "Cerrar el Pasaje",
+    "faction": "minotauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Inflige 1 de daño a todas las unidades enemigas.",
+    "flavor": "Los cuernos conocen la medida exacta de un corredor.",
+    "keywords": [],
+    "collectorNumber": 731,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage-all-enemies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro"
+  },
+  {
+    "id": "minotauros-furia-del-campeon",
+    "name": "Furia del Campeón",
+    "faction": "minotauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Tus unidades ganan +1 de Ataque hasta el final del turno.",
+    "flavor": "Quien entra en el laberinto acepta sus leyes.",
+    "keywords": [],
+    "collectorNumber": 732,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro"
+  },
+  {
+    "id": "minotauros-rugido-del-laberinto",
+    "name": "Rugido del Laberinto",
+    "faction": "minotauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una pieza enemiga.",
+    "flavor": "En la arena, cada paso puede ser el último.",
+    "keywords": [],
+    "collectorNumber": 733,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro"
+  },
+  {
+    "id": "minotauros-la-gran-embestida",
+    "name": "La Gran Embestida",
+    "faction": "minotauros",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "minotauros": 2
+      }
+    },
+    "rules": "Inflige 1 de daño a todas las unidades enemigas.",
+    "flavor": "Los cuernos conocen la medida exacta de un corredor.",
+    "keywords": [],
+    "collectorNumber": 734,
+    "aiTags": [
+      "value"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "damage-all-enemies",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro"
+  },
+  {
+    "id": "minotauros-puerta-del-laberinto",
+    "name": "Puerta del Laberinto",
+    "faction": "minotauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "Quien entra en el laberinto acepta sus leyes.",
+    "keywords": [],
+    "collectorNumber": 735,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "resistance": 5
+  },
+  {
+    "id": "minotauros-salon-de-los-escudos",
+    "name": "Salón de los Escudos",
+    "faction": "minotauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada.",
+    "flavor": "En la arena, cada paso puede ser el último.",
+    "keywords": [],
+    "collectorNumber": 736,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-unit",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "resistance": 4
+  },
+  {
+    "id": "minotauros-corredor-de-bronce",
+    "name": "Corredor de Bronce",
+    "faction": "minotauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, si controlas al menos 3 unidades, roba 1 carta.",
+    "flavor": "Los cuernos conocen la medida exacta de un corredor.",
+    "keywords": [],
+    "collectorNumber": 737,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-draw-if-three-units",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "resistance": 4
+  },
+  {
+    "id": "minotauros-gradas-de-los-clanes",
+    "name": "Gradas de los Clanes",
+    "faction": "minotauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "Quien entra en el laberinto acepta sus leyes.",
+    "keywords": [],
+    "collectorNumber": 738,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "resistance": 4
+  },
+  {
+    "id": "minotauros-tumba-de-los-campeones",
+    "name": "Tumba de los Campeones",
+    "faction": "minotauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "minotauros": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada.",
+    "flavor": "En la arena, cada paso puede ser el último.",
+    "keywords": [],
+    "collectorNumber": 739,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-unit",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "resistance": 5
+  },
+  {
+    "id": "minotauros-corazon-del-laberinto",
+    "name": "Corazón del Laberinto",
+    "faction": "minotauros",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "minotauros": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, si controlas al menos 3 unidades, roba 1 carta.",
+    "flavor": "Los cuernos conocen la medida exacta de un corredor.",
+    "keywords": [],
+    "collectorNumber": 740,
+    "aiTags": [
+      "support"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-draw-if-three-units",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "heavy-impact",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "card-destroy"
+    },
+    "set": "NEX-25 · Reyes Minotauro",
+    "resistance": 6
+  },
+  {
+    "id": "chamana-de-la-ceniza",
+    "name": "Chamana de la Ceniza",
+    "faction": "orcos",
+    "type": "unit",
+    "subtype": "Orco",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "orcos": 2
+      }
+    },
+    "rules": "Con 3 Trofeos: +1 de Ataque.",
+    "flavor": "La ceniza recuerda qué manos encendieron la guerra.",
+    "keywords": [],
+    "collectorNumber": 741,
+    "aiTags": [
+      "board"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "horde-threshold-attack",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza",
+    "attack": 1,
+    "health": 4,
+    "range": 2,
+    "movement": 1
+  },
+  {
+    "id": "el-que-vuelve-de-la-pila",
+    "name": "El Que Vuelve de la Pila",
+    "faction": "orcos",
+    "type": "unit",
+    "subtype": "Orco",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "orcos": 2
+      }
+    },
+    "rules": "Cuando esta unidad es destruida, ganas 1 Trofeo adicional.",
+    "flavor": "Ningún botín se reparte antes de contar a los caídos.",
+    "keywords": [],
+    "collectorNumber": 742,
+    "aiTags": [
+      "board"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "horde-extra-trophy-on-death",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza",
+    "attack": 5,
+    "health": 5,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "golpe-al-caido",
+    "name": "Golpe Al Caido",
+    "faction": "orcos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "orcos": 1
+      }
+    },
+    "rules": "Roba 2 cartas.",
+    "flavor": "El hierro robado aún lleva las marcas de sus antiguos dueños.",
+    "keywords": [],
+    "collectorNumber": 743,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 2
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza"
+  },
+  {
+    "id": "carne-para-la-horda",
+    "name": "Carne Para la Horda",
+    "faction": "orcos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "orcos": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una pieza enemiga.",
+    "flavor": "La ceniza recuerda qué manos encendieron la guerra.",
+    "keywords": [],
+    "collectorNumber": 744,
+    "aiTags": [
+      "value"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza"
+  },
+  {
+    "id": "la-ultima-carga",
+    "name": "La Ultima Carga",
+    "faction": "orcos",
+    "type": "instant",
+    "subtype": "Conjuro",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "orcos": 2
+      }
+    },
+    "rules": "Tus unidades ganan +1 de Ataque hasta el final del turno.",
+    "flavor": "Ningún botín se reparte antes de contar a los caídos.",
+    "keywords": [],
+    "collectorNumber": 745,
+    "aiTags": [
+      "value"
+    ],
+    "unique": true,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza"
+  },
+  {
+    "id": "hoguera-del-campamento",
+    "name": "Hoguera del Campamento",
+    "faction": "orcos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "orcos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada.",
+    "flavor": "El hierro robado aún lleva las marcas de sus antiguos dueños.",
+    "keywords": [],
+    "collectorNumber": 746,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-unit",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza",
+    "resistance": 3
+  },
+  {
+    "id": "pozo-de-despojos",
+    "name": "Pozo de Despojos",
+    "faction": "orcos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "orcos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "La ceniza recuerda qué manos encendieron la guerra.",
+    "keywords": [],
+    "collectorNumber": 747,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza",
+    "resistance": 4
+  },
+  {
+    "id": "arena-de-desafios",
+    "name": "Arena de Desafios",
+    "faction": "orcos",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "orcos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada.",
+    "flavor": "Ningún botín se reparte antes de contar a los caídos.",
+    "keywords": [],
+    "collectorNumber": 748,
+    "aiTags": [
+      "support"
+    ],
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-unit",
+        "value": 1
+      }
+    ],
+    "vfx": {
+      "summonEffect": "fury-cracks",
+      "attackEffect": "rage-flare",
+      "impactEffect": "heavy-impact",
+      "deathEffect": "ash-burst"
+    },
+    "set": "NEX-20 · La Horda de Ceniza",
+    "resistance": 5
+  }
+]

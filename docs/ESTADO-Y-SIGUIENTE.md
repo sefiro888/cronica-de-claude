@@ -1,5 +1,11 @@
 # Estado del proyecto y por dónde seguir
 
+## Seis mazos completos para probar (1 de diciembre de 2026)
+
+Orcos, Corsarios, Hongos, Enanos, Centauros y Minotauros tienen ahora **30 cartas de juego distintas y una fuente** por facción. Se añadieron 110 cartas al catálogo, para un total de 748. Los mazos iniciales conservan 20 fuentes y ahora llevan una copia de cada carta de juego. Las ilustraciones conceptuales anteriores se conservan; las elegidas se muestran como arte de carta y en la vista completa. Las pruebas del catálogo comprueban identificadores, recursos y validez de los mazos.
+
+Es una **pasada jugable para recoger comentarios del propietario**, no una aprobación definitiva de reglas o equilibrio. Los dosieres originales siguen en `tools/datos/` y `docs/DISENO-CARTAS-*.md`. Algunas habilidades allí descritas requieren decisiones o interacciones que el motor aún no implementa; para poder jugar ya se les asignó un efecto existente y se escribió el texto visible de la carta conforme a ese efecto. El mapeo reproducible está en `tools/integrate-faction-complements.py` y el resultado en `src/game/factionComplements.json`. **Siguiente paso:** probar las seis facciones en partidas completas, identificar cartas que se sienten iguales o desajustadas y sustituir las adaptaciones por las reglas distintivas del dosier mediante nuevas mecánicas y pruebas dirigidas.
+
 ## Obstáculos y suelo de Colosos (30 de noviembre de 2026)
 
 Las ruinas rompibles tienen ahora mayor altura, una base y fragmentos irregulares para que su silueta se lea antes del ataque. Cada estilo conserva su material y color. En el Valle del Ámbar, la barrera es un resto fósil con ámbar en lugar del tronco genérico de bosque. Los cuatro campos de rutas nuevos colocan un par simétrico de obstáculos rompibles y otro de coberturas en zonas que no cortan el paso. La animación de derrumbe y la regla de gastar el ataque para abrir camino siguen siendo las mismas.

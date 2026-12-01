@@ -2,6 +2,7 @@ import { FACTION_BY_ID } from './factions';
 import { CardDefinitionSchema } from './schemas';
 import { READY_EXPANSION_CARDS } from './expansionCards';
 import colososData from './colososData.json' with { type: 'json' };
+import factionComplementsData from './factionComplements.json' with { type: 'json' };
 import type { CardDefinition, CardSfx, FactionId, ManaCost } from './types';
 
 type CardSeed = Omit<
@@ -4525,7 +4526,10 @@ const colososCards: readonly CardDefinition[] = colososData.map((entry) => {
     set: 'NEX-26 · La Era de los Colosos' } as CardSeed);
 });
 
+const factionComplements = factionComplementsData.map((seed) => defineCard(seed as CardSeed));
+
 export const CARDS = Object.freeze([
+  ...factionComplements,
   ...colososCards, ...minotaurosCards, ...centaurosCards, ...enanosCards, ...hongosCards, ...corsariosCards, ...orcosCards, ...furyCards, ...arcaneCards, ...natureCards, ...orderCards, ...shadowCards, ...voidCards,
   ...secondWaveCards,
   ...dunaCards,
@@ -4541,8 +4545,8 @@ export const CARDS = Object.freeze([
   ...READY_EXPANSION_CARDS,
 ]) as readonly CardDefinition[];
 
-if (CARDS.length !== 638 || new Set(CARDS.map((card) => card.id)).size !== 638) {
-  throw new Error('El catálogo debe contener 638 cartas con identificadores únicos.');
+if (CARDS.length !== 748 || new Set(CARDS.map((card) => card.id)).size !== 748) {
+  throw new Error('El catálogo debe contener 748 cartas con identificadores únicos.');
 }
 
 export const CARD_BY_ID: Readonly<Record<string, CardDefinition>> = Object.freeze(

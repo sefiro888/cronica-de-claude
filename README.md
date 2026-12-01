@@ -1,5 +1,7 @@
 # Crónicas del Nexo
 
+**Actualización del 1 de diciembre de 2026:** Orcos, Corsarios, Hongos, Enanos, Centauros y Minotauros tienen ahora 31 diseños jugables cada uno: una fuente y 30 cartas de juego. Sus mazos iniciales incluyen las 30 cartas distintas, con ilustraciones propias. El catálogo suma 748 cartas. Esta es una primera pasada para probar partidas; los efectos complejos de los dosieres que todavía no admite el motor se han adaptado a efectos ejecutables y el equilibrio queda pendiente de las pruebas con jugadores. Véase [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md).
+
 **Actualización del 29 de noviembre de 2026:** las 26 facciones, incluida Colosos con Turia, Esencia de Ámbar, Nidos, Extinción y Valle del Ámbar, están en `main`. El equilibrio con jugadores sigue pendiente. El estado detallado y los pasos de prueba están en [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md). Las cifras de los apartados históricos describen etapas anteriores.
 
 **[▶ Jugar en el navegador](https://sefiro888.github.io/cronicas-nube/)**

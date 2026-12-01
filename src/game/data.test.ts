@@ -18,11 +18,13 @@ describe('catálogo del Nexo', () => {
     expect(FACTIONS.filter((faction) => !faction.unlocked)).toHaveLength(0);
   });
 
-  it('contiene 638 diseños únicos, incluidas las primeras selecciones nuevas', () => {
-    expect(CARDS).toHaveLength(638);
-    expect(new Set(CARDS.map((card) => card.id)).size).toBe(638);
+  it('contiene 748 diseños únicos, incluidos los mazos nuevos completos', () => {
+    expect(CARDS).toHaveLength(748);
+    expect(new Set(CARDS.map((card) => card.id)).size).toBe(748);
     expect(cardsForFaction('colosos')).toHaveLength(45);
-    expect(cardsForFaction('orcos')).toHaveLength(23);
+    for (const faction of ['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros'] as const) {
+      expect(cardsForFaction(faction), faction).toHaveLength(31);
+    }
     // La segunda oleada reparte exactamente 4 cartas por facción, así que
     // ninguna se queda atrás respecto a las demás.
     expect(cardsForFaction('fury')).toHaveLength(21);
@@ -136,6 +138,16 @@ describe('mazos iniciales', () => {
       manaCards: 20,
       nonManaCards: 30,
     });
+  });
+
+  it('incluye las 30 cartas distintas de cada facción ampliada en su mazo inicial', () => {
+    for (const faction of ['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros'] as const) {
+      const deck = STARTER_DECKS.find((entry) => entry.faction === faction)!;
+      const nonMana = deck.cards.filter((entry) => CARD_BY_ID[entry.cardId]?.type !== 'mana');
+      expect(nonMana, faction).toHaveLength(30);
+      expect(nonMana.every((entry) => entry.count === 1), faction).toBe(true);
+      expect(new Set(nonMana.map((entry) => entry.cardId)).size, faction).toBe(30);
+    }
   });
 
   it('incluye todas las cartas obligatorias de su facción', () => {

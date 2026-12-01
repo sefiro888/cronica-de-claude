@@ -1,4 +1,5 @@
 import { CommanderDefinitionSchema, DeckDefinitionSchema } from './schemas';
+import { cardsForFaction } from './cards';
 import type { CommanderDefinition, DeckDefinition } from './types';
 
 export const COMMANDERS = [
@@ -1245,41 +1246,38 @@ const orcosDeck = DeckDefinitionSchema.parse({
   id: 'horda-ceniza-prueba', name: 'La Horda de Ceniza · prueba', faction: 'orcos', commanderId: 'ghorak-el-que-cuenta-cascos',
   cards: [
     { cardId: 'fuente-orcos', count: 20 },
-    ...['rufian-de-primera-linea', 'cachorro-de-la-horda', 'arquera-de-colmillo', 'jinete-de-hiena-gris', 'tamborilero-de-guerra', 'comedor-de-despojos', 'portador-de-cascos', 'bruto-de-hierro-viejo', 'rastreadora-de-sangre', 'berserker-de-la-pira'].map((cardId) => ({ cardId, count: 2 })),
-    ...['matriarca-del-hueso', 'verdugo-de-la-horda', 'rinoceronte-de-guerra', 'reparto-del-botin', 'sangre-en-la-tierra', 'tambor-de-la-horda', 'empalizada-de-huesos', 'estandarte-de-cascos'].map((cardId) => ({ cardId, count: 1 })),
-    { cardId: 'grito-de-guerra', count: 2 },
+    ...cardsForFaction('orcos').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 })),
   ],
 }) as DeckDefinition;
 
 const corsariosDeck = DeckDefinitionSchema.parse({
   id: 'corsarios-niebla-prueba', name: 'Corsarios de la Niebla · prueba', faction: 'corsarios', commanderId: 'marek-el-sin-puerto',
   cards: [{ cardId: 'corsarios-fuente-de-bruma', count: 20 },
-    ...['vigia-de-la-niebla', 'abordador-del-velo', 'espadachin-del-muelle', 'guardian-del-botin', 'capitan-de-la-quilla-negra', 'manto-de-niebla', 'tesoro-del-naufragio'].map((tail) => ({ cardId: `corsarios-${tail}`, count: 4 })),
-    { cardId: 'corsarios-navio-de-la-quilla-negra', count: 2 }],
+    ...cardsForFaction('corsarios').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const hongosDeck = DeckDefinitionSchema.parse({
   id: 'hongos-red-prueba', name: 'Pueblo de los Hongos · prueba', faction: 'hongos', commanderId: 'lumino-voz-de-la-red',
   cards: [{ cardId: 'hongos-fuente-de-micelio', count: 20 },
-    ...['jardinero-de-esporas', 'guardian-del-micelio', 'vigia-del-puente-vivo', 'maestro-cultivador', 'caminante-de-raices', 'sanador-de-la-comunidad', 'corredor-del-estanque', 'tejedor-de-filamentos', 'coloso-de-la-caverna', 'santuario-de-esporas'].map((tail) => ({ cardId: `hongos-${tail}`, count: 3 }))],
+    ...cardsForFaction('hongos').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const enanosDeck = DeckDefinitionSchema.parse({
   id: 'enanos-puertas-prueba', name: 'Enanos de las Puertas · prueba', faction: 'enanos', commanderId: 'brottor-guardian-del-umbral',
   cards: [{ cardId: 'enanos-fuente-del-umbral', count: 20 },
-    ...['cantero-del-porton', 'escudero-de-la-puerta', 'maestro-de-llaves', 'vigia-de-las-murallas', 'guardian-del-umbral', 'lancero-del-pasadizo', 'coloso-de-las-puertas', 'sellar-el-umbral', 'bastion-del-umbral', 'pasadizo-de-los-clanes'].map((tail) => ({ cardId: `enanos-${tail}`, count: 3 }))],
+    ...cardsForFaction('enanos').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const centaurosDeck = DeckDefinitionSchema.parse({
   id: 'centauros-marcha-prueba', name: 'Centauros de las Llanuras · prueba', faction: 'centauros', commanderId: 'sairon-explorador-del-horizonte',
   cards: [{ cardId: 'centauros-fuente-del-horizonte', count: 20 },
-    ...['mensajero-de-la-llanura', 'arquero-de-la-colina', 'lancero-del-campamento', 'corredor-del-rio', 'jinete-de-la-tormenta', 'arquero-de-la-luna', 'defensor-de-la-caravana', 'senor-de-las-grandes-llanuras', 'estandarte-del-viento', 'alarma-de-la-caravana'].map((tail) => ({ cardId: `centauros-${tail}`, count: 3 }))],
+    ...cardsForFaction('centauros').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const minotaurosDeck = DeckDefinitionSchema.parse({
   id: 'minotauros-carga-prueba', name: 'Reyes Minotauro · prueba', faction: 'minotauros', commanderId: 'dhorak-rey-del-umbral-de-arena',
   cards: [{ cardId: 'minotauros-fuente-del-laberinto', count: 20 },
-    ...['guerrero-del-umbral', 'veterano-de-la-arena', 'campeon-de-bronce', 'lancero-del-corredor', 'caminante-del-laberinto', 'guardia-del-pasaje', 'senor-de-la-puerta', 'titan-de-los-pasajes', 'desafio-de-honor', 'arena-de-los-reyes'].map((tail) => ({ cardId: `minotauros-${tail}`, count: 3 }))],
+    ...cardsForFaction('minotauros').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const colososDeck = DeckDefinitionSchema.parse({
