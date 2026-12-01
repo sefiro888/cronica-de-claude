@@ -98,3 +98,35 @@ export function EssenceStream({ from, to, durationMs }: { from: readonly [number
   </group>
 }
 
+/** El poder aparece primero en el altar y avanza hacia el centro del campo. */
+export function CommanderPulse({ at, tone, durationMs }: { at: readonly [number, number]; tone: string; durationMs: number }) {
+  const progress = useProgress(durationMs)
+  const altar = useRef<Mesh>(null)
+  const wave = useRef<Mesh>(null)
+  const direction = at[1] > 0 ? -1 : 1
+  useFrame(() => {
+    const p = progress.current
+    if (altar.current) {
+      altar.current.scale.setScalar(0.5 + p * 2.4)
+      ;(altar.current.material as MeshBasicMaterial).opacity = (1 - p) * 0.78
+    }
+    if (wave.current) {
+      const travel = MathUtils.clamp((p - 0.12) / 0.78, 0, 1)
+      wave.current.visible = travel > 0 && travel < 1
+      wave.current.position.z = at[1] + direction * travel * Math.abs(at[1])
+      wave.current.scale.set(0.7 + travel * 2.3, 0.7 + travel * 0.9, 1)
+      ;(wave.current.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * travel) * 0.6
+    }
+  })
+  return <group>
+    <mesh ref={altar} position={[at[0], 0.15, at[1]]} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[0.38, 0.5, 24]} />
+      <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+    </mesh>
+    <mesh ref={wave} position={[at[0], 0.18, at[1]]} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[0.45, 0.57, 24, 1, 0, Math.PI]} />
+      <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+    </mesh>
+  </group>
+}
+

@@ -27,7 +27,7 @@ import { spellChoreography } from './spellScene'
 import type { CastImpact } from './castImpact'
 import { ARRIVAL_LANDING } from './arrivalMotion'
 import { ImpactDebris, materialOf } from './ImpactDebris'
-import { EssenceStream, GuardDeflection, VictoryClimax } from './BattleAccents'
+import { CommanderPulse, EssenceStream, GuardDeflection, VictoryClimax } from './BattleAccents'
 
 /** Color y textura de brillo por facción — a juego con `accentColor` en `factions.ts`. */
 const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonly glow: GlowTint }>> = {
@@ -505,6 +505,10 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="hit" durationMs={event.durationMs} />}
         {!reducedMotion && <HitSpill at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} amount={event.amount ?? 1} />}
         {!reducedMotion && CARD_BY_ID[event.targetCardId ?? '']?.keywords.includes('guard') && <GuardDeflection at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
+        {!reducedMotion && event.effectId === 'goblin-petardazo' && event.from && <AttackTrail
+          from={[boardX(event.from.x), boardZ(event.from.y)]} to={[boardX(event.to.x), boardZ(event.to.y)]}
+          tone="#ffb347" faction="goblins" durationMs={event.durationMs} melee={false} spell
+        />}
         </>
       ) : null
     case 'move':
@@ -546,8 +550,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
 export function EventEffects(props: EventEffectsProps) {
   const { event, impact, reducedMotion } = props
   const faction = event.faction ?? (event.cast?.kind === 'power' ? COMMANDER_BY_ID[event.cast.sourceId]?.faction : CARD_BY_ID[event.cardId ?? '']?.faction)
+  const commanderAt = event.actorId ? NEXUS_POSITION[`${event.actorId}-nexus`] : undefined
   return <>
     <EventBody {...props} />
+    {!reducedMotion && event.type === 'spell' && event.cast?.kind === 'power' && commanderAt && (
+      <CommanderPulse at={commanderAt} tone={toneOf(event.effectId, faction)} durationMs={event.durationMs} />
+    )}
     {event.type === 'spell' && event.cast && faction && (
       <SpellChoreography event={event} impact={impact} faction={faction} reducedMotion={reducedMotion} />
     )}
