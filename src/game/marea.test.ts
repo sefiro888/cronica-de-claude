@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createMatch } from './engine';
+import { applyAction, createMatch } from './engine';
 import { STARTER_DECKS } from './decks';
 import { isPushImmune, pushAll, pushDestination, pushOne, tidePhase } from './marea';
 import type { BoardPiece, MatchState } from './types';
@@ -74,6 +74,22 @@ describe('el empuje', () => {
     expect(blocked).toHaveLength(0);
     expect(pushed.board.find((p) => p.instanceId === detras.instanceId)!.position).toEqual({ x: 2, y: 2 });
     expect(pushed.board.find((p) => p.instanceId === frente.instanceId)!.position).toEqual({ x: 2, y: 3 });
+  });
+
+  it('anuncia la ruta de un empuje de Marea para su animación y repetición', () => {
+    const victim = piece('nadadora-de-arrecife', 3, 4);
+    const base = baseMatch();
+    const state: MatchState = { ...base, phase: 'main', activePlayer: 'player', board: [victim],
+      players: { ...base.players, player: { ...base.players.player,
+        hand: [{ cardId: 'resaca-subita', instanceId: 'resaca' }],
+        resources: [{ instanceId: 'mana-marea', cardId: 'fuente-marea', faction: 'marea', exhausted: false }],
+      } } };
+    const result = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'resaca',
+      target: { kind: 'piece', pieceId: victim.instanceId } });
+    expect(result.ok).toBe(true);
+    expect(result.state.animations.find((event) => event.effectId === 'forced-push')).toMatchObject({
+      type: 'move', from: { x: 3, y: 4 }, to: { x: 3, y: 2 }, faction: 'marea',
+    });
   });
 
   it('informa de quién no pudo moverse, que es lo que la Vorágine aturde', () => {

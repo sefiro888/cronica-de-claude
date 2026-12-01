@@ -27,7 +27,7 @@ import { spellChoreography } from './spellScene'
 import type { CastImpact } from './castImpact'
 import { ARRIVAL_LANDING } from './arrivalMotion'
 import { ImpactDebris, materialOf } from './ImpactDebris'
-import { CommanderPulse, EssenceStream, GuardDeflection, VictoryClimax } from './BattleAccents'
+import { CommanderPulse, EssenceStream, ForcedPushWake, GuardDeflection, UniqueArrival, VictoryClimax } from './BattleAccents'
 
 /** Color y textura de brillo por facción — a juego con `accentColor` en `factions.ts`. */
 const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonly glow: GlowTint }>> = {
@@ -432,6 +432,7 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
           {card && !reducedMotion && (
             <RarityArrival at={[boardX(event.to.x), boardZ(event.to.y)]} rarity={card.rarity} tone={tone} durationMs={event.durationMs} landing={ARRIVAL_LANDING} />
           )}
+          {card?.unique && !reducedMotion && <UniqueArrival at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />}
         </>
       ) : null
     case 'attack': {
@@ -514,7 +515,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
     case 'move':
       // Casillas vivas: al pisar la losa se levanta un anillo de polvo.
       return event.to && !reducedMotion
-        ? <StepRipple at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />
+        ? <>
+          <StepRipple at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />
+          {event.effectId === 'forced-push' && event.from && <ForcedPushWake
+            from={[boardX(event.from.x), boardZ(event.from.y)]} to={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs}
+          />}
+        </>
         : null
     case 'shield':
       return event.to ? <>

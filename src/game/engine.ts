@@ -30,6 +30,7 @@ import type {
   CardInstance,
   CommanderDefinition,
   DeckDefinition,
+  FactionId,
   GameAction,
   GameErrorCode,
   Keyword,
@@ -62,6 +63,20 @@ const enqueue = (state: MatchState, ...drafts: readonly AnimationDraft[]): Match
   let nextId = state.nextId;
   const events = drafts.map((draft) => ({ ...draft, id: `event-${nextId++}` }));
   return { ...state, nextId, animations: [...state.animations, ...events] };
+};
+
+/** Anuncia únicamente desplazamientos provocados por empuje para la repetición visual y PvP. */
+const announcePushes = (before: MatchState, after: MatchState, sourceFaction: FactionId): MatchState => {
+  if (sourceFaction !== 'marea') return after;
+  const previous = new Map(before.board.map((piece) => [piece.instanceId, piece]));
+  const moves: AnimationDraft[] = [];
+  for (const piece of after.board) {
+    const origin = previous.get(piece.instanceId);
+    if (!origin || (origin.position.x === piece.position.x && origin.position.y === piece.position.y)) continue;
+    moves.push({ type: 'move', actorId: piece.instanceId, from: origin.position, to: piece.position,
+      cardId: piece.cardId, faction: sourceFaction, effectId: 'forced-push', durationMs: 440 });
+  }
+  return moves.length ? enqueue(after, ...moves) : after;
 };
 
 const fail = (state: MatchState, code: GameErrorCode, message: string): ActionResult => ({
@@ -1508,10 +1523,10 @@ const resolveSpell = (
         }),
       };
     } else if (effect.kind === 'push-target' && targetPiece) {
-      next = stabilizeFormation(pushOne(next, caster, targetPiece.instanceId, effect.amount, effect.toward ?? 'away'));
+      next = announcePushes(next, stabilizeFormation(pushOne(next, caster, targetPiece.instanceId, effect.amount, effect.toward ?? 'away')), card.faction);
     } else if (effect.kind === 'push-all-enemies') {
       const pushed = pushAll(next, caster, effect.amount, effect.toward, stabilizeFormation);
-      next = pushed.state;
+      next = announcePushes(next, pushed.state, card.faction);
       if (effect.stunIfBlocked) {
         // Las que no tuvieron hueco donde ir quedan aturdidas: el remolino no
         // las mueve, pero tampoco las deja atacar.
@@ -3018,7 +3033,7 @@ const applyOnAttackExtras = (
   // Marea — el Lanzarredes aparta a quien golpea en vez de rematarlo.
   const netPush = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'push-on-attack');
   if (netPush?.kind === 'passive' && defenderId) {
-    next = stabilizeFormation(pushOne(next, playerId, defenderId, netPush.value ?? 1));
+    next = announcePushes(next, stabilizeFormation(pushOne(next, playerId, defenderId, netPush.value ?? 1)), card.faction);
   }
   // Marea — la Mensajera de Espuma solo trae noticias con el agua baja.
   const foamDraw = card.effects.find(
@@ -3906,7 +3921,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
           .filter((piece) => piece.owner === enemyId && pieceDefinition(piece)?.type === 'unit')
           .slice()
           .sort((a, b) => Math.abs(a.position.y - ownNexusRow) - Math.abs(b.position.y - ownNexusRow))[0];
-        if (closest) next = stabilizeFormation(pushOne(next, playerId, closest.instanceId, value));
+        if (closest) next = announcePushes(next, stabilizeFormation(pushOne(next, playerId, closest.instanceId, value)), card.faction);
       } else if (effect.id === 'upkeep-drain-nexus') {
         // Drena y cura en el mismo gesto, como la pasiva de Malachar.
         const result = damageNexus(next, enemyId, value, playerId, structure.instanceId, card);

@@ -130,3 +130,44 @@ export function CommanderPulse({ at, tone, durationMs }: { at: readonly [number,
   </group>
 }
 
+/** Ola baja que sigue la ruta de un empuje, sin partículas ni luces nuevas. */
+export function ForcedPushWake({ from, to, durationMs }: { from: readonly [number, number]; to: readonly [number, number]; durationMs: number }) {
+  const progress = useProgress(durationMs)
+  const crest = useRef<Mesh>(null)
+  const yaw = Math.atan2(to[0] - from[0], to[1] - from[1])
+  useFrame(() => {
+    if (!crest.current) return
+    const p = progress.current
+    crest.current.position.set(MathUtils.lerp(from[0], to[0], p), 0.22 + 0.15 * Math.sin(Math.PI * p), MathUtils.lerp(from[1], to[1], p))
+    crest.current.scale.set(0.7 + p * 0.45, 0.7 + 0.5 * Math.sin(Math.PI * p), 1)
+    ;(crest.current.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * p) * 0.76
+  })
+  return <mesh ref={crest} rotation={[-Math.PI / 3, yaw, 0]}>
+    <ringGeometry args={[0.26, 0.45, 18, 1, 0, Math.PI]} />
+    <meshBasicMaterial color="#78e6dd" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+  </mesh>
+}
+
+/** Cuatro marcas alrededor de una carta única; dejan libre su ilustración. */
+export function UniqueArrival({ at, tone, durationMs }: { at: readonly [number, number]; tone: string; durationMs: number }) {
+  const progress = useProgress(durationMs)
+  const marks = useRef<Group>(null)
+  useFrame(() => {
+    const p = progress.current
+    const visible = Math.sin(Math.PI * MathUtils.clamp((p - 0.3) / 0.7, 0, 1))
+    if (!marks.current) return
+    marks.current.rotation.y = p * Math.PI * 0.7
+    marks.current.children.forEach((child, index) => {
+      child.position.y = 0.2 + visible * (0.25 + index * 0.04)
+      child.scale.setScalar(Math.max(0.001, visible * 0.23))
+      ;((child as Mesh).material as MeshBasicMaterial).opacity = visible * 0.85
+    })
+  })
+  return <group ref={marks} position={[at[0], 0, at[1]]}>
+    {[0, 1, 2, 3].map((index) => <mesh key={index} position={[Math.cos(index * Math.PI / 2) * 0.62, 0, Math.sin(index * Math.PI / 2) * 0.62]}>
+      <tetrahedronGeometry args={[1, 0]} />
+      <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+    </mesh>)}
+  </group>
+}
+
