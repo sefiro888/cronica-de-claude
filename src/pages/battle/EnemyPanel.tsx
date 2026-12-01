@@ -6,10 +6,11 @@ import styles from '../BattlePage.module.css'
 interface EnemyPanelProps {
   rival: PlayerState
   onClose: () => void
+  onInspectDiscard: () => void
 }
 
 /** Panel desplegable con los datos del rival: vida, esencia, mazo y descarte. */
-export function EnemyPanel({ rival, onClose }: EnemyPanelProps) {
+export function EnemyPanel({ rival, onClose, onInspectDiscard }: EnemyPanelProps) {
   const commander = COMMANDER_BY_ID[rival.commanderId]
   const mana = summarizeMana(rival.resources)
   return (
@@ -26,7 +27,7 @@ export function EnemyPanel({ rival, onClose }: EnemyPanelProps) {
       <div className={styles.deckCounters}>
         <div className={styles.counter}><strong key={rival.hand.length}>{rival.hand.length}</strong><span>Mano</span></div>
         <div className={styles.counter}><strong key={rival.deck.length}>{rival.deck.length}</strong><span>Mazo</span></div>
-        <div className={styles.counter}><strong key={rival.discard.length}>{rival.discard.length}</strong><span>Descarte</span></div>
+        <button type="button" className={`${styles.counter} ${styles.counterButton}`} onClick={onInspectDiscard} aria-label={`Ver descarte rival: ${rival.discard.length} cartas`}><strong key={rival.discard.length}>{rival.discard.length}</strong><span>Descarte</span></button>
       </div>
       <p className={styles.essenceNote} title={ESSENCE_LABELS[commander?.faction ?? 'fury']}>
         Esencia: <strong>{mana.available} / {mana.total}</strong>{mana.exhausted > 0 ? ` · ${mana.exhausted} agotadas` : ''}

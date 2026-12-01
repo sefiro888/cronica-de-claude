@@ -30,21 +30,31 @@ const stageImports: Partial<Record<Exclude<ScenarioId, 'auto'>, () => Promise<un
 const warmedImages = new Set<string>()
 
 /** Anticipa solo los recursos de la partida elegida, sin descargar el catálogo entero. */
-export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, commanderId: string): void {
+export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, commanderId: string, opponent?: DeckDefinition): void {
   const stage = resolveScenario(scenario, deck.faction)
   void (isFactionStage(stage) ? import('./scenarios/FactionStage') : stageImports[stage]?.())?.catch(() => {
     // La carga normal de la batalla puede reintentar el módulo.
   })
 
-  const source = deck.cards.find(({ cardId }) => CARD_BY_ID[cardId]?.type === 'mana')
-  const firstCards = deck.cards.filter(({ cardId }) => CARD_BY_ID[cardId]?.type !== 'mana').slice(0, 5)
-  const art = [COMMANDER_BY_ID[commanderId]?.art.webp, source && CARD_BY_ID[source.cardId]?.art.webp,
-    ...firstCards.map(({ cardId }) => CARD_BY_ID[cardId]?.art.webp)]
-  for (const path of art) {
-    if (!path || warmedImages.has(path)) continue
-    warmedImages.add(path)
-    const image = new Image()
-    image.decoding = 'async'
-    image.src = withBase(path)
+  const warm = () => {
+    const art = [COMMANDER_BY_ID[commanderId]?.art.webp]
+    for (const selected of [deck, opponent]) {
+      if (!selected) continue
+      if (selected !== deck) art.push(COMMANDER_BY_ID[selected.commanderId]?.art.webp)
+      const source = selected.cards.find(({ cardId }) => CARD_BY_ID[cardId]?.type === 'mana')
+      art.push(source && CARD_BY_ID[source.cardId]?.art.webp)
+      art.push(...selected.cards.filter(({ cardId }) => CARD_BY_ID[cardId]?.type !== 'mana').slice(0, 5)
+        .map(({ cardId }) => CARD_BY_ID[cardId]?.art.webp))
+    }
+    for (const path of art) {
+      if (!path || warmedImages.has(path)) continue
+      warmedImages.add(path)
+      const image = new Image()
+      image.decoding = 'async'
+      image.src = withBase(path)
+    }
   }
+  // La selección debe responder de inmediato; se calientan imágenes en tiempo ocioso.
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(warm, { timeout: 1500 })
+  else window.setTimeout(warm, 180)
 }

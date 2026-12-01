@@ -84,16 +84,15 @@ export function PlayPage() {
   const deck = useMemo(() => STARTER_DECKS.find((candidate) => candidate.id === preferences.selectedDeckId) ?? STARTER_DECKS[0]!, [preferences.selectedDeckId])
   const commanderId = commanderForDeck(deck, preferences.commanderByDeck[deck.id]).id
 
-  useEffect(() => {
-    // Deja responder al selector antes de cargar el escenario y unas pocas cartas.
-    const timer = window.setTimeout(() => preloadBattleAssets(deck, preferences.scenario, commanderId), 450)
-    return () => window.clearTimeout(timer)
-  }, [deck, preferences.scenario, commanderId])
-
   const rival = useMemo(
     () => STARTER_DECKS.find((candidate) => candidate.id === preferences.opponentDeckId),
     [preferences.opponentDeckId],
   )
+  useEffect(() => {
+    // Deja responder al selector antes de anticipar solo las cartas de ambos mazos elegidos.
+    const timer = window.setTimeout(() => preloadBattleAssets(deck, preferences.scenario, commanderId, rival), 450)
+    return () => window.clearTimeout(timer)
+  }, [deck, preferences.scenario, commanderId, rival])
   const rivalHint = rival
     ? DECK_DESCRIPTIONS[rival.faction] ?? ''
     // El número sale del catálogo: decía «las otras cinco» a mano y se quedó

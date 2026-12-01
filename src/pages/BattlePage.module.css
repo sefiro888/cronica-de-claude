@@ -110,6 +110,24 @@
 .counter { padding: 9px 6px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); text-align: center; }
 .counter strong { display: block; font-family: var(--display); color: #d9d2c3; font-size: 18px; animation: statPop .32s ease; }
 .counter span { color: #716f69; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+.counterButton { width: 100%; color: inherit; font: inherit; cursor: pointer; }
+.counterButton:hover, .counterButton:focus-visible { border-color: var(--gold); background: rgba(215, 173, 90, .1); outline: none; }
+.discardDialog { width: min(660px, calc(100vw - 60px)); max-height: min(680px, calc(100vh - 100px)); display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line-bright); background: linear-gradient(145deg,#191b26,#0e1017); box-shadow: 0 35px 100px #000; }
+.discardHeading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.discardHeading small { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .2em; }
+.discardHeading h2 { margin: 6px 0 20px; color: var(--ivory); font: 500 26px var(--display); }
+.discardHeading h2 span { color: #a9a39a; font-size: 18px; }
+.discardHeading button { width: 32px; height: 32px; border: 1px solid #ffffff30; background: #ffffff0a; color: var(--ivory); font-size: 21px; cursor: pointer; }
+.discardCards { min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.discardCard { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 7px; border: 1px solid #ffffff20; background: #ffffff08; color: var(--ivory); text-align: left; cursor: pointer; }
+.discardCard:hover, .discardCard:focus-visible { border-color: var(--gold); background: #d7ad5a1a; outline: none; }
+.discardCard img { width: 44px; height: 54px; flex: 0 0 auto; object-fit: cover; border: 1px solid #ffffff20; }
+.discardCard span { min-width: 0; flex: 1; }
+.discardCard strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.discardCard small { display: block; margin-top: 4px; color: #a9a39a; font-size: 10px; }
+.discardCard b { color: var(--gold); font-size: 13px; }
+.discardEmpty, .discardFootnote { color: #aaa59d; font-size: 12px; }
+.discardFootnote { margin: 18px 0 0; }
 .essenceNote { margin: 12px 0 0; color: #918e86; font-size: 10px; }
 .essenceNote strong { color: var(--gold-bright); font-family: var(--display); font-size: 13px; }
 .dailyBattleNote { display: flex; align-items: center; gap: 9px; }

@@ -89,6 +89,7 @@ import { CombatDuel } from './battle/CombatDuel'
 import { DevPanel } from './battle/DevPanel'
 import { DragGhost } from './battle/DragGhost'
 import { EnemyPanel } from './battle/EnemyPanel'
+import { DiscardDialog } from './battle/DiscardDialog'
 import { ESSENCE_LABELS, PHASE_LABELS } from './battle/labels'
 import { MatchResultDialog } from './battle/MatchResultDialog'
 import { MulliganDialog } from './battle/MulliganDialog'
@@ -183,6 +184,7 @@ export function BattlePage() {
   const [glossaryOpen, setGlossaryOpen] = useState(false)
   /** Panel de datos del rival: vida, esencia, mazo y descarte — plegado por defecto para no robarle sitio al tablero. */
   const [enemyPanelOpen, setEnemyPanelOpen] = useState(false)
+  const [discardOwner, setDiscardOwner] = useState<PlayerId | null>(null)
   /** Panel propio (comandante/mazo/descarte/reto) en móvil: su vida y esencia ya se ven
       en el tablero y en la píldora inferior, así que se oculta por defecto para dejar
       sitio al tablero. En PC siempre está visible, este estado no se usa ahí. */
@@ -1226,7 +1228,7 @@ export function BattlePage() {
       </header>
 
       {isAdventureMatch && <AdventureBattlePanel match={match} queueBusy={queueBusy} />}
-      {enemyPanelOpen && <EnemyPanel rival={rival} onClose={() => setEnemyPanelOpen(false)} />}
+      {enemyPanelOpen && <EnemyPanel rival={rival} onClose={() => setEnemyPanelOpen(false)} onInspectDiscard={() => { setEnemyPanelOpen(false); setDiscardOwner(RIVAL) }} />}
       {director.spotlight && !photoMode && (
         <CastSpotlight
           key={director.spotlight.eventId}
@@ -1276,7 +1278,7 @@ export function BattlePage() {
             pushPreview={factionPreview?.kind === 'push' ? factionPreview : undefined}
             photoMode={photoMode}
             reducedMotion={preferences.reducedMotion}
-            renderPaused={Boolean(inspected || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || match.pendingDecisions?.length || canTakeMulligan(match, ME))}
+            renderPaused={Boolean(inspected || discardOwner || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || match.pendingDecisions?.length || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
             showPerfTelemetry={preferences.showPerfTelemetry}
             scenario={scenario}
@@ -1490,7 +1492,7 @@ export function BattlePage() {
             </div>
             <div className={styles.deckCounters}>
               <div className={styles.counter}><strong key={player.deck.length}>{player.deck.length}</strong><span>Mazo</span></div>
-              <div className={styles.counter}><strong key={player.discard.length}>{player.discard.length}</strong><span>Descarte</span></div>
+              <button type="button" className={`${styles.counter} ${styles.counterButton}`} onClick={() => setDiscardOwner(ME)} aria-label={`Ver tu descarte: ${player.discard.length} cartas`}><strong key={player.discard.length}>{player.discard.length}</strong><span>Descarte</span></button>
             </div>
             <p className={styles.essenceNote} title={ESSENCE_LABELS[commander?.faction ?? 'fury']}>
               Esencia: <strong>{mana.available} / {mana.total}</strong>{mana.exhausted > 0 ? ` · ${mana.exhausted} agotadas` : ''}
@@ -1801,6 +1803,7 @@ export function BattlePage() {
           onDone={finishIntro}
         />
       )}
+      {discardOwner && <DiscardDialog owner={match.players[discardOwner]} mine={discardOwner === ME} onClose={() => setDiscardOwner(null)} onInspect={(cardId) => inspectCard(cardId)} />}
       {inspected && <CardInspector card={inspected} statusEffects={inspectionStatuses(inspectedPiece)} combatStats={inspectedStats} cost={inspectedCost} costExplanation={inspectedCostExplanation} onClose={closeInspection} />}
 
       {match.winner && !queueBusy && !isAdventureMatch && (
