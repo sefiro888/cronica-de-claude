@@ -72,6 +72,7 @@ import { useVisualTimers } from './useVisualTimers'
 import { battleStrain, BattleClimateProvider } from './scenarios/BattleClimate'
 import { ScenarioAtmosphere } from './scenarios/ScenarioAtmosphere'
 import { NexusFocus } from './NexusFocus'
+import { FactionMidline } from './FactionMidline'
 
 const FactionStage = lazy(() => import('./scenarios/FactionStage'))
 const AetherCitadel = lazy(() =>
@@ -791,7 +792,7 @@ const BoardAtmosphere = memo(function BoardAtmosphere({ terrainStyle, quality, r
  * Cae exactamente en z=0 (entre las filas 3 y 4) por cómo está centrada la
  * cuadrícula, así que no hace falta calcular nada.
  */
-function Midline({ terrainStyle }: { terrainStyle: BoardTileStyle }) {
+function Midline({ terrainStyle, player, rival, reducedMotion = false }: { terrainStyle: BoardTileStyle; player?: FactionId; rival?: FactionId; reducedMotion?: boolean }) {
   // Altura: al engrosar las losas (0,11 normales y 0,16 resaltadas) esta
   // costura se quedó en 0,045, o sea POR DEBAJO de la cara superior de las
   // casillas — solo asomaba por la junta y perdía casi toda su fuerza. Sube
@@ -808,6 +809,7 @@ function Midline({ terrainStyle }: { terrainStyle: BoardTileStyle }) {
     glaze: '#f2c14e',
     sandstone: '#ffb454',
   }[terrainStyle]
+  if (player && rival) return <FactionMidline player={player} rival={rival} fallback={tone} reducedMotion={reducedMotion} />
   return (
     <group position={[0, 0.092, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       {/* Línea principal, del color de la escena en vez del ámbar de siempre:
@@ -2075,7 +2077,9 @@ function Scene(props: Board3DProps) {
       })}
       {props.cursorCell && <CursorMarker position={props.cursorCell} elevation={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation(props.cursorCell) : 0} reducedMotion={props.reducedMotion} hazard={props.movementHazards?.get(cellKey(props.cursorCell))} />}
       {/* En la Caldera, la costura es un río de lava que parte el tablero. */}
-      {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle} />}
+      {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle}
+        player={COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction}
+        rival={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction} reducedMotion={props.reducedMotion} />}
       {decorReady && <FactionFrame
         factions={{
           player: COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction,
