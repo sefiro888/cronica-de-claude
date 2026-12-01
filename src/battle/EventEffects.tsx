@@ -560,7 +560,7 @@ export function EventEffects(props: EventEffectsProps) {
   return <>
     <EventBody {...props} />
     {!reducedMotion && event.type === 'spell' && event.cast?.kind === 'power' && commanderAt && (
-      <CommanderPulse at={commanderAt} tone={toneOf(event.effectId, faction)} durationMs={event.durationMs} />
+      <CommanderPulse at={commanderAt} tone={toneOf(event.effectId, faction)} durationMs={event.durationMs} faction={faction} />
     )}
     {event.type === 'spell' && event.cast && faction && (
       <SpellChoreography event={event} impact={impact} faction={faction} reducedMotion={reducedMotion} />

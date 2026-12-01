@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { AdditiveBlending, DoubleSide, MathUtils, QuadraticBezierCurve3, Vector3 } from 'three'
 import type { Group, Mesh, MeshBasicMaterial } from 'three'
+import type { FactionId } from '../game'
 
 /** Acentos breves inspirados en la puesta en escena de Argon. Sin luces ni partículas persistentes. */
 function useProgress(durationMs: number) {
@@ -98,12 +99,23 @@ export function EssenceStream({ from, to, durationMs }: { from: readonly [number
   </group>
 }
 
+/** Una silueta por familia sin añadir luces, partículas ni llamadas de dibujo. */
+function commanderMotif(faction?: FactionId) {
+  if (faction === 'marea' || faction === 'corsarios' || faction === 'fimbul') return { sides: 32, arc: Math.PI * 0.86, width: 3.2, pace: 0.92 }
+  if (faction === 'forja' || faction === 'goblins' || faction === 'enanos' || faction === 'tercios') return { sides: 8, arc: Math.PI * 0.72, width: 2.2, pace: 1.12 }
+  if (faction === 'orcos' || faction === 'colosos' || faction === 'minotauros' || faction === 'bestiario') return { sides: 6, arc: Math.PI * 0.9, width: 2.5, pace: 0.78 }
+  if (faction === 'nature' || faction === 'hongos' || faction === 'centauros' || faction === 'samsara') return { sides: 20, arc: Math.PI * 1.15, width: 2.7, pace: 0.96 }
+  if (faction === 'arcane' || faction === 'void' || faction === 'shadow' || faction === 'jade') return { sides: 12, arc: Math.PI * 0.66, width: 2.6, pace: 1.2 }
+  return { sides: 24, arc: Math.PI, width: 2.3, pace: 1 }
+}
+
 /** El poder aparece primero en el altar y avanza hacia el centro del campo. */
-export function CommanderPulse({ at, tone, durationMs }: { at: readonly [number, number]; tone: string; durationMs: number }) {
+export function CommanderPulse({ at, tone, durationMs, faction }: { at: readonly [number, number]; tone: string; durationMs: number; faction?: FactionId }) {
   const progress = useProgress(durationMs)
   const altar = useRef<Mesh>(null)
   const wave = useRef<Mesh>(null)
   const direction = at[1] > 0 ? -1 : 1
+  const motif = commanderMotif(faction)
   useFrame(() => {
     const p = progress.current
     if (altar.current) {
@@ -111,20 +123,20 @@ export function CommanderPulse({ at, tone, durationMs }: { at: readonly [number,
       ;(altar.current.material as MeshBasicMaterial).opacity = (1 - p) * 0.78
     }
     if (wave.current) {
-      const travel = MathUtils.clamp((p - 0.12) / 0.78, 0, 1)
+      const travel = MathUtils.clamp((p - 0.12) / 0.78 * motif.pace, 0, 1)
       wave.current.visible = travel > 0 && travel < 1
       wave.current.position.z = at[1] + direction * travel * Math.abs(at[1])
-      wave.current.scale.set(0.7 + travel * 2.3, 0.7 + travel * 0.9, 1)
+      wave.current.scale.set(0.7 + travel * motif.width, 0.7 + travel * 0.9, 1)
       ;(wave.current.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * travel) * 0.6
     }
   })
   return <group>
     <mesh ref={altar} position={[at[0], 0.15, at[1]]} rotation={[-Math.PI / 2, 0, 0]}>
-      <ringGeometry args={[0.38, 0.5, 24]} />
+      <ringGeometry args={[0.38, 0.5, motif.sides]} />
       <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
     </mesh>
     <mesh ref={wave} position={[at[0], 0.18, at[1]]} rotation={[-Math.PI / 2, 0, 0]}>
-      <ringGeometry args={[0.45, 0.57, 24, 1, 0, Math.PI]} />
+      <ringGeometry args={[0.45, 0.57, motif.sides, 1, 0, motif.arc]} />
       <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
     </mesh>
   </group>
