@@ -1,0 +1,100 @@
+import { useFrame } from '@react-three/fiber'
+import { useRef } from 'react'
+import { AdditiveBlending, DoubleSide, MathUtils, QuadraticBezierCurve3, Vector3 } from 'three'
+import type { Group, Mesh, MeshBasicMaterial } from 'three'
+
+/** Acentos breves inspirados en la puesta en escena de Argon. Sin luces ni partículas persistentes. */
+function useProgress(durationMs: number) {
+  const started = useRef<number | null>(null)
+  const progress = useRef(0)
+  useFrame(() => {
+    if (started.current === null) started.current = performance.now()
+    progress.current = MathUtils.clamp((performance.now() - started.current) / Math.max(1, durationMs), 0, 1)
+  })
+  return progress
+}
+
+export function VictoryClimax({ at, tone, durationMs }: { at: readonly [number, number]; tone: string; durationMs: number }) {
+  const progress = useProgress(durationMs)
+  const rings = useRef<Group>(null)
+  const crown = useRef<Mesh>(null)
+  useFrame(() => {
+    const p = progress.current
+    rings.current?.children.forEach((child, index) => {
+      const local = MathUtils.clamp((p - index * 0.13) / (0.87 - index * 0.13), 0, 1)
+      child.visible = local > 0 && local < 1
+      child.scale.setScalar(0.35 + local * (index ? 5 : 6.5))
+      ;((child as Mesh).material as MeshBasicMaterial).opacity = (1 - local) * (index ? 0.65 : 0.85)
+    })
+    if (crown.current) {
+      const flare = Math.sin(Math.PI * MathUtils.clamp((p - 0.1) / 0.8, 0, 1))
+      crown.current.scale.set(0.5 + flare * 1.8, 0.4 + flare * 2.2, 0.5 + flare * 1.8)
+      ;(crown.current.material as MeshBasicMaterial).opacity = flare * 0.4
+    }
+  })
+  return <group position={[at[0], 0.18, at[1]]}>
+    <group ref={rings} rotation={[-Math.PI / 2, 0, 0]}>
+      {[0, 1].map((index) => <mesh key={index}>
+        <ringGeometry args={[0.38, 0.48, 36]} />
+        <meshBasicMaterial color={index ? tone : '#fff1be'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+      </mesh>)}
+    </group>
+    <mesh ref={crown} position={[0, 0.42, 0]}>
+      <sphereGeometry args={[0.6, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
+      <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+    </mesh>
+  </group>
+}
+
+export function GuardDeflection({ at, durationMs, shielded = false }: { at: readonly [number, number]; durationMs: number; shielded?: boolean }) {
+  const progress = useProgress(durationMs)
+  const dome = useRef<Mesh>(null)
+  const ring = useRef<Mesh>(null)
+  useFrame(() => {
+    const p = progress.current
+    const fade = Math.sin(Math.PI * p)
+    if (dome.current) {
+      dome.current.scale.setScalar(0.6 + p * 0.75)
+      ;(dome.current.material as MeshBasicMaterial).opacity = fade * 0.68
+    }
+    if (ring.current) {
+      ring.current.scale.setScalar(0.7 + p * 1.4)
+      ;(ring.current.material as MeshBasicMaterial).opacity = fade * 0.58
+    }
+  })
+  return <group position={[at[0], 0.2, at[1]]}>
+    <mesh ref={dome} position={[0, 0.25, 0]}>
+      <sphereGeometry args={[0.55, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.54]} />
+      <meshBasicMaterial color={shielded ? '#8be9ff' : '#f5cb70'} wireframe transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+    </mesh>
+    <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[0.32, 0.42, 20]} />
+      <meshBasicMaterial color={shielded ? '#8be9ff' : '#f5cb70'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+    </mesh>
+  </group>
+}
+
+export function EssenceStream({ from, to, durationMs }: { from: readonly [number, number]; to: readonly [number, number]; durationMs: number }) {
+  const progress = useProgress(durationMs)
+  const orbs = useRef<Group>(null)
+  const curve = new QuadraticBezierCurve3(new Vector3(from[0], 0.5, from[1]), new Vector3((from[0] + to[0]) / 2, 1.65, (from[1] + to[1]) / 2), new Vector3(to[0], 0.65, to[1]))
+  const point = new Vector3()
+  useFrame(() => {
+    orbs.current?.children.forEach((child, index) => {
+      const t = MathUtils.clamp((progress.current - index * 0.1) / 0.58, 0, 1)
+      child.visible = t > 0 && t < 1
+      if (!child.visible) return
+      curve.getPoint(t, point)
+      child.position.copy(point)
+      child.scale.setScalar((0.07 + Math.sin(Math.PI * t) * 0.1) * (index % 2 ? 0.8 : 1))
+      ;((child as Mesh).material as MeshBasicMaterial).opacity = Math.sin(Math.PI * t) * 0.9
+    })
+  })
+  return <group ref={orbs}>
+    {[0, 1, 2, 3].map((index) => <mesh key={index} visible={false}>
+      <sphereGeometry args={[1, 8, 6]} />
+      <meshBasicMaterial color={index % 2 ? '#f5cc80' : '#9df5b2'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+    </mesh>)}
+  </group>
+}
+

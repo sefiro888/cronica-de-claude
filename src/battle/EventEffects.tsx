@@ -27,6 +27,7 @@ import { spellChoreography } from './spellScene'
 import type { CastImpact } from './castImpact'
 import { ARRIVAL_LANDING } from './arrivalMotion'
 import { ImpactDebris, materialOf } from './ImpactDebris'
+import { EssenceStream, GuardDeflection, VictoryClimax } from './BattleAccents'
 
 /** Color y textura de brillo por facción — a juego con `accentColor` en `factions.ts`. */
 const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonly glow: GlowTint }>> = {
@@ -465,7 +466,10 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         ? [boardX(event.to.x), boardZ(event.to.y)]
         : event.targetId ? NEXUS_POSITION[event.targetId] : undefined
       if (to && (event.effectId === 'nexo-curacion' || event.effectId === 'vinculo-vital')) {
-        return <HealingLight from={from ?? to} targets={[to]} tone="#a6ffbe" durationMs={event.durationMs} />
+        return <>
+          <HealingLight from={from ?? to} targets={[to]} tone="#a6ffbe" durationMs={event.durationMs} />
+          {event.effectId === 'vinculo-vital' && from && <EssenceStream from={from} to={to} durationMs={event.durationMs} />}
+        </>
       }
       // Cada hechizo con su propia animación (ver spellStyle.ts). Los
       // objetivos salen de lo que la carta cambió de verdad en el tablero.
@@ -500,6 +504,7 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         {!reducedMotion && <ImpactDebris at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} />}
         {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="hit" durationMs={event.durationMs} />}
         {!reducedMotion && <HitSpill at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} amount={event.amount ?? 1} />}
+        {!reducedMotion && CARD_BY_ID[event.targetCardId ?? '']?.keywords.includes('guard') && <GuardDeflection at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         </>
       ) : null
     case 'move':
@@ -508,9 +513,10 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         ? <StepRipple at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />
         : null
     case 'shield':
-      return event.to ? (
+      return event.to ? <>
         <ImpactBurst cell={[boardX(event.to.x), boardZ(event.to.y)]} tone="#a8ecff" timing={timing} />
-      ) : null
+        {!reducedMotion && <GuardDeflection at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} shielded />}
+      </> : null
     case 'freeze':
       return event.to ? <FreezeBloom cell={event.to} timing={timing} /> : null
     case 'destroy':
@@ -522,10 +528,16 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       </> : null
     case 'nexus-damage': {
       const at = event.targetId ? NEXUS_POSITION[event.targetId] : undefined
-      return at ? <NexusShock at={at} tone={tone} timing={timing} /> : null
+      const source = event.from ? [boardX(event.from.x), boardZ(event.from.y)] as const : undefined
+      return at ? <>
+        <NexusShock at={at} tone={tone} timing={timing} />
+        {!reducedMotion && (event.amount ?? 0) < 0 && source && <EssenceStream from={source} to={at} durationMs={event.durationMs} />}
+      </> : null
     }
-    case 'victory':
-      return null
+    case 'victory': {
+      const at = event.targetId ? NEXUS_POSITION[event.targetId] : undefined
+      return !reducedMotion && at ? <VictoryClimax at={at} tone={tone} durationMs={event.durationMs} /> : null
+    }
     default:
       return null
   }

@@ -1182,7 +1182,7 @@ const healNexus = (state: MatchState, playerId: PlayerId, amount: number, lifeli
   return applyOrenToll(enqueue(next, {
     type: 'spell', actorId: playerId, targetId: `${playerId}-nexus`, amount: healed - player.nexusHealth,
     effectId: lifelink ? 'vinculo-vital' : 'nexo-curacion', cardId: lifelink?.card.id,
-    faction: lifelink?.card.faction, from: lifelink?.from, durationMs: 180,
+    faction: lifelink?.card.faction, from: lifelink?.from, durationMs: lifelink ? 450 : 180,
   }), playerId);
 };
 
