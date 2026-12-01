@@ -32,12 +32,7 @@ export const FACTION_LABELS: Readonly<Record<FactionId, string>> = {
 };
 
 /**
- * Glifos vectoriales propios para facciones que todavía no tienen su
- * ilustración de sigilo (`sigil-<facción>.webp`) encargada. Es el respaldo
- * cuando esa imagen no existe o falla al cargar — antes caía en un simple
- * monograma con la inicial, muy pobre al lado de los sigilos ilustrados de
- * las facciones originales. Cada uno es una figura simple y reconocible del
- * tema de su facción, en el mismo espíritu que un escudo o un anillo.
+ * Respaldo vectorial si falla la carga de un sigilo ilustrado.
  */
 const CUSTOM_GLYPHS: Partial<Record<FactionId, (color: string) => ReactNode>> = {
   colosos: (color) => <g stroke={color} strokeWidth="4" fill="none"><path d="M32 5 C8 8 8 47 32 57 C56 47 56 8 32 5Z"/><path d="M21 39 Q31 25 43 39 M24 18 L40 18 M32 9 V19"/></g>,
@@ -141,8 +136,6 @@ const CUSTOM_GLYPHS: Partial<Record<FactionId, (color: string) => ReactNode>> = 
   ),
 };
 
-const VECTOR_SIGILS = new Set<FactionId>(['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos']);
-
 export interface FactionSigilProps {
   readonly faction: FactionId;
   readonly size?: 'small' | 'medium' | 'large';
@@ -154,7 +147,7 @@ export interface FactionSigilProps {
 function SigilArtwork({ faction }: { readonly faction: FactionId }) {
   const [imageFailed, setImageFailed] = useState(false);
   const glyph = CUSTOM_GLYPHS[faction];
-  return (VECTOR_SIGILS.has(faction) || imageFailed) && glyph ? (
+  return imageFailed && glyph ? (
     <svg viewBox="0 0 64 64" aria-hidden="true">
       {glyph(FACTION_BY_ID[faction].accentColor)}
     </svg>
@@ -173,7 +166,8 @@ export function FactionSigil({
 }: FactionSigilProps) {
   const label = title ?? `Símbolo de ${FACTION_LABELS[faction]}`;
   const classes = [styles.sigil, styles[size], styles[faction], className].filter(Boolean).join(' ');
-  const relief = ['forja', 'marea', 'bestiario', 'plaga', 'sol'].includes(faction);
+  const relief = ['forja', 'marea', 'bestiario', 'plaga', 'sol', 'goblins', 'tercios', 'kalevala',
+    'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'].includes(faction);
   return (
     <span
       className={classes}

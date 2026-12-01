@@ -21,4 +21,15 @@ describe('emblemas de facción', () => {
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true')
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
+
+  it('usa la ilustración de las facciones incorporadas recientemente', () => {
+    const { container, rerender } = render(<FactionSigil faction="goblins" />)
+    for (const faction of ['goblins', 'tercios', 'kalevala', 'orcos', 'corsarios',
+      'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'] as const) {
+      rerender(<FactionSigil faction={faction} />)
+      expect(container.querySelector('img')).toHaveAttribute('src', expect.stringContaining(`sigil-${faction}.webp`))
+      expect(container.querySelector('svg')).not.toBeInTheDocument()
+      expect(container.firstElementChild).toHaveAttribute('data-relief', 'true')
+    }
+  })
 })
