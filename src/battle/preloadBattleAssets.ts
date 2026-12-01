@@ -3,6 +3,7 @@ import { CARD_BY_ID, COMMANDER_BY_ID } from '../game'
 import type { ScenarioId } from '../store/preferences'
 import { withBase } from '../utils/assets'
 import { resolveScenario } from './scenarioForFaction'
+import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { isFactionStage } from './scenarios/factionStages'
 
 const stageImports: Partial<Record<Exclude<ScenarioId, 'auto'>, () => Promise<unknown>>> = {
@@ -37,7 +38,8 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
   })
 
   const warm = () => {
-    const art = [COMMANDER_BY_ID[commanderId]?.art.webp]
+    const environment = SCENARIO_ENVIRONMENTS[stage]
+    const art = [environment?.panorama, environment?.floor, COMMANDER_BY_ID[commanderId]?.art.webp]
     for (const selected of [deck, opponent]) {
       if (!selected) continue
       if (selected !== deck) art.push(COMMANDER_BY_ID[selected.commanderId]?.art.webp)
