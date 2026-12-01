@@ -1,5 +1,13 @@
 # Estado del proyecto y por dónde seguir
 
+## Fluidez de batalla: primera pasada técnica (1 de diciembre de 2026)
+
+Se comparó el render de este juego con el prototipo local de Crónicas Argon sin trasladar sus modos de juego. En una mesa de 32 unidades a 1920 × 1080 se observaron unos **509 dibujos por fotograma** y picos de varios cientos de milisegundos durante combate. La prueba de decisión de IA, tanto normal como difícil, tardó menos de 1 ms en esa posición concreta: trasladarla a un trabajador no resolvería ese cuello medido. Las cifras de fotogramas varían mucho entre ejecuciones, por lo que **todavía no está demostrada una mejora global de FPS**.
+
+Las caras 3D de cartas idénticas ahora comparten la textura aunque cambie la Vida de un ejemplar; las cifras actuales continúan en el marcador de la pieza. La prueba de 32 copias confirma que un cambio de Vida deja **una** textura de cara en caché, donde antes creaba otra. El ribete fino de cada carta deja de proyectar una segunda sombra sobre la silueta que ya proyecta su cuerpo: en la misma mesa de 32 unidades, los dibujos bajan de **509 a 477 por fotograma** tanto a 1920 × 1080 como a 1366 × 768. Los picos de tiempo de combate siguen siendo altos y no se puede atribuir a este cambio una mejora visible y constante de FPS. En Jugar se adelanta la descarga del escenario elegido, el comandante, la fuente y cinco cartas distintas del mazo. En Ajustes se puede activar **Mostrar rendimiento** para ver FPS, dibujos, texturas, pausas y resolución 3D durante una partida; la reducción automática de resolución puede recuperarse cuando la carga baja.
+
+**Siguiente prioridad:** reducir los dibujos de la escena, especialmente decoración y obstáculos repetidos, y medir con el mismo equipo y una partida comparable antes de afirmar una ganancia de fluidez. Comprobar también las pausas de los efectos de combate en partidas largas; la sonda de IA no representa todas las posiciones posibles.
+
 ## Seis mazos completos para probar (1 de diciembre de 2026)
 
 Orcos, Corsarios, Hongos, Enanos, Centauros y Minotauros tienen ahora **30 cartas de juego distintas y una fuente** por facción. Se añadieron 110 cartas al catálogo, para un total de 748. Los mazos iniciales conservan 20 fuentes y ahora llevan una copia de cada carta de juego. Las ilustraciones conceptuales anteriores se conservan; las elegidas se muestran como arte de carta y en la vista completa. Las pruebas del catálogo comprueban identificadores, recursos y validez de los mazos.

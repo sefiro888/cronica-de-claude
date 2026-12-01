@@ -93,7 +93,7 @@ const FallenCard = memo(function FallenCard({ fallen, reducedMotion }: { fallen:
   const frame = useRef<Mesh>(null)
   const artwork = useRef<(MeshStandardMaterial | null)[]>([])
   const card = CARD_BY_ID[fallen.cardId]
-  const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp', card?.attack, 0)
+  const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
 
   useFrame(({ camera }) => {
     const node = group.current

@@ -101,7 +101,9 @@ const gemMaterial = (color: string) => {
 
 export function CardFrameTrim({ mine, unique, structure, accent = '#b5d5cb' }: { mine: boolean; unique: boolean; structure: boolean; accent?: string }) {
   return <group dispose={null}>
-    <mesh geometry={unique ? uniqueDoubleFrame : regularDoubleFrame} material={frameMaterial(mine, structure, unique)} castShadow receiveShadow />
+    {/* El cuerpo de la carta ya proyecta su silueta. Volver a dibujar el fino
+        ribete en cada mapa de sombras multiplica el coste con el tablero lleno. */}
+    <mesh geometry={unique ? uniqueDoubleFrame : regularDoubleFrame} material={frameMaterial(mine, structure, unique)} receiveShadow />
     {unique && [1, -1].map((side) => <group key={side} position={[0, side * 0.037, 0]} rotation={[-side * Math.PI / 2, 0, 0]}>
       {[-1, 1].map((tip) => <mesh key={tip} geometry={gemGeometry} material={gemMaterial(accent)} position={[0, tip * 0.538, 0.026]} />)}
     </group>)}

@@ -1278,6 +1278,7 @@ export function BattlePage() {
             reducedMotion={preferences.reducedMotion}
             renderPaused={Boolean(inspected || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || match.pendingDecisions?.length || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
+            showPerfTelemetry={preferences.showPerfTelemetry}
             scenario={scenario}
             activeEvent={visualEvent}
             waitingSpell={waitingSpell}

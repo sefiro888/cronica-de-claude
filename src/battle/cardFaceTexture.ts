@@ -9,10 +9,10 @@ function fittedText(ctx: CanvasRenderingContext2D, text: string, x: number, y: n
   ctx.fillText(text, x, y, width)
 }
 
-/** Se compone al cambiar datos visibles, nunca en cada fotograma. Las cifras
- * reciben el valor real de la pieza para no imprimir su Vida inicial al dañarse. */
+/** Composición inmutable de la carta. Las cifras de combate actuales se muestran
+ * aparte sobre el tablero y no obligan a regenerar esta textura al recibir daño. */
 export function drawCardFace(canvas: HTMLCanvasElement, frame: HTMLImageElement, art: HTMLImageElement, layout: CardFrame,
-  card: CardDefinition, attack: number | undefined, health: number | undefined): void {
+  card: CardDefinition): void {
   canvas.width = 512
   canvas.height = 768
   const ctx = canvas.getContext('2d')
@@ -79,7 +79,7 @@ export function drawCardFace(canvas: HTMLCanvasElement, frame: HTMLImageElement,
   ctx.fillStyle = layout.statInk ?? '#fff2d7'
   ctx.shadowColor = '#000'
   ctx.shadowBlur = 3
-  for (const [value, label, [cx, cy]] of [[attack, 'ATQ', layout.attack], [health, card.type === 'structure' ? 'RES' : 'VID', layout.health]] as const) {
+  for (const [value, label, [cx, cy]] of [[card.attack, 'ATQ', layout.attack], [card.health ?? card.resistance, card.type === 'structure' ? 'RES' : 'VID', layout.health]] as const) {
     if (value === undefined) continue
     ctx.font = 'bold 44px Georgia'
     ctx.fillText(String(value), w * cx / 100, h * (cy - 1) / 100)

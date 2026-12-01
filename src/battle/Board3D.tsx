@@ -170,6 +170,7 @@ interface Board3DProps {
   /** Una interfaz opaca cubre el campo: no gastar fotogramas detrás de ella. */
   renderPaused?: boolean
   quality: GraphicsQuality
+  showPerfTelemetry?: boolean
   scenario: ScenarioId
   /** Evento visual en reproducción, entregado por el director de animaciones. */
   activeEvent?: AnimationEvent
@@ -888,8 +889,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
-  const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp',
-    card?.type === 'unit' ? displayedAttack : undefined, piece.currentHealth)
+  const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
   const group = useRef<Group>(null)
   const presentation = useRef<Group>(null)
   const arrivalGroup = useRef<Group>(null)
@@ -2199,6 +2199,30 @@ function Scene(props: Board3DProps) {
   )
 }
 
+/** Solo escribe en el HUD cada segundo; no provoca re-renderizados de React. */
+function PerfTelemetry() {
+  const { gl } = useThree()
+  const sample = useRef({ frames: 0, seconds: 0, slow: 0 })
+  useFrame((_, delta) => {
+    if (delta <= 0) return
+    const current = sample.current
+    // Un bloqueo largo cuenta como pausa, pero no se promedia como si el
+    // usuario hubiera mirado una pestaña oculta durante minutos.
+    if (delta > .25) {
+      current.slow += 1
+      return
+    }
+    current.frames += 1
+    current.seconds += delta
+    if (delta > .05) current.slow += 1
+    if (current.seconds < 1) return
+    const hud = document.getElementById('battle-perf-telemetry')
+    if (hud) hud.textContent = `${Math.round(current.frames / current.seconds)} FPS · ${gl.info.render.calls} dibujos · ${gl.info.memory.textures} texturas · ${current.slow} pausas · DPR ${gl.getPixelRatio().toFixed(2)}`
+    sample.current = { frames: 0, seconds: 0, slow: 0 }
+  })
+  return null
+}
+
 export function Board3D(props: Board3DProps) {
   const [resolutionFactor, setResolutionFactor] = useState(1)
   const baseDpr: [number, number] = props.quality === 'high' ? [1, 2] : props.quality === 'medium' ? [1, 1.5] : [0.75, 1]
@@ -2218,13 +2242,16 @@ export function Board3D(props: Board3DProps) {
       <Canvas style={{ position: 'absolute', left: 'calc(-1 * var(--scene-bleed, 0px))', width: 'calc(100% + 2 * var(--scene-bleed, 0px))' }}
         frameloop={props.reducedMotion || props.renderPaused ? 'demand' : 'always'}
         shadows={props.quality === 'low' ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low', alpha: false }}>
-        {!props.reducedMotion && !props.renderPaused && !props.photoMode && resolutionFactor === 1 && <PerformanceMonitor
+        {!props.reducedMotion && !props.renderPaused && !props.photoMode && <PerformanceMonitor
           key={props.quality} factor={1} step={.25} ms={300} iterations={10}
           bounds={() => [26, 45]}
           onDecline={() => setResolutionFactor(0)}
+          onIncline={() => setResolutionFactor(1)}
         />}
+        {props.showPerfTelemetry && <PerfTelemetry />}
         <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
       </Canvas>
+      {props.showPerfTelemetry && <output id="battle-perf-telemetry" className={styles.perfTelemetry} aria-label="Rendimiento de batalla" />}
     </div>
   )
 }

@@ -81,7 +81,9 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       useMatchStore.setState({ match: { ...match, board: match.board.map((piece: BoardPiece) => piece.instanceId === 'perf-1' ? { ...piece, currentHealth: health } : piece) } })
     }, health)
     await setHealth(CARD_BY_ID[cardId]!.health! + 1)
-    await expect.poll(textures, { timeout: 15000 }).toEqual({ maps: 2, faces: 32 })
+    // La Vida actual vive en el marcador de tablero; un golpe no sube otra
+    // textura de carta a WebGL ni separa las copias del mismo diseño.
+    await expect.poll(textures, { timeout: 15000 }).toEqual({ maps: 1, faces: 32 })
     await setHealth(CARD_BY_ID[cardId]!.health!)
     await expect.poll(textures, { timeout: 15000 }).toEqual({ maps: 1, faces: 32 })
     await page.waitForTimeout(15000)
@@ -235,7 +237,14 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
         samples.push(performance.now() - start)
       }
       samples.sort((a, b) => a - b)
-      return { median: samples[5], max: samples.at(-1), samples }
+      const hard: number[] = []
+      for (let i = 0; i < 5; i++) {
+        const start = performance.now()
+        chooseNextAiAction({ ...match, activePlayer: 'ai' }, new Set(), 'hard')
+        hard.push(performance.now() - start)
+      }
+      hard.sort((a, b) => a - b)
+      return { median: samples[5], max: samples.at(-1), samples, hardMedian: hard[2], hardMax: hard.at(-1) }
     })
     console.log('IA_MESA_LLENA', JSON.stringify({ width, ...aiTiming }))
     const spell = await page.evaluate(async () => {

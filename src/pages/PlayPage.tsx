@@ -1,5 +1,5 @@
 import { SCENARIO_OPTIONS as SCENARIOS } from '../battle/scenarioCatalog'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
 import { usePreferences, type AiDifficulty, type ScenarioId } from '../store/preferences'
@@ -7,6 +7,7 @@ import { useRecords } from '../store/records'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { playSynthCue } from '../services/audio'
 import { withBase } from '../utils/assets'
+import { preloadBattleAssets } from '../battle/preloadBattleAssets'
 import styles from './PlayPage.module.css'
 
 const showcase: Record<string, readonly string[]> = {
@@ -80,7 +81,14 @@ export function PlayPage() {
   const preferences = usePreferences()
   const records = useRecords((state) => state.records)
   const daily = useMemo(() => evaluateDailyChallenge(records), [records])
-  const deck = useMemo(() => STARTER_DECKS.find((candidate) => candidate.id === preferences.selectedDeckId) ?? STARTER_DECKS[0], [preferences.selectedDeckId])
+  const deck = useMemo(() => STARTER_DECKS.find((candidate) => candidate.id === preferences.selectedDeckId) ?? STARTER_DECKS[0]!, [preferences.selectedDeckId])
+  const commanderId = commanderForDeck(deck, preferences.commanderByDeck[deck.id]).id
+
+  useEffect(() => {
+    // Deja responder al selector antes de cargar el escenario y unas pocas cartas.
+    const timer = window.setTimeout(() => preloadBattleAssets(deck, preferences.scenario, commanderId), 450)
+    return () => window.clearTimeout(timer)
+  }, [deck, preferences.scenario, commanderId])
 
   const rival = useMemo(
     () => STARTER_DECKS.find((candidate) => candidate.id === preferences.opponentDeckId),

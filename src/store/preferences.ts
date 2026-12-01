@@ -37,6 +37,8 @@ export interface PreferencesState {
    */
   commanderByDeck: Readonly<Record<string, string>>
   graphicsQuality: GraphicsQuality
+  /** Diagnóstico local de la batalla: FPS y carga WebGL, desactivado por defecto. */
+  showPerfTelemetry: boolean
   /** Escenario 3D de la batalla. */
   scenario: ScenarioId
   /** Multiplicador de velocidad de las animaciones de partida (1 = normal). */
@@ -75,6 +77,7 @@ export interface PreferencesState {
   setOpponentDeck: (deckId: string) => void
   setCommander: (deckId: string, commanderId: string) => void
   setGraphicsQuality: (quality: GraphicsQuality) => void
+  setShowPerfTelemetry: (enabled: boolean) => void
   setScenario: (scenario: ScenarioId) => void
   setAnimationSpeed: (speed: 1 | 1.5 | 2) => void
   setPresentationPace: (pace: PresentationPace) => void
@@ -97,6 +100,7 @@ const defaults = {
   opponentDeckId: 'random',
   commanderByDeck: {} as Readonly<Record<string, string>>,
   graphicsQuality: 'medium' as GraphicsQuality,
+  showPerfTelemetry: false,
   scenario: 'auto' as ScenarioId,
   animationSpeed: 1 as const,
   presentationPace: 'cinematic' as PresentationPace,
@@ -120,6 +124,7 @@ export const usePreferences = create<PreferencesState>()(
       setCommander: (deckId, commanderId) =>
         set((state) => ({ commanderByDeck: { ...state.commanderByDeck, [deckId]: commanderId } })),
       setGraphicsQuality: (graphicsQuality) => set({ graphicsQuality }),
+      setShowPerfTelemetry: (showPerfTelemetry) => set({ showPerfTelemetry }),
       setScenario: (scenario) => set({ scenario }),
       setAnimationSpeed: (animationSpeed) => set({ animationSpeed }),
       setPresentationPace: (presentationPace) => set({ presentationPace }),

@@ -1,5 +1,6 @@
 .viewport { position: absolute; inset: 0; background: radial-gradient(ellipse at center, #1a1e2a, #05070d 75%); }
 .fallback { height: 100%; display: grid; place-items: center; color: var(--muted); }
+.perfTelemetry { position: absolute; top: 12px; left: 12px; z-index: 20; pointer-events: none; padding: 6px 9px; border: 1px solid #c9ab6a88; border-radius: 5px; background: #080d13dd; color: #f0dfb9; font: 700 12px/1.3 monospace; box-shadow: 0 2px 10px #0008; }
 .cellHazard { display: inline-block; padding: 3px 5px; border: 2px solid #ffba4c; border-radius: 3px; background: #281b09f5; color: #ffe2ad; font: 900 15px/1.1 sans-serif; white-space: nowrap; box-shadow: 0 2px 8px #000b; pointer-events: none; }
 .cellHazard[data-fatal] { border-color: #ff776a; background: #3a0c10f5; color: #fff0da; }
 /* Chapa de la unidad. Subida de tamaño respecto a la primera versión: en una
