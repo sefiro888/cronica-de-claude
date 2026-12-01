@@ -69,14 +69,14 @@ const enqueue = (state: MatchState, ...drafts: readonly AnimationDraft[]): Match
 const announcePushes = (before: MatchState, after: MatchState, sourceFaction: FactionId): MatchState => {
   if (sourceFaction !== 'marea') return after;
   const previous = new Map(before.board.map((piece) => [piece.instanceId, piece]));
-  const moves: AnimationDraft[] = [];
+  const routes: { from: Position; to: Position }[] = [];
   for (const piece of after.board) {
     const origin = previous.get(piece.instanceId);
     if (!origin || (origin.position.x === piece.position.x && origin.position.y === piece.position.y)) continue;
-    moves.push({ type: 'move', actorId: piece.instanceId, from: origin.position, to: piece.position,
-      cardId: piece.cardId, faction: sourceFaction, effectId: 'forced-push', durationMs: 440 });
+    routes.push({ from: origin.position, to: piece.position });
   }
-  return moves.length ? enqueue(after, ...moves) : after;
+  return routes.length ? enqueue(after, { type: 'move', from: routes[0]!.from, to: routes[0]!.to,
+    pushedRoutes: routes, faction: sourceFaction, effectId: 'forced-push', durationMs: 440 }) : after;
 };
 
 const fail = (state: MatchState, code: GameErrorCode, message: string): ActionResult => ({

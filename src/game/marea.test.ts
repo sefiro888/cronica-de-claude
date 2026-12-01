@@ -89,7 +89,24 @@ describe('el empuje', () => {
     expect(result.ok).toBe(true);
     expect(result.state.animations.find((event) => event.effectId === 'forced-push')).toMatchObject({
       type: 'move', from: { x: 3, y: 4 }, to: { x: 3, y: 2 }, faction: 'marea',
+      pushedRoutes: [{ from: { x: 3, y: 4 }, to: { x: 3, y: 2 } }],
     });
+  });
+
+  it('agrupa varios empujes en un único momento de batalla', () => {
+    const base = baseMatch();
+    const state: MatchState = { ...base, phase: 'main', activePlayer: 'player',
+      board: [piece('nadadora-de-arrecife', 2, 4), piece('remora-oportunista', 4, 4)],
+      players: { ...base.players, player: { ...base.players.player,
+        hand: [{ cardId: 'voragine', instanceId: 'area' }],
+        resources: Array.from({ length: 5 }, (_, index) => ({ instanceId: `mana-${index}`,
+          cardId: 'fuente-marea', faction: 'marea' as const, exhausted: false })),
+      } } };
+    const result = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'area', target: { kind: 'none' } });
+    expect(result.ok).toBe(true);
+    const moves = result.state.animations.filter((event) => event.effectId === 'forced-push');
+    expect(moves).toHaveLength(1);
+    expect(moves[0]?.pushedRoutes).toHaveLength(2);
   });
 
   it('informa de quién no pudo moverse, que es lo que la Vorágine aturde', () => {

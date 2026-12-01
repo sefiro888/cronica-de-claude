@@ -517,9 +517,9 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       return event.to && !reducedMotion
         ? <>
           <StepRipple at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />
-          {event.effectId === 'forced-push' && event.from && <ForcedPushWake
-            from={[boardX(event.from.x), boardZ(event.from.y)]} to={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs}
-          />}
+          {event.effectId === 'forced-push' && (event.pushedRoutes ?? (event.from ? [{ from: event.from, to: event.to }] : [])).map((route) =>
+            <ForcedPushWake key={`${route.from.x},${route.from.y}`} from={[boardX(route.from.x), boardZ(route.from.y)]}
+              to={[boardX(route.to.x), boardZ(route.to.y)]} durationMs={event.durationMs} />)}
         </>
         : null
     case 'shield':

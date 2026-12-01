@@ -560,6 +560,8 @@ export interface AnimationEvent {
   readonly targetId?: string;
   readonly from?: Position;
   readonly to?: Position;
+  /** Rutas simultáneas de un empuje en área; viajan con la repetición online. */
+  readonly pushedRoutes?: readonly { readonly from: Position; readonly to: Position }[];
   readonly amount?: number;
   readonly effectId?: string;
   /** Carta asociada: origen del ataque/hechizo, o víctima al destruirse. */
