@@ -199,6 +199,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
       return _roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs?.length ?? 0
     }, url)
+    if (process.env.DIAG_COMBAT_CPU) await profiler.send('Profiler.start')
     const combat = await page.evaluate(async () => {
       const path = '/src/store/match.ts'
       const { useMatchStore } = await import(/* @vite-ignore */ path)
@@ -217,6 +218,15 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       samples.sort((a, b) => a - b)
       return { ok, p95: samples[Math.floor(samples.length * .95)], max: samples.at(-1), over50ms: samples.filter(value => value > 50).length, count: samples.length }
     })
+    if (process.env.DIAG_COMBAT_CPU) {
+      const { profile: combatProfile } = await profiler.send('Profiler.stop')
+      const combatSamples = new Map<number, number>()
+      for (const id of combatProfile.samples ?? []) combatSamples.set(id, (combatSamples.get(id) ?? 0) + 1)
+      console.log('CPU_COMBATE', JSON.stringify(combatProfile.nodes.map(node => ({
+        name: node.callFrame.functionName, url: node.callFrame.url.split('?')[0],
+        samples: combatSamples.get(node.id) ?? 0,
+      })).sort((a, b) => b.samples - a.samples).slice(0, 20)))
+    }
     expect(combat.ok).toBe(true)
     console.log('COMBATE', JSON.stringify({ width, ...combat }))
     const programsAfter = await page.evaluate(async (url) => {

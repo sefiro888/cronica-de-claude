@@ -1,5 +1,11 @@
 # Estado del proyecto y por dónde seguir
 
+## Fluidez de combate: medición de efectos (1 de diciembre de 2026)
+
+En la mesa de 32 unidades a 1366 × 768 se midieron 476 dibujos por fotograma y unos 30 ms en el percentil 95 sin acciones. En dos ejecuciones, durante un ataque el percentil 95 osciló entre 60 y 70 ms, con picos entre 280 y 370 ms; a 1920 × 1080 fue de unos 50 ms, con un pico de 240 ms. El perfil del navegador señala preparación de programas gráficos durante el combate. En esta posición concreta la decisión de IA siguió por debajo de 1 ms. Desactivar las sombras o el suavizado de calidad media no mejoró de forma apreciable los fotogramas estables, por lo que ambos se conservan.
+
+Las esquirlas de los golpes ahora reutilizan geometrías y materiales entre impactos, en lugar de crearlos y destruirlos en cada golpe. Es una reducción de trabajo y asignaciones; **la prueba no demostró todavía una mejora perceptible de fotogramas ni eliminó los picos del primer ataque**. La prueba dirigida admite `DIAG_COMBAT_CPU=1` para capturar el perfil de ese tramo. La prioridad siguiente es identificar qué efectos concretos fuerzan la preparación gráfica y medir una solución que mantenga su aspecto, además de reducir los dibujos permanentes de las escenas.
+
 ## Fluidez de batalla: primera pasada técnica (1 de diciembre de 2026)
 
 Se comparó el render de este juego con el prototipo local de Crónicas Argon sin trasladar sus modos de juego. En una mesa de 32 unidades a 1920 × 1080 se observaron unos **509 dibujos por fotograma** y picos de varios cientos de milisegundos durante combate. La prueba de decisión de IA, tanto normal como difícil, tardó menos de 1 ms en esa posición concreta: trasladarla a un trabajador no resolvería ese cuello medido. Las cifras de fotogramas varían mucho entre ejecuciones, por lo que **todavía no está demostrada una mejora global de FPS**.

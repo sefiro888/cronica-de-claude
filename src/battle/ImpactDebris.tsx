@@ -1,10 +1,22 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { Object3D } from 'three'
-import type { InstancedMesh, MeshStandardMaterial } from 'three'
+import { BoxGeometry, DodecahedronGeometry, MeshStandardMaterial, Object3D, TetrahedronGeometry } from 'three'
+import type { InstancedMesh } from 'three'
 import { CARD_BY_ID } from '../game'
 
 type HitMaterial = 'stone' | 'metal' | 'crystal' | 'organic' | 'spirit'
+// Los impactos sucesivos comparten geometría y material. Así se evita crear y
+// liberar recursos gráficos cada vez que una unidad recibe daño.
+const fragmentGeometries = {
+  metal: new BoxGeometry(), crystal: new TetrahedronGeometry(),
+  stone: new DodecahedronGeometry(1, 0), organic: new DodecahedronGeometry(1, 0),
+} as const
+const fragmentMaterials = {
+  metal: new MeshStandardMaterial({ color: '#9c8770', roughness: 0.3, metalness: 0.65, transparent: true, opacity: 1, depthWrite: false }),
+  crystal: new MeshStandardMaterial({ color: '#bcdde0', roughness: 0.18, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
+  stone: new MeshStandardMaterial({ color: '#7a746b', roughness: 0.9, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
+  organic: new MeshStandardMaterial({ color: '#4b4c2e', roughness: 0.9, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
+} as const
 export const materialOf = (cardId?: string): HitMaterial => {
   const card = cardId ? CARD_BY_ID[cardId] : undefined
   if (!card) return 'stone'
@@ -25,7 +37,6 @@ export function ImpactDebris({ at, cardId, durationMs, destruction = false }: {
 }) {
   const material = materialOf(cardId)
   const particles = useRef<InstancedMesh>(null)
-  const surface = useRef<MeshStandardMaterial>(null)
   const start = useRef<number | null>(null)
   const transform = useMemo(() => new Object3D(), [])
   const seeds = useMemo(() => Array.from({ length: destruction ? 14 : 8 }, (_, index) => {
@@ -42,7 +53,7 @@ export function ImpactDebris({ at, cardId, durationMs, destruction = false }: {
       const reach = burst * seed.speed * (destruction ? 1.4 : 1)
       transform.position.set(seed.x * reach, Math.max(0.11, 0.45 + t * seed.speed * 1.4 - t * t * 0.7), seed.z * reach)
       transform.rotation.set(t * 4 + index, index * 1.7, t * 3 + index)
-      const size = seed.size * (1 - Math.max(0, (t - 0.65) / 0.35)) * (destruction ? 1.6 : 1)
+      const size = seed.size * (1 - Math.max(0, (t - 0.5) / 0.5)) * (destruction ? 1.6 : 1)
       // Las esquirlas metálicas y cristalinas necesitan una silueta legible
       // desde la cámara de juego, sin añadir más llamadas de render.
       const emphasis = destruction ? material === 'metal' ? 2 : material === 'crystal' ? 1.4 : 1 : 1
@@ -51,13 +62,8 @@ export function ImpactDebris({ at, cardId, durationMs, destruction = false }: {
       mesh.setMatrixAt(index, transform.matrix)
     })
     mesh.instanceMatrix.needsUpdate = true
-    if (surface.current) surface.current.opacity = Math.min(1, (1 - t) * 2)
   })
   if (material === 'spirit') return null
-  const color = material === 'metal' ? '#9c8770' : material === 'crystal' ? '#bcdde0' : material === 'organic' ? '#4b4c2e' : '#7a746b'
-  return <instancedMesh ref={particles} args={[undefined, undefined, seeds.length]} position={[at[0], 0, at[1]]} frustumCulled={false}>
-    {material === 'metal' ? <boxGeometry /> : material === 'crystal' ? <tetrahedronGeometry /> : <dodecahedronGeometry args={[1, 0]} />}
-    <meshStandardMaterial ref={surface} color={color} roughness={material === 'metal' ? 0.3 : material === 'crystal' ? 0.18 : 0.9}
-      metalness={material === 'metal' ? 0.65 : 0.04} transparent opacity={1} depthWrite={false} />
-  </instancedMesh>
+  return <instancedMesh ref={particles} args={[fragmentGeometries[material], fragmentMaterials[material], seeds.length]}
+    position={[at[0], 0, at[1]]} frustumCulled={false} dispose={null} />
 }
