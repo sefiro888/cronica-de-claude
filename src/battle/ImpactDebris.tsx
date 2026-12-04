@@ -1,7 +1,6 @@
-import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
-import { BoxGeometry, DodecahedronGeometry, MeshStandardMaterial, Object3D, TetrahedronGeometry } from 'three'
-import type { InstancedMesh } from 'three'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useMemo, useRef } from 'react'
+import { BoxGeometry, DodecahedronGeometry, Group, InstancedMesh, MeshStandardMaterial, Object3D, TetrahedronGeometry } from 'three'
 import { CARD_BY_ID } from '../game'
 
 type HitMaterial = 'stone' | 'metal' | 'crystal' | 'organic' | 'spirit'
@@ -17,6 +16,32 @@ const fragmentMaterials = {
   stone: new MeshStandardMaterial({ color: '#7a746b', roughness: 0.9, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
   organic: new MeshStandardMaterial({ color: '#4b4c2e', roughness: 0.9, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
 } as const
+
+/** Compila las variantes del impacto cuando el escenario ya está visible.
+ * El material sigue vivo para que Three.js reutilice el programa al golpear. */
+export function PrepareCombatEffects() {
+  const { gl, camera, scene } = useThree()
+  useEffect(() => {
+    const prepare = () => {
+      const fragments = new Group()
+      for (const kind of ['metal', 'crystal', 'stone', 'organic'] as const) {
+        const mesh = new InstancedMesh(fragmentGeometries[kind], fragmentMaterials[kind], 1)
+        mesh.setMatrixAt(0, new Object3D().matrix)
+        fragments.add(mesh)
+      }
+      void gl.compileAsync(fragments, camera, scene).catch(() => {
+        // El render normal compilará el material si el dispositivo no admite esta preparación.
+      })
+    }
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(prepare, { timeout: 1000 })
+      return () => window.cancelIdleCallback(handle)
+    }
+    const handle = window.setTimeout(prepare, 400)
+    return () => window.clearTimeout(handle)
+  }, [gl, camera, scene])
+  return null
+}
 export const materialOf = (cardId?: string): HitMaterial => {
   const card = cardId ? CARD_BY_ID[cardId] : undefined
   if (!card) return 'stone'

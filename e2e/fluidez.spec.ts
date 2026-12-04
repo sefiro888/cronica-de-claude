@@ -199,6 +199,11 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
       return _roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs?.length ?? 0
     }, url)
+    const programKeysBefore = process.env.DIAG_PROGRAMS ? await page.evaluate(async (url) => {
+      const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+      return (_roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs ?? [])
+        .map(program => program.id)
+    }, url) : []
     if (process.env.DIAG_COMBAT_CPU) await profiler.send('Profiler.start')
     const combat = await page.evaluate(async () => {
       const path = '/src/store/match.ts'
@@ -234,6 +239,12 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       return _roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs?.length ?? 0
     }, url)
     console.log('PROGRAMAS_GRAFICOS', JSON.stringify({ width, antes: programsBefore, despues: programsAfter }))
+    if (process.env.DIAG_PROGRAMS) console.log('PROGRAMAS_NUEVOS', JSON.stringify(await page.evaluate(async ({ url, before }) => {
+      const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+      return (_roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs ?? [])
+        .filter(program => !before.includes(program.id))
+        .map(program => ({ id: program.id, name: program.name, key: program.cacheKey }))
+    }, { url, before: programKeysBefore })))
     const aiTiming = await page.evaluate(async () => {
       const gamePath = '/src/game/index.ts'
       const storePath = '/src/store/match.ts'

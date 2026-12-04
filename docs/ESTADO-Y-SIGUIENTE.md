@@ -1,5 +1,11 @@
 # Estado del proyecto y por dónde seguir
 
+## Entrada al escenario y primer golpe (4 de diciembre de 2026)
+
+En la pantalla Jugar, al escoger un escenario se anticipa su módulo, la pantalla de batalla y las texturas del panorama y el suelo en la misma caché que usa el tablero 3D. La carga del Puerto de Corsarios antes de pulsar «Entrar al tablero» se comprobó en navegador a 1920 × 1080 y 1366 × 768. Esto evita repetir la descarga y decodificación de esas dos texturas al entrar; aún no hay una medición fiable del tiempo total de entrada para todos los escenarios.
+
+Después de aparecer el campo, se preparan en tiempo ocioso las variantes instanciadas de las esquirlas de impacto. Mientras se reproduce una acción, el agua reflectante conserva su última imagen en vez de volver a dibujar el escenario entero para cada reflejo. En la escena Sanctuary a 1366 × 768, una prueba dirigida pasó de crear dos programas gráficos durante el primer ataque a no crear ninguno. En Caldera todavía se creó una variante `MeshBasicMaterial`. A 1920 × 1080 con 32 unidades, la prueba de Caldera midió unos 435 dibujos por fotograma y un percentil 95 de 70 ms en reposo y 130 ms durante el ataque, con un pico de 370 ms. Estas cifras varían entre ejecuciones y **no demuestran que hayan desaparecido los tirones del primer golpe**. La siguiente pasada debe reducir los dibujos permanentes del tablero, identificar la variante restante y comparar tiempos de entrada y ataques repetidos en una máquina sin cargas simultáneas.
+
 ## Fluidez de combate: medición de efectos (1 de diciembre de 2026)
 
 En la mesa de 32 unidades a 1366 × 768 se midieron 476 dibujos por fotograma y unos 30 ms en el percentil 95 sin acciones. En dos ejecuciones, durante un ataque el percentil 95 osciló entre 60 y 70 ms, con picos entre 280 y 370 ms; a 1920 × 1080 fue de unos 50 ms, con un pico de 240 ms. El perfil del navegador señala preparación de programas gráficos durante el combate. En esta posición concreta la decisión de IA siguió por debajo de 1 ms. Desactivar las sombras o el suavizado de calidad media no mejoró de forma apreciable los fotogramas estables, por lo que ambos se conservan.

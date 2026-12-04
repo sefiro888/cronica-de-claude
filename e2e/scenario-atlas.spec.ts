@@ -1,6 +1,5 @@
 import { mkdir } from 'node:fs/promises'
 import { SCENARIO_ATLAS } from '../src/battle/scenarioEnvironments'
-import { FACTION_BY_ID } from '../src/game/factions'
 import { expect, test } from '@playwright/test'
 import type { RootState } from '@react-three/fiber'
 import type { Light, Mesh, MeshStandardMaterial } from 'three'
@@ -13,7 +12,6 @@ for (const width of [1920, 1366, 390]) {
     await page.addInitScript(() => {
       localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { scenario: 'auto', selectedDeckId: 'invierno-fimbul', graphicsQuality: 'medium', reducedMotion: true, muted: true }, version: 7 }))
     })
-    const fiber = fiberModuleUrl(page)
     await page.goto('/atlas')
     await expect(page.getByRole('heading', { name: 'Atlas de escenarios' })).toBeVisible()
     const places = page.getByRole('navigation', { name: 'Territorios del atlas' })
@@ -21,7 +19,7 @@ for (const width of [1920, 1366, 390]) {
     await places.locator('img[width="1881"]').evaluate((image: HTMLImageElement) => image.decode())
     if (width === 1920) {
       for (const scene of SCENARIO_ATLAS) {
-        const marker = places.getByRole('button', { name: `${FACTION_BY_ID[scene.faction].name} ${scene.name}`, exact: true })
+        const marker = places.getByRole('button').filter({ has: page.getByText(scene.name, { exact: true }) })
         await marker.click()
         await expect(marker).toHaveAttribute('aria-pressed', 'true')
         await expect(page.getByRole('heading', { name: scene.name, exact: true })).toBeVisible()
@@ -36,6 +34,9 @@ for (const width of [1920, 1366, 390]) {
     await page.getByRole('button', { name: 'Luna y brasas', exact: true }).click()
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cronicas-nexo-preferences')!).state.scenario)).toBe('auto')
     expect(await page.evaluate(() => localStorage.getItem('cronicas-nexo-luz-escenario'))).toBeNull()
+    // El Atlas no carga Three hasta abrir la vista 3D. Si la espera empieza
+    // antes de recorrer los territorios, su plazo se consume en ese recorrido.
+    const fiber = fiberModuleUrl(page)
     await page.getByRole('button', { name: /Explorar el escenario en 3D/ }).click()
     const url = await fiber
     await expect(page.getByTestId('battle-board').locator('canvas')).toBeVisible()

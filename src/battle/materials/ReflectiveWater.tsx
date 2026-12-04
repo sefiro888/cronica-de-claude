@@ -132,6 +132,10 @@ export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius 
     if (!visible.current || !water.current || !surface.current) return
     surface.current.uniforms.uTime!.value = reducedMotion || frozen ? 0 : clock.elapsedTime
     if (!target || !(camera instanceof PerspectiveCamera) || camera.position.y <= level) return
+    // Durante una acción la captura planar volvería a dibujar el tablero
+    // entero justo cuando se animan golpes y hechizos. La última imagen del
+    // reflejo sigue en el agua; la captura se reanuda al terminar el evento.
+    if (scene.getObjectByName('battle-event-effects')) return
     const now = performance.now()
     // Cada reflejo dibuja la escena entera otra vez. En una mesa cargada se
     // espacia esa captura secundaria; las ondas siguen animándose cada frame.

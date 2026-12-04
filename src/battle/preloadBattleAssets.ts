@@ -39,7 +39,18 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
 
   const warm = () => {
     const environment = SCENARIO_ENVIRONMENTS[stage]
-    const art = [environment?.panorama, environment?.floor, COMMANDER_BY_ID[commanderId]?.art.webp]
+    // Los dos mapas del escenario se leen con useTexture. Precargarlos en su
+    // misma caché evita que Three.js vuelva a decodificarlos al abrir batalla.
+    if (environment) void import('@react-three/drei').then(({ useTexture }) => {
+      useTexture.preload(withBase(environment.panorama))
+      useTexture.preload(withBase(environment.floor))
+    }).catch(() => {
+      // Suspense repetirá la carga si se abandona la pantalla demasiado pronto.
+    })
+    // El fragmento de la pantalla de batalla también se anticipa mientras
+    // el jugador elige mazo, sin bloquear la respuesta de los selectores.
+    void import('../pages/BattlePage').catch(() => {})
+    const art = [COMMANDER_BY_ID[commanderId]?.art.webp]
     for (const selected of [deck, opponent]) {
       if (!selected) continue
       if (selected !== deck) art.push(COMMANDER_BY_ID[selected.commanderId]?.art.webp)

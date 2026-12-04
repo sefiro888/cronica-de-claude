@@ -31,6 +31,7 @@ import type { CastImpact } from './castImpact'
 import { FallenPieces } from './FallenPieces'
 import { RecentHits } from './RecentHits'
 import { EventEffects } from './EventEffects'
+import { PrepareCombatEffects } from './ImpactDebris'
 import {
   BOARD_WORLD_HALF,
   CAMERA_FOV,
@@ -2011,6 +2012,7 @@ function Scene(props: Board3DProps) {
       <group name="battle-view" rotation={[0, props.localPlayerId === 'ai' ? Math.PI : 0, 0]}>
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
+      {decorReady && !props.photoMode && <PrepareCombatEffects />}
       {CELL_POSITIONS.map((position) => {
         const key = cellKey(position)
         if ((props.state.boardLayout === 'corsair-harbor' || props.photoMode && props.scenario === 'puerto-corsarios') && isCorsairWater(position)) return null
@@ -2160,7 +2162,7 @@ function Scene(props: Board3DProps) {
         terminal={terminal}
       />
       {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
-      {props.activeEvent && <EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} />}
+      {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} /></group>}
       <FallenPieces
         event={props.activeEvent}
         pendingEvents={props.pendingEvents ?? EMPTY_EVENTS}
