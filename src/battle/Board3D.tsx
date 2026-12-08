@@ -48,6 +48,7 @@ import {
   worldToGrid,
 } from './grid/gridCoordinates'
 import { combatPose, impulsesForEvent, type Impulse } from './combatImpulse'
+import { ImpactFlash } from './ImpactFlash'
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
 import { BoardDrift } from './BoardDrift'
@@ -608,7 +609,10 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
     <mesh
       position={[boardX(position.x), elevation, boardZ(position.y)]}
       receiveShadow
-      castShadow
+      // Las 64 losas a la misma altura no se sombrean entre sí: proyectarlas
+      // duplicaba 64 dibujos en el mapa de sombras sin cambiar la imagen.
+      // Solo las terrazas elevadas (Puerta Profunda) dejan sombra útil.
+      castShadow={elevation > 0}
       userData={{ validCell: valid, breakableObstacle: breach, cell: position }}
       onClick={(event) => { event.stopPropagation(); onClick() }}
       onPointerEnter={() => { setHovered(true); onHover?.(position) }}
@@ -928,10 +932,10 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   const facing = useRef<Group>(null)
   // Evita crear un vector nuevo por ficha y fotograma al orientar el arte.
   const localCamera = useMemo(() => new Vector3(), [])
-  const impulseRun = useRef<{ start: number; dx: number; dz: number; kind: Impulse['kind']; durationMs: number } | null>(null)
+  const impulseRun = useRef<{ start: number; dx: number; dz: number; kind: Impulse['kind']; durationMs: number; weight: number } | null>(null)
   useEffect(() => {
     if (!impulse || reducedMotion) return
-    impulseRun.current = { start: performance.now(), dx: impulse.dx, dz: impulse.dz, kind: impulse.kind, durationMs: impulse.durationMs }
+    impulseRun.current = { start: performance.now(), dx: impulse.dx, dz: impulse.dz, kind: impulse.kind, durationMs: impulse.durationMs, weight: impulse.weight ?? 0.5 }
   }, [impulse, reducedMotion])
   useEffect(() => {
     const prev = prevGridPos.current
@@ -1086,7 +1090,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
         strikeNode.rotation.set(0, 0, 0)
       } else if (run) {
         const progress = Math.min(1, (performance.now() - run.start) / Math.max(1, run.durationMs))
-        const pose = combatPose(run.kind, progress)
+        const pose = combatPose(run.kind, progress, run.weight)
         strikeNode.position.set(run.dx * pose.reach, pose.lift, run.dz * pose.reach)
         strikeNode.rotation.set(run.dz * pose.lean, 0, -run.dx * pose.lean)
         if (progress >= 1) impulseRun.current = null
@@ -1680,34 +1684,41 @@ function ResponsiveCamera() {
  * y la magnitud crece con la cantidad — un golpazo se siente claramente más
  * fuerte que un pinchazo sin dejar de notarse ninguno de los dos.
  */
-function CameraRig({ event, reducedMotion }: { event?: AnimationEvent; reducedMotion: boolean }) {
+function CameraRig({ event, reducedMotion, flip }: { event?: AnimationEvent; reducedMotion: boolean; flip: number }) {
   const shakeStart = useRef(-10)
   const shakeMagnitude = useRef(0.05)
+  const direction = useRef(new Vector3(0, 0, -1))
   const base = useRef(new Vector3())
   const captured = useRef(false)
   useEffect(() => {
     if (!event) return
+    const kick = (magnitude: number) => {
+      shakeStart.current = performance.now()
+      shakeMagnitude.current = magnitude
+      // La sacudida sigue la dirección del golpe. El temblor aleatorio
+      // anterior se leía como ruido de cámara; un vaivén en el sentido del
+      // impacto se lee como el peso del golpe llegando a la mesa.
+      const from = event.from
+      const to = event.to
+      if (from && to && (from.x !== to.x || from.y !== to.y)) {
+        direction.current.set((boardX(to.x) - boardX(from.x)) * flip, 0, (boardZ(to.y) - boardZ(from.y)) * flip).normalize()
+      } else direction.current.set(0, 0, -flip)
+    }
     if (event.type === 'victory') {
       shakeStart.current = -10
       captured.current = false
-    } else if (event.type === 'nexus-damage') {
-      shakeStart.current = performance.now()
-      shakeMagnitude.current = 0.09
-    } else if (event.type === 'damage' && (event.amount ?? 0) > 0) {
-      shakeStart.current = performance.now()
-      shakeMagnitude.current = 0.03 + Math.min(1, (event.amount ?? 0) / 6) * 0.06
-    } else if (event.type === 'spell' && /^commander-[a-z]+-power$/.test(event.effectId ?? '')) {
-      // El poder de comandante también sacude un poco, a juego con el
-      // destello más fuerte que le da ImpactBurst — es un momento raro
-      // (una o dos veces por partida) y merece sentirse especial.
-      shakeStart.current = performance.now()
-      shakeMagnitude.current = 0.06
-    }
-  }, [event])
+    } else if (event.type === 'nexus-damage') kick(0.14)
+    else if (event.type === 'destroy') kick(0.09)
+    else if (event.type === 'damage' && (event.amount ?? 0) > 0) kick(0.035 + Math.min(1, (event.amount ?? 0) / 6) * 0.08)
+    // El poder de comandante también sacude: es un momento raro (una o dos
+    // veces por partida) y merece sentirse especial.
+    else if (event.type === 'spell' && /^commander-[a-z]+-power$/.test(event.effectId ?? '')) kick(0.08)
+  }, [event, flip])
   useFrame(({ camera }) => {
     if (reducedMotion) return
     const since = (performance.now() - shakeStart.current) / 1000
-    if (since > 0.5) {
+    if (since > 0.55) {
+      if (captured.current) camera.position.copy(base.current)
       captured.current = false
       return
     }
@@ -1715,11 +1726,14 @@ function CameraRig({ event, reducedMotion }: { event?: AnimationEvent; reducedMo
       base.current.copy(camera.position)
       captured.current = true
     }
-    const decay = (1 - since / 0.5) * shakeMagnitude.current
+    // Muelle amortiguado: un primer empujón fuerte y dos rebotes que se apagan.
+    const envelope = Math.exp(-since * 7.5) * shakeMagnitude.current
+    const along = Math.sin(since * 40) * envelope
+    const vertical = Math.sin(since * 31 + 1.2) * envelope * 0.55
     camera.position.set(
-      base.current.x + (Math.random() - 0.5) * decay,
-      base.current.y + (Math.random() - 0.5) * decay,
-      base.current.z + (Math.random() - 0.5) * decay,
+      base.current.x + direction.current.x * along,
+      base.current.y + vertical,
+      base.current.z + direction.current.z * along,
     )
   }, -0.6)
   return null
@@ -2177,7 +2191,8 @@ function Scene(props: Board3DProps) {
       <TraitFlourishes effects={props.traitFx ?? []} reducedMotion={props.reducedMotion} />
       <RecentHits event={props.activeEvent} reducedMotion={props.reducedMotion} />
       </group>
-      <CameraRig event={props.activeEvent} reducedMotion={props.reducedMotion} />
+      <ShadowScheduler busy={Boolean(props.activeEvent) || Boolean(props.dragging) || (props.pendingEvents?.length ?? 0) > 0} />
+      <CameraRig event={props.activeEvent} reducedMotion={props.reducedMotion} flip={props.localPlayerId === 'ai' ? -1 : 1} />
       <CombatPunch event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ActionCamera event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ResponsiveCamera />
@@ -2203,6 +2218,35 @@ function Scene(props: Board3DProps) {
       />
     </>
   )
+}
+
+/**
+ * Las sombras se recalculaban en cada fotograma aunque la mesa estuviera
+ * quieta: el mapa de sombras repite el dibujo de casi todo el tablero. La luz
+ * que las proyecta es fija y girar la cámara no las cambia, así que solo hace
+ * falta rehacerlas a pleno ritmo mientras algo se mueve (una acción o una
+ * carta arrastrada). En reposo basta un refresco cada pocos fotogramas para
+ * los vaivenes sutiles de las fichas.
+ */
+const IDLE_SHADOW_EVERY = 4
+function ShadowScheduler({ busy }: { busy: boolean }) {
+  // Se toca el renderizador desde useFrame, como ResponsiveCamera: mutar el
+  // objeto que devuelve useThree() choca con la regla react-hooks/immutability.
+  const frame = useRef(0)
+  const busyRef = useRef(busy)
+  const renderer = useRef<{ shadowMap: { autoUpdate: boolean } } | null>(null)
+  useEffect(() => { busyRef.current = busy }, [busy])
+  useEffect(() => () => { if (renderer.current) renderer.current.shadowMap.autoUpdate = true }, [])
+  useFrame(({ gl }) => {
+    if (!renderer.current) {
+      renderer.current = gl
+      gl.shadowMap.autoUpdate = false
+      gl.shadowMap.needsUpdate = true
+    }
+    frame.current += 1
+    if (busyRef.current || frame.current % IDLE_SHADOW_EVERY === 0) gl.shadowMap.needsUpdate = true
+  })
+  return null
 }
 
 /** Solo escribe en el HUD cada segundo; no provoca re-renderizados de React. */
@@ -2257,6 +2301,7 @@ export function Board3D(props: Board3DProps) {
         {props.showPerfTelemetry && <PerfTelemetry />}
         <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
       </Canvas>
+      {!props.photoMode && <ImpactFlash event={props.activeEvent} reducedMotion={props.reducedMotion} />}
       {props.showPerfTelemetry && <output id="battle-perf-telemetry" className={styles.perfTelemetry} aria-label="Rendimiento de batalla" />}
     </div>
   )

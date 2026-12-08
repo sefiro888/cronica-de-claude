@@ -16,6 +16,8 @@ export interface Impulse {
   readonly dx: number
   readonly dz: number
   readonly durationMs: number
+  /** Contundencia del golpe entre 0 y 1: un pinchazo y un golpazo no deben empujar igual. */
+  readonly weight?: number
 }
 
 /**
@@ -24,11 +26,12 @@ export interface Impulse {
  * retroceso usa SIEMPRE la dirección de alejamiento calculada por el evento:
  * el alcance negativo anterior devolvía la defensora hacia quien la golpeó.
  */
-export const combatPose = (kind: Impulse['kind'], progress: number): { reach: number; lift: number; lean: number } => {
+export const combatPose = (kind: Impulse['kind'], progress: number, weight = 0.5): { reach: number; lift: number; lean: number } => {
   const t = Math.max(0, Math.min(1, progress))
+  const heft = Math.max(0, Math.min(1, weight))
   if (t === 0 || t === 1) return { reach: 0, lift: 0, lean: 0 }
+  const smooth = (value: number) => value * value * (3 - 2 * value)
   if (kind === 'release') {
-    const smooth = (value: number) => value * value * (3 - 2 * value)
     // El tirador se afianza en su casilla. La embestida de medio metro lo
     // adelantaba a su propio proyectil y parecía un ataque cuerpo a cuerpo.
     const load = t < 0.3 ? smooth(t / 0.3) : 1 - smooth(Math.min(1, (t - 0.3) / 0.4))
@@ -36,16 +39,25 @@ export const combatPose = (kind: Impulse['kind'], progress: number): { reach: nu
     return { reach: -0.045 * load + 0.02 * kick, lift: 0.008 * load, lean: -0.08 * load + 0.045 * kick }
   }
   if (kind === 'recoil') {
-    const kick = Math.sin(Math.PI * Math.min(1, t / 0.38))
-    const settle = t > 0.38 ? Math.sin((t - 0.38) / 0.62 * Math.PI) * 0.035 : 0
-    return { reach: kick * 0.23 + settle, lift: kick * 0.025, lean: kick * 0.11 }
+    // Sale disparada casi de golpe (pico al 22 %) y se asienta con un temblor
+    // que decae: el seno lento anterior parecía un empujón, no un impacto.
+    // El temblor va solo en la inclinación: el alcance nunca vuelve hacia el
+    // atacante, que era el defecto que corrigió la dirección de alejamiento.
+    const amplitude = 0.17 + 0.14 * heft
+    const kick = t < 0.22 ? 1 - Math.pow(1 - t / 0.22, 3) : 1 - smooth((t - 0.22) / 0.78)
+    const shudder = t > 0.1 ? Math.sin((t - 0.1) * 70) * Math.exp(-(t - 0.1) * 9) * 0.05 * (0.5 + heft) : 0
+    return { reach: kick * amplitude, lift: kick * (0.02 + 0.02 * heft), lean: kick * (0.09 + 0.06 * heft) + shudder }
   }
-  const smooth = (value: number) => value * value * (3 - 2 * value)
-  const reach = t < 0.2
-    ? -0.055 * smooth(t / 0.2)
-    : t < 0.46
-      ? -0.055 + 0.555 * Math.pow((t - 0.2) / 0.26, 2)
-      : 0.5 * (1 - smooth((t - 0.46) / 0.54))
+  // Embestida con pausa de impacto: entre 0,46 y 0,56 la ficha se queda
+  // clavada en el contacto con un temblor mínimo. Esa décima de detención es
+  // lo que vende el peso del golpe en los juegos de lucha y no cuesta nada de
+  // GPU. El contacto sigue en 0,46 porque los efectos de impacto se sincronizan ahí.
+  const hold = 0.08 + 0.04 * heft
+  let reach: number
+  if (t < 0.2) reach = -0.055 * smooth(t / 0.2)
+  else if (t < 0.46) reach = -0.055 + 0.555 * Math.pow((t - 0.2) / 0.26, 2)
+  else if (t < 0.46 + hold) reach = 0.5 + Math.sin((t - 0.46) / hold * Math.PI * 3) * 0.012 * (1 - (t - 0.46) / hold)
+  else reach = 0.5 * (1 - smooth((t - 0.46 - hold) / (0.54 - hold)))
   return { reach, lift: Math.max(0, reach) * 0.16, lean: reach * 0.18 }
 }
 
@@ -83,7 +95,7 @@ export const impulsesForEvent = (
         : { x: 0, z: nexusWorldZ(attacker.owner === 'player' ? 'ai' : 'player') }
       const { dx, dz } = direction(from.x, from.z, to.x, to.z)
       const kind = event.type === 'attack' && (CARD_BY_ID[attacker.cardId]?.range ?? 1) > 1 ? 'release' : 'lunge'
-      map.set(attacker.instanceId, { key: event.id, kind, dx, dz, durationMs: event.durationMs })
+      map.set(attacker.instanceId, { key: event.id, kind, dx, dz, durationMs: event.durationMs, weight: Math.min(1, (CARD_BY_ID[attacker.cardId]?.attack ?? 2) / 7) })
     }
   }
 
@@ -95,7 +107,7 @@ export const impulsesForEvent = (
         ? { x: gridToWorldX(event.from.x), z: gridToWorldZ(event.from.y) }
         : { x: 0, z: 0 }
       const { dx, dz } = direction(from.x, from.z, to.x, to.z)
-      map.set(defender.instanceId, { key: event.id, kind: 'recoil', dx, dz, durationMs: event.durationMs })
+      map.set(defender.instanceId, { key: event.id, kind: 'recoil', dx, dz, durationMs: event.durationMs, weight: event.type === 'destroy' ? 1 : Math.min(1, (event.amount ?? 2) / 6) })
     }
   }
 

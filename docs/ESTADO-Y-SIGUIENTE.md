@@ -2,6 +2,21 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Golpes con más peso y sombras bajo demanda (8 de diciembre de 2026, Claude)
+
+Petición del propietario: batalla más potente y a la vez más ligera.
+
+- **Pausa de impacto** (`combatPose` en `src/battle/combatImpulse.ts`): la embestida queda clavada en el contacto entre 0,46 y 0,54–0,58 del recorrido, con un temblor mínimo. El contacto sigue en 0,46 porque los efectos se sincronizan ahí. El retroceso sale casi de golpe (pico al 22 %), se asienta con un temblor que decae y su amplitud crece con la contundencia (`Impulse.weight`: Ataque del atacante; daño recibido o 1 si muere).
+- **Sacudida direccional** (`CameraRig`): un muelle amortiguado en la dirección del golpe sustituye el temblor aleatorio. Al terminar, la cámara vuelve a su posición. Las bajas también sacuden. El golpe al Nexo es el más fuerte.
+- **Destello de pantalla** (`src/battle/ImpactFlash.tsx`): una viñeta HTML con animación CSS solo en golpes de 3 o más, bajas, daño al Nexo y poderes de comandante. No toca el lienzo 3D. Se omite con movimiento reducido y en modo foto.
+- **Sombras bajo demanda** (`ShadowScheduler`): el mapa de sombras se rehace en cada fotograma solo durante acciones, eventos pendientes o arrastre; en reposo, uno de cada cuatro fotogramas. Las losas a la misma altura dejan de proyectar sombra; solo las terrazas elevadas la conservan.
+
+Medición con `RUN_FLUIDITY=1` en la mesa de 32 unidades de Sanctuary (AMD integrada; las cifras varían entre ejecuciones). A 1366 × 768, los dibujos pasaron de 476 a 348–412 según coincida o no un fotograma de sombras. En combate, el p95 pasó de 50 a 40 ms y el máximo de 370 a 80 ms; en el hechizo, el máximo pasó de 140 a 90 ms. A 1920 × 1080 el combate siguió con picos de unos 380 ms: **todavía no hay una mejora demostrada a esa resolución**, y el p95 en reposo siguió en unos 30 ms. Se capturó el destello en un golpe real de 5 de daño a ambas resoluciones, sin errores. Pasaron 1053 pruebas unitarias, compilación y lint. Pendiente: valoración humana del nuevo peso de los golpes, posibles retrasos visibles de sombras con fichas en reposo y nuevos recortes de dibujos (fichas y decoración instanciadas).
+
+## Nuevo repositorio `cronica-de-claude` (8 de diciembre de 2026) — VIGENTE
+
+Por petición del propietario, esta copia local trabaja ahora contra un repositorio nuevo y **privado**: `https://github.com/sefiro888/cronica-de-claude`. El remoto `origin` apunta a él y `main` sigue a `origin/main`. El remoto anterior se conserva renombrado como `cronicas-nube` (`sefiro888/cronicas-nube`) y **no debe recibir pushes** de este trabajo salvo que el propietario lo pida. Se subió `main` en `d8f56d1` sin cambios de código. Los archivos sin seguimiento (`assets-source/grab3d/`, `assets-source/tevy/`, obstáculos GLB y scripts de Blender) siguen locales. La vista previa de GitHub Pages no está activada en el repositorio nuevo: en un repositorio privado requiere plan de pago. Claude añadió [100 ideas nuevas](100-IDEAS-CLAUDE-2026-12-08.md) que no repiten las listas anteriores; son propuestas sin aprobar.
+
 ## Diagnóstico adicional del primer golpe (8 de diciembre de 2026)
 
 Actualización de verificación: la prueba de Caldera a 1920 × 1080 también conserva **65 → 65 programas**, sin variante nueva al terminar el ataque; observó p95 de 60 ms y máximo de 210 ms. Pasaron 1050 pruebas unitarias, compilación y lint. La suite completa de navegador terminó con 206 pruebas aprobadas y 184 omitidas por sus condiciones, sin fallos (`%TEMP%/cronicas-primer-golpe-e2e.log`). Entrega preparada para publicar en `main` por petición del propietario.

@@ -1,0 +1,34 @@
+.flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  /* Solo opacidad y escala: el navegador lo compone en su propia capa sin
+     volver a dibujar el lienzo 3D, así que el golpe gana peso sin coste. */
+  will-change: opacity, transform;
+  background: radial-gradient(ellipse at var(--flash-x, 50%) var(--flash-y, 50%), transparent 34%, var(--flash-tone) 100%);
+  animation: punch var(--flash-ms, 320ms) cubic-bezier(.2, .9, .3, 1) forwards;
+}
+
+.core {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--flash-x, 50%) var(--flash-y, 50%), var(--flash-core) 0, transparent 22%);
+  animation: core calc(var(--flash-ms, 320ms) * .6) ease-out forwards;
+}
+
+@keyframes punch {
+  0% { opacity: 0; transform: scale(1.04); }
+  14% { opacity: var(--flash-strength, .55); transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes core {
+  0% { opacity: var(--flash-strength, .55); }
+  100% { opacity: 0; }
+}
