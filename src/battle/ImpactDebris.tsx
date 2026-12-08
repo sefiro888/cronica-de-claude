@@ -1,7 +1,8 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, DodecahedronGeometry, Group, InstancedMesh, MeshStandardMaterial, Object3D, TetrahedronGeometry } from 'three'
+import { BoxGeometry, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, TetrahedronGeometry } from 'three'
 import { CARD_BY_ID } from '../game'
+import { glowTexture } from './textures'
 
 type HitMaterial = 'stone' | 'metal' | 'crystal' | 'organic' | 'spirit'
 // Los impactos sucesivos comparten geometría y material. Así se evita crear y
@@ -10,6 +11,9 @@ const fragmentGeometries = {
   metal: new BoxGeometry(), crystal: new TetrahedronGeometry(),
   stone: new DodecahedronGeometry(1, 0), organic: new DodecahedronGeometry(1, 0),
 } as const
+
+const scarGeometry = new PlaneGeometry(1, 1)
+let scarMaterial: MeshBasicMaterial | undefined
 const fragmentMaterials = {
   metal: new MeshStandardMaterial({ color: '#9c8770', roughness: 0.3, metalness: 0.65, transparent: true, opacity: 1, depthWrite: false }),
   crystal: new MeshStandardMaterial({ color: '#bcdde0', roughness: 0.18, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
@@ -24,6 +28,10 @@ export function PrepareCombatEffects() {
   useEffect(() => {
     const prepare = () => {
       const fragments = new Group()
+      // La primera baja crea una mancha texturada con mezcla normal. Preparar
+      // solo los tajos aditivos no evitaba compilar esta variante en combate.
+      scarMaterial ??= new MeshBasicMaterial({ map: glowTexture('shadow'), transparent: true, depthWrite: false })
+      fragments.add(new Mesh(scarGeometry, scarMaterial))
       for (const kind of ['metal', 'crystal', 'stone', 'organic'] as const) {
         const mesh = new InstancedMesh(fragmentGeometries[kind], fragmentMaterials[kind], 1)
         mesh.setMatrixAt(0, new Object3D().matrix)

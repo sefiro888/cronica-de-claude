@@ -1,18 +1,20 @@
 # Crónicas del Nexo
 
+**Seguimiento del 8 de diciembre de 2026:** se ha consolidado el [inventario de pendientes y 50 propuestas adicionales](docs/PENDIENTES-Y-50-IDEAS-2026-12-08.md). El desarrollo se centra en PC, fluidez y experiencia de combate. Consultar las primeras entradas de [Estado y siguiente](docs/ESTADO-Y-SIGUIENTE.md) para distinguir la última entrega comprobada de las mediciones y cambios todavía locales.
+
 **Actualización del 1 de diciembre de 2026:** Orcos, Corsarios, Hongos, Enanos, Centauros y Minotauros tienen ahora 31 diseños jugables cada uno: una fuente y 30 cartas de juego. Sus mazos iniciales incluyen las 30 cartas distintas, con ilustraciones propias. El catálogo suma 748 cartas. Esta es una primera pasada para probar partidas; los efectos complejos de los dosieres que todavía no admite el motor se han adaptado a efectos ejecutables y el equilibrio queda pendiente de las pruebas con jugadores. Véase [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md).
 
 **Actualización del 29 de noviembre de 2026:** las 26 facciones, incluida Colosos con Turia, Esencia de Ámbar, Nidos, Extinción y Valle del Ámbar, están en `main`. El equilibrio con jugadores sigue pendiente. El estado detallado y los pasos de prueba están en [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md). Las cifras de los apartados históricos describen etapas anteriores.
 
 **[▶ Jugar en el navegador](https://sefiro888.github.io/cronicas-nube/)**
 
-**Estado al 6 de noviembre de 2026.** `main` de `sefiro888/cronicas-nube`
+**Estado histórico al 6 de noviembre de 2026.** `main` de `sefiro888/cronicas-nube`
 incluye Supabase independiente, obstáculos destructibles, hechizos emblemáticos,
 formas del Nexo por facción y ajustes del ritmo Cinemático. La versión de juego
 publicada y verificada es `ef3f235`.
 
 Para continuar, lee [AGENTS.md](AGENTS.md) y el
-[traspaso vigente](docs/ESTADO-Y-SIGUIENTE.md#traspaso-vigente--6-de-noviembre-de-2026).
+[estado reciente, al principio del registro](docs/ESTADO-Y-SIGUIENTE.md).
 Las notas fechadas de entregas anteriores son históricas.
 
 Juego táctico de cartas de fantasía para PC, en español: duelos 1v1 sobre un

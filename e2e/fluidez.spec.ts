@@ -204,6 +204,38 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       return (_roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs ?? [])
         .map(program => program.id)
     }, url) : []
+    if (process.env.DIAG_PROGRAMS) page.on('console', message => {
+      if (message.text().startsWith('ORIGEN_PROGRAMA_GRAFICO')) console.log(message.text())
+    })
+    if (process.env.DIAG_PROGRAMS) await page.evaluate(async (url) => {
+      const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+      const gl = _roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl
+      const render = gl.render
+      const known = new Set((gl.info.programs ?? []).map(program => program.id))
+      const reported = new Set<number>()
+      // Relaciona el programa nuevo con el material que lo conserva: contar
+      // programas alrededor de un dibujo puede confundir compilaciones anidadas.
+      gl.render = function (scene, camera) {
+        render.call(this, scene, camera)
+        scene.traverse(object => {
+          const material = (object as Mesh).material
+          for (const entry of Array.isArray(material) ? material : material ? [material] : []) {
+            const properties = gl.properties.get(entry) as { programs?: Map<string, { id: number }> }
+            for (const [key, program] of properties.programs ?? []) {
+              if (known.has(program.id) || reported.has(program.id)) continue
+              reported.add(program.id)
+              console.log('ORIGEN_PROGRAMA_GRAFICO', JSON.stringify({
+                id: program.id, key, material: entry.type, side: entry.side,
+                transparent: entry.transparent, blending: entry.blending,
+                geometry: (object as Mesh).geometry?.type,
+                position: object.position.toArray(), parent: object.parent?.name,
+                map: (entry as MeshStandardMaterial).map?.uuid,
+              }))
+            }
+          }
+        })
+      }
+    }, url)
     if (process.env.DIAG_COMBAT_CPU) await profiler.send('Profiler.start')
     const combat = await page.evaluate(async () => {
       const path = '/src/store/match.ts'
