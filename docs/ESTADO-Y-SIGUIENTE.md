@@ -2,6 +2,10 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Caldera tras las cuatro tandas (9 de diciembre de 2026, Claude)
+
+`PERF_SCENARIO=caldera RUN_FLUIDITY=1`, 32 unidades. A 1920 × 1080: p95 en reposo de **20 ms** (el 4 de diciembre se midieron 70 ms), combate con p95 de 40 ms y máximo de **160 ms** (antes, 130 y 370 ms), y hechizo con p95 de 30 ms y máximo de 100 ms. No se creó ningún programa gráfico nuevo (antes, 64 → 65). A 1366 × 768, tres ejecuciones seguidas variaron mucho: de 190 a 327 fotogramas en 5 s y máximos de combate de 160 a 230 ms. La mejor coincidió con 1920 (p95 de 20 ms en reposo y de 40 ms en combate) y la peor dio 30 y 80 ms. Esa variación parece del equipo, no del cambio, pero **conviene repetir la medición con el equipo en reposo** antes de dar cifras definitivas para 1366. Para seguir reduciendo los picos del combate hace falta perfilar una compilación de producción: el perfil actual incluye la sobrecarga de React en desarrollo (`jsxDEV`).
+
 ## Remate visible (9 de diciembre de 2026, Claude)
 
 Si la cola de eventos ya contiene la destrucción del objetivo, la embestida se marca como `lethal`: el contacto se prolonga de 0,46 a 0,63 del recorrido (frente a 0,54–0,58 en un golpe normal) y la contundencia pasa al máximo. La duración del evento no cambia; la pausa se resta del regreso. Hay una prueba dirigida en `combatImpulse.test.ts`. Pasaron 1054 pruebas unitarias, compilación, lint y 21 pruebas de navegador de combate, duelos y Nexo. Falta valorarlo en una partida humana.
