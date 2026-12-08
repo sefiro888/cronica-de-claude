@@ -1,8 +1,10 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, TetrahedronGeometry } from 'three'
+import { BoxGeometry, CanvasTexture, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TetrahedronGeometry } from 'three'
 import { CARD_BY_ID } from '../game'
 import { glowTexture } from './textures'
+import { choreographyWarmup } from './SpellChoreography'
+import { emblematicWarmup } from './EmblematicSpell'
 
 type HitMaterial = 'stone' | 'metal' | 'crystal' | 'organic' | 'spirit'
 // Los impactos sucesivos comparten geometría y material. Así se evita crear y
@@ -14,6 +16,26 @@ const fragmentGeometries = {
 
 const scarGeometry = new PlaneGeometry(1, 1)
 let scarMaterial: MeshBasicMaterial | undefined
+/**
+ * Testigos de la carta que cae al morir (`FallenPieces`). Su arte y su marco
+ * usan materiales transparentes que no comparte ninguna ficha viva; al
+ * terminar la caída se liberaban y Three.js destruía el programa, así que
+ * CADA baja volvía a compilarlo en mitad del golpe (getProgramInfoLog en el
+ * perfil de combate). Mientras estos testigos vivan, el programa se reutiliza.
+ */
+let fallenKeepers: Mesh[] | undefined
+const fallenWitnesses = () => {
+  if (fallenKeepers) return fallenKeepers
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 4
+  const face = new CanvasTexture(canvas)
+  face.colorSpace = SRGBColorSpace
+  fallenKeepers = [
+    new Mesh(scarGeometry, new MeshStandardMaterial({ map: face, emissiveMap: face, emissive: '#ffffff', transparent: true, opacity: 1 })),
+    new Mesh(scarGeometry, new MeshStandardMaterial({ color: '#5a1a1a', transparent: true, opacity: 1, emissive: '#ff6b65', emissiveIntensity: 0.06 })),
+  ]
+  return fallenKeepers
+}
 const fragmentMaterials = {
   metal: new MeshStandardMaterial({ color: '#9c8770', roughness: 0.3, metalness: 0.65, transparent: true, opacity: 1, depthWrite: false }),
   crystal: new MeshStandardMaterial({ color: '#bcdde0', roughness: 0.18, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
@@ -23,8 +45,9 @@ const fragmentMaterials = {
 
 /** Compila las variantes del impacto cuando el escenario ya está visible.
  * El material sigue vivo para que Three.js reutilice el programa al golpear. */
-export function PrepareCombatEffects() {
+export function PrepareCombatEffects({ cardIds = [] }: { readonly cardIds?: readonly string[] }) {
   const { gl, camera, scene } = useThree()
+  const spellKey = [...new Set(cardIds)].sort().join('|')
   useEffect(() => {
     const prepare = () => {
       const fragments = new Group()
@@ -32,6 +55,9 @@ export function PrepareCombatEffects() {
       // solo los tajos aditivos no evitaba compilar esta variante en combate.
       scarMaterial ??= new MeshBasicMaterial({ map: glowTexture('shadow'), transparent: true, depthWrite: false })
       fragments.add(new Mesh(scarGeometry, scarMaterial))
+      for (const keeper of fallenWitnesses()) fragments.add(keeper.clone())
+      for (const keeper of choreographyWarmup()) fragments.add(keeper.clone())
+      for (const keeper of emblematicWarmup(spellKey.split('|'))) fragments.add(keeper.clone())
       for (const kind of ['metal', 'crystal', 'stone', 'organic'] as const) {
         const mesh = new InstancedMesh(fragmentGeometries[kind], fragmentMaterials[kind], 1)
         mesh.setMatrixAt(0, new Object3D().matrix)
@@ -47,7 +73,7 @@ export function PrepareCombatEffects() {
     }
     const handle = window.setTimeout(prepare, 400)
     return () => window.clearTimeout(handle)
-  }, [gl, camera, scene])
+  }, [gl, camera, scene, spellKey])
   return null
 }
 export const materialOf = (cardId?: string): HitMaterial => {

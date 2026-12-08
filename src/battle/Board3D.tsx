@@ -49,7 +49,7 @@ import {
 } from './grid/gridCoordinates'
 import { combatPose, impulsesForEvent, type Impulse } from './combatImpulse'
 import { ImpactFlash } from './ImpactFlash'
-import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
+import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_FALLEN, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
 import { BoardDrift } from './BoardDrift'
@@ -1975,6 +1975,11 @@ function Scene(props: Board3DProps) {
     return cells
   }, [props.state.board, props.localPlayerId])
   const ownDeployRow = props.localPlayerId === 'player' ? BOARD_SIZE - 1 : 0
+  // Solo cambia si cambia la composición de los mazos, no en cada robo.
+  const matchSpellIds = useMemo(() => [...new Set((['player', 'ai'] as const).flatMap((side) => {
+    const player = props.state.players[side]
+    return [...player.deck, ...player.hand, ...player.discard].map((card) => card.cardId)
+  }))].sort(), [props.state.players])
   const terrainStyle = TERRAIN_STYLE[props.scenario as Exclude<ScenarioId, 'auto'>] ?? 'stone'
   const homeFaction = factionForScenario(props.scenario)
   const ruinAccent = homeFaction ? FACTION_BY_ID[homeFaction].accentColor : undefined
@@ -2059,7 +2064,7 @@ function Scene(props: Board3DProps) {
       <group name="battle-view" rotation={[0, props.localPlayerId === 'ai' ? Math.PI : 0, 0]}>
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
-      {decorReady && !props.photoMode && <PrepareCombatEffects />}
+      {decorReady && !props.photoMode && <PrepareCombatEffects cardIds={matchSpellIds} />}
       {/* Nombrado para que el reflejo del agua lo omita (ver ReflectiveWater). */}
       <group name={REFLECTION_SKIP_CELLS}>
       {CELL_POSITIONS.map((position) => {
@@ -2215,13 +2220,15 @@ function Scene(props: Board3DProps) {
       />
       {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
       {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} /></group>}
-      <FallenPieces
-        event={props.activeEvent}
-        pendingEvents={props.pendingEvents ?? EMPTY_EVENTS}
-        board={props.state.board}
-        localPlayerId={props.localPlayerId}
-        reducedMotion={props.reducedMotion}
-      />
+      <group name={REFLECTION_SKIP_FALLEN}>
+        <FallenPieces
+          event={props.activeEvent}
+          pendingEvents={props.pendingEvents ?? EMPTY_EVENTS}
+          board={props.state.board}
+          localPlayerId={props.localPlayerId}
+          reducedMotion={props.reducedMotion}
+        />
+      </group>
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />

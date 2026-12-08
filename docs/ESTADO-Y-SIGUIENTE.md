@@ -2,6 +2,15 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Combate y hechizo sin compilar shaders (9 de diciembre de 2026, Claude)
+
+Con `DIAG_COMBAT_CPU=1`, el perfil del combate a 1920 mostraba unas 190 muestras en `getProgramInfoLog`: se compilaba durante el golpe aunque `PROGRAMAS_GRAFICOS` saliera igual antes y después. Con `DIAG_PROGRAMS=1` se vio la causa: **los programas se destruían y se recreaban**. La carta que cae al morir (`FallenPieces`) usa materiales transparentes que no comparte ninguna ficha viva. Al desmontarse se liberaba su programa, de modo que cada baja lo volvía a compilar; además, se creaba otra variante para el reflejo. El primer hechizo compilaba también las superficies de `SpellChoreography` y el shader propio de su conjuro emblemático.
+
+- `ImpactDebris.tsx` mantiene **testigos** permanentes (arte y marco de la carta caída) y los prepara con `compileAsync` en tiempo ocioso, junto con las superficies de la coreografía (`choreographyWarmup`) y los conjuros emblemáticos **presentes en los mazos de la partida** (`emblematicWarmup`; no se preparan los 16).
+- `FallenPieces` queda dentro del grupo `fallen-pieces`, también omitido por el reflejo.
+
+Con `DIAG_PROGRAMS=1`, en Sanctuary con 32 unidades, ya no aparece **ningún programa nuevo ni en el combate ni en el hechizo** a ninguna de las dos resoluciones. A 1920, el máximo del combate pasó de 210 → 170 ms y el p95 del hechizo de 30 → 20 ms; a 1366, el hechizo quedó con un p95 de 20 ms y un máximo de 70 ms. El pico restante del combate ya no se debe a la compilación: hay que perfilar React, el recolector de memoria y la subida de buffers. Pasaron 1053 pruebas unitarias, compilación, lint y 27 pruebas de navegador dirigidas (combate, poder de comandante, duelos y poderes, Corsarios, interfaz de batalla, colapso del Nexo y flujo de partida).
+
 ## Reflejo del agua sin tablero y segunda tanda de impacto (9 de diciembre de 2026, Claude)
 
 - **Reflejo planar más barato** (`ReflectiveWater` + `materials/reflectionSkip.ts`): las losas (`board-cells`) y las fichas (`board-pieces`) se ocultan durante la captura del reflejo. Cada captura (10 por segundo en calidad media) las volvía a dibujar todas y obligaba a cada material a cambiar a su variante sin mapeo de tonos; eso era el `getParameters/getProgram` que aparecía en el perfil en reposo. El Puerto de Corsarios conserva el tablero en su reflejo (`reflectBoard`), porque su canal se ve entre las cartas; lo mismo cualquier agua a menos de 0,5 bajo el tablero (hielo del Fiordo).

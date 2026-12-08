@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { AdditiveBlending, Color, DoubleSide, Vector2, type ShaderMaterial } from 'three'
+import { AdditiveBlending, Color, DoubleSide, Mesh, PlaneGeometry, ShaderMaterial as ThreeShaderMaterial, Vector2, type ShaderMaterial } from 'three'
 import type { AnimationEvent, FactionId } from '../game'
 import type { CastImpact } from './castImpact'
 import { EmblematicSpell } from './EmblematicSpell'
@@ -183,6 +183,29 @@ for (let i = 0; i < sparkData.length / 3; i++) {
   sparkData[i * 3] = i % 34
   sparkData[i * 3 + 1] = Math.floor(i / 34) % 4
   sparkData[i * 3 + 2] = Math.floor(i / (34 * 4))
+}
+
+/**
+ * Las cuatro superficies de la coreografía (sello, descenso, estela y cresta)
+ * se compilaban con el primer hechizo de la partida: dos programas nuevos en
+ * pleno lanzamiento. Estos testigos los mantienen preparados desde el reposo.
+ */
+let choreographyKeepers: Mesh[] | undefined
+export function choreographyWarmup(): Mesh[] {
+  if (choreographyKeepers) return choreographyKeepers
+  const plane = new PlaneGeometry(1, 1)
+  const make = (vertexShader: string, fragmentShader: string) => new Mesh(plane, new ThreeShaderMaterial({
+    uniforms: {
+      ink: { value: new Color() }, gold: { value: new Color() }, progress: { value: 0 }, still: { value: 0 },
+      spokes: { value: 0 }, materialKind: { value: 0 }, house: { value: 0 }, warning: { value: 0 }, delay: { value: 0 }, routeLength: { value: 1 },
+    },
+    vertexShader, fragmentShader, side: DoubleSide, transparent: true, depthWrite: false, blending: AdditiveBlending,
+  }))
+  choreographyKeepers = [
+    make(planeVertex, sealFragment), make(planeVertex, descentFragment),
+    make(planeVertex, wakeFragment), make(crestVertex, crestFragment),
+  ]
+  return choreographyKeepers
 }
 
 export function SpellChoreography({ event, impact, faction, reducedMotion }: {

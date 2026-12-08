@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { AdditiveBlending, Color, Vector2, type ShaderMaterial } from 'three'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Points, ShaderMaterial as ThreeShaderMaterial, Vector2, type ShaderMaterial } from 'three'
 import type { AnimationEvent, FactionId } from '../game'
 import { emblematicSpell } from './emblematicSpells'
 import { SPELL_INSCRIPTIONS, type spellChoreography } from './spellScene'
@@ -58,6 +58,35 @@ const boltFragment = /* glsl */ `
     gl_FragColor = vec4(.72,.83,1., flash * (.68 + .32*sin(time*87.)*sin(time*87.)));
   }
 `
+
+/**
+ * Cada conjuro emblemático lleva su propio shader de vértices; el primero de
+ * cada tipo se compilaba en el instante del lanzamiento. Estos testigos viven
+ * mientras dure la página para que Three.js conserve el programa compilado en
+ * tiempo ocioso. Solo se preparan los conjuros que pueden salir en la partida.
+ */
+const emblematicKeepers = new Map<string, Points>()
+export function emblematicWarmup(cardIds: Iterable<string>): Points[] {
+  const found: Points[] = []
+  for (const id of cardIds) {
+    const design = emblematicSpell(id)
+    if (!design) continue
+    let keeper = emblematicKeepers.get(design.path)
+    if (!keeper) {
+      const geometry = new BufferGeometry()
+      geometry.setAttribute('position', new BufferAttribute(new Float32Array(3), 3))
+      geometry.setAttribute('particle', new BufferAttribute(new Float32Array(3), 3))
+      keeper = new Points(geometry, new ThreeShaderMaterial({
+        uniforms: { time: { value: 0 }, dpr: { value: 1 }, origin: { value: new Vector2() }, shape: { value: 0 }, spark: { value: 0 }, ink: { value: new Color() }, gold: { value: new Color() } },
+        vertexShader: vertexFor(design.path), fragmentShader: fragment, transparent: true, depthWrite: false, blending: AdditiveBlending,
+      }))
+      keeper.frustumCulled = false
+      emblematicKeepers.set(design.path, keeper)
+    }
+    found.push(keeper)
+  }
+  return found
+}
 
 export function EmblematicSpell({ event, scene, faction }: {
   event: AnimationEvent

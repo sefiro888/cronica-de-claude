@@ -7,4 +7,5 @@
  */
 export const REFLECTION_SKIP_CELLS = 'board-cells'
 export const REFLECTION_SKIP_PIECES = 'board-pieces'
-export const REFLECTION_SKIP = [REFLECTION_SKIP_CELLS, REFLECTION_SKIP_PIECES] as const
+export const REFLECTION_SKIP_FALLEN = 'fallen-pieces'
+export const REFLECTION_SKIP = [REFLECTION_SKIP_CELLS, REFLECTION_SKIP_PIECES, REFLECTION_SKIP_FALLEN] as const
