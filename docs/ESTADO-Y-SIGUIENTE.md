@@ -2,6 +2,10 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Remate visible (9 de diciembre de 2026, Claude)
+
+Si la cola de eventos ya contiene la destrucción del objetivo, la embestida se marca como `lethal`: el contacto se prolonga de 0,46 a 0,63 del recorrido (frente a 0,54–0,58 en un golpe normal) y la contundencia pasa al máximo. La duración del evento no cambia; la pausa se resta del regreso. Hay una prueba dirigida en `combatImpulse.test.ts`. Pasaron 1054 pruebas unitarias, compilación, lint y 21 pruebas de navegador de combate, duelos y Nexo. Falta valorarlo en una partida humana.
+
 ## Combate y hechizo sin compilar shaders (9 de diciembre de 2026, Claude)
 
 Con `DIAG_COMBAT_CPU=1`, el perfil del combate a 1920 mostraba unas 190 muestras en `getProgramInfoLog`: se compilaba durante el golpe aunque `PROGRAMAS_GRAFICOS` saliera igual antes y después. Con `DIAG_PROGRAMS=1` se vio la causa: **los programas se destruían y se recreaban**. La carta que cae al morir (`FallenPieces`) usa materiales transparentes que no comparte ninguna ficha viva. Al desmontarse se liberaba su programa, de modo que cada baja lo volvía a compilar; además, se creaba otra variante para el reflejo. El primer hechizo compilaba también las superficies de `SpellChoreography` y el shader propio de su conjuro emblemático.

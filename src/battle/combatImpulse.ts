@@ -18,6 +18,8 @@ export interface Impulse {
   readonly durationMs: number
   /** Contundencia del golpe entre 0 y 1: un pinchazo y un golpazo no deben empujar igual. */
   readonly weight?: number
+  /** El golpe va a matar: la pausa de impacto se alarga para marcar el remate. */
+  readonly lethal?: boolean
 }
 
 /**
@@ -26,7 +28,7 @@ export interface Impulse {
  * retroceso usa SIEMPRE la dirección de alejamiento calculada por el evento:
  * el alcance negativo anterior devolvía la defensora hacia quien la golpeó.
  */
-export const combatPose = (kind: Impulse['kind'], progress: number, weight = 0.5): { reach: number; lift: number; lean: number } => {
+export const combatPose = (kind: Impulse['kind'], progress: number, weight = 0.5, lethal = false): { reach: number; lift: number; lean: number } => {
   const t = Math.max(0, Math.min(1, progress))
   const heft = Math.max(0, Math.min(1, weight))
   if (t === 0 || t === 1) return { reach: 0, lift: 0, lean: 0 }
@@ -52,7 +54,9 @@ export const combatPose = (kind: Impulse['kind'], progress: number, weight = 0.5
   // clavada en el contacto con un temblor mínimo. Esa décima de detención es
   // lo que vende el peso del golpe en los juegos de lucha y no cuesta nada de
   // GPU. El contacto sigue en 0,46 porque los efectos de impacto se sincronizan ahí.
-  const hold = 0.08 + 0.04 * heft
+  // El remate se queda clavado casi el doble: es el instante que el jugador
+  // tiene que leer como «aquí muere», no un golpe más de la cadena.
+  const hold = lethal ? 0.17 : 0.08 + 0.04 * heft
   let reach: number
   if (t < 0.2) reach = -0.055 * smooth(t / 0.2)
   else if (t < 0.46) reach = -0.055 + 0.555 * Math.pow((t - 0.2) / 0.26, 2)
@@ -81,6 +85,7 @@ const direction = (fromX: number, fromZ: number, toX: number, toZ: number) => {
 export const impulsesForEvent = (
   event: AnimationEvent | undefined,
   board: readonly BoardPiece[],
+  lethalTargets: ReadonlySet<string> = new Set(),
 ): ReadonlyMap<string, Impulse> => {
   const map = new Map<string, Impulse>()
   if (!event) return map
@@ -95,7 +100,8 @@ export const impulsesForEvent = (
         : { x: 0, z: nexusWorldZ(attacker.owner === 'player' ? 'ai' : 'player') }
       const { dx, dz } = direction(from.x, from.z, to.x, to.z)
       const kind = event.type === 'attack' && (CARD_BY_ID[attacker.cardId]?.range ?? 1) > 1 ? 'release' : 'lunge'
-      map.set(attacker.instanceId, { key: event.id, kind, dx, dz, durationMs: event.durationMs, weight: Math.min(1, (CARD_BY_ID[attacker.cardId]?.attack ?? 2) / 7) })
+      const lethal = kind === 'lunge' && Boolean(event.targetId && lethalTargets.has(event.targetId))
+      map.set(attacker.instanceId, { key: event.id, kind, dx, dz, durationMs: event.durationMs, weight: lethal ? 1 : Math.min(1, (CARD_BY_ID[attacker.cardId]?.attack ?? 2) / 7), lethal })
     }
   }
 

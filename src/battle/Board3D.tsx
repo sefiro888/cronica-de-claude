@@ -935,10 +935,10 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   const facing = useRef<Group>(null)
   // Evita crear un vector nuevo por ficha y fotograma al orientar el arte.
   const localCamera = useMemo(() => new Vector3(), [])
-  const impulseRun = useRef<{ start: number; dx: number; dz: number; kind: Impulse['kind']; durationMs: number; weight: number } | null>(null)
+  const impulseRun = useRef<{ start: number; dx: number; dz: number; kind: Impulse['kind']; durationMs: number; weight: number; lethal: boolean } | null>(null)
   useEffect(() => {
     if (!impulse || reducedMotion) return
-    impulseRun.current = { start: performance.now(), dx: impulse.dx, dz: impulse.dz, kind: impulse.kind, durationMs: impulse.durationMs, weight: impulse.weight ?? 0.5 }
+    impulseRun.current = { start: performance.now(), dx: impulse.dx, dz: impulse.dz, kind: impulse.kind, durationMs: impulse.durationMs, weight: impulse.weight ?? 0.5, lethal: Boolean(impulse.lethal) }
   }, [impulse, reducedMotion])
   useEffect(() => {
     const prev = prevGridPos.current
@@ -1108,7 +1108,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
         strikeNode.scale.setScalar(1)
       } else if (run) {
         const progress = Math.min(1, (performance.now() - run.start) / Math.max(1, run.durationMs))
-        const pose = combatPose(run.kind, progress, run.weight)
+        const pose = combatPose(run.kind, progress, run.weight, run.lethal)
         strikeNode.position.set(run.dx * pose.reach, pose.lift, run.dz * pose.reach)
         strikeNode.rotation.set(run.dz * pose.lean, 0, -run.dx * pose.lean)
         // Aplastamiento breve al encajar el golpe: la carta se achata y se
@@ -1992,9 +1992,11 @@ function Scene(props: Board3DProps) {
    * implicadas reciben una prop distinta, así que el resto no se
    * re-renderiza (`BoardCard` está memoizada).
    */
+  const lethalTargets = useMemo(() => new Set((props.pendingEvents ?? EMPTY_EVENTS)
+    .flatMap((event) => event.type === 'destroy' && event.targetId ? [event.targetId] : [])), [props.pendingEvents])
   const impulses = useMemo(
-    () => impulsesForEvent(props.activeEvent, props.state.board),
-    [props.activeEvent, props.state.board],
+    () => impulsesForEvent(props.activeEvent, props.state.board, lethalTargets),
+    [props.activeEvent, props.state.board, lethalTargets],
   )
   const waitingSummons = useMemo(() => new Set((props.pendingEvents ?? EMPTY_EVENTS)
     .filter((event) => event.type === 'summon').map((event) => event.targetId)), [props.pendingEvents])

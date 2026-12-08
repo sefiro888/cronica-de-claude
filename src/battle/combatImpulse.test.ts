@@ -99,4 +99,13 @@ describe('impulso de combate', () => {
   it('un id desconocido no rompe nada', () => {
     expect(impulsesForEvent(event({ type: 'attack', actorId: 'fantasma' }), board).size).toBe(0)
   })
+
+  it('el golpe mortal se queda clavado más tiempo en el contacto', () => {
+    const map = impulsesForEvent(event({ type: 'attack', actorId: 'att', targetId: 'def', to: { x: 3, y: 2 } }), board, new Set(['def']))
+    expect(map.get('att')?.lethal).toBe(true)
+    // En 0,62 el golpe normal ya se retira y el remate sigue en el contacto.
+    expect(combatPose('lunge', 0.62, 1, true).reach).toBeGreaterThan(0.495)
+    expect(combatPose('lunge', 0.62, 1, true).reach - combatPose('lunge', 0.62, 1, false).reach).toBeGreaterThan(0.01)
+    expect(combatPose('lunge', 1, 1, true)).toEqual({ reach: 0, lift: 0, lean: 0 })
+  })
 })
