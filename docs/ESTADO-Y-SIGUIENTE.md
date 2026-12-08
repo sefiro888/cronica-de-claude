@@ -1,5 +1,9 @@
 # Estado del proyecto y por dónde seguir
 
+## Diagnóstico adicional del primer golpe (8 de diciembre de 2026)
+
+En Caldera, con 32 unidades a 1366 × 768, se reprodujo la creación de un programa `basic` durante el ataque (64 antes, 65 después). La muestra base observó 435 dibujos por fotograma, p95 de 30 ms en reposo y 50 ms en combate, con máximo de 210 ms. Preparar además un material básico transparente aditivo mediante `compileAsync`, tanto con doble cara como con variantes frontal y posterior, no evitó ese programa nuevo: ambas pruebas conservaron 64 → 65 y máximos de unos 230 ms. Esas alternativas se retiraron; no se atribuye ninguna mejora de rendimiento a esta investigación. Los registros están en `%TEMP%/cronicas-primer-golpe-{base,preparado,caras}.log`. La siguiente investigación debe identificar el material y objeto exactos que crean ese programa, antes de añadir más precargas.
+
 ## Lectura de cartas en batallas pobladas (8 de diciembre de 2026)
 
 En el acabado actual del tablero, una regla de estilo volvía a mostrar los nombres de las cartas aun cuando el tablero activaba el modo compacto. Las placas tapaban buena parte de las ilustraciones y las cifras de ataque y vida se solapaban entre unidades vecinas. El modo compacto despeja ahora el nombre, conserva las dos cifras diferenciadas por color y muestra de nuevo el nombre, los iconos y la vida máxima al señalar o seleccionar la carta. Una prueba con ocho unidades adyacentes y texto ampliado a 1920 × 1080 y 1366 × 768 verifica que los indicadores ya no se pisan. Queda por valorar la legibilidad y el aspecto en una partida humana con distintas facciones y estados.
