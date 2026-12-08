@@ -3,8 +3,11 @@ name: Vista previa en GitHub Pages
 # Vista previa para que el propietario pruebe en el navegador los cambios sin
 # instalar nada (lo pidió el 1 de noviembre de 2026). Desde el 4 de noviembre
 # también se publica `main`, donde ya está todo integrado.
-# No es el juego publicado: ese sale solo de sefiro888/magicfable. Se sirve en
-# https://sefiro888.github.io/cronicas-nube/ desde la rama `gh-pages`.
+# No es el juego publicado: ese sale solo de sefiro888/magicfable. Se sirve
+# desde la rama `gh-pages` en https://sefiro888.github.io/<repositorio>/.
+# Desde el 9 de diciembre de 2026 este código vive en sefiro888/cronica-de-claude:
+# la base sale del nombre del repositorio para que una copia no compile con la
+# dirección de otra (la web se cargaba en blanco al pedir /cronicas-nube/).
 #
 # Se publica en una rama y no con `deploy-pages` porque el entorno
 # `github-pages` solo admite despliegues desde la rama principal, y aquí lo
@@ -33,7 +36,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc -b
-      - run: npx vite build --base=/cronicas-nube/
+      - run: npx vite build --base=/${{ github.event.repository.name }}/
       # Copia para que las rutas profundas (p. ej. /battle) sirvan la SPA.
       - run: cp dist/index.html dist/404.html
       # Sin esto, Pages pasa los archivos por Jekyll y descarta los que

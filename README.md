@@ -6,7 +6,9 @@
 
 **Actualización del 29 de noviembre de 2026:** las 26 facciones, incluida Colosos con Turia, Esencia de Ámbar, Nidos, Extinción y Valle del Ámbar, están en `main`. El equilibrio con jugadores sigue pendiente. El estado detallado y los pasos de prueba están en [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md). Las cifras de los apartados históricos describen etapas anteriores.
 
-**[▶ Jugar en el navegador](https://sefiro888.github.io/cronicas-nube/)**
+**[▶ Jugar en el navegador](https://sefiro888.github.io/cronica-de-claude/)**
+
+**Repositorio vigente desde el 9 de diciembre de 2026:** [`sefiro888/cronica-de-claude`](https://github.com/sefiro888/cronica-de-claude). Cada push a `main` publica el juego en el enlace anterior. El repositorio anterior, [`sefiro888/cronicas-nube`](https://github.com/sefiro888/cronicas-nube), conserva su propia versión en `https://sefiro888.github.io/cronicas-nube/` y ya no recibe este trabajo. Las menciones a `cronicas-nube` y `magicfable` en los apartados históricos describen esas etapas anteriores.
 
 **Estado histórico al 6 de noviembre de 2026.** `main` de `sefiro888/cronicas-nube`
 incluye Supabase independiente, obstáculos destructibles, hechizos emblemáticos,
@@ -372,7 +374,7 @@ el porqué de la solución.
 
 Cada push a `main` activa [las comprobaciones](.github/workflows/comprobar.yml)
 (pruebas unitarias, compilación y lint) y [la publicación](.github/workflows/vista-previa.yml)
-con base `/cronicas-nube/`. GitHub Pages sirve la web compilada desde `gh-pages`.
+con base `/<nombre del repositorio>/` (hoy, `/cronica-de-claude/`). GitHub Pages sirve la web compilada desde `gh-pages`.
 Para cambios de navegación o batalla, ejecuta también Playwright según AGENTS.md.
 
 Los dosieres `docs/FACCION_*.md` detallan identidad, cartas y arte; el catálogo

@@ -1,5 +1,10 @@
 # Repositorio de pruebas en la nube
 
+> **Desde el 9 de diciembre de 2026** este trabajo continúa en
+> [`sefiro888/cronica-de-claude`](https://github.com/sefiro888/cronica-de-claude),
+> que se publica en https://sefiro888.github.io/cronica-de-claude/. Lo que
+> sigue describe el origen de la copia en `cronicas-nube`.
+
 Esto es una **copia de pruebas** de «Crónicas del Nexo», creada el 1 de
 noviembre de 2026 desde `sefiro888/magicfable` (commit `a8f9c72`), para
 probar las sesiones de Claude en la nube sin arriesgar el proyecto principal.
