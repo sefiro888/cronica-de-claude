@@ -32,6 +32,10 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     const labels = page.locator('[class*="labelInner"][data-crowded]')
     await expect(labels).toHaveCount(8)
     await expect(page.locator('[class*="labelInner"][data-wide]')).toHaveCount(0)
+    await expect(page.locator('[class*="labelInner"][data-compact]')).toHaveCount(8)
+    for (const name of await labels.locator('[class*="cardName"]').all()) {
+      await expect(name).toBeHidden()
+    }
     await page.waitForTimeout(1800)
     const boxes = await labels.evaluateAll((elements) => elements.map((element) => {
       const stats = element.querySelector('[class*="cardStats"]')!

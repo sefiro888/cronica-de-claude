@@ -1,5 +1,9 @@
 # Estado del proyecto y por dónde seguir
 
+## Lectura de cartas en batallas pobladas (8 de diciembre de 2026)
+
+En el acabado actual del tablero, una regla de estilo volvía a mostrar los nombres de las cartas aun cuando el tablero activaba el modo compacto. Las placas tapaban buena parte de las ilustraciones y las cifras de ataque y vida se solapaban entre unidades vecinas. El modo compacto despeja ahora el nombre, conserva las dos cifras diferenciadas por color y muestra de nuevo el nombre, los iconos y la vida máxima al señalar o seleccionar la carta. Una prueba con ocho unidades adyacentes y texto ampliado a 1920 × 1080 y 1366 × 768 verifica que los indicadores ya no se pisan. Queda por valorar la legibilidad y el aspecto en una partida humana con distintas facciones y estados.
+
 ## Entrada al escenario y primer golpe (4 de diciembre de 2026)
 
 En la pantalla Jugar, al escoger un escenario se anticipa su módulo, la pantalla de batalla y las texturas del panorama y el suelo en la misma caché que usa el tablero 3D. La carga del Puerto de Corsarios antes de pulsar «Entrar al tablero» se comprobó en navegador a 1920 × 1080 y 1366 × 768. Esto evita repetir la descarga y decodificación de esas dos texturas al entrar; aún no hay una medición fiable del tiempo total de entrada para todos los escenarios.
