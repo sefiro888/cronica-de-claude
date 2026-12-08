@@ -2,6 +2,15 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Reflejo del agua sin tablero y segunda tanda de impacto (9 de diciembre de 2026, Claude)
+
+- **Reflejo planar más barato** (`ReflectiveWater` + `materials/reflectionSkip.ts`): las losas (`board-cells`) y las fichas (`board-pieces`) se ocultan durante la captura del reflejo. Cada captura (10 por segundo en calidad media) las volvía a dibujar todas y obligaba a cada material a cambiar a su variante sin mapeo de tonos; eso era el `getParameters/getProgram` que aparecía en el perfil en reposo. El Puerto de Corsarios conserva el tablero en su reflejo (`reflectBoard`), porque su canal se ve entre las cartas; lo mismo cualquier agua a menos de 0,5 bajo el tablero (hielo del Fiordo).
+- **Destello del arte golpeado**: durante 160 ms sube la autoiluminación del material del arte de la defensora; no se añaden mallas.
+- **Aplastamiento al encajar**: la ficha golpeada se achata y ensancha en el primer cuarto del retroceso, más cuanto mayor es el golpe.
+- **Remate**: las bajas y el daño al Nexo provocan un empujón de cámara corto, 1,35 veces el de un ataque normal.
+
+Medición `RUN_FLUIDITY=1` (Sanctuary, 32 unidades, AMD integrada). Reposo: p95 de 30 → **20 ms** a ambas resoluciones, de 243 → 308 fotogramas en 5 s a 1920 y de 266 → 325 a 1366. Combate a 1920: p95 de 50 → 40 ms y máximo de 380 → **210 ms**. A 1366: p95 de 30 ms y máximo de 70 ms. Los programas gráficos no cambian durante el combate. La suite completa de navegador (lanzada tras la primera tanda) dio 206 aprobadas, 184 omitidas y ningún fallo; tras esta tanda pasaron las 9 pruebas dirigidas de combate, batalla, flujo, Nexo y Corsarios, además de 1053 pruebas unitarias, compilación y lint. Pendiente: valoración humana del peso de los golpes y comprobar a simple vista el reflejo de los lagos con la cámara girada.
+
 ## Golpes con más peso y sombras bajo demanda (8 de diciembre de 2026, Claude)
 
 Petición del propietario: batalla más potente y a la vez más ligera.

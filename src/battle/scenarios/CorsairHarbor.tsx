@@ -99,7 +99,7 @@ export function CorsairHarbor({ quality, reducedMotion }: { quality: GraphicsQua
       shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} />
     <ScenarioDirectionalLight position={[7, 5, -8]} intensity={.52} color="#75b9c6" />
     <DistantVista image={`/assets/scenarios/puerto-corsarios-vista-v2${quality === 'low' ? '-low' : ''}.webp`} />
-    <ReflectiveWater quality={quality} reducedMotion={reducedMotion} ocean level={-.72} radius={11.5} color="#112b32" />
+    <ReflectiveWater quality={quality} reducedMotion={reducedMotion} reflectBoard ocean level={-.72} radius={11.5} color="#112b32" />
     <group name="corsair-deck-supports" raycast={() => null}>
       <mesh position={[-1.38, -.43, 0]} scale={[.85, 1, 1.12]} castShadow receiveShadow>
         <cylinderGeometry args={[2.55, 2.2, .58, 20]} />

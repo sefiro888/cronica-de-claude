@@ -8,6 +8,7 @@ import { useScenarioLight } from '../../store/scenarioMood'
 import { iceField } from './iceField'
 import { frozenIceFragmentShader } from './frozenIceShader'
 import { seaFragmentShader, seaVertexShader } from './seaShader'
+import { REFLECTION_SKIP } from './reflectionSkip'
 
 let ripples: DataTexture | undefined
 function rippleField() {
@@ -91,7 +92,7 @@ const fragmentShader = /* glsl */`
  * a calcular sombras. Alta/media limitan resolución/frecuencia; baja conserva
  * Fresnel y ondas sin otro render. El reflejo contiene geometría de la escena,
  * no una copia pegada sobre cada losa. */
-export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius = 15, color = '#203849', frozen = false, ocean = false, geometry }: {
+export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius = 15, color = '#203849', frozen = false, ocean = false, geometry, reflectBoard = level > -0.5 }: {
   readonly quality: GraphicsQuality
   readonly reducedMotion: boolean
   readonly level?: number
@@ -100,6 +101,12 @@ export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius 
   readonly frozen?: boolean
   readonly ocean?: boolean
   readonly geometry?: BufferGeometry
+  /**
+   * Reflejar también losas y fichas. Solo compensa donde el agua se ve junto
+   * a ellas: el canal del Puerto o el hielo casi a ras del Fiordo. En un lago
+   * muy por debajo del zócalo apenas asoman y duplicaban el coste del reflejo.
+   */
+  readonly reflectBoard?: boolean
 }) {
   const { mood } = useScenarioLight()
   const water = useRef<Mesh>(null)
@@ -176,6 +183,12 @@ export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius 
     const shadows = gl.shadowMap.autoUpdate
     const xr = gl.xr.enabled
     water.current.visible = false
+    const skipped = reflectBoard ? [] : REFLECTION_SKIP.flatMap((name) => {
+      const group = scene.getObjectByName(name)
+      if (!group?.visible) return []
+      group.visible = false
+      return [group]
+    })
     try {
       gl.xr.enabled = false
       gl.shadowMap.autoUpdate = false
@@ -187,6 +200,7 @@ export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius 
       gl.shadowMap.autoUpdate = shadows
       gl.xr.enabled = xr
       water.current.visible = true
+      for (const group of skipped) group.visible = true
     }
   })
   const surfaceGeometry = geometry ?? seaGeometry

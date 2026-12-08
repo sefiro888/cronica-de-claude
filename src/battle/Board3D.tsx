@@ -49,6 +49,7 @@ import {
 } from './grid/gridCoordinates'
 import { combatPose, impulsesForEvent, type Impulse } from './combatImpulse'
 import { ImpactFlash } from './ImpactFlash'
+import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
 import { BoardDrift } from './BoardDrift'
@@ -892,6 +893,8 @@ const preferredPiece = (event: ThreeEvent<MouseEvent | PointerEvent>): string | 
   return first
 }
 
+const HIT_FLASH_MS = 160
+
 const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
@@ -969,6 +972,9 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   const infected = piece.statuses.some((status) => status.kind === 'infected')
   const shielded = piece.statuses.reduce((total, status) => total + (status.kind === 'shielded' ? status.amount : 0), 0)
   const spent = active && piece.attackedThisTurn
+  const artMaterial = useRef<MeshStandardMaterial>(null)
+  const artGlowBase = useRef(0.6)
+  useEffect(() => { artGlowBase.current = spent ? 0.3 : 0.6 }, [spent])
   const flyer = Boolean(card?.keywords.includes('flying') || piece.grantedKeywords?.includes('flying'))
   const idlePhase = useMemo(() => [...piece.instanceId].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 628 / 100, [piece.instanceId])
   useFrame(({ clock, camera }, delta) => {
@@ -1082,21 +1088,42 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
     }
     // Embestida / retroceso: ida y vuelta con seno, para que salga y regrese
     // en el mismo gesto sin dejar la ficha descolocada si se corta a medias.
+    // Destello blanco del arte al recibir el golpe: el mismo material sube su
+    // autoiluminación unos 160 ms y vuelve. Marca el instante del impacto sin
+    // añadir ninguna malla ni dibujo a la escena.
+    const art = artMaterial.current
+    if (art) {
+      const run = impulseRun.current
+      const since = run?.kind === 'recoil' ? performance.now() - run.start : Infinity
+      const flash = reducedMotion ? 0 : Math.max(0, 1 - since / HIT_FLASH_MS)
+      const wanted = artGlowBase.current + flash * flash * (1.1 + (run?.weight ?? 0.5) * 0.9)
+      if (art.emissiveIntensity !== wanted) art.emissiveIntensity = wanted
+    }
     const strikeNode = strike.current
     if (strikeNode) {
       const run = impulseRun.current
       if (reducedMotion) {
         strikeNode.position.set(0, 0, 0)
         strikeNode.rotation.set(0, 0, 0)
+        strikeNode.scale.setScalar(1)
       } else if (run) {
         const progress = Math.min(1, (performance.now() - run.start) / Math.max(1, run.durationMs))
         const pose = combatPose(run.kind, progress, run.weight)
         strikeNode.position.set(run.dx * pose.reach, pose.lift, run.dz * pose.reach)
         strikeNode.rotation.set(run.dz * pose.lean, 0, -run.dx * pose.lean)
-        if (progress >= 1) impulseRun.current = null
-      } else if (strikeNode.position.lengthSq() > 0.00001) {
+        // Aplastamiento breve al encajar el golpe: la carta se achata y se
+        // ensancha en el primer cuarto del retroceso. Sin él, el impacto
+        // movía la ficha entera como un bloque rígido y no se notaba el choque.
+        const squash = run.kind === 'recoil' ? Math.max(0, 1 - progress / 0.25) * Math.min(1, progress / 0.04) * (0.05 + 0.07 * run.weight) : 0
+        strikeNode.scale.set(1 + squash * 0.5, 1 - squash, 1 + squash * 0.5)
+        if (progress >= 1) {
+          impulseRun.current = null
+          strikeNode.scale.setScalar(1)
+        }
+      } else if (strikeNode.position.lengthSq() > 0.00001 || strikeNode.scale.x !== 1) {
         strikeNode.position.set(0, 0, 0)
         strikeNode.rotation.set(0, 0, 0)
+        strikeNode.scale.setScalar(1)
       }
     }
   })
@@ -1215,6 +1242,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
           <mesh>
             <primitive attach="geometry" object={factionFrame ? CARD_ART_FACTION : CARD_ART_DEFAULT} dispose={null} />
             <meshStandardMaterial
+              ref={artMaterial}
               map={texture}
               emissiveMap={texture}
               emissive="#ffffff"
@@ -1748,11 +1776,16 @@ function CameraRig({ event, reducedMotion, flip }: { event?: AnimationEvent; red
  */
 const COMBAT_PUNCH = 0.07
 function CombatPunch({ event, reducedMotion }: { event?: AnimationEvent; reducedMotion: boolean }) {
-  const start = useRef<{ at: number; durationMs: number } | null>(null)
+  const start = useRef<{ at: number; durationMs: number; amount: number } | null>(null)
   useEffect(() => {
+    if (!event) return
     // También la entrada de una mítica: llega con un rayo y la cámara se acerca.
-    const mythicArrival = event?.type === 'summon' && event.cardId && CARD_BY_ID[event.cardId]?.rarity === 'mythic'
-    if (event?.type === 'attack' || mythicArrival) start.current = { at: performance.now(), durationMs: Math.max(200, event!.durationMs) }
+    const mythicArrival = event.type === 'summon' && event.cardId && CARD_BY_ID[event.cardId]?.rarity === 'mythic'
+    if (event.type === 'attack' || mythicArrival) start.current = { at: performance.now(), durationMs: Math.max(200, event.durationMs), amount: COMBAT_PUNCH }
+    // La baja y el golpe al Nexo rematan con un segundo empujón más corto y
+    // algo más fuerte: el remate debe sentirse distinto de un golpe que se
+    // aguanta. Por debajo del 10 % las esquinas siguen dentro a 1366 × 768.
+    else if (event.type === 'destroy' || event.type === 'nexus-damage') start.current = { at: performance.now(), durationMs: 320, amount: COMBAT_PUNCH * 1.35 }
   }, [event])
   useFrame(({ camera }) => {
     if (!(camera instanceof ThreePerspectiveCamera)) return
@@ -1773,7 +1806,7 @@ function CombatPunch({ event, reducedMotion }: { event?: AnimationEvent; reduced
     }
     // Entra rápido y sale despacio: el pico coincide con la embestida.
     const shape = progress < 0.35 ? Math.sin((progress / 0.35) * Math.PI / 2) : Math.cos(((progress - 0.35) / 0.65) * Math.PI / 2)
-    camera.zoom = 1 + COMBAT_PUNCH * shape
+    camera.zoom = 1 + run.amount * shape
     camera.updateProjectionMatrix()
   }, -0.55)
   return null
@@ -2027,6 +2060,8 @@ function Scene(props: Board3DProps) {
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
       {decorReady && !props.photoMode && <PrepareCombatEffects />}
+      {/* Nombrado para que el reflejo del agua lo omita (ver ReflectiveWater). */}
+      <group name={REFLECTION_SKIP_CELLS}>
       {CELL_POSITIONS.map((position) => {
         const key = cellKey(position)
         if ((props.state.boardLayout === 'corsair-harbor' || props.photoMode && props.scenario === 'puerto-corsarios') && isCorsairWater(position)) return null
@@ -2065,6 +2100,7 @@ function Scene(props: Board3DProps) {
           />
         )
       })}
+      </group>
       <FactionGroundMarkers mist={props.state.mist} spoils={props.state.spoils} gates={props.state.gates} board={props.state.board} />
       {!props.photoMode && props.focusedHazard && props.movementHazards?.get(cellKey(props.focusedHazard))?.losses.map((loss) => {
         const piece = props.state.board.find((candidate) => candidate.instanceId === loss.pieceId)
@@ -2108,6 +2144,7 @@ function Scene(props: Board3DProps) {
           de lado, la hoja baja dando tumbos. `BoardAtmosphere` solo titila en
           el sitio; esto es lo que hace que el aire del sitio se note. */}
       <BoardDrift terrainStyle={terrainStyle} quality={props.quality} reducedMotion={props.reducedMotion} />
+      <group name={REFLECTION_SKIP_PIECES}>
       <Suspense fallback={null}>
         {props.state.board.map((piece) => (
           <BoardCard
@@ -2139,6 +2176,7 @@ function Scene(props: Board3DProps) {
           />
         ))}
       </Suspense>
+      </group>
       <Nexus
         key={`nexus-player-${props.state.seed}`}
         playerId="player"
