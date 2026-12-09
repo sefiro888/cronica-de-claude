@@ -48,3 +48,29 @@ describe('IA con personalidad', () => {
     expect(aggressive.to.y).toBeGreaterThan(guarded.to.y);
   });
 });
+
+describe('plan de asedio (Enanos y Centauros)', () => {
+  /** La IA (Nexo en la fila 0) con una unidad en el borde de su mitad y, si se pide, una escolta. */
+  const siege = (faction: FactionId, escort: boolean): MatchState => {
+    const base = scenario(faction);
+    return {
+      ...base,
+      board: [piece('mia', 'oso-forestal', 'ai', 3, 3), ...(escort ? [piece('z-escolta', 'oso-forestal', 'ai', 2, 3)] : [])],
+    };
+  };
+
+  it('no cruza el centro en solitario ni da pasos de lado', () => {
+    const action = chooseNextAiAction(siege('centauros', false), new Set(), 'normal');
+    expect(action.type === 'move' && action.pieceId === 'mia').toBe(false);
+  });
+
+  it('cruza el centro cuando lleva escolta', () => {
+    const action = chooseNextAiAction(siege('centauros', true), new Set(), 'normal');
+    expect(action).toMatchObject({ type: 'move', pieceId: 'mia', to: { x: 3, y: 4 } });
+  });
+
+  it('las demás facciones siguen avanzando solas', () => {
+    const action = chooseNextAiAction(siege('fury', false), new Set(), 'normal');
+    expect(action).toMatchObject({ type: 'move', pieceId: 'mia' });
+  });
+});

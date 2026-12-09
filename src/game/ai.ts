@@ -167,16 +167,40 @@ const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): S
   return target ? { kind: 'piece', pieceId: target.instanceId } : undefined;
 };
 
-const chooseDeployment = (state: MatchState, me: PlayerId): Position | undefined => {
+/**
+ * Facciones con plan de asedio (punto 25). Sus mazos son muy defensivos y la
+ * IA básica los perdía casi siempre: tapiaba a sus propias unidades con
+ * estructuras y mandaba las tropas de una en una a morir. Con el plan, no se
+ * encierra al desplegar, no da pasos de lado sin sentido y cruza el centro
+ * en grupo.
+ */
+const SIEGE: ReadonlySet<FactionId> = new Set(['enanos', 'centauros']);
+const besieger = (state: MatchState, me: PlayerId): boolean => SIEGE.has(seatFaction(state, me) as FactionId);
+/** Sentido de avance en filas: hacia la fila del Nexo rival. */
+const forwardStep = (me: PlayerId): number => Math.sign(nexusRow(rivalOf(me)) - nexusRow(me));
+/** Turno a partir del cual el asediador deja de esperar escolta y carga igualmente. */
+const SIEGE_PATIENCE_TURN = 16;
+/** Aliadas que deben ir cerca para cruzar el centro; con dos rendía peor. */
+const SIEGE_ESCORT = 1;
+
+const chooseDeployment = (state: MatchState, me: PlayerId, card?: CardDefinition): Position | undefined => {
   const positions = getValidDeploymentPositions(state, me);
   if (positions.length === 0) return undefined;
   const enemyPieces = state.board.filter((piece) => piece.owner === rivalOf(me));
+  // Asedio: una estructura no va justo delante de una unidad propia, ni una
+  // unidad justo detrás de una estructura propia; se taparían el paso.
+  const siege = besieger(state, me) && card ? forwardStep(me) : 0;
+  const ownAt = (x: number, y: number, structure: boolean) => state.board.some((piece) => piece.owner === me
+    && piece.position.x === x && piece.position.y === y && (CARD_BY_ID[piece.cardId]?.type === 'structure') === structure);
+  const blocking = (position: Position): number => !siege ? 0
+    : card!.type === 'structure' ? (ownAt(position.x, position.y - siege, false) ? 1 : 0)
+    : ownAt(position.x, position.y + siege, true) ? 1 : 0;
   return [...positions].sort((left, right) => {
     const proximity = (position: Position): number =>
       enemyPieces.length === 0
         ? distanceToCenter(position.x)
         : Math.min(...enemyPieces.map((piece) => Math.abs(position.x - piece.position.x)));
-    return proximity(left) - proximity(right) || left.x - right.x;
+    return blocking(left) - blocking(right) || proximity(left) - proximity(right) || left.x - right.x;
   })[0];
 };
 
@@ -205,7 +229,7 @@ const actionForCard = (state: MatchState, instance: CardInstance, me: PlayerId):
   // las otras seis facciones salen exactamente igual que antes.
   const offering = shouldOffer(state, card, me) ? { offering: true } : {};
   if (card.type === 'unit' || card.type === 'structure') {
-    const position = chooseDeployment(state, me);
+    const position = chooseDeployment(state, me, card);
     return position
       ? { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, position, ...offering }
       : undefined;
@@ -510,6 +534,22 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
   // Debilidad de las presas adyacentes: menos Vida, mejor para el oportunista.
   const preyWeakness = (cell: Position) => personality !== 'opportunist' ? 0
     : enemies.filter((enemy) => near(cell, enemy) === 1).reduce((best, enemy) => Math.max(best, 10 - enemy.currentHealth), 0);
+  const targetsNear = (cell: Position) => enemies.filter((enemy) => near(cell, enemy) === 1).length;
+  if (piece && besieger(state, me)) {
+    // Asedio: cruzar a la mitad rival solo con escolta (otra unidad propia
+    // a 2 casillas o menos del destino), salvo que haya presa al lado o ya
+    // se haya esperado bastante. Y nada de pasos que no acercan ni dan presa.
+    const mobile = state.board.filter((ally) => ally.owner === me && ally.instanceId !== pieceId && CARD_BY_ID[ally.cardId]?.type === 'unit');
+    const escorted = (cell: Position) => mobile.filter((ally) => near(cell, ally) <= 2).length >= SIEGE_ESCORT;
+    const here = distanceToEnemyNexusRow(me, piece.position.y);
+    const useful = moves.filter((cell) => targetsNear(cell) > 0 || guardDistance(cell) < guardDistance(piece.position)
+      || (distanceToEnemyNexusRow(me, cell.y) < here
+        && (inOwnHalf(me, cell.y) || escorted(cell) || state.turn >= SIEGE_PATIENCE_TURN)));
+    if (!useful.length) return undefined;
+    return [...useful].sort((left, right) => targetsNear(right) - targetsNear(left) || guardDistance(left) - guardDistance(right)
+      || Number(escorted(right)) - Number(escorted(left))
+      || distanceToEnemyNexusRow(me, left.y) - distanceToEnemyNexusRow(me, right.y) || left.x - right.x)[0];
+  }
   return [...moves].sort((left, right) => {
     // Avanza hacia el Nexo rival y prefiere casillas con objetivos adyacentes.
     const leftDistance = distanceToEnemyNexusRow(me, left.y);
