@@ -3,7 +3,7 @@ import { recordContributions } from './contributions';
 import { BOARD_SIZE, deploymentRow, isInsideBoard, nexusRow } from './board';
 import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
-import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf } from './duna';
+import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf, judgementAttackBonus } from './duna';
 import { pushAll, pushOne, tidePhase } from './marea';
 import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structureEntryBonus, windUpAutomata } from './forja';
 import { isChallenge, isFurious } from './fimbul';
@@ -403,6 +403,22 @@ const blockedByLowHybris = (state: MatchState, attacker: BoardPiece): boolean =>
   return (state.players[attacker.owner].hybris ?? 0) < (requirement.value ?? 0);
 };
 
+/**
+ * ¿Pasa el movimiento en línea recta por encima de una estructura enemiga que
+ * cierra el paso (Altar de Combustión)? Solo importa a los voladores: a pie,
+ * cualquier ficha del camino ya corta el paso. En un movimiento que no es
+ * recto siempre hay un rodeo que no la pisa.
+ */
+const crossesEnemyBarrier = (state: MatchState, piece: BoardPiece, to: Position): boolean => {
+  const from = piece.position;
+  if (from.x !== to.x && from.y !== to.y) return false;
+  return state.board.some((other) => other.owner !== piece.owner
+    && pieceDefinition(other)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'blocking-structure')
+    && (from.x === to.x
+      ? other.position.x === from.x && other.position.y > Math.min(from.y, to.y) && other.position.y < Math.max(from.y, to.y)
+      : other.position.y === from.y && other.position.x > Math.min(from.x, to.x) && other.position.x < Math.max(from.x, to.x)));
+};
+
 const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boolean => {
   const definition = pieceDefinition(piece);
   if (!definition || definition.type !== 'unit' || piece.owner !== state.activePlayer) return false;
@@ -430,8 +446,10 @@ const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boole
   const movement = piece.colososAfterAttackMove ? 1 : piece.formationMarch ? 1 : swamp ? Math.max(1, baseMovement - 1) : baseMovement;
   const travel = distance(piece.position, to);
   if (travel <= 0 || travel > movement) return false;
-  // Volador: ignora las piezas del camino (pero no puede aterrizar en casilla ocupada).
-  if (definition.keywords.includes('flying')) return true;
+  // Volador: ignora las piezas del camino (pero no puede aterrizar en casilla
+  // ocupada). Lo único que no sobrevuela es un Altar de Combustión enemigo:
+  // «las unidades enemigas no pueden atravesar esta casilla».
+  if (definition.keywords.includes('flying')) return !crossesEnemyBarrier(state, piece, to);
   const bridge = state.board.some((ally) => ally.owner === piece.owner && ally.cardId === 'puente-sobre-el-escalda');
   return pathIsClear(state, piece.position, to, piece.instanceId, bridge ? piece.owner : undefined);
 };
@@ -837,6 +855,35 @@ const damagePieceDetailed = (
       type: 'destroy', targetId: pieceId, to: target.position, effectId: dyingDefinition?.vfx.deathEffect ?? 'card-destroy',
       cardId: target.cardId, targetCardId: target.cardId, faction: dyingDefinition?.faction, durationMs: 420,
     });
+    // Esqueleto Guerrero (Sombra): «cuando muere, si te quedan 2 de Esencia de
+    // Sombra sin usar, las gasta y resucita en su casilla con toda su Vida».
+    // Una Infectada no resucita: ya se ha convertido en zombi del rival.
+    const resurrection = dyingDefinition?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'undead-resurrection');
+    if (resurrection?.kind === 'passive' && infection?.kind !== 'infected' && dyingDefinition && !pieceAt(next, target.position)) {
+      const payer = next.players[target.owner];
+      const payment = payMana(payer.resources, { generic: 0, colored: { [dyingDefinition.faction]: resurrection.value ?? 2 } });
+      if (payment.plan.payable) {
+        next = withPlayer(next, target.owner, {
+          ...payer,
+          resources: payment.resources,
+          discard: payer.discard.filter((entry) => entry.instanceId !== target.instanceId),
+        });
+        const risen: BoardPiece = {
+          instanceId: target.instanceId, cardId: target.cardId, owner: target.owner, position: target.position,
+          currentHealth: dyingDefinition.health ?? 1, attackModifier: 0,
+          movedThisTurn: true, attackedThisTurn: true, enteredOnTurn: next.turn, statuses: [],
+        };
+        next = { ...next, board: [...next.board, risen] };
+        next = enqueue(next, {
+          type: 'mana-flow', actorId: target.owner, targetId: target.instanceId,
+          amount: payment.plan.resourceIds.length, effectId: `${dyingDefinition.faction}-mana-flow`, durationMs: 280,
+        });
+        next = enqueue(next, {
+          type: 'summon', actorId: target.owner, targetId: target.instanceId, to: target.position,
+          effectId: dyingDefinition.vfx.summonEffect, faction: dyingDefinition.faction, durationMs: 440,
+        });
+      }
+    }
     // Devorador Entrópico: drena la Resistencia de una estructura enemiga destruida como Vida propia.
     for (const devourer of structureResistanceDrain) {
       const maxHealth = maximumPieceHealth(devourer);
@@ -3208,7 +3255,7 @@ const computeAttackAmount = (
   const total = Math.max(0, (card.attack ?? 0) + attacker.attackModifier +
     (attackBuff?.kind === 'buff-self-on-attack' ? attackBuff.attack : 0) +
     attackBonus(state, attacker, card, defender) + furorBonus + jarlBonus + mandateBonus + generalBonus + danzanteBonus + hordaBonus + mistAttackBonus + hordeThresholdAttackBonus + marchBonus + marchAura + chargeBonus + myceliumBonus + gateBonus +
-    (card.type === 'unit' ? runoAttackBonus(state.players[attacker.owner].runo ?? 0) : 0) + formationAttackBonus(state, attacker) + dischargeBonus + dischargeSpellBonus - shielded - mistReduction);
+    (card.type === 'unit' ? runoAttackBonus(state.players[attacker.owner].runo ?? 0) : 0) + formationAttackBonus(state, attacker) + judgementAttackBonus(state, attacker.owner, card) + dischargeBonus + dischargeSpellBonus - shielded - mistReduction);
   return defender && pieceDefinition(defender)?.type === 'structure' && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'double-structure-damage') ? total * 2 : total;
 };
 
@@ -3464,7 +3511,7 @@ export const attackPiece = (
   // estructuras (no tienen Ataque).
   if (effectiveAttackRange(state, attacker, card) === 1 && defenderCard?.attack !== undefined) {
     const retaliation = Math.max(0, defenderCard.attack + defender.attackModifier +
-      (defenderCard.type === 'unit' ? runoAttackBonus(next.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(next, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender));
+      (defenderCard.type === 'unit' ? runoAttackBonus(next.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(next, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender) + judgementAttackBonus(state, defender.owner, defenderCard));
     next = damagePieceDetailed(next, attackerId, retaliation, defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
   }
   next = applyOnAttackExtras(next, playerId, attackerId, card, amount, defenderId, defenderPosition);
@@ -3792,7 +3839,7 @@ export const previewAttackPiece = (
   // cuerpo a cuerpo, incluso si el ataque recibido la mata.
   if (effectiveAttackRange(state, attacker, card) === 1 && defenderCard?.attack !== undefined) {
     const raw = Math.max(0, defenderCard.attack + defender.attackModifier +
-      (defenderCard.type === 'unit' ? runoAttackBonus(state.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(state, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender));
+      (defenderCard.type === 'unit' ? runoAttackBonus(state.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(state, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender) + judgementAttackBonus(state, defender.owner, defenderCard));
     const back = damagePieceDetailed(previewState, attackerId, raw, defender.owner, defenderCard.vfx.impactEffect, defender.position, defenderCard);
     retaliationToAttacker = back.dealt;
     attackerHealthAfter = Math.max(0, attackerHealthAfter - back.dealt);

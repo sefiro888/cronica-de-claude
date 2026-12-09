@@ -32,6 +32,16 @@ export const isUnderJudgement = (state: MatchState, playerId: PlayerId): boolean
   return state.players[playerId].nexusHealth < state.players[rivalId].nexusHealth;
 };
 
+/**
+ * Arquera del Nilo — «Juicio: sus ataques infligen 1 de daño adicional».
+ * Se suma al Ataque mientras su dueño esté bajo Juicio, así que la cifra que
+ * se ve en la ficha y la previsión del golpe ya lo incluyen.
+ */
+export const judgementAttackBonus = (state: MatchState, owner: PlayerId, card: CardDefinition): number => {
+  const bonus = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'judgement-attack-bonus');
+  return bonus?.kind === 'passive' && isUnderJudgement(state, owner) ? bonus.value ?? 1 : 0;
+};
+
 /** La Ofrenda que pide una carta, si es que pide alguna. */
 export const offeringOf = (card: CardDefinition): number | undefined => {
   const effect = card.effects.find((candidate) => candidate.kind === 'offering');

@@ -160,7 +160,7 @@ const furyCards: readonly CardDefinition[] = [
   defineCard({
     id: 'fenix-pavesa', name: 'Fénix de Pavesa', faction: 'fury', type: 'unit', subtype: 'Ave ígnea',
     rarity: 'uncommon', cost: factionCost('fury', 1, 2), attack: 2, health: 3, range: 2, movement: 2,
-    rules: 'Al entrar en juego, inflige 1 de daño a una carta enemiga adyacente.',
+    rules: 'Volador. Al entrar en juego, inflige 1 de daño a una carta enemiga adyacente.',
     flavor: 'Cada una de sus plumas recuerda un incendio distinto.',
     keywords: ['flying'], collectorNumber: 8, aiTags: ['ranged', 'damage'], unique: false,
     effects: [{ kind: 'passive', id: 'entry-adjacent-enemy-damage', value: 1 }],
@@ -187,7 +187,7 @@ const furyCards: readonly CardDefinition[] = [
   defineCard({
     id: 'altar-combustion', name: 'Altar de Combustión', faction: 'fury', type: 'structure', subtype: 'Altar',
     rarity: 'common', cost: factionCost('fury', 1, 1), resistance: 4,
-    rules: 'Las unidades enemigas no pueden atravesar esta casilla.',
+    rules: 'Guardia. Las unidades enemigas no pueden atravesar esta casilla.',
     flavor: 'La llama acepta todas las ofrendas y nunca concede absolución.',
     keywords: ['guard'], collectorNumber: 11, aiTags: ['structure', 'defense'], unique: false,
     effects: [{ kind: 'passive', id: 'blocking-structure' }],
@@ -315,7 +315,7 @@ const arcaneCards: readonly CardDefinition[] = [
   defineCard({
     id: 'golem-azur', name: 'Gólem Azur', faction: 'arcane', type: 'unit', subtype: 'Constructo',
     rarity: 'uncommon', cost: factionCost('arcane', 1, 2), attack: 2, health: 5, range: 1, movement: 1,
-    rules: 'La primera vez que reciba daño cada turno, reduce ese daño en 1.',
+    rules: 'Guardia. La primera vez que reciba daño cada turno, reduce ese daño en 1.',
     flavor: 'Su núcleo contiene un mar que jamás conoció orillas.',
     keywords: ['guard'], collectorNumber: 20, aiTags: ['defense', 'durable'], unique: false,
     effects: [{ kind: 'passive', id: 'first-damage-reduction', value: 1 }],
@@ -378,7 +378,7 @@ const arcaneCards: readonly CardDefinition[] = [
   defineCard({
     id: 'guardian-escarchado', name: 'Guardián Escarchado', faction: 'arcane', type: 'unit', subtype: 'Constructo',
     rarity: 'uncommon', cost: factionCost('arcane', 1, 2), attack: 1, health: 5, range: 1, movement: 1, resistance: 3,
-    rules: 'Las unidades enemigas adyacentes no pueden atacar.',
+    rules: 'Guardia. Las unidades enemigas adyacentes no pueden atacar.',
     flavor: 'Ni se mueve ni cede. Simplemente espera a que todo se paralice.',
     keywords: ['guard'], collectorNumber: 31, aiTags: ['defense', 'freeze'], unique: false,
     effects: [{ kind: 'passive', id: 'pacify-adjacent-enemies' }],
@@ -432,7 +432,7 @@ const natureCards: readonly CardDefinition[] = [
   defineCard({
     id: 'oso-forestal', name: 'Oso Forestal', faction: 'nature', type: 'unit', subtype: 'Bestia',
     rarity: 'uncommon', cost: factionCost('nature', 2, 1), attack: 4, health: 4, range: 1, movement: 1, resistance: 2,
-    rules: 'Las demás unidades aliadas ganan +1 Vida.',
+    rules: 'Guardia. Las demás unidades aliadas ganan +1 Vida.',
     flavor: 'Guardián del bosque profundo, inmemorial.',
     keywords: ['guard'], collectorNumber: 38, aiTags: ['durable', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'buff-allied-units-health', value: 1 }],
@@ -480,7 +480,7 @@ const natureCards: readonly CardDefinition[] = [
   defineCard({
     id: 'guardian-robledal', name: 'Guardián del Robledal', faction: 'nature', type: 'unit', subtype: 'Treant',
     rarity: 'uncommon', cost: factionCost('nature', 2, 2), attack: 2, health: 5, range: 1, movement: 1,
-    rules: 'La primera vez que recibe daño cada turno, lo reduce en 1.',
+    rules: 'Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.',
     flavor: 'Lleva tanto tiempo en pie que el bosque creció a su alrededor.',
     keywords: ['guard'], collectorNumber: 67, aiTags: ['durable', 'defense'], unique: false,
     effects: [{ kind: 'passive', id: 'first-damage-reduction', value: 1 }],
@@ -571,7 +571,7 @@ const orderCards: readonly CardDefinition[] = [
   defineCard({
     id: 'paladin-glorioso', name: 'Paladín Glorioso', faction: 'order', type: 'unit', subtype: 'Humanoid',
     rarity: 'rare', cost: factionCost('order', 2, 3), attack: 4, health: 3, range: 1, movement: 1, resistance: 3,
-    rules: 'Las unidades aliadas adyacentes no pueden ser congeladas.',
+    rules: 'Guardia. Las unidades aliadas adyacentes no pueden ser congeladas.',
     flavor: 'Campeón de la fe que nunca retrocede.',
     keywords: ['guard'], collectorNumber: 47, aiTags: ['defense', 'protection'], unique: false,
     effects: [{ kind: 'passive', id: 'protect-adjacent-from-freeze' }],
@@ -607,7 +607,7 @@ const orderCards: readonly CardDefinition[] = [
   defineCard({
     id: 'lancero-alba', name: 'Lancero del Alba', faction: 'order', type: 'unit', subtype: 'Soldado',
     rarity: 'common', cost: factionCost('order', 1, 1), attack: 2, health: 3, range: 1, movement: 1,
-    rules: 'La primera vez que recibe daño cada turno, lo reduce en 1.',
+    rules: 'Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.',
     flavor: 'Aguanta la línea hasta que el sol termine de salir.',
     keywords: ['guard'], collectorNumber: 73, aiTags: ['defense', 'durable'], unique: false,
     effects: [{ kind: 'passive', id: 'first-damage-reduction', value: 1 }],
@@ -690,7 +690,7 @@ const shadowCards: readonly CardDefinition[] = [
   defineCard({
     id: 'esqueleto-guerrero', name: 'Esqueleto Guerrero', faction: 'shadow', type: 'unit', subtype: 'Undead',
     rarity: 'common', cost: factionCost('shadow', 1, 1), attack: 2, health: 2, range: 1, movement: 1,
-    rules: 'Cuando muere, puede resucitar gastando 2 de Esencia Oscura.',
+    rules: 'Cuando muere, si te quedan 2 de Esencia de Sombra sin usar, las gasta y resucita en su casilla con toda su Vida.',
     flavor: 'Soldado que no conoce el verdadero reposo.',
     keywords: [], collectorNumber: 54, aiTags: ['undead', 'sacrifice'], unique: false,
     effects: [{ kind: 'passive', id: 'undead-resurrection', value: 2 }],

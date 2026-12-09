@@ -9,8 +9,8 @@ números, el mismo semáforo y, para cada mejora, **qué es en el juego** y
 | Estado | Cuántas |
 | --- | --- |
 | 🟢 Hechas | 114 |
-| 🟡 A medias | 15 |
-| 🔴 Pendientes | 108 |
+| 🟡 A medias | 16 |
+| 🔴 Pendientes | 107 |
 | ⚪ Descartadas o aplazadas | 17 |
 | **Total** | **254** |
 
@@ -346,4 +346,4 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 ## Fallos encontrados
 
 253. 🟢 **Lienzo en blanco al atacar nada más cargar.** Si atacabas justo al cargar la batalla, la escena 3D se quedaba en blanco. Corregido y con prueba.
-254. 🔴 **URGENTE · Las cartas hacen lo que dicen y cuestan lo que marcan.** Que cada carta haga exactamente lo que dice su texto, y que el coste de Esencia que se ve en la carta (en el número del juego y en el que pueda llevar dibujado la ilustración) sea el que de verdad se paga. Pedido por el propietario el 9 de diciembre.
+254. 🟡 **URGENTE · Las cartas hacen lo que dicen y cuestan lo que marcan.** **Costes: comprobados.** Una prueba automática juega las 742 cartas jugables con exactamente su coste; todas se juegan gastando justo eso, y ninguna se puede jugar con una Esencia menos. Lo que muestra la mano es lo mismo que cobra el juego. **Textos: revisados de forma automática** (habilidades escritas frente a activadas, efectos declarados que nadie aplicaba, cifras del texto frente a las programadas) y corregidas 7 cartas: Esqueleto Guerrero (no resucitaba), Arquera del Nilo (no sumaba su daño con Juicio), Altar de Combustión (los voladores lo sobrevolaban), Coheteador (no volaba), Jinete de jabalí (sin Impulso) y Acorazado de latas (sin Guardia); además, 8 cartas tenían Guardia o Volador sin decirlo en su texto y ahora lo dicen. Falta: una prueba de comportamiento carta a carta.

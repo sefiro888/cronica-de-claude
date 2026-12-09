@@ -2,6 +2,34 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Parte de combate en grande y previsión sin retraso (9 de diciembre de 2026, Claude) — VIGENTE
+
+- Petición del propietario: la previsión al apuntar («Ataca… / daño / Sin contragolpe») tardaba en salir, y durante el choque faltaba información clara para los dos bandos.
+- Causa del retraso: el duelo anterior se quedaba 1,8 s en pantalla tras vaciarse la cola (`useEventDirector`) y `BattlePage` ocultaba la previsión mientras existiera `director.exchange`. Ahora la previsión solo cede ante un duelo con la cola ocupada (`queueBusy`); si el jugador apunta mientras el duelo se apaga, la previsión manda y el duelo se retira.
+- Nuevo `src/pages/battle/CombatReport.tsx` (+ `.module.css`): panel ancho (hasta 900 px) abajo al centro dentro del duelo. Cabecera «Tu bando ataca / El rival ataca» y tipo de ataque (cuerpo a cuerpo, a distancia con alcance, al Nexo); retrato, Ataque y Vida antes → después de cada lado con su veredicto; cifra grande de daño (Ataque en la fase de presentación) y flecha de contragolpe; fila de efectos (golpe decisivo, Desafío, habilidades de `combatTraits` de ambos lados, escudo absorbido, Perforar al Nexo, Vínculo vital, contragolpe o por qué no lo hay); relato `duelStory` debajo. Sustituye al relato suelto y al cartel «Desafío · condición cumplida» de `CombatDuel`.
+- El mazo propio (`BattleDeckDock`) se oculta mientras dura un duelo: tapaba el parte.
+- Pruebas: Vitest 141 archivos / 1076 pruebas, lint limpio; e2e `parte-choque`, `duelos-y-poderes` (18), `battle-spectacle-shots`, `deck-dock` en verde. Capturas en `tools/captures/duelos-y-poderes/duelo-*.png`.
+
+## Mejora 254: cartas fieles a su texto y a su coste (9 de diciembre de 2026, Claude) — VIGENTE
+
+- **Costes**: `src/game/card-costs.test.ts` juega las 742 cartas jugables en una partida sin descuentos, con exactamente su coste en fuentes de su facción.
+  - Todas se juegan gastando justo eso, y con una Esencia menos se rechazan. Ninguna fallaba.
+  - La mano y el cobro usan la misma función (`handCardCost` / `handCardPayment`).
+  - Prueba incluida: tableros con objetivos especiales y resolución de la Chispa de Goblins.
+- **Textos**: `src/game/card-text-fidelity.test.ts` vigila tres cosas:
+  - que las palabras clave del texto coincidan con las activadas, en los dos sentidos y con sinónimos;
+  - que todo efecto pasivo declarado se consulte en el motor;
+  - las cartas corregidas en este bloque.
+- **Cartas corregidas**:
+  - **Esqueleto Guerrero**: no resucitaba nunca. Ahora, al morir, si a su dueño le quedan 2 de Esencia de Sombra sin usar, las gasta y vuelve a su casilla con toda su Vida. Se ha reescrito el texto para que lo diga exactamente.
+  - **Arquera del Nilo**: el daño extra con Juicio no se aplicaba. Ahora cuenta en el ataque, en el contragolpe, en la previsión y en la cifra que se ve, mediante `judgementAttackBonus` en `duna.ts`.
+  - **Altar de Combustión**: los voladores enemigos ya no pueden pasar por encima.
+  - **Coheteador, Jinete de jabalí y Acorazado de latas**: les faltaban, respectivamente, Volador, Impulso y Guardia (`expansionSeeds.json`).
+  - **Fénix Pavesa** (Volador) y **Altar de Combustión, Gólem Azur, Guardián Escarchado, Oso Forestal, Guardián del Robledal, Paladín Glorioso y Lancero del Alba** (Guardia): tenían esas habilidades sin decirlo. Ahora el texto las menciona. No cambia cómo juegan.
+- Las cifras fijas programadas por carta se revisaron a mano en una muestra; todas coinciden.
+- Pendiente para cerrar la 254: una prueba de comportamiento carta a carta de las 748.
+- Pruebas: Vitest 1076 pasadas, lint limpio. La batería e2e completa está en curso antes de publicar.
+
 ## Modos descartados, Liga aparcada y mejoras fundamentales (9 de diciembre de 2026, Claude) — VIGENTE
 
 - **Decisión del propietario**: de los modos nuevos solo se hará la **Liga contra la IA**, cuando la IA esté entrenada. El diseño está en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md): todos contra todos, 3 puntos por victoria y 0 por derrota, y clasificación de cartas por facción y de toda la liga. Las mejoras 124–128 y 130–134 pasan a ⚪.
