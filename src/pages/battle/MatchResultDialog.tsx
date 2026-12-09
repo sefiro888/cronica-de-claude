@@ -119,7 +119,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         <HealthChart history={props.healthHistory} me={props.me} />
         {mvp && contributionScore(mvp) > 0 && (
           <div className={`${heroStyles.bestShowcase} ${heroStyles.mvpShowcase}`} data-mine={mvp.owner === props.me || undefined}>
-            {mvpCard && <img src={withBase(mvpCard.art.webp)} alt="" />}
+            {mvpCard && <span className={heroStyles.podium}><img src={withBase(mvpCard.art.webp)} alt="" /></span>}
             <div>
               <small>🏆 MVP de la partida · {mvp.owner === props.me ? 'tu bando' : 'bando rival'}</small>
               <strong>{mvpCard?.name ?? 'Una carta'}</strong>

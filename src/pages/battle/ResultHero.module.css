@@ -182,3 +182,11 @@
   .longText { display: none; }
   .shortText { display: inline; }
 }
+
+/* MVP en podio (V90): el retrato gira despacio sobre un pedestal dorado. */
+.podium { position: relative; display: inline-grid; place-items: center; flex: none; padding-bottom: 12px; perspective: 420px; }
+.podium img { animation: mvpTurn 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.podium::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 0; height: 14px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, #fff1bf, #d9a94f 45%, #6d4a1c 80%); box-shadow: 0 4px 10px #0009, 0 0 14px #f4c66b55; }
+@keyframes mvpTurn { 0%, 100% { transform: rotateY(-24deg); } 50% { transform: rotateY(24deg); } }
+@media (prefers-reduced-motion: reduce) { .podium img { animation: none; } }

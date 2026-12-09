@@ -215,9 +215,9 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 174. 🟢 V24 · Sacudida proporcional al daño — ya existía
 175. 🟢 V25 · Grietas en la losa — ya existía (cráteres con 4+ de daño)
 176. 🟢 V26 · Contraataque visible — hecho: trazo de vuelta del defensor al atacante y rótulo «Contraataque» en la cifra
-177. 🟡 V27 · Esquiva o bloqueo — «Bloqueado» sale en la cifra al absorber un escudo; falta la esquiva
+177. 🟡 V27 · Esquiva o bloqueo — «Bloqueado» al absorber escudo; no hay esquiva en el motor
 178. 🟡 V28 · Veneno, fuego y hielo con estado visual — iconos de estado en la etiqueta; faltan efectos sobre la carta
-179. 🟡 V29 · Daño a distancia con trazo — las flechas y rayos tienen trayectoria; falta la línea de apuntado previa
+179. 🟢 V29 · Daño a distancia con trazo — hecho: arco de luz del atacante elegido al objetivo bajo el ratón (puede quedar en parte tras el cartel de previsión)
 180. 🟢 V30 · Ataque al Nexo épico — ya existía (acercamiento al Nexo golpeado y rotura con fragmentos)
 
 ### Muerte y bajas
@@ -225,7 +225,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 182. 🟢 V32 · Alma que asciende — hecho
 183. 🟢 V33 · Restos en el suelo — ya existía (BattleScars)
 184. 🟢 V34 · Baja múltiple encadenada — hecho: «¡Doble baja!», «¡Triple baja!», «¡Masacre!» si caen seguidas en menos de 4 s
-185. 🟡 V35 · Cementerio visual — el contador da un salto al cambiar; falta la carta volando al descarte
+185. 🟢 V35 · Cementerio visual — hecho: además del salto del contador, una carta pequeña vuela hasta el descarte
 186. 🟢 V36 · Venganza — hecho: las aliadas vecinas de la caída se giran hacia quien la mató (e2e/venganza)
 187. 🟢 V37 · Remate con sello — hecho: calavera dorada durante la ronda
 
@@ -294,7 +294,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 237. 🟢 V87 · Tablero que se vacía — hecho: saltan las supervivientes del ganador, se inclinan las del perdedor, y el resumen espera 2 s para verlo
 238. 🟢 V88 · Fotografía final automática — hecho: foto del desenlace de fondo en el resumen, descargable; se guardan las seis últimas
 239. 🟢 V89 · Gráfica de Vida animada — ya existía (gráfica de Vida en el resumen)
-240. 🟡 V90 · MVP en podio — el MVP sale con su retrato; falta el pedestal giratorio
+240. 🟢 V90 · MVP en podio — hecho: el retrato del MVP gira despacio sobre un pedestal dorado
 
 ### Ambiente y sonido ligado a lo visual
 241. 🟢 V91 · Sonido espacial — hecho: panorámica según la columna del suceso

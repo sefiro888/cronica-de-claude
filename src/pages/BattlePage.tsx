@@ -1,4 +1,4 @@
-import { EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
+import { DiscardFlight, EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
 import { factionStageMusic, isFactionStage } from '../battle/scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
 import { effectiveAttack } from '../game/fimbul'
@@ -1728,7 +1728,7 @@ export function BattlePage() {
             <div data-ready={readyHandCount > 0 || undefined}><dt>Listas</dt><dd aria-label="Cartas que puedes jugar">{readyHandCount}</dd></div>
             <div><dt>En mesa</dt><dd>{match.board.filter(({ owner }) => owner === ME).length}</dd></div>
             <div><dt>Mazo</dt><dd>{player.deck.length}</dd></div>
-            <div><dt>Descarte</dt><dd>{player.discard.length}</dd></div>
+            <div style={{ position: 'relative' }}><dt>Descarte</dt><dd>{player.discard.length}</dd><DiscardFlight count={player.discard.length} /></div>
           </dl>
         </section>
         <div className={styles.hints} aria-hidden="true">

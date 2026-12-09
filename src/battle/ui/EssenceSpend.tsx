@@ -35,3 +35,18 @@ export function EssenceGain({ total }: { total: number }) {
   if (spark === null) return null
   return <span key={spark} className={styles.spark} aria-hidden="true" onAnimationEnd={() => setSpark(null)} />
 }
+
+/**
+ * Cementerio visual (V35): al crecer el descarte, una carta pequeña vuela
+ * desde el tablero (arriba a la izquierda) y entra en el contador.
+ */
+export function DiscardFlight({ count }: { count: number }) {
+  const [previous, setPrevious] = useState(count)
+  const [flight, setFlight] = useState<number | null>(null)
+  if (count !== previous) {
+    if (count > previous) setFlight((flight ?? 0) + 1)
+    setPrevious(count)
+  }
+  if (flight === null) return null
+  return <span key={flight} className={styles.discardFlight} aria-hidden="true" onAnimationEnd={() => setFlight(null)} />
+}
