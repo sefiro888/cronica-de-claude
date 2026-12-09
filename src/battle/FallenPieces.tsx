@@ -1,21 +1,19 @@
 import { cardFrameFor } from '../presentation/cardFrames'
+import { CARD_FACE_HEIGHT, CARD_FACE_WIDTH, CARD_PLAIN_WIDTH, CARD_SCALE, CARD_STAND_RISE, CARD_STAND_TILT } from './cardStandee'
 import { useCardFaceTexture } from './useCardFaceTexture'
 import { useFrame } from '@react-three/fiber'
 import { memo, useEffect, useRef, useState } from 'react'
 import { AdditiveBlending, MathUtils } from 'three'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial } from 'three'
-import { CARD_BY_ID, type AnimationEvent, type BoardPiece } from '../game'
-import { CELL_SIZE, gridToWorldX, gridToWorldZ } from './grid/gridCoordinates'
+import { CARD_BY_ID, FACTION_BY_ID, type AnimationEvent, type BoardPiece } from '../game'
+import { CardShatter } from './CardShatter'
+import { gridToWorldX, gridToWorldZ } from './grid/gridCoordinates'
 import { glowTexture } from './textures'
 import { useVisualTimers } from './useVisualTimers'
 
 /** Cuánto tarda una ficha derribada en desaparecer del todo, en milisegundos. */
 const FALL_MS = 900
 
-/** Mismas proporciones que la ficha viva, para que la caída sea continua. */
-const CARD_SCALE = CELL_SIZE / 1.0
-const CARD_STAND_TILT = 1.22
-const CARD_STAND_RISE = 0.51 * CARD_SCALE * Math.sin(Math.abs(CARD_STAND_TILT))
 
 interface Fallen {
   readonly id: string
@@ -90,10 +88,14 @@ const FallenCard = memo(function FallenCard({ fallen, reducedMotion }: { fallen:
   const group = useRef<Group>(null)
   const facing = useRef<Group>(null)
   const flash = useRef<Mesh>(null)
-  const frame = useRef<Mesh>(null)
   const artwork = useRef<(MeshStandardMaterial | null)[]>([])
   const card = CARD_BY_ID[fallen.cardId]
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
+  // Con movimiento reducido se conserva la caída sobria de siempre; si no, la
+  // carta se hace añicos en cuanto llega su golpe mortal.
+  const shattering = !reducedMotion && fallen.fallingSince !== undefined
+  const faceWidth = cardFrameFor(card?.faction) ? CARD_FACE_WIDTH : CARD_PLAIN_WIDTH
+  const ethereal = card?.faction === 'void' || card?.faction === 'shadow' || card?.faction === 'marea'
 
   useFrame(({ camera }) => {
     const node = group.current
@@ -108,16 +110,17 @@ const FallenCard = memo(function FallenCard({ fallen, reducedMotion }: { fallen:
     const ethereal = card?.faction === 'void' || card?.faction === 'shadow' || card?.faction === 'marea'
     const opacity = ethereal ? 1 - progress : 1 - Math.max(0, (progress - 0.55) / 0.45)
     for (const material of artwork.current) if (material) material.opacity = opacity
-    node.rotation.x = reducedMotion || ethereal ? CARD_STAND_TILT : CARD_STAND_TILT - eased * (CARD_STAND_TILT + 0.25)
-    node.position.y = 0.15 + CARD_STAND_RISE + (reducedMotion ? 0 : ethereal ? eased * 0.18 : -eased * (CARD_STAND_RISE + 0.29))
-    node.scale.setScalar(reducedMotion ? 1 : MathUtils.lerp(1, 0.86, eased))
-
-    if (frame.current) {
-      const material = frame.current.material as MeshStandardMaterial
-      material.opacity = opacity
-      // La ficha se apaga a ceniza mientras cae.
-      material.emissiveIntensity = fallen.fallingSince === undefined ? 0.06 : Math.max(0, 0.5 - progress)
+    if (shattering) {
+      // Las esquirlas arrancan donde estaba la carta en pie: ni cae ni encoge.
+      node.rotation.x = CARD_STAND_TILT
+      node.position.y = 0.15 + CARD_STAND_RISE
+      node.scale.setScalar(1)
+    } else {
+      node.rotation.x = reducedMotion || ethereal ? CARD_STAND_TILT : CARD_STAND_TILT - eased * (CARD_STAND_TILT + 0.25)
+      node.position.y = 0.15 + CARD_STAND_RISE + (reducedMotion ? 0 : ethereal ? eased * 0.18 : -eased * (CARD_STAND_RISE + 0.29))
+      node.scale.setScalar(reducedMotion ? 1 : MathUtils.lerp(1, 0.86, eased))
     }
+
     if (flash.current) {
       flash.current.visible = fallen.fallingSince !== undefined && progress < 0.35
       const material = flash.current.material as MeshBasicMaterial
@@ -131,26 +134,26 @@ const FallenCard = memo(function FallenCard({ fallen, reducedMotion }: { fallen:
     }
   })
 
-  const tint = fallen.mine ? '#f1c15f' : '#ff6b65'
   return (
     <group position={[fallen.x, 0, fallen.z]}>
       <group ref={facing}>
       <group ref={group} position={[0, 0.15 + CARD_STAND_RISE, 0]} scale={CARD_SCALE} rotation={[CARD_STAND_TILT, 0, 0]}>
-        <mesh ref={frame}>
-          <boxGeometry args={[0.83, 0.07, 1.02]} />
-          <meshStandardMaterial color={fallen.mine ? '#6b4a1e' : '#5a1a1a'} transparent opacity={1} emissive={tint} emissiveIntensity={0.06} metalness={0.04} roughness={0.6} />
-        </mesh>
         {/* Arte por las dos caras, igual que la ficha viva: al caer se ve
             precisamente el lado que antes estaba oculto. */}
         {[
-          { key: 'front', y: 0.038, spin: 0 },
-          { key: 'back', y: -0.038, spin: Math.PI },
+          // Sin marco, igual que la ficha viva: la carta impresa tal cual.
+          { key: 'front', y: 0.004, spin: 0 },
+          { key: 'back', y: -0.004, spin: Math.PI },
         ].map(({ key, y, spin }, index) => (
-          <mesh key={key} position={[0, y, 0]} rotation={[-Math.PI / 2, spin, 0]}>
-            <planeGeometry args={[cardFrameFor(card?.faction) ? 0.60 : 0.73, 0.9]} />
+          <mesh key={key} position={[0, y, 0]} rotation={[-Math.PI / 2, spin, 0]} visible={!shattering}>
+            <planeGeometry args={[faceWidth, CARD_FACE_HEIGHT]} />
             <meshStandardMaterial ref={(material) => { artwork.current[index] = material }} map={texture} emissiveMap={texture} emissive="#ffffff" emissiveIntensity={0.6} color="#ffffff" transparent opacity={1} roughness={0.62} />
           </mesh>
         ))}
+        {shattering && card && (
+          <CardShatter texture={texture} width={faceWidth} height={CARD_FACE_HEIGHT} startedAt={fallen.fallingSince!}
+            durationMs={fallen.durationMs ?? FALL_MS} ember={FACTION_BY_ID[card.faction]?.accentColor ?? '#ff8a3d'} rise={ethereal} />
+        )}
       </group>
       </group>
       {!reducedMotion && (

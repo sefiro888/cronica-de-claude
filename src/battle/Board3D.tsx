@@ -5,7 +5,7 @@ import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTextur
 import { Html, OrbitControls, PerformanceMonitor, Sparkles, useCursor, useTexture } from '@react-three/drei'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { AdditiveBlending, BoxGeometry, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
+import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
 import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID } from '../game'
@@ -40,7 +40,6 @@ import {
   CAMERA_POSITION,
   CAMERA_TARGET,
   BOARD_WORLD_SIZE,
-  CELL_SIZE,
   gridToWorldX,
   gridToWorldZ,
   nexusWorldZ,
@@ -49,13 +48,18 @@ import {
 } from './grid/gridCoordinates'
 import { combatPose, impulsesForEvent, type Impulse } from './combatImpulse'
 import { ImpactFlash } from './ImpactFlash'
+import { attackKindFor } from './attackStyle'
+import { ArenaReaction } from './ArenaReaction'
 import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_FALLEN, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
 import { BoardDrift } from './BoardDrift'
 import { TerrainMarks } from './terrain/TerrainMarks'
 import { ObstacleRupture } from './terrain/ObstacleRupture'
-import { CardFrameTrim, CardPlinth, CardSurfaceWear, CardWard } from './CardFinish'
+import { CardPlinth, CardSurfaceWear, CardWard } from './CardFinish'
+import { CardSheen } from './CardSheen'
+import { LIVING_ART_CACHE_KEY, LIVING_ART_TIME, livingArtCompiler, livingArtRect } from './livingArt'
+import { CARD_FACE_HEIGHT, CARD_FACE_WIDTH, CARD_PLAIN_WIDTH, CARD_SCALE, CARD_STAND_RISE, CARD_STAND_TILT } from './cardStandee'
 import { RitualSeal } from './RitualSeal'
 import { NexusFractures } from './NexusFractures'
 import { NEXUS_FORMS, nexusWear } from './nexusForms'
@@ -204,41 +208,26 @@ const CELL_POSITIONS: readonly Position[] = Array.from({ length: BOARD_CELL_COUN
 }))
 const cellKey = (position: Position) => `${position.x},${position.y}`
 
-/** Las cartas se diseñaron para un paso de casilla de 1.18; se reescalan al actual.
-    Subido dos veces (1.18 → 1.08 → 1.0) porque en una captura real del tablero las
-    unidades eran rectángulos de ~30 px frente a las cartas de la mano de ~150:
-    no se distinguía qué había desplegado sin leer el nombre. El marco mide 0.83
-    de ancho, así que a esta escala sigue dejando junta libre con la casilla vecina. */
-const CARD_SCALE = CELL_SIZE / 1.0
 // La forma del soporte y de su sombra no cambia entre fichas. Compartirlas
 // evita crear y subir dos geometrías idénticas por cada carta desplegada.
-const CARD_BODY_GEOMETRY = new BoxGeometry(0.83, 0.07, 1.02)
 const CARD_SHADOW_GEOMETRY = new PlaneGeometry(0.92, 0.92)
+
+/** Separación de las dos caras: casi pegadas, como una carta de verdad. */
+const CARD_FACE_GAP = 0.004
 
 // Cada cara conserva sus UV y orientación: la trasera no puede reflejarse.
 // Al compartir geometría y material, las dos se dibujan en una sola llamada.
 const doubleCardArt = (width: number) => {
-  const front = new PlaneGeometry(width, 0.9).rotateX(-Math.PI / 2).translate(0, 0.038, 0)
-  const back = new PlaneGeometry(width, 0.9).rotateY(Math.PI).rotateX(-Math.PI / 2).translate(0, -0.038, 0)
+  const front = new PlaneGeometry(width, CARD_FACE_HEIGHT).rotateX(-Math.PI / 2).translate(0, CARD_FACE_GAP, 0)
+  const back = new PlaneGeometry(width, CARD_FACE_HEIGHT).rotateY(Math.PI).rotateX(-Math.PI / 2).translate(0, -CARD_FACE_GAP, 0)
   const merged = mergeGeometries([front, back])!
   front.dispose()
   back.dispose()
   return merged
 }
-const CARD_ART_FACTION = doubleCardArt(0.60)
-const CARD_ART_DEFAULT = doubleCardArt(0.73)
+const CARD_ART_FACTION = doubleCardArt(CARD_FACE_WIDTH)
+const CARD_ART_DEFAULT = doubleCardArt(CARD_PLAIN_WIDTH)
 
-/**
- * Inclinación tipo «standee»: 0 = tumbada del todo, PI/2 = de pie recta.
- *
- * Enderezada de 60° a ~70°: la cámara mira desde unos 35° sobre el horizonte,
- * así que cuanto más vertical esté la carta más superficie de arte le ofrece
- * sin ocupar ni un milímetro más de casilla — la huella en el suelo es
- * `alto × cos(inclinación)`, que ENCOGE al enderezarla.
- */
-const CARD_STAND_TILT = 1.22
-/** Compensa que, al inclinar la carta desde su centro, el borde inferior se hunda en la casilla. */
-const CARD_STAND_RISE = 0.51 * CARD_SCALE * Math.sin(Math.abs(CARD_STAND_TILT))
 
 /**
  * Mitad del tablero que pertenece a quien mira la pantalla. El jugador
@@ -895,6 +884,20 @@ const preferredPiece = (event: ThreeEvent<MouseEvent | PointerEvent>): string | 
 
 const HIT_FLASH_MS = 160
 
+/**
+ * Marca que deja el arma del atacante en la carta golpeada: los tajos cortan,
+ * las garras desgarran, lo pesado agrieta y los proyectiles perforan.
+ */
+const markKindFor = (impact: AnimationEvent | undefined): number => {
+  if (!impact || impact.type !== 'damage' || !impact.cardId) return 0
+  const attacker = CARD_BY_ID[impact.cardId]
+  if (!attacker || attacker.type !== 'unit') return 0
+  const melee = !impact.from || !impact.to || Math.abs(impact.from.x - impact.to.x) + Math.abs(impact.from.y - impact.to.y) <= 1
+  const kind = attackKindFor(attacker, melee)
+  return kind === 'slash' ? 1 : kind === 'claw' ? 2 : kind === 'crush' ? 3
+    : kind === 'arrow' || kind === 'shot' || kind === 'bolt' || kind === 'barbs' ? 4 : 0
+}
+
 const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
@@ -908,7 +911,9 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   useEffect(() => {
     arrivingSince.current = arrival && !reducedMotion ? performance.now() : null
   }, [arrival, reducedMotion])
-  const frame = useRef<Mesh>(null)
+  const underglow = useRef<Mesh>(null)
+  /** Lupa: al pasar el ratón la carta crece y se adelanta hacia la cámara. */
+  const lupa = useRef<Group>(null)
   const readyRing = useRef<Mesh>(null)
   const stunOrbit = useRef<Group>(null)
   const contactShadow = useRef<Mesh>(null)
@@ -973,11 +978,18 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   const shielded = piece.statuses.reduce((total, status) => total + (status.kind === 'shielded' ? status.amount : 0), 0)
   const spent = active && piece.attackedThisTurn
   const artMaterial = useRef<MeshStandardMaterial>(null)
-  const artGlowBase = useRef(0.6)
-  useEffect(() => { artGlowBase.current = spent ? 0.3 : 0.6 }, [spent])
+  // Luz propia del arte: sube de 0,6 a 0,72 para que la ilustración no se
+  // apague en escenarios oscuros (Caldera, Puerta Profunda). La agotada sigue
+  // claramente más apagada para que se note que ya actuó.
+  const artGlowBase = useRef(0.72)
+  useEffect(() => { artGlowBase.current = spent ? 0.34 : 0.72 }, [spent])
   const flyer = Boolean(card?.keywords.includes('flying') || piece.grantedKeywords?.includes('flying'))
+  // Arte vivo solo en míticas y nunca con movimiento reducido.
+  const livingArt = card?.rarity === 'mythic' && !reducedMotion
+  const livingCompiler = useMemo(() => livingArtCompiler(livingArtRect(factionFrame?.art), [...piece.instanceId].length * 0.7), [factionFrame, piece.instanceId])
   const idlePhase = useMemo(() => [...piece.instanceId].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 628 / 100, [piece.instanceId])
   useFrame(({ clock, camera }, delta) => {
+    if (livingArt) LIVING_ART_TIME.value = clock.elapsedTime
     const node = group.current
     if (!node) return
     const pose = arrival && arrivingSince.current !== null && !reducedMotion && card
@@ -1065,9 +1077,32 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
       plinth.current.position.set(node.position.x, 0.15 + cellElevation, node.position.z)
       plinth.current.rotation.y = node.rotation.y + (facing.current?.rotation.y ?? 0)
     }
-    if (frame.current && !reducedMotion) {
-      const material = frame.current.material as MeshStandardMaterial
-      if (targetable) material.emissiveIntensity = 0.55 + Math.sin(clock.elapsedTime * 5.2) * 0.28
+    const zoom = lupa.current
+    if (zoom) {
+      // Solo con el ratón encima y sin estar colocando una carta: al desplegar,
+      // una carta crecida taparía justo la casilla en la que se quiere soltar.
+      const magnify = hovered && !deploying && !selected
+      const scale = magnify ? 1.3 : 1
+      // El grupo `facing` ya mira a la cámara: su +Z apunta hacia ella, así que
+      // adelantar en Z acerca la carta sin depender de dónde esté la vista.
+      const forward = magnify ? 0.32 : 0
+      const up = magnify ? 0.12 : 0
+      if (reducedMotion) {
+        zoom.scale.setScalar(scale)
+        zoom.position.set(0, up, forward)
+      } else {
+        zoom.scale.setScalar(MathUtils.damp(zoom.scale.x, scale, 12, delta))
+        zoom.position.z = MathUtils.damp(zoom.position.z, forward, 12, delta)
+        zoom.position.y = MathUtils.damp(zoom.position.y, up, 12, delta)
+      }
+    }
+    if (underglow.current) {
+      // El resplandor del suelo hace el trabajo que antes hacía el marco:
+      // dice de quién es la ficha y late cuando se puede atacar.
+      underglow.current.position.set(node.position.x, 0.106 + cellElevation, node.position.z)
+      const material = underglow.current.material as MeshBasicMaterial
+      const base = selected ? 0.95 : hovered ? 0.7 : 0.42
+      material.opacity = targetable && !reducedMotion ? 0.65 + Math.sin(clock.elapsedTime * 5.2) * 0.3 : base
     }
     if (readyRing.current) {
       const material = readyRing.current.material as MeshBasicMaterial
@@ -1135,22 +1170,22 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   }
   const maxHealth = Math.max(1, (card.health ?? card.resistance ?? 1) + (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0) + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0) + (piece.permanentHealthBonus ?? 0) - (piece.permanentHealthPenalty ?? 0))
   const damaged = piece.currentHealth < maxHealth
-  // El marco distingue "mía" de "del rival" a simple vista (a petición del
-  // usuario: costaba distinguirlas) — dorado/bronce para las propias, rojo
-  // oscuro para las rivales. Antes salía de la facción (solo Furia vs. resto),
-  // que no decía nada sobre quién la controla.
-  const frameColor = mine ? '#6b4a1e' : '#5a1a1a'
-  const glow = selected || targetable
+  // Propia o rival se distinguía por el color del marco (a petición del
+  // usuario: costaba distinguirlas). Sin marco, lo dice el resplandor del
+  // suelo bajo la ficha: dorado las propias, rojo las rivales, ámbar al poder
+  // atacarla. No toca la carta, que se ve tal cual.
   const glowColor = targetable ? '#ffd257' : mine ? '#f1c15f' : '#ff6b65'
-  // Brillo ambiental permanente y suave (no solo al seleccionar/objetivo):
-  // así se distingue mío/rival incluso en reposo, sin esperar a interactuar.
-  const ownershipGlow = mine ? '#caa04a' : '#ff5a4d'
   return (
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
       {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} /></group>}
       <mesh ref={contactShadow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.103 + cellElevation, target.z + 0.04]}>
         <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
         <meshBasicMaterial map={contactShadowTexture()} transparent depthWrite={false} opacity={0.72} />
+      </mesh>
+      <mesh ref={underglow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.106 + cellElevation, target.z]} scale={1.18} raycast={() => null}>
+        <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
+        <meshBasicMaterial map={glowTexture(mine ? 'gold' : 'ember')} color={glowColor} transparent opacity={0.42}
+          blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
     <group
       ref={group}
@@ -1194,18 +1229,8 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
       {/* Standee: frame + arte, inclinados (prueba) en vez de tumbados del todo.
           Se eleva CARD_STAND_RISE para que, al girar desde su centro, el borde
           inferior quede a ras de la casilla en vez de hundirse en ella. */}
+      <group ref={lupa}>
       <group position={[0, CARD_STAND_RISE, 0]} scale={CARD_SCALE} rotation={[CARD_STAND_TILT, 0, 0]}>
-        <mesh ref={frame} castShadow receiveShadow>
-          <primitive attach="geometry" object={CARD_BODY_GEOMETRY} dispose={null} />
-          <meshStandardMaterial
-            color={frozen ? '#2b4a63' : frameColor}
-            metalness={0.04}
-            roughness={card.type === 'structure' ? 0.72 : 0.58}
-            emissive={glow ? glowColor : frozen ? '#79e7ff' : ownershipGlow}
-            emissiveIntensity={glow ? 0.4 : frozen ? 0.2 : 0.06}
-          />
-        </mesh>
-        <CardFrameTrim mine={mine} unique={card.unique} structure={card.type === 'structure'} accent={FACTION_BY_ID[card.faction].accentColor} />
         {/* El arte NUNCA se gira según el dueño de la pieza: sin rotación del
             grupo exterior (partida en solitario, o el anfitrión en PvP), la
             orientación de este plano es independiente de dónde esté en el
@@ -1239,20 +1264,31 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
             ilustración se ve DERECHA desde los dos lados, no en espejo, que es
             lo que pasaba antes con la cara doble del plano único.
         */}
-          <mesh>
+          <mesh castShadow userData={{ cardFace: true }}>
             <primitive attach="geometry" object={factionFrame ? CARD_ART_FACTION : CARD_ART_DEFAULT} dispose={null} />
+            {/* alphaTest recorta la silueta impresa de cada facción (esquinas
+                y picos del marco) también en la sombra, sin pasar a transparente. */}
             <meshStandardMaterial
+              key={livingArt ? 'living' : 'still'}
               ref={artMaterial}
+              alphaTest={0.5}
+              onBeforeCompile={livingArt ? livingCompiler : undefined}
+              customProgramCacheKey={livingArt ? LIVING_ART_CACHE_KEY : undefined}
               map={texture}
               emissiveMap={texture}
               emissive="#ffffff"
-              emissiveIntensity={spent ? 0.3 : 0.6}
+              emissiveIntensity={spent ? 0.34 : 0.72}
               roughness={0.62}
               color={frozen ? '#9fd4ef' : spent ? '#8f8f96' : '#ffffff'}
             />
           </mesh>
-        <CardSurfaceWear damage={Math.max(0, 1 - piece.currentHealth / maxHealth)} frozen={frozen} infected={infected}
+          {(card.rarity === 'rare' || card.rarity === 'mythic') && (
+            <CardSheen texture={texture} rarity={card.rarity} width={factionFrame ? CARD_FACE_WIDTH : CARD_PLAIN_WIDTH}
+              height={CARD_FACE_HEIGHT} phase={idlePhase} reducedMotion={reducedMotion} />
+          )}
+        <CardSurfaceWear markKind={markKindFor(impact)} width={factionFrame ? CARD_FACE_WIDTH : CARD_PLAIN_WIDTH} height={CARD_FACE_HEIGHT} damage={Math.max(0, 1 - piece.currentHealth / maxHealth)} frozen={frozen} infected={infected}
           cursed={cursed} impact={impact} reducedMotion={reducedMotion} />
+      </group>
       </group>
       {/* Escudo: cúpula traslúcida alrededor de la ficha.
 
@@ -1452,8 +1488,24 @@ function Nexus({
   const integrity = MathUtils.clamp(health / Math.max(1, maxHealth), 0, 1)
   const damage = 1 - integrity
   const form = faction ? NEXUS_FORMS[faction] : undefined
-  useFrame(({ camera }) => {
+  /**
+   * Nexo agonizando: con 10 de Vida o menos late como un corazón. Los
+   * cristales se encienden en rojo a cada latido, la luz vira a alarma y el
+   * pedestal da un respingo. El latido se acelera cuanto menos le queda, para
+   * que el final de la partida se sienta inminente sin leer ninguna cifra.
+   */
+  const agony = !collapse && health > 0 && health <= 10 ? 1 - (health - 1) / 10 : 0
+  const crystalTint = useMemo(() => new Color(color), [color])
+  const alarm = useMemo(() => new Color('#ff2a1f'), [])
+  const beatColor = useMemo(() => new Color(), [])
+  useFrame(({ camera, clock }) => {
     const since = performance.now() - hitAt.current
+    const rate = 0.9 + agony * 1.1
+    const phase = (clock.elapsedTime * rate) % 1
+    // Doble latido (lub-dub) que se apaga rápido.
+    const beat = agony > 0 && !reducedMotion
+      ? Math.exp(-phase * 14) + Math.exp(-Math.max(0, phase - 0.22) * 16) * (phase > 0.22 ? 0.6 : 0)
+      : 0
     // Html reinicia su estilo al conectar el portal y solo recalcula escala
     // cuando cambia la proyección. Con cámara quieta quedaba a tamaño CSS
     // hasta el primer movimiento: restaurar la escala que omite ese reinicio.
@@ -1469,14 +1521,16 @@ function Nexus({
     if (node) {
       node.visible = !collapse
       // Se hunde de golpe y vuelve, con una vibración que se apaga.
-      node.position.y = -0.16 * golpe * golpe
-      node.rotation.z = Math.sin(since * 0.06) * 0.05 * golpe
+      node.position.y = -0.16 * golpe * golpe - beat * 0.012 * agony
+      node.rotation.z = Math.sin(since * 0.06) * 0.05 * golpe + beat * 0.008 * agony
       node.position.x = Math.sin(since * 0.09) * 0.06 * golpe
     }
     if (crystals.current) {
       for (const [index, shard] of crystals.current.children.entries()) {
         const material = (shard as Mesh).material as MeshStandardMaterial
-        material.emissiveIntensity = 0.25 + integrity * 0.6 + golpe * 3.2
+        material.emissiveIntensity = 0.25 + integrity * 0.6 + golpe * 3.2 + beat * 2.2 * agony
+        if (agony > 0) material.emissive.copy(beatColor.copy(crystalTint).lerp(alarm, Math.min(1, 0.35 * agony + beat * 0.65)))
+        else if (!material.emissive.equals(crystalTint)) material.emissive.copy(crystalTint)
         shard.rotation.z = 0.16 + Math.sin(index * 2.4) * damage * 0.25
         shard.position.y = 0.56 - (index % 3) * damage * 0.04
       }
@@ -1489,8 +1543,11 @@ function Nexus({
       shock.current.visible = !collapse && golpe > 0.01
     }
     // La intensidad 5 teñía las piedras renovadas de un oro plano. La energía queda en los cristales; la piedra sigue recibiendo sol.
-    if (nexusLight.current) nexusLight.current.intensity = collapse ? 0
-      : terrainStyle === 'stone' || terrainStyle === 'basalt' || terrainStyle === 'moss' || terrainStyle === 'sand' || terrainStyle === 'ice' || terrainStyle === 'forest' || terrainStyle === 'tide' || terrainStyle === 'forge' || terrainStyle === 'glaze' || terrainStyle === 'sandstone' ? 0.65 + integrity * 0.35 + golpe * 1.4 : 3.5 + integrity * 1.5
+    if (nexusLight.current) {
+      nexusLight.current.color.copy(agony > 0 ? beatColor.copy(crystalTint).lerp(alarm, 0.4 + beat * 0.6) : crystalTint)
+    }
+    if (nexusLight.current) nexusLight.current.intensity = beat * 2.4 * agony + (collapse ? 0
+      : terrainStyle === 'stone' || terrainStyle === 'basalt' || terrainStyle === 'moss' || terrainStyle === 'sand' || terrainStyle === 'ice' || terrainStyle === 'forest' || terrainStyle === 'tide' || terrainStyle === 'forge' || terrainStyle === 'glaze' || terrainStyle === 'sandstone' ? 0.65 + integrity * 0.35 + golpe * 1.4 : 3.5 + integrity * 1.5)
   })
 
   return (
@@ -1736,7 +1793,7 @@ function CameraRig({ event, reducedMotion, flip }: { event?: AnimationEvent; red
       shakeStart.current = -10
       captured.current = false
     } else if (event.type === 'nexus-damage') kick(0.14)
-    else if (event.type === 'destroy') kick(0.09)
+    else if (event.type === 'destroy') kick(0.11)
     else if (event.type === 'damage' && (event.amount ?? 0) > 0) kick(0.035 + Math.min(1, (event.amount ?? 0) / 6) * 0.08)
     // El poder de comandante también sacude: es un momento raro (una o dos
     // veces por partida) y merece sentirse especial.
@@ -1785,7 +1842,10 @@ function CombatPunch({ event, reducedMotion }: { event?: AnimationEvent; reduced
     // La baja y el golpe al Nexo rematan con un segundo empujón más corto y
     // algo más fuerte: el remate debe sentirse distinto de un golpe que se
     // aguanta. Por debajo del 10 % las esquinas siguen dentro a 1366 × 768.
-    else if (event.type === 'destroy' || event.type === 'nexus-damage') start.current = { at: performance.now(), durationMs: 320, amount: COMBAT_PUNCH * 1.35 }
+    // La baja aguanta el acercamiento algo más (520 ms) mientras la carta se
+    // hace añicos: la vista se queda «clavada» en el remate un instante.
+    else if (event.type === 'destroy') start.current = { at: performance.now(), durationMs: 520, amount: COMBAT_PUNCH * 1.4 }
+    else if (event.type === 'nexus-damage') start.current = { at: performance.now(), durationMs: 320, amount: COMBAT_PUNCH * 1.35 }
   }, [event])
   useFrame(({ camera }) => {
     if (!(camera instanceof ThreePerspectiveCamera)) return
@@ -2221,6 +2281,7 @@ function Scene(props: Board3DProps) {
         terminal={terminal}
       />
       {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
+      <ArenaReaction event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} /></group>}
       <group name={REFLECTION_SKIP_FALLEN}>
         <FallenPieces

@@ -1,114 +1,14 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, Color, DoubleSide, ExtrudeGeometry, MeshStandardMaterial, OctahedronGeometry, Path, Shape, Vector2, type ShaderMaterial } from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { boardTileRoughness, masonryTexture } from './textures'
+import { Color, DoubleSide, ExtrudeGeometry, MeshStandardMaterial, Path, Shape, Vector2, type ShaderMaterial } from 'three'
+import { masonryTexture } from './textures'
 import type { AnimationEvent } from '../game'
 import { isScorchImpact, SCORCH_DURATION_MS, scorchAppearance } from './burnAppearance'
 
-// La ventana queda abierta: una placa completa con brillo sobre el arte
-// lavaba las ilustraciones y hacía indistinguibles cartas de facciones distintas.
-const frameShape = () => {
-  const shape = new Shape()
-  shape.moveTo(-0.395, -0.51)
-  shape.lineTo(0.395, -0.51)
-  shape.lineTo(0.415, -0.49)
-  shape.lineTo(0.415, 0.49)
-  shape.lineTo(0.395, 0.51)
-  shape.lineTo(-0.395, 0.51)
-  shape.lineTo(-0.415, 0.49)
-  shape.lineTo(-0.415, -0.49)
-  shape.closePath()
-  const hole = new Path()
-  hole.moveTo(-0.367, -0.452)
-  hole.lineTo(-0.367, 0.452)
-  hole.lineTo(0.367, 0.452)
-  hole.lineTo(0.367, -0.452)
-  hole.closePath()
-  shape.holes.push(hole)
-  return shape
-}
-
-// Compartido por todas las cartas, sin una geometría por remache, para que
-// un tablero lleno conserve el rendimiento.
-const trimGeometry = new ExtrudeGeometry(frameShape(), {
-  depth: 0.006, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.004,
-  bevelSegments: 2, steps: 1, curveSegments: 1,
-})
-
-const assembledFrame = (unique: boolean) => {
-  const corners = [-1, 1].flatMap((x) => [-1, 1].map((y) => {
-    const width = unique ? 0.041 : 0.026
-    return new BoxGeometry(width, width, 0.012).toNonIndexed()
-      .rotateZ(Math.PI / 4).translate(x * 0.389, y * 0.477, 0.013)
-  }))
-  const ornaments = unique ? [-1, 1].map((side) => {
-    const shape = new Shape([
-      new Vector2(-0.17, 0.49), new Vector2(-0.12, 0.55), new Vector2(-0.065, 0.525),
-      new Vector2(0, 0.59), new Vector2(0.065, 0.525), new Vector2(0.12, 0.55),
-      new Vector2(0.17, 0.49),
-    ])
-    const geometry = new ExtrudeGeometry(shape, {
-      depth: 0.008, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.003, bevelSegments: 2, steps: 1,
-    })
-    if (side < 0) geometry.rotateZ(Math.PI)
-    return geometry
-  }) : []
-  const merged = mergeGeometries([trimGeometry, ...corners, ...ornaments])!
-  corners.forEach((geometry) => geometry.dispose())
-  ornaments.forEach((geometry) => geometry.dispose())
-  return merged
-}
-const regularFrame = assembledFrame(false)
-const uniqueFrame = assembledFrame(true)
-// Las dos caras comparten material: unirlas conserva ambas orientaciones y
-// evita una llamada de dibujo por cada ficha presente en la mesa.
-const doubleFrame = (frame: typeof regularFrame) => {
-  const faces = [1, -1].map(side => frame.clone().rotateX(-side * Math.PI / 2).translate(0, side * 0.037, 0))
-  const merged = mergeGeometries(faces)!
-  faces.forEach(face => face.dispose())
-  return merged
-}
-const regularDoubleFrame = doubleFrame(regularFrame)
-const uniqueDoubleFrame = doubleFrame(uniqueFrame)
-const frameMaterials = new Map<string, MeshStandardMaterial>()
-
-const frameMaterial = (mine: boolean, structure: boolean, unique = false) => {
-  const key = `${mine}-${structure}-${unique}`
-  let material = frameMaterials.get(key)
-  if (!material) {
-    material = new MeshStandardMaterial({
-      // El entorno de paneles ya aporta reflexión: el metal puede recuperar
-      // respuesta física sin ennegrecerse ni depender de un brillo emisivo.
-      color: mine ? unique ? '#d9b66b' : '#bc995f' : unique ? '#c58c77' : '#a36e60', metalness: 0.6,
-      roughness: unique ? 0.3 : structure ? 0.66 : 0.42, roughnessMap: boardTileRoughness('forge', 0),
-    })
-    frameMaterials.set(key, material)
-  }
-  return material
-}
-
-const gemGeometry = new OctahedronGeometry(0.038).scale(0.75, 1, 0.45)
-const gemMaterials = new Map<string, MeshStandardMaterial>()
-const gemMaterial = (color: string) => {
-  let material = gemMaterials.get(color)
-  if (!material) {
-    material = new MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.12, metalness: 0.35, roughness: 0.22 })
-    gemMaterials.set(color, material)
-  }
-  return material
-}
-
-export function CardFrameTrim({ mine, unique, structure, accent = '#b5d5cb' }: { mine: boolean; unique: boolean; structure: boolean; accent?: string }) {
-  return <group dispose={null}>
-    {/* El cuerpo de la carta ya proyecta su silueta. Volver a dibujar el fino
-        ribete en cada mapa de sombras multiplica el coste con el tablero lleno. */}
-    <mesh geometry={unique ? uniqueDoubleFrame : regularDoubleFrame} material={frameMaterial(mine, structure, unique)} receiveShadow />
-    {unique && [1, -1].map((side) => <group key={side} position={[0, side * 0.037, 0]} rotation={[-side * Math.PI / 2, 0, 0]}>
-      {[-1, 1].map((tip) => <mesh key={tip} geometry={gemGeometry} material={gemMaterial(accent)} position={[0, tip * 0.538, 0.026]} />)}
-    </group>)}
-  </group>
-}
+// El marco metálico 3D que rodeaba la carta (ribete, remaches y gemas) se
+// retiró el 9 de diciembre de 2026: el propietario prefiere ver la carta
+// impresa tal cual sobre el tablero. La propiedad la indica el resplandor del
+// suelo en Board3D.
 
 const plinthPoints = [
   [-0.4, -0.2], [0.4, -0.2], [0.46, -0.14], [0.46, 0.14],
@@ -126,18 +26,26 @@ const plinthRim = new ExtrudeGeometry(plinthShape(true), {
   depth: 0.009, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 1, steps: 1,
 })
 
+const plinthMaterials = new Map<string, MeshStandardMaterial>()
+const plinthMaterial = (mine: boolean, rim: boolean) => {
+  const key = `${mine}-${rim}`
+  let material = plinthMaterials.get(key)
+  if (!material) {
+    material = rim
+      ? new MeshStandardMaterial({ color: mine ? '#bc995f' : '#a36e60', metalness: 0.6, roughness: 0.66 })
+      : new MeshStandardMaterial({ color: mine ? '#554938' : '#393d48', map: masonryTexture(), roughness: 0.88, metalness: 0.03 })
+    plinthMaterials.set(key, material)
+  }
+  return material
+}
+
 /** Una estructura queda anclada a un zócalo tallado; conserva su carta entera. */
 export function CardPlinth({ mine }: { mine: boolean }) {
-  const key = `plinth-${mine}`
-  let material = frameMaterials.get(key)
-  if (!material) {
-    material = new MeshStandardMaterial({ color: mine ? '#554938' : '#393d48', map: masonryTexture(), roughness: 0.88, metalness: 0.03 })
-    frameMaterials.set(key, material)
-  }
+  const material = plinthMaterial(mine, false)
   return <group position={[0, -0.075, 0.15]} rotation={[-Math.PI / 2, 0, 0]}>
     <mesh geometry={plinthBody} material={material} castShadow receiveShadow dispose={null} />
     <mesh geometry={plinthRim} position={[0, 0, 0.082]} castShadow receiveShadow dispose={null}
-      material={frameMaterial(mine, true)} />
+      material={plinthMaterial(mine, true)} />
   </group>
 }
 
@@ -159,6 +67,19 @@ const fragmentShader = `
   uniform float uEmbers;
   uniform float uTime;
   uniform vec3 uFrost;
+  // Marca del último golpe según el arma (ver attackStyle.ts): 1 tajo,
+  // 2 zarpazo, 3 aplastamiento, 4 impacto perforante. uMarkFresh es la parte
+  // al rojo vivo (se apaga en ~0,7 s); uMarkScar, la cicatriz que queda
+  // mientras la unidad siga herida.
+  uniform float uMark;
+  uniform float uMarkFresh;
+  uniform float uMarkScar;
+  uniform vec2 uMarkAt;
+  float segment(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
   float noise(vec2 p) {
     vec2 i = floor(p), f = fract(p);
@@ -188,6 +109,35 @@ const fragmentShader = `
     float charred = uChar*charEdge;
     float emberLine = (1.0-smoothstep(0.003,0.016,abs(edge-(0.055+noise(uv*28.0)*0.035))))
       *step(0.58,grain)*uEmbers*(0.7+0.3*sin(uTime*5.0+uv.y*50.0));
+    float mark = 0.0;
+    vec2 m = uv - uMarkAt;
+    float wobble = (noise(uv*40.0)-0.5)*0.012;
+    if (uMark > 0.5 && uMark < 1.5) {
+      // Tajo: dos cortes cruzados, más anchos en el centro que en las puntas.
+      float a = segment(uv, uMarkAt + vec2(-0.3, 0.32), uMarkAt + vec2(0.3, -0.3));
+      float b = segment(uv, uMarkAt + vec2(-0.26, -0.22), uMarkAt + vec2(0.24, 0.26));
+      mark = max(1.0-smoothstep(0.004,0.013,a+wobble), (1.0-smoothstep(0.003,0.01,b+wobble))*0.8);
+    } else if (uMark > 1.5 && uMark < 2.5) {
+      // Zarpazo: tres desgarros paralelos.
+      for (int i = 0; i < 3; i++) {
+        vec2 o = vec2(float(i)-1.0, 0.0)*0.075;
+        float d = segment(uv, uMarkAt + o + vec2(-0.12, 0.3), uMarkAt + o + vec2(0.12, -0.28));
+        mark = max(mark, 1.0-smoothstep(0.004,0.012,d+wobble));
+      }
+    } else if (uMark > 2.5 && uMark < 3.5) {
+      // Aplastamiento: estrella de grietas desde el punto del golpe.
+      float r = length(m*vec2(1.0,0.75));
+      float angle = atan(m.y, m.x);
+      float rays = abs(fract(angle*1.27 + noise(vec2(r*9.0, angle))*0.25) - 0.5);
+      mark = (1.0-smoothstep(0.012,0.04,rays*r*6.0)) * (1.0-smoothstep(0.18,0.42,r));
+      mark = max(mark, (1.0-smoothstep(0.02,0.05,r))*0.9);
+    } else if (uMark > 3.5) {
+      // Perforante: orificio con grietas cortas alrededor.
+      float r = length(m*vec2(1.0,0.75));
+      float angle = atan(m.y, m.x);
+      float rays = abs(fract(angle*0.95 + 0.3) - 0.5);
+      mark = max(1.0-smoothstep(0.018,0.03,r), (1.0-smoothstep(0.01,0.03,rays*r*5.0))*(1.0-smoothstep(0.05,0.17,r)));
+    }
     vec3 color = mix(vec3(0.08,0.055,0.04),uFrost,clamp(frost+crystals,0.0,1.0));
     color = mix(color,vec3(0.37,0.54,0.12),infection);
     color = mix(color,vec3(0.055,0.018,0.09),curse);
@@ -195,7 +145,10 @@ const fragmentShader = `
     color = mix(color,vec3(0.028,0.018,0.015),charred);
     color = mix(color,vec3(1.0,0.22,0.025),emberLine);
     color += crystals*0.22+grain*frost*0.13;
-    float alpha = clamp(chips*0.65+crack+frost*0.65+infection*0.8+curse*0.7+curseThread*0.7+charred*0.85+emberLine,0.0,0.88);
+    // La marca recién hecha arde (blanco al rojo) y se enfría a cicatriz oscura.
+    vec3 hot = mix(vec3(1.0,0.38,0.08), vec3(1.0,0.93,0.78), uMarkFresh);
+    color = mix(color, mix(vec3(0.05,0.03,0.025), hot*1.6, uMarkFresh), mark);
+    float alpha = clamp(chips*0.65+crack+frost*0.65+infection*0.8+curse*0.7+curseThread*0.7+charred*0.85+emberLine+mark*(uMarkScar+uMarkFresh),0.0,0.92);
     if(alpha<0.01) discard;
     gl_FragColor = vec4(color,alpha);
     #include <tonemapping_fragment>
@@ -203,14 +156,25 @@ const fragmentShader = `
   }
 `
 
-export function CardSurfaceWear({ damage, frozen, infected, cursed, impact, reducedMotion }: {
+export function CardSurfaceWear({ damage, frozen, infected, cursed, impact, reducedMotion, width = 0.816, height = 1.006, markKind = 0 }: {
   damage: number; frozen: boolean; infected: boolean; cursed: boolean; impact?: AnimationEvent; reducedMotion: boolean
+  /** Arma del último golpe recibido: 0 ninguna, 1 tajo, 2 zarpazo, 3 aplastamiento, 4 perforante. */
+  markKind?: number
+  /** Tamaño de la cara: el desgaste se dibuja encima y no debe sobresalir de la carta. */
+  width?: number; height?: number
 }) {
   const materials = useRef<(ShaderMaterial | null)[]>([])
   const burn = useRef<{ id: string; startedAt: number } | null>(null)
+  const markHit = useRef<{ id: string; startedAt: number; kind: number; at: [number, number] } | null>(null)
   const frameloop = useThree((state) => state.frameloop)
   const invalidate = useThree((state) => state.invalidate)
   useEffect(() => {
+    if (impact && impact.type === 'damage' && markKind > 0 && markHit.current?.id !== impact.id) {
+      // Punto del golpe estable por evento: repetir el render no lo mueve.
+      const seed = [...impact.id].reduce((sum, char) => sum + char.charCodeAt(0), 0)
+      markHit.current = { id: impact.id, startedAt: performance.now(), kind: markKind,
+        at: [0.38 + (seed % 7) / 7 * 0.24, 0.56 + (seed % 5) / 5 * 0.18] }
+    }
     if (impact && isScorchImpact(impact) && burn.current?.id !== impact.id) {
       burn.current = { id: impact.id, startedAt: performance.now() }
     }
@@ -222,11 +186,12 @@ export function CardSurfaceWear({ damage, frozen, infected, cursed, impact, redu
     const timer = window.setTimeout(invalidate, remaining + 20)
     invalidate()
     return () => window.clearTimeout(timer)
-  }, [impact, frameloop, invalidate])
+  }, [impact, frameloop, invalidate, markKind])
   const uniforms = useMemo(() => ({
     uDamage: { value: Math.max(0, Math.min(1, damage)) }, uFrozen: { value: frozen ? 1 : 0 },
     uInfected: { value: infected ? 1 : 0 }, uTime: { value: 0 }, uFrost: { value: new Color('#a7d6e5') },
     uCursed: { value: cursed ? 1 : 0 }, uChar: { value: 0 }, uEmbers: { value: 0 },
+    uMark: { value: 0 }, uMarkFresh: { value: 0 }, uMarkScar: { value: 0 }, uMarkAt: { value: [0.5, 0.5] },
   }), [damage, frozen, infected, cursed])
   useFrame(({ clock }) => {
     const appearance = burn.current ? scorchAppearance(performance.now() - burn.current.startedAt) : undefined
@@ -235,12 +200,18 @@ export function CardSurfaceWear({ damage, frozen, infected, cursed, impact, redu
         material.uniforms.uTime!.value = reducedMotion ? 0 : clock.elapsedTime
         material.uniforms.uChar!.value = appearance?.char ?? 0
         material.uniforms.uEmbers!.value = reducedMotion ? 0 : appearance?.embers ?? 0
+        const hit = markHit.current
+        material.uniforms.uMark!.value = hit?.kind ?? 0
+        material.uniforms.uMarkAt!.value = hit?.at ?? [0.5, 0.5]
+        material.uniforms.uMarkFresh!.value = hit && !reducedMotion ? Math.max(0, 1 - (performance.now() - hit.startedAt) / 700) : 0
+        // La cicatriz se nota más cuanto más herida está la unidad.
+        material.uniforms.uMarkScar!.value = hit ? 0.25 + Math.min(1, damage) * 0.35 : 0
       }
     }
   })
   if (damage <= 0 && !frozen && !infected && !cursed) return null
-  return <>{[1, -1].map((side, index) => <mesh key={side} position={[0, side * 0.057, 0]} rotation={[-Math.PI / 2, side > 0 ? 0 : Math.PI, 0]}>
-    <planeGeometry args={[0.816, 1.006]} />
+  return <>{[1, -1].map((side, index) => <mesh key={side} position={[0, side * 0.009, 0]} rotation={[-Math.PI / 2, side > 0 ? 0 : Math.PI, 0]}>
+    <planeGeometry args={[width, height]} />
     <shaderMaterial ref={(material) => { materials.current[index] = material }} uniforms={uniforms}
       vertexShader={vertexShader} fragmentShader={fragmentShader} transparent depthWrite={false} side={DoubleSide} />
   </mesh>)}</>

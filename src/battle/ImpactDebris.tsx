@@ -5,6 +5,9 @@ import { CARD_BY_ID } from '../game'
 import { glowTexture } from './textures'
 import { choreographyWarmup } from './SpellChoreography'
 import { emblematicWarmup } from './EmblematicSpell'
+import { sheenWarmup } from './CardSheen'
+import { shatterWarmup } from './CardShatter'
+import { livingArtWarmup } from './livingArt'
 
 type HitMaterial = 'stone' | 'metal' | 'crystal' | 'organic' | 'spirit'
 // Los impactos sucesivos comparten geometría y material. Así se evita crear y
@@ -57,6 +60,9 @@ export function PrepareCombatEffects({ cardIds = [] }: { readonly cardIds?: read
       fragments.add(new Mesh(scarGeometry, scarMaterial))
       for (const keeper of fallenWitnesses()) fragments.add(keeper.clone())
       for (const keeper of choreographyWarmup()) fragments.add(keeper.clone())
+      fragments.add(sheenWarmup().clone())
+      fragments.add(shatterWarmup().clone())
+      fragments.add(livingArtWarmup().clone())
       for (const keeper of emblematicWarmup(spellKey.split('|'))) fragments.add(keeper.clone())
       for (const kind of ['metal', 'crystal', 'stone', 'organic'] as const) {
         const mesh = new InstancedMesh(fragmentGeometries[kind], fragmentMaterials[kind], 1)

@@ -326,9 +326,9 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       const bodies = () => {
         const found: Mesh[] = []
         scene.traverse(object => {
-          const mesh = object as Mesh & { geometry: { type: string; parameters?: { width?: number; height?: number; depth?: number } } }
-          const p = mesh.geometry?.parameters
-          if (mesh.isMesh && mesh.geometry.type === 'BoxGeometry' && p?.width === .83 && p.height === .07 && p.depth === 1.02) found.push(mesh)
+          // La cara impresa es lo que comparte geometría desde que la ficha no lleva marco 3D.
+          const mesh = object as Mesh
+          if (mesh.isMesh && mesh.userData.cardFace) found.push(mesh)
         })
         return found
       }

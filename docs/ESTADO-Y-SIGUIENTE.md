@@ -2,6 +2,27 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Cartas del tablero sin marco y bloque A (9 de diciembre de 2026, Claude) — VIGENTE
+
+**Decisión del propietario:** en el tablero no quiere marcos ni bordes 3D alrededor de la carta: la carta tal cual. Le gustaron todas las mejoras visuales del bloque A del plan (cara a cámara, luz propia, brillo por rareza, lupa, cifras, arte vivo) y pidió seguir sin parar.
+
+- Se retiró el cuerpo metálico de la ficha (`BoxGeometry` 0,83 × 0,07 × 1,02) y su ribete con remaches y gemas (`CardFrameTrim`, borrado de `CardFinish.tsx`). La cara impresa ocupa ahora todo el alto (1,02 en vez de 0,9) con la proporción 2:3 de la textura; `alphaTest` recorta la silueta de cada facción, también en la sombra. La carta que cae al morir (`FallenPieces`) se ve igual.
+- Propia/rival, que antes indicaba el color del marco, la dice un resplandor aditivo en el suelo bajo la ficha: dorado las propias, rojo las rivales, ámbar latiendo si se puede atacar.
+- Medidas comunes en `cardStandee.ts`: escala `CELL_SIZE / 0.86` (antes `/ 1.0`, carta ~7 % mayor) e inclinación de 1,30 rad (antes 1,22): más erguida, más arte visible con la misma huella.
+- Luz propia del arte de 0,6 a 0,72 (0,34 si está agotada).
+- `CardSheen.tsx`: franja de brillo diagonal que cruza la carta y se desplaza al orbitar. Fría en raras e iridiscente en míticas, recortada con el alfa de la cara (nunca sale de la silueta). Su programa se mantiene compilado con un guardián en `PrepareCombatEffects`.
+- Lupa: con el ratón encima (sin estar desplegando ni con la ficha elegida) la carta crece ×1,3 y se adelanta hacia la cámara.
+- `e2e/fluidez.spec.ts` busca ahora las fichas por `userData.cardFace` en vez de por el cuerpo eliminado.
+- `e2e/fimbul-art.spec.ts` cuenta las dos caras con el nuevo grosor (±0,004 en vez de ±0,038).
+- Brillo rebajado tras verlo en captura: la primera intensidad (0,55) tapaba la ilustración de la mítica con un arcoíris; queda en 0,2 (mítica) y 0,16 (rara), con franja más estrecha.
+
+### Batallas más terribles (puntos 9, 10 y 13 del plan)
+
+- **La carta se hace añicos al morir** (`CardShatter.tsx`): tras un 18 % de grietas con temblor y destello, revienta en 70 esquirlas triangulares irregulares con su trozo de ilustración, que salen despedidas, giran, caen con gravedad del mundo y se consumen con el color de la facción. Las facciones etéreas (Vacío, Sombra, Marea) se elevan en vez de caer. Es una sola malla y un solo shader: todo el movimiento va en el shader de vértices, sin coste de CPU por fotograma. Su programa se precompila con un guardián. Con movimiento reducido se conserva la caída sobria anterior.
+- **Remate con la cámara clavada:** en la baja, el acercamiento dura 520 ms (antes 320) al ×1,4 y la sacudida sube de 0,09 a 0,11.
+- **Nexo agonizando:** con 10 de Vida o menos late con doble latido que se acelera cuanto menos le queda. Los cristales y la luz viran al rojo de alarma y el pedestal da un respingo a cada latido. La tensión musical por Vida del Nexo (punto 14) ya existía en `battleStrain`/`setBattleTension`.
+- Verificado con capturas a 1920 y 1366 (lupa sobre la mítica, secuencia de baja a 0,9/1,5/2,1/2,7 s, Nexo a 6). Pasaron 1054 pruebas unitarias, compilación y lint.
+
 ## Caldera tras las cuatro tandas (9 de diciembre de 2026, Claude)
 
 `PERF_SCENARIO=caldera RUN_FLUIDITY=1`, 32 unidades. A 1920 × 1080: p95 en reposo de **20 ms** (el 4 de diciembre se midieron 70 ms), combate con p95 de 40 ms y máximo de **160 ms** (antes, 130 y 370 ms), y hechizo con p95 de 30 ms y máximo de 100 ms. No se creó ningún programa gráfico nuevo (antes, 64 → 65). A 1366 × 768, tres ejecuciones seguidas variaron mucho: de 190 a 327 fotogramas en 5 s y máximos de combate de 160 a 230 ms. La mejor coincidió con 1920 (p95 de 20 ms en reposo y de 40 ms en combate) y la peor dio 30 y 80 ms. Esa variación parece del equipo, no del cambio, pero **conviene repetir la medición con el equipo en reposo** antes de dar cifras definitivas para 1366. Para seguir reduciendo los picos del combate hace falta perfilar una compilación de producción: el perfil actual incluye la sobrecarga de React en desarrollo (`jsxDEV`).

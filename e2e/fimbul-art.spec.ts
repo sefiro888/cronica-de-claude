@@ -61,8 +61,9 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
           let front = false
           let back = false
           for (let i = 0; i < positions.count; i++) {
-            if (positions.getY(i) > 0.037) front = true
-            if (positions.getY(i) < -0.037) back = true
+            // Sin marco 3D las caras van casi pegadas (±0,004), como una carta real.
+            if (positions.getY(i) > 0.002) front = true
+            if (positions.getY(i) < -0.002) back = true
           }
           faces += Number(front) + Number(back)
         }

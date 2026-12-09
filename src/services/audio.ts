@@ -181,11 +181,18 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'square', freq: 90, toFreq: 60, at: 0.01, duration: 0.12, gain: 0.2 },
       ]
     case 'destroy':
-      // Derrumbe: barrido largo hacia abajo con crujido.
+      // Derrumbe: barrido largo hacia abajo con crujido. Desde que la carta
+      // se hace añicos (CardShatter) lleva además un golpe seco muy grave al
+      // principio y un estallido de cristal: tres ráfagas agudas y breves que
+      // coinciden con las esquirlas saliendo despedidas.
       return [
+        { wave: 'sine', freq: 62, toFreq: 26, at: 0, duration: 0.55, gain: 0.8 },
         { wave: 'sawtooth', freq: 180, toFreq: 40, at: 0, duration: 0.5, gain: 0.42 },
         { wave: 'noise', freq: 1600, toFreq: 200, at: 0, duration: 0.45, gain: 0.4, q: 0.5 },
         { wave: 'sine', freq: 70, toFreq: 35, at: 0.06, duration: 0.4, gain: 0.5 },
+        { wave: 'noise', freq: 7800, toFreq: 4200, at: 0.09, duration: 0.07, gain: 0.3, q: 2.6 },
+        { wave: 'noise', freq: 6400, toFreq: 3600, at: 0.14, duration: 0.09, gain: 0.24, q: 2.2 },
+        { wave: 'noise', freq: 9200, toFreq: 5200, at: 0.21, duration: 0.12, gain: 0.18, q: 3 },
       ]
     case 'freeze':
       // Cristal: campanilla muy aguda + siseo helado.
@@ -412,13 +419,20 @@ const renderVoice = (active: Engine, voice: Voice, startAt: number, level: numbe
  * (general / efectos / silencio) vive en los buses del motor y se aplica en
  * caliente, así que cada punto de llamada solo dice QUÉ suena, no cuánto.
  */
+const HIT_CUES: ReadonlySet<SoundCue> = new Set(['impact', 'destroy', 'attack', 'attack-slash', 'attack-claw', 'attack-crush', 'attack-shot', 'land'])
+
 export function playSynthCue(cue: SoundCue, faction?: FactionId): void {
   if (mix.muted) return
   const active = getEngine()
   if (!active) return
   if (active.context.state === 'suspended') void active.context.resume()
   const startAt = active.context.currentTime + 0.005
-  for (const voice of factionVoices(voicesForCue(cue), faction)) renderVoice(active, voice, startAt, 1)
+  // Los golpes llevan una variación de tono de ±5 %: diez impactos seguidos
+  // con exactamente la misma onda suenan a máquina; con la variación, a pelea.
+  const detune = HIT_CUES.has(cue) ? 0.95 + Math.random() * 0.1 : 1
+  for (const voice of factionVoices(voicesForCue(cue), faction)) {
+    renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, 1)
+  }
 }
 
 // ── Ambiente ─────────────────────────────────────────────────────────────────
