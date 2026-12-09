@@ -2,6 +2,19 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 148: pruebas de propiedad del motor (9 de diciembre de 2026, Claude) — VIGENTE
+
+- Nuevo `src/game/engine-properties.test.ts`. Un agitador con semilla (mulberry32) juega partidas mezclando turnos completos de la IA y acciones al azar de todos los tipos, muchas ilegales a propósito: casillas fuera del tablero, ids inexistentes, el jugador sin turno, objetivos del bando equivocado, Ofrendas, poderes, devorar, romper obstáculos.
+- Propiedades comprobadas tras CADA acción:
+  - Una acción rechazada no cambia el estado y siempre explica el porqué.
+  - Una acción aceptada deja un estado legal: tablero, casillas únicas, Vida > 0, cartas y comandantes conocidos, Nexo ≥ 0, ningún NaN, coherencia entre ganador y fase.
+  - Ninguna carta se evapora ni se duplica. Se cuentan las hundidas (`sunkenUnits`) y se siguen las cartas que vuelven con etiqueta nueva (Indrayani, Karma).
+  - El turno no retrocede y solo avanza con fin de turno.
+  - Determinismo: repetir las mismas acciones da el mismo estado, y `createMatch` con la misma semilla da la misma partida.
+- Por defecto, 26 partidas × 500 pasos (unas 2400 acciones aceptadas, unos 4 s). A mano: `PROP_GAMES=400 PROP_STEPS=800` (unos 22 s) en verde. `PROP_STATS=1` imprime el recuento.
+- Los dos avisos iniciales eran de la propia prueba (hundidas y renombres), no del motor.
+- Pruebas: Vitest 143 archivos / 1098 pruebas, lint limpio.
+
 ## Mejora 254 cerrada: comportamiento carta a carta (9 de diciembre de 2026, Claude) — VIGENTE
 
 - Nuevo `src/game/card-behaviour.test.ts` (18 pruebas):

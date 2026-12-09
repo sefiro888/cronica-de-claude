@@ -180,7 +180,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 145. 🔴 Encuesta tras la partida
 146. 🔴 Exportar mazo como código
 147. 🔴 Telemetría local opcional
-148. 🔴 Pruebas de propiedad del motor
+148. 🟢 Pruebas de propiedad del motor — agitador de acciones al azar (legales e ilegales) con comprobación tras cada acción, determinismo y las 26 facciones (`engine-properties.test.ts`)
 149. 🔴 Hoja de ruta pública
 150. 🔴 Instalador o Steam al terminar el juego
 
@@ -318,5 +318,5 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 252. ⚪ 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
 
 ## Fallos encontrados al revisar
-254. 🟡 **URGENTE** · Cada carta hace exactamente lo que dice su texto y cuesta exactamente la Esencia que muestra — costes comprobados en las 742 cartas jugables (todas cobran justo lo que marcan); cruce automático texto↔motor con 7 cartas corregidas; falta una prueba de comportamiento carta a carta
+254. 🟢 **URGENTE** · Cada carta hace exactamente lo que dice su texto y cuesta exactamente la Esencia que muestra — costes comprobados en las 742 cartas; textos cruzados con el motor; prueba de comportamiento carta a carta (`card-behaviour.test.ts`) con 9 cartas corregidas en total
 253. 🟢 Un ataque nada más cargar la batalla (antes de que la escena termine de montarse) deja el lienzo 3D en blanco para siempre. Ya pasaba antes de las mejoras del 9 de diciembre (comprobado en `8407142`). Puede darse al reanudar una partida guardada en el turno de la IA. Reproducción: lección 2 y un ataque justo tras cargar. Corregido: las bajas pedían la textura de la carta fuera de un `Suspense` y la suspensión desmontaba la raíz de R3F; prueba `e2e/lienzo-carga.spec.ts`.
