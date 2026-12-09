@@ -42,6 +42,23 @@ export interface MatchLogEntry {
   readonly note?: string
 }
 
+/**
+ * Línea de la crónica navegable. `history` guarda solo las diez últimas frases
+ * sueltas; la crónica conserva más jugadas con su turno y su bando para poder
+ * agruparlas y filtrarlas sin reconstruir nada a partir del texto.
+ */
+export interface ChronicleEntry {
+  readonly turn: number
+  readonly by?: 'player' | 'ai'
+  readonly text: string
+}
+
+/** Jugadas que conserva la crónica: suficientes para repasar varios turnos sin hinchar el guardado. */
+export const CHRONICLE_LIMIT = 60
+
+const chronicled = (current: readonly ChronicleEntry[], entry: ChronicleEntry): readonly ChronicleEntry[] =>
+  [...current.slice(-(CHRONICLE_LIMIT - 1)), entry]
+
 /** Una lectura de la Vida de los dos Nexos en un momento dado, para la gráfica del resumen final. */
 export interface HealthSnapshot {
   readonly turn: number
@@ -108,6 +125,7 @@ interface MatchStore {
   inspectedPieceId?: string
   message?: string
   history: readonly string[]
+  chronicle: readonly ChronicleEntry[]
   /** Registro compacto de toda la partida, para exportar (ver MatchLogEntry). Nunca se recorta. */
   matchLog: readonly MatchLogEntry[]
   /** Vida de los dos Nexos tras cada acción, para la gráfica del resumen final. */
@@ -255,6 +273,7 @@ const initialState = {
   mode: 'skirmish' as 'skirmish' | 'adventure',
   resolvedEffects: [] as readonly ResolvedEffect[],
   history: [] as readonly string[],
+  chronicle: [] as readonly ChronicleEntry[],
   matchLog: [] as readonly MatchLogEntry[],
   healthHistory: [] as readonly HealthSnapshot[],
   bestPlay: undefined as BestPlay | undefined,
@@ -404,6 +423,7 @@ export const useMatchStore = create<MatchStore>()(
       ...initialState,
       match: cleaned,
       history: ['La escaramuza comienza. Robas diez cartas.'],
+      chronicle: [{ turn: 1, text: 'La escaramuza comienza. Robas diez cartas.' }],
       healthHistory: [healthSnapshot(cleaned)],
       selectedHandId: undefined,
       selectedPieceId: undefined,
@@ -421,6 +441,7 @@ export const useMatchStore = create<MatchStore>()(
       match: cleaned,
       mode,
       history: ['La escaramuza comienza. Robas diez cartas.'],
+      chronicle: [{ turn: cleaned.turn, text: 'La escaramuza comienza. Robas diez cartas.' }],
       healthHistory: [healthSnapshot(cleaned)],
       selectedHandId: undefined,
       selectedPieceId: undefined,
@@ -455,6 +476,7 @@ export const useMatchStore = create<MatchStore>()(
       match: cleaned,
       message: undefined,
       history: [...current.history.slice(-9), description],
+      chronicle: chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: description }),
       matchLog: [...current.matchLog, logEntry],
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],
@@ -474,6 +496,7 @@ export const useMatchStore = create<MatchStore>()(
       resolvedEffects: current.match ? [...current.resolvedEffects, ...resolvedEffectsFor(current.match, cleaned, events)].slice(-96) : current.resolvedEffects,
       message,
       history: message ? [...current.history.slice(-9), message] : current.history,
+      chronicle: message ? chronicled(current.chronicle, { turn: cleaned.turn, text: message }) : current.chronicle,
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],
       // `replaceMatch` la usa el sincronizador multijugador: aquí llegan eventos de
       // red (jugada rechazada por el anfitrión, aviso de desconexión...) que no
@@ -535,6 +558,7 @@ export const useMatchStore = create<MatchStore>()(
         resolvedEffects: state.resolvedEffects,
         match: state.match,
         history: state.history,
+        chronicle: state.chronicle,
         matchLog: state.matchLog,
         healthHistory: state.healthHistory,
         bestPlay: state.bestPlay,

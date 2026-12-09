@@ -16,6 +16,20 @@
 }
 .toggle:hover { color: var(--ivory); }
 .chevron { color: var(--gold); }
-.list { margin: 0; padding: 0 17px 12px; list-style: none; max-height: 188px; overflow: auto; }
-.list li { margin: 0 0 7px; padding-left: 9px; border-left: 1px solid rgba(215, 180, 103, 0.3); color: #8a877f; font-size: 10px; line-height: 1.45; }
+.list { margin: 0; padding: 0 17px 12px; list-style: none; max-height: 240px; overflow: auto; }
+.list ol { margin: 0; padding: 0; list-style: none; }
+.turn { margin: 0 0 8px; }
+.turnLabel { display: block; margin: 0 0 4px; color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.list li[tabindex] { margin: 0 0 6px; padding-left: 9px; border-left: 2px solid rgba(215, 180, 103, 0.3); color: #8a877f; font-size: 10px; line-height: 1.45; outline: none; }
+/* Bando de cada jugada: dorado las tuyas, rojo las del rival, gris los avisos. */
+.list li[data-by='player'] { border-left-color: rgba(230, 190, 100, 0.75); color: #b8b19f; }
+.list li[data-by='ai'] { border-left-color: rgba(220, 90, 70, 0.75); }
+.list li[tabindex]:focus-visible, .list li[tabindex]:focus { color: var(--ivory); background: rgba(255, 255, 255, 0.05); }
+.empty { color: #77736b; font-size: 10px; }
+.filters { display: flex; gap: 4px; padding: 0 17px 8px; }
+.filters button {
+  padding: 2px 8px; border: 1px solid rgba(215, 180, 103, 0.3); border-radius: 3px;
+  background: none; color: #8d8a82; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer;
+}
+.filters button[aria-pressed='true'] { color: var(--ivory); border-color: var(--gold); background: rgba(215, 180, 103, 0.12); }
 .latest { margin: 0; padding: 0 17px 12px; color: #8a877f; font-size: 10px; line-height: 1.45; }

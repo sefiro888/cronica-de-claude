@@ -92,6 +92,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
             <li><kbd>N</kbd> ataca al Nexo rival con la unidad elegida</li>
             <li><kbd>1</kbd>…<kbd>9</kbd> eligen la carta de la mano en esa posición</li>
             <li><kbd>E</kbd> cede el turno · <kbd>I</kbd> ficha de la carta · <kbd>H</kbd> esconde la mano · <kbd>Esc</kbd> cancela</li>
+            <li><kbd>C</kbd> abre la crónica de batalla; las flechas recorren las jugadas</li>
           </ul>
         </section>
         <button ref={closeRef} className={styles.confirm} type="button" onClick={onClose}>

@@ -1586,7 +1586,7 @@ export function BattlePage() {
               acción, así que este registro es redundante ahí y solo le quita
               sitio al tablero. En PC se conserva, plegado por defecto. */}
           <div className={styles.historyLogWrap}>
-            <HistoryLog entries={store.history} />
+            <HistoryLog chronicle={store.chronicle} entries={store.history} />
           </div>
           <div className={styles.turnDock}>
             {hybrisClosingLoss !== undefined && <p className={styles.hybrisNotice}>Hybris · perderías {hybrisClosingLoss} de Vida al cerrar el turno</p>}
