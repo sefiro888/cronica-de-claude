@@ -203,7 +203,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 164. 🟢 V14 · Embestida con polvo — hecho: polvo al arrancar y a medio camino en la carga de las unidades con Impulso
 165. 🟢 V15 · Ruta prevista dibujada — hecho: las casillas de la ruta se encienden una tras otra al pasar por el destino
 166. 🟢 V16 · Inclinación al girar — hecho: se ladea hacia cada paso y se endereza al llegar
-167. 🟡 V17 · Retroceso al ser empujada — ya existe la ola que sigue la ruta del empuje; faltan derrape y chispas
+167. 🟢 V17 · Retroceso al ser empujada — hecho: además de la ola del empuje, derrape de polvo y chispazo donde se detiene
 168. ⚪ V18 · Teletransporte con implosión — el motor no tiene teletransportes; se retomará si llega una mecánica que salte casillas
 
 ### Ataque y golpe

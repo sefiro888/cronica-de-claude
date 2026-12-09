@@ -537,6 +537,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
           {event.effectId === 'forced-push' && (event.pushedRoutes ?? (event.from ? [{ from: event.from, to: event.to }] : [])).map((route) =>
             <ForcedPushWake key={`${route.from.x},${route.from.y}`} from={[boardX(route.from.x), boardZ(route.from.y)]}
               to={[boardX(route.to.x), boardZ(route.to.y)]} durationMs={event.durationMs} />)}
+          {/* Retroceso (V17): al frenar, la ficha derrapa (polvo alargado a
+              medio tramo final) y salta un chispazo donde se detiene. */}
+          {event.effectId === 'forced-push' && (event.pushedRoutes ?? (event.from ? [{ from: event.from, to: event.to }] : [])).map((route) => <group key={`freno-${route.to.x},${route.to.y}`}>
+            <StepRipple at={[boardX(route.to.x) * 0.75 + boardX(route.from.x) * 0.25, boardZ(route.to.y) * 0.75 + boardZ(route.from.y) * 0.25]} tone="#bfa57a" durationMs={event.durationMs * 0.9} />
+            <ImpactBurst cell={[boardX(route.to.x), boardZ(route.to.y)]} tone="#ffb35c" timing={timing} />
+          </group>)}
         </>
         : null
     case 'shield':
