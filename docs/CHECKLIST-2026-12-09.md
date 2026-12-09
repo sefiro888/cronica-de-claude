@@ -149,17 +149,20 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 123. 🔴 Títulos con historia
 
 ## Modos de juego
-124. 🔴 Cooperativo contra jefe
-125. 🔴 Supervivencia por oleadas
-126. 🔴 Rompecabezas «gana este turno»
-127. 🔴 Partida a tres bandos
-128. 🔴 Modo caos
-129. 🔴 Liga contra la IA
-130. 🔴 Carta heredada en la Torre
-131. 🔴 Contrarreloj por turno
-132. 🔴 Batalla de comandantes
-133. 🔴 Editor de escenarios
-134. 🔴 Resto de la cola de 100: Laboratorio, repetición completa, campañas
+
+Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pendientes solo queda la Liga.
+
+124. ⚪ ~~Cooperativo contra jefe~~ — descartado por el propietario
+125. ⚪ ~~Supervivencia por oleadas~~ — descartado por el propietario
+126. ⚪ ~~Rompecabezas «gana este turno»~~ — descartado por el propietario
+127. ⚪ ~~Partida a tres bandos~~ — descartado por el propietario
+128. ⚪ ~~Modo caos~~ — descartado por el propietario
+129. 🔴 Liga contra la IA — el único modo nuevo que se hará, cuando la IA esté entrenada; diseño en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md)
+130. ⚪ ~~Carta heredada en la Torre~~ — descartado por el propietario
+131. ⚪ ~~Contrarreloj por turno~~ — descartado por el propietario
+132. ⚪ ~~Batalla de comandantes~~ — descartado por el propietario
+133. ⚪ ~~Editor de escenarios~~ — descartado por el propietario
+134. ⚪ ~~Resto de la cola de 100: Laboratorio, repetición completa, campañas~~ — descartado por el propietario
 
 ## Multijugador y guardados
 135. 🔴 Prueba real con dos equipos
@@ -315,4 +318,5 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 252. ⚪ 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
 
 ## Fallos encontrados al revisar
+254. 🔴 **URGENTE** · Cada carta hace exactamente lo que dice su texto y cuesta exactamente la Esencia que muestra — pedido por el propietario el 9 de diciembre
 253. 🟢 Un ataque nada más cargar la batalla (antes de que la escena termine de montarse) deja el lienzo 3D en blanco para siempre. Ya pasaba antes de las mejoras del 9 de diciembre (comprobado en `8407142`). Puede darse al reanudar una partida guardada en el turno de la IA. Reproducción: lección 2 y un ataque justo tras cargar. Corregido: las bajas pedían la textura de la carta fuera de un `Suspense` y la suspensión desmontaba la raíz de R3F; prueba `e2e/lienzo-carga.spec.ts`.

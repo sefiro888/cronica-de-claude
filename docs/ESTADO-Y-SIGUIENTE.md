@@ -2,6 +2,19 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Modos descartados, Liga aparcada y mejoras fundamentales (9 de diciembre de 2026, Claude) — VIGENTE
+
+- **Decisión del propietario**: de los modos nuevos solo se hará la **Liga contra la IA**, cuando la IA esté entrenada. El diseño está en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md): todos contra todos, 3 puntos por victoria y 0 por derrota, y clasificación de cartas por facción y de toda la liga. Las mejoras 124–128 y 130–134 pasan a ⚪.
+- **Nueva mejora urgente 254**: cada carta hace lo que dice su texto y cuesta exactamente la Esencia que marca.
+- **Mejoras fundamentales, en el orden propuesto**:
+  1. **Reglas fiables**: 254, 41 y 148.
+  2. **IA competente**: 34, 27, 32 y 26.
+  3. **Partida clara y con buen ritmo**: 9, 21, 73, 83, 69 y 75.
+  4. **Estabilidad y rendimiento**: 91, 94 y 138.
+  5. **Validación con personas**: 40, 96 y 104.
+  - El equilibrio por porcentaje de victorias sigue aparcado (mejoras 25 y 39).
+- Recuento: 🟢 114, 🟡 15, 🔴 108, ⚪ 17. Total: 254.
+
 ## Barra principal e inicio rediseñados; fuera Aventuras y Laboratorio (9 de diciembre de 2026, Claude) — VIGENTE
 
 - **Decisión del propietario**: borrar los modos Aventuras y Laboratorio («no me gustan»). Los modos nuevos (liga, etc.) se harán más adelante.

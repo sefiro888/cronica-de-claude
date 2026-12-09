@@ -8,11 +8,11 @@ números, el mismo semáforo y, para cada mejora, **qué es en el juego** y
 
 | Estado | Cuántas |
 | --- | --- |
-| 🟢 Hechas | 113 |
-| 🟡 A medias | 16 |
-| 🔴 Pendientes | 117 |
-| ⚪ Descartadas o aplazadas | 7 |
-| **Total** | **253** |
+| 🟢 Hechas | 114 |
+| 🟡 A medias | 15 |
+| 🔴 Pendientes | 108 |
+| ⚪ Descartadas o aplazadas | 17 |
+| **Total** | **254** |
 
 Las 100 ideas visuales (V1–V100) están casi todas hechas. Lo pendiente se
 concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
@@ -74,7 +74,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 42. 🔴 **Revisar costes y textos tras jugar.** Ajustar lo que se note raro al jugar: costes, curvas, redacción e historias de las cartas.
 43. 🔴 **Revisar parecidos de arte.** Comprobar que el arte de Hongos, Enanos, Corsarios y Minotauros no se parezca demasiado a juegos conocidos.
 44. 🔴 **Proporción de arte, símbolos y fuentes.** Revisar que todas las facciones tengan ilustraciones, sigilos y fuentes con el mismo nivel de acabado.
-45. 🟡 **Lectura de poderes y contadores.** Hecho hoy en local, falta publicarlo: los contadores de facción bajo el título del turno (Mandato, mareas, Extinción, Cuenta del Sol, Hybris, Runo, Juicio, Trofeos) ahora se pulsan y abren un panel con qué es, qué hace ahora y qué te falta. Y cuando uno cruza un umbral («¡El Mandato es tuyo!», «Hybris 6»…) sale un aviso grande.
+45. 🟢 **Lectura de poderes y contadores.** Cada contador de facción se pulsa y explica qué es, qué hace ahora y qué falta; aviso grande al cruzar un umbral. Publicado.
 46. 🔴 **Mazos híbridos.** Mazos que mezclen dos facciones.
 47. 🔴 **Mejoras de comandante en partida.** Que el comandante suba de nivel durante la partida y elijas entre dos mejoras.
 48. 🔴 **Nexo con silueta por facción.** Que el Nexo no sea igual para todos: cada facción con su forma propia.
@@ -174,17 +174,17 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 
 ## Modos de juego
 
-124. 🔴 **Cooperativo contra jefe.** Dos jugadores contra un enemigo enorme.
-125. 🔴 **Supervivencia por oleadas.** Aguantar oleadas de enemigos.
-126. 🔴 **Rompecabezas «gana este turno».** Situaciones preparadas que hay que resolver en un turno.
-127. 🔴 **Partida a tres bandos.** Tres jugadores a la vez.
-128. 🔴 **Modo caos.** Reglas locas al azar.
-129. 🔴 **Liga contra la IA.** Una tabla de rivales a los que ir ganando.
-130. 🔴 **Carta heredada en la Torre.** En el modo Torre, conservar una carta de una partida a la siguiente.
-131. 🔴 **Contrarreloj por turno.** Tiempo límite para jugar cada turno.
-132. 🔴 **Batalla de comandantes.** Un modo centrado en los poderes de los comandantes.
-133. 🔴 **Editor de escenarios.** Crear tus propios mapas.
-134. 🔴 **Resto de la cola de 100.** Laboratorio, repetición completa de partidas y campañas.
+124. ⚪ ~~**Cooperativo contra jefe.** Dos jugadores contra un enemigo enorme.~~ Descartado por el propietario el 9 de diciembre.
+125. ⚪ ~~**Supervivencia por oleadas.** Aguantar oleadas de enemigos.~~ Descartado por el propietario el 9 de diciembre.
+126. ⚪ ~~**Rompecabezas «gana este turno».** Situaciones preparadas que hay que resolver en un turno.~~ Descartado por el propietario el 9 de diciembre.
+127. ⚪ ~~**Partida a tres bandos.** Tres jugadores a la vez.~~ Descartado por el propietario el 9 de diciembre.
+128. ⚪ ~~**Modo caos.** Reglas locas al azar.~~ Descartado por el propietario el 9 de diciembre.
+129. 🔴 **Liga contra la IA.** Las 26 facciones en una liga de todos contra todos, con clasificación por puntos y clasificación de cartas. Es el único modo nuevo que se hará, cuando la IA esté entrenada. Diseño en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md).
+130. ⚪ ~~**Carta heredada en la Torre.** En el modo Torre, conservar una carta de una partida a la siguiente.~~ Descartado por el propietario el 9 de diciembre.
+131. ⚪ ~~**Contrarreloj por turno.** Tiempo límite para jugar cada turno.~~ Descartado por el propietario el 9 de diciembre.
+132. ⚪ ~~**Batalla de comandantes.** Un modo centrado en los poderes de los comandantes.~~ Descartado por el propietario el 9 de diciembre.
+133. ⚪ ~~**Editor de escenarios.** Crear tus propios mapas.~~ Descartado por el propietario el 9 de diciembre.
+134. ⚪ ~~**Resto de la cola de 100.** Laboratorio, repetición completa de partidas y campañas.~~ Descartado por el propietario el 9 de diciembre.
 
 ## Multijugador y guardados
 
@@ -346,3 +346,4 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 ## Fallos encontrados
 
 253. 🟢 **Lienzo en blanco al atacar nada más cargar.** Si atacabas justo al cargar la batalla, la escena 3D se quedaba en blanco. Corregido y con prueba.
+254. 🔴 **URGENTE · Las cartas hacen lo que dicen y cuestan lo que marcan.** Que cada carta haga exactamente lo que dice su texto, y que el coste de Esencia que se ve en la carta (en el número del juego y en el que pueda llevar dibujado la ilustración) sea el que de verdad se paga. Pedido por el propietario el 9 de diciembre.
