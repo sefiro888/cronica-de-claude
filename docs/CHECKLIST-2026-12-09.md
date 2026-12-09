@@ -297,11 +297,11 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 240. 🟡 V90 · MVP en podio — el MVP sale con su retrato; falta el pedestal giratorio
 
 ### Ambiente y sonido ligado a lo visual
-241. 🔴 V91 · Sonido espacial
+241. 🟢 V91 · Sonido espacial — hecho: panorámica según la columna del suceso
 242. 🔴 V92 · Silencio dramático
 243. 🔴 V93 · Pasos por tipo de unidad
 244. 🔴 V94 · Ambiente por escenario más rico
-245. 🔴 V95 · Latido cuando tu Nexo está bajo
+245. 🟢 V95 · Latido cuando tu Nexo está bajo — ya existía (zumbido de tensión que late más rápido cuanto peor va)
 
 ### Opciones y accesibilidad visual
 246. 🔴 V96 · Control de intensidad de efectos

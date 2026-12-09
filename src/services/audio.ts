@@ -374,7 +374,7 @@ export const resumeAudio = (): void => {
   if (active && active.context.state === 'suspended') void active.context.resume()
 }
 
-const renderVoice = (active: Engine, voice: Voice, startAt: number, level: number): void => {
+const renderVoice = (active: Engine, voice: Voice, startAt: number, level: number, output: AudioNode = active.sfx): void => {
   const { context } = active
   const begin = startAt + voice.at
   const end = begin + voice.duration
@@ -384,7 +384,7 @@ const renderVoice = (active: Engine, voice: Voice, startAt: number, level: numbe
   gain.gain.setValueAtTime(0.0001, begin)
   gain.gain.exponentialRampToValueAtTime(peak, begin + attack)
   gain.gain.exponentialRampToValueAtTime(0.0001, end)
-  gain.connect(active.sfx)
+  gain.connect(output)
   gain.connect(active.reverb)
 
   if (voice.wave === 'noise') {
@@ -421,7 +421,12 @@ const renderVoice = (active: Engine, voice: Voice, startAt: number, level: numbe
  */
 const HIT_CUES: ReadonlySet<SoundCue> = new Set(['impact', 'destroy', 'attack', 'attack-slash', 'attack-claw', 'attack-crush', 'attack-shot', 'land'])
 
-export function playSynthCue(cue: SoundCue, faction?: FactionId): void {
+/**
+ * `pan` (−1 izquierda … +1 derecha) sitúa el sonido en el lado del tablero
+ * donde ocurre (V91). Se aplica solo a la señal directa: la reverberación
+ * sigue centrada para que la sala no salte de un lado a otro.
+ */
+export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0): void {
   if (mix.muted) return
   const active = getEngine()
   if (!active) return
@@ -430,8 +435,15 @@ export function playSynthCue(cue: SoundCue, faction?: FactionId): void {
   // Los golpes llevan una variación de tono de ±5 %: diez impactos seguidos
   // con exactamente la misma onda suenan a máquina; con la variación, a pelea.
   const detune = HIT_CUES.has(cue) ? 0.95 + Math.random() * 0.1 : 1
+  let output: AudioNode = active.sfx
+  if (pan !== 0 && typeof active.context.createStereoPanner === 'function') {
+    const panner = active.context.createStereoPanner()
+    panner.pan.value = Math.max(-1, Math.min(1, pan))
+    panner.connect(active.sfx)
+    output = panner
+  }
   for (const voice of factionVoices(voicesForCue(cue), faction)) {
-    renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, 1)
+    renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, 1, output)
   }
 }
 

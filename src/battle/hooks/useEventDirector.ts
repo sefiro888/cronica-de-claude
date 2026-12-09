@@ -244,7 +244,12 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     if (cue && !preferences.muted) {
       const cardFaction = currentEvent.cardId ? CARD_BY_ID[currentEvent.cardId]?.faction : undefined
       const faction = currentEvent.faction ?? cardFaction
-      playSynthCue(cue, currentEvent.type === 'turn' || currentEvent.type === 'victory' ? undefined : faction)
+      // Sonido espacial (V91): la columna del suceso, vista desde el bando de
+      // quien juega (el invitado mira el tablero girado), lo sitúa a izquierda
+      // o derecha. Con un 60 % de amplitud para no vaciar un oído.
+      const column = currentEvent.to?.x ?? currentEvent.from?.x
+      const pan = column === undefined ? 0 : ((column - 3.5) / 3.5) * 0.6 * (me === 'ai' ? -1 : 1)
+      playSynthCue(cue, currentEvent.type === 'turn' || currentEvent.type === 'victory' ? undefined : faction, pan)
     }
     // Los canales laterales actualizan estado de React fuera del cuerpo del
     // efecto para no encadenar renders síncronos.
