@@ -317,11 +317,8 @@ const tradeValue = (state: MatchState, attacker: BoardPiece, defender: BoardPiec
  * Es una cota conservadora: las amenazas se miran por separado, sin planear
  * combinaciones de varias unidades ni las cartas de la mano rival.
  */
-const nextNexusThreat = (state: MatchState, me: PlayerId, expired?: () => boolean): number => {
-  const ended = applyAction(state, { type: 'end-turn', playerId: me });
-  if (!ended.ok) return 0;
-  const next = ended.state;
-  if (next.phase === 'finished') return next.winner === me ? -1000 : 1000;
+/** Daño que el rival podría hacer al Nexo de `me` en su turno, unidad a unidad (sin combinar). */
+const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolean): number => {
   let damage = 0;
   for (const piece of next.board) {
     if (expired?.()) break;
@@ -341,6 +338,25 @@ const nextNexusThreat = (state: MatchState, me: PlayerId, expired?: () => boolea
     }
     damage += best;
   }
+  return damage;
+};
+
+/**
+ * Aviso de peligro para la interfaz: cuánto daño puede recibir tu Nexo si
+ * cierras el turno ahora. Misma cota conservadora que usa la IA.
+ */
+export const incomingNexusDamage = (state: MatchState, me: PlayerId): number => {
+  const ended = applyAction(state, { type: 'end-turn', playerId: me });
+  if (!ended.ok || ended.state.phase === 'finished') return 0;
+  return rivalNexusDamage(ended.state, me);
+};
+
+const nextNexusThreat = (state: MatchState, me: PlayerId, expired?: () => boolean): number => {
+  const ended = applyAction(state, { type: 'end-turn', playerId: me });
+  if (!ended.ok) return 0;
+  const next = ended.state;
+  if (next.phase === 'finished') return next.winner === me ? -1000 : 1000;
+  const damage = rivalNexusDamage(next, me, expired);
   // Evitar un remate pesa más que todo el material; con Vida de sobra se
   // conserva el tempo de desplegar en vez de gastar todo en empujes menores.
   return damage * 4 + (damage >= next.players[me].nexusHealth ? 1000 : 0);

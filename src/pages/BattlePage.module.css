@@ -1279,3 +1279,11 @@
   white-space: nowrap;
 }
 .breachHint span { font-size: .8rem; }
+
+/* Sin jugadas útiles: el botón late más fuerte para invitar a cerrar el turno. */
+.endTurn[data-state='ready'][data-idle] { animation: endTurnIdle 1.2s ease-in-out infinite; }
+@keyframes endTurnIdle {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(20,16,6,.8), 0 0 10px rgba(240,212,140,.25); }
+  50% { box-shadow: 0 0 0 1px rgba(20,16,6,.8), 0 0 34px rgba(255,215,106,.85); filter: brightness(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { .endTurn[data-idle] { animation: none; } }

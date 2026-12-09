@@ -25,6 +25,7 @@ import {
   mulliganOpeningHand,
   planManaPayment,
   previewAttackNexus,
+  incomingNexusDamage,
   previewAttackPiece,
   reorderTopCards,
   STARTER_DECKS,
@@ -639,6 +640,16 @@ export function BattlePage() {
     return best
   }, [match, ME, queueBusy])
   const [finishing, setFinishing] = useState<string>()
+
+  // Avisos sobre los Nexos: remate disponible (el del rival brilla) o peligro
+  // de caer en el turno rival si se cierra ahora (el propio late en rojo).
+  // La cota del peligro es la misma que usa la IA para defenderse.
+  const nexusAlert = useMemo(() => {
+    if (!match || match.winner || match.activePlayer !== ME || queueBusy) return undefined
+    if (finisher) return { [RIVAL]: 'lethal' as const }
+    const incoming = incomingNexusDamage(match, ME)
+    return incoming >= match.players[ME].nexusHealth ? { [ME]: 'danger' as const } : undefined
+  }, [match, ME, RIVAL, queueBusy, finisher])
 
   // Habilidades que «hablan»: cada palabra clave que actúa en el duelo lanza
   // su animación sobre el tablero una sola vez (ver TraitFlourish).
@@ -1304,6 +1315,7 @@ export function BattlePage() {
             boardTextScale={preferences.boardTextScale}
             validTargets={duelOnBoard ? [duelOnBoard.defender] : castTargetOnBoard ? [castTargetOnBoard] : boardTargets}
             readyPieceIds={readyPieceIds}
+            nexusAlert={nexusAlert}
             onCell={onCell}
             onPiece={onPiece}
             onInspectPiece={inspectCard}
@@ -1603,6 +1615,7 @@ export function BattlePage() {
               ref={endTurnRef}
               className={styles.endTurn}
               data-state={turnState}
+              data-idle={turnState === 'ready' && readyPieceIds.size === 0 && !player.hand.some((instance) => { const card = CARD_BY_ID[instance.cardId]; return card ? canPlayHandCard(match, ME, card, instance) : false }) || undefined}
               onClick={endTurn}
               disabled={turnState !== 'ready'}
               aria-label="Finalizar turno"

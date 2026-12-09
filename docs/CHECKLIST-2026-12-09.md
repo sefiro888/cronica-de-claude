@@ -1,9 +1,9 @@
 # Checklist único del proyecto — 9 de diciembre de 2026
 
-Reúne el plan de 22 mejoras, las [100 ideas](100-IDEAS-CLAUDE-2026-12-08.md) y los
+Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-12-09.md), las [100 ideas](100-IDEAS-CLAUDE-2026-12-08.md) y los
 [pendientes abiertos](PENDIENTES-Y-50-IDEAS-2026-12-08.md), sin duplicados.
 
-🟢 hecho y publicado · 🟡 a medias o en curso · 🔴 pendiente
+🟢 hecho y publicado · 🟡 a medias o en curso · 🔴 pendiente · ⚪ descartada
 
 ## Cartas en el tablero
 1. 🟢 Cartas sin marco, tal cual, mirando a la cámara
@@ -61,7 +61,7 @@ Reúne el plan de 22 mejoras, las [100 ideas](100-IDEAS-CLAUDE-2026-12-08.md) y 
 47. 🔴 Mejoras de comandante a elegir durante la partida
 48. 🔴 Nexo con silueta propia por facción
 49. 🔴 Carta legendaria por facción
-50. 🔴 Frases de entrada y muerte de cartas clave
+50. 🟡 Frases de entrada y muerte de cartas clave — ya existían el epitafio al morir (raras y míticas) y las frases de comandante (poder, golpe fuerte, victoria); falta la frase de entrada
 51. 🔴 Ventaja leve en el escenario propio
 52. 🔴 Diálogos de rivalidad
 53. 🔴 Comandante alternativo para las 26 facciones
@@ -180,3 +180,136 @@ Reúne el plan de 22 mejoras, las [100 ideas](100-IDEAS-CLAUDE-2026-12-08.md) y 
 148. 🔴 Pruebas de propiedad del motor
 149. 🔴 Hoja de ruta pública
 150. 🔴 Instalador o Steam al terminar el juego
+
+## Ideas visuales y de tablero (V1–V100, aprobadas el 9 de diciembre)
+
+
+### Despliegue y entrada de cartas
+151. 🔴 V1 · Caída desde el cielo
+152. 🔴 V2 · Invocación por facción
+153. 🟢 V3 · Míticas con presentación — ya existía (RarityArrival)
+154. 🔴 V4 · Estela de la mano al tablero
+155. 🔴 V5 · Casilla que se prepara
+156. 🔴 V6 · Onda al aterrizar
+157. 🔴 V7 · Estructuras que se construyen
+158. 🔴 V8 · Fuente jugada visible
+159. 🔴 V9 · Robo con vuelo
+160. 🔴 V10 · Mano en abanico 3D
+
+### Movimiento
+161. 🔴 V11 · Salto en arco
+162. 🔴 V12 · Huellas temporales
+163. 🔴 V13 · Voladoras flotan
+164. 🔴 V14 · Embestida con polvo
+165. 🔴 V15 · Ruta prevista dibujada
+166. 🔴 V16 · Inclinación al girar
+167. 🔴 V17 · Retroceso al ser empujada
+168. 🔴 V18 · Teletransporte con implosión
+
+### Ataque y golpe
+169. 🟢 V19 · Carrera de carga — ya existía (embestida)
+170. 🟢 V20 · Proyectiles con forma — ya existía (AttackStyles)
+171. 🔴 V21 · Choque de dos cartas
+172. 🔴 V22 · Golpe crítico
+173. 🔴 V23 · Cifras con física
+174. 🔴 V24 · Sacudida proporcional al daño
+175. 🔴 V25 · Grietas en la losa
+176. 🔴 V26 · Contraataque visible
+177. 🔴 V27 · Esquiva o bloqueo
+178. 🟡 V28 · Veneno, fuego y hielo con estado visual — iconos de estado en la etiqueta; faltan efectos sobre la carta
+179. 🔴 V29 · Daño a distancia con trazo
+180. 🔴 V30 · Ataque al Nexo épico
+
+### Muerte y bajas
+181. 🔴 V31 · Último aliento
+182. 🔴 V32 · Alma que asciende
+183. 🔴 V33 · Restos en el suelo
+184. 🔴 V34 · Baja múltiple encadenada
+185. 🔴 V35 · Cementerio visual
+186. 🔴 V36 · Venganza
+187. 🔴 V37 · Remate con sello
+
+### Hechizos y poderes
+188. 🔴 V38 · Círculo de lanzamiento
+189. 🔴 V39 · Hechizo de área con radio visible
+190. 🔴 V40 · Poder de comandante con retrato
+191. 🔴 V41 · Escena de poder por facción
+192. 🔴 V42 · Curación con hilos de luz
+193. 🔴 V43 · Mejoras con aura
+194. 🔴 V44 · Contadores 3D
+195. 🔴 V45 · Hechizo fallido o contrarrestado
+
+### Nexo
+196. 🔴 V46 · Nexo vivo en reposo
+197. 🟢 V47 · Fisuras progresivas — ya existía (NexusFractures)
+198. 🟢 V48 · Escudo del Nexo visible — ya existía (cúpula de NexusCrown)
+199. 🟢 V49 · Explosión final — ya existía (NexusRupture)
+200. 🔴 V50 · Nexo que se cura
+
+### Tablero y escenario
+201. 🔴 V51 · Losas que reaccionan al paso
+202. 🔴 V52 · Iluminación de turno
+203. 🔴 V53 · Línea central viva
+204. ⚪ V54 · Zonas de amenaza — descartada: el mapa de peligro se quitó a petición del propietario
+205. 🔴 V55 · Control territorial
+206. 🔴 V56 · Niebla en los bordes
+207. 🔴 V57 · Fauna ambiental
+208. 🟢 V58 · Partículas por escenario en reposo — ya existía (BattleSkies)
+209. 🔴 V59 · Reflejos en suelos húmedos o helados
+210. 🔴 V60 · Decoración destructible
+211. 🟢 V61 · Bordes del tablero con relieve de facción — ya existía (FactionFrame)
+212. 🔴 V62 · Profundidad de campo al apuntar
+
+### Cámara
+213. 🔴 V63 · Cámara que sigue la acción
+214. 🔴 V64 · Vista cenital rápida
+215. 🔴 V65 · Zoom a la carta seleccionada
+216. 🔴 V66 · Repetición instantánea
+217. 🔴 V67 · Cámara cinematográfica en el golpe final
+218. 🔴 V68 · Posiciones de cámara guardadas
+
+### Estado y lectura del tablero
+219. 🟢 V69 · Cartas agotadas apagadas — ya existía
+220. 🟢 V70 · Indicador de «puede actuar» — ya existía (anillo de disponibilidad)
+221. 🟢 V71 · Vida baja visible — hecho
+222. 🟡 V72 · Iconos de estado flotantes — iconos en la etiqueta; faltan en 3D
+223. 🟢 V73 · Flechas de amenaza — ya existía (ThreatOverlay)
+224. 🔴 V74 · Comparador de fuerza
+225. 🔴 V75 · Resumen del turno rival
+226. 🟢 V76 · Recuento de unidades por bando — hecho
+
+### Interfaz en batalla
+227. 🔴 V77 · Banner de turno con facción
+228. 🔴 V78 · Reserva de Esencia con cristales 3D
+229. 🔴 V79 · Coste pagado visible
+230. 🟢 V80 · Mano con cartas jugables destacadas — ya existía
+231. 🟢 V81 · Botón de fin de turno con latido — hecho
+232. 🟢 V82 · Aviso de letal — hecho
+233. 🟢 V83 · Aviso de peligro — hecho
+234. 🔴 V84 · Crónica con miniaturas
+
+### Final de partida
+235. 🔴 V85 · Pantalla de victoria con tu mejor jugada
+236. 🔴 V86 · Derrota con dignidad
+237. 🔴 V87 · Tablero que se vacía
+238. 🔴 V88 · Fotografía final automática
+239. 🔴 V89 · Gráfica de Vida animada
+240. 🔴 V90 · MVP en podio
+
+### Ambiente y sonido ligado a lo visual
+241. 🔴 V91 · Sonido espacial
+242. 🔴 V92 · Silencio dramático
+243. 🔴 V93 · Pasos por tipo de unidad
+244. 🔴 V94 · Ambiente por escenario más rico
+245. 🔴 V95 · Latido cuando tu Nexo está bajo
+
+### Opciones y accesibilidad visual
+246. 🔴 V96 · Control de intensidad de efectos
+247. 🔴 V97 · Reducir destellos
+248. 🔴 V98 · Velocidad de animaciones
+249. 🔴 V99 · Modo cine
+250. 🔴 V100 · Calidad automática
+
+## Rescatable: existe en el proyecto pero no se usa
+251. 🔴 Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma
+252. ⚪ 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar

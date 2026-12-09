@@ -156,6 +156,11 @@ interface Board3DProps {
   validTargets: readonly string[]
   /** Unidades propias con acciones disponibles: reciben el anillo de listas. */
   readyPieceIds: ReadonlySet<string>
+  /**
+   * Aviso sobre cada Nexo: «lethal» si el que mira puede derribarlo este
+   * turno, «danger» si el rival podría derribar el propio al cerrar turno.
+   */
+  nexusAlert?: Partial<Record<PlayerId, 'lethal' | 'danger'>>
   onCell: (position: Position) => void
   onPiece: (pieceId: string) => void
   onNexus: (playerId: PlayerId) => void
@@ -977,6 +982,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   const infected = piece.statuses.some((status) => status.kind === 'infected')
   const shielded = piece.statuses.reduce((total, status) => total + (status.kind === 'shielded' ? status.amount : 0), 0)
   const spent = active && piece.attackedThisTurn
+  const glowColor = targetable ? '#ffd257' : mine ? '#f1c15f' : '#ff6b65'
   const artMaterial = useRef<MeshStandardMaterial>(null)
   // Luz propia del arte: sube de 0,6 a 0,72 para que la ilustración no se
   // apague en escenarios oscuros (Caldera, Puerta Profunda). La agotada sigue
@@ -1102,7 +1108,12 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
       underglow.current.position.set(node.position.x, 0.106 + cellElevation, node.position.z)
       const material = underglow.current.material as MeshBasicMaterial
       const base = selected ? 0.95 : hovered ? 0.7 : 0.42
-      material.opacity = targetable && !reducedMotion ? 0.65 + Math.sin(clock.elapsedTime * 5.2) * 0.3 : base
+      // A 1 de Vida el resplandor late en rojo (salvo que sea objetivo, que
+      // manda el dorado): se ve de un vistazo qué ficha está a un golpe.
+      const dying = piece.currentHealth === 1 && !targetable && !reducedMotion
+      material.color.set(dying ? '#ff2a1f' : glowColor)
+      material.opacity = targetable && !reducedMotion ? 0.65 + Math.sin(clock.elapsedTime * 5.2) * 0.3
+        : dying ? 0.5 + Math.sin(clock.elapsedTime * 4) * 0.35 : base
     }
     if (readyRing.current) {
       const material = readyRing.current.material as MeshBasicMaterial
@@ -1174,7 +1185,6 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
   // usuario: costaba distinguirlas). Sin marco, lo dice el resplandor del
   // suelo bajo la ficha: dorado las propias, rojo las rivales, ámbar al poder
   // atacarla. No toca la carta, que se ve tal cual.
-  const glowColor = targetable ? '#ffd257' : mine ? '#f1c15f' : '#ff6b65'
   return (
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
       {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} /></group>}
@@ -1405,6 +1415,8 @@ function Nexus({
   terrainStyle,
   reducedMotion,
   terminal,
+  alert,
+  units = 0,
 }: {
   playerId: PlayerId
   elevation?: number
@@ -1423,6 +1435,9 @@ function Nexus({
   terrainStyle: BoardTileStyle
   reducedMotion: boolean
   terminal: boolean
+  alert?: 'lethal' | 'danger'
+  /** Unidades vivas de este bando, para el recuento junto al Nexo. */
+  units?: number
 }) {
   const decorReady = useDeferredDecor()
   const [hovered, setHovered] = useState(false)
@@ -1612,7 +1627,12 @@ function Nexus({
         </div>
       </Html>
       <Html center position={[0, 1.28, 0]} distanceFactor={7} zIndexRange={[14, 0]} className={styles.nexusLabel}>
-        <div data-targetable={targetable || undefined} data-fallen={collapse ? true : undefined}>{mine ? 'TU NEXO' : 'NEXO RIVAL'} · {collapse ? 'CAÍDO' : health}</div>
+        <div data-targetable={targetable || undefined} data-fallen={collapse ? true : undefined} data-alert={!collapse && alert ? alert : undefined}>
+          {mine ? 'TU NEXO' : 'NEXO RIVAL'} · {collapse ? 'CAÍDO' : health}
+          {!collapse && <span className={styles.nexusUnits} title={`${units} ${units === 1 ? 'unidad' : 'unidades'} en el tablero`}> · ⚔{units}</span>}
+          {!collapse && alert === 'lethal' && <span className={styles.nexusAlertTag}>¡Puedes rematarlo!</span>}
+          {!collapse && alert === 'danger' && <span className={styles.nexusAlertTag}>¡En peligro!</span>}
+        </div>
       </Html>
       {previewLines && previewLines.length > 0 && (
         <Html center position={[0, 1.7, 0]} distanceFactor={7} zIndexRange={[15, 0]} className={styles.attackPreview}>
@@ -2256,6 +2276,8 @@ function Scene(props: Board3DProps) {
         onHover={props.onHoverNexus}
         previewLines={props.attackPreview?.targetId === 'player-nexus' ? props.attackPreview.target : undefined}
         faction={COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction}
+        alert={props.nexusAlert?.player}
+        units={props.state.board.filter((unit) => unit.owner === 'player' && CARD_BY_ID[unit.cardId]?.type === 'unit').length}
         commanderArt={COMMANDER_BY_ID[props.state.players.player.commanderId]?.art.webp ?? '/assets/cards/art/fuente-furia.webp'}
         activeEvent={props.activeEvent}
         terrainStyle={terrainStyle}
@@ -2274,6 +2296,8 @@ function Scene(props: Board3DProps) {
         onHover={props.onHoverNexus}
         previewLines={props.attackPreview?.targetId === 'ai-nexus' ? props.attackPreview.target : undefined}
         faction={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction}
+        alert={props.nexusAlert?.ai}
+        units={props.state.board.filter((unit) => unit.owner === 'ai' && CARD_BY_ID[unit.cardId]?.type === 'unit').length}
         commanderArt={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.art.webp ?? '/assets/cards/art/fuente-arcana.webp'}
         activeEvent={props.activeEvent}
         terrainStyle={terrainStyle}

@@ -285,3 +285,13 @@
 .nexusPortraitFractures { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: #ffe6c1; stroke-width: 2; filter: drop-shadow(0 0 2px #ff766a); }
 
 .verdict[data-tone='freeze'] { --tone: #8de7ff; }
+
+/* Recuento de unidades junto al Nexo y avisos de remate o de peligro. */
+.nexusUnits { color: #cfc4ad; font-weight: 600; }
+.nexusAlertTag {
+  display: block; margin-top: 3px; padding: 1px 6px; border-radius: 3px;
+  font: 800 9px var(--display); letter-spacing: .08em; text-transform: uppercase;
+}
+.nexusLabel [data-alert='lethal'] .nexusAlertTag { color: #1a1206; background: #ffd257; box-shadow: 0 0 12px #ffd25799; animation: nexusPulse 0.9s ease-in-out infinite; }
+.nexusLabel [data-alert='danger'] .nexusAlertTag { color: #fff; background: #c0261c; box-shadow: 0 0 14px #ff2a1fa0; animation: nexusPulse 0.7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .nexusAlertTag { animation: none !important; } }

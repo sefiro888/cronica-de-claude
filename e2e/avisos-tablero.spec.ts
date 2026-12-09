@@ -1,0 +1,44 @@
+import { expect, test, type Page } from '@playwright/test'
+import type { MatchState } from '../src/game'
+import type { useMatchStore as MatchStoreHook } from '../src/store/match'
+import { matchStoreUrl } from './helpers/matchStoreUrl'
+
+/**
+ * Lectura del tablero: aviso de remate sobre el Nexo rival, aviso de peligro
+ * sobre el propio, recuento de unidades y botón de turno que late cuando ya
+ * no quedan jugadas. Parte de la lección 1, una partida corta y conocida.
+ */
+const patch = (page: Page, module: string, change: string) => page.evaluate(async ({ module, change }) => {
+  const { useMatchStore } = await import(/* @vite-ignore */ module) as { useMatchStore: typeof MatchStoreHook }
+  const store = useMatchStore.getState()
+  const apply = new Function('match', `return (${change})(match)`) as (match: MatchState) => MatchState
+  store.replaceMatch(apply(store.match!))
+}, { module, change })
+
+for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
+  test(`avisos del Nexo y botón de turno a ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.addInitScript(() => {
+      localStorage.setItem('cronicas-nexo-howto-visto', '1')
+      localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, graphicsQuality: 'medium' }, version: 7 }))
+    })
+    const module = matchStoreUrl(page)
+    await page.goto('/battle?leccion=primeros-pasos')
+    await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
+    const url = await module
+    await expect(page.getByText('· ⚔1').first()).toBeVisible()
+
+    await patch(page, url, `(m) => ({ ...m, players: { ...m.players, ai: { ...m.players.ai, nexusHealth: 2 } } })`)
+    await expect(page.getByText('¡Puedes rematarlo!')).toBeVisible()
+
+    await patch(page, url, `(m) => ({ ...m,
+      board: [...m.board.filter((u) => u.owner === 'player').map((u) => ({ ...u, attackedThisTurn: true, movedThisTurn: true })),
+        { instanceId: 'amenaza', cardId: 'heraldo-de-la-ruina', owner: 'ai', position: { x: 5, y: 7 }, currentHealth: 3, attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: 0, statuses: [] }],
+      players: { ...m.players, ai: { ...m.players.ai, nexusHealth: 20 }, player: { ...m.players.player, nexusHealth: 3, hand: [] } } })`)
+    await expect(page.getByText('¡En peligro!')).toBeVisible()
+    await expect(page.getByText('¡Puedes rematarlo!')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Finalizar turno' })).toHaveAttribute('data-idle', 'true')
+    await page.waitForTimeout(1200)
+    if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/avisos-${width}.png` })
+  })
+}
