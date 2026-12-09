@@ -149,3 +149,48 @@ export const attackNexusVerdicts = (preview: AttackNexusPreview): readonly Previ
   preview.lethal
     ? [{ tone: 'lethal', title: '¡Golpe letal!', detail: `−${preview.damage}` }]
     : [{ tone: 'nexus', title: `Queda con ${preview.nexusHealthAfter}`, detail: `−${preview.damage}` }]
+
+/** Una nota del parte de choque: qué regla actúa en este golpe y qué hace. */
+export interface ClashNote {
+  readonly label: string
+  readonly detail: string
+  readonly tone: 'good' | 'bad' | 'info'
+}
+
+/**
+ * Notas del parte de choque: explican POR QUÉ sale la cuenta de la previsión
+ * (contragolpe o no, Perforar, escudos, habilidades del atacante). Solo
+ * describen reglas que el motor ya aplica en `previewAttackPiece`.
+ */
+export const clashNotes = (input: {
+  readonly attacker: BoardPiece
+  readonly attackerCard: CardDefinition
+  readonly defender?: BoardPiece
+  readonly defenderCard?: CardDefinition
+  readonly preview?: AttackPiecePreview
+  /** El objetivo es un Nexo: no hay contragolpe ni escudos de unidad. */
+  readonly nexus?: boolean
+}): readonly ClashNote[] => {
+  const notes: ClashNote[] = []
+  const keywords = [...input.attackerCard.keywords, ...(input.attacker.grantedKeywords ?? [])]
+  const { preview, defender } = input
+  if (input.nexus) {
+    notes.push({ label: 'Sin contragolpe', detail: 'El Nexo no devuelve los golpes', tone: 'good' })
+  } else if (preview && !preview.sinksDefender && preview.retaliationToAttacker === 0 && defender) {
+    const distance = Math.max(Math.abs(defender.position.x - input.attacker.position.x), Math.abs(defender.position.y - input.attacker.position.y))
+    const defenderAttack = (input.defenderCard?.attack ?? 0) + defender.attackModifier
+    const detail = distance > 1 ? 'Ataca a distancia: solo hay contragolpe cuerpo a cuerpo'
+      : defenderAttack <= 0 ? 'El defensor no tiene Ataque para devolverlo'
+      : 'El defensor no puede devolver este golpe'
+    notes.push({ label: 'Sin contragolpe', detail, tone: 'good' })
+  } else if (preview && preview.retaliationToAttacker > 0) {
+    notes.push({ label: 'Contragolpe', detail: `Cuerpo a cuerpo: el defensor devuelve ${preview.retaliationToAttacker} de daño`, tone: 'bad' })
+  }
+  const shield = defender?.statuses.find((status) => status.kind === 'shielded')
+  if (shield?.kind === 'shielded') notes.push({ label: `Escudo ${shield.amount}`, detail: 'Absorbe daño antes de tocar la Vida', tone: 'bad' })
+  if (preview && preview.pierceOverkill > 0) notes.push({ label: 'Perforar', detail: `${preview.pierceOverkill} de daño sobrante pasa al Nexo rival`, tone: 'good' })
+  if (keywords.includes('lifelink')) notes.push({ label: 'Vínculo vital', detail: 'Su daño cura su Nexo', tone: 'good' })
+  if (keywords.includes('stun') && !input.nexus && !preview?.defenderDies) notes.push({ label: 'Aturdir', detail: 'El golpeado no ataca su próximo turno', tone: 'good' })
+  if (input.attacker.attackModifier > 0) notes.push({ label: `+${input.attacker.attackModifier} de Ataque`, detail: 'Potenciado por efectos', tone: 'good' })
+  return notes
+}

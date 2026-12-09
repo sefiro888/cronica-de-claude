@@ -90,6 +90,7 @@ import { BattleDeckDock } from './battle/BattleDeckDock'
 import { CastSpotlight } from './battle/CastSpotlight'
 import { NEXUS_DANGER_RATIO } from '../battle/NexusCrown'
 import { CombatDuel } from './battle/CombatDuel'
+import { ClashForecast } from './battle/ClashForecast'
 import { DevPanel } from './battle/DevPanel'
 import { DragGhost } from './battle/DragGhost'
 import { EnemyPanel } from './battle/EnemyPanel'
@@ -626,13 +627,14 @@ export function BattlePage() {
       return preview ? {
         targetId: hoveredTargetId, attackerId: selectedPiece.instanceId, lines: attackNexusPreviewLines(preview),
         target: attackNexusVerdicts(preview), attacker: [{ tone: 'safe' as const, title: 'Sin contragolpe' }],
+        nexusPreview: preview,
       } : undefined
     }
     if (attacks.pieceIds.includes(hoveredTargetId)) {
       const preview = previewAttackPiece(match, selectedPiece.instanceId, hoveredTargetId)
       if (!preview) return undefined
       const verdicts = attackPieceVerdicts(preview)
-      return { targetId: hoveredTargetId, attackerId: selectedPiece.instanceId, lines: attackPiecePreviewLines(preview), ...verdicts }
+      return { targetId: hoveredTargetId, attackerId: selectedPiece.instanceId, lines: attackPiecePreviewLines(preview), ...verdicts, piecePreview: preview }
     }
     return undefined
   }, [match, selectedPiece, selectedCard, aimedTargetId, attacks, RIVAL])
@@ -1367,6 +1369,13 @@ export function BattlePage() {
           {!photoMode && !queueBusy && !inspected && breakableObstacles.some((cell) => cell.x === focusedCell?.x && cell.y === focusedCell.y) &&
             <div className={styles.breachHint} role="status"><strong>Romper obstáculo</strong><span>Gasta el ataque · Abre el paso de un golpe</span></div>}
           {!photoMode && !queueBusy && !inspected && <MovementHazardWarning hazards={movementHazards} focused={hoveredCell ?? boardCursor.cell} />}
+          {attackPreview && selectedPiece && !photoMode && !director.exchange && (
+            <ClashForecast attacker={selectedPiece}
+              defender={match.board.find((piece) => piece.instanceId === attackPreview.targetId)}
+              piecePreview={'piecePreview' in attackPreview ? attackPreview.piecePreview : undefined}
+              nexusPreview={'nexusPreview' in attackPreview ? attackPreview.nexusPreview : undefined}
+              nexusCommanderId={match.players[RIVAL].commanderId} nexusHealth={displayedNexusHealth[RIVAL]} />
+          )}
           {director.banner && !photoMode && (
             <TurnBanner
               key={`${match.turn}-${director.banner}`}

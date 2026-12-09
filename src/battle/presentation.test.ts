@@ -12,7 +12,7 @@ import {
   type PlayerId,
 } from '../game'
 import { eventDuration } from './eventTiming'
-import { clashExchange, combatTraits, duelIntroDuration, endsExchange, foldExchange, openExchange, pushRecentPlay, recentPlayFor, spotlightFor, spotlightHeading } from './presentation'
+import { clashExchange, combatTraits, duelStory, type CombatExchange, duelIntroDuration, endsExchange, foldExchange, openExchange, pushRecentPlay, recentPlayFor, spotlightFor, spotlightHeading } from './presentation'
 
 const freshMatch = (): MatchState => ({ ...createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42), terrain: [] })
 
@@ -258,5 +258,21 @@ describe('historial de jugadas', () => {
   it('ignora consecuencias y auras de comandante', () => {
     expect(recentPlayFor({ id: 'd', type: 'damage', targetId: 'nueva', amount: 2, durationMs: 1 }, [piece])).toBeUndefined()
     expect(recentPlayFor({ id: 'e', type: 'summon', targetId: 'nueva', effectId: 'commander-void-aura', durationMs: 1 }, [piece])).toBeUndefined()
+  })
+})
+
+describe('relato del duelo', () => {
+  const side = (name: string, overrides: Partial<CombatExchange['attacker']> = {}): CombatExchange['attacker'] => ({
+    id: name, name, owner: 'player', damage: 0, destroyed: false, absorbed: 0, triggered: [], ...overrides,
+  })
+  it('antes del golpe enfrenta Ataque contra Vida', () => {
+    const story = duelStory({ key: 'a', phase: 'intro', attacker: side('Ariete', { cardId: 'ariete-volcanico' }), defender: side('Clérigo', { health: { before: 3, after: 3 } }) })
+    expect(story[0]!.text).toBe('Ataque 4 contra Vida 3')
+  })
+  it('cuenta la caída, el contragolpe y Perforar', () => {
+    const story = duelStory({ key: 'a', phase: 'clash',
+      attacker: side('Ariete', { damage: 1, health: { before: 5, after: 4 }, excess: 1 }),
+      defender: side('Clérigo', { damage: 4, health: { before: 3, after: 0 } }) })
+    expect(story.map((line) => line.text)).toEqual(['Ariete inflige 4: Clérigo cae', 'Contragolpe: recibe 1 y queda con 4', 'Perforar: 1 de daño pasa al Nexo'])
   })
 })

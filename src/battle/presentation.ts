@@ -448,3 +448,41 @@ export const recentPlayFor = (event: AnimationEvent, board: readonly BoardPiece[
   }
   return undefined
 }
+
+/** Una línea del relato del duelo, con su tono para colorearla. */
+export interface DuelStoryLine {
+  readonly text: string
+  readonly tone: 'blow' | 'fall' | 'counter' | 'pierce' | 'shield'
+}
+
+/**
+ * Relato del duelo: la cuenta del choque en frases cortas, para que se
+ * entienda qué ha pasado sin leer las placas de cada carta. Antes del golpe
+ * solo enfrenta Ataque contra Vida; después cuenta daño, caídas, contragolpe,
+ * escudo y Perforar con los mismos datos que ya muestra el duelo.
+ */
+export const duelStory = (exchange: CombatExchange, nexusHealthNow?: number): readonly DuelStoryLine[] => {
+  const { attacker, defender } = exchange
+  const attackerCard = attacker.cardId ? CARD_BY_ID[attacker.cardId] : undefined
+  const struck = attacker.damage + defender.damage > 0 || defender.destroyed || attacker.destroyed
+  if (exchange.phase === 'intro' || !struck) {
+    const attack = (attackerCard?.attack ?? 0) + (attacker.piece?.attackModifier ?? 0)
+    const health = defender.health?.before ?? defender.piece?.currentHealth ?? nexusHealthNow
+    return [{ text: `Ataque ${attack} contra ${defender.nexus ? 'Nexo' : 'Vida'} ${health ?? '?'}`, tone: 'blow' }]
+  }
+  const lines: DuelStoryLine[] = []
+  const after = defender.nexus ? nexusHealthNow : defender.health?.after
+  // La caída llega en un evento posterior: con la Vida a 0 ya se cuenta como tal.
+  lines.push(defender.destroyed || (after !== undefined && after <= 0)
+    ? { text: `${attacker.name} inflige ${defender.damage}: ${defender.nexus ? '¡el Nexo cae!' : `${defender.name} cae`}`, tone: 'fall' }
+    : { text: `${attacker.name} inflige ${defender.damage}: ${defender.name} queda con ${after ?? '?'}`, tone: 'blow' })
+  if (defender.absorbed > 0) lines.push({ text: `El escudo absorbe ${defender.absorbed}`, tone: 'shield' })
+  if (attacker.damage > 0) {
+    lines.push(attacker.destroyed || (attacker.health !== undefined && attacker.health.after <= 0)
+      ? { text: `Contragolpe de ${attacker.damage}: ${attacker.name} también cae`, tone: 'fall' }
+      : { text: `Contragolpe: recibe ${attacker.damage} y queda con ${attacker.health?.after ?? '?'}`, tone: 'counter' })
+  }
+  const excess = defender.excess ?? attacker.excess
+  if (excess !== undefined && excess > 0) lines.push({ text: `Perforar: ${excess} de daño pasa al Nexo`, tone: 'pierce' })
+  return lines
+}

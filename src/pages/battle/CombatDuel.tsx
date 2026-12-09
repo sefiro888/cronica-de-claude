@@ -3,7 +3,7 @@ import { Card, FactionSigil, RARITY_LABELS } from '../../components'
 import { BattlePlate } from './BattlePlate'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type FactionId, type PlayerId } from '../../game'
 import { inspectionStatuses } from '../../battle/inspectionStatuses'
-import { combatTraits, type CombatExchange, type CombatSide } from '../../battle/presentation'
+import { combatTraits, duelStory, type CombatExchange, type CombatSide } from '../../battle/presentation'
 import { withBase } from '../../utils/assets'
 import { attackKindFor } from '../../battle/attackStyle'
 import { FactionBattleArt, factionBattleSignature } from './FactionBattleArt'
@@ -311,7 +311,13 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
       )}
       {/* Golpe decisivo: la viñeta enmarca el tablero; el CSS ralentiza el choque. */}
       {exchange.finisher && <span className={styles.finisherVignette} aria-hidden="true" />}
-      {exchange.finisher && exchange.phase === 'clash' && totalDamage === 0 && <span className={styles.finisherTitle} aria-hidden="true">{defender.nexus ? '¡Golpe al corazón!' : '¡Golpe final!'}</span>}
+      {exchange.finisher && exchange.phase === 'clash' && totalDamage === 0 && <span className={styles.finisherTitle} aria-hidden="true">{defender.nexus ? '¡Golpe al corazón!' : '¡Golpe mortal!'}</span>}
+      {/* Relato del choque: la cuenta en frases, abajo al centro. */}
+      <ol className={styles.story} aria-hidden="true" data-testid="duel-story">
+        {duelStory(exchange, defender.nexus ? nexusHealth[defender.owner] : undefined).map((line, index) => (
+          <li key={`${exchange.phase}-${index}-${line.text}`} data-tone={line.tone} style={{ '--delay': `${index * 220}ms` } as CSSProperties}>{line.text}</li>
+        ))}
+      </ol>
       {exchange.attackAbility === 'desafio' && <span className={styles.duelAbility}>Desafío · condición cumplida</span>}
       {combo && combo >= 2 && (
         <span key={`combo${combo}`} className={styles.combo} data-level={Math.min(combo, 5)} role="status" aria-label={`Combo por ${combo}`}>

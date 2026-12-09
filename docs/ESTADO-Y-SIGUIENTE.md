@@ -2,7 +2,23 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Tercera tanda de ideas visuales y plan de asedio (9 de diciembre de 2026, Claude) — VIGENTE
+## Combate y poderes mejor explicados (9 de diciembre de 2026, Claude) — VIGENTE
+
+Pedido del propietario: más información de qué pasa cuando una carta choca con otra y poderes más llamativos y mejor explicados. También decidió **aparcar el equilibrio de facciones** (no retocar cartas ni IA por porcentajes).
+- Parte de choque al apuntar (`pages/battle/ClashForecast.tsx`):
+  - atacante y defensor cara a cara, con Ataque, Vida, daño y qué le pasa a cada uno;
+  - notas del porqué (`clashNotes` en battleHints.ts): contragolpe o su ausencia (a distancia, sin Ataque), escudo, Perforar, Vínculo vital, Aturdir;
+  - sobre las cartas del tablero queda solo el veredicto principal, porque antes se montaban.
+- Relato del duelo (`duelStory` en presentation.ts), franja abajo al centro:
+  - antes del golpe: «Ataque X contra Vida Y»;
+  - después: daño y caída, escudo, contragolpe y Perforar;
+  - la Vida a 0 se cuenta ya como caída. «¡Golpe final!» pasa a «¡Golpe mortal!» en unidades.
+- Poder de comandante:
+  - la regla sale en grande bajo el nombre en la entrada, con el sello «Poder único · una vez por partida»;
+  - el panel «Qué hace» abre con la regla y es más ancho.
+- Pruebas: vitest 1077; tsc y lint limpios; 63 e2e de combate, poderes y móvil pasan; nueva `e2e/parte-choque.spec.ts`.
+
+## Tercera tanda de ideas visuales y plan de asedio (9 de diciembre de 2026, Claude) — HISTÓRICA (publicada)
 
 Hecho (commits en `main`):
 - V56 niebla en los bordes (`EdgeMist.tsx`, textura de bruma propia: `glowTexture` con mezcla normal no se ve; no se monta en calidad baja).

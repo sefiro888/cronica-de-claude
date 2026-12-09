@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CARD_BY_ID, type BoardPiece } from '../../game'
-import { actionHintFor, attackNexusVerdicts, attackPieceVerdicts, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from './battleHints'
+import { actionHintFor, clashNotes, attackNexusVerdicts, attackPieceVerdicts, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from './battleHints'
 
 const piece = (overrides: Partial<BoardPiece> = {}): BoardPiece => ({
   instanceId: 'p1',
@@ -121,5 +121,30 @@ describe('veredictos de la previsión', () => {
     expect(verdicts.target[0]!.title).toBe('Sobrevive con 3')
     expect(verdicts.attacker[0]!.tone).toBe('counterKill')
     expect(attackNexusVerdicts({ damage: 5, nexusHealthAfter: 0, lethal: true })[0]!.title).toBe('¡Golpe letal!')
+  })
+})
+
+describe('parte de choque', () => {
+  const unit = (cardId: string, x: number, y: number): BoardPiece => ({
+    instanceId: cardId, cardId, owner: 'player', position: { x, y }, currentHealth: CARD_BY_ID[cardId]!.health ?? 1,
+    attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: 0, statuses: [],
+  })
+  const base = { damageToDefender: 4, defenderHealthAfter: 0, defenderDies: true, retaliationToAttacker: 0, attackerHealthAfter: 5, attackerDies: false, pierceOverkill: 0 }
+
+  it('explica que a distancia no hay contragolpe', () => {
+    const notes = clashNotes({ attacker: unit('mago-celestial', 3, 6), attackerCard: CARD_BY_ID['mago-celestial']!, defender: unit('clerigo-luz', 3, 3), defenderCard: CARD_BY_ID['clerigo-luz']!, preview: base })
+    expect(notes[0]).toMatchObject({ label: 'Sin contragolpe', detail: expect.stringContaining('distancia') })
+  })
+
+  it('anuncia el contragolpe cuerpo a cuerpo y el daño que pasa con Perforar', () => {
+    const notes = clashNotes({ attacker: unit('ariete-volcanico', 2, 4), attackerCard: CARD_BY_ID['ariete-volcanico']!, defender: unit('clerigo-luz', 2, 3), defenderCard: CARD_BY_ID['clerigo-luz']!,
+      preview: { ...base, retaliationToAttacker: 1, attackerHealthAfter: 4, pierceOverkill: 1 } })
+    expect(notes.map((note) => note.label)).toEqual(expect.arrayContaining(['Contragolpe', 'Perforar']))
+  })
+
+  it('avisa del escudo del defensor', () => {
+    const shielded = { ...unit('clerigo-luz', 2, 3), statuses: [{ kind: 'shielded' as const, amount: 2 }] }
+    const notes = clashNotes({ attacker: unit('ariete-volcanico', 2, 4), attackerCard: CARD_BY_ID['ariete-volcanico']!, defender: shielded, defenderCard: CARD_BY_ID['clerigo-luz']!, preview: base })
+    expect(notes.some((note) => note.label === 'Escudo 2')).toBe(true)
   })
 })

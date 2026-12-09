@@ -759,3 +759,26 @@
 .overlay[data-tide='high'] .castInscription svg { transform: scaleY(1.32); }
 .impactPlates { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; }
 .impactPlates > span { max-width: 100%; }
+
+/* Poder de comandante explicado en grande (pedido del propietario): la regla
+   aparece bajo el nombre en la entrada y encabeza el panel «Qué hace». */
+.powerRules {
+  max-width: min(760px, 86vw); margin: 10px auto 0; color: #f6ead0; text-align: center;
+  font: 700 clamp(16px, 1.7vw, 24px)/1.35 var(--display);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 70%, transparent), 0 3px 8px rgba(0, 0, 0, 0.95);
+  opacity: 0; animation: powerRulesIn calc(var(--spotlight-ms) * 0.3) ease-out calc(var(--spotlight-ms) * 0.08) forwards;
+}
+.powerOnce {
+  margin: 8px auto 0; padding: 3px 14px; width: fit-content; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 999px;
+  background: rgba(10, 8, 14, 0.75); color: color-mix(in srgb, var(--accent) 60%, #fff); font: 700 12px var(--display); letter-spacing: .18em; text-transform: uppercase;
+  opacity: 0; animation: powerRulesIn calc(var(--spotlight-ms) * 0.3) ease-out calc(var(--spotlight-ms) * 0.14) forwards;
+}
+@keyframes powerRulesIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.powerRulesPanel {
+  margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 6px; background: color-mix(in srgb, var(--accent) 12%, rgba(0, 0, 0, .3));
+  color: #fff3d0; font: 700 clamp(15px, 1.25vw, 18px)/1.35 var(--display);
+}
+.overlay[data-kind='power'] .details { width: clamp(17rem, 27vw, 25rem); }
+.overlay[data-kind='power'] .impactHeadline { font-size: clamp(15px, 1.3vw, 19px); }
+.overlay[data-reduced-motion] .powerRules, .overlay[data-reduced-motion] .powerOnce { animation: none; opacity: 1; }
+@media (max-width: 760px) { .powerRules { font-size: 14px; } .powerRulesPanel { font-size: 13px; } }

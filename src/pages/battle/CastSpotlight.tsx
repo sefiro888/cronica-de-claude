@@ -117,6 +117,10 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
                 <img src={withBase(spotlight.card.art.webp)} alt="" />
               </div>
               <p className={styles.powerName}>{spotlight.card.name}</p>
+              {/* Qué hace, dicho en grande desde el primer instante: el nombre
+                  solo no explicaba nada. */}
+              <p className={styles.powerRules}>{spotlight.card.rules}</p>
+              <p className={styles.powerOnce}>Poder único · una vez por partida</p>
             </div>
           )}
           <span className={styles.flash} aria-hidden="true" />
@@ -154,6 +158,7 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
               <span>Qué hace</span>
               <small>{power ? 'Poder de comandante' : CARD_TYPE_LABELS[spotlight.card.type]}</small>
             </header>
+            {power && <p className={styles.powerRulesPanel}>{spotlight.card.rules}</p>}
 
             <div className={styles.castInscription}>
               <FactionBattleArt faction={spotlight.card.faction} kind="spell" reducedMotion={reducedMotion} />

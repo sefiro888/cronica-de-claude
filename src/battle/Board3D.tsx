@@ -2424,8 +2424,10 @@ function Scene(props: Board3DProps) {
             onPiece={props.onPiece}
             onInspect={props.onInspectPiece}
             onHover={props.onHoverPiece}
-            previewLines={props.attackPreview?.targetId === piece.instanceId ? props.attackPreview.target
-              : props.attackPreview?.attackerId === piece.instanceId ? props.attackPreview.attacker : props.pieceVerdicts?.get(piece.instanceId)}
+            // Solo el veredicto principal sobre la carta: el detalle (contragolpe,
+            // Perforar...) va en el parte de choque y aquí se montaban unos sobre otros.
+            previewLines={props.attackPreview?.targetId === piece.instanceId ? props.attackPreview.target?.slice(0, 1)
+              : props.attackPreview?.attackerId === piece.instanceId ? props.attackPreview.attacker?.slice(0, 1) : props.pieceVerdicts?.get(piece.instanceId)}
             reducedMotion={props.reducedMotion}
             impulse={impulses.get(piece.instanceId)}
             impact={props.activeEvent?.targetId === piece.instanceId ? props.activeEvent : undefined}
