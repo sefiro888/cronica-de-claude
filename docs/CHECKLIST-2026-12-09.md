@@ -252,7 +252,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 203. 🟢 V53 · Línea central viva — ya existía (FactionMidline y río de lava)
 204. ⚪ V54 · Zonas de amenaza — descartada: el mapa de peligro se quitó a petición del propietario
 205. ⚪ V55 · Control territorial — descartada por ahora: se parece al mapa de peligro que el propietario pidió quitar; consultar antes de hacerla
-206. 🔴 V56 · Niebla en los bordes
+206. 🟢 V56 · Niebla en los bordes — hecho: jirones de bruma que derivan alrededor del tablero (calidad media y alta)
 207. 🟢 V57 · Fauna ambiental — ya existía (criaturas lejanas que se espantan)
 208. 🟢 V58 · Partículas por escenario en reposo — ya existía (BattleSkies)
 209. ⚪ V59 · Reflejos en suelos húmedos o helados — aplazada: reflejos reales cuestan rendimiento; decidir tras medir en equipos modestos
