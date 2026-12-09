@@ -38,6 +38,8 @@ para que dé tiempo a leerlo todo.
 
 ## Supabase: proyecto del multijugador caído (9 de diciembre de 2026, Claude) — VIGENTE, aparcado
 
+> Decisión del propietario (9 de diciembre de 2026): «supabase olvídalo hasta que yo te diga». No proponerlo ni retomarlo hasta que lo pida.
+
 - `src/multiplayer/supabaseClient.ts` apunta a `cawihzwnibqxrplkhpbm.supabase.co`, cuyo dominio ya no resuelve: era un proyecto gratuito, se pausó y se borró. **El multijugador no puede conectar.**
 - Plan acordado, aplazado por decisión del propietario («dejalo más adelante»):
   1. El propietario crea o inicia sesión en su cuenta de Supabase y conecta el conector oficial de Supabase (MCP) en Claude.
