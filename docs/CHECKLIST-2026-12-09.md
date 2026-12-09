@@ -236,7 +236,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 191. 🟡 V41 · Escena de poder por facción — el pulso del comandante y la firma de facción ya existen al usar el poder; falta una escena propia por facción
 192. 🟢 V42 · Curación con hilos de luz — hecho: hilos de luz de quien cura a cada aliado sanado, además de la columna
 193. 🟢 V43 · Mejoras con aura — hecho: resplandor naranja con Ataque potenciado
-194. 🔴 V44 · Contadores 3D
+194. 🟢 V44 · Contadores 3D — hecho: pilas de fichas junto a la carta para el escudo (azul) y los huevos del Nido (hueso)
 195. ⚪ V45 · Hechizo fallido o contrarrestado — no hay contrahechizos en el motor; se retomará si llegan
 
 ### Nexo

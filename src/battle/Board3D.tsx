@@ -37,6 +37,7 @@ import { NexusMend } from './NexusMend'
 import { FinalSnapshot } from './FinalSnapshot'
 import { RoutePreview } from './RoutePreview'
 import { EdgeMist } from './EdgeMist'
+import { CounterStack } from './CounterStack'
 import { EventEffects } from './EventEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
@@ -1374,6 +1375,10 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
           Va fuera del grupo del arte y con `depthWrite={false}` para no
           tapar la ilustración ni pelearse con ella por la profundidad. */}
       {shielded > 0 && <CardWard strength={shielded} scale={CARD_SCALE} reducedMotion={reducedMotion} />}
+      {/* Contadores 3D (V44): escudo en fichas azules a un lado y huevos del
+          Nido en fichas de hueso al otro. */}
+      <CounterStack count={shielded} color="#5fb6ff" rim="#d8eeff" x={0.46} z={-0.02} />
+      {card.subtype === 'Nido' && <CounterStack count={piece.nestEggs ?? 2} color="#efe4c8" rim="#c9b48a" x={-0.46} z={-0.02} />}
       {/* Aturdida: chispas orbitando por encima de la ficha. */}
       {stunned && !reducedMotion && (
         <group ref={stunOrbit} position={[0, 0.78, 0]} scale={CARD_SCALE}>
