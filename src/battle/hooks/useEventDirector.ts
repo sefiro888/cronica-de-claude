@@ -283,6 +283,9 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
       else if (currentEvent.type === 'nexus-damage' && (currentEvent.amount ?? 0) >= HURT_QUOTE_DAMAGE && currentEvent.targetId?.endsWith('-nexus') && !currentEvent.id.includes(REPLAY_MARK)) {
         speak(currentEvent.targetId.replace('-nexus', '') as PlayerId, 'hurt')
       } else if (currentEvent.type === 'victory' && (currentEvent.actorId === 'player' || currentEvent.actorId === 'ai')) speak(currentEvent.actorId, 'win')
+      // Derrota con dignidad (V86): tras su propio tema de derrota, la música
+      // de la batalla se apaga despacio en vez de seguir sonando como si nada.
+      if (currentEvent.type === 'victory' && currentEvent.actorId !== me && !currentEvent.id.includes(REPLAY_MARK)) duckMusic(12)
       // Reacción en cadena (ver chainRef): se reinicia con cada jugada nueva.
       const run = chainRef.current
       if (currentEvent.type === 'attack' || currentEvent.cast || currentEvent.type === 'turn') {

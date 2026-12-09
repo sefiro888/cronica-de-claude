@@ -232,6 +232,16 @@ export function BattlePage() {
   const waitingSpell = nextSpell && !currentEvent?.cast ? store.castImpacts[nextSpell.id] : undefined
   const pendingCount = store.pendingAnimations.length
   const queueBusy = Boolean(currentEvent) || pendingCount > 0
+  // Un respiro antes del resumen (V87): el tablero final, con las cartas del
+  // ganador saltando y las del perdedor inclinadas, se ve dos segundos antes
+  // de que lo tape el diálogo. Con movimiento reducido el respiro es mínimo.
+  const finishKey = match?.winner && !queueBusy ? `${match.winner}-${match.turn}` : null
+  const [resultFor, setResultFor] = useState<string | null>(null)
+  useEffect(() => {
+    if (!finishKey) return undefined
+    const timer = window.setTimeout(() => setResultFor(finishKey), preferences.reducedMotion ? 400 : 2000)
+    return () => window.clearTimeout(timer)
+  }, [finishKey, preferences.reducedMotion])
 
   // ── Arrastrar una carta de la mano hasta su casilla ───────────────────────
   // La casilla bajo el cursor se guarda además en un ref porque la consultan
@@ -1862,7 +1872,7 @@ export function BattlePage() {
       {discardOwner && <DiscardDialog owner={match.players[discardOwner]} mine={discardOwner === ME} onClose={() => setDiscardOwner(null)} onInspect={(cardId) => inspectCard(cardId)} />}
       {inspected && <CardInspector card={inspected} statusEffects={inspectionStatuses(inspectedPiece)} combatStats={inspectedStats} cost={inspectedCost} costExplanation={inspectedCostExplanation} onClose={closeInspection} />}
 
-      {match.winner && !queueBusy && !isAdventureMatch && !(lesson && match.winner === ME) && (
+      {match.winner && !queueBusy && resultFor === finishKey && !isAdventureMatch && !(lesson && match.winner === ME) && (
         <MatchResultDialog
           match={match}
           me={ME}

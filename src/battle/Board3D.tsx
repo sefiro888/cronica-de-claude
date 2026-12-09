@@ -909,11 +909,12 @@ const markKindFor = (impact: AnimationEvent | undefined): number => {
     : kind === 'arrow' || kind === 'shot' || kind === 'bolt' || kind === 'barbs' ? 4 : 0
 }
 
-const BoardCard = memo(function BoardCard({ trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ outcome, trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
+  const outcomePhase = useMemo(() => [...piece.instanceId].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 7, [piece.instanceId])
   const group = useRef<Group>(null)
   const presentation = useRef<Group>(null)
   const arrivalGroup = useRef<Group>(null)
@@ -1175,6 +1176,18 @@ const BoardCard = memo(function BoardCard({ trophy = false, deploying = false, p
         if (progress >= 1) {
           impulseRun.current = null
           strikeNode.scale.setScalar(1)
+        }
+      } else if (outcome) {
+        // Tablero que se vacía (V87): al acabar la partida las supervivientes
+        // del ganador saltan, cada una a su ritmo, y las del perdedor se
+        // inclinan despacio hacia delante, como arrodilladas.
+        const t = clock.elapsedTime + outcomePhase
+        if (outcome === 'cheer') {
+          strikeNode.position.set(0, Math.abs(Math.sin(t * 4.2)) * 0.22, 0)
+          strikeNode.rotation.set(0, 0, Math.sin(t * 4.2) * 0.05)
+        } else {
+          strikeNode.rotation.x += (-0.38 - strikeNode.rotation.x) * 0.04
+          strikeNode.position.y += (-0.08 - strikeNode.position.y) * 0.04
         }
       } else if (strikeNode.position.lengthSq() > 0.00001 || strikeNode.scale.x !== 1) {
         strikeNode.position.set(0, 0, 0)
@@ -2286,6 +2299,7 @@ function Scene(props: Board3DProps) {
             targetable={targetSet.has(piece.instanceId)}
             ready={props.readyPieceIds.has(piece.instanceId)}
             trophy={(props.state.turn - (trophies.get(piece.instanceId) ?? -9)) < 2}
+            outcome={props.state.winner && !props.reducedMotion && !props.activeEvent ? (piece.owner === props.state.winner ? 'cheer' : 'kneel') : undefined}
             active={piece.owner === props.state.activePlayer}
             mine={piece.owner === props.localPlayerId}
             crowded={props.state.board.some((other) => other.instanceId !== piece.instanceId && Math.abs(other.position.x - piece.position.x) <= 2 && Math.abs(other.position.y - piece.position.y) <= 1)}

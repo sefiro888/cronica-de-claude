@@ -290,8 +290,8 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ### Final de partida
 235. 🟡 V85 · Pantalla de victoria con tu mejor jugada — la jugada más dañina y la repetición están en el resumen; no se reproduce sola
-236. 🔴 V86 · Derrota con dignidad
-237. 🔴 V87 · Tablero que se vacía
+236. 🟢 V86 · Derrota con dignidad — hecho: tema de derrota y rotura del Nexo ya existían; ahora la música de batalla se apaga despacio
+237. 🟢 V87 · Tablero que se vacía — hecho: saltan las supervivientes del ganador, se inclinan las del perdedor, y el resumen espera 2 s para verlo
 238. 🔴 V88 · Fotografía final automática
 239. 🟢 V89 · Gráfica de Vida animada — ya existía (gráfica de Vida en el resumen)
 240. 🟡 V90 · MVP en podio — el MVP sale con su retrato; falta el pedestal giratorio
