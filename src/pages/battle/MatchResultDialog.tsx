@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
+import { freshFinalPhoto } from '../../battle/finalPhotos'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, contributionScore, matchMvp, type MatchState, type PlayerId, type PlayerStats } from '../../game'
 import type { Achievement } from '../../store/achievements'
 import type { DailyChallenge } from '../../store/dailyChallenge'
@@ -96,9 +97,15 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   const won = props.match.winner === props.me
   const mvp = matchMvp(props.match)
   const mvpCard = mvp && CARD_BY_ID[mvp.cardId]
+  // La foto se toma en el tablero un instante antes de que se abra el resumen.
+  const [photo] = useState(() => freshFinalPhoto())
   return (
     <div className={styles.resultBackdrop}>
       <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'}>
+        {/* Foto del desenlace de fondo tras el retrato: no añade altura al
+            resumen, que a 1366 × 768 ya va justo. */}
+        {photo && <img className={styles.finalPhoto} src={photo.image} alt="El tablero en el desenlace" />}
+        {photo && <a className={styles.finalPhotoLink} href={photo.image} download={`cronicas-nexo-${won ? 'victoria' : 'derrota'}-${photo.takenAt}.jpg`}>📷 Descargar foto</a>}
         <ResultHero match={props.match} me={props.me} won={won} reducedMotion={props.reducedMotion} />
         <small>La crónica ha concluido</small>
         <h2>{won ? 'Victoria' : 'Derrota'}</h2>

@@ -34,6 +34,7 @@ import { CameraHotkeys } from './CameraHotkeys'
 import { TurnTint } from './TurnTint'
 import { KillStreak } from './KillStreak'
 import { NexusMend } from './NexusMend'
+import { FinalSnapshot } from './FinalSnapshot'
 import { EventEffects } from './EventEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
@@ -2375,6 +2376,7 @@ function Scene(props: Board3DProps) {
         /></Suspense>
       </group>
       <TurnTint mine={props.state.activePlayer === props.localPlayerId} />
+      <FinalSnapshot active={terminal} won={props.state.winner === props.localPlayerId} delayMs={props.reducedMotion ? 200 : 1100} />
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />
