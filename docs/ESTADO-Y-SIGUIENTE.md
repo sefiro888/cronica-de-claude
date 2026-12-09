@@ -2,6 +2,46 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 41: Corsarios según su dosier (9 de diciembre de 2026, Claude) — VIGENTE
+
+Las 22 cartas complementarias de Corsarios tenían habilidades adaptadas casi
+al azar (Niebla al entrar o Saqueo repartidos). Ahora usan el texto y los
+efectos de su dosier, mediante `src/game/dossierRules.json`, que tiene ya 42
+cartas: Hongos y Corsarios.
+
+- Motor (`engine.ts`):
+  - Elección nueva de tipo `ally` (razones `ally-attack`, `ally-heal`,
+    `ally-mist`).
+  - Las elecciones de movimiento respetan `adjacent`/`anchor` y
+    `excludePieceId`.
+  - `applyMistArrival` reúne el favor de Marek y el escudo del Astillero.
+  - `applyMistRaid` (Mil Tormentas) actúa al atacar piezas y al Nexo.
+  - Artillero: daño previo desde la Niebla. Cazador: roba al destruir.
+  - Navegante: elección opcional de Niebla en la casilla abandonada, una vez
+    por turno.
+  - Muelle: +1 de Vida permanente a la primera unidad que entra.
+  - Inicio de turno: Faro, Taberna, Cocinero y Observatorio.
+  - Hechizos: Abordaje (solo sobre una aliada en Niebla), Señal, Escape,
+    Emboscada (+1 de daño si el objetivo está en Niebla) y Última Travesía.
+  - Saqueo nuevo: `corsair-loot-ally-attack` y `corsair-loot-scry`, en la
+    lista `CORSAIR_LOOT`.
+- Fallo real de la IA corregido (`ai.ts`, `settleDecisions`): las elecciones
+  que abre un ataque o un movimiento bloqueaban el turno de la IA y la partida
+  se quedaba parada. Prueba nueva `ai-progress.test.ts`: una partida IA
+  contra IA por mazo inicial, comprobando que cada turno avanza.
+- Nota de reglas: la Niebla propia caduca al comenzar tu turno, antes de los
+  efectos de inicio. El Observatorio solo roba con Niebla rival o creada
+  durante ese mismo turno. Se ha respetado el texto.
+- Pruebas:
+  - `corsarios-dossier.test.ts`: 22 pruebas, una por carta.
+  - Vitest completo: 1164.
+  - Propiedades del motor con 200 partidas: sin fallos.
+  - Lint: limpio.
+  - e2e `corsarios-smoke`: verde.
+- Pendiente de la 41: Enanos, Centauros y Minotauros (20 cartas cada una) y
+  Orcos (8). Después, audio (antes de descargar nada se pide permiso con
+  nombre, licencia y tamaño).
+
 ## Avisos de combate y duelo más lento (9 de diciembre de 2026, Claude) — VIGENTE
 
 Petición del propietario: mejorar los avisos «Resistencia 5 → 4 −1» y
@@ -48,7 +88,7 @@ para que dé tiempo a leerlo todo.
 - Usos futuros posibles: guardado en la nube, clasificación de la Liga y ranking de cartas.
 - Aviso: el plan gratuito pausa los proyectos tras una semana sin uso.
 
-## Mejora 41 en curso: Hongos según su dosier (9 de diciembre de 2026, Claude) — VIGENTE
+## Mejora 41: Hongos según su dosier (9 de diciembre de 2026, Claude) — VIGENTE
 
 - Diagnóstico: las 110 cartas de Corsarios (22), Hongos, Enanos, Centauros, Minotauros (20 cada una) y Orcos (8) entraron el 1 de diciembre con habilidades repartidas por `tools/integrate-faction-complements.py` entre las que el motor ya sabía hacer. Casi ninguna coincidía con su dosier (`tools/datos/siete-facciones-borradores.json`, `docs/DISENO-CARTAS-*.md`).
 - Mecanismo: nuevo `src/game/dossierRules.json` (id → `rules` + `effects`) que `cards.ts` aplica encima de `factionComplements.json` al cargar. El generador no se toca. **Si se vuelve a ejecutar el script, las reglas del dosier siguen mandando.**

@@ -54,6 +54,8 @@ const setup = (card: CardDefinition, essence: number, board: readonly BoardPiece
     turn: 3,
     board: [...board],
     terrain: [],
+    // Niebla bajo las piezas propias: Abordaje entre Brumas exige una aliada en Niebla.
+    mist: board.filter((entry) => entry.owner === 'player').map((entry) => ({ position: entry.position, creator: 'player' as const })),
     players: {
       ...base.players,
       player: {

@@ -1,256 +1,484 @@
 {
- "_nota": "Mejora 41: reglas del dosier que sustituyen a las adaptaciones de factionComplements.json (generado por tools/integrate-faction-complements.py). Se aplican al cargar las cartas en cards.ts.",
- "cards": {
-  "hongos-explorador-de-las-geodas": {
-   "rules": "Al entrar, escruta 1.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+  "_nota": "Mejora 41: reglas del dosier que sustituyen a las adaptaciones de factionComplements.json (generado por tools/integrate-faction-complements.py). Se aplican al cargar las cartas en cards.ts.",
+  "cards": {
+    "hongos-explorador-de-las-geodas": {
+      "rules": "Al entrar, escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "scry",
+          "amount": 1
+        }
+      ]
     },
-    {
-     "kind": "scry",
-     "amount": 1
-    }
-   ]
-  },
-  "hongos-constructor-del-micelio": {
-   "rules": "Al entrar, una estructura aliada de su red recupera 2 de Resistencia.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-constructor-del-micelio": {
+      "rules": "Al entrar, una estructura aliada de su red recupera 2 de Resistencia.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-entry-repair",
+          "value": 2
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-entry-repair",
-     "value": 2
-    }
-   ]
-  },
-  "hongos-portador-de-luz-esporada": {
-   "rules": "Al entrar, otra unidad aliada de su red gana +1 Ataque hasta el final del turno.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-portador-de-luz-esporada": {
+      "rules": "Al entrar, otra unidad aliada de su red gana +1 Ataque hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-entry-attack",
+          "value": 1
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-entry-attack",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-anciano-de-las-geodas": {
-   "rules": "Al comienzo de tu turno, si comparte red con otra pieza, escruta 1.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-anciano-de-las-geodas": {
+      "rules": "Al comienzo de tu turno, si comparte red con otra pieza, escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-start-scry-connected",
+          "value": 1
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-start-scry-connected",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-defensor-de-las-laminas": {
-   "rules": "Guardián. Al entrar, gana escudo 1 si comparte red con otra pieza.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-defensor-de-las-laminas": {
+      "rules": "Guardián. Al entrar, gana escudo 1 si comparte red con otra pieza.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-self-entry-shield",
+          "value": 1
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-self-entry-shield",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-mensajero-de-la-red": {
-   "rules": "Al entrar, otra unidad aliada de su red gana +1 Movimiento hasta el final del turno.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-mensajero-de-la-red": {
+      "rules": "Al entrar, otra unidad aliada de su red gana +1 Movimiento hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-entry-move",
+          "value": 1
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-entry-move",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-espora-protectora": {
-   "rules": "Una unidad aliada gana escudo 2.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "target-shield",
-     "value": 2
-    }
-   ]
-  },
-  "hongos-canto-de-los-filamentos": {
-   "rules": "Una unidad aliada y hasta otra unidad aliada de su red ganan +1 Ataque hasta el final del turno.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-canto",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-resplandor-subterraneo": {
-   "rules": "Cura 3 a una unidad aliada; escruta 1.",
-   "effects": [
-    {
-     "kind": "heal-unit",
-     "amount": 3
+    "hongos-espora-protectora": {
+      "rules": "Una unidad aliada gana escudo 2.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-shield",
+          "value": 2
+        }
+      ]
     },
-    {
-     "kind": "scry",
-     "amount": 1
-    }
-   ]
-  },
-  "hongos-enlace-vivo": {
-   "rules": "Mueve una unidad aliada una casilla a un destino legal. Si queda conectada a otra pieza, gana +1/+1 permanente.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-link"
-    }
-   ]
-  },
-  "hongos-ecos-de-la-comunidad": {
-   "rules": "Roba 1 carta; roba otra si controlas una red de al menos tres piezas.",
-   "effects": [
-    {
-     "kind": "draw",
-     "amount": 1
+    "hongos-canto-de-los-filamentos": {
+      "rules": "Una unidad aliada y hasta otra unidad aliada de su red ganan +1 Ataque hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-canto",
+          "value": 1
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-draw-large-network",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-luz-entre-sombras": {
-   "rules": "Inflige 2 de daño a una pieza enemiga.",
-   "effects": [
-    {
-     "kind": "damage",
-     "amount": 2,
-     "target": "enemy-piece"
-    }
-   ]
-  },
-  "hongos-floracion-del-valle": {
-   "rules": "Cura 2 a todas tus unidades y repara 2 a tus estructuras.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "heal-all-own",
-     "value": 2
-    }
-   ]
-  },
-  "hongos-la-gran-conexion": {
-   "rules": "Elige una unidad aliada: ella y las demás unidades aliadas de su red ganan +2/+2 permanente.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-power-buff",
-     "value": 2
-    }
-   ]
-  },
-  "hongos-torre-de-las-raices": {
-   "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada de su red.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-resplandor-subterraneo": {
+      "rules": "Cura 3 a una unidad aliada; escruta 1.",
+      "effects": [
+        {
+          "kind": "heal-unit",
+          "amount": 3
+        },
+        {
+          "kind": "scry",
+          "amount": 1
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-start-heal-network",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-huerto-de-la-caverna": {
-   "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-enlace-vivo": {
+      "rules": "Mueve una unidad aliada una casilla a un destino legal. Si queda conectada a otra pieza, gana +1/+1 permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-link"
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "start-heal-nexus",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-puente-de-filamentos": {
-   "rules": "Cuenta como pieza de Hongos para conectar la red. Al entrar, escruta 1.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-ecos-de-la-comunidad": {
+      "rules": "Roba 1 carta; roba otra si controlas una red de al menos tres piezas.",
+      "effects": [
+        {
+          "kind": "draw",
+          "amount": 1
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-draw-large-network",
+          "value": 1
+        }
+      ]
     },
-    {
-     "kind": "scry",
-     "amount": 1
-    }
-   ]
-  },
-  "hongos-observatorio-de-geodas": {
-   "rules": "Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-luz-entre-sombras": {
+      "rules": "Inflige 2 de daño a una pieza enemiga.",
+      "effects": [
+        {
+          "kind": "damage",
+          "amount": 2,
+          "target": "enemy-piece"
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-start-draw-connected",
-     "value": 1
-    }
-   ]
-  },
-  "hongos-nido-de-luz": {
-   "rules": "La primera unidad aliada que entra en su red cada turno gana +1 Vida permanente.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-floracion-del-valle": {
+      "rules": "Cura 2 a todas tus unidades y repara 2 a tus estructuras.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "heal-all-own",
+          "value": 2
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-entry-health"
-    }
-   ]
-  },
-  "hongos-corazon-del-micelio": {
-   "rules": "Al comienzo de tu turno, otra unidad aliada de su red elegida gana +1/+1 permanente.",
-   "effects": [
-    {
-     "kind": "passive",
-     "id": "mycelium-node"
+    "hongos-la-gran-conexion": {
+      "rules": "Elige una unidad aliada: ella y las demás unidades aliadas de su red ganan +2/+2 permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-power-buff",
+          "value": 2
+        }
+      ]
     },
-    {
-     "kind": "passive",
-     "id": "mycelium-start-buff-choice",
-     "value": 1
+    "hongos-torre-de-las-raices": {
+      "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada de su red.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-start-heal-network",
+          "value": 1
+        }
+      ]
+    },
+    "hongos-huerto-de-la-caverna": {
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "start-heal-nexus",
+          "value": 1
+        }
+      ]
+    },
+    "hongos-puente-de-filamentos": {
+      "rules": "Cuenta como pieza de Hongos para conectar la red. Al entrar, escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "scry",
+          "amount": 1
+        }
+      ]
+    },
+    "hongos-observatorio-de-geodas": {
+      "rules": "Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-start-draw-connected",
+          "value": 1
+        }
+      ]
+    },
+    "hongos-nido-de-luz": {
+      "rules": "La primera unidad aliada que entra en su red cada turno gana +1 Vida permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-entry-health"
+        }
+      ]
+    },
+    "hongos-corazon-del-micelio": {
+      "rules": "Al comienzo de tu turno, otra unidad aliada de su red elegida gana +1/+1 permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "mycelium-node"
+        },
+        {
+          "kind": "passive",
+          "id": "mycelium-start-buff-choice",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-timonel-del-arrecife": {
+      "rules": "Al entrar, puedes mover otra unidad aliada adyacente a una casilla vacía adyacente a ella.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-entry-shift-ally"
+        }
+      ]
+    },
+    "corsarios-cartografo-de-mareas-viejas": {
+      "rules": "Al entrar, escruta 2. Si ocupa Niebla, roba 1 carta.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-entry-scry-mist-draw",
+          "value": 2
+        }
+      ]
+    },
+    "corsarios-contramaestre-del-puerto-oculto": {
+      "rules": "Saqueo: otra unidad aliada gana +1 Ataque hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-loot-ally-attack",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-artillero-de-la-bruma": {
+      "rules": "Al atacar desde Niebla, inflige 1 de daño al objetivo antes del daño de combate.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-mist-precombat-damage",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-buzo-del-naufragio": {
+      "rules": "Al entrar, si tienes una carta en tu descarte, escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-entry-scry-if-discard",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-cocinero-de-a-bordo": {
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a otra unidad aliada adyacente dañada.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-start-heal-adjacent",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-navegante-del-faro-roto": {
+      "rules": "Una vez por turno, después de moverse, puede crear Niebla en la casilla que acaba de abandonar.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-leave-mist"
+        }
+      ]
+    },
+    "corsarios-grumete-de-la-campana": {
+      "rules": "Al entrar, una unidad aliada adyacente gana +1 Ataque hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-entry-ally-attack",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-cazador-de-recompensas": {
+      "rules": "La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-kill-draw",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-corsario-de-las-mil-tormentas": {
+      "rules": "Impulso. Al atacar desde Niebla, inflige 2 de daño al Nexo enemigo.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-mist-nexus-damage",
+          "value": 2
+        }
+      ]
+    },
+    "corsarios-abordaje-entre-brumas": {
+      "rules": "Una unidad aliada en Niebla gana +2 Ataque hasta el final del turno y puede moverse una casilla.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-boarding",
+          "value": 2
+        }
+      ]
+    },
+    "corsarios-rumbo-desconocido": {
+      "rules": "Escruta 2 y roba 1 carta.",
+      "effects": [
+        {
+          "kind": "scry",
+          "amount": 2
+        },
+        {
+          "kind": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    "corsarios-emboscada-del-faro": {
+      "rules": "Inflige 3 de daño a una unidad enemiga. Si está en Niebla, inflige 4 en su lugar.",
+      "effects": [
+        {
+          "kind": "damage",
+          "amount": 3,
+          "target": "enemy-piece"
+        },
+        {
+          "kind": "passive",
+          "id": "corsair-ambush-mist",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-senal-de-la-campana": {
+      "rules": "Una unidad aliada gana +2 Ataque hasta el final del turno. Crea Niebla en su casilla.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-signal",
+          "value": 2
+        }
+      ]
+    },
+    "corsarios-escape-entre-arrecifes": {
+      "rules": "Mueve una unidad aliada hasta dos casillas a un destino legal y crea Niebla en su casilla final. No recupera su ataque.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-escape",
+          "value": 2
+        }
+      ]
+    },
+    "corsarios-la-ultima-travesia": {
+      "rules": "Inflige 2 de daño a cada unidad enemiga. Crea Niebla en las casillas de tus unidades supervivientes.",
+      "effects": [
+        {
+          "kind": "damage-all-enemies",
+          "amount": 2
+        },
+        {
+          "kind": "passive",
+          "id": "corsair-mist-under-own-units"
+        }
+      ]
+    },
+    "corsarios-faro-del-puerto-oculto": {
+      "rules": "Al comienzo de tu turno, crea Niebla en una casilla aliada ocupada elegida.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-start-mist-own"
+        }
+      ]
+    },
+    "corsarios-muelle-de-las-cadenas": {
+      "rules": "La primera unidad aliada que entra cada turno gana +1 Vida permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-first-entry-health",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-almacen-de-botin": {
+      "rules": "Saqueo: escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-loot-scry",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-taberna-del-sin-puerto": {
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a una unidad aliada dañada elegida.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-start-heal-choice",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-astillero-de-niebla": {
+      "rules": "La primera vez que una unidad aliada entra en Niebla cada turno, gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-mist-entry-shield",
+          "value": 1
+        }
+      ]
+    },
+    "corsarios-observatorio-de-las-rocas": {
+      "rules": "Al comienzo de tu turno, escruta 1. Si controlas una unidad en Niebla, roba 1 carta.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "corsair-start-scry-mist-draw",
+          "value": 1
+        }
+      ]
     }
-   ]
   }
- }
 }

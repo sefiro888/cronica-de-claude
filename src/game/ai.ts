@@ -129,7 +129,8 @@ const chooseEnemyTarget = (state: MatchState, card: CardDefinition, me: PlayerId
 };
 
 const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): SpellTarget | undefined => {
-  if (card.id === 'bajo-los-helechos' || card.id === 'la-ley-del-mas-grande') {
+  if (card.id === 'bajo-los-helechos' || card.id === 'la-ley-del-mas-grande'
+    || card.effects.some((effect) => effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape'].includes(effect.id))) {
     const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
       .sort((a, b) => (CARD_BY_ID[b.cardId]?.attack ?? 0) - (CARD_BY_ID[a.cardId]?.attack ?? 0))[0];
     return ally ? { kind: 'piece', pieceId: ally.instanceId } : undefined;
@@ -919,6 +920,23 @@ export const chooseNextAiAction = (
 };
 
 /** Runs a complete, bounded and deterministic AI turn, always yielding control when possible. */
+/**
+ * Resuelve las elecciones que dejan pendientes los ataques y movimientos
+ * (Saqueo del Contramaestre, Niebla del Navegante, retirada de Centauros…).
+ * Sin esto, una elección abierta bloqueaba el resto de acciones y el fin de
+ * turno, y la partida se quedaba parada.
+ */
+const settleDecisions = (state: MatchState, me: PlayerId): MatchState => {
+  let next = state;
+  for (let guard = 0; guard < 12 && next.phase !== 'finished' && next.pendingDecisions?.[0]?.owner === me; guard += 1) {
+    const choice = chooseBoardAction(next, me);
+    const chosen = choice ? applyAction(next, choice) : undefined;
+    if (!chosen?.ok) break;
+    next = chosen.state;
+  }
+  return next;
+};
+
 export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState => {
   if (state.activePlayer !== me || state.phase === 'finished') return state;
   let next = state;
@@ -970,9 +988,10 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
   for (const pieceId of pieceIds) {
     if (actions >= MAX_AI_ACTIONS || next.phase === 'finished') break;
     const before = next;
-    next = actWithPiece(next, pieceId, me);
+    next = settleDecisions(actWithPiece(next, pieceId, me), me);
     if (next !== before) actions += 1;
   }
+  next = settleDecisions(next, me);
   if (next.phase === 'finished') return next;
   const ended = applyAction(next, { type: 'end-turn', playerId: me });
   return ended.ok ? ended.state : next;

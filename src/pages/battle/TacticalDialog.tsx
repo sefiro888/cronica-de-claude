@@ -12,6 +12,13 @@ const reasonTitles: Readonly<Record<string, string>> = {
   'mycelium-move': 'Elige quién gana +1 de Movimiento este turno',
   'mycelium-repair': 'Elige qué estructura de tu red reparar',
   'mycelium-link': 'Elige a qué casilla se mueve',
+  'ally-attack': 'Elige quién gana Ataque este turno',
+  'ally-heal': 'Elige a qué unidad aliada curar',
+  'ally-mist': 'Elige qué casilla propia cubre la Niebla',
+  'ally-shift': 'Elige qué aliada adyacente se desplaza',
+  'corsair-boarding': 'Puedes mover una casilla a la unidad',
+  'corsair-escape': 'Elige el destino de la huida',
+  'corsair-leave-mist': 'Dejar Niebla en la casilla abandonada',
 };
 
 const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red', 'mycelium-power': 'Elige la red que florecerá', ally: 'Elige una unidad aliada' };
@@ -54,7 +61,7 @@ export function TacticalDialog({ match, onChoose }: { readonly match: MatchState
       {decision.remaining > 1 && <p className={styles.decisionRules}>{decision.kind === 'mist' ? `Puedes cubrir hasta ${decision.remaining} casillas.` : decision.kind === 'gate' ? `Puedes construir hasta ${decision.remaining} puertas.` : `Puedes seleccionar hasta ${decision.remaining} unidades distintas.`}</p>}
       {decision.kind === 'line' ? <label className={styles.decisionField}>Zona <select aria-label="Fila o columna" value={`${line?.axis}-${line?.index}`} onChange={(event) => setSelectedLine(event.target.value)}>
         {options.map((option) => <option key={`${option.axis}-${option.index}`} value={`${option.axis}-${option.index}`}>{option.axis === 'row' ? 'Fila' : 'Columna'} {(option.index ?? 0) + 1}</option>)}
-      </select></label> : decision.kind === 'gate' || decision.kind === 'mist' ? null : <label className={styles.decisionField}>{decision.reason === 'mycelium-repair' ? 'Estructura' : 'Unidad'} <select aria-label="Unidad de la elección" value={pieceId ?? ''} onChange={(event) => setSelectedPiece(event.target.value)}>
+      </select></label> : decision.kind === 'gate' || decision.kind === 'mist' ? null : <label className={styles.decisionField}>{decision.reason === 'mycelium-repair' ? 'Estructura' : decision.reason === 'ally-mist' ? 'Pieza' : 'Unidad'} <select aria-label="Unidad de la elección" value={pieceId ?? ''} onChange={(event) => setSelectedPiece(event.target.value)}>
         {pieceIds.map((id) => { const piece = match.board.find((unit) => unit.instanceId === id)!; return <option key={id} value={id}>{CARD_BY_ID[piece.cardId]?.name} · casilla {piece.position.x + 1}, {piece.position.y + 1}</option>; })}
       </select></label>}
       {(decision.kind === 'move' || decision.kind === 'gate' || decision.kind === 'mist') && <label className={styles.decisionField}>Destino <select aria-label={decision.kind === 'gate' ? 'Casilla de la puerta' : 'Destino de la unidad'} value={destination?.to ? `${destination.to.x},${destination.to.y}` : ''} onChange={(event) => setSelectedDestination(event.target.value)}>

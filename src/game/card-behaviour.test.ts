@@ -222,7 +222,9 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
     const SITUATIONAL = new Set(['estampida-del-rebano', 'la-caza-en-manada', 'puesta-de-primavera', 'banquete-tras-la-batalla', 'eclipse',
       'karma', 'cuenta-de-los-dias', 'plano-maestro', 'santiago-y-cierra-espana',
       // Mejora 41: necesitan una red de Hongos; su escenario está en hongos-dossier.test.ts.
-      'hongos-la-gran-conexion']);
+      'hongos-la-gran-conexion',
+      // Exige una aliada en Niebla: tiene su propia prueba en corsarios-dossier.test.ts.
+      'corsarios-abordaje-entre-brumas']);
     for (const card of CARDS.filter((candidate) => candidate.type === 'instant' && !SITUATIONAL.has(candidate.id))) {
       let acted = false;
       for (const board of BOARDS) {
