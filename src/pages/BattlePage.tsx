@@ -1351,7 +1351,9 @@ export function BattlePage() {
             threatFocus={queueBusy ? undefined : threatFocus}
             traitFx={traitFx}
             pendingEvents={store.pendingAnimations}
-            cursorCell={boardCursor.cell}
+            // Casilla que se prepara (V5): el marco que late del cursor de
+            // teclado aparece también bajo el ratón sobre un destino válido.
+            cursorCell={boardCursor.cell ?? (hoveredCell && validCells.some((cell) => cell.x === hoveredCell.x && cell.y === hoveredCell.y) ? hoveredCell : undefined)}
           />
           {/* Voz del cursor de teclado para lectores de pantalla: el tablero 3D
               es un lienzo WebGL, así que su contenido no existe como texto. */}
