@@ -281,7 +281,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ### Interfaz en batalla
 227. 🟢 V77 · Banner de turno con facción — ya existía (aviso de turno con el comandante)
 228. 🔴 V78 · Reserva de Esencia con cristales 3D
-229. 🔴 V79 · Coste pagado visible
+229. 🟢 V79 · Coste pagado visible — hecho: «−N» flotante junto a la reserva al gastar Esencia
 230. 🟢 V80 · Mano con cartas jugables destacadas — ya existía
 231. 🟢 V81 · Botón de fin de turno con latido — hecho
 232. 🟢 V82 · Aviso de letal — hecho

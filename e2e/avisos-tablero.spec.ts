@@ -93,3 +93,26 @@ test('dos bajas seguidas muestran «¡Doble baja!»', async ({ page }) => {
   expect(ok).toEqual([true, true])
   await expect(page.getByRole('status').filter({ hasText: '¡Doble baja!' })).toBeVisible({ timeout: 20000 })
 })
+
+test('jugar una carta muestra la Esencia gastada', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript(() => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, graphicsQuality: 'medium' }, version: 7 }))
+  })
+  const module = matchStoreUrl(page)
+  await page.goto('/battle?leccion=el-choque')
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
+  const url = await module
+  const played = await page.evaluate(async (module) => {
+    const { useMatchStore } = await import(/* @vite-ignore */ module) as { useMatchStore: typeof MatchStoreHook }
+    const state = useMatchStore.getState()
+    const card = state.match!.players.player.hand.find((entry) => entry.cardId === 'berserker-ignivoro')!
+    for (let x = 0; x < 8; x += 1) {
+      if (state.dispatch({ type: 'play-card', playerId: 'player', cardInstanceId: card.instanceId, position: { x, y: 7 } })) return true
+    }
+    return false
+  }, url)
+  expect(played).toBe(true)
+  await expect(page.getByLabel(/Esencia disponible/).getByText('−3', { exact: true })).toBeVisible({ timeout: 5000 })
+})
