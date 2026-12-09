@@ -33,6 +33,7 @@ import { RecentHits } from './RecentHits'
 import { CameraHotkeys } from './CameraHotkeys'
 import { TurnTint } from './TurnTint'
 import { KillStreak } from './KillStreak'
+import { NexusMend } from './NexusMend'
 import { EventEffects } from './EventEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
@@ -1611,6 +1612,7 @@ function Nexus({
       })}
       </group>
       </group>
+      <NexusMend health={health} reducedMotion={reducedMotion} />
       {decorReady && !collapse?.settled && <NexusCrown color={form?.tint ?? color} form={form} damage={damage} hitAt={hitAt} collapsing={Boolean(collapse)} reducedMotion={reducedMotion} />}
       {collapse && <NexusRupture key={collapse.id} durationMs={collapse.durationMs} tone={color}
         stoneColors={[stone.base, stone.shaft, stone.crown]} reducedMotion={reducedMotion || Boolean(collapse.settled)} />}

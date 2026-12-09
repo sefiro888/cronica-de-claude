@@ -244,7 +244,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 197. 🟢 V47 · Fisuras progresivas — ya existía (NexusFractures)
 198. 🟢 V48 · Escudo del Nexo visible — ya existía (cúpula de NexusCrown)
 199. 🟢 V49 · Explosión final — ya existía (NexusRupture)
-200. 🔴 V50 · Nexo que se cura
+200. 🟢 V50 · Nexo que se cura — hecho: motas verdes en espiral al subir la Vida del Nexo (se suma a la columna de luz del hechizo)
 
 ### Tablero y escenario
 201. 🔴 V51 · Losas que reaccionan al paso
