@@ -2,7 +2,26 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Las 100 ideas visuales, segunda tanda (9 de diciembre de 2026, Claude) — VIGENTE
+## Tercera tanda de ideas visuales y plan de asedio (9 de diciembre de 2026, Claude) — VIGENTE
+
+Hecho (commits en `main`):
+- V56 niebla en los bordes (`EdgeMist.tsx`, textura de bruma propia: `glowTexture` con mezcla normal no se ve; no se monta en calidad baja).
+- V44 contadores 3D (`CounterStack.tsx`): escudo en fichas azules y huevos del Nido en fichas de hueso, a los costados de la carta.
+- V29 línea de apuntado (`AimLine.tsx`): arco de luz del atacante al objetivo de `attackPreview`; parte queda tras el cartel de previsión.
+- V75 flechas fantasma del turno rival (estado derivado `rivalTrail` en la escena; `e2e/resumen-rival.spec.ts`).
+- V35 carta que vuela al descarte (`DiscardFlight`), V90 MVP en pedestal giratorio (ResultHero.module.css), V17 derrape y chispazo al ser empujada, V67 órbita de cámara en el golpe final (NexusFocus).
+- V28 marcada ya existente (escarcha, maldición y contagio sobre la carta).
+- Punto 25, plan de asedio en `ai.ts` (`SIEGE`, solo Enanos y Centauros):
+  - no despliega estructuras delante de unidades propias;
+  - descarta pasos que ni acercan ni dan presa;
+  - cruza el centro con al menos una escolta a 2 casillas, o desde el turno 16.
+  - Medido contra las 25 facciones (2 semillas, ambos asientos): Centauros pasa del 9 % al 17 %; Enanos se queda en el 2 % con todas las variantes (escolta 2, paciencia 22 y 24, priorizar tropa). **Decisión del propietario:** retocar el Ataque de las cartas de Enanos.
+  - Pruebas en `ai-personality.test.ts`. El script de medida quedó fuera del repositorio.
+
+Pruebas: vitest 1072 pasan, tsc y lint limpios; e2e de lo tocado pasan (resumen-rival, nexus-collapse, foto-final). Batería e2e completa: 223 pasan, 0 fallos (22 min). Publicado en `origin` y desplegado.
+Pendiente: V9, V41, V60, V72, V78, V85, V94, V96 a medias; ⚪ aplazadas con motivo (V18, V45, V55, V59, V62); punto 251 y Enanos a decisión del propietario.
+
+## Las 100 ideas visuales, segunda tanda (9 de diciembre de 2026, Claude) — HISTÓRICA (publicada)
 
 Hecho y publicado en `origin` (cronica-de-claude):
 - V36 venganza: las aliadas vecinas de la ficha caída giran la «embestida» hacia el asesino 1,1 s (`e2e/venganza.spec.ts`).
