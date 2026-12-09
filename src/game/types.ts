@@ -393,6 +393,12 @@ export interface BoardPiece {
   readonly dwarfMoveShieldUsedTurn?: number;
   /** Turno en que esta copia resolvió su habilidad de Saqueo. */
   readonly corsairLootUsedTurn?: number;
+  /** Cazador de recompensas: turno en que ya robó por destruir una unidad. */
+  readonly killDrawUsedTurn?: number;
+  /** Navegante del Faro Roto: turno en que ya dejó Niebla al moverse. */
+  readonly leaveMistUsedTurn?: number;
+  /** Muelle de las Cadenas y Astillero de Niebla: turno en que ya concedieron su favor. */
+  readonly firstEntryUsedTurn?: number;
   readonly sparkFace?: 'cara' | 'cruz';
   readonly instanceId: string;
   readonly cardId: string;
@@ -710,7 +716,7 @@ export interface BoardDecision {
   readonly id: string;
   readonly owner: PlayerId;
   readonly sourceCardId: string;
-  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist';
+  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist' | 'ally';
   readonly remaining: number;
   readonly chosenIds: readonly string[];
   readonly optional: boolean;
@@ -722,7 +728,9 @@ export interface BoardDecision {
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
-  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'colosos-migration' | 'colosos-stampede';
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'corsair-escape' | 'corsair-boarding' | 'colosos-migration' | 'colosos-stampede';
+  /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */
+  readonly excludePieceId?: string;
   readonly networkSourceId?: string;
 }
 

@@ -9,7 +9,7 @@ import type { PreferencesState } from '../../store/preferences'
 import { ARRIVAL_LANDING } from '../arrivalMotion'
 import { eventDuration, OBSTACLE_CONTACT } from '../eventTiming'
 import { protectionEffect } from '../resolvedEffects'
-import { clashExchange, duelIntroDuration, endsExchange, foldExchange, isFinisher, openExchange, pushRecentPlay, recentPlayFor, spotlightFor, type CombatExchange, type RecentPlay, type Spotlight } from '../presentation'
+import { clashExchange, duelIntroDuration, duelReadDuration, endsExchange, foldExchange, isFinisher, openExchange, pushRecentPlay, recentPlayFor, spotlightFor, type CombatExchange, type RecentPlay, type Spotlight } from '../presentation'
 
 /** Traduce un evento del motor a su señal sonora. `me` es el bando que controla este navegador. */
 export interface Reaction {
@@ -102,6 +102,7 @@ export interface EventDirector {
   dismissSpotlight: () => void
   /** Si el duelo está detenido enseñando las cartas antes del golpe. */
   duelHolding: boolean
+  duelReading: boolean
   /** Deja caer el golpe sin esperar a que acabe la presentación del duelo. */
   dismissDuel: () => void
   /** Quién golpea a quién en el intercambio que se está reproduciendo. */
@@ -150,7 +151,9 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   const presentedRef = useRef(new Set<string>())
   const [exchange, setExchange] = useState<CombatExchange>()
   const [impact, setImpact] = useState<{ readonly key: string; readonly strength: 'light' | 'heavy' }>()
-  const [duelHold, setDuelHold] = useState<{ readonly key: string; readonly durationMs: number }>()
+  const [duelHold, setDuelHold] = useState<{ readonly key: string; readonly durationMs: number; readonly stage: 'intro' | 'read' }>()
+  /** Intercambios cuyo parte ya se dejó leer: la pausa de lectura no se repite. */
+  const readRef = useRef(new Set<string>())
   const [recentPlays, setRecentPlays] = useState<readonly RecentPlay[]>([])
   /**
    * Ataques encadenados por el mismo bando en un turno. A partir del segundo
@@ -186,6 +189,18 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     if (currentEvent || pendingCount === 0 || spotlight || duelHold) return
     const state = useMatchStore.getState()
     const next = state.pendingAnimations[0]
+    // Tras el golpe, el parte se queda un momento antes de que la jugada
+    // siguiente lo cierre: daño, Vida restante, bajas y efectos se leen enteros.
+    const readMs = duelReadDuration(preferences.presentationPace, preferences.animationSpeed)
+    if (exchange?.phase === 'clash' && next && endsExchange(next) && readMs > 0 && !preferences.reducedMotion
+      && !readRef.current.has(exchange.key)) {
+      const key = exchange.key
+      const deferred = window.setTimeout(() => {
+        readRef.current.add(key)
+        setDuelHold({ key, durationMs: readMs, stage: 'read' })
+      }, 0)
+      return () => window.clearTimeout(deferred)
+    }
     // Antes de un ataque, las dos cartas se presentan frente a frente; el
     // golpe cae al terminar. Sin esta pausa la embestida duraba menos de lo
     // que se tarda en encontrar las dos fichas en el tablero.
@@ -200,7 +215,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
           presentedRef.current.add(next.id)
           setExchange(opened)
           // El golpe decisivo se queda un poco más en pantalla antes de caer.
-          setDuelHold({ key: next.id, durationMs: finisher ? introMs * 1.35 : introMs })
+          setDuelHold({ key: next.id, durationMs: finisher ? introMs * 1.35 : introMs, stage: 'intro' })
           // Silencio antes del remate (V92): la música calla mientras se presenta
           // (duckMusic ya respeta el silencio de la mezcla).
           if (finisher) duckMusic((introMs * 1.35) / 1000)
@@ -229,7 +244,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     }
     state.advanceEvent()
     return undefined
-  }, [currentEvent, pendingCount, spotlight, duelHold, me, preferences.presentationPace, preferences.animationSpeed, preferences.reducedMotion])
+  }, [currentEvent, pendingCount, spotlight, duelHold, exchange, me, preferences.presentationPace, preferences.animationSpeed, preferences.reducedMotion])
 
   useEffect(() => {
     if (!duelHold) return
@@ -413,9 +428,10 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   // fijo ensuciaba el tablero mientras el jugador piensa su turno.
   useEffect(() => {
     if (!exchange || currentEvent || pendingCount > 0) return
-    const timer = window.setTimeout(() => setExchange(undefined), 1800)
+    const read = preferences.reducedMotion ? 0 : duelReadDuration(preferences.presentationPace, preferences.animationSpeed)
+    const timer = window.setTimeout(() => setExchange(undefined), Math.max(1800, read + 900))
     return () => window.clearTimeout(timer)
-  }, [exchange, currentEvent, pendingCount])
+  }, [exchange, currentEvent, pendingCount, preferences.reducedMotion, preferences.presentationPace, preferences.animationSpeed])
 
   // Con la cola vacía, el efecto de la carta presentada ya se ha visto en el
   // tablero: ahora sí se cuenta qué ha hecho.
@@ -519,7 +535,9 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     setScryOrder,
     spotlight,
     dismissSpotlight,
-    duelHolding: Boolean(duelHold),
+    duelHolding: duelHold?.stage === 'intro',
+    /** Pausa de lectura tras el golpe: un clic la adelanta. */
+    duelReading: duelHold?.stage === 'read',
     dismissDuel,
     exchange,
     combo,

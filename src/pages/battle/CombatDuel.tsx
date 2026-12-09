@@ -22,6 +22,8 @@ interface CombatDuelProps {
   readonly nexusMaxHealth?: Readonly<Record<PlayerId, number>>
   /** El golpe aún no ha caído: se puede adelantar con un clic. */
   readonly holding: boolean
+  /** El golpe ya cayó y el parte se deja leer: un clic pasa a la jugada siguiente. */
+  readonly reading?: boolean
   readonly reducedMotion: boolean
   readonly onSkip: () => void
   /** Ataques seguidos del mismo bando en este turno, desde el segundo. */
@@ -124,6 +126,36 @@ function NexusMonolith({ artUrl, faction, name, health, maxHealth, damage }: {
   )
 }
 
+/**
+ * Marcador de Vida tras el golpe. Sustituye a una placa donde «Resistencia 5
+ * → 4» se partía en dos líneas y el −1 quedaba suelto: ahora la cifra vieja
+ * cae tachada, la nueva entra grande y el daño va en su propia insignia.
+ */
+function HealthTicker({ label, before, after, damage }: { label: string; before?: number; after?: number; damage: number }) {
+  const left = after === undefined ? undefined : Math.max(0, after)
+  return (
+    <span className={styles.ticker} data-testid="health-ticker" data-lethal={left === 0 || undefined}
+      aria-label={`${label}${before !== undefined ? ` ${before} a ${left}` : ''}, ${damage} de daño`}>
+      <span className={styles.tickerLabel}>{label}</span>
+      {before !== undefined && <span className={styles.tickerOld}>{before}</span>}
+      {left !== undefined && <><span className={styles.tickerArrow} aria-hidden="true">➜</span><strong className={styles.tickerNew}>{left}</strong></>}
+      <b className={styles.tickerHit}>−{damage}</b>
+    </span>
+  )
+}
+
+/** Sello de baja: entra de golpe, como un cuño sobre la carta caída. */
+function DeathSeal({ title, name }: { title: string; name: string }) {
+  return (
+    <span className={styles.deathSeal} data-testid="death-seal" role="status">
+      <span className={styles.deathSkull} aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5c-5 0-8.5 3.4-8.5 8 0 2.7 1.3 4.6 3 5.7V20a1.5 1.5 0 0 0 1.5 1.5h1.2v-2.2h1.5v2.2h2.6v-2.2h1.5v2.2H16a1.5 1.5 0 0 0 1.5-1.5v-3.8c1.7-1.1 3-3 3-5.7 0-4.6-3.5-8-8.5-8Zm-3.4 11a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm6.8 0a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Z" /></svg>
+      </span>
+      <span className={styles.deathWords}><strong>{title}</strong><small>{name}</small></span>
+    </span>
+  )
+}
+
 function Fighter({ side, role, me, commanderIds, nexusHealth, nexusMaxHealth, phase, holding, foeFaction, foeRarity, reducedMotion }: {
   side: CombatSide
   role: 'attacker' | 'defender'
@@ -223,15 +255,16 @@ function Fighter({ side, role, me, commanderIds, nexusHealth, nexusMaxHealth, ph
         )}
       </div>
       <div className={styles.outcome} aria-label={`Resultado de ${side.name}`}>
-        {hit && <BattlePlate key={side.damage} label={side.health
-          ? `${card?.type === 'structure' ? 'Resistencia' : 'Vida'} ${side.health.before} → ${side.nexus ? nexusHealth[side.owner] : side.health.after}`
-          : 'Daño recibido'} metric={`−${side.damage}`} keyword={side.health ? 'vida-combate' : 'impacto'} faction={faction} active compact />}
+        {hit && <HealthTicker key={side.damage} label={card?.type === 'structure' ? 'Resistencia' : side.nexus ? 'Nexo' : 'Vida'}
+          before={side.health?.before} after={side.health ? (side.nexus ? nexusHealth[side.owner] : side.health.after) : undefined}
+          damage={side.damage} />}
         {side.absorbed > 0 && <BattlePlate label={`${side.absorbed} absorbidos`} keyword="escudo" faction={faction} active compact />}
         {role === 'attacker' && side.countered && <BattlePlate label="¡Contraataque!" keyword="contraataque" faction={foeFaction} active compact />}
         {side.excess !== undefined && <BattlePlate label={`Perforar · ${side.excess} al Nexo`} keyword="perforar" faction={faction} active compact />}
         {side.destroyed && <span data-renacer={side.renacer !== undefined || undefined}>
-          <BattlePlate label={side.renacer !== undefined ? `Renacer · a la mano +${side.renacer}/+${side.renacer}` : side.nexus ? 'Nexo derribado' : 'Destruida'}
-            keyword={side.renacer !== undefined ? 'renacer' : 'baja'} faction={faction} active compact />
+          {side.renacer !== undefined
+            ? <BattlePlate label={`Renacer · a la mano +${side.renacer}/+${side.renacer}`} keyword="renacer" faction={faction} active compact />
+            : <DeathSeal title={side.nexus ? 'Nexo derribado' : card?.type === 'structure' ? 'Derribada' : 'Destruida'} name={side.name} />}
         </span>}
       </div>
       {traits.length > 0 && (
@@ -262,11 +295,12 @@ function Fighter({ side, role, me, commanderIds, nexusHealth, nexusMaxHealth, ph
  * golpeada se agrieta y, si cae, estalla en fragmentos. La rareza de quien
  * golpea cambia el color del tajo y la cantidad de chispas.
  */
-export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHealth, holding, onSkip, combo, reducedMotion }: CombatDuelProps) {
+export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHealth, holding, reading, onSkip, combo, reducedMotion }: CombatDuelProps) {
+  const waiting = holding || Boolean(reading)
   const { attacker, defender } = exchange
 
   useEffect(() => {
-    if (!holding) return
+    if (!waiting) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== ' ' && event.key !== 'Enter' && event.key !== 'Escape') return
       event.preventDefault()
@@ -275,7 +309,7 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [holding, onSkip])
+  }, [waiting, onSkip])
 
   const rarityOf = (side: CombatSide) => (side.cardId ? CARD_BY_ID[side.cardId]?.rarity : undefined) ?? 'common'
   const attackCard = attacker.cardId ? CARD_BY_ID[attacker.cardId] : undefined
@@ -295,7 +329,8 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
       data-finisher={exchange.finisher || undefined}
       data-counter={attacker.countered || undefined}
       style={{ '--shake': `${Math.min(18, 3 + totalDamage * 2 + (combo ?? 0) * 1.5)}px` } as CSSProperties}
-      onClick={holding ? onSkip : undefined}
+      data-reading={reading || undefined}
+      onClick={waiting ? onSkip : undefined}
       data-testid="combat-duel"
     >
       <p className={styles.srOnly} role="status" aria-live="polite">{summary}</p>
@@ -313,9 +348,11 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
       {/* Golpe decisivo: la viñeta enmarca el tablero; el CSS ralentiza el choque. */}
       {exchange.finisher && <span className={styles.finisherVignette} aria-hidden="true" />}
       {exchange.finisher && exchange.phase === 'clash' && totalDamage === 0 && <span className={styles.finisherTitle} aria-hidden="true">{defender.nexus ? '¡Golpe al corazón!' : '¡Golpe mortal!'}</span>}
+      {reading && <span className={styles.continueHint}>Clic para continuar</span>}
       {/* Parte de combate: quién golpea a quién, cuánto, cómo queda cada uno,
           qué efectos actúan y el relato, todo junto abajo al centro. */}
-      <CombatReport exchange={exchange} me={me} commanderIds={commanderIds} nexusHealth={nexusHealth} />
+      {/* El combo va prendido al borde del parte: suelto en el tablero tapaba el relato. */}
+      <CombatReport exchange={exchange} me={me} commanderIds={commanderIds} nexusHealth={nexusHealth}>
       {combo && combo >= 2 && (
         <span key={`combo${combo}`} className={styles.combo} data-level={Math.min(combo, 5)} role="status" aria-label={`Combo por ${combo}`}>
           <span className={styles.comboMedal} aria-hidden="true">
@@ -324,6 +361,7 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
           <span className={styles.comboLabel}>Combo</span><strong>×{combo}</strong>
         </span>
       )}
+      </CombatReport>
         <Fighter side={attacker} role="attacker" me={me} commanderIds={commanderIds} nexusHealth={nexusHealth} nexusMaxHealth={nexusMaxHealth} phase={exchange.phase} holding={holding} foeFaction={defendCard?.faction} foeRarity={rarityOf(defender)} reducedMotion={reducedMotion} />
         <Fighter side={defender} role="defender" me={me} commanderIds={commanderIds} nexusHealth={nexusHealth} nexusMaxHealth={nexusMaxHealth} phase={exchange.phase} holding={holding} foeFaction={attackCard?.faction} foeRarity={rarityOf(attacker)} reducedMotion={reducedMotion} />
     </div>

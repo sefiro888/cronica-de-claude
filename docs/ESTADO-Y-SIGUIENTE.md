@@ -2,6 +2,40 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Avisos de combate y duelo más lento (9 de diciembre de 2026, Claude) — VIGENTE
+
+Petición del propietario: mejorar los avisos «Resistencia 5 → 4 −1» y
+«Destruida» y que el choque carta contra carta sea más lento y espectacular
+para que dé tiempo a leerlo todo.
+
+- `CombatDuel.tsx`: el aviso de Vida es ahora `HealthTicker`
+  (`data-testid="health-ticker"`). Es una pastilla en una línea: la cifra
+  vieja queda tachada, la nueva entra grande y el daño va en una insignia
+  roja. La baja es `DeathSeal` (`data-testid="death-seal"`): un sello carmesí
+  con calavera que entra de golpe.
+- `BattlePlate`: lleva `data-keyword`. Los avisos grandes del tablero tienen
+  más tamaño y la cifra en su propia insignia, y «baja» se ve como sello
+  carmesí.
+- Ritmo:
+  - La presentación previa pasa de 900 a 1500 ms (Normal) y de 1450 a
+    2200 ms (Cinemático).
+  - El golpe se estira ×1,5 en Normal, que antes no se estiraba, y algo más
+    en Cinemático.
+  - Hay una pausa de lectura nueva tras el golpe (`duelReadDuration`: 1700 ms
+    en Normal, 2600 ms en Cinemático, 0 en Rápido). Un clic la adelanta
+    («Clic para continuar»).
+  - Con movimiento reducido no hay pausas.
+- El «Combo ×N» va prendido al borde superior del parte de combate, porque
+  suelto tapaba el relato.
+- Pruebas:
+  - Vitest completo: 1116.
+  - Lint: limpio.
+  - e2e de `duelos-y-poderes` y `battle-spectacle-shots`: verdes. Ajustados
+    `eventTiming.test.ts` y la comprobación de Vida del e2e de Fimbul/Duna.
+- `types.ts` incluye ya los tipos preparados para Corsarios (decisión
+  `ally`, `excludePieceId` y contadores por turno). Aún no se usan; Corsarios
+  sigue pendiente en la mejora 41.
+
 ## Supabase: proyecto del multijugador caído (9 de diciembre de 2026, Claude) — VIGENTE, aparcado
 
 - `src/multiplayer/supabaseClient.ts` apunta a `cawihzwnibqxrplkhpbm.supabase.co`, cuyo dominio ya no resuelve: era un proyecto gratuito, se pausó y se borró. **El multijugador no puede conectar.**

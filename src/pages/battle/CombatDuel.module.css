@@ -674,8 +674,8 @@
 .combo {
   --combo-flame: #e6b85f;
   position: absolute;
-  bottom: 4%;
-  left: 36%;
+  top: -24px;
+  right: 22px;
   z-index: 7;
   display: flex;
   align-items: center;
@@ -688,7 +688,6 @@
     linear-gradient(115deg, #362016, #101019);
   box-shadow: inset 0 0 0 2px #2b1718, inset 0 1px 0 #ffe7ab99, 0 0 19px color-mix(in srgb, var(--combo-flame) 47%, transparent), 0 6px 14px #000b;
   color: #ffefcc;
-  transform: translateX(-50%);
   pointer-events: none;
   animation: comboPop 480ms cubic-bezier(.2, 1.25, .4, 1) both;
 }
@@ -713,7 +712,7 @@
 .combo[data-level='3'] { --combo-flame: #ffd76a; }
 .combo[data-level='4'] { --combo-flame: #ffa84a; }
 .combo[data-level='5'] { --combo-flame: #ff724b; }
-@media (max-width: 760px) { .combo { bottom: 30%; left: 50%; } }
+@media (max-width: 760px) { .combo { top: -20px; right: 8px; min-height: 34px; } }
 
 @keyframes vignetteIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes finisherTitle {
@@ -730,9 +729,9 @@
   100% { transform: none; }
 }
 @keyframes comboPop {
-  0% { opacity: 0; transform: translateX(-50%) scale(.78); }
-  60% { opacity: 1; transform: translateX(-50%) scale(1.05); }
-  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  0% { opacity: 0; transform: scale(.78); }
+  60% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -810,3 +809,49 @@
 @keyframes relicShock { 24% { transform: translateX(-50%) scale(1.16); box-shadow: 0 0 19px var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .monolith[data-hit] .relicSeal { animation: none; } }
 
+
+/* ── Marcador de Vida y sello de baja ─────────────────────────────────────
+   El propietario pidió mejorar los avisos de «Resistencia 5 → 4 −1» y
+   «Destruida»: se partían en dos líneas y parecían una etiqueta más. */
+.ticker {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 4px 6px 4px 11px; border-radius: 999px;
+  border: 1px solid #ff8f7a; color: #fff3ea;
+  background: linear-gradient(100deg, #3b1016f2, #170a12f2 70%);
+  box-shadow: 0 0 0 2px #0008, 0 0 22px #ff5a4a55, inset 0 1px 0 #fff3;
+  animation: tickerIn 520ms cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.tickerLabel { font: 800 11px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #ffc6b8; }
+.tickerOld { position: relative; font: 800 20px/1 var(--display); color: #f3d2c8b3; font-variant-numeric: tabular-nums; }
+.tickerOld::after { content: ''; position: absolute; inset: 50% -3px auto; height: 2px; background: #ff6a55; transform-origin: left; animation: strike 380ms 260ms ease-out both; }
+.tickerArrow { font-size: 13px; color: #ff9d8a; }
+.tickerNew { font: 900 24px/1 var(--display); color: #fff; text-shadow: 0 0 12px #ff6b55, 0 2px 2px #000; font-variant-numeric: tabular-nums; animation: numberPop 560ms 420ms cubic-bezier(.2, 1.8, .4, 1) both; }
+.tickerHit { display: grid; place-items: center; min-width: 34px; height: 26px; padding-inline: 8px; border-radius: 999px; font: 900 18px/1 var(--display); color: #fff; background: radial-gradient(circle at 35% 30%, #ff7d62, #b3162a); box-shadow: 0 0 14px #ff4a3a99, inset 0 1px 0 #fff6; }
+.ticker[data-lethal] { border-color: #ff4d4d; box-shadow: 0 0 0 2px #0008, 0 0 30px #ff2a2a88; }
+.ticker[data-lethal] .tickerNew { color: #ff8b80; }
+@keyframes tickerIn { from { opacity: 0; transform: translateY(10px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes numberPop { from { opacity: 0; transform: scale(1.9); } to { opacity: 1; transform: none; } }
+
+.deathSeal {
+  position: relative; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; overflow: hidden;
+  padding: 5px 14px 5px 5px; border-radius: 10px;
+  border: 2px solid #ff6b5b; color: #fff;
+  background: repeating-linear-gradient(135deg, #0000 0 14px, #ffffff08 14px 16px), linear-gradient(100deg, #5a0d17, #200711 75%);
+  box-shadow: 0 0 0 2px #000a, 0 0 36px #ff2b2b77, inset 0 0 18px #ff3b3b44;
+  animation: sealSlam 620ms 350ms cubic-bezier(.2, 1.4, .35, 1) both;
+}
+.deathSeal::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, #0000 30%, #ffffff55 50%, #0000 70%); transform: translateX(-120%); animation: sealShine 900ms 900ms ease-out both; }
+.deathSkull { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a1018, #12040a); border: 1px solid #ff8d7c; box-shadow: 0 0 14px #ff4b3b; }
+.deathSkull svg { width: 19px; height: 19px; fill: #ffd8cf; }
+.deathWords { display: grid; gap: 2px; }
+.deathWords strong { font: 900 18px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: #ffe2da; text-shadow: 0 0 14px #ff4b3b, 0 2px 2px #000; }
+.deathWords small { font: 650 11px/1.1 system-ui, sans-serif; color: #f6cfc6; max-width: 15em; overflow: hidden; text-overflow: ellipsis; }
+@keyframes sealSlam { 0% { opacity: 0; transform: scale(2.2) rotate(-8deg); } 60% { opacity: 1; transform: scale(.94) rotate(-2deg); } 100% { transform: rotate(-2deg); } }
+@keyframes sealShine { to { transform: translateX(120%); } }
+@media (max-width: 760px) {
+  .ticker { gap: 5px; padding: 4px 6px 4px 9px; } .tickerNew { font-size: 22px; } .tickerOld { font-size: 16px; }
+  .deathWords strong { font-size: 17px; } .deathSkull { width: 30px; height: 30px; }
+}
+.duel[data-reading] { pointer-events: auto; cursor: pointer; }
+.continueHint { position: absolute; z-index: 6; top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 10px; border-radius: 999px; font: 700 12px/1 system-ui, sans-serif; color: #fde9c8; background: #0d0f1acc; border: 1px solid #d8b46a88; pointer-events: none; animation: outcomeRise 300ms ease-out both; }

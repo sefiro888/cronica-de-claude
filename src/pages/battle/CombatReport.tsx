@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
 import { combatTraits, duelStory, type CombatExchange, type CombatSide } from '../../battle/presentation'
 import { withBase } from '../../utils/assets'
@@ -30,7 +30,7 @@ interface Effect {
  * cartel arriba, otro en medio, el relato abajo y placas junto a las cartas)
  * y ni el jugador ni quien mira el turno rival sabían dónde leerla.
  */
-export function CombatReport({ exchange, me, commanderIds, nexusHealth }: CombatReportProps) {
+export function CombatReport({ exchange, me, commanderIds, nexusHealth, children }: CombatReportProps & { readonly children?: ReactNode }) {
   const { attacker, defender } = exchange
   const intro = exchange.phase === 'intro'
   const attackCard = attacker.cardId ? CARD_BY_ID[attacker.cardId] : undefined
@@ -139,6 +139,7 @@ export function CombatReport({ exchange, me, commanderIds, nexusHealth }: Combat
           <li key={`${exchange.phase}-${index}-${line.text}`} data-tone={line.tone} style={{ '--delay': `${index * 220}ms` } as CSSProperties}>{line.text}</li>
         ))}
       </ol>
+      {children}
     </section>
   )
 }

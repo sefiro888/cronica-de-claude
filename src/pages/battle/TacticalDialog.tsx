@@ -14,7 +14,7 @@ const reasonTitles: Readonly<Record<string, string>> = {
   'mycelium-link': 'Elige a qué casilla se mueve',
 };
 
-const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red', 'mycelium-power': 'Elige la red que florecerá' };
+const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red', 'mycelium-power': 'Elige la red que florecerá', ally: 'Elige una unidad aliada' };
 
 export function TacticalDialog({ match, onChoose }: { readonly match: MatchState; readonly onChoose: (action: GameAction) => void }) {
   const [selectedPiece, setSelectedPiece] = useState('');

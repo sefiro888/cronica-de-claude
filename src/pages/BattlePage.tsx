@@ -1453,6 +1453,7 @@ export function BattlePage() {
               reducedMotion={preferences.reducedMotion}
               nexusMaxHealth={nexusMaxHealth}
               holding={director.duelHolding}
+              reading={director.duelReading}
               onSkip={director.dismissDuel}
               combo={director.combo?.key === director.exchange.key ? director.combo.count : undefined}
             />

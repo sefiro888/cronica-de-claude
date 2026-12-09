@@ -114,7 +114,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     const defender = duel.locator('[data-role="defender"]')
     await expect(defender).toContainText('2 absorbidos', { timeout: 20000 })
     await expect(defender.getByTestId('battle-plate').filter({ hasText: 'Absorbe 2 de daño' })).toHaveAttribute('data-active', 'true')
-    await expect(defender).toContainText('Vida 5 → 3', { timeout: 20000 })
+    await expect(defender.getByTestId('health-ticker')).toHaveAttribute('aria-label', 'Vida 5 a 3, 2 de daño', { timeout: 20000 })
     await page.screenshot({ path: `tools/captures/duelos-y-poderes/duelo-${width}.png` })
   })
 }

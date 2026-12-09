@@ -26,10 +26,12 @@ export const PACE_LABELS: Readonly<Record<PresentationPace, { readonly name: str
  */
 const PACE_SCALE: Readonly<Record<PresentationPace, Partial<Record<AnimationEvent['type'], number>>>> = {
   cinematic: {
-    attack: 1.7, damage: 1.4, destroy: 1.65, 'nexus-damage': 1.9,
+    attack: 2.1, damage: 1.7, destroy: 2, 'nexus-damage': 2.2,
     spell: 1.6, summon: 2.4, move: 1, shield: 1.15, freeze: 1.2,
   },
-  normal: {},
+  // El propietario pidió un choque carta contra carta más lento (diciembre
+  // de 2026): también en Normal el golpe se estira para poder seguirlo.
+  normal: { attack: 1.5, damage: 1.3, destroy: 1.45, 'nexus-damage': 1.5 },
   fast: { attack: 0.75, damage: 0.75, destroy: 0.75, spell: 0.75, summon: 0.75, move: 0.8 },
 }
 
@@ -180,11 +182,23 @@ export const spotlightHeading = (spotlight: Pick<Spotlight, 'kind' | 'caster'>, 
  * cada uno haría la partida eterna. Lo justo para leer quién contra quién y
  * qué habilidades entran en juego.
  */
-const DUEL_INTRO_MS: Readonly<Record<PresentationPace, number>> = { cinematic: 1450, normal: 900, fast: 0 }
+const DUEL_INTRO_MS: Readonly<Record<PresentationPace, number>> = { cinematic: 2200, normal: 1500, fast: 0 }
 
 export const duelIntroDuration = (pace: PresentationPace | undefined, animationSpeed = 1): number => {
   const base = DUEL_INTRO_MS[pace ?? 'normal']
   return base === 0 ? 0 : Math.max(500, base / Math.max(1, animationSpeed))
+}
+
+/**
+ * Pausa de lectura tras el golpe: el parte de combate (daño, Vida que queda,
+ * bajas y efectos) se queda en pantalla antes de pasar a la jugada siguiente.
+ * Antes el siguiente ataque lo borraba sin dar tiempo a leerlo.
+ */
+const DUEL_READ_MS: Readonly<Record<PresentationPace, number>> = { cinematic: 2600, normal: 1700, fast: 0 }
+
+export const duelReadDuration = (pace: PresentationPace | undefined, animationSpeed = 1): number => {
+  const base = DUEL_READ_MS[pace ?? 'normal']
+  return base === 0 ? 0 : Math.max(600, base / Math.max(1, animationSpeed))
 }
 
 /** Habilidad que pesa en un intercambio. `active` = acaba de actuar en este golpe. */
