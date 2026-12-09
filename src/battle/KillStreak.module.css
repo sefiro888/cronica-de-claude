@@ -1,0 +1,25 @@
+/* Rótulo de racha de bajas: grande, breve, sin recoger clics. */
+.streak {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  z-index: 40;
+  transform: translateX(-50%);
+  color: #ffe2a0;
+  font: 800 40px/1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(255, 120, 40, 0.75), 0 3px 6px #000;
+  pointer-events: none;
+  animation: streakLife 1.7s ease-out forwards;
+}
+@keyframes streakLife {
+  0% { opacity: 0; transform: translateX(-50%) scale(1.8); }
+  14% { opacity: 1; transform: translateX(-50%) scale(0.95); }
+  22% { transform: translateX(-50%) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-14px); }
+}
+.streak[data-reduced-motion] { animation: streakFade 1.7s linear forwards; }
+@keyframes streakFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .streak { animation: streakFade 1.7s linear forwards; } }

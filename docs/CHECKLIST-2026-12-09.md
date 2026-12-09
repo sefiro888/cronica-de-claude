@@ -224,7 +224,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 181. 🟢 V31 · Último aliento — ya existía (temblor de grieta antes de romperse)
 182. 🟢 V32 · Alma que asciende — hecho
 183. 🟢 V33 · Restos en el suelo — ya existía (BattleScars)
-184. 🔴 V34 · Baja múltiple encadenada
+184. 🟢 V34 · Baja múltiple encadenada — hecho: «¡Doble baja!», «¡Triple baja!», «¡Masacre!» si caen seguidas en menos de 4 s
 185. 🟡 V35 · Cementerio visual — el contador da un salto al cambiar; falta la carta volando al descarte
 186. 🔴 V36 · Venganza
 187. 🟢 V37 · Remate con sello — hecho: calavera dorada durante la ronda
@@ -248,7 +248,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ### Tablero y escenario
 201. 🔴 V51 · Losas que reaccionan al paso
-202. 🔴 V52 · Iluminación de turno
+202. 🟢 V52 · Iluminación de turno — hecho: luz hemisférica suave, cálida en tu turno y fría en el rival
 203. 🟢 V53 · Línea central viva — ya existía (FactionMidline y río de lava)
 204. ⚪ V54 · Zonas de amenaza — descartada: el mapa de peligro se quitó a petición del propietario
 205. 🔴 V55 · Control territorial

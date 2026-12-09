@@ -31,6 +31,8 @@ import type { CastImpact } from './castImpact'
 import { FallenPieces } from './FallenPieces'
 import { RecentHits } from './RecentHits'
 import { CameraHotkeys } from './CameraHotkeys'
+import { TurnTint } from './TurnTint'
+import { KillStreak } from './KillStreak'
 import { EventEffects } from './EventEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
@@ -2356,6 +2358,7 @@ function Scene(props: Board3DProps) {
           reducedMotion={props.reducedMotion}
         /></Suspense>
       </group>
+      <TurnTint mine={props.state.activePlayer === props.localPlayerId} />
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />
@@ -2478,6 +2481,7 @@ export function Board3D(props: Board3DProps) {
         <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
       </Canvas>
       {!props.photoMode && !props.reduceFlashes && <ImpactFlash event={props.activeEvent} reducedMotion={props.reducedMotion} />}
+      {!props.photoMode && <KillStreak event={props.activeEvent} reducedMotion={props.reducedMotion} />}
       {props.showPerfTelemetry && <output id="battle-perf-telemetry" className={styles.perfTelemetry} aria-label="Rendimiento de batalla" />}
     </div>
   )

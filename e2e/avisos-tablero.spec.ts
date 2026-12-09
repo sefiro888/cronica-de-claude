@@ -71,3 +71,25 @@ test('la unidad que remata luce un trofeo', async ({ page }) => {
   expect(ok).toBe(true)
   await expect(page.locator('[title="Ha rematado a una unidad en esta ronda"]')).toHaveCount(1, { timeout: 20000 })
 })
+
+test('dos bajas seguidas muestran «¡Doble baja!»', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript(() => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, graphicsQuality: 'medium', presentationPace: 'fast' }, version: 7 }))
+  })
+  const module = matchStoreUrl(page)
+  await page.goto('/battle?leccion=el-choque')
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
+  const url = await module
+  const ok = await page.evaluate(async (module) => {
+    const { useMatchStore } = await import(/* @vite-ignore */ module) as { useMatchStore: typeof MatchStoreHook }
+    const { dispatch } = useMatchStore.getState()
+    return [
+      dispatch({ type: 'attack-piece', playerId: 'player', attackerId: 'leccion-heraldo', defenderId: 'leccion-rival-1' }),
+      dispatch({ type: 'attack-piece', playerId: 'player', attackerId: 'leccion-ariete', defenderId: 'leccion-rival-2' }),
+    ]
+  }, url)
+  expect(ok).toEqual([true, true])
+  await expect(page.getByRole('status').filter({ hasText: '¡Doble baja!' })).toBeVisible({ timeout: 20000 })
+})
