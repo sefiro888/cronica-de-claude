@@ -191,7 +191,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 154. 🔴 V4 · Estela de la mano al tablero
 155. 🟢 V5 · Casilla que se prepara — hecho: el marco que late del cursor de teclado sale también bajo el ratón en destinos válidos
 156. 🟢 V6 · Onda al aterrizar — hecho: las vecinas se mecen al aterrizar una rara, mítica o estructura
-157. 🔴 V7 · Estructuras que se construyen
+157. 🟢 V7 · Estructuras que se construyen — hecho: las estructuras emergen del suelo en cuatro capas
 158. 🟢 V8 · Fuente jugada visible — hecho: chispa de la mano a la reserva al jugar una fuente
 159. 🟡 V9 · Robo con vuelo — solo con hechizos de robo
 160. 🟢 V10 · Mano en abanico 3D — ya existía (abanico con giro y elevación al pasar el ratón)
@@ -203,7 +203,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 164. 🔴 V14 · Embestida con polvo
 165. 🔴 V15 · Ruta prevista dibujada
 166. 🟢 V16 · Inclinación al girar — hecho: se ladea hacia cada paso y se endereza al llegar
-167. 🔴 V17 · Retroceso al ser empujada
+167. 🟡 V17 · Retroceso al ser empujada — ya existe la ola que sigue la ruta del empuje; faltan derrape y chispas
 168. 🔴 V18 · Teletransporte con implosión
 
 ### Ataque y golpe
@@ -299,7 +299,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ### Ambiente y sonido ligado a lo visual
 241. 🟢 V91 · Sonido espacial — hecho: panorámica según la columna del suceso
 242. 🟢 V92 · Silencio dramático — hecho: la música cae casi a cero durante la presentación del golpe decisivo
-243. 🔴 V93 · Pasos por tipo de unidad
+243. 🟢 V93 · Pasos por tipo de unidad — hecho: retumbo grave para lo pesado, aleteo para voladoras, roce para el resto
 244. 🔴 V94 · Ambiente por escenario más rico
 245. 🟢 V95 · Latido cuando tu Nexo está bajo — ya existía (zumbido de tensión que late más rápido cuanto peor va)
 

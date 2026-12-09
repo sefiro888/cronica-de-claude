@@ -28,13 +28,16 @@ const APPEAR = 0.1
  * asentamiento y nadie notaba que llegaba una unidad; 2,6 cae desde fuera del
  * primer plano sin salirse del encuadre de la cámara a 37°.
  */
+/** Profundidad desde la que emerge una estructura al construirse. */
+const BUILD_DEPTH = 1.1
+
 const DROP: Readonly<Record<ArrivalStyle, number>> = { weight: 2.6, veil: 1.7, tide: 1.3, growth: 0 }
 
 /**
  * Pose de una pieza que llega al tablero. Las fuerzas caen con gravedad
  * (aceleran) y rebotan al tocar; las de crecimiento brotan desde la losa; las
- * de velo descienden girando. La estructura siempre cae a plomo: su zócalo
- * tiene que asentar a ras del suelo.
+ * de velo descienden girando. Las estructuras se construyen (V7): emergen
+ * del suelo por capas, cuatro empujones con una pausa breve entre ellos.
  */
 export function arrivalMotion(faction: FactionId, progress: number, structure: boolean) {
   const style = structure ? 'weight' : STYLES[faction]
@@ -42,6 +45,22 @@ export function arrivalMotion(faction: FactionId, progress: number, structure: b
   const after = Math.max(0, (progress - ARRIVAL_LANDING) / (1 - ARRIVAL_LANDING))
   // Rebote amortiguado: dos botes que se apagan antes del siguiente evento.
   const bounce = after > 0 ? Math.abs(Math.sin(after * Math.PI * 2)) * Math.pow(1 - after, 2.2) : 0
+  if (structure) {
+    // Cada capa sube con su propio arranque y frenada; entre capas apenas se
+    // detiene, como piedra que se asienta antes de la siguiente hilada.
+    const layers = fall * 4
+    const done = Math.floor(Math.min(3.999, layers))
+    const part = Math.min(1, layers - done)
+    const smooth = (done + part * part * (3 - 2 * part)) / 4
+    return {
+      visible: progress >= APPEAR,
+      height: fall < 1 ? -BUILD_DEPTH * (1 - smooth) : bounce * 0.04,
+      scale: 1,
+      turn: 0,
+      lean: 0,
+      labelOpacity: Math.max(0, Math.min(1, (progress - 0.6) / 0.25)),
+    }
+  }
   if (style === 'growth') {
     const ease = 1 - Math.pow(1 - fall, 3)
     return {

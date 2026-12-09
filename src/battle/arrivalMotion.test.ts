@@ -23,8 +23,11 @@ describe('entrada de una unidad', () => {
     expect(arrivalMotion('nature', 0.15, false).scale).toBeLessThan(0.6)
   })
 
-  it('una estructura cae a plomo aunque su facción brote', () => {
-    expect(arrivalMotion('nature', 0.12, true).height).toBeGreaterThan(2)
+  it('una estructura se construye desde el suelo por capas, sea cual sea su facción', () => {
+    expect(arrivalMotion('nature', 0.12, true).height).toBeLessThan(-0.9)
+    const heights = [0.2, 0.3, 0.4, 0.5].map((progress) => arrivalMotion('fury', progress, true).height)
+    for (let index = 1; index < heights.length; index += 1) expect(heights[index]!).toBeGreaterThan(heights[index - 1]!)
+    expect(arrivalMotion('fury', 0.58, true).height).toBeCloseTo(0, 2)
   })
 
   it('no se ve antes de abrirse el sello', () => {

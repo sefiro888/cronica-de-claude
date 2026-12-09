@@ -22,14 +22,19 @@ export interface Reaction {
 /** Daños que salen de una muerte o una explosión y pueden encadenar más muertes. */
 const CHAIN_EFFECT = /petardazo|mine|splash|explos|deathburst/
 
-const cueForEvent = (event: AnimationEvent, me: PlayerId): SoundCue | undefined => {
+const cueForEvent = (event: AnimationEvent, me: PlayerId, board?: readonly { readonly instanceId: string; readonly cardId: string }[]): SoundCue | undefined => {
   switch (event.type) {
     case 'draw': return 'draw'
     case 'resource': return 'resource'
     case 'mana-flow': return undefined
     case 'summon': return 'summon'
     case 'spell': return 'spell'
-    case 'move': return 'move'
+    case 'move': {
+      const cardId = event.cardId ?? board?.find((piece) => piece.instanceId === event.actorId)?.cardId
+      const card = cardId ? CARD_BY_ID[cardId] : undefined
+      if (card?.keywords.includes('flying')) return 'move-flyer'
+      return card && ((card.health ?? 0) >= 6 || (card.attack ?? 0) >= 6) ? 'move-heavy' : 'move'
+    }
     case 'attack': {
       // Cada tipo de criatura suena a su manera (acero, zarpa, pólvora...).
       const card = event.cardId ? CARD_BY_ID[event.cardId] : undefined
@@ -243,7 +248,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   useEffect(() => {
     if (!currentEvent) return
     const state = useMatchStore.getState()
-    const cue = cueForEvent(currentEvent, me)
+    const cue = cueForEvent(currentEvent, me, state.match?.board)
     if (cue && !preferences.muted) {
       const cardFaction = currentEvent.cardId ? CARD_BY_ID[currentEvent.cardId]?.faction : undefined
       const faction = currentEvent.faction ?? cardFaction

@@ -7,6 +7,8 @@ export type SoundCue =
   | 'summon'
   | 'spell'
   | 'move'
+  | 'move-heavy'
+  | 'move-flyer'
   | 'attack'
   | 'impact'
   | 'thunder'
@@ -106,6 +108,20 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'noise', freq: 3600, toFreq: 850, at: 0, duration: 0.12, gain: 0.38, q: 1.1 },
         { wave: 'noise', freq: 430, toFreq: 98, at: 0.04, duration: 0.57, gain: 0.62, q: 0.65 },
         { wave: 'sine', freq: 92, toFreq: 36, at: 0.02, duration: 0.42, gain: 0.55 },
+      ]
+    // Pasos por tipo de unidad (V93): lo pesado retumba en grave, lo que
+    // vuela bate el aire; el resto conserva el roce de siempre.
+    case 'move-heavy':
+      return [
+        { wave: 'sine', freq: 70, toFreq: 46, at: 0, duration: 0.22, gain: 0.5 },
+        { wave: 'noise', freq: 380, toFreq: 160, at: 0, duration: 0.2, gain: 0.3, q: 0.8 },
+        { wave: 'sine', freq: 64, toFreq: 42, at: 0.2, duration: 0.2, gain: 0.36 },
+      ]
+    case 'move-flyer':
+      return [
+        { wave: 'noise', freq: 900, toFreq: 1700, at: 0, duration: 0.12, gain: 0.22, q: 1.4 },
+        { wave: 'noise', freq: 950, toFreq: 1800, at: 0.13, duration: 0.12, gain: 0.18, q: 1.4 },
+        { wave: 'noise', freq: 1000, toFreq: 1900, at: 0.26, duration: 0.11, gain: 0.13, q: 1.4 },
       ]
     case 'move':
       return [
