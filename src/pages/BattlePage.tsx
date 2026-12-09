@@ -1357,7 +1357,7 @@ export function BattlePage() {
           {!photoMode && !queueBusy && !inspected && breakableObstacles.some((cell) => cell.x === focusedCell?.x && cell.y === focusedCell.y) &&
             <div className={styles.breachHint} role="status"><strong>Romper obstáculo</strong><span>Gasta el ataque · Abre el paso de un golpe</span></div>}
           {!photoMode && !queueBusy && !inspected && <MovementHazardWarning hazards={movementHazards} focused={hoveredCell ?? boardCursor.cell} />}
-          {attackPreview && selectedPiece && !photoMode && !director.exchange && (
+          {attackPreview && selectedPiece && !photoMode && !(director.exchange && queueBusy) && (
             <ClashForecast attacker={selectedPiece}
               defender={match.board.find((piece) => piece.instanceId === attackPreview.targetId)}
               piecePreview={'piecePreview' in attackPreview ? attackPreview.piecePreview : undefined}
@@ -1444,7 +1444,7 @@ export function BattlePage() {
               <strong>×{director.chain.count}</strong>
             </div>
           )}
-          {director.exchange && !photoMode && (
+          {director.exchange && !photoMode && !(attackPreview && selectedPiece && !queueBusy) && (
             <CombatDuel
               exchange={director.exchange}
               me={ME}
@@ -1642,7 +1642,7 @@ export function BattlePage() {
             </button>
           </div>
         </aside>
-        {!photoMode && <BattleDeckDock
+        {!photoMode && !director.exchange && <BattleDeckDock
           count={player.deck.length}
           faction={commander?.faction ?? 'fury'}
           scenario={scenario}

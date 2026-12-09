@@ -781,7 +781,6 @@
 @keyframes recoilRelease { 0%,100% { transform: none; } 22% { transform: translateX(-7px) rotate(-2deg); } 42% { transform: translateX(-13px) rotate(-4deg); } 72% { transform: translateX(2px); } }
 @keyframes outcomeRise { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (max-width: 760px) { .crossing { inset-inline: 24%; } .outcome { gap: 2px; } }
-.duelAbility { position: absolute; top: 23%; left: 50%; z-index: 2; transform: translateX(-50%); padding: 4px 14px; border: 1px solid #6b9fb8; background: #101e29; color: #e1f6ff; border-radius: 4px; font: 700 13px var(--display); letter-spacing: .13em; text-transform: uppercase; }
 .fighter:has(.outcome [data-renacer]) .cardWrap > article { animation: emberReturn 430ms ease-in forwards; }
 @keyframes emberReturn { to { opacity: .42; filter: sepia(.72) saturate(1.4); transform: translateY(5px) scale(.93); } }
 
@@ -811,15 +810,3 @@
 @keyframes relicShock { 24% { transform: translateX(-50%) scale(1.16); box-shadow: 0 0 19px var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .monolith[data-hit] .relicSeal { animation: none; } }
 
-/* Relato del choque: frases cortas abajo al centro, una tras otra. */
-.story { position: absolute; left: 50%; bottom: 14px; z-index: 6; display: grid; justify-items: center; gap: 5px; width: min(560px, 92%);
-  margin: 0; padding: 0; list-style: none; transform: translateX(-50%); pointer-events: none; }
-.story li { padding: 6px 16px; border: 1px solid #d7ad5a66; border-radius: 999px; background: #0d0a12e6; box-shadow: 0 6px 18px #0009;
-  color: #f6ead0; font: 700 16px Georgia, serif; text-align: center; opacity: 0; animation: storyIn .35s ease-out var(--delay, 0ms) forwards; }
-.story li[data-tone='fall'] { border-color: #ff6b5b; color: #ffc2b8; font-size: 18px; text-shadow: 0 0 10px #ff4b3b88; }
-.story li[data-tone='counter'] { border-color: #ff9a3d88; color: #ffd6a8; }
-.story li[data-tone='pierce'] { border-color: #f4c66b; color: #ffe7a6; }
-.story li[data-tone='shield'] { border-color: #7fc8ff; color: #cfe9ff; }
-@keyframes storyIn { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
-.duel[data-static] .story li { animation: none; opacity: 1; }
-@media (max-width: 760px) { .story li { font-size: 13px; padding: 4px 10px; } .story li[data-tone='fall'] { font-size: 14px; } }
