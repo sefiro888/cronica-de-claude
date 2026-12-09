@@ -210,10 +210,10 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 169. 🟢 V19 · Carrera de carga — ya existía (embestida)
 170. 🟢 V20 · Proyectiles con forma — ya existía (AttackStyles)
 171. 🔴 V21 · Choque de dos cartas
-172. 🔴 V22 · Golpe crítico
-173. 🔴 V23 · Cifras con física
-174. 🔴 V24 · Sacudida proporcional al daño
-175. 🔴 V25 · Grietas en la losa
+172. 🟢 V22 · Golpe crítico — ya existía (destello al matar + cámara lenta)
+173. 🟢 V23 · Cifras con física — hecho: arco lateral, rebote y caída
+174. 🟢 V24 · Sacudida proporcional al daño — ya existía
+175. 🟢 V25 · Grietas en la losa — ya existía (cráteres con 4+ de daño)
 176. 🔴 V26 · Contraataque visible
 177. 🔴 V27 · Esquiva o bloqueo
 178. 🟡 V28 · Veneno, fuego y hielo con estado visual — iconos de estado en la etiqueta; faltan efectos sobre la carta
@@ -221,9 +221,9 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 180. 🔴 V30 · Ataque al Nexo épico
 
 ### Muerte y bajas
-181. 🔴 V31 · Último aliento
-182. 🔴 V32 · Alma que asciende
-183. 🔴 V33 · Restos en el suelo
+181. 🟢 V31 · Último aliento — ya existía (temblor de grieta antes de romperse)
+182. 🟢 V32 · Alma que asciende — hecho
+183. 🟢 V33 · Restos en el suelo — ya existía (BattleScars)
 184. 🔴 V34 · Baja múltiple encadenada
 185. 🔴 V35 · Cementerio visual
 186. 🔴 V36 · Venganza
@@ -253,7 +253,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 204. ⚪ V54 · Zonas de amenaza — descartada: el mapa de peligro se quitó a petición del propietario
 205. 🔴 V55 · Control territorial
 206. 🔴 V56 · Niebla en los bordes
-207. 🔴 V57 · Fauna ambiental
+207. 🟢 V57 · Fauna ambiental — ya existía (criaturas lejanas que se espantan)
 208. 🟢 V58 · Partículas por escenario en reposo — ya existía (BattleSkies)
 209. 🔴 V59 · Reflejos en suelos húmedos o helados
 210. 🔴 V60 · Decoración destructible

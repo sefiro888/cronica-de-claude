@@ -19,12 +19,15 @@
      grande destaque de verdad sobre uno pequeño. */
   animation: floatUp 1200ms cubic-bezier(.2, .9, .2, 1) forwards;
 }
+/* Cifras con física (V23): saltan, describen un arco hacia un lado
+   (--num-drift), rebotan y caen con gravedad mientras se apagan. */
 @keyframes floatUp {
-  0% { transform: translateY(6px) scale(.6); opacity: 0; }
-  16% { transform: translateY(0) scale(1.12); opacity: 1; }
-  26% { transform: translateY(-2px) scale(1); }
-  70% { opacity: 1; transform: translateY(-20px) scale(1); }
-  100% { transform: translateY(-44px) scale(1); opacity: 0; }
+  0% { transform: translate(0, 6px) scale(.6) rotate(0); opacity: 0; }
+  14% { transform: translate(calc(var(--num-drift, 0px) * .25), -26px) scale(1.14) rotate(calc(var(--num-drift, 0px) * .2deg)); opacity: 1; }
+  30% { transform: translate(calc(var(--num-drift, 0px) * .55), -34px) scale(1) rotate(calc(var(--num-drift, 0px) * .3deg)); }
+  52% { transform: translate(calc(var(--num-drift, 0px) * .8), -12px) scale(1) rotate(calc(var(--num-drift, 0px) * .4deg)); }
+  62% { transform: translate(calc(var(--num-drift, 0px) * .88), -20px) scale(1); opacity: 1; }
+  100% { transform: translate(var(--num-drift, 0px), 30px) scale(.92) rotate(calc(var(--num-drift, 0px) * .6deg)); opacity: 0; }
 }
 @keyframes fadeOnly {
   0%, 70% { opacity: 1; }

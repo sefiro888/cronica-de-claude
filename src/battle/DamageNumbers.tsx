@@ -62,6 +62,12 @@ let nextId = 0
  *    cuando React volvía a renderizar por otro motivo. Ahora la subida y el
  *    desvanecido los hace el CSS, que va por su cuenta y no cuesta renders.
  */
+/**
+ * Hacia qué lado salta la cifra (V23): estable por id, entre −26 y +26 px,
+ * para que dos golpes seguidos no se tapen y caigan como algo con peso.
+ */
+const numberDrift = (id: string): number => ([...id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 100003, 7) % 53) - 26
+
 export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion = false }: { event?: AnimationEvent; reducedMotion?: boolean }) {
   const { entries: numbers, append } = useTransientEntries<FloatingNumber>(FLOAT_MS)
 
@@ -99,7 +105,7 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
     <group>
       {numbers.map((num) => (
         <Html key={num.id} center position={[num.x, SPAWN_HEIGHT, num.z]} distanceFactor={8} zIndexRange={[16, 0]}>
-          <div className={styles.number} data-color={num.color} data-kind={num.kind} data-critical={num.critical || undefined} data-reduced-motion={reducedMotion || undefined} style={{ '--num-scale': num.scale } as CSSProperties}>
+          <div className={styles.number} data-color={num.color} data-kind={num.kind} data-critical={num.critical || undefined} data-reduced-motion={reducedMotion || undefined} style={{ '--num-scale': num.scale, '--num-drift': `${numberDrift(num.id)}px` } as CSSProperties}>
             {num.critical && <span className={styles.critLabel}>¡Crítico!</span>}
             {num.caption && <span className={styles.effectCaption}>{num.caption}</span>}
             {KIND_ICON[num.kind] && <span className={styles.kindIcon}>{KIND_ICON[num.kind]}</span>}

@@ -88,6 +88,7 @@ const FallenCard = memo(function FallenCard({ fallen, reducedMotion }: { fallen:
   const group = useRef<Group>(null)
   const facing = useRef<Group>(null)
   const flash = useRef<Mesh>(null)
+  const soul = useRef<Mesh>(null)
   const artwork = useRef<(MeshStandardMaterial | null)[]>([])
   const card = CARD_BY_ID[fallen.cardId]
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
@@ -128,6 +129,16 @@ const FallenCard = memo(function FallenCard({ fallen, reducedMotion }: { fallen:
       material.opacity = Math.max(0, 0.8 - progress * 2.6)
       flash.current.scale.setScalar(1 + progress * 2.4)
     }
+    if (soul.current) {
+      // Alma que asciende (V32): una silueta de luz sale de la carta rota y
+      // sube mientras se apaga. Mismo material que el fogonazo: sin shader nuevo.
+      const rising = fallen.fallingSince === undefined ? 0 : Math.max(0, Math.min(1, (progress - 0.12) / 0.88))
+      soul.current.visible = rising > 0 && rising < 1
+      soul.current.position.y = 0.4 + CARD_STAND_RISE + rising * 1.5
+      soul.current.scale.set(0.55 + rising * 0.25, 0.9 + rising * 0.5, 1)
+      const material = soul.current.material as MeshBasicMaterial
+      material.opacity = Math.sin(rising * Math.PI) * 0.75
+    }
     if (facing.current?.parent) {
       const local = facing.current.parent.worldToLocal(camera.position.clone())
       facing.current.rotation.y = Math.atan2(local.x, local.z)
@@ -155,6 +166,12 @@ const FallenCard = memo(function FallenCard({ fallen, reducedMotion }: { fallen:
             durationMs={fallen.durationMs ?? FALL_MS} ember={FACTION_BY_ID[card.faction]?.accentColor ?? '#ff8a3d'} rise={ethereal} />
         )}
       </group>
+      {shattering && card && (
+        <mesh ref={soul} visible={false} position={[0, 0.4 + CARD_STAND_RISE, 0]} raycast={() => null}>
+          <planeGeometry args={[0.7, 1]} />
+          <meshBasicMaterial map={glowTexture(fallen.mine ? 'ember' : 'arcane')} color={FACTION_BY_ID[card.faction]?.accentColor ?? '#ffffff'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+        </mesh>
+      )}
       </group>
       {!reducedMotion && (
         <mesh ref={flash} position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}>
