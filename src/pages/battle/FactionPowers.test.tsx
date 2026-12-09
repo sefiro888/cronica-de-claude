@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { createMatch, STARTER_DECKS } from '../../game';
 import { FactionPowers } from './FactionPowers';
@@ -13,6 +13,11 @@ describe('información de Trofeos', () => {
     expect(within(region).getAllByText('Trofeos')).toHaveLength(2);
     expect(within(region).getByText('0')).toBeInTheDocument();
     expect(within(region).getByText('5')).toBeInTheDocument();
-    expect(screen.getAllByTitle(/Trofeos reales disponibles/)).toHaveLength(2);
+    fireEvent.click(within(region).getByRole('button', { name: /^Trofeos \(Rival\)/ }));
+    const detail = screen.getByTestId('faction-power-detail');
+    expect(detail).toHaveTextContent('Trofeos reales disponibles');
+    expect(detail).toHaveTextContent('Trofeos virtuales que solo cuentan para esos umbrales');
+    expect(detail).toHaveTextContent('Umbral de 3 alcanzado.');
+    expect(detail).toHaveTextContent('Siguiente umbral: 6.');
   });
 });

@@ -1,0 +1,153 @@
+import type { FactionId, MatchState, PlayerId } from '../../game'
+import { tidePhase } from '../../game/marea'
+import { runoAttackBonus } from '../../game/kalevala'
+import { hordeThresholdCount } from '../../game/horda'
+
+/**
+ * Lectura de un poder de facción: el contador breve de la barra y, al
+ * pulsarlo, qué es, qué está haciendo ahora y qué falta para el siguiente
+ * paso. `stage` cambia solo en los momentos que merecen un aviso grande
+ * (umbral cruzado, Mandato que cambia de manos…), y `alert` es ese aviso.
+ */
+export interface PowerReadout {
+  readonly key: string
+  readonly faction: FactionId | 'horda'
+  readonly label: string
+  readonly value: string
+  readonly side?: string
+  readonly owner?: PlayerId
+  readonly what: string
+  readonly now: string
+  readonly next?: string
+  readonly tone: 'good' | 'warn' | 'neutral'
+  readonly stage?: string
+  readonly alert?: string
+}
+
+const TROPHY_STEPS = [3, 6, 10] as const
+
+export function factionReadouts(match: MatchState, me: PlayerId, ownFaction?: FactionId, rivalFaction?: FactionId): PowerReadout[] {
+  const rival: PlayerId = me === 'player' ? 'ai' : 'player'
+  const own = match.players[me]
+  const enemy = match.players[rival]
+  const out: PowerReadout[] = []
+
+  if (ownFaction === 'jade' || rivalFaction === 'jade' || match.mandate) {
+    const holder = match.mandate
+    out.push({
+      key: 'jade', faction: 'jade', label: 'Mandato', owner: holder,
+      value: holder === me ? 'Tuyo' : holder ? 'Rival' : 'Libre',
+      what: 'Un favor único que solo tiene un dueño a la vez. Las cartas con «Mandato» dan su efecto extra si lo tiene su dueño.',
+      now: holder === me ? 'Lo tienes tú: tus cartas con «Mandato» dan su efecto extra.'
+        : holder ? 'Lo tiene el rival: sus cartas con «Mandato» dan su efecto extra y las tuyas no.'
+          : 'Nadie lo tiene todavía.',
+      next: holder === me ? 'El rival puede arrebatártelo con una carta que lo reclame.' : 'Una carta que diga «reclama el Mandato» lo hace tuyo.',
+      tone: holder === me ? 'good' : holder ? 'warn' : 'neutral',
+      stage: holder ?? 'libre',
+      alert: holder === me ? '¡El Mandato es tuyo!' : holder ? '¡El rival se hace con el Mandato!' : 'El Mandato queda libre',
+    })
+  }
+
+  if (ownFaction === 'marea' || rivalFaction === 'marea') {
+    const high = tidePhase(match) === 'high'
+    out.push({
+      key: 'marea', faction: 'marea', label: high ? 'Pleamar' : 'Bajamar', value: high ? '→ Bajamar' : '→ Pleamar',
+      what: 'La marea cambia en cada turno: los turnos pares son Pleamar y los impares, Bajamar.',
+      now: `Es ${high ? 'Pleamar' : 'Bajamar'}: funcionan los textos que dicen «En ${high ? 'Pleamar' : 'Bajamar'}».`,
+      next: `El próximo turno será ${high ? 'Bajamar' : 'Pleamar'}.`,
+      tone: 'neutral',
+    })
+  }
+
+  if (ownFaction === 'colosos' || rivalFaction === 'colosos' || match.extinction) {
+    const ext = match.extinction
+    const mine = ext?.owner === me
+    out.push({
+      key: 'colosos', faction: 'colosos', label: 'Extinción',
+      value: ext ? `${ext.remaining} turnos` : 'En calma',
+      side: ext ? mine ? 'Tu presagio' : 'Presagio rival' : undefined,
+      what: 'Una cuenta atrás. Al llegar a cero desaparecen todas las unidades con 5 o más de Vida actual, de los dos bandos, y eclosionan los Nidos de quien la empezó.',
+      now: ext ? `Faltan ${ext.remaining} turnos. La empezó ${mine ? 'tu bando' : 'el rival'}.` : 'No hay ninguna cuenta en marcha.',
+      next: ext ? 'Antes de que llegue a cero, deja tus unidades grandes por debajo de 5 de Vida o asume que caerán.' : undefined,
+      tone: ext ? ext.remaining <= 1 ? 'warn' : 'neutral' : 'neutral',
+      stage: ext ? ext.remaining <= 1 ? 'inminente' : 'cuenta' : 'calma',
+      alert: ext ? ext.remaining <= 1 ? '¡La Extinción llega ya!' : '¡Empieza la cuenta de la Extinción!' : 'La Extinción ha pasado',
+    })
+  }
+
+  for (const [player, faction, side, other, mine] of [[own, ownFaction, 'Tú', enemy, true], [enemy, rivalFaction, 'Rival', own, false]] as const) {
+    const who = mine ? 'Tus' : 'Sus'
+    if (faction === 'sol' || player.sunCount !== undefined) {
+      const count = player.sunCount ?? 0
+      out.push({
+        key: `sol-${side}`, faction: 'sol', label: 'Cuenta del Sol', value: String(count), side,
+        what: 'Sube con cada Sacrificio y nunca baja. Varias cartas del Quinto Sol rinden más cuanto más alta está.',
+        now: `${mine ? 'Llevas' : 'El rival lleva'} ${count} ${count === 1 ? 'sacrificio' : 'sacrificios'}.`,
+        tone: 'neutral',
+      })
+    }
+    if (faction === 'olimpo' || player.hybris !== undefined) {
+      const hybris = player.hybris ?? 0
+      const ruin = hybris >= 6
+      out.push({
+        key: `olimpo-${side}`, faction: 'olimpo', label: 'Hybris', value: String(hybris), side,
+        what: 'Sube 1 cada vez que una unidad daña al Nexo enemigo, y esa unidad gana +1/+1 para siempre. Con 6 o más, el exceso se paga.',
+        now: ruin
+          ? `Castigo activo: al final de ${mine ? 'tu' : 'su'} turno, ${mine ? 'tu' : 'su'} Nexo pierde ${Math.floor(hybris / 2)} de Vida.`
+          : `${who} unidades crecen al golpear el Nexo. ${mine ? 'Te faltan' : 'Le faltan'} ${6 - hybris} para el castigo.`,
+        next: ruin ? 'Cada punto más de Hybris aumenta la pérdida.' : 'Con 6 de Hybris, cada final de turno cuesta la mitad de la Hybris en Vida del Nexo.',
+        tone: ruin ? mine ? 'warn' : 'good' : 'neutral',
+        stage: ruin ? 'castigo' : 'medida',
+        alert: ruin ? mine ? 'Hybris 6: los dioses te pasan factura' : 'El rival cae en la Hybris: perderá Vida cada turno' : 'La Hybris vuelve a la medida',
+      })
+    }
+    if (faction === 'kalevala' || player.runo !== undefined) {
+      const runo = player.runo ?? 0
+      const bonus = runoAttackBonus(runo)
+      out.push({
+        key: `kalevala-${side}`, faction: 'kalevala', label: 'Runo', value: `${runo} · +${bonus} ATQ`, side,
+        what: 'Cada hechizo lanzado suma Runo. Cada 3 de Runo, todas las unidades de su dueño ganan +1 de Ataque.',
+        now: bonus ? `${who} unidades tienen +${bonus} de Ataque.` : `${mine ? 'Tus' : 'Sus'} unidades aún no tienen bono.`,
+        next: `${mine ? 'Te faltan' : 'Le faltan'} ${3 - (runo % 3)} de Runo para +${bonus + 1} de Ataque.`,
+        tone: bonus ? mine ? 'good' : 'warn' : 'neutral',
+        stage: String(bonus),
+        alert: bonus ? `Runo ${runo}: ${mine ? 'tus' : 'sus'} unidades, +${bonus} de Ataque` : undefined,
+      })
+    }
+    if (faction === 'duna') {
+      const active = player.nexusHealth < other.nexusHealth
+      out.push({
+        key: `duna-${side}`, faction: 'duna', label: 'Juicio', value: active ? 'Activo' : 'Inactivo', side,
+        what: 'Si el Nexo de su dueño tiene MENOS Vida que el del rival, las cartas con «Juicio» hacen su efecto extra. El empate no basta.',
+        now: active
+          ? `Activo: ${player.nexusHealth} de Vida contra ${other.nexusHealth}. ${who} cartas con «Juicio» dan su extra.`
+          : `Inactivo: ${player.nexusHealth} de Vida contra ${other.nexusHealth}.`,
+        next: active ? undefined : `${mine ? 'Necesitas' : 'Necesita'} ir ${player.nexusHealth - other.nexusHealth + 1} por debajo para activarlo.`,
+        tone: active ? mine ? 'good' : 'warn' : 'neutral',
+        stage: active ? 'activo' : 'inactivo',
+        alert: active ? mine ? '¡El Tribunal falla a tu favor: Juicio activo!' : 'El rival entra en Juicio' : `Juicio ${mine ? 'tuyo' : 'rival'} desactivado`,
+      })
+    }
+    if (player.commanderId === 'ghorak-el-que-cuenta-cascos' || player.trophies !== undefined) {
+      const trophies = player.trophies ?? 0
+      const steps = hordeThresholdCount(match, mine ? me : rival)
+      const nextStep = TROPHY_STEPS[steps]
+      out.push({
+        key: `horda-${side}`, faction: 'horda', label: 'Trofeos', value: String(trophies), side,
+        what: 'Trofeos reales disponibles: se gana 1 por cada unidad destruida, de cualquier bando. Las cartas de la Horda mejoran al llegar a 3, 6 y 10; algunos efectos añaden Trofeos virtuales que solo cuentan para esos umbrales.',
+        now: steps ? `Umbral de ${TROPHY_STEPS[steps - 1]} alcanzado.` : 'Aún sin ningún umbral.',
+        next: nextStep ? `Siguiente umbral: ${nextStep}.` : 'Todos los umbrales alcanzados.',
+        tone: steps ? mine ? 'good' : 'warn' : 'neutral',
+        stage: String(steps),
+        alert: steps ? `¡Umbral de ${TROPHY_STEPS[steps - 1]} Trofeos${mine ? '' : ' del rival'}!` : undefined,
+      })
+    }
+  }
+  return out
+}
+
+/** Avisos que tocan ahora: lecturas cuyo `stage` cambió respecto a la anterior. */
+export function powerAlerts(previous: ReadonlyMap<string, string | undefined>, readouts: readonly PowerReadout[]): PowerReadout[] {
+  return readouts.filter((readout) => readout.alert && readout.stage !== undefined
+    && previous.has(readout.key) && previous.get(readout.key) !== readout.stage)
+}

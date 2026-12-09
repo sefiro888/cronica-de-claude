@@ -1,72 +1,108 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { FACTION_BY_ID, type FactionId, type MatchState, type PlayerId } from '../../game'
-import { tidePhase } from '../../game/marea'
-import { runoAttackBonus } from '../../game/kalevala'
 import { FactionBattleArt } from './FactionBattleArt'
+import { factionReadouts, powerAlerts, type PowerReadout } from './factionPowerHints'
 import styles from './FactionPowers.module.css'
 
-interface Readout {
-  readonly faction: FactionId | 'horda'
-  readonly label: string
-  readonly value: string
-  readonly side?: string
-  readonly owner?: PlayerId
-  readonly title?: string
+const ALERT_MS = 3400
+
+const sealOf = (faction: PowerReadout['faction']) => faction === 'horda' ? '#e39562' : FACTION_BY_ID[faction].accentColor
+
+function Seal({ faction }: { readonly faction: PowerReadout['faction'] }) {
+  return faction === 'horda'
+    ? <span aria-hidden="true" className={styles.hordeMark}>◆</span>
+    : <FactionBattleArt faction={faction} kind="seal" />
 }
 
-export function FactionPowers({ match, me, ownFaction, rivalFaction }: {
+export function FactionPowers({ match, me, ownFaction, rivalFaction, hold = false }: {
   readonly match: MatchState
+  /** Mientras se reproduce una animación grande, los avisos esperan su turno. */
+  readonly hold?: boolean
   readonly me: PlayerId
   readonly ownFaction?: FactionId
   readonly rivalFaction?: FactionId
 }) {
-  const rival = me === 'player' ? 'ai' : 'player'
-  const own = match.players[me]
-  const enemy = match.players[rival]
-  const readouts: Readout[] = []
-  if (ownFaction === 'jade' || rivalFaction === 'jade' || match.mandate) {
-    readouts.push({ faction: 'jade', label: 'Mandato', value: match.mandate === me ? 'Tuyo' : match.mandate ? 'Rival' : 'Libre', owner: match.mandate })
-  }
-  if (ownFaction === 'marea' || rivalFaction === 'marea') {
-    const high = tidePhase(match) === 'high'
-    readouts.push({ faction: 'marea', label: high ? 'Pleamar' : 'Bajamar', value: high ? '→ Bajamar' : '→ Pleamar' })
-  }
-  if (ownFaction === 'colosos' || rivalFaction === 'colosos' || match.extinction) {
-    readouts.push({ faction: 'colosos', label: 'Extinción',
-      value: match.extinction ? `${match.extinction.remaining} turnos` : 'En calma',
-      side: match.extinction ? match.extinction.owner === me ? 'Tu presagio' : 'Presagio rival' : undefined,
-      title: 'Al llegar a cero, desaparecen las unidades con 5 o más de Vida actual y eclosionan los Nidos del bando que inició la cuenta.' })
-  }
-  for (const [player, faction, side, other] of [[own, ownFaction, 'Tú', enemy], [enemy, rivalFaction, 'Rival', own]] as const) {
-    if (faction === 'sol' || player.sunCount !== undefined) {
-      readouts.push({ faction: 'sol', label: 'Cuenta del Sol', value: String(player.sunCount ?? 0), side })
-    }
-    if (faction === 'olimpo' || player.hybris !== undefined) {
-      readouts.push({ faction: 'olimpo', label: 'Hybris', value: String(player.hybris ?? 0), side })
-    }
-    if (faction === 'kalevala' || player.runo !== undefined) {
-      const runo = player.runo ?? 0
-      readouts.push({ faction: 'kalevala', label: 'Runo', value: `${runo} · +${runoAttackBonus(runo)} ATQ`, side })
-    }
-    if (faction === 'duna') {
-      readouts.push({ faction: 'duna', label: 'Juicio', value: player.nexusHealth < other.nexusHealth ? 'Activo' : 'Inactivo', side })
-    }
-    if (player.commanderId === 'ghorak-el-que-cuenta-cascos' || player.trophies !== undefined) {
-      readouts.push({ faction: 'horda', label: 'Trofeos', value: String(player.trophies ?? 0), side,
-        title: 'Trofeos reales disponibles. Los umbrales se alcanzan en 3, 6 y 10; algunos efectos pueden añadir Trofeos virtuales solo para esos umbrales.' })
-    }
-  }
+  const readouts = useMemo(() => factionReadouts(match, me, ownFaction, rivalFaction), [match, me, ownFaction, rivalFaction])
+  const [openKey, setOpenKey] = useState<string>()
+  const [alert, setAlert] = useState<PowerReadout>()
+  const stages = useRef<Map<string, string | undefined>>(new Map())
+
+  const [queued, setQueued] = useState<PowerReadout>()
+
+  useEffect(() => {
+    const fresh = powerAlerts(stages.current, readouts)
+    stages.current = new Map(readouts.map((readout) => [readout.key, readout.stage]))
+    if (!fresh.length) return
+    const queue = setTimeout(() => setQueued(fresh[fresh.length - 1]), 0)
+    return () => clearTimeout(queue)
+  }, [readouts])
+
+  useEffect(() => {
+    if (!queued || hold) return
+    const show = setTimeout(() => { setAlert(queued); setQueued(undefined) }, 250)
+    return () => clearTimeout(show)
+  }, [queued, hold])
+
+  useEffect(() => {
+    if (!alert) return
+    const hide = setTimeout(() => setAlert(undefined), ALERT_MS)
+    return () => clearTimeout(hide)
+  }, [alert])
+
+  useEffect(() => {
+    if (!openKey) return
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpenKey(undefined) }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [openKey])
+
   if (!readouts.length) return null
+  const open = readouts.find((readout) => readout.key === openKey)
   return (
-    <div className={styles.powers} aria-label="Poderes de facción" role="region" tabIndex={0}>
-      {readouts.map(({ faction, label, value, side, owner, title }) => (
-        <span key={`${faction}-${side ?? 'común'}`} className={styles.power} title={title} data-mandate={owner ? owner === me ? 'own' : 'rival' : undefined} style={{ '--seal': faction === 'horda' ? '#e39562' : FACTION_BY_ID[faction].accentColor } as CSSProperties}>
-          {faction === 'horda' ? <span aria-hidden="true" className={styles.hordeMark}>◆</span> : <FactionBattleArt faction={faction} kind="seal" />}
-          {side && <small>{side}</small>}
-          <span>{label}</span>
-          <strong key={value}>{value}</strong>
-        </span>
-      ))}
+    <div className={styles.powers} aria-label="Poderes de facción" role="region">
+      <div className={styles.row}>
+        {readouts.map((readout) => (
+          <button
+            key={readout.key}
+            type="button"
+            className={styles.power}
+            title={`${readout.label}: ${readout.now}`}
+            aria-expanded={openKey === readout.key}
+            aria-label={`${readout.label}${readout.side ? ` (${readout.side})` : ''}: ${readout.value}. Pulsa para ver qué hace.`}
+            data-tone={readout.tone}
+            data-mandate={readout.owner ? readout.owner === me ? 'own' : 'rival' : undefined}
+            style={{ '--seal': sealOf(readout.faction) } as CSSProperties}
+            onClick={() => setOpenKey((current) => current === readout.key ? undefined : readout.key)}
+          >
+            <Seal faction={readout.faction} />
+            {readout.side && <small>{readout.side}</small>}
+            <span>{readout.label}</span>
+            <strong key={readout.value}>{readout.value}</strong>
+          </button>
+        ))}
+      </div>
+      {open && (
+        <div className={styles.detail} data-testid="faction-power-detail" data-tone={open.tone} style={{ '--seal': sealOf(open.faction) } as CSSProperties}>
+          <header>
+            <Seal faction={open.faction} />
+            <b>{open.label}{open.side ? ` · ${open.side}` : ''}</b>
+            <strong>{open.value}</strong>
+            <button type="button" className={styles.close} onClick={() => setOpenKey(undefined)} aria-label="Cerrar explicación">×</button>
+          </header>
+          <p className={styles.now}>{open.now}</p>
+          {open.next && <p className={styles.next}>{open.next}</p>}
+          <p className={styles.what}>{open.what}</p>
+        </div>
+      )}
+      {alert && (
+        <div className={styles.alert} role="status" data-testid="faction-power-alert" data-tone={alert.tone} key={`${alert.key}-${alert.stage}`} style={{ '--seal': sealOf(alert.faction) } as CSSProperties}>
+          <Seal faction={alert.faction} />
+          <span>
+            <b>{alert.alert}</b>
+            <small>{alert.now}</small>
+          </span>
+        </div>
+      )}
     </div>
   )
 }

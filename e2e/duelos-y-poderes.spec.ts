@@ -86,6 +86,9 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     await expect(cast.locator('[data-faction-art="jade"][data-kind="spell"]')).toBeVisible()
     await expect(cast.locator('section').filter({ hasText: 'Caligrafía imperial' })).toHaveCSS('opacity', '1')
     await page.screenshot({ path: `tools/captures/duelos-y-poderes/hechizo-jade-${width}.png` })
+    await expect(cast).toBeHidden({ timeout: 20000 })
+    await expect(page.getByTestId('faction-power-alert')).toContainText('¡El Mandato es tuyo!', { timeout: 10000 })
+    await page.screenshot({ path: `tools/captures/duelos-y-poderes/aviso-mandato-${width}.png` })
   })
 
   test(`duelo de Fimbul y Duna con protección y Vida a ${width} × ${height}`, async ({ page }) => {
@@ -172,6 +175,13 @@ test('Olimpo y Marea muestran el riesgo de cerrar turno y la fase pública', asy
   await expect(powers).toContainText('Pleamar→ Bajamar')
   await expect(powers).toContainText('Hybris6')
   await expect(page.getByText('Hybris · perderías 3 de Vida al cerrar el turno')).toBeVisible()
+  await powers.getByRole('button', { name: /^Hybris \(Tú\)/ }).click()
+  const detail = page.getByTestId('faction-power-detail')
+  await expect(detail).toContainText('Castigo activo: al final de tu turno, tu Nexo pierde 3 de Vida.')
+  await expect(detail).toContainText('Con 6 o más, el exceso se paga.')
+  await page.screenshot({ path: 'tools/captures/duelos-y-poderes/poder-explicado-1366.png' })
+  await page.keyboard.press('Escape')
+  await expect(detail).toBeHidden()
 })
 test('el duelo contra el Nexo conserva su Vida de apertura y muestra su pérdida real', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 })

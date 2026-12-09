@@ -1,0 +1,348 @@
+# Todas las mejoras, explicadas — 9 de diciembre de 2026
+
+Versión larga del [checklist único](CHECKLIST-2026-12-09.md): los mismos
+números, el mismo semáforo y, para cada mejora, **qué es en el juego** y
+**en qué punto está**.
+
+🟢 hecha y publicada · 🟡 a medias, en curso o falta publicar · 🔴 pendiente · ⚪ descartada o aplazada
+
+| Estado | Cuántas |
+| --- | --- |
+| 🟢 Hechas | 113 |
+| 🟡 A medias | 16 |
+| 🔴 Pendientes | 117 |
+| ⚪ Descartadas o aplazadas | 7 |
+| **Total** | **253** |
+
+Las 100 ideas visuales (V1–V100) están casi todas hechas. Lo pendiente se
+concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
+
+---
+
+## Cartas en el tablero
+
+1. 🟢 **Cartas sin marco, mirando a la cámara.** Las unidades del tablero son la carta tal cual, de pie y siempre de cara a ti, sin marcos 3D alrededor. Decisión tuya; está fijada para que nadie vuelva a añadir bordes.
+2. 🟢 **Más grandes y erguidas.** Las cartas ocupan más casilla y están levantadas, así se reconoce el arte desde la vista normal de juego.
+3. 🟢 **Luz propia bajo la carta.** Cada carta proyecta un charco de luz de su facción en la losa, que la separa del suelo y deja ver de quién es.
+4. 🟢 **Brillo según rareza.** Las raras y míticas tienen un brillo distinto en el borde para distinguirlas de un vistazo.
+5. 🟢 **Lupa al pasar el ratón.** Al pasar por encima de una carta del tablero, se amplía para leerla sin abrir su ficha.
+6. 🟢 **Cifras hacia las esquinas.** El Ataque y la Vida van en las esquinas de la carta para no tapar la ilustración.
+7. 🟢 **Relieve y sombra.** La carta tiene algo de grosor y sombra en el suelo, para que no parezca un papel plano.
+8. 🟢 **Arte vivo en míticas.** Las míticas tienen un brillo animado sobre la ilustración, como si respirara.
+9. 🔴 **Lectura al girar y acercar la cámara.** Falta comprobar que cifras, estados y nombres se lean bien desde todos los ángulos y distancias de cámara, sobre todo muy cerca o muy de lado.
+10. 🔴 **Alto contraste para fichas.** Una opción de accesibilidad que pondría bordes y cifras más marcados, para quien vea mal el contraste del arte.
+11. 🟢 **Paletas para daltonismo.** Ya existía el modo daltónico en Ajustes: cambia los colores de amigo y enemigo por otros que se distinguen sin ver rojo y verde.
+
+## Batallas
+
+12. 🟢 **La carta se rompe al morir.** Cuando una unidad cae, su carta se parte en trozos que salen despedidos, en vez de desaparecer sin más.
+13. 🟢 **Cámara lenta en la baja.** El instante de la muerte se ralentiza un momento para que se note.
+14. 🟢 **Marca según el arma.** El golpe deja una marca distinta según cómo ataque la unidad: tajo, mordisco, impacto mágico…
+15. 🟢 **El escenario reacciona a los golpes.** Los golpes fuertes sacuden el decorado: polvo, temblor, partículas del escenario.
+16. 🟢 **Nexo agonizante.** Con poca Vida, el Nexo se ve dañado: humo, chispas, parpadeo.
+17. 🟢 **Tensión del final.** Cuando la partida está a punto de decidirse, cambian la luz y la música para crear tensión.
+18. 🟢 **Sonido más brutal.** Se reforzaron los sonidos de golpe, muerte y rotura.
+19. 🟢 **Chispas por facción.** Las chispas de impacto tienen el color de la facción atacante.
+20. 🟢 **Previsión del daño al apuntar.** Al apuntar un ataque se ve cuánto daño harás y cuánto recibirás. Hoy es el «parte del choque», con el porqué de cada cosa.
+21. 🔴 **Ritmo de secuencias largas.** Cuando se encadenan muchos efectos a la vez (un barrido que mata a tres, y cada muerte dispara algo), las animaciones pueden acumularse. Falta repasar ese ritmo para que no se haga largo ni confuso.
+22. 🔴 **MVP de efectos sin origen.** Al final de la partida se elige la carta más valiosa (MVP). Los daños automáticos, como el veneno o los efectos de estructura, no siempre se atribuyen a quien los causó, así que el MVP puede ser injusto.
+
+## Inteligencia artificial
+
+23. 🟢 **Personalidad por facción.** La IA juega distinto según su facción: agresiva con Furia, paciente con Orden, etc.
+24. 🔴 **Elegir la personalidad del rival.** Poder escoger, al elegir rival, si la IA juega agresiva, defensiva o equilibrada, sin depender de su facción.
+25. 🟡 **Plan de asedio para mazos defensivos.** Hecho: Enanos y Centauros ya no se encierran al desplegar, no pierden turnos dando pasos de lado y cruzan el centro con escolta. Centauros pasó del 9 % al 17 % de victorias. Enanos sigue en el 2 %, porque sus cartas tienen poco Ataque. Arreglarlo pide tocar cartas, y el equilibrio está aparcado por decisión tuya.
+26. 🔴 **IA de Goblins y Tercios.** Estas dos facciones tienen mecánicas especiales (azar y explosiones, formación) que la IA usa peor que un humano.
+27. 🔴 **Planificar secuencias.** Que la IA piense jugadas en varios pasos dentro del mismo turno (mover, luego hechizo, luego atacar) en vez de elegir cada acción por separado.
+28. 🔴 **IA que farolea.** Que la IA a veces guarde cartas o finja tener respuesta para despistar.
+29. 🔴 **Búsqueda a dos turnos en finales.** En los finales ajustados, que la IA calcule también la respuesta del jugador antes de decidir.
+30. 🔴 **IA que aprende del jugador.** Que se adapte a tu forma de jugar partida a partida (por ejemplo, si siempre atacas el Nexo, que defienda más).
+31. 🔴 **Explicar la jugada de la IA.** Que la crónica diga por qué la IA hizo algo («Ataca a tu arquera porque es la que más daño le hace»).
+32. 🔴 **IA que usa el terreno.** Que la IA aproveche huecos, rampas y obstáculos del escenario.
+33. 🔴 **Dificultad dinámica.** Opción para que la IA suba o baje de nivel sola según cómo vayas.
+34. 🔴 **Banco de regresión por facción.** Un conjunto de partidas de prueba fijas para comprobar que un cambio en la IA no la empeora en ninguna facción.
+35. 🔴 **IA en hilo aparte.** Que la IA piense en segundo plano sin congelar la pantalla en las búsquedas largas.
+36. 🔴 **Rival espejo.** Jugar contra la IA usando tu mismo mazo.
+37. 🔴 **Medir la IA en posiciones difíciles.** Pruebas de la IA en situaciones concretas y complicadas, en las 26 facciones.
+
+## Equilibrio y facciones
+
+38. 🟢 **Medir el equilibrio de las 26.** Hay una simulación que enfrenta a todas las facciones entre sí y da su porcentaje de victorias.
+39. 🟡 **Subir a las facciones flojas.** Enanos (2 %), Centauros (9 % → 17 % con el asedio), Corsarios (17 %) y Minotauros (19 %). Aparcado por decisión tuya.
+40. 🔴 **Partidas humanas con las siete nuevas.** Jugar de verdad con Orcos, Corsarios, Hongos, Enanos, Centauros, Minotauros y Colosos, porque la simulación no lo dice todo.
+41. 🔴 **Mecánicas del dosier en vez de adaptaciones.** Algunas facciones nuevas entraron con una versión simplificada de su mecánica; falta llevarlas a lo que dice su dosier.
+42. 🔴 **Revisar costes y textos tras jugar.** Ajustar lo que se note raro al jugar: costes, curvas, redacción e historias de las cartas.
+43. 🔴 **Revisar parecidos de arte.** Comprobar que el arte de Hongos, Enanos, Corsarios y Minotauros no se parezca demasiado a juegos conocidos.
+44. 🔴 **Proporción de arte, símbolos y fuentes.** Revisar que todas las facciones tengan ilustraciones, sigilos y fuentes con el mismo nivel de acabado.
+45. 🟡 **Lectura de poderes y contadores.** Hecho hoy en local, falta publicarlo: los contadores de facción bajo el título del turno (Mandato, mareas, Extinción, Cuenta del Sol, Hybris, Runo, Juicio, Trofeos) ahora se pulsan y abren un panel con qué es, qué hace ahora y qué te falta. Y cuando uno cruza un umbral («¡El Mandato es tuyo!», «Hybris 6»…) sale un aviso grande.
+46. 🔴 **Mazos híbridos.** Mazos que mezclen dos facciones.
+47. 🔴 **Mejoras de comandante en partida.** Que el comandante suba de nivel durante la partida y elijas entre dos mejoras.
+48. 🔴 **Nexo con silueta por facción.** Que el Nexo no sea igual para todos: cada facción con su forma propia.
+49. 🔴 **Carta legendaria por facción.** Una carta única y muy especial por facción.
+50. 🟢 **Frases de entrada y muerte.** Las cartas clave dicen una frase al morir, y las raras y míticas lanzan un grito al entrar.
+51. 🔴 **Ventaja leve en el escenario propio.** Un pequeño bono al jugar en el mundo de tu facción.
+52. 🔴 **Diálogos de rivalidad.** Frases especiales entre comandantes enemigos históricos (Orden contra Sombra, por ejemplo).
+53. 🔴 **Comandante alternativo para las 26.** Hoy solo algunas facciones tienen segundo comandante a elegir.
+54. 🔴 **Fuentes con efecto menor.** Que algunas fuentes de Esencia hagan algo pequeño además de dar Esencia.
+55. 🔴 **Fichas con arte variante.** Versiones coleccionables de cartas con otra ilustración.
+56. 🔴 **Revisar el dosier de Enjambre.** Repasarlo antes de integrarlo.
+
+## Táctica y reglas
+
+57. 🔴 **Iniciativa por velocidad.** Que las unidades rápidas actúen antes en ciertos casos.
+58. 🔴 **Zonas de control de la Guardia.** Que una unidad con Guardia frene el paso de los enemigos que pasen a su lado.
+59. 🔴 **Flanqueo.** Bono al atacar a una unidad rodeada o por un lado.
+60. 🔴 **Altura con efecto.** Que las casillas altas den ventaja (más alcance o defensa).
+61. 🔴 **Cartas de terreno.** Cartas que cambian el suelo del tablero.
+62. 🔴 **Guardar una Esencia sobrante.** Poder conservar 1 de Esencia sin gastar para el turno siguiente.
+63. 🔴 **Fatiga al vaciar el mazo.** Castigo por quedarte sin cartas, para que las partidas no se eternicen.
+64. 🔴 **Cartas de reacción.** Cartas que se juegan en el turno del rival como respuesta.
+65. 🔴 **Regla ambiental por partida.** Una regla especial al azar en cada partida (por ejemplo, «niebla: alcance −1»).
+66. 🔴 **Victoria por controlar el centro.** Una forma alternativa de ganar: dominar el centro varios turnos.
+
+## Aprendizaje
+
+67. 🟢 **Tutorial jugable.** Tres partidas guiadas que enseñan a jugar.
+68. 🟢 **Deshacer el último movimiento.** Botón para deshacer un movimiento mal hecho.
+69. 🔴 **Consejo la primera vez.** Una explicación breve la primera vez que aparece cada mecánica.
+70. 🔴 **Recomendador de primera facción.** Unas preguntas para sugerirte con qué facción empezar.
+71. 🔴 **Partida comentada.** La IA comenta en voz de texto lo que pasa y por qué.
+72. 🔴 **Resumen del rival antes de jugar.** Ver qué hace la facción rival antes de empezar.
+73. 🔴 **Resaltar todas las jugadas legales.** Ver de golpe todo lo que puedes hacer.
+74. 🔴 **Glosario con animación.** Que el glosario enseñe cada palabra clave con una animación corta.
+75. 🔴 **Consejo concreto al perder.** Al perder, una recomendación sobre qué pudiste hacer mejor.
+76. 🔴 **Partida guiada por facción.** Un tutorial propio de cada facción.
+
+## Control de PC e interfaz
+
+77. 🟡 **Atajos de teclado.** Ya funcionan: 1–9 (cartas), E (fin de turno), H (esconder mano), C (crónica), V (vista cenital), Z (zoom) y F1–F3 (cámaras). Falta poder cambiarlos.
+78. 🟡 **Historial navegable.** La crónica de la partida ya existe. Falta poder ver cómo estaba el tablero en un turno pasado.
+79. 🟢 **Modo foto.** Botón 📷: oculta la interfaz y deja mover la cámara libre.
+80. 🔴 **Buscar cartas por nombre.** Escribir el nombre de una carta para encontrarla.
+81. 🔴 **Marcadores de casilla.** Poner marcas en casillas para planificar.
+82. 🔴 **Mano ampliada.** Una franja inferior más grande para leer bien las cartas de la mano.
+83. 🔴 **Confirmación configurable.** Elegir si el juego pregunta antes de acciones que no se pueden deshacer.
+
+## Rendimiento
+
+84. 🟢 **Menos dibujos tras quitar los marcos.** Al quitar los marcos, la escena pasó a 316 dibujos y el peor tirón quedó en 137 ms.
+85. 🟡 **Precompilación.** Los efectos de combate se preparan antes de usarse, para que no tiren el ritmo la primera vez. Falta hacer lo mismo con toda la escena.
+86. 🔴 **Instanciar losas y decoración.** Dibujar las losas repetidas de una sola vez, para ganar fluidez.
+87. 🔴 **Atlas de texturas.** Juntar las caras de carta en una sola imagen grande, para cargar menos.
+88. 🔴 **Detalle reducido a distancia.** Obstáculos más simples cuando están lejos.
+89. 🔴 **Sombras horneadas.** Sombras de la decoración pintadas de antemano en vez de calcularse.
+90. 🔴 **Presupuesto de partículas.** Un límite global de partículas para que no se disparen en los momentos con muchos efectos.
+91. 🔴 **Carga progresiva.** Entrar antes en la batalla y cargar el escenario por partes.
+92. 🔴 **Compresión KTX2.** Un formato de textura que ocupa menos memoria de vídeo.
+93. 🔴 **Perfilado automático.** Medir el rendimiento en cada cambio de forma automática.
+94. 🔴 **Memoria tras varias partidas.** Comprobar que el juego no va acumulando memoria partida tras partida.
+95. 🔴 **Medir efectos por separado.** Medir el coste de hechizos, poderes y la destrucción del Nexo, uno por uno.
+96. 🔴 **Contrastar con una partida humana larga.** Medir el rendimiento jugando de verdad una partida entera.
+
+## Escenarios, arte y audio
+
+97. 🔴 **Pulir los siete campos nuevos.** Los escenarios de las facciones nuevas necesitan un repaso de acabado.
+98. 🔴 **Rutas y accesos al Nexo.** Revisar en cada mapa que se pueda llegar al Nexo de forma justa.
+99. 🔴 **Obstáculos por facción y modelos 3D nuevos.** Integrar los modelos 3D que hay sin usar (ruinas, fósil de coloso, ruina volcánica).
+100. 🔴 **Escenarios sin obstáculos publicados.** Comprobar en la web publicada que ningún mapa ha perdido sus obstáculos.
+101. 🔴 **Aprobar el suelo de Colosos.** Tu visto bueno al suelo del escenario de los dinosaurios.
+102. 🔴 **Posición del mazo físico.** Comprobar que el mazo 3D junto al Nexo queda bien colocado en todos los escenarios.
+103. 🔴 **Decoración animada por facción.** Más vida en el decorado de cada mundo; traer lo útil del proyecto Argon.
+104. 🔴 **Revisar el audio jugando.** Escuchar el sonido en partidas reales y ajustar volúmenes.
+105. 🔴 **Clima por escenario.** Lluvia, nieve o viento según el mundo.
+106. 🔴 **Ciclo de luz.** Que la luz cambie de día a noche durante la partida.
+107. 🔴 **Música adaptativa.** Música que sube y baja según lo tensa que esté la partida.
+108. 🔴 **Tema musical por facción.** Una melodía propia de cada facción.
+109. 🔴 **Victoria por facción.** Una animación de victoria propia de cada facción.
+110. 🔴 **Mapa del mundo del Nexo.** Un mapa navegable del mundo; ya existe la ilustración del atlas.
+111. 🔴 **Historia por carta.** Relatos que se desbloquean al usar cada carta.
+112. 🔴 **Dorsos por temporada.** Reversos de carta distintos que cambian con el tiempo.
+113. 🔴 **Voz del narrador.** Una voz que narra los momentos clave.
+
+## Progresión
+
+114. 🔴 **Rango por facción.** Subir de nivel con cada facción que juegues.
+115. 🔴 **Misiones diarias.** Retos del día, libres y sin obligación.
+116. 🔴 **Diario del comandante.** Un registro de tus partidas con cada comandante.
+117. 🔴 **Logros ocultos.** Recompensas por hazañas raras.
+118. 🔴 **Taller de cartas.** Crear o mejorar cartas.
+119. 🔴 **Mazos temáticos desbloqueables.** Mazos preparados que se ganan jugando.
+120. 🔴 **Temporadas cosméticas.** Novedades visuales por temporada.
+121. 🔴 **Estadísticas por carta.** Cuánto gana, mata y rinde cada carta.
+122. 🔴 **Galería de jugadas memorables.** Guardar tus mejores momentos.
+123. 🔴 **Títulos con historia.** Títulos para tu perfil, cada uno con su relato.
+
+## Modos de juego
+
+124. 🔴 **Cooperativo contra jefe.** Dos jugadores contra un enemigo enorme.
+125. 🔴 **Supervivencia por oleadas.** Aguantar oleadas de enemigos.
+126. 🔴 **Rompecabezas «gana este turno».** Situaciones preparadas que hay que resolver en un turno.
+127. 🔴 **Partida a tres bandos.** Tres jugadores a la vez.
+128. 🔴 **Modo caos.** Reglas locas al azar.
+129. 🔴 **Liga contra la IA.** Una tabla de rivales a los que ir ganando.
+130. 🔴 **Carta heredada en la Torre.** En el modo Torre, conservar una carta de una partida a la siguiente.
+131. 🔴 **Contrarreloj por turno.** Tiempo límite para jugar cada turno.
+132. 🔴 **Batalla de comandantes.** Un modo centrado en los poderes de los comandantes.
+133. 🔴 **Editor de escenarios.** Crear tus propios mapas.
+134. 🔴 **Resto de la cola de 100.** Laboratorio, repetición completa de partidas y campañas.
+
+## Multijugador y guardados
+
+135. 🔴 **Prueba real con dos equipos.** Jugar en línea de verdad entre dos ordenadores.
+136. 🔴 **Privacidad de semilla y orden.** Que en línea nadie pueda adivinar el orden de las cartas del otro.
+137. 🔴 **Desconexiones.** Qué pasa si alguien se desconecta en mitad de una animación.
+138. 🔴 **Recuperar guardados.** Recuperar partidas si el navegador borra datos o la caché falla.
+
+## Calidad y entrega
+
+139. 🟢 **Repositorio y GitHub Pages.** El juego está en sefiro888/cronica-de-claude y se publica solo en la web.
+140. 🟢 **README con el enlace correcto.** La portada del repositorio apunta al enlace bueno del juego.
+141. 🟡 **Semilla reproducible.** Con `?seed=` en la dirección se repite la misma partida. Falta mostrar la semilla dentro de la partida.
+142. 🔴 **Rama y PR por bloque.** Trabajar cada bloque en su rama y revisarlo antes de unirlo.
+143. 🔴 **Plantilla de PR.** Una lista fija de comprobaciones en cada revisión.
+144. 🔴 **Notas de versión en el menú.** Ver las novedades desde el propio juego.
+145. 🔴 **Encuesta tras la partida.** Una pregunta rápida al terminar.
+146. 🔴 **Exportar mazo como código.** Compartir mazos con un texto corto.
+147. 🔴 **Telemetría local opcional.** Estadísticas de juego guardadas solo en tu equipo.
+148. 🔴 **Pruebas de propiedad del motor.** Pruebas automáticas con miles de partidas al azar para cazar fallos raros.
+149. 🔴 **Hoja de ruta pública.** Una página con lo que viene.
+150. 🔴 **Instalador o Steam.** Versión descargable cuando el juego esté terminado.
+
+---
+
+## Ideas visuales V1–V100
+
+### Despliegue y entrada de cartas
+151. 🟢 **V1 · Caída desde el cielo.** La carta cae al tablero con gravedad, rebota y levanta polvo.
+152. 🟢 **V2 · Invocación por facción.** Cada facción entra a su manera: cae, brota del suelo, aparece tras un velo, llega con una ola.
+153. 🟢 **V3 · Míticas con presentación.** Las míticas tienen una entrada especial más larga.
+154. 🟢 **V4 · Estela al tablero.** Un rastro del color de la facción va desde tu Nexo hasta la casilla donde entra la carta.
+155. 🟢 **V5 · Casilla que se prepara.** Al pasar el ratón por una casilla válida, late un marco que te dice «aquí sí».
+156. 🟢 **V6 · Onda al aterrizar.** Las cartas vecinas se mecen cuando aterriza una rara, mítica o estructura.
+157. 🟢 **V7 · Estructuras que se construyen.** Las estructuras salen del suelo en cuatro capas, como si se levantaran.
+158. 🟢 **V8 · Fuente jugada visible.** Al jugar una fuente, una chispa vuela de la mano a la reserva de Esencia.
+159. 🟡 **V9 · Robo con vuelo.** La carta robada vuela a la mano, pero solo con hechizos de robo; el robo normal del turno aún no lo hace.
+160. 🟢 **V10 · Mano en abanico 3D.** La mano se abre en abanico y la carta se levanta al pasar el ratón.
+
+### Movimiento
+161. 🟢 **V11 · Salto en arco.** Las unidades se mueven en un salto en arco.
+162. 🟢 **V12 · Huellas.** Queda una huella tenue en la casilla de la que salió la unidad.
+163. 🟢 **V13 · Voladoras flotan.** Las unidades voladoras flotan sobre el tablero.
+164. 🟢 **V14 · Embestida con polvo.** Las unidades con Impulso levantan polvo al arrancar y a mitad de carrera.
+165. 🟢 **V15 · Ruta prevista.** Al elegir destino, las casillas del camino se encienden una tras otra.
+166. 🟢 **V16 · Inclinación al girar.** La carta se ladea hacia cada paso y se endereza al llegar.
+167. 🟢 **V17 · Retroceso al ser empujada.** Al empujarla, derrapa con polvo y chispazo donde se para.
+168. ⚪ **V18 · Teletransporte.** Descartada: el juego no tiene teletransportes. Se recuperará si llega una mecánica que salte casillas.
+
+### Ataque y golpe
+169. 🟢 **V19 · Carrera de carga.** La atacante cuerpo a cuerpo corre hacia su objetivo.
+170. 🟢 **V20 · Proyectiles con forma.** Flechas, rayos y bolas de fuego según quién ataque.
+171. 🟢 **V21 · Choque de cartas.** Las dos cartas chocan, la golpeada retrocede y saltan chispas.
+172. 🟢 **V22 · Golpe crítico.** Destello y cámara lenta al matar.
+173. 🟢 **V23 · Cifras con física.** El número de daño sale en arco, rebota y cae.
+174. 🟢 **V24 · Sacudida proporcional.** Cuanto más daño, más tiembla la pantalla.
+175. 🟢 **V25 · Grietas en la losa.** Los golpes de 4 o más agrietan el suelo.
+176. 🟢 **V26 · Contraataque visible.** Un trazo de vuelta y el rótulo «Contraataque» cuando el defensor devuelve el golpe.
+177. 🟡 **V27 · Esquiva o bloqueo.** Sale «Bloqueado» cuando el escudo absorbe el golpe. La esquiva no existe en las reglas.
+178. 🟢 **V28 · Estados visibles.** La escarcha, la maldición y el contagio se pintan sobre la carta.
+179. 🟢 **V29 · Trazo a distancia.** Al apuntar con una unidad a distancia, un arco de luz une a la atacante con el objetivo.
+180. 🟢 **V30 · Ataque al Nexo épico.** La cámara se acerca al Nexo golpeado y este se rompe en fragmentos.
+
+### Muerte y bajas
+181. 🟢 **V31 · Último aliento.** La carta tiembla agrietada antes de romperse.
+182. 🟢 **V32 · Alma que asciende.** Una luz sube de la carta caída.
+183. 🟢 **V33 · Restos en el suelo.** Quedan marcas donde murió.
+184. 🟢 **V34 · Baja encadenada.** «¡Doble baja!», «¡Triple baja!» y «¡Masacre!» si caen varias en menos de 4 segundos.
+185. 🟢 **V35 · Cementerio visual.** Una carta pequeña vuela al contador de descarte.
+186. 🟢 **V36 · Venganza.** Las aliadas vecinas de la caída se giran hacia quien la mató.
+187. 🟢 **V37 · Remate con sello.** Una calavera dorada marca al que remató.
+
+### Hechizos y poderes
+188. 🟢 **V38 · Círculo de lanzamiento.** Un sello ritual aparece al lanzar.
+189. 🟢 **V39 · Radio de área visible.** Las casillas afectadas se marcan en rojo antes del golpe.
+190. 🟢 **V40 · Poder con retrato.** El poder del comandante sale a pantalla completa con su retrato.
+191. 🟡 **V41 · Escena de poder por facción.** Hay pulso y firma de facción al usar el poder, pero no una escena única por facción.
+192. 🟢 **V42 · Curación con hilos de luz.** Hilos de luz de quien cura a cada aliado curado.
+193. 🟢 **V43 · Mejoras con aura.** Resplandor naranja en las unidades con Ataque potenciado.
+194. 🟢 **V44 · Contadores 3D.** Pilas de fichas junto a la carta: azules para el escudo, color hueso para los huevos del Nido.
+195. ⚪ **V45 · Hechizo contrarrestado.** Descartada: no hay contrahechizos en las reglas.
+
+### Nexo
+196. 🟢 **V46 · Nexo vivo.** El Nexo flota y brilla en reposo.
+197. 🟢 **V47 · Fisuras progresivas.** Se agrieta más cuanta menos Vida tiene.
+198. 🟢 **V48 · Escudo visible.** Una cúpula cuando está protegido.
+199. 🟢 **V49 · Explosión final.** Estalla al llegar a cero.
+200. 🟢 **V50 · Nexo que se cura.** Motas verdes en espiral cuando recupera Vida.
+
+### Tablero y escenario
+201. 🟢 **V51 · Losas que reaccionan.** Anillo de polvo al pisar.
+202. 🟢 **V52 · Luz de turno.** Luz cálida en tu turno, fría en el del rival.
+203. 🟢 **V53 · Línea central viva.** La línea del centro del tablero está animada.
+204. ⚪ **V54 · Zonas de amenaza.** Descartada: pediste quitar el mapa de peligro.
+205. ⚪ **V55 · Control territorial.** Descartada por parecerse al mapa de peligro; preguntar antes de retomarla.
+206. 🟢 **V56 · Niebla en los bordes.** Jirones de bruma alrededor del tablero.
+207. 🟢 **V57 · Fauna ambiental.** Criaturas lejanas que se espantan.
+208. 🟢 **V58 · Partículas por escenario.** Cada mundo tiene sus partículas en el aire.
+209. ⚪ **V59 · Reflejos húmedos o helados.** Aplazada por lo que cuestan en rendimiento.
+210. 🟡 **V60 · Decoración destructible.** Los obstáculos ya se rompen; el decorado de fondo no.
+211. 🟢 **V61 · Bordes con relieve de facción.** El marco del tablero tiene el estilo de la facción.
+212. ⚪ **V62 · Desenfoque al apuntar.** Aplazada por lo que cuesta en rendimiento.
+
+### Cámara
+213. 🟢 **V63 · Cámara que sigue la acción.**
+214. 🟢 **V64 · Vista cenital.** Tecla V.
+215. 🟢 **V65 · Zoom a la carta seleccionada.** Tecla Z.
+216. 🟢 **V66 · Repetición instantánea.** Botón para repetir la última jugada.
+217. 🟢 **V67 · Cámara en el golpe final.** La cámara rodea despacio el Nexo caído.
+218. 🟢 **V68 · Posiciones guardadas.** F1–F3 para ir; Mayús + F1–F3 para guardar.
+
+### Estado y lectura del tablero
+219. 🟢 **V69 · Cartas agotadas apagadas.** Las que ya actuaron se ven más apagadas.
+220. 🟢 **V70 · Puede actuar.** Anillo en las que aún pueden hacer algo.
+221. 🟢 **V71 · Vida baja visible.** Aviso visual en las que están a punto de caer.
+222. 🟡 **V72 · Iconos de estado flotantes.** Hoy van en la etiqueta de la carta; faltan como iconos 3D sobre ella.
+223. 🟢 **V73 · Flechas de amenaza.** A quién puede atacar cada enemigo.
+224. 🟢 **V74 · Comparador de fuerza.** «Vida 6 → 4» al apuntar.
+225. 🟢 **V75 · Resumen del turno rival.** Al volver tu turno, flechas fantasma azules con lo que hizo el rival.
+226. 🟢 **V76 · Recuento de unidades.** Cuántas tiene cada bando.
+
+### Interfaz en batalla
+227. 🟢 **V77 · Banner de turno con facción.**
+228. 🟡 **V78 · Cristales 3D en la reserva.** La reserva muestra una gema por fuente, pero plana; faltan cristales en 3D. Enlaza con la nueva propuesta de gasto de Esencia.
+229. 🟢 **V79 · Coste pagado visible.** «−N» que flota junto a la reserva al gastar.
+230. 🟢 **V80 · Cartas jugables destacadas.**
+231. 🟢 **V81 · Fin de turno con latido.** El botón late cuando ya no puedes hacer nada.
+232. 🟢 **V82 · Aviso de letal.** Te avisa cuando puedes ganar este turno.
+233. 🟢 **V83 · Aviso de peligro.** Te avisa cuando el rival puede ganarte.
+234. 🟢 **V84 · Crónica con miniaturas.**
+
+### Final de partida
+235. 🟡 **V85 · Tu mejor jugada.** Sale en el resumen y se puede repetir, pero no se reproduce sola.
+236. 🟢 **V86 · Derrota con dignidad.** La música se apaga despacio al perder.
+237. 🟢 **V87 · Tablero que se vacía.** Las ganadoras saltan y las perdedoras se inclinan.
+238. 🟢 **V88 · Foto final.** Foto del desenlace descargable; se guardan las seis últimas.
+239. 🟢 **V89 · Gráfica de Vida.**
+240. 🟢 **V90 · MVP en podio.** El retrato del MVP gira sobre un pedestal dorado.
+
+### Ambiente y sonido
+241. 🟢 **V91 · Sonido espacial.** El sonido suena a izquierda o derecha según dónde pasa.
+242. 🟢 **V92 · Silencio dramático.** La música casi desaparece en el golpe decisivo.
+243. 🟢 **V93 · Pasos por tipo de unidad.**
+244. 🟡 **V94 · Ambiente más rico.** Cada escenario tiene su ambiente sonoro, pero es sencillo.
+245. 🟢 **V95 · Latido con el Nexo bajo.**
+
+### Opciones y accesibilidad
+246. 🟡 **V96 · Intensidad de efectos.** Existe la calidad gráfica general; falta un control solo para los efectos.
+247. 🟢 **V97 · Reducir destellos.**
+248. 🟢 **V98 · Velocidad de animaciones.**
+249. 🟢 **V99 · Modo cine.**
+250. 🟢 **V100 · Calidad automática.** Baja la resolución sola si el equipo va justo, y avisa.
+
+## Rescatable
+
+251. 🔴 **Tablero ilustrado de Goblins.** Un prototipo de tablero pintado a mano que pausaste el 29 de noviembre. Está guardado; decides tú si se retoma o se borra.
+252. ⚪ **Texturas procedurales antiguas.** Sustituidas por el arte actual; se pueden borrar.
+
+## Fallos encontrados
+
+253. 🟢 **Lienzo en blanco al atacar nada más cargar.** Si atacabas justo al cargar la batalla, la escena 3D se quedaba en blanco. Corregido y con prueba.

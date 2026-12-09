@@ -56,7 +56,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 42. 🔴 Revisar costes, curvas, textos e historias tras jugar
 43. 🔴 Revisar parecidos de arte (Hongos, Enanos, Corsarios, Minotauros)
 44. 🔴 Revisar proporción de ilustración, símbolos y fuentes de todas las facciones
-45. 🔴 Lectura de poderes y contadores de ambos bandos donde falte
+45. 🟢 Lectura de poderes y contadores de ambos bandos donde falte — publicado: cada contador de facción se pulsa y explica qué es, qué hace ahora y qué falta; aviso grande al cruzar un umbral
 46. 🔴 Mazos híbridos de dos facciones
 47. 🔴 Mejoras de comandante a elegir durante la partida
 48. 🔴 Nexo con silueta propia por facción
