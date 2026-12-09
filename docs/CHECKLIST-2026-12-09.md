@@ -240,7 +240,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 195. 🔴 V45 · Hechizo fallido o contrarrestado
 
 ### Nexo
-196. 🔴 V46 · Nexo vivo en reposo
+196. 🟢 V46 · Nexo vivo en reposo — ya existía (corona flotante del Nexo)
 197. 🟢 V47 · Fisuras progresivas — ya existía (NexusFractures)
 198. 🟢 V48 · Escudo del Nexo visible — ya existía (cúpula de NexusCrown)
 199. 🟢 V49 · Explosión final — ya existía (NexusRupture)
@@ -249,7 +249,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ### Tablero y escenario
 201. 🔴 V51 · Losas que reaccionan al paso
 202. 🔴 V52 · Iluminación de turno
-203. 🔴 V53 · Línea central viva
+203. 🟢 V53 · Línea central viva — ya existía (FactionMidline y río de lava)
 204. ⚪ V54 · Zonas de amenaza — descartada: el mapa de peligro se quitó a petición del propietario
 205. 🔴 V55 · Control territorial
 206. 🔴 V56 · Niebla en los bordes
@@ -261,12 +261,12 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 212. 🔴 V62 · Profundidad de campo al apuntar
 
 ### Cámara
-213. 🔴 V63 · Cámara que sigue la acción
-214. 🔴 V64 · Vista cenital rápida
+213. 🟢 V63 · Cámara que sigue la acción — ya existía (ActionCamera)
+214. 🟢 V64 · Vista cenital rápida — hecho: tecla V
 215. 🔴 V65 · Zoom a la carta seleccionada
-216. 🔴 V66 · Repetición instantánea
-217. 🔴 V67 · Cámara cinematográfica en el golpe final
-218. 🔴 V68 · Posiciones de cámara guardadas
+216. 🟢 V66 · Repetición instantánea — ya existía (botón de repetir la última jugada)
+217. 🟡 V67 · Cámara cinematográfica en el golpe final — el acercamiento al Nexo caído existe; falta la órbita
+218. 🟢 V68 · Posiciones de cámara guardadas — hecho: F1–F3, Mayús+F1–F3 para guardar
 
 ### Estado y lectura del tablero
 219. 🟢 V69 · Cartas agotadas apagadas — ya existía
@@ -279,7 +279,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 226. 🟢 V76 · Recuento de unidades por bando — hecho
 
 ### Interfaz en batalla
-227. 🔴 V77 · Banner de turno con facción
+227. 🟢 V77 · Banner de turno con facción — ya existía (aviso de turno con el comandante)
 228. 🔴 V78 · Reserva de Esencia con cristales 3D
 229. 🔴 V79 · Coste pagado visible
 230. 🟢 V80 · Mano con cartas jugables destacadas — ya existía
@@ -289,12 +289,12 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 234. 🟢 V84 · Crónica con miniaturas — hecho
 
 ### Final de partida
-235. 🔴 V85 · Pantalla de victoria con tu mejor jugada
+235. 🟡 V85 · Pantalla de victoria con tu mejor jugada — la jugada más dañina y la repetición están en el resumen; no se reproduce sola
 236. 🔴 V86 · Derrota con dignidad
 237. 🔴 V87 · Tablero que se vacía
 238. 🔴 V88 · Fotografía final automática
-239. 🔴 V89 · Gráfica de Vida animada
-240. 🔴 V90 · MVP en podio
+239. 🟢 V89 · Gráfica de Vida animada — ya existía (gráfica de Vida en el resumen)
+240. 🟡 V90 · MVP en podio — el MVP sale con su retrato; falta el pedestal giratorio
 
 ### Ambiente y sonido ligado a lo visual
 241. 🔴 V91 · Sonido espacial

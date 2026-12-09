@@ -30,6 +30,7 @@ import { Epitaphs } from './Epitaphs'
 import type { CastImpact } from './castImpact'
 import { FallenPieces } from './FallenPieces'
 import { RecentHits } from './RecentHits'
+import { CameraHotkeys } from './CameraHotkeys'
 import { EventEffects } from './EventEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
@@ -2343,6 +2344,7 @@ function Scene(props: Board3DProps) {
       {/* Modo foto: se sueltan los límites de ángulo/distancia (pensados para
           mantener siempre el tablero legible durante la partida) y se
           permite desplazar la cámara, no solo orbitar. */}
+      <CameraHotkeys disabled={Boolean(props.photoMode)} />
       <OrbitControls
         makeDefault
         enabled={!props.dragging}

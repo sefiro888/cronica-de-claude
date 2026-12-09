@@ -93,6 +93,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
             <li><kbd>1</kbd>…<kbd>9</kbd> eligen la carta de la mano en esa posición</li>
             <li><kbd>E</kbd> cede el turno · <kbd>I</kbd> ficha de la carta · <kbd>H</kbd> esconde la mano · <kbd>Esc</kbd> cancela</li>
             <li><kbd>C</kbd> abre la crónica de batalla; las flechas recorren las jugadas</li>
+            <li><kbd>V</kbd> vista desde arriba · <kbd>F1</kbd>…<kbd>F3</kbd> vistas guardadas (<kbd>Mayús</kbd> + <kbd>F1</kbd>…<kbd>F3</kbd> guarda la actual)</li>
           </ul>
         </section>
         <button ref={closeRef} className={styles.confirm} type="button" onClick={onClose}>
