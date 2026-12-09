@@ -21,6 +21,9 @@ interface FocusRun {
   returning?: { readonly start: number; readonly position: Vector3; readonly target: Vector3 }
 }
 
+/** Eje vertical para la órbita final. */
+const UP = new Vector3(0, 1, 0)
+
 const ease = (value: number) => {
   const t = Math.max(0, Math.min(1, value))
   return t * t * t * (t * (t * 6 - 15) + 10)
@@ -106,6 +109,10 @@ export function NexusFocus({ event, localPlayerId, reducedMotion, photoMode }: {
       const amount = ease(progress / 0.65)
       camera.position.lerpVectors(current.from, current.destination, amount)
       orbit.target.lerpVectors(current.fromTarget, current.focus, amount)
+      // Golpe final cinematográfico (V67): ya cerca, la cámara rodea el
+      // Nexo caído despacio (hasta ~0,4 rad) en vez de quedarse quieta.
+      const orbitAngle = Math.max(0, Math.min(1, (progress - 0.6) / 0.4)) * 0.4
+      if (orbitAngle > 0) camera.position.sub(current.focus).applyAxisAngle(UP, orbitAngle).add(current.focus)
     }
     camera.lookAt(orbit.target)
     camera.updateMatrixWorld()

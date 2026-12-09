@@ -265,7 +265,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 214. 🟢 V64 · Vista cenital rápida — hecho: tecla V
 215. 🟢 V65 · Zoom a la carta seleccionada — hecho con la tecla Z (el doble clic ya abría la ficha)
 216. 🟢 V66 · Repetición instantánea — ya existía (botón de repetir la última jugada)
-217. 🟡 V67 · Cámara cinematográfica en el golpe final — el acercamiento al Nexo caído existe; falta la órbita
+217. 🟢 V67 · Cámara cinematográfica en el golpe final — hecho: tras el acercamiento al Nexo caído, la cámara lo rodea despacio
 218. 🟢 V68 · Posiciones de cámara guardadas — hecho: F1–F3, Mayús+F1–F3 para guardar
 
 ### Estado y lectura del tablero
