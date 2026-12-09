@@ -722,7 +722,7 @@ export interface BoardDecision {
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
-  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'colosos-migration' | 'colosos-stampede';
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'colosos-migration' | 'colosos-stampede';
   readonly networkSourceId?: string;
 }
 

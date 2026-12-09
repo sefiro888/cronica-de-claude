@@ -52,7 +52,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 38. 🟢 Medir el equilibrio de las 26 facciones
 39. 🟡 Subir a Enanos (2 %), Centauros (9 %), Corsarios (17 %) y Minotauros (19 %)
 40. 🔴 Partidas humanas con las siete facciones nuevas
-41. 🔴 Mecánicas distintivas del dosier en vez de adaptaciones
+41. 🟡 Mecánicas distintivas del dosier en vez de adaptaciones — Hongos hecho (20 cartas); faltan Corsarios, Enanos, Centauros, Minotauros y Orcos
 42. 🔴 Revisar costes, curvas, textos e historias tras jugar
 43. 🔴 Revisar parecidos de arte (Hongos, Enanos, Corsarios, Minotauros)
 44. 🔴 Revisar proporción de ilustración, símbolos y fuentes de todas las facciones

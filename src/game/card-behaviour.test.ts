@@ -124,7 +124,8 @@ const amountOf = (effect: CardEffect) => ('amount' in effect ? effect.amount : u
 
 describe('Mejora 254 · cada carta hace lo que dice', () => {
   it('hay un buen número de cartas medibles', () => {
-    expect(measurable.length).toBeGreaterThan(100);
+    // Baja al sustituir adaptaciones genéricas por reglas del dosier (mejora 41), que tienen sus propias pruebas.
+    expect(measurable.length).toBeGreaterThan(80);
   });
 
   it('la cifra que aplica el motor aparece en el texto de la carta', () => {
@@ -219,7 +220,9 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
     const silent: string[] = [];
     // Estas solo actúan en una situación concreta: cada una tiene su escenario abajo.
     const SITUATIONAL = new Set(['estampida-del-rebano', 'la-caza-en-manada', 'puesta-de-primavera', 'banquete-tras-la-batalla', 'eclipse',
-      'karma', 'cuenta-de-los-dias', 'plano-maestro', 'santiago-y-cierra-espana']);
+      'karma', 'cuenta-de-los-dias', 'plano-maestro', 'santiago-y-cierra-espana',
+      // Mejora 41: necesitan una red de Hongos; su escenario está en hongos-dossier.test.ts.
+      'hongos-la-gran-conexion']);
     for (const card of CARDS.filter((candidate) => candidate.type === 'instant' && !SITUATIONAL.has(candidate.id))) {
       let acted = false;
       for (const board of BOARDS) {

@@ -1,0 +1,256 @@
+{
+ "_nota": "Mejora 41: reglas del dosier que sustituyen a las adaptaciones de factionComplements.json (generado por tools/integrate-faction-complements.py). Se aplican al cargar las cartas en cards.ts.",
+ "cards": {
+  "hongos-explorador-de-las-geodas": {
+   "rules": "Al entrar, escruta 1.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "scry",
+     "amount": 1
+    }
+   ]
+  },
+  "hongos-constructor-del-micelio": {
+   "rules": "Al entrar, una estructura aliada de su red recupera 2 de Resistencia.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-entry-repair",
+     "value": 2
+    }
+   ]
+  },
+  "hongos-portador-de-luz-esporada": {
+   "rules": "Al entrar, otra unidad aliada de su red gana +1 Ataque hasta el final del turno.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-entry-attack",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-anciano-de-las-geodas": {
+   "rules": "Al comienzo de tu turno, si comparte red con otra pieza, escruta 1.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-start-scry-connected",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-defensor-de-las-laminas": {
+   "rules": "Guardián. Al entrar, gana escudo 1 si comparte red con otra pieza.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-self-entry-shield",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-mensajero-de-la-red": {
+   "rules": "Al entrar, otra unidad aliada de su red gana +1 Movimiento hasta el final del turno.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-entry-move",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-espora-protectora": {
+   "rules": "Una unidad aliada gana escudo 2.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "target-shield",
+     "value": 2
+    }
+   ]
+  },
+  "hongos-canto-de-los-filamentos": {
+   "rules": "Una unidad aliada y hasta otra unidad aliada de su red ganan +1 Ataque hasta el final del turno.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-canto",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-resplandor-subterraneo": {
+   "rules": "Cura 3 a una unidad aliada; escruta 1.",
+   "effects": [
+    {
+     "kind": "heal-unit",
+     "amount": 3
+    },
+    {
+     "kind": "scry",
+     "amount": 1
+    }
+   ]
+  },
+  "hongos-enlace-vivo": {
+   "rules": "Mueve una unidad aliada una casilla a un destino legal. Si queda conectada a otra pieza, gana +1/+1 permanente.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-link"
+    }
+   ]
+  },
+  "hongos-ecos-de-la-comunidad": {
+   "rules": "Roba 1 carta; roba otra si controlas una red de al menos tres piezas.",
+   "effects": [
+    {
+     "kind": "draw",
+     "amount": 1
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-draw-large-network",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-luz-entre-sombras": {
+   "rules": "Inflige 2 de daño a una pieza enemiga.",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 2,
+     "target": "enemy-piece"
+    }
+   ]
+  },
+  "hongos-floracion-del-valle": {
+   "rules": "Cura 2 a todas tus unidades y repara 2 a tus estructuras.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "heal-all-own",
+     "value": 2
+    }
+   ]
+  },
+  "hongos-la-gran-conexion": {
+   "rules": "Elige una unidad aliada: ella y las demás unidades aliadas de su red ganan +2/+2 permanente.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-power-buff",
+     "value": 2
+    }
+   ]
+  },
+  "hongos-torre-de-las-raices": {
+   "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada de su red.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-start-heal-network",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-huerto-de-la-caverna": {
+   "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "start-heal-nexus",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-puente-de-filamentos": {
+   "rules": "Cuenta como pieza de Hongos para conectar la red. Al entrar, escruta 1.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "scry",
+     "amount": 1
+    }
+   ]
+  },
+  "hongos-observatorio-de-geodas": {
+   "rules": "Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-start-draw-connected",
+     "value": 1
+    }
+   ]
+  },
+  "hongos-nido-de-luz": {
+   "rules": "La primera unidad aliada que entra en su red cada turno gana +1 Vida permanente.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-entry-health"
+    }
+   ]
+  },
+  "hongos-corazon-del-micelio": {
+   "rules": "Al comienzo de tu turno, otra unidad aliada de su red elegida gana +1/+1 permanente.",
+   "effects": [
+    {
+     "kind": "passive",
+     "id": "mycelium-node"
+    },
+    {
+     "kind": "passive",
+     "id": "mycelium-start-buff-choice",
+     "value": 1
+    }
+   ]
+  }
+ }
+}

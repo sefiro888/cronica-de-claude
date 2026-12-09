@@ -487,9 +487,11 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
   if (decision.kind === 'mycelium') {
     const source = state.board.find((piece) => piece.instanceId === decision.networkSourceId && piece.owner === decision.owner);
     if (!source) return [];
+    // Reparar elige una estructura dañada de la red; el resto, otra unidad.
+    const repair = decision.reason === 'mycelium-repair';
     return myceliumNetwork(state, source).filter((piece) => piece.instanceId !== source.instanceId
-      && pieceDefinition(piece)?.type === 'unit'
-      && (decision.reason !== 'mycelium-heal' || piece.currentHealth < maximumPieceHealth(piece)))
+      && pieceDefinition(piece)?.type === (repair ? 'structure' : 'unit')
+      && (decision.reason !== 'mycelium-heal' && !repair || piece.currentHealth < maximumPieceHealth(piece)))
       .map((piece) => ({ pieceId: piece.instanceId }));
   }
   if (decision.kind === 'mycelium-power') return state.board.filter((piece) => piece.owner === decision.owner
@@ -1293,6 +1295,7 @@ export const spellNeedsPiece = (card: CardDefinition): boolean =>
       effect.kind === 'grant-formation' || effect.kind === 'heal-unit' || effect.kind === 'silence-unit' || effect.kind === 'mine-structure' ||
       (effect.kind === 'passive' && effect.id === 'curse-drain-health') ||
       (effect.kind === 'passive' && effect.id === 'target-attack-until-end') ||
+      (effect.kind === 'passive' && (effect.id === 'mycelium-canto' || effect.id === 'mycelium-link')) ||
       (effect.kind === 'passive' && effect.id === 'target-permanent-buff') ||
       (effect.kind === 'passive' && (effect.id === 'target-shield' || effect.id === 'target-petardazo')) ||
       (effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed') ||
@@ -1829,6 +1832,23 @@ const resolveSpell = (
       if (victim) next = damagePiece(next, victim.instanceId, effect.value ?? 1, caster, card.vfx.impactEffect, undefined, card);
     } else if (effect.kind === 'passive' && effect.id === 'target-petardazo' && targetPiece?.owner === caster) {
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, grantedPetardazo: 'permanent' }));
+    } else if (effect.kind === 'passive' && effect.id === 'mycelium-canto' && targetPiece?.owner === caster) {
+      // Canto de los Filamentos: la elegida y, si quieres, otra de su red ganan Ataque hasta el final del turno.
+      const amount = effect.value ?? 1;
+      next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, attackModifier: piece.attackModifier + amount }));
+      next = queueDecision(next, caster, card.id, { kind: 'mycelium', remaining: 1, optional: true, networkSourceId: targetPiece.instanceId, reason: 'mycelium-attack', amount });
+    } else if (effect.kind === 'passive' && effect.id === 'mycelium-link' && targetPiece?.owner === caster) {
+      // Enlace Vivo: mueve una casilla a la elegida; si acaba conectada, +1/+1 permanente.
+      next = queueDecision(next, caster, card.id, { kind: 'move', remaining: 1, optional: false, distance: 1, onlyPieceId: targetPiece.instanceId, reason: 'mycelium-link' });
+    } else if (effect.kind === 'passive' && effect.id === 'mycelium-draw-large-network') {
+      // Ecos de la Comunidad: roba otra más si alguna red propia tiene tres piezas o más.
+      if (next.board.some((piece) => piece.owner === caster && myceliumNetwork(next, piece).length >= 3)) next = resolveDrawAndDiscard(next, caster, effect.value ?? 1, 0);
+    } else if (effect.kind === 'passive' && effect.id === 'heal-all-own') {
+      // Floración del Valle: cura a todas tus unidades y repara tus estructuras.
+      const amount = effect.value ?? 1;
+      for (const piece of next.board.filter((candidate) => candidate.owner === caster && candidate.currentHealth < maximumPieceHealth(candidate))) {
+        next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, currentHealth: Math.min(maximumPieceHealth(unit), unit.currentHealth + amount) }));
+      }
     } else if (effect.kind === 'passive' && effect.id === 'target-attack-until-end' && targetPiece?.owner === caster) {
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({
         ...piece,
@@ -2309,6 +2329,7 @@ const cardTargetRejectionReason = (
   const friendlyBuff = card.effects.some(
     (effect) => effect.kind === 'passive' && (
       effect.id === 'target-attack-until-end' || effect.id === 'target-permanent-buff' || effect.id === 'sacrifice-return-buffed' || effect.id === 'target-shield' || effect.id === 'target-petardazo'
+      || effect.id === 'mycelium-canto' || effect.id === 'mycelium-link'
     ),
   );
   if (friendlyBuff && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Solo puede apuntar a una unidad aliada.';
@@ -2760,10 +2781,21 @@ export const playCard = (
           }));
         }
       }
+      const ENTRY_REASONS: Readonly<Record<string, NonNullable<BoardDecision['reason']>>> = {
+        'mycelium-entry-heal': 'mycelium-heal', 'mycelium-entry-buff': 'mycelium-buff', 'mycelium-entry-attack': 'mycelium-attack',
+        'mycelium-entry-move': 'mycelium-move', 'mycelium-entry-repair': 'mycelium-repair',
+      };
       for (const effect of card.effects) {
-        if (effect.kind !== 'passive' || (effect.id !== 'mycelium-entry-heal' && effect.id !== 'mycelium-entry-buff')) continue;
+        if (effect.kind !== 'passive') continue;
+        // Defensor de las Láminas: escudo propio si entra ya conectado.
+        if (effect.id === 'mycelium-self-entry-shield' && network.length >= 2) {
+          next = updatePiece(next, arriving.instanceId, (current) => ({ ...current, statuses: [...current.statuses.filter((status) => status.kind !== 'shielded'),
+            { kind: 'shielded', amount: Math.max(effect.value ?? 1, current.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0) }] }));
+        }
+        const reason = ENTRY_REASONS[effect.id];
+        if (!reason) continue;
         next = queueDecision(next, playerId, card.id, { kind: 'mycelium', remaining: 1, optional: false,
-          networkSourceId: arriving.instanceId, reason: effect.id === 'mycelium-entry-heal' ? 'mycelium-heal' : 'mycelium-buff', amount: effect.value ?? 1 });
+          networkSourceId: arriving.instanceId, reason, amount: effect.value ?? 1 });
       }
     }
     // Forja — la Remachadora repara al entrar: la estructura aliada más
@@ -4219,6 +4251,15 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'mycelium-start-draw-connected') {
         const current = next.board.find((piece) => piece.instanceId === source.instanceId);
         if (current && myceliumNetwork(next, current).length >= 2) next = resolveDrawAndDiscard(next, owner, value, 0);
+      } else if (effect.id === 'mycelium-start-scry-connected') {
+        // Anciano de las Geodas: escruta si comparte red con otra pieza.
+        const current = next.board.find((piece) => piece.instanceId === source.instanceId);
+        if (current && myceliumNetwork(next, current).length >= 2) next = enqueue(next, { type: 'spell', actorId: owner, targetId: source.instanceId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+      } else if (effect.id === 'start-heal-nexus') {
+        next = healNexus(next, owner, value);
+      } else if (effect.id === 'mycelium-start-buff-choice') {
+        // Corazón del Micelio: otra unidad de su red, elegida, gana +1/+1 permanente.
+        next = queueDecision(next, owner, source.cardId, { kind: 'mycelium', remaining: 1, optional: false, networkSourceId: source.instanceId, reason: 'mycelium-buff', amount: value });
       } else if (effect.id === 'dwarf-start-heal-closed-gates') {
         const closed = (next.gates ?? []).filter((gate) => gate.owner === owner && !gate.open).length;
         next = healNexus(next, owner, Math.min(closed, value));
@@ -4575,7 +4616,10 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     }
   } else if (decision.kind === 'mycelium' && piece) {
     const amount = decision.amount ?? 1;
-    if (decision.reason === 'mycelium-heal') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, currentHealth: Math.min(maximumPieceHealth(unit), unit.currentHealth + amount) }));
+    if (decision.reason === 'mycelium-heal' || decision.reason === 'mycelium-repair') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, currentHealth: Math.min(maximumPieceHealth(unit), unit.currentHealth + amount) }));
+    // Hasta el final del turno: el Ataque vuelve a su bono permanente y el Movimiento a cero al cerrar el turno.
+    if (decision.reason === 'mycelium-attack') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, attackModifier: unit.attackModifier + amount }));
+    if (decision.reason === 'mycelium-move') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, movementModifier: (unit.movementModifier ?? 0) - amount }));
     if (decision.reason === 'mycelium-buff') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit,
       attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,
       currentHealth: unit.currentHealth + amount, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + amount }));
@@ -4597,6 +4641,12 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, position: to,
       ...(decision.reason === 'centaur-retreat' ? { centaurRetreatUsedTurn: state.turn } : {}) }));
     if (piece.owner === decision.owner) next = recordOwnMovement(next, piece.instanceId, piece.position);
+    if (decision.reason === 'mycelium-link') {
+      const moved = next.board.find((unit) => unit.instanceId === piece.instanceId);
+      if (moved && myceliumNetwork(next, moved).length >= 2) next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit,
+        attackModifier: unit.attackModifier + 1, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + 1,
+        currentHealth: unit.currentHealth + 1, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + 1 }));
+    }
     next = consumeSpoilsOnArrival(next, piece.instanceId, pieceDefinition(piece));
     next = applyMarekMistArrival(next, piece.instanceId);
     next = enqueue(next, { type: 'move', actorId: piece.instanceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360 });

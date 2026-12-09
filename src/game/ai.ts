@@ -145,7 +145,7 @@ const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): S
     return movedAlly ? { kind: 'piece', pieceId: movedAlly.instanceId } : undefined;
   }
   const friendlyBuff = card.effects.some((effect) => effect.kind === 'heal-unit' || effect.kind === 'grant-formation') || card.effects.some(
-    (effect) => effect.kind === 'passive' && ['target-attack-until-end', 'target-permanent-buff', 'target-shield', 'target-petardazo'].includes(effect.id),
+    (effect) => effect.kind === 'passive' && ['target-attack-until-end', 'target-permanent-buff', 'target-shield', 'target-petardazo', 'mycelium-canto', 'mycelium-link'].includes(effect.id),
   );
   if (friendlyBuff) {
     const ally = state.board

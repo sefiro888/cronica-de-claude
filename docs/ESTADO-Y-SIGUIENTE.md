@@ -2,6 +2,19 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 41 en curso: Hongos según su dosier (9 de diciembre de 2026, Claude) — VIGENTE
+
+- Diagnóstico: las 110 cartas de Corsarios (22), Hongos, Enanos, Centauros, Minotauros (20 cada una) y Orcos (8) entraron el 1 de diciembre con habilidades repartidas por `tools/integrate-faction-complements.py` entre las que el motor ya sabía hacer. Casi ninguna coincidía con su dosier (`tools/datos/siete-facciones-borradores.json`, `docs/DISENO-CARTAS-*.md`).
+- Mecanismo: nuevo `src/game/dossierRules.json` (id → `rules` + `effects`) que `cards.ts` aplica encima de `factionComplements.json` al cargar. El generador no se toca. **Si se vuelve a ejecutar el script, las reglas del dosier siguen mandando.**
+- **Hongos (20 cartas) hecho.** Motor nuevo:
+  - Elecciones de red `mycelium-attack`, `mycelium-move` y `mycelium-repair` (estructuras), más `mycelium-link` en el movimiento.
+  - Pasivas `mycelium-entry-attack`, `mycelium-entry-move`, `mycelium-entry-repair`, `mycelium-self-entry-shield`, `mycelium-start-scry-connected`, `start-heal-nexus` y `mycelium-start-buff-choice`.
+  - Hechizos `mycelium-canto`, `mycelium-link`, `mycelium-draw-large-network` y `heal-all-own`.
+  - La Gran Conexión reutiliza `mycelium-power-buff` con valor 2.
+- La IA sabe apuntar Canto y Enlace a una aliada. El diálogo táctico rotula cada elección («Elige quién gana +1 de Ataque este turno», etc.).
+- Pruebas: `src/game/hongos-dossier.test.ts` (18, una por carta). Vitest 144 archivos / 1116 pruebas, lint limpio, 200 partidas del agitador, e2e `hongos-cruces-micelio` y `hongos-smoke` en verde.
+- **Pendiente de la 41:** Corsarios, Enanos, Centauros, Minotauros y Orcos, con el mismo método (comparar dosier y actual, reutilizar efectos existentes, añadir lo mínimo al motor, una prueba por carta).
+
 ## Mejora 148: pruebas de propiedad del motor (9 de diciembre de 2026, Claude) — VIGENTE
 
 - Nuevo `src/game/engine-properties.test.ts`. Un agitador con semilla (mulberry32) juega partidas mezclando turnos completos de la IA y acciones al azar de todos los tipos, muchas ilegales a propósito: casillas fuera del tablero, ids inexistentes, el jugador sin turno, objetivos del bando equivocado, Ofrendas, poderes, devorar, romper obstáculos.

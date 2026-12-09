@@ -3,6 +3,7 @@ import { CardDefinitionSchema } from './schemas';
 import { READY_EXPANSION_CARDS } from './expansionCards';
 import colososData from './colososData.json' with { type: 'json' };
 import factionComplementsData from './factionComplements.json' with { type: 'json' };
+import dossierRulesData from './dossierRules.json' with { type: 'json' };
 import type { CardDefinition, CardSfx, FactionId, ManaCost } from './types';
 
 type CardSeed = Omit<
@@ -4526,7 +4527,16 @@ const colososCards: readonly CardDefinition[] = colososData.map((entry) => {
     set: 'NEX-26 · La Era de los Colosos' } as CardSeed);
 });
 
-const factionComplements = factionComplementsData.map((seed) => defineCard(seed as CardSeed));
+/**
+ * Mejora 41: las facciones del 1 de diciembre entraron con habilidades
+ * adaptadas a lo que el motor ya sabía hacer. `dossierRules.json` devuelve a
+ * cada carta la regla de su dosier; las palabras clave se deducen del texto.
+ */
+const dossierRules = dossierRulesData.cards as Readonly<Record<string, { readonly rules: string; readonly effects: CardSeed['effects'] }>>;
+const factionComplements = factionComplementsData.map((seed) => {
+  const dossier = dossierRules[seed.id];
+  return defineCard((dossier ? { ...seed, rules: dossier.rules, effects: dossier.effects } : seed) as CardSeed);
+});
 
 export const CARDS = Object.freeze([
   ...factionComplements,
