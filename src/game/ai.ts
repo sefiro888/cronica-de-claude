@@ -457,18 +457,51 @@ const chooseBestAttack = (state: MatchState, me: PlayerId): GameAction | undefin
   return best?.action;
 };
 
+/**
+ * Carácter de la IA según la facción de su comandante. No toca qué jugadas
+ * son legales ni cómo se ataca: solo cómo mueve las piezas que no tienen un
+ * golpe a mano, para que cada rival se sienta distinto en la mesa.
+ *
+ * - `aggressive`: avanza hacia el Nexo rival en cuanto puede (el de siempre).
+ * - `guarded`: si hay enemigos pisando su mitad, sale a cerrarles el paso
+ *   antes de avanzar; un Nexo defendido por un muro de fichas.
+ * - `opportunist`: entre casillas igual de buenas, se arrima a la presa más
+ *   débil para rematarla en el siguiente paso.
+ */
+export type AiPersonality = 'aggressive' | 'guarded' | 'opportunist';
+
+const GUARDED: ReadonlySet<FactionId> = new Set(['order', 'nature', 'arcane', 'enanos', 'jade', 'fimbul', 'kalevala', 'colosos']);
+const OPPORTUNIST: ReadonlySet<FactionId> = new Set(['shadow', 'void', 'marea', 'plaga', 'corsarios', 'hongos', 'bestiario']);
+
+export const aiPersonality = (faction: FactionId | undefined): AiPersonality =>
+  !faction ? 'aggressive' : GUARDED.has(faction) ? 'guarded' : OPPORTUNIST.has(faction) ? 'opportunist' : 'aggressive';
+
+/** ¿Está la casilla en la mitad de tablero de `owner`? (fila del Nexo propio = su lado). */
+const inOwnHalf = (owner: PlayerId, y: number): boolean =>
+  Math.abs(y - nexusRow(owner)) < Math.abs(y - nexusRow(rivalOf(owner)));
+
 const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position | undefined => {
   const moves = getValidMoves(state, pieceId);
   const rival = rivalOf(me);
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   const card = piece ? CARD_BY_ID[piece.cardId] : undefined;
+  const personality = aiPersonality(seatFaction(state, me));
+  const enemies = state.board.filter((candidate) => candidate.owner === rival);
+  const intruders = personality === 'guarded' ? enemies.filter((enemy) => inOwnHalf(me, enemy.position.y)) : [];
+  const near = (cell: Position, other: BoardPiece) => Math.abs(other.position.x - cell.x) + Math.abs(other.position.y - cell.y);
+  // Distancia al intruso más cercano: el guardián la acorta antes de avanzar.
+  const guardDistance = (cell: Position) => intruders.length ? Math.min(...intruders.map((enemy) => near(cell, enemy))) : 0;
+  // Debilidad de las presas adyacentes: menos Vida, mejor para el oportunista.
+  const preyWeakness = (cell: Position) => personality !== 'opportunist' ? 0
+    : enemies.filter((enemy) => near(cell, enemy) === 1).reduce((best, enemy) => Math.max(best, 10 - enemy.currentHealth), 0);
   return [...moves].sort((left, right) => {
     // Avanza hacia el Nexo rival y prefiere casillas con objetivos adyacentes.
     const leftDistance = distanceToEnemyNexusRow(me, left.y);
     const rightDistance = distanceToEnemyNexusRow(me, right.y);
     const leftTargets = state.board.filter((piece) => piece.owner === rival && Math.abs(piece.position.x - left.x) + Math.abs(piece.position.y - left.y) === 1).length;
     const rightTargets = state.board.filter((piece) => piece.owner === rival && Math.abs(piece.position.x - right.x) + Math.abs(piece.position.y - right.y) === 1).length;
-    return rightTargets - leftTargets || spoilsMoveValue(state, card, right) - spoilsMoveValue(state, card, left) || leftDistance - rightDistance || left.x - right.x;
+    return rightTargets - leftTargets || preyWeakness(right) - preyWeakness(left) || guardDistance(left) - guardDistance(right)
+      || spoilsMoveValue(state, card, right) - spoilsMoveValue(state, card, left) || leftDistance - rightDistance || left.x - right.x;
   })[0];
 };
 

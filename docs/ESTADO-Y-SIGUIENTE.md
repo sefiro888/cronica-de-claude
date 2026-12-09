@@ -23,6 +23,19 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Nexo agonizando:** con 10 de Vida o menos late con doble latido que se acelera cuanto menos le queda. Los cristales y la luz viran al rojo de alarma y el pedestal da un respingo a cada latido. La tensión musical por Vida del Nexo (punto 14) ya existía en `battleStrain`/`setBattleTension`.
 - Verificado con capturas a 1920 y 1366 (lupa sobre la mítica, secuencia de baja a 0,9/1,5/2,1/2,7 s, Nexo a 6). Pasaron 1054 pruebas unitarias, compilación y lint.
 
+### Resto del plan de 22 (9 de diciembre, Claude)
+
+- **6 · Cifras:** ya eran chapas al pie de la carta, sin tapar la ilustración. Con sitio (casilla sin vecinos) se abren hacia las esquinas inferiores (`gap: 26px`); en mesa llena siguen juntas.
+- **8 · Arte vivo en míticas** (`livingArt.ts`): parche `onBeforeCompile` al material de la cara que hace «respirar» la ilustración (±1,2 % de zoom y una deriva mínima) solo dentro de la ventana de arte (`CardFrame.art`); el chasis impreso no se mueve. Un único programa para todas las míticas (`customProgramCacheKey`) precompilado con un guardián. Desactivado con movimiento reducido.
+- **11 · Marca del arma:** el shader de desgaste (`CardSurfaceWear`) dibuja en la carta golpeada la marca del atacante según `attackKindFor`: tajo cruzado, tres zarpazos, estrella de grietas (aplastamiento) u orificio con grietas (flecha, disparo, rayo, púas). Arde al rojo unos 0,7 s y queda como cicatriz oscura mientras la unidad sigue herida.
+- **12 · El escenario reacciona** (`ArenaReaction.tsx`): con una baja, daño al Nexo o 4+ de daño, las luces puntuales del escenario parpadean (se restauran siempre a su intensidad) y cae una cortina de polvo (un `Points` de 90 partículas, inactivo fuera de la reacción).
+- **14 · Tensión del final** y **16 · chispas por facción**: ya existían (`battleStrain`/`setBattleTension`; `FactionSignature`, `HitSpill`, `ImpactBurst`).
+- **15 · Sonido:** la baja suma un golpe sub-grave y un estallido de cristal de tres ráfagas; los golpes (`impact`, `destroy`, ataques físicos, aterrizaje) varían ±5 % de tono para no sonar idénticos.
+- **17 · IA con personalidad** (`aiPersonality` en `ai.ts`): agresiva (avanza), guardiana (Orden, Bosque, Arcano, Enanos, Jade, Fimbul, Kalevala, Colosos: intercepta a los intrusos en su mitad antes de avanzar) y oportunista (Sombra, Vacío, Marea, Plaga, Corsarios, Hongos, Bestiario: se arrima a la presa más débil). Solo cambia el orden de movimientos, no la legalidad ni los ataques. Prueba en `ai-personality.test.ts`; pasan las 712 pruebas del motor.
+- **18 · Previsión al apuntar:** ya existía (`VerdictBadges`, «Vida 1 → 0»).
+- **19 · Teclado:** `1`…`9` eligen la carta de la mano en esa posición (una fuente se juega directamente). Documentado en la guía de cómo jugar. Atajos configurables: pendiente.
+- **20 · Rendimiento**, **21 · equilibrio** y **22 · tutorial en tres partidas:** en curso o pendientes (ver más abajo cuando se registren).
+
 ## Caldera tras las cuatro tandas (9 de diciembre de 2026, Claude)
 
 `PERF_SCENARIO=caldera RUN_FLUIDITY=1`, 32 unidades. A 1920 × 1080: p95 en reposo de **20 ms** (el 4 de diciembre se midieron 70 ms), combate con p95 de 40 ms y máximo de **160 ms** (antes, 130 y 370 ms), y hechizo con p95 de 30 ms y máximo de 100 ms. No se creó ningún programa gráfico nuevo (antes, 64 → 65). A 1366 × 768, tres ejecuciones seguidas variaron mucho: de 190 a 327 fotogramas en 5 s y máximos de combate de 160 a 230 ms. La mejor coincidió con 1920 (p95 de 20 ms en reposo y de 40 ms en combate) y la peor dio 30 y 80 ms. Esa variación parece del equipo, no del cambio, pero **conviene repetir la medición con el equipo en reposo** antes de dar cifras definitivas para 1366. Para seguir reduciendo los picos del combate hace falta perfilar una compilación de producción: el perfil actual incluye la sobrecarga de React en desarrollo (`jsxDEV`).

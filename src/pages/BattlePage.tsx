@@ -956,11 +956,22 @@ export function BattlePage() {
       if (key === 'h') {
         event.preventDefault()
         setHandTucked((current) => !current)
+        return
+      }
+      // 1–9 eligen la carta de la mano en esa posición, de izquierda a
+      // derecha: en PC jugar sin llevar el ratón hasta la mano. Una fuente se
+      // juega directamente, igual que al hacer clic en ella.
+      if (/^[1-9]$/.test(key) && player?.mulliganTaken) {
+        const instance = player.hand[Number(key) - 1]
+        if (instance) {
+          event.preventDefault()
+          onHandSelect(instance.instanceId)
+        }
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected])
+  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect])
 
   const closeHowTo = useCallback(() => {
     const firstTime = !hasSeenHowTo()

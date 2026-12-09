@@ -258,6 +258,12 @@
   font: 800 calc(13px * var(--label-scale, 1))/1 var(--display, Georgia, serif);
 }
 .labelInner .cardStats > .attackStat { border-radius: 22% 22% 45% 45% !important; }
+/* Con la carta sin marco y más grande, el Ataque y la Vida se abren hacia las
+   esquinas inferiores, bajo las cifras impresas, como en una carta física. Solo
+   con sitio: en mesa llena siguen juntas para no invadir la casilla vecina. */
+@media (min-width: 761px) {
+  .labelInner:not([data-crowded]) .cardStats { gap: 26px; }
+}
 .labelInner .cardStats svg, .labelInner[data-compact] .cardStats svg { width: .8em; height: .8em; filter: drop-shadow(0 1px 1px #000); }
 /* En una mesa llena cada casilla proyectada apenas deja sitio para dos cifras.
    El modo compacto conserva ataque y vida por color, y la selección recupera

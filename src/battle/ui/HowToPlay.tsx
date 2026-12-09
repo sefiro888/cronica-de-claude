@@ -90,6 +90,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
             <li><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> mueven el cursor por el tablero</li>
             <li><kbd>Enter</kbd> actúa en la casilla enfocada (elegir, mover, atacar o desplegar)</li>
             <li><kbd>N</kbd> ataca al Nexo rival con la unidad elegida</li>
+            <li><kbd>1</kbd>…<kbd>9</kbd> eligen la carta de la mano en esa posición</li>
             <li><kbd>E</kbd> cede el turno · <kbd>I</kbd> ficha de la carta · <kbd>H</kbd> esconde la mano · <kbd>Esc</kbd> cancela</li>
           </ul>
         </section>
