@@ -216,7 +216,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 175. 🟢 V25 · Grietas en la losa — ya existía (cráteres con 4+ de daño)
 176. 🟢 V26 · Contraataque visible — hecho: trazo de vuelta del defensor al atacante y rótulo «Contraataque» en la cifra
 177. 🟡 V27 · Esquiva o bloqueo — «Bloqueado» al absorber escudo; no hay esquiva en el motor
-178. 🟡 V28 · Veneno, fuego y hielo con estado visual — iconos de estado en la etiqueta; faltan efectos sobre la carta
+178. 🟢 V28 · Veneno, fuego y hielo con estado visual — ya existía: escarcha, maldición y contagio se pintan sobre la carta; el motor no tiene veneno ni fuego como estados
 179. 🟢 V29 · Daño a distancia con trazo — hecho: arco de luz del atacante elegido al objetivo bajo el ratón (puede quedar en parte tras el cartel de previsión)
 180. 🟢 V30 · Ataque al Nexo épico — ya existía (acercamiento al Nexo golpeado y rotura con fragmentos)
 
@@ -275,7 +275,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 222. 🟡 V72 · Iconos de estado flotantes — iconos en la etiqueta; faltan en 3D
 223. 🟢 V73 · Flechas de amenaza — ya existía (ThreatOverlay)
 224. 🟢 V74 · Comparador de fuerza — ya existía (previsión «Vida 6 → 4»)
-225. 🟡 V75 · Resumen del turno rival — quedan anillos de golpes recientes unos segundos; faltan las flechas del turno rival
+225. 🟢 V75 · Resumen del turno rival — hecho: al volver tu turno, flechas fantasma azules con los movimientos y ataques del rival durante 4,5 s (e2e/resumen-rival)
 226. 🟢 V76 · Recuento de unidades por bando — hecho
 
 ### Interfaz en batalla

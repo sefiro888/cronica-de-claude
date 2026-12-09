@@ -2167,6 +2167,30 @@ function Scene(props: Board3DProps) {
     })
   }, [props.pendingEvents, props.activeEvent])
   const [trophies, setTrophies] = useState<ReadonlyMap<string, number>>(new Map())
+  // Resumen del turno rival (V75): se apuntan sus movimientos y ataques y,
+  // al volver tu turno, se dibujan como flechas fantasma unos segundos.
+  // Estado derivado durante el render: se compara con el último evento visto.
+  const [rivalTrail, setRivalTrail] = useState<{ readonly seen?: string; readonly routes: readonly (readonly [readonly [number, number], readonly [number, number]])[]; readonly shown: boolean; readonly turnOf: PlayerId }>({ routes: [], shown: false, turnOf: props.state.activePlayer })
+  {
+    const event = props.activeEvent
+    const rivalTurn = props.state.activePlayer !== props.localPlayerId
+    if (props.state.activePlayer !== rivalTrail.turnOf) {
+      // Cambio de turno: al empezar el tuyo se muestran; al empezar el suyo se vacían.
+      setRivalTrail({ seen: rivalTrail.seen, routes: rivalTurn ? [] : rivalTrail.routes, shown: !rivalTurn && rivalTrail.routes.length > 0, turnOf: props.state.activePlayer })
+    } else if (event && event.id !== rivalTrail.seen && rivalTurn) {
+      const actor = event.type === 'attack' ? props.state.board.find((unit) => unit.instanceId === event.actorId)?.position ?? event.from : event.from
+      const cell = event.type === 'attack' ? props.state.board.find((unit) => unit.instanceId === event.targetId)?.position ?? event.to : event.to
+      const target = cell ? [boardX(cell.x), boardZ(cell.y)] as const : event.targetId ? NEXUS_WORLD[event.targetId] : undefined
+      const route = (event.type === 'move' || event.type === 'attack') && actor && target
+        ? [[boardX(actor.x), boardZ(actor.y)], target] as const : undefined
+      setRivalTrail({ ...rivalTrail, seen: event.id, routes: route ? [...rivalTrail.routes, route].slice(-8) : rivalTrail.routes })
+    }
+  }
+  useEffect(() => {
+    if (!rivalTrail.shown) return undefined
+    const timer = window.setTimeout(() => setRivalTrail((current) => ({ ...current, routes: [], shown: false })), 4500)
+    return () => window.clearTimeout(timer)
+  }, [rivalTrail.shown])
   // Venganza (V36): las aliadas vecinas de la caída se giran hacia quien la
   // mató. El tablero se lee por ref para no reiniciar el efecto (y perder el
   // temporizador) cada vez que cambia una ficha.
@@ -2351,6 +2375,9 @@ function Scene(props: Board3DProps) {
           ? <RoutePreview key={`${mover.instanceId}-${cellKey(props.cursorCell)}`} from={mover.position} to={props.cursorCell} reducedMotion={props.reducedMotion} />
           : null
       })()}
+      {rivalTrail.shown && !props.photoMode && rivalTrail.routes.map(([from, to], index) => (
+        <AimLine key={`rival-${index}`} from={from} to={to} tint="arcane" opacity={0.5} reducedMotion={props.reducedMotion} />
+      ))}
       {props.cursorCell && <CursorMarker position={props.cursorCell} elevation={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation(props.cursorCell) : 0} reducedMotion={props.reducedMotion} hazard={props.movementHazards?.get(cellKey(props.cursorCell))} />}
       {/* En la Caldera, la costura es un río de lava que parte el tablero. */}
       {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle}
