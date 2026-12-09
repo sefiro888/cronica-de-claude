@@ -145,6 +145,8 @@ describe.skipIf(!RUN)('equilibrio entre facciones', () => {
       )
     }
     writeFileSync(process.env.BALANCE_DECKS_OUT ?? 'balance-decks.txt', lines.join('\n'), 'utf8')
-    expect(STARTER_DECKS.length).toBe(19)
+    // Antes se fijaba a 19 y se quedó atrás con las facciones nuevas: lo que
+    // importa es que el informe cubra todos los mazos, no un número concreto.
+    expect(lines.filter((line) => line.startsWith('  cartas=')).length).toBe(STARTER_DECKS.length)
   })
 })
