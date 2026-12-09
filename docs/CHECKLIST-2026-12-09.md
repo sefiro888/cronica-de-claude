@@ -298,7 +298,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ### Ambiente y sonido ligado a lo visual
 241. 🟢 V91 · Sonido espacial — hecho: panorámica según la columna del suceso
-242. 🔴 V92 · Silencio dramático
+242. 🟢 V92 · Silencio dramático — hecho: la música cae casi a cero durante la presentación del golpe decisivo
 243. 🔴 V93 · Pasos por tipo de unidad
 244. 🔴 V94 · Ambiente por escenario más rico
 245. 🟢 V95 · Latido cuando tu Nexo está bajo — ya existía (zumbido de tensión que late más rápido cuanto peor va)

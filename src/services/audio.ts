@@ -283,6 +283,8 @@ interface Engine {
   sfx: GainNode
   /** Bus de música: la capa ambiental de fondo. */
   music: GainNode
+  /** Atenuador de la música tras el volumen del usuario, para silencios dramáticos. */
+  duck: GainNode
   /** Envío compartido a la reverberación. */
   reverb: GainNode
 }
@@ -332,7 +334,11 @@ const getEngine = (): Engine | null => {
     const sfx = context.createGain()
     const music = context.createGain()
     sfx.connect(master)
-    music.connect(master)
+    // La música pasa por un atenuador propio: applyMix fija el volumen del
+    // usuario en `music` y los silencios dramáticos se programan aquí sin pisarlo.
+    const duck = context.createGain()
+    music.connect(duck)
+    duck.connect(master)
 
     const reverb = context.createGain()
     reverb.gain.value = 0.22
@@ -340,7 +346,7 @@ const getEngine = (): Engine | null => {
     convolver.buffer = buildImpulse(context)
     reverb.connect(convolver).connect(master)
 
-    engine = { context, sfx, music, reverb }
+    engine = { context, sfx, music, duck, reverb }
     applyMix()
     return engine
   } catch {
@@ -363,6 +369,21 @@ const applyMix = (): void => {
 export const setAudioMix = (next: Partial<typeof mix>): void => {
   mix = { ...mix, ...next }
   applyMix()
+}
+
+/**
+ * Silencio dramático (V92): antes del golpe decisivo la música cae casi a cero
+ * y vuelve poco a poco tras `holdSeconds`. Los efectos no se tocan: el impacto
+ * suena en el silencio.
+ */
+export const duckMusic = (holdSeconds: number): void => {
+  const active = getEngine()
+  if (!active || mix.muted) return
+  const { gain } = active.duck
+  const now = active.context.currentTime
+  gain.cancelScheduledValues(now)
+  gain.setTargetAtTime(0.06, now, 0.08)
+  gain.setTargetAtTime(1, now + Math.max(0.2, holdSeconds), 0.45)
 }
 
 /**

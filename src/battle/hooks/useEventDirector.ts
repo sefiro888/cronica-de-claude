@@ -3,7 +3,7 @@ import { CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type PlayerId } from 
 import { HURT_QUOTE_DAMAGE, quoteFor, type QuoteMoment } from '../commanderQuotes'
 import { attackKindFor } from '../attackStyle'
 import { REPLAY_MARK } from '../../store/match'
-import { playSynthCue, type SoundCue } from '../../services/audio'
+import { duckMusic, playSynthCue, type SoundCue } from '../../services/audio'
 import { useMatchStore } from '../../store/match'
 import type { PreferencesState } from '../../store/preferences'
 import { ARRIVAL_LANDING } from '../arrivalMotion'
@@ -196,6 +196,9 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
           setExchange(opened)
           // El golpe decisivo se queda un poco más en pantalla antes de caer.
           setDuelHold({ key: next.id, durationMs: finisher ? introMs * 1.35 : introMs })
+          // Silencio antes del remate (V92): la música calla mientras se presenta
+          // (duckMusic ya respeta el silencio de la mezcla).
+          if (finisher) duckMusic((introMs * 1.35) / 1000)
         }, 0)
         return () => window.clearTimeout(deferred)
       }
