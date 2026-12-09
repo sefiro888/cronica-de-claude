@@ -2,6 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
+import '@fontsource/cinzel/latin-500.css'
+import '@fontsource/cinzel/latin-700.css'
+import '@fontsource/cinzel/latin-900.css'
 import './styles/global.css'
 
 /**

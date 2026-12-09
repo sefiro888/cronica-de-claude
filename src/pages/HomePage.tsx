@@ -5,11 +5,11 @@ import { FactionSigil } from '../components/FactionSigil'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
 import { evaluateAchievements } from '../store/achievements'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
+import { FeatureMedallions, PlayerChronicle } from './home/HomeStats'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useRecords } from '../store/records'
 import { useCollection } from '../store/collection'
-import { StreakEmblem } from '../components/ProfileBadges'
 import { TOWER_FLOORS } from '../store/tower'
 import { withBase } from '../utils/assets'
 import { gameFacts, resumableMatch, summarizeForHome } from './home/homeSummary'
@@ -26,9 +26,7 @@ export function HomePage() {
   const records = useRecords((state) => state.records)
   const packs = useCollection((state) => state.packs)
   const match = useMatchStore((state) => state.match)
-  const matchMode = useMatchStore((state) => state.mode)
-  const resumePath = matchMode === 'adventure' ? '/battle?adventure=1'
-    : match && 'towerPreparation' in match ? '/battle?tower=1' : '/battle'
+  const resumePath = match && 'towerPreparation' in match ? '/battle?tower=1' : '/battle'
   const setSelectedDeck = usePreferences((state) => state.setSelectedDeck)
   const resume = useMemo(() => resumableMatch(match), [match])
   const me = useMemo(() => summarizeForHome(records), [records])
@@ -59,34 +57,14 @@ export function HomePage() {
         <div className={styles.heroCaption} aria-hidden="true"><span>EL NEXO</span>Todos los caminos se encuentran aquí.</div>
       </section>
 
-      <div className={styles.featureStrip} aria-label="Características del prototipo">
-        <div><strong>{facts.board}</strong><span>El campo de batalla</span></div>
-        <div><strong>{facts.cards}</strong><span>Cartas originales</span></div>
-        <div><strong>{PLAYABLE_FACTIONS.length}</strong><span>Facciones sin límites</span></div>
-        <div><strong>{facts.cardsPerDeck}</strong><span>Cartas en tu mazo</span></div>
-      </div>
+      <FeatureMedallions facts={{ board: facts.board, cards: facts.cards, factions: PLAYABLE_FACTIONS.length, cardsPerDeck: facts.cardsPerDeck }} />
 
       {me.hasHistory && (
-        <section className={styles.you} aria-label="Tu progreso">
-          <div className={styles.youStats}>
-            <span><strong>{me.played}</strong><small>Escaramuzas</small></span>
-            <span><strong>{me.won}</strong><small>Victorias</small></span>
-            <span><strong>{me.winRate}%</strong><small>Acierto</small></span>
-            <span data-streak={me.streak > 0 ? 'win' : me.streak < 0 ? 'loss' : undefined}><strong>{me.streak === 0 ? '—' : `${me.streak > 0 ? '+' : ''}${me.streak}`}</strong><small>{me.streak >= 0 ? 'Racha' : 'Racha adversa'}</small></span>
-            <span><strong>{unlocked}/{achievements.length}</strong><small>Logros</small></span>
-          </div>
-          <div className={styles.youAside}>
-            <div className={styles.dailyCard} data-done={daily.done}><small>Reto de hoy{daily.done ? ' · completado' : ''}</small><strong>{daily.title}</strong><span>{daily.description}</span></div>
-            {me.lastDeckName && <p className={styles.lastDeck}>Última partida con <strong>{me.lastDeckName}</strong></p>}
-            {/* Racha y sobres: lo que dan las victorias, con acceso directo al álbum. */}
-            <div className={styles.rewards}>
-              <StreakEmblem streak={Math.max(0, me.streak)} />
-              <Link className={styles.packLink} to="/album" data-ready={packs > 0 || undefined}>
-                ✦ {packs > 0 ? `${packs} ${packs === 1 ? 'sobre por abrir' : 'sobres por abrir'}` : 'Álbum de colección'}
-              </Link>
-            </div>
-          </div>
-        </section>
+        <PlayerChronicle progress={{
+          played: me.played, won: me.won, winRate: me.winRate, streak: me.streak,
+          unlocked, achievements: achievements.length, lastDeckName: me.lastDeckName,
+          daily, packs,
+        }} />
       )}
 
       <section id="territorios" className={styles.atlas} aria-labelledby="atlas-title">

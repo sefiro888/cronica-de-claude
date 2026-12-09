@@ -26,6 +26,8 @@
   --radius-lg: 24px;
   --shadow: 0 22px 70px rgba(0, 0, 0, 0.5);
   --display: Georgia, "Times New Roman", serif;
+  /* Letra de inscripción para títulos épicos, cifras y la barra principal. */
+  --epic: Cinzel, Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }

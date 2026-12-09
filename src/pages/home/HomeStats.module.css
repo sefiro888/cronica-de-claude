@@ -1,0 +1,95 @@
+/* Cifras del inicio: medallones de oro con números de inscripción. */
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.count { display: inline-flex; align-items: baseline; font-variant-numeric: lining-nums tabular-nums; }
+
+.features { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: repeat(4, 1fr); padding: 46px max(28px, 7vw) 42px;
+  background:
+    radial-gradient(ellipse 50% 120% at 50% 0%, #e9bd5814, transparent 70%),
+    repeating-linear-gradient(90deg, #ffffff04 0 1px, transparent 1px 64px),
+    linear-gradient(180deg, #0a1018, #0e1722 50%, #0a1018); }
+/* Filos dorados arriba y abajo, con brillo central. */
+.features::before, .features::after { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #c9a96a 30%, #fff0c4 50%, #c9a96a 70%, transparent); box-shadow: 0 0 12px #e9bd5866; }
+.features::before { top: 0; }
+.features::after { bottom: 0; }
+.featuresGlow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 12% 60%, #6fb6ff12, transparent 30%), radial-gradient(circle at 88% 40%, #b07cff10, transparent 30%); animation: glowDrift 12s ease-in-out infinite alternate; }
+@keyframes glowDrift { to { transform: translateX(3%); opacity: .6; } }
+
+.medallion { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 10px; text-align: center; }
+.features > .medallion + .medallion::before { content: ''; position: absolute; left: 0; top: 12%; bottom: 12%; width: 1px; background: linear-gradient(180deg, transparent, #c9a96a66, transparent); }
+.emblem { position: relative; width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 2px; }
+.emblem::before { content: ''; position: absolute; inset: 7px; transform: rotate(45deg); border: 1px solid #e9c46a99; border-radius: 4px; background: radial-gradient(circle, #f0c06033, #0b121c 75%); box-shadow: 0 0 16px #f0c06033, inset 0 0 8px #000a; transition: transform .5s cubic-bezier(.2, 1.4, .4, 1), box-shadow .3s; }
+.medallion:hover .emblem::before { transform: rotate(225deg) scale(1.08); box-shadow: 0 0 24px #f0c06077, inset 0 0 8px #000a; }
+.glyph { position: relative; width: 20px; height: 20px; fill: none; stroke: #ffe3a0; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #f0c06088); }
+
+.figure { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 900 clamp(40px, 4.6vw, 64px) / 1 var(--epic); letter-spacing: .02em; color: #f6dc9c;
+  filter: drop-shadow(0 2px 0 #2a1806) drop-shadow(0 0 18px #f0c06055); }
+/* El degradado va solo en la cifra visible: si fuera en el contenedor también
+   pintaría el texto oculto para lectores de pantalla y se superpondrían. */
+.gold { background: linear-gradient(180deg, #fffaf0 0%, #f6dc9c 38%, #d19a3e 62%, #fff0c4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.times { margin: 0 .12em; font-size: .55em; font-weight: 500; align-self: center; }
+.label { white-space: nowrap; font: 700 10px var(--epic); letter-spacing: .2em; text-transform: uppercase; color: #b9c6cf; }
+.label::before, .label::after { content: '◆'; display: inline-block; margin: 0 9px; font-size: 6px; vertical-align: 2px; color: #c9a96a; }
+
+/* Tu crónica */
+.chronicle { position: relative; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); grid-template-areas: 'head head' 'trophies daily'; gap: 22px 34px; padding: 38px max(28px, 7vw) 44px;
+  background: radial-gradient(ellipse 60% 100% at 30% 0%, #6fb6ff0d, transparent 70%), linear-gradient(180deg, #0f1a24, #0b141d); border-bottom: 1px solid #c9ac7840; }
+.chronicleHead { grid-area: head; display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.eyebrow { display: flex; align-items: center; gap: 14px; font: 700 13px var(--epic); letter-spacing: .32em; text-transform: uppercase; color: #f2d38a; text-shadow: 0 0 12px #f0c06066; }
+.eyebrow::after { content: ''; width: clamp(60px, 14vw, 220px); height: 1px; background: linear-gradient(90deg, #c9a96a, transparent); }
+.lastDeck { margin: 0; color: #a9b7bd; font-size: 12px; }
+.lastDeck strong { color: #f3e2bd; font-family: var(--epic); letter-spacing: .04em; }
+
+.trophies { grid-area: trophies; display: grid; grid-template-columns: repeat(5, 1fr); align-items: start; gap: 8px; padding: 18px 10px; border: 1px solid #c9a96a33; border-radius: 14px; background: linear-gradient(180deg, #ffffff06, #00000026); box-shadow: inset 0 1px 0 #f3d79a1f, 0 18px 40px #0006; }
+.trophies .figure { font-size: clamp(30px, 3vw, 44px); }
+.trophies .label { font-size: 9px; letter-spacing: .16em; }
+.trophies .label::before, .trophies .label::after { display: none; }
+.medallion[data-tone='win'] .gold { background-image: linear-gradient(180deg, #f2fff6, #94d3ad 55%, #4e9c6d); }
+.medallion[data-tone='win'] .figure { filter: drop-shadow(0 2px 0 #08180e) drop-shadow(0 0 16px #72d49a55); }
+.medallion[data-tone='loss'] .gold { background-image: linear-gradient(180deg, #fff1ee, #e5a39b 55%, #a8483c); }
+.medallion[data-tone='loss'] .figure { filter: drop-shadow(0 2px 0 #1f0806) drop-shadow(0 0 16px #ff6b6544); }
+.medallion[data-tone='win'] .glyph { stroke: #b9f0cc; }
+.medallion[data-tone='loss'] .glyph { stroke: #ffb5aa; }
+.bar { display: block; width: 72px; height: 4px; border-radius: 4px; background: #ffffff14; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: linear-gradient(90deg, #b07c2a, #ffe3a0); box-shadow: 0 0 8px #f0c060; }
+
+/* Anillo de acierto: el porcentaje se dibuja como un aro de oro. */
+.gauge { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gauge svg { width: 104px; height: 104px; transform: rotate(-90deg); overflow: visible; }
+.gaugeTrack { fill: none; stroke: #ffffff12; stroke-width: 6; }
+.gaugeFill { fill: none; stroke: #f0c868; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 6px #f0c060aa); transition: stroke-dashoffset 1.4s cubic-bezier(.2, .8, .2, 1); }
+.gaugeValue { position: absolute; top: 52px; left: 50%; transform: translate(-50%, -50%); font: 900 26px / 1 var(--epic); color: #f6dc9c; }
+
+.daily { grid-area: daily; position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'seal text' 'rewards rewards'; gap: 14px 16px; align-content: start; padding: 22px 22px 20px; border: 1px solid #e9c46a66; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(ellipse 80% 90% at 0% 0%, #e9bd5826, transparent 60%), linear-gradient(160deg, #1c2430, #0e151e); box-shadow: 0 0 0 4px #0b121c, 0 0 0 5px #c9a96a33, 0 18px 40px #0007; }
+.daily::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 40%, #fff3cf14 50%, transparent 60%); background-size: 300% 100%; animation: dailySheen 6s ease-in-out infinite; }
+@keyframes dailySheen { 0%, 60% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+.daily[data-done='true'] { border-color: #94d3ad88; }
+.dailySeal { grid-area: seal; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff0bf, #d39a3a 55%, #7a4c12); box-shadow: 0 0 18px #f0c06088, inset 0 -3px 6px #0006; }
+.dailySeal .glyph { width: 30px; height: 30px; stroke: #2a1806; filter: none; }
+.daily[data-done='true'] .dailySeal { background: radial-gradient(circle at 35% 30%, #e9fff0, #6cc28e 55%, #1f6a3c); box-shadow: 0 0 18px #72d49a88, inset 0 -3px 6px #0006; }
+.dailyText { grid-area: text; display: flex; flex-direction: column; gap: 6px; }
+.dailyText small { font: 700 10px var(--epic); letter-spacing: .26em; text-transform: uppercase; color: #f2d38a; }
+.dailyText strong { font: 700 22px / 1.2 var(--epic); color: #fff4dc; text-shadow: 0 0 14px #f0c06040; }
+.dailyText > span { color: #b5c1c6; font-size: 12px; line-height: 1.6; }
+.rewards { grid-area: rewards; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.packLink { padding: 8px 18px; border: 1px solid #e9c46a; border-radius: 22px; color: #1f1205; background: linear-gradient(180deg, #fff0bf, #e9b44c 50%, #a8741f); font: 700 13px var(--epic); letter-spacing: .04em; text-decoration: none; box-shadow: 0 4px 14px #0007; }
+.packLink:hover { filter: brightness(1.1); }
+.packLink[data-ready] { box-shadow: 0 0 18px #ffc85a99; animation: packCall 1.4s ease-in-out infinite alternate; }
+@keyframes packCall { from { box-shadow: 0 0 8px #ffc85a66; } to { box-shadow: 0 0 26px #ffc85acc; } }
+
+@media (prefers-reduced-motion: reduce) { .featuresGlow, .daily::after, .packLink[data-ready] { animation: none; } .gaugeFill { transition: none; } }
+@media (max-width: 1100px) {
+  .label::before, .label::after { display: none; }
+  .label { letter-spacing: .14em; }
+  .chronicle { grid-template-columns: 1fr; grid-template-areas: 'head' 'trophies' 'daily'; }
+}
+@media (max-width: 720px) {
+  .features { grid-template-columns: repeat(2, 1fr); gap: 26px 10px; padding: 30px 16px; }
+  .features > .medallion:nth-child(even)::before { display: none; }
+  .label::before, .label::after { display: none; }
+  .label { font-size: 9px; letter-spacing: .14em; }
+  .chronicle { padding: 28px 16px 32px; }
+  .trophies { grid-template-columns: repeat(3, 1fr); gap: 18px 4px; }
+  .gauge svg { width: 88px; height: 88px; }
+  .gaugeValue { top: 44px; font-size: 22px; }
+}

@@ -607,7 +607,7 @@
    de la primera vista: se comprime el texto, no la altura de los controles. */
 @media (min-width: 721px) and (max-height: 850px) {
   .hero {
-    min-height: calc(100svh - 82px);
+    min-height: calc(100svh - 88px);
     padding-bottom: 125px;
   }
   .header {

@@ -17,7 +17,6 @@ import {
   type SpellTarget,
 } from '../game'
 import { castImpact, type CastImpact } from '../battle/castImpact'
-import { resolveAdventureAction } from './adventure'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
 import { usePreferences } from './preferences'
 import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
@@ -471,8 +470,7 @@ export const useMatchStore = create<MatchStore>()(
       return false
     }
     const logEntry: MatchLogEntry = { turn: match.turn, by: action.playerId, type: action.type, ...compactAction(match, action), ok: true }
-    const resolved = get().mode === 'adventure' ? resolveAdventureAction(match, result.state) : result.state
-    const { match: cleaned, events } = drainAnimations(resolved)
+    const { match: cleaned, events } = drainAnimations(result.state)
     const description = actionDescription(match, action, events)
     set((current) => ({
       match: cleaned,

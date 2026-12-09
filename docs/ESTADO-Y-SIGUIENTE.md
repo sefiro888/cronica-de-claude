@@ -2,7 +2,53 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Combate y poderes mejor explicados (9 de diciembre de 2026, Claude) — VIGENTE
+## Barra principal e inicio rediseñados; fuera Aventuras y Laboratorio (9 de diciembre de 2026, Claude) — VIGENTE
+
+- **Decisión del propietario**: borrar los modos Aventuras y Laboratorio («no me gustan»). Los modos nuevos (liga, etc.) se harán más adelante.
+  - Borrados `AdventurePage`, `AdventureRoute`, `LaboratoryPage`, `game/adventure*`, `store/adventure*` y sus pruebas e2e; quitadas rutas, enlaces y el código de aventura en `BattlePage`, `HomePage` y `store/match.ts`.
+  - El tipo `mode: 'adventure'` se conserva solo para que una partida antigua guardada se descarte y empiece una escaramuza normal.
+- **Barra de navegación** (`layout/AppShell`): letra de inscripción Cinzel (`@fontsource/cinzel`, licencia OFL, variable `--epic`), cada sección es una gema en rombo que se enciende, rombos separadores entre grupos (jugar · mundo · colección), «Jugar» como placa de oro forjado con destello, filo dorado inferior con gema central y brillo que lo recorre, anillo de runas girando en el emblema. Iconos nuevos para Atlas y Galería. Altura 88 px (móvil 118 px).
+- **Cifras del inicio** (`pages/home/HomeStats.tsx`): medallones con cifras grandes en oro que suben desde cero al aparecer (valor final siempre en el texto para lectores y pruebas), panel «Tu crónica» con anillo de acierto, barra de logros, racha en verde/rojo y el reto del día como sello.
+- Pruebas: lint y tsc limpios, Vitest 1066 pasadas, e2e de inicio, móvil y poderes 44 pasadas. La batería completa previa (bloque de poderes) dio 224 pasadas y 0 fallos.
+- Publicado junto con el bloque «Poderes de facción explicados».
+
+## Poderes de facción explicados (9 de diciembre de 2026, Claude) — VIGENTE (publicado)
+
+Continúa el bloque «Combate y poderes mejor explicados»: ahora los contadores de facción bajo el título del turno también se explican.
+- `pages/battle/factionPowerHints.ts` (función pura, con pruebas) calcula cada lectura:
+  - Mandato, mareas, Extinción, Cuenta del Sol, Hybris, Runo, Juicio y Trofeos;
+  - para cada una: qué es, qué hace ahora y qué falta para el siguiente paso, con tono bueno, aviso o neutro.
+- `FactionPowers.tsx`:
+  - cada contador es un botón que abre un panel con esa explicación; se cierra con la × o con Esc;
+  - cuando una lectura cruza un umbral sale un aviso grande durante 3,4 s. Los umbrales son: Mandato que cambia de manos, Hybris en 6, Juicio activado, nuevo bono de Runo, umbral de Trofeos, Extinción que empieza o es inminente;
+  - la marea y la Cuenta del Sol no avisan, porque cambian a menudo;
+  - el aviso espera mientras haya animación (cola de eventos, foco de hechizo, duelo o cartel de evento) para no taparse con ellas.
+- Pruebas:
+  - `factionPowerHints.test.ts` (nuevo) y `FactionPowers.test.tsx` (actualizado);
+  - e2e `duelos-y-poderes.spec.ts`: el aviso del Mandato tras el hechizo y el panel de la Hybris;
+  - capturas en `tools/captures/duelos-y-poderes/poder-explicado-1366.png` y `aviso-mandato-*.png`.
+
+## Tráiler y dosieres de Héroes y Villanos (9 de diciembre de 2026, Claude) — VIGENTE
+
+Trabajo fuera del repositorio; no cambia código ni hay nada publicado.
+- **Tráiler**: carpeta `Desktop\Trailer-Cronicas-del-Nexo` con:
+  - guion de unos 2 minutos;
+  - 21 prompts de vídeo para Gemini (Veo), en 7 días de 3 vídeos más un día de reserva;
+  - 12 planos del juego para grabar con `Win+Alt+R`;
+  - guía de montaje en CapCut y prompt del logotipo;
+  - 178 referencias en PNG copiadas de `public/assets`: Nexo y mundo, 32 escenarios, 32 comandantes, 79 míticas y 26 sigilos.
+  - 12 comandantes solo existen a 480 px; van marcados `--baja-resolucion` y el guion no los usa.
+- **Dosieres nuevos** en `Desktop\Cronicas-facciones\dosieres`: `FACCION_CAMPEONES.md` (Gesta/Leyenda y Juramento) y `FACCION_PROSCRITOS.md` (Infamia, Precio por su cabeza y Deserción).
+  - Cada uno trae 61 cartas y 2 comandantes para elegir.
+  - Decisión del propietario: personajes inventados, uno por facción de origen, sin repetir y sin las reglas de su facción.
+  - Comprobado que ningún id choca con `src/game`. Se renombraron los nombres que chocaban con comandantes existentes o con nombres de mitos.
+- **Identidad de facciones para Codex**: carpeta `Desktop\Identidad-Facciones`, preparada para que Codex diseñe cartas nuevas sin conocer el juego.
+  - `LEEME.md`, `REPARTO-DEL-MAZO.md` (control de personajes, caras y posturas) y `GUIA-PROMPTS-ARTE.md`.
+  - 26 carpetas, cada una con `FICHA.md` (identidad, ejemplos y lista de cartas existentes), unas 12 imágenes de ejemplo y, si existe, `dosier-original.md`.
+  - Se quitaron de los ejemplos las ilustraciones antiguas con texto dentro.
+- Pendiente: el propietario genera los vídeos poco a poco. Si al grabar el juego aparece algún fallo visual, lo anotará en `03-GRABAR-PARTIDAS.md`.
+
+## Combate y poderes mejor explicados (9 de diciembre de 2026, Claude) — HISTÓRICA
 
 Pedido del propietario: más información de qué pasa cuando una carta choca con otra y poderes más llamativos y mejor explicados. También decidió **aparcar el equilibrio de facciones** (no retocar cartas ni IA por porcentajes).
 - Parte de choque al apuntar (`pages/battle/ClashForecast.tsx`):

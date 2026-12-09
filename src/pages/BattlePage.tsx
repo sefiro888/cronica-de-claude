@@ -78,8 +78,6 @@ import { rejoinRoom } from '../multiplayer/room'
 import { clearTicket, readTicket } from '../multiplayer/ticket'
 import { usePreferences } from '../store/preferences'
 import { opponentForFloor, towerBattleSetup, prepareTowerMatch, towerCanEnter, towerMatchIsPrepared, useTower } from '../store/tower'
-import { useAdventure } from '../store/adventure'
-import { AdventureBattlePanel } from './AdventurePage'
 import { summarizeRecords, useRecords } from '../store/records'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { withBase } from '../utils/assets'
@@ -157,7 +155,6 @@ export function BattlePage() {
   // «?seed=N» reproduce una partida concreta; sin él cada escaramuza es distinta.
   /** «?tower=1»: esta partida es un piso de la Torre del Nexo. */
   const isTowerMatch = searchParams.get('tower') === '1'
-  const isAdventureMatch = searchParams.get('adventure') === '1'
   // Lección del tutorial jugable (`/battle?leccion=…`): partida preparada y
   // determinista, así que el estado de partida «al empezar» se reconstruye
   // siempre igual para comparar las metas.
@@ -308,10 +305,8 @@ export function BattlePage() {
   // Escenario efectivo: con «Según tu facción» lo decide el mazo con el que
   // juegas, y si no, manda la elección manual. Se lee del propio MatchState y
   // no del jugador, que se deriva más abajo.
-  const routeRun = useAdventure((state) => state.run)
-  const routeScenario = isAdventureMatch && routeRun?.kind === 'route' && routeRun.battleSeed === match?.seed ? routeRun.routeNode : undefined
   const scenario = resolveScenario(
-    (room ? sharedScenario : undefined) ?? routeScenario ?? preferences.scenario,
+    (room ? sharedScenario : undefined) ?? preferences.scenario,
     match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined,
   )
   // Capa ambiental generativa del escenario activo (se apaga sola al salir).
@@ -371,12 +366,6 @@ export function BattlePage() {
       }
       return
     }
-    if (isAdventureMatch) {
-      const current = useMatchStore.getState()
-      const run = useAdventure.getState().run
-      if (!current.match || current.mode !== 'adventure' || run?.battleSeed !== current.match.seed) navigate('/adventures', { replace: true })
-      return
-    }
     // Crea partida nueva si no hay ninguna o si la que persiste en el store no
     // corresponde al mazo elegido. Sin la segunda condición, la primera facción
     // con la que se juega quedaba fija al volver a entrar con otra distinta.
@@ -432,7 +421,7 @@ export function BattlePage() {
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isAdventureMatch, navigate, lesson])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, navigate, lesson])
 
   // Lección superada: se recuerda en este navegador para marcarla en «Jugar».
   useEffect(() => {
@@ -1206,7 +1195,7 @@ export function BattlePage() {
       data-hand-collapsed={handTucked || player.hand.length === 0 || undefined}
       style={{ '--battle-accent': FACTION_BY_ID[commander?.faction ?? 'fury'].accentColor } as CSSProperties}>
       <header className={styles.topbar}>
-        {!photoMode && <FactionPowers match={match} me={ME} ownFaction={commander?.faction} rivalFaction={rivalCommander?.faction} />}
+        {!photoMode && <FactionPowers match={match} me={ME} ownFaction={commander?.faction} rivalFaction={rivalCommander?.faction} hold={queueBusy || Boolean(director.spotlight) || Boolean(director.exchange) || Boolean(director.eventBanner)} />}
         <button
           className={styles.exit}
           onClick={() => {
@@ -1291,7 +1280,6 @@ export function BattlePage() {
         </div>
       </header>
 
-      {isAdventureMatch && <AdventureBattlePanel match={match} queueBusy={queueBusy} />}
       {enemyPanelOpen && <EnemyPanel rival={rival} onClose={() => setEnemyPanelOpen(false)} onInspectDiscard={() => { setEnemyPanelOpen(false); setDiscardOwner(RIVAL) }} />}
       {director.spotlight && !photoMode && (
         <CastSpotlight
@@ -1885,7 +1873,7 @@ export function BattlePage() {
       {discardOwner && <DiscardDialog owner={match.players[discardOwner]} mine={discardOwner === ME} onClose={() => setDiscardOwner(null)} onInspect={(cardId) => inspectCard(cardId)} />}
       {inspected && <CardInspector card={inspected} statusEffects={inspectionStatuses(inspectedPiece)} combatStats={inspectedStats} cost={inspectedCost} costExplanation={inspectedCostExplanation} onClose={closeInspection} />}
 
-      {match.winner && !queueBusy && resultFor === finishKey && !isAdventureMatch && !(lesson && match.winner === ME) && (
+      {match.winner && !queueBusy && resultFor === finishKey && !(lesson && match.winner === ME) && (
         <MatchResultDialog
           match={match}
           me={ME}

@@ -1,62 +1,91 @@
 .shell { min-height: 100vh; position: relative; isolation: isolate; overflow-x: clip; background: #0b121ccc; }
 .worldBackdrop { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; z-index: -1; pointer-events: none; filter: saturate(.7); }
 .shell[data-immersive='true'] > .worldBackdrop { display: none; }
-.header { height: 82px; display: grid; grid-template-columns: minmax(240px, 1fr) auto minmax(90px, .5fr); gap: 22px; align-items: center; padding: 0 clamp(20px, 3vw, 70px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #d2b17d50; background: linear-gradient(110deg, #101b27f5, #0a1320f5 65%, #14202cf5); backdrop-filter: blur(18px); box-shadow: 0 8px 40px #0004; }
-.header::after { content: ''; position: absolute; bottom: -1px; left: 25%; right: 25%; height: 1px; background: linear-gradient(90deg, transparent, #e9ce9c80, transparent); pointer-events: none; }
+.header { height: 88px; display: grid; grid-template-columns: minmax(240px, 1fr) auto minmax(90px, .5fr); gap: 22px; align-items: center; padding: 0 clamp(20px, 3vw, 70px); position: sticky; top: 0; z-index: 100;
+  background:
+    radial-gradient(ellipse 38% 140% at 50% 120%, #e9bd5824, transparent 70%),
+    radial-gradient(ellipse 22% 120% at 8% 50%, #6fb6ff14, transparent 70%),
+    repeating-linear-gradient(115deg, #ffffff03 0 1px, transparent 1px 14px),
+    linear-gradient(180deg, #0d1622fa, #070c15fa 70%, #0a111bfa);
+  backdrop-filter: blur(18px); box-shadow: 0 10px 44px #000a, inset 0 1px 0 #f3d79a2e; }
+/* Filo dorado inferior: una línea con una gema en el centro y un brillo que la recorre. */
+.header::before { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, #8a6a3080 12%, #f2d38acc 50%, #8a6a3080 88%, transparent 100%),
+    linear-gradient(90deg, transparent 40%, #fff6d8 50%, transparent 60%) no-repeat;
+  background-size: 100% 100%, 30% 100%; background-position: 0 0, -40% 0; box-shadow: 0 0 18px #e9bd5866; animation: edgeSweep 7s linear infinite; }
+.header::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg); pointer-events: none; background: linear-gradient(135deg, #fff3cc, #d7a54a); box-shadow: 0 0 14px #f0c060, 0 0 0 3px #070c15, 0 0 0 4px #e9c46a99; }
+@keyframes edgeSweep { from { background-position: 0 0, -40% 0; } to { background-position: 0 0, 140% 0; } }
+
 .brand { display: flex; align-items: center; gap: 15px; width: max-content; }
-.brandMark { width: 33px; height: 40px; display: grid; place-items: center; color: #e3c78e; border: 1px solid #d9bd8059; background: radial-gradient(ellipse at center, #c5e6ff30, #75644115 70%); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.brandMark > span { font-size: 26px; filter: drop-shadow(0 0 7px #8ec6ed90); animation: brandPulse 3.2s ease-in-out infinite alternate; }
-@keyframes brandPulse { from { filter: drop-shadow(0 0 5px #8ec6ed70); } to { filter: drop-shadow(0 0 12px #bfe4ffcc); } }
-.brandText strong { display: block; font: 400 14px var(--display); letter-spacing: .14em; color: #f3e7cf; }
-.brandText small { display: block; color: #a6aaa7; font-size: 7px; letter-spacing: .22em; text-transform: uppercase; margin-top: 7px; }
-.nav { display: flex; align-items: stretch; height: 100%; gap: 2px; min-width: 0; }
-.navLink { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0 15px; color: #bac0c0; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: color .2s, background .2s; }
-/* Icono de sección: trazo dorado que se enciende y sube al pasar el ratón. */
-.navIcon { width: 22px; height: 22px; fill: none; stroke: #a9936a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s, transform .25s cubic-bezier(.2, 1.4, .4, 1), filter .2s; }
-.navLink:hover { color: #f6e4bd; background: radial-gradient(ellipse at 50% 100%, #d9b57818, transparent 70%); }
-.navLink:hover .navIcon { stroke: #f2d38a; transform: translateY(-2px); filter: drop-shadow(0 0 6px #e9bd5899); }
-/* Sección activa: placa como una gema engastada, con brillo arriba y abajo. */
-.navLink[data-active='true'] { color: #fff1cf; background: linear-gradient(180deg, transparent 0%, #e9bd5814 35%, #e9bd5833 100%); }
-.navLink[data-active='true'] .navIcon { stroke: #ffe3a0; filter: drop-shadow(0 0 8px #f0c060cc); }
-.navLink::before { content: ''; position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; background: #ffe3a0; box-shadow: 0 0 10px #f0c060; transform: translateX(-50%) rotate(45deg) scale(0); transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
-.navLink[data-active='true']::before { transform: translateX(-50%) rotate(45deg) scale(1); }
-.navLink::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, #f2cf86, transparent); transform: scaleX(0); transition: transform .25s; box-shadow: 0 0 16px #d1a35599; }
-.navLink[data-active='true']::after, .navLink:hover::after { transform: scaleX(1); }
-.navLink:hover:not([data-active='true'])::after { opacity: .45; }
-/* «Jugar» es la acción principal: botón dorado que destaca entre las secciones. */
-.navLink[data-primary] { margin: 14px 6px; padding: 0 20px; border: 1px solid #e9c46a; border-radius: 10px; color: #1a1006; background: linear-gradient(180deg, #ffe7a6, #d9a441 60%, #a8741f); box-shadow: 0 0 18px #e9bd5855, inset 0 1px 0 #fff6d6; animation: playGlow 2.4s ease-in-out infinite alternate; }
+.brandMark { position: relative; width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+/* Anillo de runas que gira despacio alrededor de la estrella del Nexo. */
+.brandRing { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #f2d38a, #6fb6ff 25%, #f2d38a 50%, #b07cff 75%, #f2d38a); -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%, #000 66%, transparent 68%, transparent 80%, #000 82%, #000 84%, transparent 86%); mask: radial-gradient(circle, transparent 58%, #000 60%, #000 66%, transparent 68%, transparent 80%, #000 82%, #000 84%, transparent 86%); animation: ringTurn 18s linear infinite; opacity: .9; }
+.brandStar { position: relative; font-size: 22px; color: #fff1c8; text-shadow: 0 0 10px #8ec6ed, 0 0 22px #f0c060aa; animation: brandPulse 3.2s ease-in-out infinite alternate; }
+@keyframes ringTurn { to { transform: rotate(360deg); } }
+@keyframes brandPulse { from { transform: scale(.92); filter: drop-shadow(0 0 4px #8ec6ed70); } to { transform: scale(1.08); filter: drop-shadow(0 0 12px #bfe4ffcc); } }
+.brandText strong { display: block; font: 700 15px var(--epic); letter-spacing: .1em; white-space: nowrap; background: linear-gradient(100deg, #b98a3e 0%, #fff0c4 30%, #e4bd72 45%, #fff8e0 52%, #c9974a 70%, #f6dc9c 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 #000) drop-shadow(0 0 10px #e9bd5840); animation: goldShine 6s ease-in-out infinite; }
+.brandText small { display: block; color: #9fb4c4; font: 500 8px var(--epic); letter-spacing: .3em; text-transform: uppercase; margin-top: 6px; }
+@keyframes goldShine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+.nav { display: flex; align-items: stretch; height: 100%; gap: 0; min-width: 0; }
+.navLink { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 0 10px; color: #b4bec6; font: 700 10px var(--epic); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; text-decoration: none; transition: color .25s; }
+/* Engaste en forma de rombo: cada sección es una gema apagada que se enciende. */
+.socket { position: relative; width: 34px; height: 34px; display: grid; place-items: center; }
+.socket::before { content: ''; position: absolute; inset: 6px; transform: rotate(45deg); border: 1px solid #c9a96a4d; border-radius: 3px; background: radial-gradient(circle, #e9bd5812, transparent 75%); box-shadow: inset 0 0 6px #0008; transition: border-color .25s, background .25s, box-shadow .25s, transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+.navIcon { position: relative; width: 20px; height: 20px; fill: none; stroke: #b39a6c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s, transform .3s cubic-bezier(.2, 1.4, .4, 1), filter .2s; }
+.navLabel, .socket { position: relative; z-index: 1; }
+.navLink:hover { color: #fbe9c0; }
+.navLink:hover .socket::before { border-color: #f2d38acc; transform: rotate(135deg) scale(1.08); background: radial-gradient(circle, #f0c06040, transparent 75%); box-shadow: 0 0 14px #f0c06066, inset 0 0 6px #0006; }
+.navLink:hover .navIcon { stroke: #ffe3a0; transform: translateY(-1px) scale(1.08); filter: drop-shadow(0 0 6px #e9bd58aa); }
+/* Sección activa: la gema arde, sube un haz de luz y el nombre se vuelve oro. */
+.navLink[data-active='true'] .socket::before { border-color: #ffe7a6; transform: rotate(45deg) scale(1.12); background: radial-gradient(circle, #fff1c2 0%, #e9b44c 45%, #8a5a1a 100%); box-shadow: 0 0 18px #f0c060cc, 0 0 36px #f0c06055; }
+.navLink[data-active='true'] .navIcon { stroke: #2a1806; filter: none; }
+.navLink[data-active='true'] .navLabel { background: linear-gradient(180deg, #fff6dc, #f0c868); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 6px #f0c06088); }
+.navLink::after { content: ''; position: absolute; inset: 18% 4px -1px; background: radial-gradient(ellipse 60% 70% at 50% 100%, #f0c06038, transparent 70%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.navLink:hover::after { opacity: .6; }
+.navLink[data-active='true']::after { opacity: 1; background: radial-gradient(ellipse 55% 80% at 50% 100%, #f0c06055, transparent 72%), linear-gradient(90deg, transparent 20%, #ffe3a0 50%, transparent 80%) bottom / 100% 2px no-repeat; }
+.navDivider { position: relative; flex: none; align-self: stretch; width: 20px; background: linear-gradient(180deg, transparent 22%, #c9a96a55 50%, transparent 78%) center / 1px 100% no-repeat; }
+.navDivider::before { content: ''; position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; transform: translate(-50%, -50%) rotate(45deg); border: 1px solid #e9c46acc; background: #0b121c; box-shadow: 0 0 8px #e9bd5866; }
+/* «Jugar» es la acción principal: placa de oro forjado con un destello que la recorre. */
+.navLink[data-primary] { margin: 15px 8px; padding: 0 22px; overflow: hidden; border: 1px solid #ffe7a6; border-radius: 6px; color: #1f1205; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); background: linear-gradient(180deg, #fff0bf 0%, #e9b44c 48%, #b57a22 52%, #8d5a14 100%); text-shadow: 0 1px 0 #fff3cf88; animation: playGlow 2.4s ease-in-out infinite alternate; }
+.navLink[data-primary] { flex-direction: row; gap: 7px; font-size: 11px; }
+.navLink[data-primary] .socket { width: 22px; height: 22px; }
+.navLink[data-primary] .socket::before { display: none; }
 .navLink[data-primary] .navIcon { stroke: #2a1806; filter: none; }
-.navLink[data-primary]::before, .navLink[data-primary]::after { display: none; }
-.navLink[data-primary]:hover { color: #000; background: linear-gradient(180deg, #fff2c8, #e6b354 60%, #b98026); }
-.navLink[data-primary][data-active='true'] { box-shadow: 0 0 26px #f0c060cc, inset 0 1px 0 #fff6d6; }
-@keyframes playGlow { from { box-shadow: 0 0 10px #e9bd5840, inset 0 1px 0 #fff6d6; } to { box-shadow: 0 0 24px #e9bd58aa, inset 0 1px 0 #fff6d6; } }
-@media (prefers-reduced-motion: reduce) { .navLink[data-primary] { animation: none; } .navIcon { transition: none; } }
-.actions { display: flex; justify-self: end; gap: 8px; }
-.iconButton { display: grid; place-items: center; min-width: 40px; height: 40px; color: #e5d7ba; border: 1px solid #c3b18b40; border-radius: 50%; background: #c1d5f005; cursor: pointer; }
-.iconButton:hover { color: #fff0ce; border-color: #d9b77e; background: #d9b77e13; }
-.main { position: relative; min-height: calc(100vh - 82px); }
+.navLink[data-primary] .navLabel { background: none; color: #1a0f04; filter: none; text-shadow: 0 1px 0 #fff3cf; }
+.navLink[data-primary]::after { opacity: 1; inset: 0; background: linear-gradient(110deg, transparent 35%, #fffbe899 50%, transparent 65%); background-size: 250% 100%; animation: primarySweep 3.6s ease-in-out infinite; }
+.navLink[data-primary]:hover { filter: brightness(1.12) saturate(1.1); }
+@keyframes primarySweep { 0%, 55% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+@keyframes playGlow { from { filter: drop-shadow(0 0 4px #e9bd5850); } to { filter: drop-shadow(0 0 14px #e9bd58cc); } }
+@media (prefers-reduced-motion: reduce) { .navLink[data-primary], .navLink[data-primary]::after, .header::before, .brandRing, .brandStar, .brandText strong { animation: none; } .navIcon, .socket::before { transition: none; } }
+
+.actions { display: flex; justify-self: end; gap: 10px; }
+.iconButton { position: relative; display: grid; place-items: center; min-width: 42px; height: 42px; color: #ecd9b0; border: 1px solid #c9a96a66; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2a3444, #0c131d 70%); box-shadow: inset 0 0 0 3px #0b121c, inset 0 0 0 4px #c9a96a2e, 0 4px 14px #0007; cursor: pointer; text-decoration: none; transition: color .2s, box-shadow .25s, transform .25s; }
+.iconButton:hover { color: #fff3d1; transform: rotate(-8deg) scale(1.05); box-shadow: inset 0 0 0 3px #0b121c, inset 0 0 0 4px #f2d38a88, 0 0 18px #f0c06066; }
+.main { position: relative; min-height: calc(100vh - 88px); }
 .footer { position: relative; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 26px max(24px, 6.5vw); color: #98a8b1; border-top: 1px solid #c9ab762a; background: #0c1722df; font-size: 8px; letter-spacing: .2em; }
-.footerBrand { font: 12px var(--display); color: #d3bd94; letter-spacing: .16em; }
-@media (max-width: 1260px) { .header { grid-template-columns: minmax(190px, 1fr) auto auto; padding-inline: 20px; gap: 10px; } .brandText strong { font-size: 11px; letter-spacing: .1em; } .brandText small { font-size: 6px; } .brand { gap: 10px; } .navLink { padding-inline: 11px; font-size: 9px; letter-spacing: .08em; } .navIcon { width: 20px; height: 20px; } .iconButton { min-width: 36px; height: 36px; } }
+.footerBrand { font: 700 12px var(--epic); color: #d3bd94; letter-spacing: .16em; }
+@media (max-width: 1260px) { .header { grid-template-columns: minmax(190px, 1fr) auto auto; padding-inline: 20px; gap: 10px; } .brandText strong { font-size: 13px; letter-spacing: .08em; } .brandText small { font-size: 6px; } .brand { gap: 10px; } .navLink { padding-inline: 9px; font-size: 9px; letter-spacing: .06em; } .navDivider { width: 12px; } .iconButton { min-width: 38px; height: 38px; } }
 @media (max-width: 980px) and (min-width: 721px) { .header { grid-template-columns: 45px 1fr auto; gap: 10px; } .brandText { display: none; } .nav { justify-content: center; } .navLink { padding-inline: 9px; font-size: 9px; } }
 @media (max-width: 720px) {
-  .header { height: auto; min-height: 106px; grid-template-columns: 1fr auto; grid-template-areas: 'brand actions' 'nav nav'; gap: 0; padding: 10px 16px 0; }
+  .header { height: auto; min-height: 118px; grid-template-columns: 1fr auto; grid-template-areas: 'brand actions' 'nav nav'; gap: 0; padding: 10px 16px 0; }
   .brand { grid-area: brand; }
-  .brandMark { width: 27px; height: 33px; }
-  .brandMark > span { font-size: 22px; }
+  .brandMark { width: 34px; height: 34px; }
+  .brandStar { font-size: 18px; }
   .brandText strong { font-size: 11px; }
   .brandText small { display: none; }
   .actions { grid-area: actions; gap: 6px; }
   .iconButton { min-width: 44px; height: 44px; font-size: 15px; }
-  .nav { grid-area: nav; margin-top: 3px; height: 48px; justify-content: start; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 12px), transparent); }
+  .nav { grid-area: nav; margin-top: 3px; height: 60px; justify-content: start; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 12px), transparent); }
   .nav::-webkit-scrollbar { display: none; }
-  .navLink { flex: 0 0 auto; padding: 0 12px; gap: 0; font-size: 9px; letter-spacing: .08em; }
-  .navIcon { width: 18px; height: 18px; }
-  .navLink[data-primary] { margin: 6px 4px; padding: 0 14px; }
-  .navLink::after { left: 12px; right: 12px; }
-  .main { min-height: calc(100vh - 106px); }
+  .navLink { flex: 0 0 auto; padding: 0 10px; gap: 0; font-size: 9px; letter-spacing: .06em; }
+  .socket { width: 26px; height: 26px; }
+  .navIcon { width: 17px; height: 17px; }
+  .navLink[data-primary] { margin: 12px 4px; padding: 0 18px; font-size: 10px; }
+  .navDivider { width: 10px; }
+  .main { min-height: calc(100vh - 118px); }
   .footer { padding: 23px 18px; flex-direction: column; gap: 10px; text-align: center; font-size: 7px; }
 }
 /* Las secciones nuevas comparten un carril acotado; los ajustes conservan su propia columna. */
-@media (min-width: 721px) { .header { grid-template-columns: minmax(190px, .65fr) minmax(0, 2.5fr) 90px; gap: 16px; } .nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #a58d5466 transparent; justify-content: flex-start; } .navLink { flex-shrink: 0; padding-inline: 11px; font-size: 9px; letter-spacing: .08em; } .actions { min-width: 88px; } }
-@media (min-width: 721px) and (max-width: 1050px) { .header { grid-template-columns: 38px minmax(0, 1fr) 90px; } .brandText { display: none; } }
+@media (min-width: 721px) { .header { grid-template-columns: max-content minmax(0, 1fr) 94px; gap: 18px; } .nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #a58d5466 transparent; justify-content: flex-start; } .navLink { flex-shrink: 0; } .actions { min-width: 94px; } }
+@media (min-width: 721px) and (max-width: 1050px) { .header { grid-template-columns: 44px minmax(0, 1fr) 94px; } .brandText { display: none; } }

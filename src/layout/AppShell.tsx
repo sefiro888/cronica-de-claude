@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { PLAYABLE_FACTIONS } from '../game'
 import { usePreferences } from '../store/preferences'
@@ -16,21 +16,25 @@ const ICONS = {
   home: 'M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5',
   play: 'M5 19 15 9M9 5l10 10M14 4l6 6M4 14l6 6M7 17l-3 3M17 7l3-3',
   tower: 'M7 21V8l-2-2V3h2v2h2V3h2v2h2V3h2v2h2V3h2v3l-2 2v13ZM10 21v-4h4v4M10 11h4',
+  atlas: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20ZM9 4v13.5M15 6.5V20',
   versus: 'M8 8a3 3 0 1 0 .01 0ZM16 8a3 3 0 1 0 .01 0ZM3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5',
-  gallery: 'M7 4h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM3 7v12M21 7v12M9 9h6',
+  gallery: 'M9.5 3.5h6l1 .9v14.2l-1 .9h-6l-1-.9V4.4ZM8.5 6 4 7.6l3.4 11.1 1.1-.4M16.5 6 21 7.6l-3.4 11.1-1.1-.4M12.5 8.5v5',
   art: 'M4 5h16v14H4ZM4 15l5-5 4 4 3-3 4 4M15.5 8.5h.01',
   decks: 'M6 7h11v13H6ZM9 4h11v13M3 10v10',
   album: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2ZM5 18a2 2 0 0 1 2-2h12M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z',
 } as const
 
-const links: readonly { readonly to: string; readonly label: string; readonly icon: keyof typeof ICONS; readonly primary?: boolean }[] = [
+/**
+ * Secciones de la barra. `groupEnd` cierra un grupo y pone después un rombo
+ * separador: jugar (Inicio, Jugar, Torre), mundo (Atlas, Multijugador) y
+ * colección (Galería, Ilustraciones, Mazos, Álbum).
+ */
+const links: readonly { readonly to: string; readonly label: string; readonly icon: keyof typeof ICONS; readonly primary?: boolean; readonly groupEnd?: boolean }[] = [
   { to: '/', label: 'Inicio', icon: 'home' },
   { to: '/play', label: 'Jugar', icon: 'play', primary: true },
-  { to: '/tower', label: 'Torre', icon: 'tower' },
-  { to: '/adventures', label: 'Aventuras', icon: 'play' },
-  { to: '/laboratory', label: 'Laboratorio', icon: 'gallery' },
-  { to: '/atlas', label: 'Atlas', icon: 'art' },
-  { to: '/multiplayer', label: 'Multijugador', icon: 'versus' },
+  { to: '/tower', label: 'Torre', icon: 'tower', groupEnd: true },
+  { to: '/atlas', label: 'Atlas', icon: 'atlas' },
+  { to: '/multiplayer', label: 'Multijugador', icon: 'versus', groupEnd: true },
   { to: '/gallery', label: 'Galería', icon: 'gallery' },
   { to: '/illustrations', label: 'Ilustraciones', icon: 'art' },
   { to: '/decks', label: 'Mazos', icon: 'decks' },
@@ -78,7 +82,7 @@ export function AppShell() {
           <img className={styles.worldBackdrop} src={withBase('/assets/interface/nexo-convergencia-v1-small.webp')} alt="" aria-hidden="true" />
           <header className={styles.header}>
             <NavLink to="/" className={styles.brand} aria-label="Crónicas del Nexo, inicio">
-              <span className={styles.brandMark} aria-hidden="true"><span>✦</span></span>
+              <span className={styles.brandMark} aria-hidden="true"><span className={styles.brandRing} /><span className={styles.brandStar}>✦</span></span>
               <span className={styles.brandText}>
                 <strong>CRÓNICAS DEL NEXO</strong>
                 <small>El destino está en tus cartas</small>
@@ -86,19 +90,23 @@ export function AppShell() {
             </NavLink>
             <nav ref={navRef} className={styles.nav} aria-label="Navegación principal">
               {links.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={styles.navLink}
-                  data-active={location.pathname === link.to}
-                  data-primary={link.primary || undefined}
-                >
-                  <svg className={styles.navIcon} viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={ICONS[link.icon]} />
-                  </svg>
-                  <span>{link.label}</span>
-                </NavLink>
+                <Fragment key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    className={styles.navLink}
+                    data-active={location.pathname === link.to}
+                    data-primary={link.primary || undefined}
+                  >
+                    <span className={styles.socket} aria-hidden="true">
+                      <svg className={styles.navIcon} viewBox="0 0 24 24">
+                        <path d={ICONS[link.icon]} />
+                      </svg>
+                    </span>
+                    <span className={styles.navLabel}>{link.label}</span>
+                  </NavLink>
+                  {link.groupEnd && <span className={styles.navDivider} aria-hidden="true" />}
+                </Fragment>
               ))}
             </nav>
             <div className={styles.actions}>
