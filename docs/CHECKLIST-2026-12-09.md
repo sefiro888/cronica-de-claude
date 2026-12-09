@@ -185,14 +185,14 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 
 ### Despliegue y entrada de cartas
-151. 🔴 V1 · Caída desde el cielo
-152. 🔴 V2 · Invocación por facción
+151. 🟢 V1 · Caída desde el cielo — ya existía (caída con gravedad, rebote y onda de polvo al tocar)
+152. 🟢 V2 · Invocación por facción — ya existía (caída, brote, velo o marea según la facción y su firma)
 153. 🟢 V3 · Míticas con presentación — ya existía (RarityArrival)
 154. 🔴 V4 · Estela de la mano al tablero
 155. 🔴 V5 · Casilla que se prepara
-156. 🔴 V6 · Onda al aterrizar
+156. 🟢 V6 · Onda al aterrizar — hecho: las vecinas se mecen al aterrizar una rara, mítica o estructura
 157. 🔴 V7 · Estructuras que se construyen
-158. 🔴 V8 · Fuente jugada visible
+158. 🟢 V8 · Fuente jugada visible — hecho: chispa de la mano a la reserva al jugar una fuente
 159. 🟡 V9 · Robo con vuelo — solo con hechizos de robo
 160. 🟢 V10 · Mano en abanico 3D — ya existía (abanico con giro y elevación al pasar el ratón)
 

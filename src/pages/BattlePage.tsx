@@ -1,4 +1,4 @@
-import { EssenceSpend } from '../battle/ui/EssenceSpend'
+import { EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
 import { factionStageMusic, isFactionStage } from '../battle/scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
 import { effectiveAttack } from '../game/fimbul'
@@ -1679,6 +1679,7 @@ export function BattlePage() {
               <small>Esencia disponible</small>
               <strong key={`${mana.available}/${mana.total}`} className={styles.essenceCount}>{mana.available} / {mana.total}</strong>
               <EssenceSpend available={mana.available} />
+              <EssenceGain total={mana.total} />
               <span>{mana.total === 0 ? 'Invoca tus fuentes' : mana.available === 0 ? 'Reserva agotada' : `Agotadas · ${mana.total - mana.available}`}</span>
             </div>
             <span className={styles.essencePips} aria-hidden="true">

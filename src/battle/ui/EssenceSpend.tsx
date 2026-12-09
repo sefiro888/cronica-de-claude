@@ -20,3 +20,18 @@ export function EssenceSpend({ available }: { available: number }) {
     </span>
   )
 }
+
+/**
+ * Fuente jugada visible (V8): al sumar una fuente a la reserva, una chispa
+ * vuela desde la mano (abajo, al centro de la pantalla) hasta el contador.
+ */
+export function EssenceGain({ total }: { total: number }) {
+  const [previous, setPrevious] = useState(total)
+  const [spark, setSpark] = useState<number | null>(null)
+  if (total !== previous) {
+    if (total > previous) setSpark((spark ?? 0) + 1)
+    setPrevious(total)
+  }
+  if (spark === null) return null
+  return <span key={spark} className={styles.spark} aria-hidden="true" onAnimationEnd={() => setSpark(null)} />
+}

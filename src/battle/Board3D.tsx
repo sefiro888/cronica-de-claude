@@ -76,7 +76,7 @@ import { TraitFlourishes, type TraitFx } from './TraitFlourish'
 import { FactionFrame } from './FactionFrame'
 import { LavaRiver } from './LavaRiver'
 import { MaterialEnvironment } from './MaterialEnvironment'
-import { arrivalMotion } from './arrivalMotion'
+import { ARRIVAL_LANDING, arrivalMotion } from './arrivalMotion'
 import { FACTION_BY_ID } from '../game/factions'
 import { scenarioMaterialForFloor } from './scenarioEnvironments'
 import { NexusRupture } from './NexusRupture'
@@ -910,11 +910,19 @@ const markKindFor = (impact: AnimationEvent | undefined): number => {
     : kind === 'arrow' || kind === 'shot' || kind === 'bolt' || kind === 'barbs' ? 4 : 0
 }
 
-const BoardCard = memo(function BoardCard({ outcome, trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+/** Cuánto dura el bamboleo de las vecinas al aterrizar una carta pesada. */
+const TREMOR_MS = 700
+
+const BoardCard = memo(function BoardCard({ tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
+  // Onda al aterrizar (V6): cuándo empieza a mecerse por una carta pesada vecina.
+  const tremorAt = useRef(-Infinity)
+  useEffect(() => {
+    if (tremorKey) tremorAt.current = performance.now() + tremorDelayMs
+  }, [tremorKey, tremorDelayMs])
   const outcomePhase = useMemo(() => [...piece.instanceId].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 7, [piece.instanceId])
   const group = useRef<Group>(null)
   const presentation = useRef<Group>(null)
@@ -1178,6 +1186,11 @@ const BoardCard = memo(function BoardCard({ outcome, trophy = false, deploying =
           impulseRun.current = null
           strikeNode.scale.setScalar(1)
         }
+      } else if (!reducedMotion && performance.now() - tremorAt.current < TREMOR_MS && performance.now() >= tremorAt.current) {
+        const progress = (performance.now() - tremorAt.current) / TREMOR_MS
+        const sway = Math.sin(progress * Math.PI * 5) * (1 - progress) * 0.07
+        strikeNode.rotation.set(sway * 0.4, 0, sway)
+        strikeNode.position.set(0, Math.abs(sway) * 0.4, 0)
       } else if (outcome) {
         // Tablero que se vacía (V87): al acabar la partida las supervivientes
         // del ganador saltan, cada una a su ritmo, y las del perdedor se
@@ -2133,6 +2146,13 @@ function Scene(props: Board3DProps) {
   }, [props.activeEvent, props.state.turn])
   const waitingSummons = useMemo(() => new Set((props.pendingEvents ?? EMPTY_EVENTS)
     .filter((event) => event.type === 'summon').map((event) => event.targetId)), [props.pendingEvents])
+  // Invocación pesada (rara, mítica o estructura): sus vecinas se mecen (V6).
+  const heavyLanding = (() => {
+    const event = props.activeEvent
+    if (event?.type !== 'summon' || !event.to) return undefined
+    const landed = CARD_BY_ID[event.cardId ?? '']
+    return landed && (landed.type === 'structure' || landed.rarity === 'rare' || landed.rarity === 'mythic') ? event : undefined
+  })()
   const terminal = Boolean(props.state.winner) && !props.activeEvent && (props.pendingEvents?.length ?? 0) === 0
   // La ficha espera el lanzamiento en su casilla de origen durante el primer plano de la carta.
   const spellOrigins = new Map(props.waitingSpell?.pieces.flatMap(({ instanceId, movedFrom }) => movedFrom ? [[instanceId, movedFrom] as const] : []))
@@ -2300,6 +2320,9 @@ function Scene(props: Board3DProps) {
             targetable={targetSet.has(piece.instanceId)}
             ready={props.readyPieceIds.has(piece.instanceId)}
             trophy={(props.state.turn - (trophies.get(piece.instanceId) ?? -9)) < 2}
+            tremorKey={heavyLanding && heavyLanding.to && heavyLanding.targetId !== piece.instanceId
+              && Math.hypot(heavyLanding.to.x - piece.position.x, heavyLanding.to.y - piece.position.y) <= 1.5 ? heavyLanding.id : undefined}
+            tremorDelayMs={heavyLanding ? heavyLanding.durationMs * ARRIVAL_LANDING : 0}
             outcome={props.state.winner && !props.reducedMotion && !props.activeEvent ? (piece.owner === props.state.winner ? 'cheer' : 'kneel') : undefined}
             active={piece.owner === props.state.activePlayer}
             mine={piece.owner === props.localPlayerId}
