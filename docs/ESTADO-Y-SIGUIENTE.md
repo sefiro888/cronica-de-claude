@@ -2,7 +2,28 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Cartas del tablero sin marco y bloque A (9 de diciembre de 2026, Claude) — VIGENTE
+## Las 100 ideas visuales, primeros bloques (9 de diciembre de 2026, Claude) — VIGENTE
+
+**Decisión del propietario:** le gustaron las 100 ideas de [100-IDEAS-VISUALES-2026-12-09.md](100-IDEAS-VISUALES-2026-12-09.md); se añadieron al [checklist](CHECKLIST-2026-12-09.md) como puntos 151–250 y pidió hacerlas todas sin parar. También pidió revisar el proyecto para rescatar lo que ya existe y no rehacerlo: el checklist marca 🟢 «ya existía» lo encontrado (unas 30 ideas) y 🟡 lo que existe a medias.
+
+Hecho en estos bloques:
+- **V71 y V76 · Avisos sobre los Nexos:** «¡Puedes rematarlo!» si hay remate y «¡En peligro!» si lo que llega en el turno rival (`incomingNexusDamage` en `ai.ts`) basta para derribar el propio. La etiqueta muestra además las unidades de cada bando (`⚔n`). El texto principal va en su propio `<span>` para no cambiar lo que se lee.
+- **V81 · Finalizar turno late** cuando no queda nada útil por hacer (`data-idle`).
+- **V82 y V83 · Resplandor bajo la ficha:** rojo latiendo con 1 de Vida y ámbar si tiene Ataque mejorado.
+- **V23 · Cifras de daño** con arco, rebote y caída, con deriva lateral estable por suceso.
+- **V32 · Alma que asciende** al hacerse añicos una carta, con el color de su facción.
+- **V12 · Huellas** en la casilla de salida al moverse.
+- **V84 · Retratos** de la carta en las entradas de la crónica.
+- **V97 · «Reducir destellos»** en Ajustes: quita el destello de pantalla completa de los impactos.
+- **V64, V68 y V65 · Cámara con teclado** (`CameraHotkeys.tsx`): V vista desde arriba, F1–F3 recuperan vistas y Mayús+F1–F3 las guardan (`cronicas-nexo-vistas-camara`), Z acerca a la ficha elegida (el doble clic ya abría la ficha de la carta).
+- **V91 · Sonido espacial:** `playSynthCue` acepta `pan`; cada suceso se sitúa según su columna, al 60 %, con la reverberación centrada.
+- **V37 · Trofeo:** calavera dorada durante la ronda en la ficha que remató a otra (se deduce de la cola: ataque seguido de la baja de su objetivo).
+- **Fallo corregido (punto 253):** un ataque nada más cargar dejaba el lienzo en blanco para siempre. `FallenPieces` pedía la textura de la carta fuera de un `Suspense`; la suspensión salía del `Canvas` y R3F desmontaba su raíz. Pasaba ya antes de hoy. Prueba: `e2e/lienzo-carga.spec.ts` (falla sin el arreglo).
+- Pruebas nuevas: `nexus-alert.test.ts`, `e2e/avisos-tablero.spec.ts`, `e2e/camara-atajos.spec.ts`, `e2e/lienzo-carga.spec.ts`.
+
+Pendiente: el resto de ideas V en 🔴 del checklist, las frases de entrada de las cartas (punto 50) y después el plan de asedio de la IA para Enanos y Centauros (punto 25). Decisión pendiente del propietario: `IllustratedGoblinBoard` (punto 251).
+
+## Cartas del tablero sin marco y bloque A (9 de diciembre de 2026, Claude) — HISTÓRICA (publicada)
 
 **Decisión del propietario:** en el tablero no quiere marcos ni bordes 3D alrededor de la carta: la carta tal cual. Le gustaron todas las mejoras visuales del bloque A del plan (cara a cámara, luz propia, brillo por rareza, lupa, cifras, arte vivo) y pidió seguir sin parar.
 
