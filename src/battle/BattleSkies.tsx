@@ -196,7 +196,7 @@ interface Scar {
   readonly id: string
   readonly x: number
   readonly z: number
-  readonly kind: 'burn' | 'frost' | 'crater' | 'stain' | 'ooze'
+  readonly kind: 'burn' | 'frost' | 'crater' | 'stain' | 'ooze' | 'step'
   readonly turn: number
   readonly rotation: number
 }
@@ -211,6 +211,8 @@ const SCAR_LOOK: Readonly<Record<Scar['kind'], { readonly color: string; readonl
   crater: { color: '#2a221a', size: 1.05 },
   stain: { color: '#4a0f0c', size: 0.7 },
   ooze: { color: '#3d6a1c', size: 0.75 },
+  // Huella del paso (V12): pequeña y tenue, para seguir la ruta sin ensuciar.
+  step: { color: '#0d0a07', size: 0.42 },
 }
 
 let scarId = 0
@@ -225,7 +227,11 @@ function BattleScars({ event, turn }: { event?: AnimationEvent; turn: number }) 
   useEffect(() => {
     if (!event?.to) return
     let kind: Scar['kind'] | undefined
-    if (event.type === 'damage') {
+    // La huella queda donde la unidad estaba: se lee de dónde vino.
+    const at = event.type === 'move' && event.from ? event.from : event.to
+    if (event.type === 'move' && event.from) {
+      kind = 'step'
+    } else if (event.type === 'damage') {
       const damage = damageKind(event)
       kind = damage === 'fire' ? 'burn' : damage === 'ice' ? 'frost' : damage === 'poison' ? 'ooze' : (event.amount ?? 0) >= 4 ? 'crater' : undefined
     } else if (event.type === 'destroy') {
@@ -235,7 +241,7 @@ function BattleScars({ event, turn }: { event?: AnimationEvent; turn: number }) 
       kind = 'frost'
     }
     if (!kind) return
-    const scar: Scar = { id: `scar-${scarId++}`, x: gridToWorldX(event.to.x), z: gridToWorldZ(event.to.y), kind, turn, rotation: Math.random() * Math.PI * 2 }
+    const scar: Scar = { id: `scar-${scarId++}`, x: gridToWorldX(at.x), z: gridToWorldZ(at.y), kind, turn, rotation: Math.random() * Math.PI * 2 }
     const timer = window.setTimeout(() => setScars((list) => [...list.filter((s) => turn - s.turn < SCAR_TURNS), scar].slice(-SCAR_LIMIT)), 0)
     return () => window.clearTimeout(timer)
   }, [event, turn])

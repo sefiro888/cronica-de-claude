@@ -1316,6 +1316,7 @@ export function BattlePage() {
             validTargets={duelOnBoard ? [duelOnBoard.defender] : castTargetOnBoard ? [castTargetOnBoard] : boardTargets}
             readyPieceIds={readyPieceIds}
             nexusAlert={nexusAlert}
+            reduceFlashes={preferences.reduceFlashes}
             onCell={onCell}
             onPiece={onPiece}
             onInspectPiece={inspectCard}

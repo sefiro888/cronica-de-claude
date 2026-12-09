@@ -51,6 +51,8 @@ export interface ChronicleEntry {
   readonly turn: number
   readonly by?: 'player' | 'ai'
   readonly text: string
+  /** Carta protagonista, para el retrato pequeño de la crónica (V84). */
+  readonly cardId?: string
 }
 
 /** Jugadas que conserva la crónica: suficientes para repasar varios turnos sin hinchar el guardado. */
@@ -476,7 +478,7 @@ export const useMatchStore = create<MatchStore>()(
       match: cleaned,
       message: undefined,
       history: [...current.history.slice(-9), description],
-      chronicle: chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: description }),
+      chronicle: chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: description, cardId: logEntry.card }),
       matchLog: [...current.matchLog, logEntry],
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],

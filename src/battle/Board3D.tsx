@@ -156,6 +156,8 @@ interface Board3DProps {
   validTargets: readonly string[]
   /** Unidades propias con acciones disponibles: reciben el anillo de listas. */
   readyPieceIds: ReadonlySet<string>
+  /** Preferencia «Reducir destellos»: sin fogonazos de pantalla (V97). */
+  reduceFlashes?: boolean
   /**
    * Aviso sobre cada Nexo: «lethal» si el que mira puede derribarlo este
    * turno, «danger» si el rival podría derribar el propio al cerrar turno.
@@ -1111,9 +1113,13 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
       // A 1 de Vida el resplandor late en rojo (salvo que sea objetivo, que
       // manda el dorado): se ve de un vistazo qué ficha está a un golpe.
       const dying = piece.currentHealth === 1 && !targetable && !reducedMotion
-      material.color.set(dying ? '#ff2a1f' : glowColor)
+      // Aura de mejora (V43): con Ataque potenciado el resplandor vira a
+      // naranja y respira despacio, para ver qué ficha viene cargada.
+      const empowered = !dying && !targetable && displayedAttack > (card?.attack ?? 0)
+      material.color.set(dying ? '#ff2a1f' : empowered ? '#ff9a2e' : glowColor)
       material.opacity = targetable && !reducedMotion ? 0.65 + Math.sin(clock.elapsedTime * 5.2) * 0.3
-        : dying ? 0.5 + Math.sin(clock.elapsedTime * 4) * 0.35 : base
+        : dying ? 0.5 + Math.sin(clock.elapsedTime * 4) * 0.35
+        : empowered && !reducedMotion ? Math.max(base, 0.55 + Math.sin(clock.elapsedTime * 1.6) * 0.2) : base
     }
     if (readyRing.current) {
       const material = readyRing.current.material as MeshBasicMaterial
@@ -2433,7 +2439,7 @@ export function Board3D(props: Board3DProps) {
         {props.showPerfTelemetry && <PerfTelemetry />}
         <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
       </Canvas>
-      {!props.photoMode && <ImpactFlash event={props.activeEvent} reducedMotion={props.reducedMotion} />}
+      {!props.photoMode && !props.reduceFlashes && <ImpactFlash event={props.activeEvent} reducedMotion={props.reducedMotion} />}
       {props.showPerfTelemetry && <output id="battle-perf-telemetry" className={styles.perfTelemetry} aria-label="Rendimiento de batalla" />}
     </div>
   )

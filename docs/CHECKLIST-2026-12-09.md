@@ -16,7 +16,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 8. 🟢 Arte vivo en míticas
 9. 🔴 Revisar lectura de cartas, estados y cifras al girar y acercar la cámara
 10. 🔴 Modo de alto contraste para fichas
-11. 🔴 Paletas para daltonismo
+11. 🟢 Paletas para daltonismo — ya existía (modo daltónico en Ajustes)
 
 ## Batallas
 12. 🟢 La carta se rompe al morir
@@ -193,13 +193,13 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 156. 🔴 V6 · Onda al aterrizar
 157. 🔴 V7 · Estructuras que se construyen
 158. 🔴 V8 · Fuente jugada visible
-159. 🔴 V9 · Robo con vuelo
+159. 🟡 V9 · Robo con vuelo — solo con hechizos de robo
 160. 🔴 V10 · Mano en abanico 3D
 
 ### Movimiento
-161. 🔴 V11 · Salto en arco
-162. 🔴 V12 · Huellas temporales
-163. 🔴 V13 · Voladoras flotan
+161. 🟢 V11 · Salto en arco — ya existía (salto en arco)
+162. 🟢 V12 · Huellas temporales — hecho: huella tenue en la casilla de salida
+163. 🟢 V13 · Voladoras flotan — ya existía
 164. 🔴 V14 · Embestida con polvo
 165. 🔴 V15 · Ruta prevista dibujada
 166. 🔴 V16 · Inclinación al girar
@@ -230,12 +230,12 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 187. 🔴 V37 · Remate con sello
 
 ### Hechizos y poderes
-188. 🔴 V38 · Círculo de lanzamiento
+188. 🟢 V38 · Círculo de lanzamiento — ya existía (RitualSeal)
 189. 🔴 V39 · Hechizo de área con radio visible
 190. 🔴 V40 · Poder de comandante con retrato
 191. 🔴 V41 · Escena de poder por facción
-192. 🔴 V42 · Curación con hilos de luz
-193. 🔴 V43 · Mejoras con aura
+192. 🟡 V42 · Curación con hilos de luz — columna de luz al curar; faltan los hilos
+193. 🟢 V43 · Mejoras con aura — hecho: resplandor naranja con Ataque potenciado
 194. 🔴 V44 · Contadores 3D
 195. 🔴 V45 · Hechizo fallido o contrarrestado
 
@@ -286,7 +286,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 231. 🟢 V81 · Botón de fin de turno con latido — hecho
 232. 🟢 V82 · Aviso de letal — hecho
 233. 🟢 V83 · Aviso de peligro — hecho
-234. 🔴 V84 · Crónica con miniaturas
+234. 🟢 V84 · Crónica con miniaturas — hecho
 
 ### Final de partida
 235. 🔴 V85 · Pantalla de victoria con tu mejor jugada
@@ -305,9 +305,9 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ### Opciones y accesibilidad visual
 246. 🔴 V96 · Control de intensidad de efectos
-247. 🔴 V97 · Reducir destellos
-248. 🔴 V98 · Velocidad de animaciones
-249. 🔴 V99 · Modo cine
+247. 🟢 V97 · Reducir destellos — hecho: opción en Ajustes
+248. 🟢 V98 · Velocidad de animaciones — ya existía (ritmo Cinemático, Normal o Rápido en Ajustes)
+249. 🟡 V99 · Modo cine — el modo foto oculta la interfaz; falta hacerlo automático en el turno rival
 250. 🔴 V100 · Calidad automática
 
 ## Rescatable: existe en el proyecto pero no se usa

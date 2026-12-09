@@ -1,5 +1,7 @@
 import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { ChronicleEntry } from '../../store/match'
+import { CARD_BY_ID } from '../../game'
+import { withBase } from '../../utils/assets'
 import styles from './HistoryLog.module.css'
 
 type Filter = 'all' | 'player' | 'ai'
@@ -116,7 +118,12 @@ export const HistoryLog = memo(function HistoryLog({ chronicle, entries }: Histo
                 {group.turn > 0 && <span className={styles.turnLabel}>Turno {group.turn}</span>}
                 <ol>
                   {group.lines.map((line, index) => (
-                    <li key={`${line.text}-${index}`} tabIndex={-1} data-by={line.by ?? 'info'}>{line.text}</li>
+                    <li key={`${line.text}-${index}`} tabIndex={-1} data-by={line.by ?? 'info'}>
+                      {line.cardId && CARD_BY_ID[line.cardId]?.art.webp && (
+                        <img className={styles.thumb} src={withBase(CARD_BY_ID[line.cardId]!.art.webp)} alt="" loading="lazy" />
+                      )}
+                      <span>{line.text}</span>
+                    </li>
                   ))}
                 </ol>
               </li>
