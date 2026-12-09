@@ -2,6 +2,16 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Supabase: proyecto del multijugador caído (9 de diciembre de 2026, Claude) — VIGENTE, aparcado
+
+- `src/multiplayer/supabaseClient.ts` apunta a `cawihzwnibqxrplkhpbm.supabase.co`, cuyo dominio ya no resuelve: era un proyecto gratuito, se pausó y se borró. **El multijugador no puede conectar.**
+- Plan acordado, aplazado por decisión del propietario («dejalo más adelante»):
+  1. El propietario crea o inicia sesión en su cuenta de Supabase y conecta el conector oficial de Supabase (MCP) en Claude.
+  2. Claude crea el proyecto (si pide confirmar un coste, se enseña antes), las tablas y las reglas RLS, y cambia `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (o los valores por defecto).
+  3. Claude prueba una sala entre dos navegadores y publica.
+- Usos futuros posibles: guardado en la nube, clasificación de la Liga y ranking de cartas.
+- Aviso: el plan gratuito pausa los proyectos tras una semana sin uso.
+
 ## Mejora 41 en curso: Hongos según su dosier (9 de diciembre de 2026, Claude) — VIGENTE
 
 - Diagnóstico: las 110 cartas de Corsarios (22), Hongos, Enanos, Centauros, Minotauros (20 cada una) y Orcos (8) entraron el 1 de diciembre con habilidades repartidas por `tools/integrate-faction-complements.py` entre las que el motor ya sabía hacer. Casi ninguna coincidía con su dosier (`tools/datos/siete-facciones-borradores.json`, `docs/DISENO-CARTAS-*.md`).
