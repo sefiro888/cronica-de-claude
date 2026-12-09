@@ -38,6 +38,7 @@ import { FinalSnapshot } from './FinalSnapshot'
 import { RoutePreview } from './RoutePreview'
 import { EdgeMist } from './EdgeMist'
 import { CounterStack } from './CounterStack'
+import { AimLine } from './AimLine'
 import { EventEffects } from './EventEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
@@ -53,6 +54,7 @@ import {
   nexusWorldZ,
   TILE_SIZE,
   worldToGrid,
+  NEXUS_WORLD,
 } from './grid/gridCoordinates'
 import { combatPose, impulsesForEvent, type Impulse } from './combatImpulse'
 import { ImpactFlash } from './ImpactFlash'
@@ -2332,6 +2334,16 @@ function Scene(props: Board3DProps) {
           ))}
         </group>
       })}
+      {(() => {
+        // Línea de apuntado (V29): del atacante elegido al objetivo bajo el ratón.
+        const preview = props.attackPreview
+        const attackerId = preview?.attackerId ?? props.selectedPieceId
+        const attacker = attackerId ? props.state.board.find((unit) => unit.instanceId === attackerId) : undefined
+        if (!preview || !attacker) return null
+        const target = props.state.board.find((unit) => unit.instanceId === preview.targetId)
+        const to = target ? [boardX(target.position.x), boardZ(target.position.y)] as const : NEXUS_WORLD[preview.targetId]
+        return to ? <AimLine from={[boardX(attacker.position.x), boardZ(attacker.position.y)]} to={to} reducedMotion={props.reducedMotion} /> : null
+      })()}
       {(() => {
         const mover = props.cellIntent === 'move' && props.cursorCell && props.selectedPieceId
           ? props.state.board.find((unit) => unit.instanceId === props.selectedPieceId) : undefined
