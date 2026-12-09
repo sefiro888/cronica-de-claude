@@ -3827,7 +3827,7 @@ const mareaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'tejedora-de-algas', name: 'Tejedora de Algas', faction: 'marea', type: 'unit', subtype: 'Hechicera',
     rarity: 'uncommon', cost: factionCost('marea', 1, 1), attack: 1, health: 4, range: 2, movement: 1,
-    rules: 'Al entrar en juego, las unidades enemigas pierden 1 de Movimiento hasta el final del turno.',
+    rules: 'Al entrar en juego, las unidades enemigas pierden 1 de Movimiento durante su próximo turno.',
     flavor: 'Cada nudo es una decisión que el enemigo ya no puede tomar.',
     keywords: [], collectorNumber: 371, aiTags: ['control'], unique: false,
     effects: [{ kind: 'slow-all-enemies', amount: 1 }],

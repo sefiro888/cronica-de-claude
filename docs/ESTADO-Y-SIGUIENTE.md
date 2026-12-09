@@ -2,6 +2,17 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 254 cerrada: comportamiento carta a carta (9 de diciembre de 2026, Claude) — VIGENTE
+
+- Nuevo `src/game/card-behaviour.test.ts` (18 pruebas):
+  - Unas 130 cartas con efectos de datos (daño, robar, descartar, curar unidad o Nexo, escudo, Ataque temporal o permanente, congelar, aturdir, silenciar, refrescar movimiento o ataque, destruir, ralentizar, daño al Nexo, rebote, derribo de estructuras, palabra clave prestada) se juegan en un tablero controlado y se mide el resultado exacto. La cifra aplicada debe aparecer en el texto.
+  - Las 200 instantáneas, en tres tableros: ninguna puede jugarse sin cambiar nada. Las 9 situacionales (Estampida del rebaño, La caza en manada, Puesta de primavera, Banquete tras la batalla, Eclipse, Karma, Cuenta de los días, Plano maestro, Santiago y cierra España) tienen escenario propio con su condición.
+  - Efectos al atacar: Elemental de Tormenta, Dragón de Escarcha, Basilisco del Caos, Berserker Ignívoro, Heraldo de la Ruina y Draco de Magma.
+- Fallos reales corregidos en `engine.ts` (`resolveEntryEffects`): el Leviatán de las Simas no empujaba al entrar, y la Tejedora de Algas no ralentizaba al entrar (solo lo hacían los hechizos). El texto de la Tejedora dice ya «durante su próximo turno», que es lo que dura.
+- Pendiente, fuera de la 254: las 521 pasivas con lógica propia solo tienen comprobación de que su id se usa en el motor y la de coste. Medirlas una a una entra en la 148 (pruebas de propiedad).
+- Pruebas: Vitest 142 archivos / 1094 pruebas, lint limpio, e2e `marea-targeting` en verde.
+- Siguiente según el propietario: 148, luego 41, y después el audio general (música, ataques, todo; hoy suena «rayante y mecánico»). Para el audio quiere bibliotecas descargadas: confirmar licencias y pedir permiso antes de descargar.
+
 ## Parte de combate en grande y previsión sin retraso (9 de diciembre de 2026, Claude) — VIGENTE
 
 - Petición del propietario: la previsión al apuntar («Ataca… / daño / Sin contragolpe») tardaba en salir, y durante el choque faltaba información clara para los dos bandos.

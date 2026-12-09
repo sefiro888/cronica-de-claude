@@ -2000,6 +2000,13 @@ const resolveEntryEffects = (
       }
     } else if (effect.kind === 'draw') {
       next = resolveDrawAndDiscard(next, piece.owner, effect.amount, 0);
+    } else if (effect.kind === 'push-all-enemies') {
+      // Leviatán de las Simas: el empuje al entrar no se resolvía, solo el de los hechizos.
+      next = announcePushes(next, pushAll(next, piece.owner, effect.amount, effect.toward, stabilizeFormation).state, card.faction);
+    } else if (effect.kind === 'slow-all-enemies') {
+      // Tejedora de Algas: igual que el hechizo, la pérdida dura el siguiente turno del rival.
+      next = { ...next, board: next.board.map((unit) => unit.owner !== piece.owner
+        ? { ...unit, movementModifier: (unit.movementModifier ?? 0) + effect.amount } : unit) };
     } else if (effect.kind === 'refresh-move') {
       // Devuelve el movimiento a una aliada que ya lo hubiera gastado; si
       // ninguna se ha movido, el efecto no tiene a quién beneficiar.
