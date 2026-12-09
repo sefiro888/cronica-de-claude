@@ -56,8 +56,7 @@ test('la unidad que remata luce un trofeo', async ({ page }) => {
   await page.goto('/battle?leccion=el-choque')
   await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
   const url = await module
-  // Se ataca con la escena ya pintada: un ataque durante la carga deja hoy el
-  // lienzo en blanco (fallo anterior, anotado en el checklist).
+  // Se ataca con la escena ya pintada para que el trofeo se vea en su ficha.
   const fiberUrl = await fiber
   await expect.poll(() => page.evaluate(async (fiberUrl) => {
     const { _roots } = await import(/* @vite-ignore */ fiberUrl) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState: () => RootState } }> }

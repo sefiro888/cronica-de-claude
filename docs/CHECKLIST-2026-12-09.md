@@ -315,4 +315,4 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 252. ⚪ 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
 
 ## Fallos encontrados al revisar
-253. 🔴 Un ataque nada más cargar la batalla (antes de que la escena termine de montarse) deja el lienzo 3D en blanco para siempre. Ya pasaba antes de las mejoras del 9 de diciembre (comprobado en `8407142`). Puede darse al reanudar una partida guardada en el turno de la IA. Reproducción: lección 2 y un ataque justo tras cargar.
+253. 🟢 Un ataque nada más cargar la batalla (antes de que la escena termine de montarse) deja el lienzo 3D en blanco para siempre. Ya pasaba antes de las mejoras del 9 de diciembre (comprobado en `8407142`). Puede darse al reanudar una partida guardada en el turno de la IA. Reproducción: lección 2 y un ataque justo tras cargar. Corregido: las bajas pedían la textura de la carta fuera de un `Suspense` y la suspensión desmontaba la raíz de R3F; prueba `e2e/lienzo-carga.spec.ts`.

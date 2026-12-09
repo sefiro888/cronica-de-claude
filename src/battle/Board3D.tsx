@@ -2344,13 +2344,17 @@ function Scene(props: Board3DProps) {
       <ArenaReaction event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} /></group>}
       <group name={REFLECTION_SKIP_FALLEN}>
-        <FallenPieces
+        {/* Las bajas usan la textura de su carta. Si llegan antes de que acabe
+            de cargar (un ataque nada más abrir la batalla), sin este límite
+            la suspensión salía del lienzo y R3F desmontaba su raíz: la escena
+            quedaba en blanco para siempre. */}
+        <Suspense fallback={null}><FallenPieces
           event={props.activeEvent}
           pendingEvents={props.pendingEvents ?? EMPTY_EVENTS}
           board={props.state.board}
           localPlayerId={props.localPlayerId}
           reducedMotion={props.reducedMotion}
-        />
+        /></Suspense>
       </group>
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
