@@ -1297,3 +1297,17 @@
 .finalPhotoLink { position: absolute; z-index: 2; top: 10px; right: 12px; color: var(--gold); font: 600 11px system-ui, sans-serif; text-decoration: none;
   padding: 3px 8px; border: 1px solid rgba(215, 173, 90, .45); border-radius: 999px; background: rgba(10, 10, 14, .6); }
 .finalPhotoLink:hover, .finalPhotoLink:focus-visible { background: rgba(215, 173, 90, .18); outline: none; }
+
+/* Modo cine en el turno rival (V99): paneles, reserva y mano se atenúan y
+   dejan ver el tablero; al pasar el ratón por encima vuelven del todo. */
+.battle[data-cinema] .leftPanel,
+.battle[data-cinema] .rightPanel,
+.battle[data-cinema] .handLedger,
+.battle[data-cinema] .handContext,
+.battle[data-cinema] [data-testid="hand-scroll-rail"] { opacity: .14; transition: opacity .6s ease; }
+.battle[data-cinema] .leftPanel:hover,
+.battle[data-cinema] .rightPanel:hover,
+.battle[data-cinema] .handLedger:hover,
+.battle[data-cinema] .handContext:hover,
+.battle[data-cinema] [data-testid="hand-scroll-rail"]:hover { opacity: 1; }
+.leftPanel, .rightPanel, .handLedger, .handContext { transition: opacity .4s ease; }

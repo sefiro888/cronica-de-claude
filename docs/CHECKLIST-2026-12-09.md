@@ -188,7 +188,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 151. 🟢 V1 · Caída desde el cielo — ya existía (caída con gravedad, rebote y onda de polvo al tocar)
 152. 🟢 V2 · Invocación por facción — ya existía (caída, brote, velo o marea según la facción y su firma)
 153. 🟢 V3 · Míticas con presentación — ya existía (RarityArrival)
-154. 🔴 V4 · Estela de la mano al tablero
+154. 🟢 V4 · Estela de la mano al tablero — hecho: rastro del color de la facción desde el Nexo de quien invoca hasta la casilla
 155. 🟢 V5 · Casilla que se prepara — hecho: el marco que late del cursor de teclado sale también bajo el ratón en destinos válidos
 156. 🟢 V6 · Onda al aterrizar — hecho: las vecinas se mecen al aterrizar una rara, mítica o estructura
 157. 🟢 V7 · Estructuras que se construyen — hecho: las estructuras emergen del suelo en cuatro capas
@@ -200,11 +200,11 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 161. 🟢 V11 · Salto en arco — ya existía (salto en arco)
 162. 🟢 V12 · Huellas temporales — hecho: huella tenue en la casilla de salida
 163. 🟢 V13 · Voladoras flotan — ya existía
-164. 🔴 V14 · Embestida con polvo
-165. 🔴 V15 · Ruta prevista dibujada
+164. 🟢 V14 · Embestida con polvo — hecho: polvo al arrancar y a medio camino en la carga de las unidades con Impulso
+165. 🟢 V15 · Ruta prevista dibujada — hecho: las casillas de la ruta se encienden una tras otra al pasar por el destino
 166. 🟢 V16 · Inclinación al girar — hecho: se ladea hacia cada paso y se endereza al llegar
 167. 🟡 V17 · Retroceso al ser empujada — ya existe la ola que sigue la ruta del empuje; faltan derrape y chispas
-168. 🔴 V18 · Teletransporte con implosión
+168. ⚪ V18 · Teletransporte con implosión — el motor no tiene teletransportes; se retomará si llega una mecánica que salte casillas
 
 ### Ataque y golpe
 169. 🟢 V19 · Carrera de carga — ya existía (embestida)
@@ -226,18 +226,18 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 183. 🟢 V33 · Restos en el suelo — ya existía (BattleScars)
 184. 🟢 V34 · Baja múltiple encadenada — hecho: «¡Doble baja!», «¡Triple baja!», «¡Masacre!» si caen seguidas en menos de 4 s
 185. 🟡 V35 · Cementerio visual — el contador da un salto al cambiar; falta la carta volando al descarte
-186. 🔴 V36 · Venganza
+186. 🟢 V36 · Venganza — hecho: las aliadas vecinas de la caída se giran hacia quien la mató (e2e/venganza)
 187. 🟢 V37 · Remate con sello — hecho: calavera dorada durante la ronda
 
 ### Hechizos y poderes
 188. 🟢 V38 · Círculo de lanzamiento — ya existía (RitualSeal)
 189. 🟢 V39 · Hechizo de área con radio visible — ya existía (sello en cada casilla afectada, rojo antes del golpe)
 190. 🟢 V40 · Poder de comandante con retrato — ya existía (foco del poder con el comandante)
-191. 🔴 V41 · Escena de poder por facción
-192. 🟡 V42 · Curación con hilos de luz — columna de luz al curar; faltan los hilos
+191. 🟡 V41 · Escena de poder por facción — el pulso del comandante y la firma de facción ya existen al usar el poder; falta una escena propia por facción
+192. 🟢 V42 · Curación con hilos de luz — hecho: hilos de luz de quien cura a cada aliado sanado, además de la columna
 193. 🟢 V43 · Mejoras con aura — hecho: resplandor naranja con Ataque potenciado
 194. 🔴 V44 · Contadores 3D
-195. 🔴 V45 · Hechizo fallido o contrarrestado
+195. ⚪ V45 · Hechizo fallido o contrarrestado — no hay contrahechizos en el motor; se retomará si llegan
 
 ### Nexo
 196. 🟢 V46 · Nexo vivo en reposo — ya existía (corona flotante del Nexo)
@@ -247,18 +247,18 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 200. 🟢 V50 · Nexo que se cura — hecho: motas verdes en espiral al subir la Vida del Nexo (se suma a la columna de luz del hechizo)
 
 ### Tablero y escenario
-201. 🔴 V51 · Losas que reaccionan al paso
+201. 🟢 V51 · Losas que reaccionan al paso — ya existía (anillo de polvo en la losa al pisarla)
 202. 🟢 V52 · Iluminación de turno — hecho: luz hemisférica suave, cálida en tu turno y fría en el rival
 203. 🟢 V53 · Línea central viva — ya existía (FactionMidline y río de lava)
 204. ⚪ V54 · Zonas de amenaza — descartada: el mapa de peligro se quitó a petición del propietario
-205. 🔴 V55 · Control territorial
+205. ⚪ V55 · Control territorial — descartada por ahora: se parece al mapa de peligro que el propietario pidió quitar; consultar antes de hacerla
 206. 🔴 V56 · Niebla en los bordes
 207. 🟢 V57 · Fauna ambiental — ya existía (criaturas lejanas que se espantan)
 208. 🟢 V58 · Partículas por escenario en reposo — ya existía (BattleSkies)
-209. 🔴 V59 · Reflejos en suelos húmedos o helados
-210. 🔴 V60 · Decoración destructible
+209. ⚪ V59 · Reflejos en suelos húmedos o helados — aplazada: reflejos reales cuestan rendimiento; decidir tras medir en equipos modestos
+210. 🟡 V60 · Decoración destructible — los obstáculos ya se derriban con cascotes; la decoración de fondo no
 211. 🟢 V61 · Bordes del tablero con relieve de facción — ya existía (FactionFrame)
-212. 🔴 V62 · Profundidad de campo al apuntar
+212. ⚪ V62 · Profundidad de campo al apuntar — aplazada: la profundidad de campo es posprocesado caro; decidir tras medir
 
 ### Cámara
 213. 🟢 V63 · Cámara que sigue la acción — ya existía (ActionCamera)
@@ -280,7 +280,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ### Interfaz en batalla
 227. 🟢 V77 · Banner de turno con facción — ya existía (aviso de turno con el comandante)
-228. 🔴 V78 · Reserva de Esencia con cristales 3D
+228. 🟡 V78 · Reserva de Esencia con cristales 3D — la reserva ya muestra una gema con el sigilo de cada fuente; faltan cristales en 3D
 229. 🟢 V79 · Coste pagado visible — hecho: «−N» flotante junto a la reserva al gastar Esencia
 230. 🟢 V80 · Mano con cartas jugables destacadas — ya existía
 231. 🟢 V81 · Botón de fin de turno con latido — hecho
@@ -300,15 +300,15 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 241. 🟢 V91 · Sonido espacial — hecho: panorámica según la columna del suceso
 242. 🟢 V92 · Silencio dramático — hecho: la música cae casi a cero durante la presentación del golpe decisivo
 243. 🟢 V93 · Pasos por tipo de unidad — hecho: retumbo grave para lo pesado, aleteo para voladoras, roce para el resto
-244. 🔴 V94 · Ambiente por escenario más rico
+244. 🟡 V94 · Ambiente por escenario más rico — cada escenario ya tiene su perfil de ambiente sonoro; falta enriquecerlo
 245. 🟢 V95 · Latido cuando tu Nexo está bajo — ya existía (zumbido de tensión que late más rápido cuanto peor va)
 
 ### Opciones y accesibilidad visual
 246. 🟡 V96 · Control de intensidad de efectos — existe la calidad gráfica baja, media o alta; falta un control solo para efectos
 247. 🟢 V97 · Reducir destellos — hecho: opción en Ajustes
 248. 🟢 V98 · Velocidad de animaciones — ya existía (ritmo Cinemático, Normal o Rápido en Ajustes)
-249. 🟡 V99 · Modo cine — el modo foto oculta la interfaz; falta hacerlo automático en el turno rival
-250. 🟡 V100 · Calidad automática — ya baja la resolución sola con fotogramas lentos; falta reducir efectos y avisar
+249. 🟢 V99 · Modo cine — hecho: opción «Modo cine en el turno rival» en Ajustes (paneles y mano atenuados)
+250. 🟢 V100 · Calidad automática — hecho: además de bajar la resolución, avisa la primera vez «Resolución reducida para mantener la fluidez»
 
 ## Rescatable: existe en el proyecto pero no se usa
 251. 🔴 Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma

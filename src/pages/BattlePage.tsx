@@ -1200,6 +1200,7 @@ export function BattlePage() {
 
   return (
     <div className={styles.battle} data-motion={preferences.reducedMotion ? 'reduced' : 'full'}
+      data-cinema={(preferences.cinemaRivalTurn && match.activePlayer !== ME && !match.winner) || undefined}
       data-hand-collapsed={handTucked || player.hand.length === 0 || undefined}
       style={{ '--battle-accent': FACTION_BY_ID[commander?.faction ?? 'fury'].accentColor } as CSSProperties}>
       <header className={styles.topbar}>

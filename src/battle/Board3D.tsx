@@ -35,6 +35,7 @@ import { TurnTint } from './TurnTint'
 import { KillStreak } from './KillStreak'
 import { NexusMend } from './NexusMend'
 import { FinalSnapshot } from './FinalSnapshot'
+import { RoutePreview } from './RoutePreview'
 import { EventEffects } from './EventEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
@@ -912,14 +913,21 @@ const markKindFor = (impact: AnimationEvent | undefined): number => {
 
 /** Inclinación máxima (rad) de la ficha hacia donde se mueve. */
 const MOVE_LEAN = 0.14
+/** Cuánto dura el giro de las aliadas hacia el asesino (V36). */
+const GLARE_MS = 1100
 /** Cuánto dura el bamboleo de las vecinas al aterrizar una carta pesada. */
 const TREMOR_MS = 700
 
-const BoardCard = memo(function BoardCard({ tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
+  // Venganza (V36): cuándo empieza a girarse hacia el asesino de una aliada.
+  const glareAt = useRef(-Infinity)
+  useEffect(() => {
+    if (glareKey) glareAt.current = performance.now()
+  }, [glareKey])
   // Onda al aterrizar (V6): cuándo empieza a mecerse por una carta pesada vecina.
   const tremorAt = useRef(-Infinity)
   useEffect(() => {
@@ -1198,6 +1206,11 @@ const BoardCard = memo(function BoardCard({ tremorKey, tremorDelayMs = 0, outcom
           impulseRun.current = null
           strikeNode.scale.setScalar(1)
         }
+      } else if (!reducedMotion && performance.now() - glareAt.current < GLARE_MS) {
+        const progress = (performance.now() - glareAt.current) / GLARE_MS
+        const turnTo = Math.sign(glareX - target.x) || 1
+        strikeNode.rotation.set(0, turnTo * Math.sin(progress * Math.PI) * 0.6, 0)
+        strikeNode.position.set(0, 0, 0)
       } else if (!reducedMotion && performance.now() - tremorAt.current < TREMOR_MS && performance.now() >= tremorAt.current) {
         const progress = (performance.now() - tremorAt.current) / TREMOR_MS
         const sway = Math.sin(progress * Math.PI * 5) * (1 - progress) * 0.07
@@ -1273,7 +1286,7 @@ const BoardCard = memo(function BoardCard({ tremorKey, tremorDelayMs = 0, outcom
       onPointerLeave={() => { setHovered(false); onHover?.(undefined) }}
       userData={{ pieceId: piece.instanceId, targetable }}
     >
-      <group ref={strike}>
+      <group ref={strike} name="embestida">
       <group ref={arrivalGroup}>
       {/* Aura de rareza en reposo: la rara suelta alguna mota; la mítica, un
           enjambre dorado. Así una mítica se reconoce en el tablero de lejos. */}
@@ -2146,6 +2159,12 @@ function Scene(props: Board3DProps) {
     })
   }, [props.pendingEvents, props.activeEvent])
   const [trophies, setTrophies] = useState<ReadonlyMap<string, number>>(new Map())
+  // Venganza (V36): las aliadas vecinas de la caída se giran hacia quien la
+  // mató. El tablero se lee por ref para no reiniciar el efecto (y perder el
+  // temporizador) cada vez que cambia una ficha.
+  const boardRef = useRef(props.state.board)
+  useEffect(() => { boardRef.current = props.state.board }, [props.state.board])
+  const [vengeance, setVengeance] = useState<{ key: string; ids: ReadonlySet<string>; x: number }>()
   useEffect(() => {
     const event = props.activeEvent
     if (event?.type !== 'destroy' || !event.targetId) return undefined
@@ -2153,7 +2172,15 @@ function Scene(props: Board3DProps) {
     if (!killer) return undefined
     pendingKills.current.delete(event.targetId)
     const turn = props.state.turn
-    const timer = window.setTimeout(() => setTrophies((current) => new Map(current).set(killer, turn)), 0)
+    const killerPiece = boardRef.current.find((piece) => piece.instanceId === killer)
+    const fallenAt = event.to
+    const avengers = killerPiece && fallenAt ? new Set(boardRef.current
+      .filter((piece) => piece.owner !== killerPiece.owner && Math.hypot(piece.position.x - fallenAt.x, piece.position.y - fallenAt.y) <= 1.5)
+      .map((piece) => piece.instanceId)) : undefined
+    const timer = window.setTimeout(() => {
+      setTrophies((current) => new Map(current).set(killer, turn))
+      if (killerPiece && avengers?.size) setVengeance({ key: event.id, ids: avengers, x: boardX(killerPiece.position.x) })
+    }, 0)
     return () => window.clearTimeout(timer)
   }, [props.activeEvent, props.state.turn])
   const waitingSummons = useMemo(() => new Set((props.pendingEvents ?? EMPTY_EVENTS)
@@ -2299,6 +2326,13 @@ function Scene(props: Board3DProps) {
           ))}
         </group>
       })}
+      {(() => {
+        const mover = props.cellIntent === 'move' && props.cursorCell && props.selectedPieceId
+          ? props.state.board.find((unit) => unit.instanceId === props.selectedPieceId) : undefined
+        return mover && props.cursorCell && validSet.has(cellKey(props.cursorCell))
+          ? <RoutePreview key={`${mover.instanceId}-${cellKey(props.cursorCell)}`} from={mover.position} to={props.cursorCell} reducedMotion={props.reducedMotion} />
+          : null
+      })()}
       {props.cursorCell && <CursorMarker position={props.cursorCell} elevation={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation(props.cursorCell) : 0} reducedMotion={props.reducedMotion} hazard={props.movementHazards?.get(cellKey(props.cursorCell))} />}
       {/* En la Caldera, la costura es un río de lava que parte el tablero. */}
       {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle}
@@ -2332,6 +2366,8 @@ function Scene(props: Board3DProps) {
             targetable={targetSet.has(piece.instanceId)}
             ready={props.readyPieceIds.has(piece.instanceId)}
             trophy={(props.state.turn - (trophies.get(piece.instanceId) ?? -9)) < 2}
+            glareKey={vengeance?.ids.has(piece.instanceId) ? vengeance.key : undefined}
+            glareX={vengeance?.ids.has(piece.instanceId) ? vengeance.x : 0}
             tremorKey={heavyLanding && heavyLanding.to && heavyLanding.targetId !== piece.instanceId
               && Math.hypot(heavyLanding.to.x - piece.position.x, heavyLanding.to.y - piece.position.y) <= 1.5 ? heavyLanding.id : undefined}
             tremorDelayMs={heavyLanding ? heavyLanding.durationMs * ARRIVAL_LANDING : 0}
@@ -2507,6 +2543,14 @@ function PerfTelemetry() {
 
 export function Board3D(props: Board3DProps) {
   const [resolutionFactor, setResolutionFactor] = useState(1)
+  // Calidad automática (V100): la primera vez que se baja la resolución por
+  // fotogramas lentos se avisa unos segundos, para que no parezca un fallo.
+  const [lowResNotice, setLowResNotice] = useState<'shown' | 'done' | null>(null)
+  useEffect(() => {
+    if (lowResNotice !== 'shown') return undefined
+    const timer = window.setTimeout(() => setLowResNotice('done'), 4500)
+    return () => window.clearTimeout(timer)
+  }, [lowResNotice])
   const baseDpr: [number, number] = props.quality === 'high' ? [1, 2] : props.quality === 'medium' ? [1, 1.5] : [0.75, 1]
   // La escena llena limita la GPU integrada. Reducir solo el lienzo conserva
   // nítidos los textos HTML y evita cambiar de decorado durante un combate.
@@ -2527,13 +2571,14 @@ export function Board3D(props: Board3DProps) {
         {!props.reducedMotion && !props.renderPaused && !props.photoMode && <PerformanceMonitor
           key={props.quality} factor={1} step={.25} ms={300} iterations={10}
           bounds={() => [26, 45]}
-          onDecline={() => setResolutionFactor(0)}
+          onDecline={() => { setResolutionFactor(0); setLowResNotice((current) => current ?? 'shown') }}
           onIncline={() => setResolutionFactor(1)}
         />}
         {props.showPerfTelemetry && <PerfTelemetry />}
         <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
       </Canvas>
       {!props.photoMode && !props.reduceFlashes && <ImpactFlash event={props.activeEvent} reducedMotion={props.reducedMotion} />}
+      {lowResNotice === 'shown' && !props.photoMode && <output className={styles.lowResNotice} role="status">Resolución reducida para mantener la fluidez</output>}
       {!props.photoMode && <KillStreak event={props.activeEvent} reducedMotion={props.reducedMotion} />}
       {props.showPerfTelemetry && <output id="battle-perf-telemetry" className={styles.perfTelemetry} aria-label="Rendimiento de batalla" />}
     </div>

@@ -427,6 +427,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       return event.to ? (
         <>
           <SummonRitual cell={event.to} tone={tone} timing={timing} faction={event.faction} />
+          {/* Estela de la mano al tablero (V4): un rastro del color de la
+              facción sale del lado de quien invoca y llega a la casilla. */}
+          {!reducedMotion && event.actorId && NEXUS_POSITION[`${event.actorId}-nexus`] && (
+            <AttackTrail from={NEXUS_POSITION[`${event.actorId}-nexus`]!} to={[boardX(event.to.x), boardZ(event.to.y)]}
+              tone={tone} faction={event.faction} durationMs={event.durationMs * 0.5} melee={false} spell />
+          )}
           <LandingShock cell={event.to} tone={tone} timing={timing} heavy={Boolean(event.cast) || card?.rarity === 'mythic'} />
           {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="summon" durationMs={event.durationMs} />}
           {card && !reducedMotion && (
@@ -485,7 +491,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
           case 'fireball': return <Fireball {...props} />
           case 'bolt': return scene?.primary ? <LightningBolt from={from} to={scene.primary} tone={tone} durationMs={castMs} weight={0.6} /> : null
           case 'storm': return null
-          case 'heal': return <HealingLight {...props} />
+          // Curación con hilos de luz (V42): además de la columna, un hilo une
+          // a quien cura con cada aliado sanado (como mucho cuatro).
+          case 'heal': return <>
+            <HealingLight {...props} />
+            {aimed.slice(0, 4).map((target) => <EssenceStream key={target.join(',')} from={from} to={target} durationMs={castMs} />)}
+          </>
           case 'draw': return <DrawCards {...props} />
           case 'frost': return <FrostWave {...props} />
           case 'blessing': return <Blessing {...props} />
@@ -565,6 +576,12 @@ export function EventEffects(props: EventEffectsProps) {
   const commanderAt = event.actorId ? NEXUS_POSITION[`${event.actorId}-nexus`] : undefined
   return <>
     <EventBody {...props} />
+    {/* Embestida con polvo (V14): la unidad con Impulso levanta polvo al
+        arrancar y a medio camino de la carga. */}
+    {!reducedMotion && event.type === 'attack' && event.from && event.to && CARD_BY_ID[event.cardId ?? '']?.keywords.includes('impulse') && <>
+      <StepRipple at={[boardX(event.from.x), boardZ(event.from.y)]} tone="#c9b48a" durationMs={event.durationMs} />
+      <StepRipple at={[(boardX(event.from.x) + boardX(event.to.x)) / 2, (boardZ(event.from.y) + boardZ(event.to.y)) / 2]} tone="#c9b48a" durationMs={event.durationMs * 0.8} />
+    </>}
     {!reducedMotion && event.type === 'spell' && event.cast?.kind === 'power' && commanderAt && (
       <CommanderPulse at={commanderAt} tone={toneOf(event.effectId, faction)} durationMs={event.durationMs} faction={faction} />
     )}

@@ -2,7 +2,22 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Las 100 ideas visuales, primeros bloques (9 de diciembre de 2026, Claude) — VIGENTE
+## Las 100 ideas visuales, segunda tanda (9 de diciembre de 2026, Claude) — VIGENTE
+
+Hecho y publicado en `origin` (cronica-de-claude):
+- V36 venganza: las aliadas vecinas de la ficha caída giran la «embestida» hacia el asesino 1,1 s (`e2e/venganza.spec.ts`).
+- V7 estructuras que emergen del suelo en cuatro capas (`arrivalMotion.ts`); V93 pasos `move-heavy` / `move-flyer` (audio.ts, useEventDirector busca la ficha en el tablero porque el evento move no trae cardId).
+- V15 ruta prevista (`RoutePreview.tsx`, casillas encendidas en cadena al pasar el ratón por un destino de movimiento).
+- V14 polvo en la embestida de unidades con Impulso; V42 hilos de luz al curar; V4 estela del Nexo de quien invoca a la casilla (EventEffects).
+- V99 opción «Modo cine en el turno rival» (preferences `cinemaRivalTurn`, `data-cinema` en la batalla; paneles y mano a 14 % de opacidad, vuelven al pasar el ratón).
+- V100 aviso «Resolución reducida para mantener la fluidez» la primera vez que baja la resolución.
+- Marcadas ⚪ con motivo: V18 y V45 (sin mecánica en el motor), V55 (parecida al mapa de peligro que se quitó), V59 y V62 (coste de rendimiento, medir antes).
+
+Pruebas: vitest 1069 pasan; tsc y lint limpios; batería e2e completa previa 221 pasan, 0 fallos; tras esta tanda 28 e2e de las zonas tocadas pasan.
+Sin comprobar a ojo: la ruta prevista (en captura la tapa el resaltado de casillas válidas) y la construcción por capas.
+Pendiente: V44, V56 y las 🟡 del checklist; plan de asedio de la IA (punto 25); decisión del propietario sobre el punto 251.
+
+## Las 100 ideas visuales, primeros bloques (9 de diciembre de 2026, Claude) — HISTÓRICA (publicada)
 
 **Decisión del propietario:** le gustaron las 100 ideas de [100-IDEAS-VISUALES-2026-12-09.md](100-IDEAS-VISUALES-2026-12-09.md); se añadieron al [checklist](CHECKLIST-2026-12-09.md) como puntos 151–250 y pidió hacerlas todas sin parar. También pidió revisar el proyecto para rescatar lo que ya existe y no rehacerlo: el checklist marca 🟢 «ya existía» lo encontrado (unas 30 ideas) y 🟡 lo que existe a medias.
 
@@ -25,10 +40,19 @@ Hecho en estos bloques:
 - **V50 · Nexo que se cura** (`NexusMend.tsx`): motas verdes en espiral al subir su Vida.
 - **V92 · Silencio dramático:** nuevo atenuador `duck` tras el bus de música (`duckMusic`); cae casi a cero durante la presentación del remate.
 - **V79 · Esencia gastada** (`EssenceSpend.tsx`): «−N» flotante junto a la reserva.
-- Pruebas nuevas: `nexus-alert.test.ts`, `entryCries.test.ts`, `e2e/avisos-tablero.spec.ts` (avisos, trofeo, doble baja, Esencia), `e2e/camara-atajos.spec.ts`, `e2e/lienzo-carga.spec.ts`, `e2e/nexo-cura.spec.ts`.
+- **V26 · Contraataque visible:** el daño con `retaliation` dibuja un trazo del defensor al atacante y la cifra dice «Contraataque».
+- **V86 y V87 · Final de partida:** las supervivientes del ganador saltan y las del perdedor se inclinan (`outcome` en `BoardCard`); al perder la música se apaga despacio. El resumen esperaba solo a la cola y tapaba el tablero al instante: ahora espera 2 s (0,4 con movimiento reducido), con la clave `finishKey` en `BattlePage`.
+- **V88 · Foto del desenlace** (`FinalSnapshot.tsx`, `finalPhotos.ts`): JPEG de 640 px tomado 1,1 s tras el final, se guardan seis en `cronicas-nexo-fotos-finales`; el resumen la usa de fondo tras el retrato con enlace «Descargar foto». Como bloque aparte empujaba los botones fuera de pantalla a 1366 × 768.
+- **V6 · Onda al aterrizar:** vecinas a una casilla se bambolean al caer una rara, mítica o estructura (`tremorKey`).
+- **V8 · Fuente jugada:** chispa en arco de la mano a la reserva (`EssenceGain`).
+- **V16 · Inclinación al moverse:** 0,14 rad hacia cada paso (`MOVE_LEAN`).
+- **V5 · Casilla que se prepara:** el marco que late del cursor de teclado sale también bajo el ratón en destinos válidos.
+- **V36 · Venganza:** las aliadas vecinas de la caída giran hacia el asesino 1,1 s (`glareKey`).
+- Revisado y ya existente: V1, V2, V21, V39, V40 (caída con polvo, entrada por facción, retroceso con chispas, sellos de área, foco del poder).
+- Pruebas nuevas: `finalPhotos.test.ts`, `e2e/foto-final.spec.ts`, `nexus-alert.test.ts`, `entryCries.test.ts`, `e2e/avisos-tablero.spec.ts` (avisos, trofeo, doble baja, Esencia), `e2e/camara-atajos.spec.ts`, `e2e/lienzo-carga.spec.ts`, `e2e/nexo-cura.spec.ts`.
 - Verificación: 1066 pruebas unitarias, lint y compilación limpios. Batería e2e completa (antes de los últimos seis cambios): 214 pasan y 1 falla, `obstacles.spec.ts` a 1366, que captura un fotograma con tiempo justo y coincidió con otras pruebas en paralelo; sola pasa 15 de 15. Las pruebas de los cambios posteriores se pasaron por archivo. Publicado en `origin` (`83d10d5`).
 
-Pendiente: el resto de ideas V en 🔴 del checklist (unas 35) y después el plan de asedio de la IA para Enanos y Centauros (punto 25). Decisión pendiente del propietario: `IllustratedGoblinBoard` (punto 251).
+Pendiente: el resto de ideas V en 🔴 del checklist (unas 20) y después el plan de asedio de la IA para Enanos y Centauros (punto 25). Decisión pendiente del propietario: `IllustratedGoblinBoard` (punto 251).
 
 ## Cartas del tablero sin marco y bloque A (9 de diciembre de 2026, Claude) — HISTÓRICA (publicada)
 
