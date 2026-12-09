@@ -506,6 +506,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="hit" durationMs={event.durationMs} />}
         {!reducedMotion && <HitSpill at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} amount={event.amount ?? 1} />}
         {!reducedMotion && CARD_BY_ID[event.targetCardId ?? '']?.keywords.includes('guard') && <GuardDeflection at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
+        {/* Contraataque visible (V26): el defensor devuelve el golpe con un
+            trazo corto de vuelta hacia el atacante. */}
+        {!reducedMotion && event.retaliation && event.from && <AttackTrail
+          from={[boardX(event.from.x), boardZ(event.from.y)]} to={[boardX(event.to.x), boardZ(event.to.y)]}
+          tone={tone} faction={event.faction} durationMs={event.durationMs} melee
+        />}
         {!reducedMotion && event.effectId === 'goblin-petardazo' && event.from && <AttackTrail
           from={[boardX(event.from.x), boardZ(event.from.y)]} to={[boardX(event.to.x), boardZ(event.to.y)]}
           tone="#ffb347" faction="goblins" durationMs={event.durationMs} melee={false} spell

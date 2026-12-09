@@ -209,13 +209,13 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ### Ataque y golpe
 169. 🟢 V19 · Carrera de carga — ya existía (embestida)
 170. 🟢 V20 · Proyectiles con forma — ya existía (AttackStyles)
-171. 🔴 V21 · Choque de dos cartas
+171. 🟢 V21 · Choque de dos cartas — ya existía (embestida, retroceso del golpeado y chispas de impacto)
 172. 🟢 V22 · Golpe crítico — ya existía (destello al matar + cámara lenta)
 173. 🟢 V23 · Cifras con física — hecho: arco lateral, rebote y caída
 174. 🟢 V24 · Sacudida proporcional al daño — ya existía
 175. 🟢 V25 · Grietas en la losa — ya existía (cráteres con 4+ de daño)
-176. 🔴 V26 · Contraataque visible
-177. 🔴 V27 · Esquiva o bloqueo
+176. 🟢 V26 · Contraataque visible — hecho: trazo de vuelta del defensor al atacante y rótulo «Contraataque» en la cifra
+177. 🟡 V27 · Esquiva o bloqueo — «Bloqueado» sale en la cifra al absorber un escudo; falta la esquiva
 178. 🟡 V28 · Veneno, fuego y hielo con estado visual — iconos de estado en la etiqueta; faltan efectos sobre la carta
 179. 🟡 V29 · Daño a distancia con trazo — las flechas y rayos tienen trayectoria; falta la línea de apuntado previa
 180. 🟢 V30 · Ataque al Nexo épico — ya existía (acercamiento al Nexo golpeado y rotura con fragmentos)
@@ -231,8 +231,8 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ### Hechizos y poderes
 188. 🟢 V38 · Círculo de lanzamiento — ya existía (RitualSeal)
-189. 🔴 V39 · Hechizo de área con radio visible
-190. 🔴 V40 · Poder de comandante con retrato
+189. 🟢 V39 · Hechizo de área con radio visible — ya existía (sello en cada casilla afectada, rojo antes del golpe)
+190. 🟢 V40 · Poder de comandante con retrato — ya existía (foco del poder con el comandante)
 191. 🔴 V41 · Escena de poder por facción
 192. 🟡 V42 · Curación con hilos de luz — columna de luz al curar; faltan los hilos
 193. 🟢 V43 · Mejoras con aura — hecho: resplandor naranja con Ataque potenciado

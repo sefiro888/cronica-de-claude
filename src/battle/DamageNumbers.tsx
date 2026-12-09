@@ -96,7 +96,7 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
       kind: event.type === 'shield' ? 'physical' : damageKind(event),
       critical: event.type !== 'shield' && value >= CRITICAL_DAMAGE,
       absorbed: protection === 'absorb',
-      caption: protection === 'absorb' ? 'Bloqueado' : protection === 'grant' ? 'Escudo' : protection === 'vitality' ? 'Aura vital' : periodicEffect(event),
+      caption: protection === 'absorb' ? 'Bloqueado' : protection === 'grant' ? 'Escudo' : protection === 'vitality' ? 'Aura vital' : periodicEffect(event) ?? (event.retaliation && event.type === 'damage' ? 'Contraataque' : undefined),
     }
     append(entry)
   }, [event, append])
