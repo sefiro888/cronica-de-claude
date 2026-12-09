@@ -1,5 +1,5 @@
 import { SCENARIO_OPTIONS as SCENARIOS } from '../battle/scenarioCatalog'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
 import { usePreferences, type AiDifficulty, type ScenarioId } from '../store/preferences'
@@ -8,6 +8,8 @@ import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { playSynthCue } from '../services/audio'
 import { withBase } from '../utils/assets'
 import { preloadBattleAssets } from '../battle/preloadBattleAssets'
+import { LESSONS } from '../game/tutorialLessons'
+import { completedLessons } from './battle/LessonPanel'
 import styles from './PlayPage.module.css'
 
 const showcase: Record<string, readonly string[]> = {
@@ -78,6 +80,7 @@ const DIFFICULTIES: readonly { value: AiDifficulty; label: string; hint: string 
 
 export function PlayPage() {
   const navigate = useNavigate()
+  const [lessonsDone] = useState(completedLessons)
   const preferences = usePreferences()
   const records = useRecords((state) => state.records)
   const daily = useMemo(() => evaluateDailyChallenge(records), [records])
@@ -118,6 +121,20 @@ export function PlayPage() {
           <span>{daily.description}</span>
         </div>
       </div>
+      {/* Tutorial jugable: tres partidas cortas con una idea cada una. Va
+          antes de los preparativos porque es lo primero que necesita quien
+          llega nuevo, y quien ya sabe jugar lo salta de un vistazo. */}
+      <section className={styles.lessons} aria-label="Aprende a jugar">
+        <small>Aprende a jugar · tres partidas cortas</small>
+        <div className={styles.lessonList}>
+          {LESSONS.map((lesson) => (
+            <Link key={lesson.id} to={`/battle?leccion=${lesson.id}`} className={styles.lesson} data-done={lessonsDone.includes(lesson.id) || undefined}>
+              <span className={styles.lessonNumber}>{lessonsDone.includes(lesson.id) ? '✓' : lesson.number}</span>
+              <span><strong>{lesson.title}</strong><em>{lesson.summary}</em></span>
+            </Link>
+          ))}
+        </div>
+      </section>
       {/* Preparativos de la escaramuza: hasta ahora el rival lo sorteaba la
           semilla sin que se pudiera elegir, y la dificultad y el escenario
           estaban escondidos en Ajustes — tres decisiones de partida que se

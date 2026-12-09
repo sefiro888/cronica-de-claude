@@ -1,0 +1,21 @@
+/* Panel de objetivos: arriba a la izquierda del tablero, bajo la cabecera,
+   sin tapar la mano ni el botón de turno. */
+.panel {
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 60;
+  width: min(420px, 40vw); padding: 10px 16px 12px;
+  color: #f2e6cc; font-size: 13px; line-height: 1.35;
+  background: linear-gradient(180deg, #161a22f2, #0f1218f2);
+  border: 1px solid #a68a58; border-radius: 6px; box-shadow: 0 8px 24px #000a;
+  pointer-events: auto;
+}
+.panel small { color: #d5b679; letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
+.panel strong { display: block; font: 600 18px/1.2 var(--display, Georgia, serif); color: #ffe3ac; }
+.panel p { margin: 2px 0 6px; color: #cfc4ad; }
+.panel ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.panel li { display: flex; gap: 7px; align-items: baseline; }
+.panel li[data-done] { color: #9fe0a2; text-decoration: line-through; text-decoration-color: #9fe0a266; }
+.panel li span { width: 1em; text-align: center; font-weight: 700; }
+.next { margin-top: 8px; }
+.next a { color: #ffd76a; font-weight: 700; text-decoration: none; }
+.next a:hover { text-decoration: underline; }
+.panel[data-finished] { border-color: #ffd76a; box-shadow: 0 0 22px #ffd76a55, 0 8px 24px #000a; }

@@ -104,3 +104,22 @@
   .metrics { gap: 14px; flex-wrap: wrap; }
   .daily { align-items: flex-start; }
 }
+
+/* Tutorial jugable: tres lecciones en fila, discretas pero a la vista. */
+.lessons { margin: 18px 0; }
+.lessons > small { display: block; margin-bottom: 6px; color: #d5b679; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+.lessonList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lesson {
+  display: flex; gap: 10px; align-items: center; padding: 10px 12px; text-decoration: none; color: #efe3c8;
+  border: 1px solid #5c4a2c; border-radius: 6px; background: linear-gradient(180deg, #1a1d25, #12151b);
+  transition: border-color .15s, transform .15s;
+}
+.lesson:hover, .lesson:focus-visible { border-color: #d5b679; transform: translateY(-1px); }
+.lesson strong { display: block; font: 600 15px/1.2 var(--display, Georgia, serif); color: #ffe3ac; }
+.lesson em { display: block; font-style: normal; font-size: 12px; color: #b9ad94; }
+.lessonNumber {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid #d5b679; color: #ffd76a; font-weight: 800;
+}
+.lesson[data-done] { border-color: #5f8f5f; }
+.lesson[data-done] .lessonNumber { border-color: #9fe0a2; color: #9fe0a2; }

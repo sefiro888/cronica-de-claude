@@ -53,6 +53,8 @@ import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
 import { GuidedTutorial } from '../battle/ui/GuidedTutorial'
+import { LESSON_BY_ID, LESSON_LOADED_KEY, isLessonMatch, type LessonId } from '../game/tutorialLessons'
+import { LessonPanel, markLessonCompleted } from './battle/LessonPanel'
 import { GlossaryPanel } from '../components/GlossaryPanel'
 import { actionHintFor, attackNexusPreviewLines, attackNexusVerdicts, attackPieceVerdicts, attackPiecePreviewLines, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from '../battle/ui/battleHints'
 import { describePendingActions, pendingTurnActions } from '../battle/ui/pendingTurnActions'
@@ -153,6 +155,12 @@ export function BattlePage() {
   /** «?tower=1»: esta partida es un piso de la Torre del Nexo. */
   const isTowerMatch = searchParams.get('tower') === '1'
   const isAdventureMatch = searchParams.get('adventure') === '1'
+  // Lección del tutorial jugable (`/battle?leccion=…`): partida preparada y
+  // determinista, así que el estado de partida «al empezar» se reconstruye
+  // siempre igual para comparar las metas.
+  const lessonParam = searchParams.get('leccion')
+  const lesson = lessonParam && lessonParam in LESSON_BY_ID ? LESSON_BY_ID[lessonParam as LessonId] : undefined
+  const lessonStart = useMemo(() => lesson?.build(), [lesson])
   const forcedSeed = useMemo(() => {
     const raw = searchParams.get('seed')
     if (raw === null) return undefined
@@ -340,6 +348,16 @@ export function BattlePage() {
     // En multijugador la partida la siembra el anfitrión vía useNetworkSync,
     // no este efecto: aquí no hay mazo de IA que elegir ni semilla que forzar.
     if (room || rejoining) return
+    if (lesson) {
+      // Se recarga la lección si no hay partida, si la guardada no es una
+      // lección o si es otra lección distinta de la pedida.
+      const loaded = localStorage.getItem(LESSON_LOADED_KEY)
+      if (!store.match || !isLessonMatch(store.match) || loaded !== lesson.id) {
+        useMatchStore.getState().startFromMatch(lesson.build())
+        localStorage.setItem(LESSON_LOADED_KEY, lesson.id)
+      }
+      return
+    }
     if (isAdventureMatch) {
       const current = useMatchStore.getState()
       const run = useAdventure.getState().run
@@ -392,7 +410,8 @@ export function BattlePage() {
       }
       return
     }
-    if (!matchesSelection || store.mode === 'adventure') {
+    // Una lección que quedó guardada no debe continuar como escaramuza normal.
+    if (!matchesSelection || store.mode === 'adventure' || (store.match && isLessonMatch(store.match))) {
       useMatchStore.getState().startMatch(
         deckIdEnJuego,
         forcedSeed,
@@ -400,7 +419,12 @@ export function BattlePage() {
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isAdventureMatch, navigate])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isAdventureMatch, navigate, lesson])
+
+  // Lección superada: se recuerda en este navegador para marcarla en «Jugar».
+  useEffect(() => {
+    if (lesson && store.match?.winner === 'player') markLessonCompleted(lesson.id)
+  }, [lesson, store.match?.winner])
 
   // Los avisos de acción inválida se disuelven solos para no exigir un clic.
   useEffect(() => {
@@ -1025,6 +1049,10 @@ export function BattlePage() {
     ai.reset()
     recorder.reset()
     director.resetBanners()
+    if (lesson) {
+      store.startFromMatch(lesson.build())
+      return
+    }
     // La revancha respeta el rival elegido igual que la primera partida.
     store.startMatch(
       preferences.selectedDeckId,
@@ -1771,7 +1799,8 @@ export function BattlePage() {
         </div>
       )}
 
-      {!room && tutorialActive && player.mulliganTaken && !match.winner && (
+      {lesson && lessonStart && <LessonPanel lesson={lesson} start={lessonStart} match={match} />}
+      {!room && !lesson && tutorialActive && player.mulliganTaken && !match.winner && (
         <GuidedTutorial
           match={match}
           handBarRef={handBarRef}
@@ -1817,7 +1846,7 @@ export function BattlePage() {
       {discardOwner && <DiscardDialog owner={match.players[discardOwner]} mine={discardOwner === ME} onClose={() => setDiscardOwner(null)} onInspect={(cardId) => inspectCard(cardId)} />}
       {inspected && <CardInspector card={inspected} statusEffects={inspectionStatuses(inspectedPiece)} combatStats={inspectedStats} cost={inspectedCost} costExplanation={inspectedCostExplanation} onClose={closeInspection} />}
 
-      {match.winner && !queueBusy && !isAdventureMatch && (
+      {match.winner && !queueBusy && !isAdventureMatch && !(lesson && match.winner === ME) && (
         <MatchResultDialog
           match={match}
           me={ME}
