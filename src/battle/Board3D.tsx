@@ -910,6 +910,8 @@ const markKindFor = (impact: AnimationEvent | undefined): number => {
     : kind === 'arrow' || kind === 'shot' || kind === 'bolt' || kind === 'barbs' ? 4 : 0
 }
 
+/** Inclinación máxima (rad) de la ficha hacia donde se mueve. */
+const MOVE_LEAN = 0.14
 /** Cuánto dura el bamboleo de las vecinas al aterrizar una carta pesada. */
 const TREMOR_MS = 700
 
@@ -1034,6 +1036,10 @@ const BoardCard = memo(function BoardCard({ tremorKey, tremorDelayMs = 0, outcom
     const speed = 8
     const lift = selected ? 0.3 : hovered ? 0.22 : 0.15
     const path = hop.current
+    // Inclinación al moverse (V16): la ficha se ladea hacia donde va, como si
+    // tuviera peso, y se endereza al llegar.
+    let leanX = 0
+    let leanZ = 0
     if (reducedMotion) {
       // Bajo demanda puede haber un solo fotograma. Amortiguar muy rápido
       // aún dejaba un pequeño desplazamiento pendiente hasta otro evento.
@@ -1047,6 +1053,11 @@ const BoardCard = memo(function BoardCard({ tremorKey, tremorDelayMs = 0, outcom
       const to = path.cells[path.index + 1]!
       node.position.x = MathUtils.lerp(boardX(from.x), boardX(to.x), progress)
       node.position.z = MathUtils.lerp(boardZ(from.y), boardZ(to.y), progress)
+      const stepX = boardX(to.x) - boardX(from.x)
+      const stepZ = boardZ(to.y) - boardZ(from.y)
+      const stepLength = Math.max(0.001, Math.hypot(stepX, stepZ))
+      leanX = (stepZ / stepLength) * MOVE_LEAN
+      leanZ = -(stepX / stepLength) * MOVE_LEAN
       // Arco por salto: sube y baja dentro de cada casilla cruzada, para que
       // se lean como pasos separados en vez de un deslizamiento continuo.
       const stepElevation = boardLayout === 'dwarven-gate'
@@ -1086,7 +1097,8 @@ const BoardCard = memo(function BoardCard({ tremorKey, tremorDelayMs = 0, outcom
       face.rotation.y = reducedMotion ? wanted : MathUtils.damp(current, shortest, 6, delta)
     }
     // Agotada: la carta descansa ligeramente girada, como una carta «tapeada».
-    node.rotation.z = reducedMotion ? (spent ? 0.16 : 0) : MathUtils.damp(node.rotation.z, spent ? 0.16 : 0, speed, delta)
+    node.rotation.z = reducedMotion ? (spent ? 0.16 : 0) : MathUtils.damp(node.rotation.z, (spent ? 0.16 : 0) + leanZ, speed, delta)
+    node.rotation.x = reducedMotion ? 0 : MathUtils.damp(node.rotation.x, leanX, speed, delta)
     if (contactShadow.current) {
       // La sombra vive en el mundo, fuera del giro y la elevación de la carta:
       // así tampoco se inclina al agotarse ni acompaña la embestida.

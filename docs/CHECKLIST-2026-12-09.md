@@ -202,7 +202,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 163. 🟢 V13 · Voladoras flotan — ya existía
 164. 🔴 V14 · Embestida con polvo
 165. 🔴 V15 · Ruta prevista dibujada
-166. 🔴 V16 · Inclinación al girar
+166. 🟢 V16 · Inclinación al girar — hecho: se ladea hacia cada paso y se endereza al llegar
 167. 🔴 V17 · Retroceso al ser empujada
 168. 🔴 V18 · Teletransporte con implosión
 
