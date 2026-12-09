@@ -19,9 +19,16 @@ Hecho en estos bloques:
 - **V91 · Sonido espacial:** `playSynthCue` acepta `pan`; cada suceso se sitúa según su columna, al 60 %, con la reverberación centrada.
 - **V37 · Trofeo:** calavera dorada durante la ronda en la ficha que remató a otra (se deduce de la cola: ataque seguido de la baja de su objetivo).
 - **Fallo corregido (punto 253):** un ataque nada más cargar dejaba el lienzo en blanco para siempre. `FallenPieces` pedía la textura de la carta fuera de un `Suspense`; la suspensión salía del `Canvas` y R3F desmontaba su raíz. Pasaba ya antes de hoy. Prueba: `e2e/lienzo-carga.spec.ts` (falla sin el arreglo).
-- Pruebas nuevas: `nexus-alert.test.ts`, `e2e/avisos-tablero.spec.ts`, `e2e/camara-atajos.spec.ts`, `e2e/lienzo-carga.spec.ts`.
+- **Punto 50 · Gritos de entrada** (`entryCries.ts`): las unidades raras y míticas dicen al invocarse una frase de su facción (dos por facción, elegida de forma estable). El texto de ambientación de la carta sigue reservado al epitafio.
+- **V52 · Luz de turno** (`TurnTint.tsx`): hemisférica suave, cálida en tu turno y fría en el rival; siempre montada para no recompilar sombreadores.
+- **V34 · Bajas encadenadas** (`KillStreak.tsx`): «¡Doble baja!», «¡Triple baja!» o «¡Masacre!» con menos de 4 s entre bajas.
+- **V50 · Nexo que se cura** (`NexusMend.tsx`): motas verdes en espiral al subir su Vida.
+- **V92 · Silencio dramático:** nuevo atenuador `duck` tras el bus de música (`duckMusic`); cae casi a cero durante la presentación del remate.
+- **V79 · Esencia gastada** (`EssenceSpend.tsx`): «−N» flotante junto a la reserva.
+- Pruebas nuevas: `nexus-alert.test.ts`, `entryCries.test.ts`, `e2e/avisos-tablero.spec.ts` (avisos, trofeo, doble baja, Esencia), `e2e/camara-atajos.spec.ts`, `e2e/lienzo-carga.spec.ts`, `e2e/nexo-cura.spec.ts`.
+- Verificación: 1066 pruebas unitarias, lint y compilación limpios. Batería e2e completa (antes de los últimos seis cambios): 214 pasan y 1 falla, `obstacles.spec.ts` a 1366, que captura un fotograma con tiempo justo y coincidió con otras pruebas en paralelo; sola pasa 15 de 15. Las pruebas de los cambios posteriores se pasaron por archivo. Publicado en `origin` (`83d10d5`).
 
-Pendiente: el resto de ideas V en 🔴 del checklist, las frases de entrada de las cartas (punto 50) y después el plan de asedio de la IA para Enanos y Centauros (punto 25). Decisión pendiente del propietario: `IllustratedGoblinBoard` (punto 251).
+Pendiente: el resto de ideas V en 🔴 del checklist (unas 35) y después el plan de asedio de la IA para Enanos y Centauros (punto 25). Decisión pendiente del propietario: `IllustratedGoblinBoard` (punto 251).
 
 ## Cartas del tablero sin marco y bloque A (9 de diciembre de 2026, Claude) — HISTÓRICA (publicada)
 
