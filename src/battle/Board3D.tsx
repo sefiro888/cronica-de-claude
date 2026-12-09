@@ -906,7 +906,7 @@ const markKindFor = (impact: AnimationEvent | undefined): number => {
     : kind === 'arrow' || kind === 'shot' || kind === 'bolt' || kind === 'barbs' ? 4 : 0
 }
 
-const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
@@ -1369,7 +1369,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
         {/* Estados: solo aparecen cuando los hay, en su propia fila para que no
             empujen a las estadísticas. «Aturdida» faltaba desde que se añadió
             la palabra clave: la unidad no podía atacar y nada lo indicaba. */}
-        {(frozen || stunned || shielded > 0 || cursed || infected || spent || card.subtype === 'Nido') && (
+        {(frozen || stunned || shielded > 0 || cursed || infected || spent || trophy || card.subtype === 'Nido') && (
           <div className={styles.cardStatuses}>
             {card.subtype === 'Nido' && <span className={styles.nestStat} aria-label={piece.nestEggs === 0 ? 'Cría lista; necesita una casilla libre' : `Cría en ${piece.nestEggs ?? 2} turnos`} title={piece.nestEggs === 0 ? 'La cría saldrá cuando haya una casilla adyacente libre' : `Faltan ${piece.nestEggs ?? 2} turnos propios para la eclosión`}>🥚 {piece.nestEggs === 0 ? 'lista' : piece.nestEggs ?? 2}</span>}
             {frozen && <span className={styles.frozenStat} aria-label={`Congelada · ${frostTurns} ${frostTurns === 1 ? 'turno' : 'turnos'}`} title="Congelada: no puede mover ni atacar">❄ {frostTurns} t</span>}
@@ -1378,6 +1378,7 @@ const BoardCard = memo(function BoardCard({ deploying = false, piece, boardLayou
             {cursed && <span className={styles.cursedStat} title="Maldita: pierde Vida al final de cada turno">☠</span>}
             {infected && <span className={styles.infectedStat} title="Infectada: pierde Vida al final de cada turno y puede convertirse al morir">☣</span>}
             {spent && <span className={styles.spentStat} title="Ya ha actuado este turno">◒</span>}
+            {trophy && <span className={styles.trophyStat} title="Ha rematado a una unidad en esta ronda">☠</span>}
           </div>
         )}
         </div>
@@ -1635,7 +1636,9 @@ function Nexus({
       </Html>
       <Html center position={[0, 1.28, 0]} distanceFactor={7} zIndexRange={[14, 0]} className={styles.nexusLabel}>
         <div data-targetable={targetable || undefined} data-fallen={collapse ? true : undefined} data-alert={!collapse && alert ? alert : undefined}>
-          {mine ? 'TU NEXO' : 'NEXO RIVAL'} · {collapse ? 'CAÍDO' : health}
+          {/* Texto principal en su propio elemento: el recuento y los avisos van
+              aparte y no cambian lo que se lee (ni lo que buscan las pruebas). */}
+          <span>{mine ? 'TU NEXO' : 'NEXO RIVAL'} · {collapse ? 'CAÍDO' : health}</span>
           {!collapse && <span className={styles.nexusUnits} title={`${units} ${units === 1 ? 'unidad' : 'unidades'} en el tablero`}> · ⚔{units}</span>}
           {!collapse && alert === 'lethal' && <span className={styles.nexusAlertTag}>¡Puedes rematarlo!</span>}
           {!collapse && alert === 'danger' && <span className={styles.nexusAlertTag}>¡En peligro!</span>}
@@ -2085,6 +2088,31 @@ function Scene(props: Board3DProps) {
     () => impulsesForEvent(props.activeEvent, props.state.board, lethalTargets),
     [props.activeEvent, props.state.board, lethalTargets],
   )
+  // Trofeo de remate (V37): el evento de baja no dice quién mató. En la cola
+  // pendiente cada ataque va seguido de la baja de su objetivo, así que se
+  // anota ahí quién remata a quién y el trofeo aparece cuando la baja llega
+  // al tablero (no antes, para no adelantar el desenlace).
+  const pendingKills = useRef(new Map<string, string>())
+  useEffect(() => {
+    // El ataque en curso ya no está en la cola: se antepone al resto.
+    const queue = [...(props.activeEvent ? [props.activeEvent] : []), ...(props.pendingEvents ?? EMPTY_EVENTS)]
+    queue.forEach((event, index) => {
+      if (event.type !== 'attack' || !event.actorId || !event.targetId) return
+      const killed = queue.slice(index + 1).find((later) => later.type === 'destroy' && later.targetId === event.targetId)
+      if (killed && event.actorId !== event.targetId) pendingKills.current.set(event.targetId, event.actorId)
+    })
+  }, [props.pendingEvents, props.activeEvent])
+  const [trophies, setTrophies] = useState<ReadonlyMap<string, number>>(new Map())
+  useEffect(() => {
+    const event = props.activeEvent
+    if (event?.type !== 'destroy' || !event.targetId) return undefined
+    const killer = pendingKills.current.get(event.targetId)
+    if (!killer) return undefined
+    pendingKills.current.delete(event.targetId)
+    const turn = props.state.turn
+    const timer = window.setTimeout(() => setTrophies((current) => new Map(current).set(killer, turn)), 0)
+    return () => window.clearTimeout(timer)
+  }, [props.activeEvent, props.state.turn])
   const waitingSummons = useMemo(() => new Set((props.pendingEvents ?? EMPTY_EVENTS)
     .filter((event) => event.type === 'summon').map((event) => event.targetId)), [props.pendingEvents])
   const terminal = Boolean(props.state.winner) && !props.activeEvent && (props.pendingEvents?.length ?? 0) === 0
@@ -2253,6 +2281,7 @@ function Scene(props: Board3DProps) {
             selected={piece.instanceId === props.selectedPieceId}
             targetable={targetSet.has(piece.instanceId)}
             ready={props.readyPieceIds.has(piece.instanceId)}
+            trophy={(props.state.turn - (trophies.get(piece.instanceId) ?? -9)) < 2}
             active={piece.owner === props.state.activePlayer}
             mine={piece.owner === props.localPlayerId}
             crowded={props.state.board.some((other) => other.instanceId !== piece.instanceId && Math.abs(other.position.x - piece.position.x) <= 2 && Math.abs(other.position.y - piece.position.y) <= 1)}

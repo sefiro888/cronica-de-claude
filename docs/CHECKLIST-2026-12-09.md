@@ -194,7 +194,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 157. 🔴 V7 · Estructuras que se construyen
 158. 🔴 V8 · Fuente jugada visible
 159. 🟡 V9 · Robo con vuelo — solo con hechizos de robo
-160. 🔴 V10 · Mano en abanico 3D
+160. 🟢 V10 · Mano en abanico 3D — ya existía (abanico con giro y elevación al pasar el ratón)
 
 ### Movimiento
 161. 🟢 V11 · Salto en arco — ya existía (salto en arco)
@@ -217,17 +217,17 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 176. 🔴 V26 · Contraataque visible
 177. 🔴 V27 · Esquiva o bloqueo
 178. 🟡 V28 · Veneno, fuego y hielo con estado visual — iconos de estado en la etiqueta; faltan efectos sobre la carta
-179. 🔴 V29 · Daño a distancia con trazo
-180. 🔴 V30 · Ataque al Nexo épico
+179. 🟡 V29 · Daño a distancia con trazo — las flechas y rayos tienen trayectoria; falta la línea de apuntado previa
+180. 🟢 V30 · Ataque al Nexo épico — ya existía (acercamiento al Nexo golpeado y rotura con fragmentos)
 
 ### Muerte y bajas
 181. 🟢 V31 · Último aliento — ya existía (temblor de grieta antes de romperse)
 182. 🟢 V32 · Alma que asciende — hecho
 183. 🟢 V33 · Restos en el suelo — ya existía (BattleScars)
 184. 🔴 V34 · Baja múltiple encadenada
-185. 🔴 V35 · Cementerio visual
+185. 🟡 V35 · Cementerio visual — el contador da un salto al cambiar; falta la carta volando al descarte
 186. 🔴 V36 · Venganza
-187. 🔴 V37 · Remate con sello
+187. 🟢 V37 · Remate con sello — hecho: calavera dorada durante la ronda
 
 ### Hechizos y poderes
 188. 🟢 V38 · Círculo de lanzamiento — ya existía (RitualSeal)
@@ -274,8 +274,8 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 221. 🟢 V71 · Vida baja visible — hecho
 222. 🟡 V72 · Iconos de estado flotantes — iconos en la etiqueta; faltan en 3D
 223. 🟢 V73 · Flechas de amenaza — ya existía (ThreatOverlay)
-224. 🔴 V74 · Comparador de fuerza
-225. 🔴 V75 · Resumen del turno rival
+224. 🟢 V74 · Comparador de fuerza — ya existía (previsión «Vida 6 → 4»)
+225. 🟡 V75 · Resumen del turno rival — quedan anillos de golpes recientes unos segundos; faltan las flechas del turno rival
 226. 🟢 V76 · Recuento de unidades por bando — hecho
 
 ### Interfaz en batalla
@@ -304,12 +304,15 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 245. 🟢 V95 · Latido cuando tu Nexo está bajo — ya existía (zumbido de tensión que late más rápido cuanto peor va)
 
 ### Opciones y accesibilidad visual
-246. 🔴 V96 · Control de intensidad de efectos
+246. 🟡 V96 · Control de intensidad de efectos — existe la calidad gráfica baja, media o alta; falta un control solo para efectos
 247. 🟢 V97 · Reducir destellos — hecho: opción en Ajustes
 248. 🟢 V98 · Velocidad de animaciones — ya existía (ritmo Cinemático, Normal o Rápido en Ajustes)
 249. 🟡 V99 · Modo cine — el modo foto oculta la interfaz; falta hacerlo automático en el turno rival
-250. 🔴 V100 · Calidad automática
+250. 🟡 V100 · Calidad automática — ya baja la resolución sola con fotogramas lentos; falta reducir efectos y avisar
 
 ## Rescatable: existe en el proyecto pero no se usa
 251. 🔴 Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma
 252. ⚪ 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
+
+## Fallos encontrados al revisar
+253. 🔴 Un ataque nada más cargar la batalla (antes de que la escena termine de montarse) deja el lienzo 3D en blanco para siempre. Ya pasaba antes de las mejoras del 9 de diciembre (comprobado en `8407142`). Puede darse al reanudar una partida guardada en el turno de la IA. Reproducción: lección 2 y un ataque justo tras cargar.

@@ -295,3 +295,8 @@
 .nexusLabel [data-alert='lethal'] .nexusAlertTag { color: #1a1206; background: #ffd257; box-shadow: 0 0 12px #ffd25799; animation: nexusPulse 0.9s ease-in-out infinite; }
 .nexusLabel [data-alert='danger'] .nexusAlertTag { color: #fff; background: #c0261c; box-shadow: 0 0 14px #ff2a1fa0; animation: nexusPulse 0.7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .nexusAlertTag { animation: none !important; } }
+
+/* Trofeo de remate (V37): calavera dorada que se va al pasar la ronda. */
+.trophyStat { color: #ffd257; text-shadow: 0 0 6px #ffb02e; animation: statPopTrophy .5s ease-out; }
+@keyframes statPopTrophy { 0% { transform: scale(2); opacity: 0; } 60% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .trophyStat { animation: none; } }

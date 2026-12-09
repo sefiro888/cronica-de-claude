@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { MatchState } from '../src/game'
 import type { useMatchStore as MatchStoreHook } from '../src/store/match'
+import type { RootState } from '@react-three/fiber'
+import { fiberModuleUrl } from './helpers/cameraSnapshot'
 import { matchStoreUrl } from './helpers/matchStoreUrl'
 
 /**
@@ -42,3 +44,31 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/avisos-${width}.png` })
   })
 }
+
+test('la unidad que remata luce un trofeo', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript(() => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, graphicsQuality: 'medium', presentationPace: 'fast' }, version: 7 }))
+  })
+  const module = matchStoreUrl(page)
+  const fiber = fiberModuleUrl(page)
+  await page.goto('/battle?leccion=el-choque')
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
+  const url = await module
+  // Se ataca con la escena ya pintada: un ataque durante la carga deja hoy el
+  // lienzo en blanco (fallo anterior, anotado en el checklist).
+  const fiberUrl = await fiber
+  await expect.poll(() => page.evaluate(async (fiberUrl) => {
+    const { _roots } = await import(/* @vite-ignore */ fiberUrl) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="battle-board"] canvas')!
+    const state = _roots.get(canvas)?.store.getState()
+    return Boolean(state?.scene.getObjectByName('battle-view') && state.gl.info.memory.textures > 8)
+  }, fiberUrl), { timeout: 25000 }).toBe(true)
+  const ok = await page.evaluate(async (module) => {
+    const { useMatchStore } = await import(/* @vite-ignore */ module) as { useMatchStore: typeof MatchStoreHook }
+    return useMatchStore.getState().dispatch({ type: 'attack-piece', playerId: 'player', attackerId: 'leccion-heraldo', defenderId: 'leccion-rival-1' })
+  }, url)
+  expect(ok).toBe(true)
+  await expect(page.locator('[title="Ha rematado a una unidad en esta ronda"]')).toHaveCount(1, { timeout: 20000 })
+})
