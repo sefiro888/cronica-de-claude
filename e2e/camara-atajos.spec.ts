@@ -30,3 +30,29 @@ test('vista cenital y vistas guardadas con el teclado', async ({ page }) => {
   await page.locator('body').press('F1')
   await expect.poll(async () => Math.abs(await height() - start)).toBeLessThan(0.05)
 })
+
+test('Z acerca la cámara a la ficha elegida y vuelve', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript(() => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, graphicsQuality: 'medium' }, version: 7 }))
+  })
+  const fiber = fiberModuleUrl(page)
+  await page.goto('/battle?leccion=primeros-pasos')
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
+  const url = await fiber
+  const start = (await cameraSnapshot(page, url)).position
+  await page.evaluate(async () => {
+    const path = '/src/store/match.ts'
+    const { useMatchStore } = await import(/* @vite-ignore */ path) as { useMatchStore: { getState: () => { selectPiece: (id?: string) => void } } }
+    useMatchStore.getState().selectPiece('leccion-lancera')
+  })
+  await page.locator('body').press('z')
+  const distance = async () => {
+    const now = (await cameraSnapshot(page, url)).position
+    return Math.hypot(now[0] - start[0], now[1] - start[1], now[2] - start[2])
+  }
+  await expect.poll(distance).toBeGreaterThan(1)
+  await page.locator('body').press('z')
+  await expect.poll(distance).toBeLessThan(0.05)
+})

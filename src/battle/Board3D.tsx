@@ -2344,7 +2344,10 @@ function Scene(props: Board3DProps) {
       {/* Modo foto: se sueltan los límites de ángulo/distancia (pensados para
           mantener siempre el tablero legible durante la partida) y se
           permite desplazar la cámara, no solo orbitar. */}
-      <CameraHotkeys disabled={Boolean(props.photoMode)} />
+      <CameraHotkeys disabled={Boolean(props.photoMode)} focus={(() => {
+        const chosen = props.selectedPieceId ? props.state.board.find((unit) => unit.instanceId === props.selectedPieceId) : undefined
+        return chosen ? [boardX(chosen.position.x), boardZ(chosen.position.y)] as const : undefined
+      })()} />
       <OrbitControls
         makeDefault
         enabled={!props.dragging}
