@@ -61,7 +61,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 47. 🔴 Mejoras de comandante a elegir durante la partida
 48. 🔴 Nexo con silueta propia por facción
 49. 🔴 Carta legendaria por facción
-50. 🟡 Frases de entrada y muerte de cartas clave — ya existían el epitafio al morir (raras y míticas) y las frases de comandante (poder, golpe fuerte, victoria); falta la frase de entrada
+50. 🟢 Frases de entrada y muerte de cartas clave — epitafio al morir y frases de comandante ya existían; añadido el grito de entrada por facción (raras y míticas, `entryCries.ts`)
 51. 🔴 Ventaja leve en el escenario propio
 52. 🔴 Diálogos de rivalidad
 53. 🔴 Comandante alternativo para las 26 facciones
