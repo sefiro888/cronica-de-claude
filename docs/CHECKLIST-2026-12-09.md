@@ -28,7 +28,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 18. 🟢 Sonido más brutal
 19. 🟢 Chispas por facción
 20. 🟢 Previsión del daño al apuntar
-21. 🔴 Pulir el ritmo de secuencias largas y efectos simultáneos
+21. 🟢 Pulir el ritmo de secuencias largas — hecho: los efectos secundarios se aprietan en cadenas largas
 22. 🟢 Atribuir al MVP los efectos automáticos sin origen — hecho: el daño al pasar turno (estructuras, veneno) cuenta para la pieza que lo causa
 
 ## Inteligencia artificial

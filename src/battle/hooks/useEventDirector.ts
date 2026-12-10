@@ -7,7 +7,7 @@ import { duckMusic, playSynthCue, type SoundCue } from '../../services/audio'
 import { useMatchStore } from '../../store/match'
 import type { PreferencesState } from '../../store/preferences'
 import { ARRIVAL_LANDING } from '../arrivalMotion'
-import { eventDuration, OBSTACLE_CONTACT } from '../eventTiming'
+import { chainScale, eventDuration, OBSTACLE_CONTACT } from '../eventTiming'
 import { protectionEffect } from '../resolvedEffects'
 import { clashExchange, duelIntroDuration, duelReadDuration, endsExchange, foldExchange, isFinisher, openExchange, pushRecentPlay, recentPlayFor, spotlightFor, type CombatExchange, type RecentPlay, type Spotlight } from '../presentation'
 
@@ -150,6 +150,8 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   /** Eventos ya presentados: al cerrar la carta, la cola debe avanzar y no volver a enseñarla. */
   const presentedRef = useRef(new Set<string>())
   const [exchange, setExchange] = useState<CombatExchange>()
+  const exchangeRef = useRef<CombatExchange | undefined>(undefined)
+  useEffect(() => { exchangeRef.current = exchange }, [exchange])
   const [impact, setImpact] = useState<{ readonly key: string; readonly strength: 'light' | 'heavy' }>()
   const [duelHold, setDuelHold] = useState<{ readonly key: string; readonly durationMs: number; readonly stage: 'intro' | 'read' }>()
   /** Intercambios cuyo parte ya se dejó leer: la pausa de lectura no se repite. */
@@ -369,10 +371,12 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
         setImpact({ key: currentEvent.id, strength: heavy ? 'heavy' : 'light' })
       }
     }, 0)
+    // Mejora 21: en cadenas largas fuera de un duelo presentado, los efectos secundarios se aprietan.
+    const backlog = exchangeRef.current ? 0 : useMatchStore.getState().pendingAnimations.length
     const duration = eventDuration(currentEvent, {
       animationSpeed: preferences.animationSpeed, reducedMotion: preferences.reducedMotion,
       presentationPace: preferences.presentationPace,
-    })
+    }) * chainScale(currentEvent, backlog)
     // La sacudida de una invocación llega al aterrizar, no al empezar a caer.
     const landing = currentEvent.type === 'summon' && !preferences.reducedMotion
       ? window.setTimeout(() => {

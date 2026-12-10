@@ -15,6 +15,18 @@ const EVENT_PACE: Readonly<Partial<Record<AnimationEvent['type'], number>>> = {
 }
 
 /**
+ * Mejora 21 · ritmo de cadenas largas. Cuando un barrido o una cadena de
+ * muertes deja seis o más eventos detrás, los secundarios (daño, bajas,
+ * escudos, congelaciones, robos y Esencia) se aprietan, como mucho hasta ×0,6. Los
+ * ataques, hechizos e invocaciones nunca: el propietario pidió el choque
+ * lento y eso se respeta.
+ */
+const CHAIN_COMPRESSIBLE: ReadonlySet<AnimationEvent['type']> = new Set<AnimationEvent['type']>(['damage', 'destroy', 'shield', 'freeze', 'resource', 'mana-flow', 'draw'])
+export const CHAIN_BACKLOG = 6
+export const chainScale = (event: AnimationEvent, backlog: number): number =>
+  backlog < CHAIN_BACKLOG || !CHAIN_COMPRESSIBLE.has(event.type) || event.cast ? 1 : Math.max(0.6, CHAIN_BACKLOG / (backlog + 1))
+
+/**
  * Director y render comparten el reloj: antes la cola aceleraba pero el shader
  * mantenía la duración original y desaparecía a media trayectoria a velocidad 2.
  */

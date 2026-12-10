@@ -19,3 +19,19 @@ describe('reloj visual compartido', () => {
     expect(eventDuration(attack, { animationSpeed: 1, reducedMotion: true })).toBe(40)
   })
 })
+
+describe('ritmo de cadenas largas (mejora 21)', () => {
+  const base = { id: 'x', durationMs: 600 } as const
+  it('aprieta los efectos secundarios solo con seis o más eventos detrás', async () => {
+    const { chainScale } = await import('./eventTiming')
+    expect(chainScale({ ...base, type: 'destroy' } as never, 3)).toBe(1)
+    expect(chainScale({ ...base, type: 'destroy' } as never, 8)).toBeCloseTo(6 / 9)
+    expect(chainScale({ ...base, type: 'damage' } as never, 40)).toBe(0.6)
+  })
+  it('nunca aprieta ataques, hechizos lanzados ni invocaciones', async () => {
+    const { chainScale } = await import('./eventTiming')
+    expect(chainScale({ ...base, type: 'attack' } as never, 20)).toBe(1)
+    expect(chainScale({ ...base, type: 'summon' } as never, 20)).toBe(1)
+    expect(chainScale({ ...base, type: 'spell', cast: true } as never, 20)).toBe(1)
+  })
+})

@@ -2,6 +2,25 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 21: ritmo de cadenas largas y una prueba inestable corregida (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `eventTiming.ts`: `chainScale(event, backlog)`.
+  - Con 6 o más eventos detrás en la cola, aprieta daño, bajas, escudos,
+    congelaciones, robos y Esencia: factor 6/(cola+1), como mínimo ×0,6.
+  - Nunca toca ataques, hechizos lanzados ni invocaciones. Se respeta el
+    choque lento que pidió el propietario.
+- `useEventDirector`: lo aplica solo fuera de un duelo presentado
+  (`exchangeRef`).
+- Los efectos visuales calculan su vida desde la duración base del evento,
+  así que no se cortan.
+- **Prueba inestable corregida:** «el remate deja visibles…» de
+  `duelos-y-poderes.spec.ts` fallaba una de cada dos veces. Medía la placa
+  mientras aún entraba animada; ya asentada encaja con margen (placa
+  499–555 dentro de la arena 53–587). Ahora espera con `expect.poll`
+  (5 s) sin aflojar la condición. Tres de tres en verde.
+- Pruebas: 2 nuevas en `eventTiming.test.ts`; Vitest 1284; e2e
+  `battle-ui`, `foto-final`, `game-flow` y `duelos-y-poderes` en verde.
+
 ## Mejora 82: mano ampliada (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Preferencia `largeHand` (desactivada por defecto), con su interruptor

@@ -150,14 +150,14 @@ test('el remate deja visibles los resultados y las habilidades a 1366 × 768', a
   await expect(ability).toBeVisible()
   await expect(duel.locator('[data-role="defender"]')).toContainText('Destruida', { timeout: 20000 })
   await expect(duel.locator('[data-role="attacker"]')).toContainText('¡Contraataque!')
-  const fits = await ability.evaluate((plate) => {
+  // La placa entra con una animación: se mide hasta que se asienta, sin aflojar la condición.
+  await expect.poll(() => ability.evaluate((plate) => {
     const arena = plate.closest('[data-testid="combat-duel"]')!.getBoundingClientRect()
     const bounds = plate.getBoundingClientRect()
     const list = plate.closest('ul')!.getBoundingClientRect()
     return bounds.top >= arena.top && bounds.bottom <= arena.bottom && bounds.bottom <= list.bottom
       && !getComputedStyle(plate, '::before').backgroundImage.includes('repeating-')
-  })
-  expect(fits).toBe(true)
+  }), { timeout: 5000 }).toBe(true)
   await page.screenshot({ path: 'tools/captures/duelos-y-poderes/remate-legible-1366.png' })
 })
 
