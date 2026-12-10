@@ -2,6 +2,22 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 70: recomendador de primera facción (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/pages/factionAdvice.ts` (`ADVISOR`) combina 3 estilos × 2
+  complejidades. Cada combinación lleva a una de las seis facciones
+  básicas (Furia, Vacío, Orden, Arcano, Naturaleza, Sombra), sin repetir.
+- `FactionAdvisor.tsx` es un desplegable en «Jugar» con un botón «Elegir
+  este mazo».
+- Atención: `factionAdvice.ts` no puede llamarse `factionAdvisor.ts`,
+  porque en Windows chocaría con `FactionAdvisor.tsx` (solo cambia la
+  mayúscula).
+- Verificado en la vista previa: Defender + Sencilla → Orden.
+- Pruebas:
+  - `factionAdvice.test.ts`: 1 prueba.
+  - Vitest completo y e2e de mazos, `centauros-smoke` y auditoría móvil:
+    verdes.
+
 ## Mejora 80: paleta de cartas con Ctrl+K (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/layout/CardPalette.tsx` se monta en `AppShell` fuera de la batalla.

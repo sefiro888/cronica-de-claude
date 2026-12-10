@@ -1,3 +1,4 @@
+import { FactionAdvisor } from './FactionAdvisor'
 import { rivalSummary } from './rivalSummary'
 import { SCENARIO_OPTIONS as SCENARIOS } from '../battle/scenarioCatalog'
 import { useEffect, useMemo, useState } from 'react'
@@ -137,6 +138,10 @@ export function PlayPage() {
           ))}
         </div>
       </section>
+      <FactionAdvisor onChoose={(deckId) => {
+        preferences.setSelectedDeck(deckId)
+        document.querySelector('[data-selected="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }} />
       {/* Preparativos de la escaramuza: hasta ahora el rival lo sorteaba la
           semilla sin que se pudiera elegir, y la dificultad y el escenario
           estaban escondidos en Ajustes — tres decisiones de partida que se
