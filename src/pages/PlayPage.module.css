@@ -123,6 +123,12 @@
 }
 .lesson[data-done] { border-color: #5f8f5f; }
 .lesson[data-done] .lessonNumber { border-color: #9fe0a2; color: #9fe0a2; }
+/* Mejora 76: guía por facción, en una fila bajo las tres lecciones. */
+.factionGuide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.factionGuide label { display: flex; align-items: center; gap: 8px; color: #b9ad94; font-size: 13px; }
+.factionGuide select { padding: 6px 10px; border: 1px solid #5b4a2c; border-radius: 8px; background: #16120d; color: #ffe3ac; font: inherit; }
+.factionGuideStart { padding: 7px 14px; border: 1px solid #8a6a32; border-radius: 8px; color: #ffe3ac; text-decoration: none; background: rgba(213, 182, 121, .08); }
+.factionGuideStart:hover, .factionGuideStart:focus-visible { border-color: #d5b679; }
 
 /* Mejora 72 · resumen del rival elegido. */
 .rivalSummary { display: grid; gap: 3px; margin-top: 6px; padding: 7px 9px; border-left: 2px solid var(--gold-bright, #e8c477); background: rgba(215, 180, 103, 0.07); color: #d9d2c3; font-size: 11px; line-height: 1.4; }

@@ -111,7 +111,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 73. 🟢 **Resaltar todas las jugadas legales.** Hecho: la tecla J (configurable en Ajustes) ilumina a la vez todas las casillas a las que pueden moverse y todos los objetivos que pueden atacar tus unidades que aún pueden actuar. Ver de golpe todo lo que puedes hacer.
 74. 🟢 **Glosario con animación.** Hecho (10 dic.): en el glosario, Impulso, Golpe veloz, Guardia, Volador, Perforar, Vínculo vital, Aturdir, Alcance, Adyacente, Congelar y Escudo llevan un tablerito de 3 × 3 donde se ve el efecto en acción. Que el glosario enseñe cada palabra clave con una animación corta.
 75. 🟢 **Consejo concreto al perder.** Hecho: tras una derrota, el resumen da una frase sacada de esa partida (golpe final enorme, carta rival decisiva, derrota rápida o Nexo rival casi caído). Al perder, una recomendación sobre qué pudiste hacer mejor.
-76. 🔴 **Partida guiada por facción.** Un tutorial propio de cada facción.
+76. 🟢 **Partida guiada por facción.** Un tutorial propio de cada facción. Hecho: en Jugar, bajo las tres lecciones, hay un selector «Guía de facción» (arranca en la facción de tu mazo) y el botón «Jugar la guía». Cada guía es una partida corta con el mazo, el comandante y el poder de esa facción, y cinco metas: jugar una fuente, desplegar, usar el poder (con su explicación), golpear el Nexo y ganar. Las guías superadas llevan ✓.
 
 ## Control de PC e interfaz
 

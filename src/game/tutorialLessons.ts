@@ -1,7 +1,8 @@
 import { CARD_BY_ID } from './cards'
-import { STARTER_DECKS } from './decks'
-import { createMatch } from './engine'
-import type { BoardPiece, CardInstance, MatchState, PlayerId, ResourceState } from './types'
+import { COMMANDER_BY_ID, STARTER_DECKS } from './decks'
+import { createMatch, getValidAttacks } from './engine'
+import { FACTION_BY_ID } from './factions'
+import { FACTION_IDS, type BoardPiece, type CardDefinition, type CardInstance, type FactionId, type MatchState, type PlayerId, type ResourceState } from './types'
 
 /**
  * Tutorial jugable en tres lecciones cortas.
@@ -17,7 +18,7 @@ import type { BoardPiece, CardInstance, MatchState, PlayerId, ResourceState } fr
  * igual con clic, arrastre o teclado.
  */
 
-export type LessonId = 'primeros-pasos' | 'el-choque' | 'magia-y-mando'
+export type LessonId = 'primeros-pasos' | 'el-choque' | 'magia-y-mando' | `faccion-${FactionId}`
 
 export interface LessonGoal {
   readonly id: string
@@ -32,6 +33,8 @@ export interface Lesson {
   readonly summary: string
   readonly goals: readonly LessonGoal[]
   readonly build: () => MatchState
+  /** Mejora 76: las guías de facción van aparte de las tres lecciones básicas. */
+  readonly faction?: FactionId
 }
 
 const FURY = STARTER_DECKS.find((deck) => deck.faction === 'fury')!
@@ -175,7 +178,98 @@ export const LESSONS: readonly Lesson[] = [
   },
 ]
 
-export const LESSON_BY_ID: Readonly<Record<LessonId, Lesson>> = Object.fromEntries(LESSONS.map((lesson) => [lesson.id, lesson])) as Record<LessonId, Lesson>
+// ── Mejora 76 · partida guiada por facción ──────────────────────────────
+
+const totalCost = (card: CardDefinition) => card.cost.generic + Object.values(card.cost.colored).reduce((sum, value) => sum + (value ?? 0), 0)
+
+/**
+ * Guía de una facción: una partida corta con su propio mazo inicial, su
+ * comandante y su poder listo, que recorre lo que la hace distinta. Se
+ * construye a partir de los datos (mazo, comandante y descripción), así que
+ * existe para las 26 sin escribir 26 partidas a mano, y la prueba
+ * `tutorialLessons.test.ts` comprueba con el motor que todas se pueden
+ * completar.
+ */
+export const factionLessonMatch = (faction: FactionId): MatchState => {
+  const deck = STARTER_DECKS.find((entry) => entry.faction === faction)!
+  const rivalDeck = STARTER_DECKS.find((entry) => entry.faction === (faction === 'order' ? 'fury' : 'order'))!
+  const rivalFaction = rivalDeck.faction
+  const cardsOf = deck.cards.map(({ cardId }) => CARD_BY_ID[cardId]).filter((card): card is CardDefinition => Boolean(card))
+  const mana = cardsOf.find((card) => card.type === 'mana')!
+  const rivalMana = rivalDeck.cards.map(({ cardId }) => CARD_BY_ID[cardId]).find((card) => card?.type === 'mana')!
+  const units = [...new Map(cardsOf.filter((card) => card.type === 'unit').map((card) => [card.id, card])).values()]
+    .sort((a, b) => totalCost(a) - totalCost(b) || a.id.localeCompare(b.id))
+  const spell = cardsOf.filter((card) => card.type === 'instant').sort((a, b) => totalCost(a) - totalCost(b) || a.id.localeCompare(b.id))[0]
+  const base = createMatch(deck, rivalDeck, 2026)
+  const fuentes = (prefix: string, count: number, cardId: string, owner: FactionId): ResourceState[] =>
+    Array.from({ length: count }, (_, index) => ({ instanceId: `${prefix}-${index}`, cardId, faction: owner, exhausted: false }))
+  const build = (striker: CardDefinition): MatchState => ({
+    ...base,
+    phase: 'main',
+    activePlayer: 'player',
+    turn: 3,
+    terrain: [],
+    gates: [],
+    animations: [],
+    board: [
+      // Una unidad propia ya pegada al Nexo rival y un defensor débil, para
+      // que el poder y los hechizos tengan a quién apuntar.
+      piece('leccion-avanzada', striker.id, 'player', 3, 0),
+      piece('leccion-rival-1', rivalDeck.cards.map(({ cardId }) => CARD_BY_ID[cardId]).find((card) => card?.type === 'unit')!.id, 'ai', 5, 1, { currentHealth: 1 }),
+    ],
+    players: {
+      player: {
+        ...base.players.player,
+        mulliganTaken: true,
+        hand: cards('leccion-mano', [mana.id, ...units.slice(0, 2).map((card) => card.id), ...(spell ? [spell.id] : [])]),
+        deck: cards('leccion-mazo', deck.cards.flatMap(({ cardId, count }) => Array.from({ length: count }, () => cardId)).slice(0, 12)),
+        resources: fuentes('leccion-fuente', 5, mana.id, faction),
+        resourcePlayedThisTurn: false,
+        commanderPowerUsed: false,
+        // El poder de la Horda gasta 5 Trofeos: la guía los da para poder probarlo.
+        ...(faction === 'orcos' ? { trophies: 5 } : {}),
+      },
+      ai: {
+        ...base.players.ai,
+        mulliganTaken: true,
+        nexusHealth: 8,
+        hand: [],
+        deck: cards('leccion-rival', Array.from({ length: 12 }, () => rivalMana.id)),
+        resources: fuentes('leccion-rival-fuente', 2, rivalMana.id, rivalFaction),
+        commanderPowerUsed: true,
+      },
+    },
+  })
+  // La primera unidad barata que el motor deja golpear el Nexo desde ahí.
+  for (const candidate of units) {
+    const state = build(candidate)
+    if (getValidAttacks(state, 'leccion-avanzada').canAttackNexus) return state
+  }
+  return build(units[0]!)
+}
+
+export const FACTION_LESSONS: readonly Lesson[] = FACTION_IDS.map((faction) => {
+  const deck = STARTER_DECKS.find((entry) => entry.faction === faction)!
+  const commander = COMMANDER_BY_ID[deck.commanderId]!
+  const info = FACTION_BY_ID[faction]
+  return {
+    id: `faccion-${faction}` as const,
+    number: 0,
+    faction,
+    title: `Guía de ${info.name}`,
+    summary: `${info.description} ${commander.name}: ${commander.rules}`,
+    goals: [
+      { id: 'fuente', label: 'Juega una fuente de tu facción', done: (start, now) => now.players.player.resources.length > start.players.player.resources.length },
+      { id: 'despliega', label: 'Despliega una unidad de tu mazo', done: deployed },
+      { id: 'poder', label: `Usa el poder de ${commander.name}: ${commander.power.name} (${commander.power.description})`, done: (start, now) => now.players.player.commanderPowerUsed && !start.players.player.commanderPowerUsed },
+      { id: 'nexo', label: 'Golpea el Nexo rival con tu unidad adelantada', done: (start, now) => now.players.ai.nexusHealth < start.players.ai.nexusHealth },
+      { id: 'gana', label: 'Derriba el Nexo rival', done: won },
+    ],
+    build: () => factionLessonMatch(faction),
+  }
+})
+
+export const LESSON_BY_ID: Readonly<Record<LessonId, Lesson>> = Object.fromEntries([...LESSONS, ...FACTION_LESSONS].map((lesson) => [lesson.id, lesson])) as Record<LessonId, Lesson>
 
 /** Metas cumplidas de una lección, en orden. */
 export const lessonProgress = (lesson: Lesson, start: MatchState, now: MatchState): readonly boolean[] =>

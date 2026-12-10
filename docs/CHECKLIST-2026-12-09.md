@@ -91,7 +91,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 73. 🟢 Resaltar todas las jugadas legales — hecho: tecla J (configurable)
 74. 🟢 Glosario con animación — hecho: 11 términos con escena animada
 75. 🟢 Consejo concreto al perder — hecho
-76. 🔴 Partida guiada por facción
+76. 🟢 Partida guiada por facción — hecho el 10 dic.: guía jugable para las 26 facciones desde Jugar
 
 ## Control de PC e interfaz
 77. 🟢 Atajos de teclado — hechos y configurables en Ajustes (ceder turno, mano, jugadas, ficha)

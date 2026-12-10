@@ -45,3 +45,43 @@ describe('tutorial jugable', () => {
     expect(lessonProgress(lesson, start, now)[1]).toBe(true)
   })
 })
+
+describe('guías por facción (mejora 76)', async () => {
+  const { FACTION_LESSONS, isLessonMatch } = await import('./tutorialLessons')
+  const { applyAction, getValidAttacks } = await import('./engine')
+  const { chooseBaselineAiAction, chooseNextAiAction } = await import('./ai')
+  const { FACTION_IDS } = await import('./types')
+
+  it('hay una guía para cada una de las 26 facciones', () => {
+    expect(FACTION_LESSONS.map((lesson) => lesson.faction)).toEqual([...FACTION_IDS])
+  })
+
+  for (const lesson of FACTION_LESSONS) {
+    it(`${lesson.title}: fuente, poder y golpe al Nexo son posibles desde el principio y se puede ganar`, () => {
+      const start = lesson.build()
+      expect(isLessonMatch(start)).toBe(true)
+      const mana = start.players.player.hand.find((card) => card.cardId.length && start.players.player.hand.indexOf(card) === 0)!
+      expect(applyAction(start, { type: 'play-resource', playerId: 'player', cardInstanceId: mana.instanceId }).ok).toBe(true)
+      expect(getValidAttacks(start, 'leccion-avanzada').canAttackNexus).toBe(true)
+      const targets = [undefined, ...start.board.map((piece) => ({ kind: 'piece' as const, pieceId: piece.instanceId }))]
+      expect(targets.some((target) => applyAction(start, { type: 'commander-power', playerId: 'player', ...(target ? { target } : {}) }).ok)).toBe(true)
+      let state = start
+      let skipped = new Set<string>()
+      for (let step = 0; step < 1500 && !state.winner && state.turn < 60; step += 1) {
+        const active = state.activePlayer
+        const action = active === 'player'
+          ? chooseNextAiAction(state, skipped, 'hard', 'player', { maxSimulations: 30 })
+          : chooseBaselineAiAction(state, skipped, 'normal', 'ai')
+        const result = applyAction(state, action)
+        if (!result.ok) {
+          if (action.type === 'play-card' || action.type === 'play-resource') { skipped.add(action.cardInstanceId); continue }
+          state = { ...applyAction(state, { type: 'end-turn', playerId: active }).state, animations: [] }
+          continue
+        }
+        if (result.state.activePlayer !== active) skipped = new Set()
+        state = { ...result.state, animations: [] }
+      }
+      expect(state.winner).toBe('player')
+    }, 30_000)
+  }
+})

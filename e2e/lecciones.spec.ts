@@ -23,7 +23,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     const module = matchStoreUrl(page)
     await page.goto('/play')
     const lessons = page.getByRole('region', { name: 'Aprende a jugar' })
-    await expect(lessons.getByRole('link')).toHaveCount(3)
+    await expect(lessons.getByRole('link').filter({ hasNotText: 'Jugar la guía' })).toHaveCount(3)
     await lessons.getByRole('link', { name: /Primeros pasos/ }).click()
     await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
     const url = await module

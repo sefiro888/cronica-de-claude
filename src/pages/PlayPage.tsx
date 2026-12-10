@@ -11,7 +11,7 @@ import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { playSynthCue } from '../services/audio'
 import { withBase } from '../utils/assets'
 import { preloadBattleAssets } from '../battle/preloadBattleAssets'
-import { LESSONS } from '../game/tutorialLessons'
+import { FACTION_LESSONS, LESSONS } from '../game/tutorialLessons'
 import { completedLessons } from './battle/LessonPanel'
 import styles from './PlayPage.module.css'
 
@@ -92,6 +92,9 @@ const DIFFICULTIES: readonly { value: AiDifficulty; label: string; hint: string 
 export function PlayPage() {
   const navigate = useNavigate()
   const [lessonsDone] = useState(completedLessons)
+  // La guía arranca en la facción del mazo elegido.
+  const [guideFaction, setGuideFaction] = useState<string>(() =>
+    STARTER_DECKS.find((deck) => deck.id === usePreferences.getState().selectedDeckId)?.faction ?? 'fury')
   const preferences = usePreferences()
   const records = useRecords((state) => state.records)
   const daily = useMemo(() => evaluateDailyChallenge(records), [records])
@@ -150,6 +153,19 @@ export function PlayPage() {
               <span><strong>{lesson.title}</strong><em>{lesson.summary}</em></span>
             </Link>
           ))}
+        </div>
+        {/* Mejora 76: una partida guiada por cada facción, con su mazo, su
+            comandante y su poder. Por defecto, la del mazo elegido. */}
+        <div className={styles.factionGuide}>
+          <label>
+            <span>Guía de facción</span>
+            <select value={guideFaction} onChange={(event) => setGuideFaction(event.target.value)} aria-label="Facción de la guía">
+              {FACTION_LESSONS.map((lesson) => (
+                <option key={lesson.id} value={lesson.faction}>{lesson.title.replace('Guía de ', '')}{lessonsDone.includes(lesson.id) ? ' ✓' : ''}</option>
+              ))}
+            </select>
+          </label>
+          <Link to={`/battle?leccion=faccion-${guideFaction}`} className={styles.factionGuideStart}>Jugar la guía →</Link>
         </div>
       </section>
       <FactionAdvisor onChoose={(deckId) => {

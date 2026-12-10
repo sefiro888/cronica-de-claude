@@ -31,11 +31,11 @@ export const markLessonCompleted = (id: string): void => {
  */
 export function LessonPanel({ lesson, start, match }: { lesson: Lesson; start: MatchState; match: MatchState }) {
   const progress = useMemo(() => lessonProgress(lesson, start, match), [lesson, start, match])
-  const next = LESSONS.find((candidate) => candidate.number === lesson.number + 1)
+  const next = lesson.faction ? undefined : LESSONS.find((candidate) => candidate.number === lesson.number + 1)
   const finished = match.winner === 'player'
   return (
-    <aside className={styles.panel} aria-label={`Lección ${lesson.number}: ${lesson.title}`} data-finished={finished || undefined}>
-      <small>Lección {lesson.number} de {LESSONS.length}</small>
+    <aside className={styles.panel} aria-label={lesson.faction ? lesson.title : `Lección ${lesson.number}: ${lesson.title}`} data-finished={finished || undefined}>
+      <small>{lesson.faction ? 'Guía de facción' : `Lección ${lesson.number} de ${LESSONS.length}`}</small>
       <strong>{lesson.title}</strong>
       <p>{lesson.summary}</p>
       <ol>
@@ -49,7 +49,7 @@ export function LessonPanel({ lesson, start, match }: { lesson: Lesson; start: M
         <div className={styles.next}>
           {next
             ? <Link to={`/battle?leccion=${next.id}`} reloadDocument>Siguiente: {next.title} →</Link>
-            : <Link to="/play">Tutorial completado · Elegir mazo →</Link>}
+            : <Link to="/play">{lesson.faction ? 'Guía completada · Elegir mazo →' : 'Tutorial completado · Elegir mazo →'}</Link>}
         </div>
       )}
     </aside>

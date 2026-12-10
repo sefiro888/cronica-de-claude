@@ -71,6 +71,19 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
     ciegas.
   - Los remates de la 99 suman 3–8 mallas por ruina; si se agrupa la
     decoración, entran ahí.
+- **76 · guía por facción (🟢).** `FACTION_LESSONS` y `factionLessonMatch`
+  en `src/game/tutorialLessons.ts`. Se generan desde los datos (mazo inicial,
+  comandante, descripción), no a mano:
+  - 5 fuentes, el poder listo, una unidad propia junto al Nexo rival, un
+    defensor débil y el Nexo rival a 8. La guía de Orcos da 5 Trofeos,
+    porque su poder los gasta.
+  - Selector en `PlayPage`; `LessonPanel` las muestra como «Guía de facción».
+  - Pruebas: `tutorialLessons.test.ts` comprueba con el motor, para las 26,
+    que la fuente, el poder y el golpe al Nexo son legales desde el principio
+    y que la IA difícil gana la guía. Nuevo e2e `e2e/guia-faccion.spec.ts`;
+    `lecciones.spec.ts` ajustado al nuevo enlace.
+  - Vitest completo: 1597 pasan, 9 omitidas. e2e de lecciones, guía,
+    battle-ui y game-flow en verde.
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 
