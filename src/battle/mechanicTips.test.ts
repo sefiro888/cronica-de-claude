@@ -24,3 +24,16 @@ describe('consejo la primera vez que aparece una mecánica', () => {
     expect(nextMechanicTip(board, keywordsOf, loadSeenTips())).toBeUndefined()
   })
 })
+
+describe('consejo de mecánicas de campo (Niebla, Despojos, puertas)', () => {
+  it('explica cada mecánica la primera vez que aparece', async () => {
+    const { loadSeenFieldTips, markFieldTipSeen, nextFieldTip } = await import('./mechanicTips')
+    expect(nextFieldTip({}, loadSeenFieldTips())).toBeUndefined()
+    const field = { mist: [{}], spoils: [{}] }
+    expect(nextFieldTip(field, loadSeenFieldTips())?.mechanic).toBe('mist')
+    markFieldTipSeen('mist')
+    expect(nextFieldTip(field, loadSeenFieldTips())?.mechanic).toBe('spoils')
+    markFieldTipSeen('spoils')
+    expect(nextFieldTip(field, loadSeenFieldTips())).toBeUndefined()
+  })
+})

@@ -39,7 +39,13 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   prestada), `BattlePage` muestra «Nueva mecánica · …» durante 7 s (los
   avisos normales duran 3,6 s).
 - Lo ya visto se guarda en `cronicas-nexo-consejos-vistos`.
-- Pendiente: extenderlo a mecánicas de facción (Niebla, Despojos, puertas…).
+- Ampliado a mecánicas de campo con `FIELD_TIPS` / `nextFieldTip`:
+  - Niebla: −1 al daño a distancia; se disipa al comenzar el turno de quien
+    la creó.
+  - Despojos: un Orco que llega los devora y gana +1/+1.
+  - Puertas: una cerrada corta el paso; se abre o cierra una vez por turno.
+  - Lo ya visto se guarda en `cronicas-nexo-consejos-campo`.
+  - e2e de Corsarios, Enanos, rutas y `battle-ui`: 16 verdes.
 - Pruebas:
   - `mechanicTips.test.ts`: 2 pruebas.
   - Vitest: 1238.

@@ -51,3 +51,42 @@ export const nextMechanicTip = (
   }
   return undefined
 }
+
+/** Mecánicas de facción que viven en el estado de la partida, no en una palabra clave. */
+export type FieldMechanic = 'mist' | 'spoils' | 'gates'
+
+export const FIELD_TIPS: Readonly<Record<FieldMechanic, string>> = {
+  mist: 'Niebla: la ficha que está en Niebla recibe 1 de daño menos de los ataques a distancia. La Niebla se disipa al comenzar el turno de quien la creó.',
+  spoils: 'Despojos: quedan donde cae una unidad. Un Orco que llega a esa casilla los devora y gana +1/+1 permanente.',
+  gates: 'Puertas: una puerta cerrada corta el paso. Su dueño puede abrirla o cerrarla una vez por turno.',
+}
+
+const FIELD_KEY = 'cronicas-nexo-consejos-campo'
+
+export const loadSeenFieldTips = (): ReadonlySet<FieldMechanic> => {
+  try {
+    const raw = localStorage.getItem(FIELD_KEY)
+    return new Set(raw ? (JSON.parse(raw) as FieldMechanic[]) : [])
+  } catch {
+    return new Set()
+  }
+}
+
+export const markFieldTipSeen = (mechanic: FieldMechanic): void => {
+  try {
+    localStorage.setItem(FIELD_KEY, JSON.stringify([...new Set([...loadSeenFieldTips(), mechanic])]))
+  } catch {
+    // Sin almacenamiento: el consejo podrá repetirse.
+  }
+}
+
+/** Primera mecánica de campo presente que aún no se ha explicado. */
+export const nextFieldTip = (
+  field: { readonly mist?: readonly unknown[]; readonly spoils?: readonly unknown[]; readonly gates?: readonly unknown[] },
+  seen: ReadonlySet<FieldMechanic>,
+): { readonly mechanic: FieldMechanic; readonly text: string } | undefined => {
+  for (const mechanic of ['mist', 'spoils', 'gates'] as const) {
+    if (!seen.has(mechanic) && (field[mechanic]?.length ?? 0) > 0) return { mechanic, text: FIELD_TIPS[mechanic] }
+  }
+  return undefined
+}

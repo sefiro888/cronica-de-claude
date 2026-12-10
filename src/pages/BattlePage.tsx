@@ -111,7 +111,7 @@ import { SelectionPanel } from './battle/SelectionPanel'
 import { DevourChoices } from './battle/DevourChoices'
 import { GateControls } from './battle/GateControls'
 import styles from './BattlePage.module.css'
-import { loadSeenTips, markTipSeen, nextMechanicTip } from '../battle/mechanicTips'
+import { loadSeenFieldTips, loadSeenTips, markFieldTipSeen, markTipSeen, nextFieldTip, nextMechanicTip } from '../battle/mechanicTips'
 
 const TIP_PREFIX = 'Nueva mecánica · '
 
@@ -445,10 +445,17 @@ export function BattlePage() {
   useEffect(() => {
     if (!tipBoard || tipFinished) return
     const tip = nextMechanicTip(tipBoard, (piece) => [...(CARD_BY_ID[piece.cardId]?.keywords ?? []), ...(piece.grantedKeywords ?? [])], loadSeenTips())
-    if (!tip) return
-    markTipSeen(tip.keyword)
-    useMatchStore.getState().setMessage(`${TIP_PREFIX}${tip.text}`)
-  }, [tipBoard, tipFinished])
+    if (tip) {
+      markTipSeen(tip.keyword)
+      useMatchStore.getState().setMessage(`${TIP_PREFIX}${tip.text}`)
+      return
+    }
+    const field = store.match && nextFieldTip(store.match, loadSeenFieldTips())
+    if (!field) return
+    markFieldTipSeen(field.mechanic)
+    useMatchStore.getState().setMessage(`${TIP_PREFIX}${field.text}`)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- basta con reaccionar a los cambios del tablero y del campo
+  }, [tipBoard, tipFinished, store.match?.mist, store.match?.spoils, store.match?.gates])
 
   useEffect(() => {
     const cancel = (event: KeyboardEvent) => {
