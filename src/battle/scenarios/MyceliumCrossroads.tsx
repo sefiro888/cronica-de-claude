@@ -4,6 +4,7 @@ import { MYCELIUM_CROSSROADS_ROWS } from '../../game/terrain'
 import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
 import { DistantVista } from './architecture/DistantVista'
 import { ScenarioAmbientLight, ScenarioDirectionalLight, ScenarioHemisphereLight } from './ScenarioLights'
+import { useSupportMaps } from './supportMaps'
 
 const ledges = MYCELIUM_CROSSROADS_ROWS.flatMap((row, y) =>
   [...row.matchAll(/#+/g)].map((run) => ({
@@ -34,6 +35,7 @@ function FungalLamp({ x, z, scale = 1 }: { x: number; z: number; scale?: number 
 /** Los soportes tienen el mismo contorno que las casillas válidas: al orbitar
  * se ven las tres rutas, sus cruces y las grietas reales desde cualquier lado. */
 export function MyceliumCrossroads({ quality, reducedMotion }: { quality: GraphicsQuality; reducedMotion: boolean }) {
+  const maps = useSupportMaps('suelo-hongos-v1')
   return <>
     <ScenarioAmbientLight intensity={.37} color="#ad9ac2" />
     <ScenarioHemisphereLight intensity={.48} color="#b9a8d1" groundColor="#29202f" />
@@ -46,12 +48,12 @@ export function MyceliumCrossroads({ quality, reducedMotion }: { quality: Graphi
     <group name="mycelium-route-supports" raycast={() => null}>
       <mesh position={[0, -1.26, 0]} receiveShadow castShadow={quality !== 'low'}>
         <cylinderGeometry args={[5.4, 5.95, .64, 12]} />
-        <meshStandardMaterial color="#24202b" roughness={.98} />
+        <meshStandardMaterial color="#6f6279" map={maps.base} roughness={.98} />
       </mesh>
       {ledges.map(({ key, x, z, width }) => <group key={key} position={[x, 0, z]}>
         <mesh position={[0, -.33, 0]} receiveShadow castShadow={quality !== 'low'}>
           <boxGeometry args={[width - .03, .56, CELL_SIZE - .03]} />
-          <meshStandardMaterial color="#2b2730" roughness={.91} />
+          <meshStandardMaterial color="#6f6279" map={maps.ledge} roughness={.91} />
         </mesh>
         <mesh position={[0, -.065, 0]}>
           <boxGeometry args={[width, .045, CELL_SIZE]} />

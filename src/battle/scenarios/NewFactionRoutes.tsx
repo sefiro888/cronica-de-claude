@@ -5,12 +5,13 @@ import type { GraphicsQuality } from '../../store/preferences'
 import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
 import { DistantVista } from './architecture/DistantVista'
 import { ScenarioAmbientLight, ScenarioDirectionalLight, ScenarioHemisphereLight } from './ScenarioLights'
+import { useSupportMaps } from './supportMaps'
 
 const LOOK = {
-  'centaur-steppe': { vista: 'llanura-centauros', base: '#42392d', edge: '#847053', deep: '#252d23', light: '#f3cf94', fill: '#a8bb9b', mote: '#d5b678' },
-  'minotaur-maze': { vista: 'laberinto-minotauros', base: '#352b28', edge: '#947550', deep: '#211c22', light: '#e6b276', fill: '#b58c83', mote: '#d1a065' },
-  'orc-bastion': { vista: 'bastion-orcos', base: '#282325', edge: '#644a43', deep: '#180f14', light: '#e09a70', fill: '#a58b8b', mote: '#d77a5b' },
-  'colossus-valley': { vista: 'colosos', base: '#3c392d', edge: '#9e8a5b', deep: '#252a24', light: '#efd09d', fill: '#a6b99a', mote: '#e3bd68' },
+  'centaur-steppe': { vista: 'llanura-centauros', floor: 'suelo-centauros-v1', stone: '#9a876b', base: '#42392d', edge: '#847053', deep: '#252d23', light: '#f3cf94', fill: '#a8bb9b', mote: '#d5b678' },
+  'minotaur-maze': { vista: 'laberinto-minotauros', floor: 'suelo-minotauros-v1', stone: '#8c6c5f', base: '#352b28', edge: '#947550', deep: '#211c22', light: '#e6b276', fill: '#b58c83', mote: '#d1a065' },
+  'orc-bastion': { vista: 'bastion-orcos', floor: 'suelo-orcos-v1', stone: '#6e5853', base: '#282325', edge: '#644a43', deep: '#180f14', light: '#e09a70', fill: '#a58b8b', mote: '#d77a5b' },
+  'colossus-valley': { vista: 'colosos', floor: 'suelo-colosos-v2', stone: '#958866', base: '#3c392d', edge: '#9e8a5b', deep: '#252a24', light: '#efd09d', fill: '#a6b99a', mote: '#e3bd68' },
 } as const
 
 type StageProps = { readonly layout: NewFactionRoute; readonly quality: GraphicsQuality; readonly reducedMotion: boolean }
@@ -45,6 +46,7 @@ function BorderDetail({ layout, x, z }: { layout: NewFactionRoute; x: number; z:
  * desde Board3D y la cámara conserva su órbita y zoom habituales. */
 export function NewFactionRoutes({ layout, quality, reducedMotion }: StageProps) {
   const look = LOOK[layout]
+  const maps = useSupportMaps(look.floor)
   const ledges = useMemo(() => NEW_FACTION_ROUTE_ROWS[layout].flatMap((row, y) =>
     [...row.matchAll(/#+/g)].map((run) => ({
       key: `${y}-${run.index}`,
@@ -62,9 +64,9 @@ export function NewFactionRoutes({ layout, quality, reducedMotion }: StageProps)
     <ScenarioDirectionalLight position={[7, 5, -8]} intensity={.42} color={look.fill} />
     <DistantVista image={`/assets/scenarios/${look.vista}-vista-v1${quality === 'low' ? '-low' : ''}.webp`} />
     <group name={`${layout}-supports`} raycast={() => null}>
-      <mesh position={[0, -1.35, 0]} receiveShadow><cylinderGeometry args={[5.65, 6.1, .58, 12]} /><meshStandardMaterial color={look.deep} roughness={1} /></mesh>
+      <mesh position={[0, -1.35, 0]} receiveShadow><cylinderGeometry args={[5.65, 6.1, .58, 12]} /><meshStandardMaterial color={look.stone} map={maps.base} roughness={1} /></mesh>
       {ledges.map(({ key, x, z, width }) => <group key={key} position={[x, 0, z]}>
-        <mesh position={[0, -.37, 0]} receiveShadow castShadow={quality !== 'low'}><boxGeometry args={[width - .03, .65, CELL_SIZE - .03]} /><meshStandardMaterial color={look.base} roughness={.93} /></mesh>
+        <mesh position={[0, -.37, 0]} receiveShadow castShadow={quality !== 'low'}><boxGeometry args={[width - .03, .65, CELL_SIZE - .03]} /><meshStandardMaterial color={look.stone} map={maps.ledge} roughness={.93} /></mesh>
         <mesh position={[0, -.07, 0]}><boxGeometry args={[width, .05, CELL_SIZE]} /><meshStandardMaterial color={look.edge} roughness={.82} metalness={layout === 'minotaur-maze' ? .18 : .04} /></mesh>
       </group>)}
       <mesh position={[0, -.9, 0]} receiveShadow><boxGeometry args={[7.5, .05, 7.5]} /><meshStandardMaterial color={look.deep} roughness={.98} /></mesh>

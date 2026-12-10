@@ -2,6 +2,24 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejoras seguidas sin el propietario (10 de diciembre de 2026, noche, Claude) — VIGENTE
+
+El propietario se fue y pidió: «haz mejoras sin parar una tras otra y ya
+las subimos todas de golpe». Por eso estos bloques van en **commits locales
+sin subir** a `origin` hasta que vuelva. Se respeta lo de siempre: nada de
+equilibrio, ideas F1–F100, Prioridad 4, descargas ni archivos sin permiso.
+
+- **97 · zócalos de los campos nuevos (🟡).** Capturas a 1600 × 900 de los
+  ocho campos nuevos desde cuatro ángulos (temporal `zz-campos`, borrada).
+  - Nuevo `src/battle/scenarios/supportMaps.ts` (`useSupportMaps`): clona la
+    textura del suelo del escenario (ya precargada) con repetición 3 × 3 para
+    el zócalo y 1 × 0,35 para los costados de las rutas.
+  - `NewFactionRoutes` (Centauros, Minotauros, Orcos, Colosos) y
+    `MyceliumCrossroads` la usan con un tono propio (`stone`) en vez del
+    color plano casi negro.
+  - e2e de scenery-renewal y humo de Minotauros, Centauros y Hongos en
+    verde; vitest de `src/battle` en verde.
+
 ## Prioridad 2: IA que planifica secuencias (10 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
