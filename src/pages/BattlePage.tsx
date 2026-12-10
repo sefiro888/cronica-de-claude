@@ -111,6 +111,9 @@ import { SelectionPanel } from './battle/SelectionPanel'
 import { DevourChoices } from './battle/DevourChoices'
 import { GateControls } from './battle/GateControls'
 import styles from './BattlePage.module.css'
+import { loadSeenTips, markTipSeen, nextMechanicTip } from '../battle/mechanicTips'
+
+const TIP_PREFIX = 'Nueva mecánica · '
 
 export function BattlePage() {
   const navigate = useNavigate()
@@ -431,9 +434,21 @@ export function BattlePage() {
   // Los avisos de acción inválida se disuelven solos para no exigir un clic.
   useEffect(() => {
     if (!store.message) return
-    const timer = window.setTimeout(() => useMatchStore.getState().setMessage(undefined), 3600)
+    // Un consejo de mecánica nueva se lee con calma; un aviso, de un vistazo.
+    const timer = window.setTimeout(() => useMatchStore.getState().setMessage(undefined), store.message.startsWith(TIP_PREFIX) ? 7000 : 3600)
     return () => window.clearTimeout(timer)
   }, [store.message])
+
+  // Mejora 69: la primera vez que una palabra clave aparece en el tablero, se explica una vez.
+  const tipBoard = store.match?.board
+  const tipFinished = Boolean(store.match?.winner)
+  useEffect(() => {
+    if (!tipBoard || tipFinished) return
+    const tip = nextMechanicTip(tipBoard, (piece) => [...(CARD_BY_ID[piece.cardId]?.keywords ?? []), ...(piece.grantedKeywords ?? [])], loadSeenTips())
+    if (!tip) return
+    markTipSeen(tip.keyword)
+    useMatchStore.getState().setMessage(`${TIP_PREFIX}${tip.text}`)
+  }, [tipBoard, tipFinished])
 
   useEffect(() => {
     const cancel = (event: KeyboardEvent) => {

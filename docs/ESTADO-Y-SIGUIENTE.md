@@ -2,6 +2,21 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 69: consejo la primera vez que aparece una mecánica (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/battle/mechanicTips.ts`: `KEYWORD_TIPS` explica las siete palabras
+  clave con el mismo texto que las reglas de las cartas.
+- Cuando una aparece por primera vez en el tablero (de cualquier bando, o
+  prestada), `BattlePage` muestra «Nueva mecánica · …» durante 7 s (los
+  avisos normales duran 3,6 s).
+- Lo ya visto se guarda en `cronicas-nexo-consejos-vistos`.
+- Pendiente: extenderlo a mecánicas de facción (Niebla, Despojos, puertas…).
+- Pruebas:
+  - `mechanicTips.test.ts`: 2 pruebas.
+  - Vitest: 1238.
+  - e2e de batalla (`battle-ui`, `battle-inspection`, `duelos-y-poderes`,
+    `goblins-spark`, `minotauros-smoke`): 26 verdes.
+
 ## Mejora 10: alto contraste en el tablero (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Preferencia nueva `highContrastPieces` (por defecto desactivada) con su

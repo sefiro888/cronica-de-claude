@@ -84,7 +84,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ## Aprendizaje
 67. 🟢 Tutorial jugable en tres partidas
 68. 🟢 Deshacer el último movimiento
-69. 🔴 Consejo la primera vez que aparece una mecánica
+69. 🟢 Consejo la primera vez que aparece una mecánica — hecho para las siete palabras clave
 70. 🔴 Recomendador de primera facción
 71. 🔴 Partida comentada por la IA
 72. 🔴 Resumen del rival antes de jugar

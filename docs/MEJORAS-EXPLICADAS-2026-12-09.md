@@ -104,7 +104,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 
 67. 🟢 **Tutorial jugable.** Tres partidas guiadas que enseñan a jugar.
 68. 🟢 **Deshacer el último movimiento.** Botón para deshacer un movimiento mal hecho.
-69. 🔴 **Consejo la primera vez.** Una explicación breve la primera vez que aparece cada mecánica.
+69. 🟢 **Consejo la primera vez.** Hecho: la primera vez que una palabra clave (Guardia, Volador, Perforar…) aparece en el tablero, el juego la explica una sola vez. Una explicación breve la primera vez que aparece cada mecánica.
 70. 🔴 **Recomendador de primera facción.** Unas preguntas para sugerirte con qué facción empezar.
 71. 🔴 **Partida comentada.** La IA comenta en voz de texto lo que pasa y por qué.
 72. 🔴 **Resumen del rival antes de jugar.** Ver qué hace la facción rival antes de empezar.
