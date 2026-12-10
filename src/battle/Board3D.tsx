@@ -66,6 +66,7 @@ import { ImpactFlash } from './ImpactFlash'
 import { attackKindFor } from './attackStyle'
 import { ArenaReaction } from './ArenaReaction'
 import { BackdropCrumble } from './BackdropCrumble'
+import { WetPuddles } from './WetPuddles'
 import { EssenceCrystals } from './EssenceCrystals'
 import { PowerEmblem } from './PowerEmblem'
 import { StatusSigils, activeSigils } from './StatusSigils'
@@ -2530,6 +2531,7 @@ function Scene(props: Board3DProps) {
       {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
       <ArenaReaction event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <BackdropCrumble event={props.activeEvent} reducedMotion={props.reducedMotion} />
+      <WetPuddles scenario={props.scenario} state={props.state} event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {victory && victoryAt && winnerFaction && props.state.phase === 'finished' && !props.reducedMotion && (
         <PowerEmblem key={victory.id} at={victoryAt} faction={winnerFaction} durationMs={4200} size={1.3} column={false} base={.45} rise={.3} name="emblema-victoria" />
       )}

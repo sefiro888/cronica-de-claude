@@ -130,6 +130,21 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
     36492) y la diferencia media con el original es 0,14 de 255.
   - Pruebas: vitest de `src/battle`, y e2e de `scenario-preload` y
     `battle-ui`, en verde.
+- **Orden de trabajo (propietario, 10 dic.): «hazlo por prioridad».** La 26
+  está en Aparcado: no se toca (se midió el punto de partida y no se cambió
+  nada). Se sigue por Prioridad 3.
+- **103 · Argon revisado (🟢).** De `COMPARATIVA_BATALLA_ARGON_2026-12-01.md`
+  solo faltaba la superficie viva; huellas y anillo de paso ya existían.
+  - Nuevo `src/battle/WetPuddles.tsx`: hasta 6 charcos por semilla en
+    `WET_SCENARIOS`, en una sola malla instanciada, más una onda al mover o
+    desplegar encima.
+  - Las casillas se fijan por semilla y diseño del tablero; el charco que
+    queda bajo un obstáculo no se dibuja.
+  - Material: un oscuro o un metal espejo no se veían sobre las losas
+    mojadas. Se usa un brillo claro del color del cielo con degradado
+    radial (verificado con capturas en la Costa y la Cripta).
+  - Pruebas: vitest completo con 1602 pasan, y e2e de battle-ui,
+    scenery-renewal y obstacles en verde.
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 
