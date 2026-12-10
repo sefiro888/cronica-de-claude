@@ -16,6 +16,8 @@ import styles from './CardInspector.module.css';
 export interface CardInspectorProps {
   readonly cost?: ManaCost;
   readonly costExplanation?: string;
+  /** Mejora 121: resumen de tus partidas con esta carta. */
+  readonly playRecord?: string;
   readonly combatStats?: CardStatValues;
   readonly card: CardDefinition | null;
   readonly open?: boolean;
@@ -54,6 +56,7 @@ export function CardInspector({
   combatStats,
   cost,
   costExplanation,
+  playRecord,
   className,
   onClose,
 }: CardInspectorProps) {
@@ -183,6 +186,7 @@ export function CardInspector({
             <MetaItem label="Coste" value={formatManaCost(cost ?? card.cost)} />
             {cost && <MetaItem label="Coste impreso" value={formatManaCost(card.cost)} />}
             {costExplanation && <MetaItem label="Modificadores de coste" value={costExplanation} />}
+            {playRecord && <MetaItem label="Tus partidas" value={playRecord} />}
             {card.attack !== undefined && <MetaItem label="Ataque" value={combatStats?.attack ?? card.attack} />}
             {card.health !== undefined && <MetaItem label="Vida" value={combatStats?.health ?? card.health} />}
             {combatStats?.maxHealth !== undefined && <MetaItem label="Vida máxima actual" value={combatStats.maxHealth} />}

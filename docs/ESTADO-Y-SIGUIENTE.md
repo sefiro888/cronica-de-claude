@@ -2,6 +2,23 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 121: estadísticas por carta (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/store/cardStats.ts` (persistido como
+  `cronicas-nexo-estadisticas-cartas`):
+  - `cardsPlayedBy(matchLog, bando)` devuelve las cartas jugadas con
+    éxito desde la mano, sin repetir;
+  - `addCardStats` suma partidas y victorias;
+  - `cardStatLine` lo resume en una frase.
+- `useMatchRecorder` lo anota una vez al terminar cada partida, junto al
+  historial. Los abandonos no se cuentan aquí.
+- `CardInspector` acepta `playRecord`, que se pinta como `MetaItem`
+  «Tus partidas»; la Galería se lo pasa.
+- Verificado en la vista previa con un dato inyectado (4 partidas, 3
+  victorias): «La jugaste en 4 partidas · ganaste 3 (75 %)».
+- Pruebas: `cardStats.test.ts` (2); Vitest 1291; e2e de Galería,
+  inspector e historial, 43 verdes.
+
 ## Mejora 117: logros ocultos; la 146 ya existía (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `achievements.ts`: campo `hidden` y ayudante `secret`. Mientras no se

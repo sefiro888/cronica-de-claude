@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { COMMANDER_BY_ID, STARTER_DECKS, type MatchState, type PlayerId } from '../../game'
+import { cardsPlayedBy, useCardStats } from '../../store/cardStats'
 import { evaluateAchievements, type Achievement } from '../../store/achievements'
 import { useMatchStore } from '../../store/match'
 import { useCollection } from '../../store/collection'
@@ -97,6 +98,8 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
         mode: isPvp ? 'pvp' : 'ai',
       }),
     )
+    // Mejora 121: cada carta jugada desde la mano suma una partida (y una victoria si se ganó).
+    useCardStats.getState().record(cardsPlayedBy(useMatchStore.getState().matchLog, me), match.winner === me)
     // Cada victoria da un sobre para el álbum (ver store/collection.ts).
     if (match.winner === me) useCollection.getState().grantPack()
     if (!isPvp) {

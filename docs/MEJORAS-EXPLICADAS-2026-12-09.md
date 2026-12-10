@@ -168,7 +168,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 118. 🔴 **Taller de cartas.** Crear o mejorar cartas.
 119. 🔴 **Mazos temáticos desbloqueables.** Mazos preparados que se ganan jugando.
 120. 🔴 **Temporadas cosméticas.** Novedades visuales por temporada.
-121. 🔴 **Estadísticas por carta.** Cuánto gana, mata y rinde cada carta.
+121. 🟢 **Estadísticas por carta.** Hecho (10 dic.): al abrir una carta en la Galería se ve en cuántas de tus partidas la jugaste y cuántas de esas ganaste. Cuánto gana, mata y rinde cada carta.
 122. 🔴 **Galería de jugadas memorables.** Guardar tus mejores momentos.
 123. 🔴 **Títulos con historia.** Títulos para tu perfil, cada uno con su relato.
 

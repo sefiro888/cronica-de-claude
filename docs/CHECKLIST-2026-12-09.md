@@ -144,7 +144,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 118. 🔴 Taller de cartas
 119. 🔴 Mazos temáticos desbloqueables
 120. 🔴 Temporadas cosméticas
-121. 🔴 Estadísticas por carta
+121. 🟢 Estadísticas por carta — hecho: «Tus partidas» en el inspector de la Galería
 122. 🔴 Galería de jugadas memorables
 123. 🔴 Títulos con historia
 

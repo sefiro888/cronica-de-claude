@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, GlossaryPanel } from '../components'
+import { cardStatLine, useCardStats } from '../store/cardStats'
 import { CARDS, CARD_TYPES, FACTION_IDS, RARITIES, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
 import { RarityGem } from '../components/RarityGem'
 import { FACTION_LABELS, KEYWORD_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../utils/cardLabels'
@@ -40,6 +41,7 @@ export function GalleryPage() {
   // Paleta de cartas (Ctrl+K): «?carta=id» abre esa carta directamente.
   const [params, setParams] = useSearchParams()
   const linkedCard = params.get('carta')
+  const cardStats = useCardStats((state) => state.stats)
   const shownCard = inspected ?? (linkedCard ? CARDS.find((entry) => entry.id === linkedCard) : undefined)
   const closeInspector = () => {
     setInspected(undefined)
@@ -131,7 +133,7 @@ export function GalleryPage() {
         ))}
       </div>
       <section className={styles.grid} aria-live="polite">{ordered.map((card) => <Card key={card.id} card={card} size="gallery" onSelect={setInspected} onInspect={setInspected} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
-      <CardInspector card={shownCard ?? null} onClose={closeInspector} />
+      <CardInspector card={shownCard ?? null} onClose={closeInspector} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
   )
