@@ -2,6 +2,32 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Prioridad 3 de arte y ambiente: 99 en parte (10 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
+228, 105, 106, 108 y 109.
+
+- **99 · remate de facción en las ruinas.** Nuevo
+  `src/battle/terrain/FactionRuinOrnament.tsx`.
+  - `FACTION_ORNAMENT` asigna a cada una de las 26 facciones uno de seis
+    remates: estandarte de cola de golondrina, cristales, piedra rúnica,
+    brasero con llama de dos capas aditivas, tótem con gema o ídolo.
+  - Va con el `accentColor` de la facción del escenario
+    (`factionForScenario`), en la esquina delantera de la casilla, a escala
+    1,85 y sin proyectar sombra.
+  - `TerrainMarks` lo añade a la ruina escaneada y a la de respaldo.
+  - Motivo: escenarios como Bastión del Alba, Acrópolis, Corte Solar y
+    Ciudadela compartían la misma ruina `stone-scan`.
+  - Revisado con capturas a 1920 × 1080 en Alba, Acrópolis, Caldera y
+    Bastión Orcos. Una primera versión era demasiado pequeña y quedaba
+    oculta tras la roca.
+  - Prueba: `FactionRuinOrnament.test.ts`.
+  - Sigue 🟡: integrar `ancient-ruin`, `colossus-fossil` y `volcanic-ruin`
+    necesita que el propietario autorice subirlos.
+- Pruebas:
+  - Vitest de batalla 194;
+  - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.
+
 ## Audio: los cuatro paquetes de Kenney que faltaban (10 de diciembre de 2026, Claude) — VIGENTE
 
 - El propietario dio en Chrome el permiso de descargas múltiples para

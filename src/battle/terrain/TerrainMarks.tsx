@@ -17,6 +17,8 @@ import {
 } from '../textures'
 import { TILE_SIZE } from '../grid/gridCoordinates'
 import { obstacleScanPath, scanKindFor } from './obstacleScans'
+import { FactionRuinOrnament } from './FactionRuinOrnament'
+import { factionForScenario } from '../scenarioForFaction'
 import type { Position } from '../../game/types'
 
 /**
@@ -1126,14 +1128,18 @@ export const TerrainMarks = memo(function TerrainMarks({
   const look = TERRAIN_LOOK[terrainStyle]
   if (rubble) {
     const scanned = scanKindFor(scenario, terrainStyle, colossos)
+    const faction = scenario ? factionForScenario(scenario) : undefined
+    const ornament = faction && accent ? <FactionRuinOrnament faction={faction} accent={accent} position={position} /> : null
     if (scanned) return <group name="ruina-bloqueante" position={[0, 0.02, 0]} scale={[1.14, 1.2, 1.14]}>
       <Suspense fallback={colossos ? <ColossusFossilBarrier position={position} /> : <RuinCrest style={terrainStyle} position={position} accent={accent} />}>
         <ScannedObstacle kind={scanned} position={position} />
       </Suspense>
+      {ornament}
     </group>
     return (
       <group name="ruina-bloqueante" position={[0, 0.065, 0]} scale={[1.22, 1.55, 1.22]}>
         {colossos ? <ColossusFossilBarrier position={position} /> : <RuinCrest style={terrainStyle} position={position} accent={accent} />}
+        {ornament}
         <mesh position={[0, .025, 0]} rotation={[0, Math.PI / 4, 0]} receiveShadow>
           <cylinderGeometry args={[.29, .34, .062, 6]} />
           <meshStandardMaterial color={look.rubble} roughness={look.rough} flatShading />
