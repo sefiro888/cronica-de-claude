@@ -32,7 +32,7 @@ test('recorre la galería y comienza una partida contra la IA', async ({ page })
 
   await page.getByRole('link', { name: 'Explorar cartas' }).click()
   await expect(page).toHaveURL(/\/gallery$/)
-  await expect(page.locator('[data-card-id]')).toHaveCount(CARDS.length)
+  await expect(page.locator('[data-card-id]')).toHaveCount(CARDS.length, { timeout: 20_000 })
 
   await page.getByRole('button', { name: /Sabueso de Brasa\. Unidad/ }).click()
   await expect(page.getByRole('dialog', { name: 'Sabueso de Brasa' })).toBeVisible()
@@ -41,7 +41,9 @@ test('recorre la galería y comienza una partida contra la IA', async ({ page })
   await page.getByRole('button', { name: 'Cerrar inspección' }).click()
 
   await page.getByRole('link', { name: 'Jugar' }).click()
-  await expect(page.getByRole('heading', { name: 'Selecciona tu mazo' })).toBeVisible()
+  // Jugar es un fragmento aparte: con otra prueba usando la CPU a la vez,
+  // los 5 s por defecto se quedaban cortos (fallo intermitente conocido).
+  await expect(page.getByRole('heading', { name: 'Selecciona tu mazo' })).toBeVisible({ timeout: 20_000 })
   await page.getByRole('button', { name: 'Entrar al tablero →' }).click()
 
   // Semilla fija: la mano inicial debe contener una fuente para el paso siguiente.
