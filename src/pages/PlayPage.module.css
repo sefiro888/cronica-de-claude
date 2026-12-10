@@ -137,3 +137,6 @@
 .advisorQuestion button[aria-pressed='true'] { background: rgba(215, 180, 103, 0.22); border-color: #e8c477; }
 .advisorResult { margin: 12px 0 2px; line-height: 1.5; }
 .advisorResult strong { color: var(--gold-bright, #e8c477); }
+
+/* Mejora 114 · rango con la facción elegida. */
+.factionRank { margin: 0 0 .6rem; color: #e8cd85; font-size: .88rem; letter-spacing: .02em; }

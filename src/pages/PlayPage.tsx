@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
 import { usePreferences, type AiDifficulty, type RivalPersonality, type ScenarioId } from '../store/preferences'
 import { useRecords } from '../store/records'
+import { factionRank, factionRankLine } from '../store/factionRank'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { playSynthCue } from '../services/audio'
 import { withBase } from '../utils/assets'
@@ -95,6 +96,11 @@ export function PlayPage() {
   const records = useRecords((state) => state.records)
   const daily = useMemo(() => evaluateDailyChallenge(records), [records])
   const deck = useMemo(() => STARTER_DECKS.find((candidate) => candidate.id === preferences.selectedDeckId) ?? STARTER_DECKS[0]!, [preferences.selectedDeckId])
+  // Mejora 114: rango con la facción elegida, según tus victorias contra la IA.
+  const rankLine = useMemo(() => factionRankLine(
+    FACTION_BY_ID[deck.faction].name,
+    factionRank(records, new Set(STARTER_DECKS.filter((candidate) => candidate.faction === deck.faction).map((candidate) => candidate.id))),
+  ), [records, deck])
   const commanderId = commanderForDeck(deck, preferences.commanderByDeck[deck.id]).id
 
   const rival = useMemo(
@@ -154,6 +160,7 @@ export function PlayPage() {
           semilla sin que se pudiera elegir, y la dificultad y el escenario
           estaban escondidos en Ajustes — tres decisiones de partida que se
           toman justo aquí, antes de entrar. */}
+      <p className={styles.factionRank} data-testid="faction-rank">{rankLine}</p>
       <section className={styles.setup} aria-label="Preparativos de la escaramuza">
         <div className={styles.setupField}>
           <label htmlFor="rival">Rival</label>

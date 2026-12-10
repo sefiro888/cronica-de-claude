@@ -137,7 +137,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 113. 🔴 Voz del narrador
 
 ## Progresión
-114. 🔴 Rango por facción
+114. 🟢 Rango por facción — hecho: de Recluta a Leyenda según victorias, visible en Jugar
 115. 🔴 Misiones diarias libres
 116. 🔴 Diario del comandante
 117. 🟢 Logros ocultos — hecho: 5 (Revancha, Noctámbulo, Reloj de arena, Remontada, Asedio paciente)

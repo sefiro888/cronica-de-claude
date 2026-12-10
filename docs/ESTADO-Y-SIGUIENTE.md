@@ -2,6 +2,22 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 114: rango por facción (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/store/factionRank.ts`:
+  - rangos con las victorias necesarias: Recluta 0, Iniciado 1, Adepto 3,
+    Veterano 6, Campeón 10 y Leyenda 20;
+  - cuenta solo victorias contra la IA (no PvP) con los mazos de esa
+    facción;
+  - `factionRankLine` lo resume en una frase.
+- `PlayPage` lo muestra encima de los preparativos (`data-testid`
+  `faction-rank`).
+- Es solo un reconocimiento: no toca cartas, reglas ni equilibrio.
+- Verificado en la vista previa: «Tu rango con Furia: Recluta · 0
+  victorias · falta 1 para Iniciado».
+- Pruebas: `factionRank.test.ts` (2); Vitest 1295; e2e de `/play`, 44
+  verdes.
+
 ## Mejora 122: jugadas memorables (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `MatchRecord` añade el campo opcional `highlight` (carta, daño y turno).
