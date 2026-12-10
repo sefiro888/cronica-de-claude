@@ -1,4 +1,5 @@
 import { explainAiAction } from '../game/aiExplain'
+import { commentaryFor } from '../game/commentary'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { unchangedStorage } from './unchangedStorage'
@@ -505,11 +506,14 @@ export const useMatchStore = create<MatchStore>()(
     const { match: cleaned, events } = drainAnimations(result.state)
     const description = actionDescription(match, action, events)
     const aiReason = explainAiAction(match, action, cleaned)
+    // Mejora 71: el comentarista solo habla en los momentos clave.
+    const comment = commentaryFor(match, cleaned)
     set((current) => ({
       match: cleaned,
       message: undefined,
       history: [...current.history.slice(-9), description],
-      chronicle: chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: aiReason ? `${description} — por qué: ${aiReason}` : description, cardId: logEntry.card }),
+      chronicle: ((entries) => comment ? chronicled(entries, { turn: match.turn, text: `🎙 ${comment}` }) : entries)(
+        chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: aiReason ? `${description} — por qué: ${aiReason}` : description, cardId: logEntry.card })),
       matchLog: [...current.matchLog, logEntry],
       turnBoards: recordTurnBoard(current.turnBoards, cleaned, match.turn),
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),

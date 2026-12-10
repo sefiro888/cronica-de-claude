@@ -2,6 +2,26 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 71: comentarista de momentos clave en la crónica (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/game/commentary.ts` · `commentaryFor(antes, después, yo)` compara
+  el estado antes y después de cada acción y devuelve un texto solo si:
+  - un Nexo pierde 6 o más de Vida de una vez;
+  - un Nexo baja de más de 10 a 10 o menos (solo esa primera vez);
+  - caen 2 unidades («Doble baja») o 3 o más («Barrido»); las
+    estructuras no cuentan.
+  - Calla si la partida ya tiene ganador (de eso se ocupa el resumen).
+- `src/store/match.ts` `dispatch` añade la línea a la crónica, con 🎙 y
+  sin bando, justo después de la jugada.
+- Una línea nueva en las novedades de Inicio (y otra por el arreglo de la
+  IA de la mejora 37).
+- Pruebas:
+  - `commentary.test.ts` (2);
+  - `chronicle.test.ts`, con una acción real: un ataque al Nexo que lo
+    deja a 10;
+  - Vitest 1435;
+  - e2e `cronica`, `game-flow` y `records-and-decks`, 12 verdes.
+
 ## Mejora 37: la IA en posiciones difíciles; arreglado el remate de Enanos y Centauros (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/game/ai-puzzles.test.ts`: 5 posiciones × 26 facciones (130
