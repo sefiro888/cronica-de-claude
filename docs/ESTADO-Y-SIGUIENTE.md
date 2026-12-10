@@ -2,6 +2,20 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 143: plantilla de PR (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `.github/pull_request_template.md` incluye:
+  - las comprobaciones habituales: tsc, eslint, vitest y las e2e de lo
+    tocado;
+  - `mobile.spec.ts`, que no corre en CI;
+  - las pruebas de propiedades si se tocan reglas, y el banco de la IA;
+  - la vista previa y los tres documentos de registro;
+  - `releaseNotes.ts`;
+  - las reglas del propietario: sin marcos, sin equilibrio por porcentaje
+    y archivos que no se suben.
+- La 142 («Rama y PR por bloque») sigue pendiente: ahora se publica
+  directamente en `main`, como pidió el propietario.
+
 ## Mejora 94: memoria tras varias partidas, medida sin fugas (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **Método:** en la vista previa entré y salí de `/battle` varias veces

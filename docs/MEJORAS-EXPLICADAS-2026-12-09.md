@@ -199,7 +199,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 140. 🟢 **README con el enlace correcto.** La portada del repositorio apunta al enlace bueno del juego.
 141. 🟢 **Semilla reproducible.** Hecho (10 dic.): al abrir la crónica se ve la semilla de la partida y un botón copia el enlace para repetirla. Con `?seed=` en la dirección se repite la misma partida. Falta mostrar la semilla dentro de la partida.
 142. 🔴 **Rama y PR por bloque.** Trabajar cada bloque en su rama y revisarlo antes de unirlo.
-143. 🔴 **Plantilla de PR.** Una lista fija de comprobaciones en cada revisión.
+143. 🟢 **Plantilla de PR.** Hecho (10 dic.): cada PR nueva en GitHub trae una lista de comprobación con las pruebas, la vista previa, los tres documentos de registro y las reglas del proyecto. Una lista fija de comprobaciones en cada revisión.
 144. 🟢 **Notas de versión en el menú.** Hecho (10 dic.): al final de Inicio hay un desplegable «Novedades» con lo último que ha cambiado, contado para jugadores. Ver las novedades desde el propio juego.
 145. 🔴 **Encuesta tras la partida.** Una pregunta rápida al terminar.
 146. 🟢 **Exportar mazo como código.** Ya existía: en Mazos, «Compartir código» copia el mazo y «Importar código» lo carga. Compartir mazos con un texto corto.
