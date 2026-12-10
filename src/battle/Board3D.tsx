@@ -163,6 +163,8 @@ interface Board3DProps {
   colorblindMode?: boolean
   /** Escala del texto sobre las cartas del tablero (nombre, ATQ/VID, estados). */
   boardTextScale?: number
+  /** Alto contraste en las etiquetas de las fichas (Ajustes). */
+  highContrast?: boolean
   validTargets: readonly string[]
   /** Unidades propias con acciones disponibles: reciben el anillo de listas. */
   readyPieceIds: ReadonlySet<string>
@@ -2608,6 +2610,7 @@ export function Board3D(props: Board3DProps) {
     <div
       className={styles.viewport}
       data-testid="battle-board"
+      data-contrast={props.highContrast ? '' : undefined}
       style={{ '--label-scale': props.boardTextScale ?? 1 } as CSSProperties}
     >
       {/* Con movimiento reducido el campo es estático; tras un modal opaco

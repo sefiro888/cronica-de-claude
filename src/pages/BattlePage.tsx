@@ -1342,6 +1342,7 @@ export function BattlePage() {
             cellIntent={selectedCard ? 'deploy' : 'move'}
             colorblindMode={preferences.colorblindMode}
             boardTextScale={preferences.boardTextScale}
+            highContrast={preferences.highContrastPieces}
             validTargets={duelOnBoard ? [duelOnBoard.defender] : castTargetOnBoard ? [castTargetOnBoard] : boardTargets}
             readyPieceIds={readyPieceIds}
             nexusAlert={nexusAlert}

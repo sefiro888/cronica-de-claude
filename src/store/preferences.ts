@@ -65,6 +65,8 @@ export interface PreferencesState {
   colorblindMode: boolean
   /** Escala del texto sobre las cartas del tablero (nombre, ATQ/VID, estados). 1 = tamaño original. */
   boardTextScale: 1 | 1.2 | 1.4
+  /** Alto contraste en las fichas: cifras y nombres sobre fondo negro opaco con borde marcado (mejora 10). */
+  highContrastPieces: boolean
   /**
    * Avisar al ceder el turno si quedan acciones sin usar (unidades sin mover,
    * cartas jugables, la fuente de Esencia del turno sin jugar). Pide una
@@ -89,6 +91,7 @@ export interface PreferencesState {
   setPresentationPace: (pace: PresentationPace) => void
   setColorblindMode: (enabled: boolean) => void
   setBoardTextScale: (scale: 1 | 1.2 | 1.4) => void
+  setHighContrastPieces: (enabled: boolean) => void
   setConfirmEndTurn: (enabled: boolean) => void
   reset: () => void
 }
@@ -114,6 +117,7 @@ const defaults = {
   presentationPace: 'cinematic' as PresentationPace,
   colorblindMode: false,
   boardTextScale: 1 as const,
+  highContrastPieces: false,
   confirmEndTurn: true,
 }
 
@@ -140,6 +144,7 @@ export const usePreferences = create<PreferencesState>()(
       setPresentationPace: (presentationPace) => set({ presentationPace }),
       setColorblindMode: (colorblindMode) => set({ colorblindMode }),
       setBoardTextScale: (boardTextScale) => set({ boardTextScale }),
+      setHighContrastPieces: (highContrastPieces) => set({ highContrastPieces }),
       setConfirmEndTurn: (confirmEndTurn) => set({ confirmEndTurn }),
       reset: () => set(defaults),
     }),

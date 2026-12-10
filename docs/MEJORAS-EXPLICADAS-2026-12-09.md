@@ -30,7 +30,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 7. 🟢 **Relieve y sombra.** La carta tiene algo de grosor y sombra en el suelo, para que no parezca un papel plano.
 8. 🟢 **Arte vivo en míticas.** Las míticas tienen un brillo animado sobre la ilustración, como si respirara.
 9. 🔴 **Lectura al girar y acercar la cámara.** Falta comprobar que cifras, estados y nombres se lean bien desde todos los ángulos y distancias de cámara, sobre todo muy cerca o muy de lado.
-10. 🔴 **Alto contraste para fichas.** Una opción de accesibilidad que pondría bordes y cifras más marcados, para quien vea mal el contraste del arte.
+10. 🟢 **Alto contraste para fichas.** Hecho: en Ajustes, «Alto contraste en el tablero» pone nombres, cifras y estados sobre fondo negro con borde blanco. Una opción de accesibilidad que pondría bordes y cifras más marcados, para quien vea mal el contraste del arte.
 11. 🟢 **Paletas para daltonismo.** Ya existía el modo daltónico en Ajustes: cambia los colores de amigo y enemigo por otros que se distinguen sin ver rojo y verde.
 
 ## Batallas

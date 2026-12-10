@@ -305,3 +305,13 @@
 .lowResNotice { position: absolute; right: 14px; bottom: 12px; z-index: 30; padding: 5px 10px; border: 1px solid rgba(215, 173, 90, .4); border-radius: 999px;
   background: rgba(10, 10, 14, .72); color: #d9c9a3; font: 500 11px system-ui, sans-serif; pointer-events: none; animation: lowResFade 4.5s ease forwards; }
 @keyframes lowResFade { 0% { opacity: 0; } 8%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Mejora 10 · alto contraste: cifras, nombres y estados sobre negro opaco con borde marcado. */
+.viewport[data-contrast] .cardName { display: inline-block; padding: 0 4px; border-radius: 3px; background: #000; color: #fff; text-shadow: none; }
+.viewport[data-contrast] .cardStats span,
+.viewport[data-contrast] .cardStatuses span { background: #000 !important; border: 2px solid #fff !important; font-weight: 900; text-shadow: none; }
+.viewport[data-contrast] .attackStat { color: #ffd27a; }
+.viewport[data-contrast] .healthStat { color: #8dffad; }
+.viewport[data-contrast] .damagedStat { color: #ff6b5e; border-color: #ff6b5e !important; }
+.viewport[data-contrast] .cardStatuses span { color: #fff; }
+.viewport[data-contrast] .nexusLabel { color: #fff; text-shadow: 0 0 3px #000, 0 0 6px #000; }

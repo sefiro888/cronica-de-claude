@@ -2,6 +2,17 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 10: alto contraste en el tablero (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Preferencia nueva `highContrastPieces` (por defecto desactivada) con su
+  interruptor en Ajustes.
+- `Board3D` recibe `highContrast` y marca el visor con `data-contrast`.
+- Las reglas al final de `Board3D.module.css` ponen nombres, cifras y
+  estados sobre negro opaco con borde blanco de 2 px.
+- Verificado en la vista previa: las cifras salen con fondo negro y borde
+  blanco.
+- Vitest: 1236. e2e `battle-ui`: verde.
+
 ## Mejoras 73 y 83 (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **73. Vista de jugadas (tecla V).**

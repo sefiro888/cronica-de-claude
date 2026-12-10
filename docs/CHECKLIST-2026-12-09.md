@@ -15,7 +15,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 7. 🟢 Relieve y sombra
 8. 🟢 Arte vivo en míticas
 9. 🔴 Revisar lectura de cartas, estados y cifras al girar y acercar la cámara
-10. 🔴 Modo de alto contraste para fichas
+10. 🟢 Modo de alto contraste para fichas — hecho: «Alto contraste en el tablero» en Ajustes
 11. 🟢 Paletas para daltonismo — ya existía (modo daltónico en Ajustes)
 
 ## Batallas
