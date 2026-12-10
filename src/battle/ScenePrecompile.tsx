@@ -16,9 +16,16 @@ export function ScenePrecompile() {
     let cancelled = false
     const prepare = () => {
       if (cancelled) return
-      void gl.compileAsync(scene, camera).catch(() => {
+      // `compile` y no `compileAsync`: este último llama a `compile` igual y
+      // luego sondea cada material con `currentProgram.isReady()`; si un
+      // material se libera entre medias (cambios de decorado), el sondeo
+      // lanzaba «reading 'isReady'» sin que nada lo capturase (visto en
+      // Laberinto, e2e/new-faction-routes.spec.ts).
+      try {
+        gl.compile(scene, camera)
+      } catch {
         // Sin soporte, el render normal compilará cada material al usarlo.
-      })
+      }
     }
     if (typeof window.requestIdleCallback === 'function') {
       const handle = window.requestIdleCallback(prepare, { timeout: 1500 })

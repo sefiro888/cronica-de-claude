@@ -788,8 +788,10 @@
 @media (min-width: 761px) {
   .duel { align-items: flex-start; padding-block: 8px; }
   .duel:has(.outcome > :nth-child(2)) { --outcome-room: 24px; }
-  .duel:has(.outcome > :nth-child(3)) { --outcome-room: 42px; }
-  .duel:has(.outcome > :nth-child(4)) { --outcome-room: 72px; }
+  /* Con tres avisos, 42px dejaba la placa de habilidad cortada 13px a
+     1366 × 768 (la e2e del remate solo pasaba si medía a mitad de animación). */
+  .duel:has(.outcome > :nth-child(3)) { --outcome-room: 62px; }
+  .duel:has(.outcome > :nth-child(4)) { --outcome-room: 90px; }
   .fighter {
     --pedestal-top: clamp(58px, calc((100cqh - 450px) * .32), 145px);
     grid-template-rows: 47px auto auto minmax(0, 1fr) auto;

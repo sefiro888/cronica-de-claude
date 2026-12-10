@@ -69,9 +69,13 @@ export function PrepareCombatEffects({ cardIds = [] }: { readonly cardIds?: read
         mesh.setMatrixAt(0, new Object3D().matrix)
         fragments.add(mesh)
       }
-      void gl.compileAsync(fragments, camera, scene).catch(() => {
+      // `compile` y no `compileAsync`: el sondeo de este último falla si un
+      // material se libera antes de estar listo (ver ScenePrecompile).
+      try {
+        gl.compile(fragments, camera, scene)
+      } catch {
         // El render normal compilará el material si el dispositivo no admite esta preparación.
-      })
+      }
     }
     if (typeof window.requestIdleCallback === 'function') {
       const handle = window.requestIdleCallback(prepare, { timeout: 1000 })
