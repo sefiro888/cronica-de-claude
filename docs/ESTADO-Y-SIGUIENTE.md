@@ -2,6 +2,39 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 98: rutas y accesos al Nexo de cada mapa; 107 ya existía (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **98:** nuevo `src/game/map-routes.test.ts`.
+  - Con el motor real (`getValidMoves`, `getValidAttacks`), un Sabueso de
+    Brasa (terrestre, movimiento 2) sale de cada casilla de
+    `getValidDeploymentPositions` y busca, por anchura, el menor número de
+    turnos hasta poder golpear el Nexo rival.
+  - Exige, en los 9 `BoardLayoutId`, que todas las salidas lleguen y que
+    los dos bandos tarden lo mismo. Además, 40 semillas del mapa estándar
+    aleatorio sin cortar el acceso.
+  - Con `MAP_ROUTES_REPORT=<fichero>` escribe esta tabla:
+
+    | Trazado | Salidas | Turnos (mejor) | Turnos (peor) |
+    |---|---|---|---|
+    | standard (semilla 1) | 8 | 4 | 5 |
+    | corsair-harbor | 6 | 4 | 5 |
+    | dwarven-gate | 6 | 4 | 5 |
+    | mycelium-crossroads | 6 | 4 | 5 |
+    | centaur-steppe | 6 | 6 | 7 |
+    | minotaur-maze | 6 | 4 | 5 |
+    | orc-bastion | 6 | 6 | 7 |
+    | colossus-valley | 6 | 4 | 5 |
+    | goblin-illustrated | 6 | 4 | 5 |
+
+  - **Para el propietario:** Centauros y Orcos tardan dos turnos más que
+    el resto. No se toca: rutas y equilibrio son decisión suya.
+- **107 (música adaptativa) ya estaba hecha:** `setBattleTension` añade
+  una capa grave con pulso que crece con los turnos y la Vida del Nexo
+  más tocado (`useBattleTension` en `BattlePage`). Se marca 🟢.
+- **26 (IA de Goblins y Tercios):** ya tienen lógica propia (chispas,
+  formación, descarga). Lo pendiente venía de su porcentaje de victorias,
+  que está aparcado; no se toca.
+
 ## Mejora 32 (en parte) y dos arreglos de batalla (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **32: la IA ya no se atasca detrás del terreno.**

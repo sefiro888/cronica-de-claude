@@ -142,7 +142,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 ## Escenarios, arte y audio
 
 97. 🔴 **Pulir los siete campos nuevos.** Los escenarios de las facciones nuevas necesitan un repaso de acabado.
-98. 🔴 **Rutas y accesos al Nexo.** Revisar en cada mapa que se pueda llegar al Nexo de forma justa.
+98. 🟢 **Rutas y accesos al Nexo.** Revisar en cada mapa que se pueda llegar al Nexo de forma justa. Hecho (10 dic.): una prueba automática recorre los nueve mapas con las reglas reales y comprueba que desde cada casilla de salida se llega al Nexo rival, y que los dos bandos tardan lo mismo. En casi todos los mapas se llega en 4 o 5 turnos; en la llanura de Centauros y el bastión de Orcos, en 6 o 7. Si eso es intencionado o conviene acortarlo lo decides tú.
 99. 🔴 **Obstáculos por facción y modelos 3D nuevos.** Integrar los modelos 3D que hay sin usar (ruinas, fósil de coloso, ruina volcánica).
 100. 🟢 **Escenarios sin obstáculos publicados.** Comprobado (10 dic.): los 19 modelos de obstáculos que puede pedir un escenario se descargan bien de la versión publicada. Una prueba nueva falla si alguien añade un tipo de obstáculo sin subir su modelo. Comprobar en la web publicada que ningún mapa ha perdido sus obstáculos.
 101. 🔴 **Aprobar el suelo de Colosos.** Tu visto bueno al suelo del escenario de los dinosaurios.
@@ -151,7 +151,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 104. 🔴 **Revisar el audio jugando.** Escuchar el sonido en partidas reales y ajustar volúmenes.
 105. 🔴 **Clima por escenario.** Lluvia, nieve o viento según el mundo.
 106. 🔴 **Ciclo de luz.** Que la luz cambie de día a noche durante la partida.
-107. 🔴 **Música adaptativa.** Música que sube y baja según lo tensa que esté la partida.
+107. 🟢 **Música adaptativa.** Música que sube y baja según lo tensa que esté la partida. Ya estaba hecho (revisado el 10 dic.): durante la batalla suena por encima del ambiente un zumbido grave con pulso que crece cuanto más tensa está la partida, y se retira cuando se calma.
 108. 🔴 **Tema musical por facción.** Una melodía propia de cada facción.
 109. 🔴 **Victoria por facción.** Una animación de victoria propia de cada facción.
 110. 🔴 **Mapa del mundo del Nexo.** Un mapa navegable del mundo; ya existe la ilustración del atlas.

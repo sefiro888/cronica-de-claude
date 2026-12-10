@@ -119,7 +119,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ## Escenarios, arte y audio
 97. 🔴 Pulir los siete campos nuevos
-98. 🔴 Valorar rutas y accesos al Nexo de cada mapa
+98. 🟢 Valorar rutas y accesos al Nexo de cada mapa — prueba con el motor en los 9 trazados; Centauros y Orcos tardan 2 turnos más (decisión del propietario)
 99. 🔴 Obstáculos propios por facción e integrar modelos 3D nuevos
 100. 🟢 Comprobar escenarios sin obstáculos en la versión publicada — hecho: los 19 modelos responden en la web y una prueba lo vigila
 101. 🔴 Aprobar el suelo de Colosos
@@ -128,7 +128,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 104. 🔴 Revisar el audio jugando
 105. 🔴 Clima por escenario
 106. 🔴 Ciclo de luz durante la partida
-107. 🔴 Música adaptativa
+107. 🟢 Música adaptativa — ya existía: capa de tensión (`setBattleTension`) que crece con los turnos y la Vida del Nexo más tocado
 108. 🔴 Tema musical por facción
 109. 🔴 Animación de victoria por facción
 110. 🔴 Mapa del mundo del Nexo
