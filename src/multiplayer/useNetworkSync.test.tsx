@@ -3,15 +3,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMatch, STARTER_DECKS, type AnimationEvent } from '../game'
 import { useMatchStore } from '../store/match'
 import { useNetworkStore } from '../store/network'
-import { useNetworkSync } from './useNetworkSync'
-import type { Room, RoomRole } from './room'
+import type { Room, RoomRole, RoomStatus } from './room'
+import { OFFLINE_INTENT_MESSAGE, useNetworkSync } from './useNetworkSync'
 
-function fakeRoom(role: RoomRole) {
+function fakeRoom(role: RoomRole, status: RoomStatus = 'connected') {
   const listeners = new Map<string, (payload: unknown) => void>()
   const send = vi.fn()
   const room: Room = {
     code: 'TESTX', role, send,
-    getStatus: () => 'connected', getError: () => undefined,
+    getStatus: () => status, getError: () => undefined,
     onStatusChange: () => () => undefined,
     onMessage: (event, callback) => { listeners.set(event, callback); return () => { listeners.delete(event) } },
     leave: () => undefined,
@@ -26,6 +26,24 @@ beforeEach(() => { useMatchStore.getState().reset(); useNetworkStore.getState().
 afterEach(cleanup)
 
 describe('presentación de partidas en red', () => {
+  it('el invitado sin conexión no pierde la jugada en silencio (mejora 137)', () => {
+    useMatchStore.getState().startFromMatch(match())
+    const offline = fakeRoom('guest', 'waiting')
+    const { result } = renderHook(() => useNetworkSync(offline.room, 'guest', STARTER_DECKS[1]!.id))
+    offline.send.mockClear()
+    let sent = true
+    act(() => { sent = result.current.sendIntent({ kind: 'action', action: { type: 'end-turn', playerId: 'ai' } }) })
+    expect(sent).toBe(false)
+    expect(offline.send).not.toHaveBeenCalledWith('intent', expect.anything())
+    expect(useMatchStore.getState().message).toBe(OFFLINE_INTENT_MESSAGE)
+    cleanup()
+    const online = fakeRoom('guest')
+    const { result: connected } = renderHook(() => useNetworkSync(online.room, 'guest', STARTER_DECKS[1]!.id))
+    act(() => { sent = connected.current.sendIntent({ kind: 'action', action: { type: 'end-turn', playerId: 'ai' } }) })
+    expect(sent).toBe(true)
+    expect(online.send).toHaveBeenCalledWith('intent', { kind: 'action', action: { type: 'end-turn', playerId: 'ai' } })
+  })
+
   it('rechaza una intención del invitado que intenta actuar por el anfitrión', () => {
     const initial = match()
     useMatchStore.getState().startFromMatch(initial)

@@ -30,6 +30,8 @@ interface StatePayload {
  */
 export type LinkStatus = 'ok' | 'reconnecting' | 'lost'
 
+export const OFFLINE_INTENT_MESSAGE = 'Sin conexión con el anfitrión: la jugada no se ha enviado. Repítela cuando vuelva la conexión.'
+
 /**
  * Cuánto se aguanta con el rival ausente antes de dar la partida por perdida.
  * Un F5, un túnel o un móvil que bloquea la pantalla tardan segundos en
@@ -350,7 +352,18 @@ export const useNetworkSync = (
     useMatchStore.getState().startFromMatch(match)
   }, [rematchSelf, rematchPeer, role, localDeckId, localCommanderId])
 
-  const sendIntent = (intent: NetworkIntent) => room?.send('intent', intent)
+  // Mejora 137: con el canal caído el broadcast se pierde sin rastro y el
+  // invitado veía que «no pasaba nada». Ahora la jugada no se envía y se
+  // avisa; al reconectar, `resync` trae el estado del anfitrión, que habrá
+  // resuelto (o no) cualquier jugada anterior de forma completa.
+  const sendIntent = (intent: NetworkIntent): boolean => {
+    if (!room || room.getStatus() !== 'connected') {
+      useMatchStore.getState().setMessage(OFFLINE_INTENT_MESSAGE)
+      return false
+    }
+    room.send('intent', intent)
+    return true
+  }
   const requestRematch = () => {
     room?.send('rematch', {})
     setRematchSelf(true)

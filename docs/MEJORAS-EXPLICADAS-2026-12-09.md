@@ -190,7 +190,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 
 135. 🔴 **Prueba real con dos equipos.** Jugar en línea de verdad entre dos ordenadores.
 136. 🟢 **Privacidad de semilla y orden.** Avance (10 dic.): en multijugador, el invitado ya no recibe la semilla real (con ella y la lista pública del mazo podía saber el orden de robo del anfitrión), ni el estado del azar, ni qué carta roba el anfitrión. Revisado después: las elecciones pendientes solo señalan fichas del tablero, así que no enseñan cartas ocultas. Que en línea nadie pueda adivinar el orden de las cartas del otro.
-137. 🔴 **Desconexiones.** Qué pasa si alguien se desconecta en mitad de una animación.
+137. 🟢 **Desconexiones.** Hecho (10 dic.): el anfitrión resuelve cada jugada entera de una vez, y al volver la conexión el invitado recibe el estado completo, así que una jugada nunca queda a medias. El hueco estaba en otro sitio: si el invitado jugaba durante el corte, la jugada se perdía sin aviso y parecía que el juego no respondía. Ahora no se envía, aparece el aviso «Sin conexión con el anfitrión…» y la selección (cambio de mano, orden de cartas) se conserva para repetirla. Qué pasa si alguien se desconecta en mitad de una animación.
 138. 🟢 **Recuperar guardados.** Hecho (10 dic.): probé guardados estropeados. Si el texto no es JSON ya se recuperaba solo, pero un guardado con JSON válido y la partida a medias dejaba Inicio en blanco. Ahora esa partida se descarta y el juego arranca con normalidad. Recuperar partidas si el navegador borra datos o la caché falla.
 
 ## Calidad y entrega

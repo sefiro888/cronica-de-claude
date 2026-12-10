@@ -2,6 +2,30 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 137: desconexiones durante una resolución (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **Revisado:**
+  - el anfitrión aplica cada intención de forma atómica (`applyAction`) y
+    retransmite el estado entero;
+  - al reconectar, el invitado pide `resync` y recibe el estado actual;
+  - por tanto no hay resoluciones «a medias» que reconciliar.
+- **Hueco encontrado:** con el canal caído, `sendIntent` hacía un
+  broadcast que se perdía sin rastro y `doAction` devolvía `true` igualmente.
+- **Arreglo:**
+  - `sendIntent` devuelve `boolean`;
+  - si `room.getStatus() !== 'connected'`, no envía nada y pone
+    `OFFLINE_INTENT_MESSAGE` en el mensaje de la batalla;
+  - `doAction` del invitado devuelve ese resultado, así que la selección
+    no se limpia como si la jugada hubiera salido;
+  - el cambio de mano inicial y el orden de cartas (scry) conservan la
+    selección si no se envió.
+- Pruebas:
+  - nueva prueba en `useNetworkSync.test.tsx` (sin conexión no envía y
+    avisa; con conexión envía);
+  - Vitest 1461;
+  - e2e `game-flow` en verde;
+  - las e2e en vivo de multijugador se saltan (el servicio está aparcado).
+
 ## Mejora 147: telemetría local opcional (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/store/perfLog.ts` (persist `cronicas-nexo-telemetria`, últimas 30):

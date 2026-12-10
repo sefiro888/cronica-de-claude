@@ -788,10 +788,7 @@ export function BattlePage() {
    */
   const [undoState, setUndoState] = useState<{ snapshot: MatchState; pieceId: string }>()
   const doAction = useCallback((action: GameAction) => {
-    if (role === 'guest') {
-      sendIntent({ kind: 'action', action })
-      return true
-    }
+    if (role === 'guest') return sendIntent({ kind: 'action', action })
     const before = useMatchStore.getState().match
     const ok = useMatchStore.getState().dispatch(action)
     setUndoState(ok && action.type === 'move' && before ? { snapshot: before, pieceId: action.pieceId } : undefined)
@@ -1141,8 +1138,7 @@ export function BattlePage() {
     // El invitado no tiene autoridad sobre la partida: pide el mulligan al
     // anfitrión y espera a que la retransmisión de estado lo refleje.
     if (role === 'guest') {
-      sendIntent({ kind: 'mulligan', ids: mulliganIds })
-      setMulliganIds([])
+      if (sendIntent({ kind: 'mulligan', ids: mulliganIds })) setMulliganIds([])
       return
     }
     const result = mulliganOpeningHand(match, ME, mulliganIds)
@@ -1156,7 +1152,7 @@ export function BattlePage() {
 
   const confirmScry = () => {
     if (role === 'guest') {
-      sendIntent({ kind: 'scry', order: director.scryOrder })
+      if (!sendIntent({ kind: 'scry', order: director.scryOrder })) return
       director.setScryAmount(0)
       director.setScryOrder([])
       return
