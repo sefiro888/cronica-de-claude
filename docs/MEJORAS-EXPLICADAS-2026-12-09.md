@@ -50,7 +50,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 ## Inteligencia artificial
 
 23. 🟢 **Personalidad por facción.** La IA juega distinto según su facción: agresiva con Furia, paciente con Orden, etc.
-24. 🔴 **Elegir la personalidad del rival.** Poder escoger, al elegir rival, si la IA juega agresiva, defensiva o equilibrada, sin depender de su facción.
+24. 🟢 **Elegir la personalidad del rival.** Hecho: en «Jugar», «Carácter» elige entre Según su facción, Agresivo, Defensivo u Oportunista. Poder escoger, al elegir rival, si la IA juega agresiva, defensiva o equilibrada, sin depender de su facción.
 25. 🟡 **Plan de asedio para mazos defensivos.** Hecho: Enanos y Centauros ya no se encierran al desplegar, no pierden turnos dando pasos de lado y cruzan el centro con escolta. Centauros pasó del 9 % al 17 % de victorias. Enanos sigue en el 2 %, porque sus cartas tienen poco Ataque. Arreglarlo pide tocar cartas, y el equilibrio está aparcado por decisión tuya.
 26. 🔴 **IA de Goblins y Tercios.** Estas dos facciones tienen mecánicas especiales (azar y explosiones, formación) que la IA usa peor que un humano.
 27. 🔴 **Planificar secuencias.** Que la IA piense jugadas en varios pasos dentro del mismo turno (mover, luego hechizo, luego atacar) en vez de elegir cada acción por separado.

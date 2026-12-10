@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { chooseNextAiAction, type GameAction } from '../../game'
 import { useMatchStore } from '../../store/match'
-import type { AiDifficulty } from '../../store/preferences'
+import type { AiDifficulty, RivalPersonality } from '../../store/preferences'
 
 /**
  * Tope de acciones por turno de la IA: si una heurística entrara en bucle
@@ -14,6 +14,8 @@ export interface AiTurnOptions {
   /** En multijugador el bando 'ai' del motor es un humano: el bot no debe jugar por él. */
   enabled: boolean
   difficulty: AiDifficulty
+  /** Carácter elegido en «Jugar» (mejora 24); `auto` deja el de la facción. */
+  personality?: RivalPersonality
   delayMs: number
   /** No pensar mientras se reproducen animaciones o hay un escrutinio abierto. */
   blocked: boolean
@@ -27,7 +29,7 @@ export interface AiTurnOptions {
  * el contador de pasos y la lista de cartas descartadas no se arrastren.
  */
 export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
-  const { enabled, difficulty, delayMs, blocked } = options
+  const { enabled, difficulty, delayMs, blocked, personality = 'auto' } = options
   const activePlayer = useMatchStore((state) => state.match?.activePlayer)
   const turn = useMatchStore((state) => state.match?.turn)
   const winner = useMatchStore((state) => state.match?.winner)
@@ -53,7 +55,7 @@ export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
       const action: GameAction =
         steps.current >= MAX_AI_STEPS
           ? { type: 'end-turn', playerId: 'ai' }
-          : chooseNextAiAction(matchNow, skipped.current, difficulty)
+          : chooseNextAiAction(personality === 'auto' ? matchNow : { ...matchNow, aiPersonality: personality }, skipped.current, difficulty)
       const ok = stateNow.dispatch(action)
       if (!ok) {
         stateNow.setMessage(undefined)
@@ -76,7 +78,7 @@ export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
     }
     timer = window.setTimeout(step, delay)
     return () => window.clearTimeout(timer)
-  }, [activePlayer, turn, winner, blocked, delayMs, difficulty, pendingCount, enabled, pendingSpark, pendingDecisions])
+  }, [activePlayer, turn, winner, blocked, delayMs, difficulty, personality, pendingCount, enabled, pendingSpark, pendingDecisions])
 
   const reset = () => {
     steps.current = 0

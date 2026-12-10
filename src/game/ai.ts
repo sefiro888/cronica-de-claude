@@ -532,7 +532,7 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
   const rival = rivalOf(me);
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   const card = piece ? CARD_BY_ID[piece.cardId] : undefined;
-  const personality = aiPersonality(seatFaction(state, me));
+  const personality = (me === 'ai' && state.aiPersonality) || aiPersonality(seatFaction(state, me));
   const enemies = state.board.filter((candidate) => candidate.owner === rival);
   const intruders = personality === 'guarded' ? enemies.filter((enemy) => inOwnHalf(me, enemy.position.y)) : [];
   const near = (cell: Position, other: BoardPiece) => Math.abs(other.position.x - cell.x) + Math.abs(other.position.y - cell.y);

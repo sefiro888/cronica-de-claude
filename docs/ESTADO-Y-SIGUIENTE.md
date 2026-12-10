@@ -2,6 +2,19 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 24: elegir el carácter del rival (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Preferencia `rivalPersonality`: `auto` (por defecto), `aggressive`,
+  `guarded` u `opportunist`. Selector «Carácter» en «Jugar».
+- `useAiTurn` pasa a la IA una copia del estado con `aiPersonality`. En
+  `chooseMove`, la personalidad elegida manda sobre la de la facción solo
+  para el asiento `ai`. La partida guardada no cambia.
+- Pruebas:
+  - Nueva en `ai-personality.test.ts`: con `aiPersonality: 'guarded'`,
+    Furia decide igual que Orden.
+  - Vitest: 1251.
+  - e2e `decks-inspect`, `game-flow` y auditoría móvil: verdes.
+
 ## Mejora 31: por qué jugó así la IA (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/game/aiExplain.ts` (`explainAiAction`) redacta el motivo a partir

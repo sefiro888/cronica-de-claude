@@ -349,6 +349,7 @@ export function BattlePage() {
     // invitado): este bot nunca debe jugar por él.
     enabled: !room && !rejoining,
     difficulty: preferences.aiDifficulty,
+    personality: preferences.rivalPersonality,
     // En ritmo cinemático la IA respira entre jugadas: si encadena una carta
     // detrás de otra, la segunda tapa el resultado de la primera.
     delayMs: preferences.aiDelayMs * AI_GAP_SCALE[preferences.presentationPace],

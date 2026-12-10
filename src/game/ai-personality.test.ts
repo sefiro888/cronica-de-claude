@@ -49,6 +49,14 @@ describe('IA con personalidad', () => {
   });
 });
 
+describe('carácter elegido en «Jugar» (mejora 24)', () => {
+  it('el carácter elegido manda sobre el de la facción', () => {
+    const chosen = chooseNextAiAction({ ...scenario('fury'), aiPersonality: 'guarded' }, new Set(), 'normal');
+    const own = chooseNextAiAction(scenario('order'), new Set(), 'normal');
+    expect(chosen).toEqual(own);
+  });
+});
+
 describe('plan de asedio (Enanos y Centauros)', () => {
   /** La IA (Nexo en la fila 0) con una unidad en el borde de su mitad y, si se pide, una escolta. */
   const siege = (faction: FactionId, escort: boolean): MatchState => {

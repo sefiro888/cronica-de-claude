@@ -33,7 +33,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ## Inteligencia artificial
 23. 🟢 Personalidad de la IA por facción
-24. 🔴 Elegir la personalidad al escoger rival
+24. 🟢 Elegir la personalidad al escoger rival — hecho: «Carácter» en «Jugar»
 25. 🟡 Plan de asedio para mazos defensivos (Enanos, Centauros) — hecho el plan: no se encierran al desplegar, no dan pasos de lado y cruzan el centro con escolta. Centauros sube del 9 % al 17 %; Enanos sigue en el 2 % con cualquier variante (sus unidades tienen poco Ataque): necesita retocar cartas, decisión del propietario
 26. 🔴 Mejorar la IA de Goblins y Tercios
 27. 🔴 Planificar secuencias y usar mejor las mecánicas nuevas

@@ -617,6 +617,8 @@ export interface MatchState {
   readonly gates?: readonly GateState[];
   /** Marcas temporales: cada una caduca al comenzar el siguiente turno de su creador. */
   readonly mist?: readonly { readonly position: Position; readonly creator: PlayerId }[];
+  /** Mejora 24: carácter elegido para la IA en «Jugar»; sin él, el de su facción. */
+  readonly aiPersonality?: 'aggressive' | 'guarded' | 'opportunist';
   /** Restos de unidades destruidas; no bloquean la casilla. */
   readonly spoils?: readonly Position[];
   readonly pendingDecisions?: readonly BoardDecision[];

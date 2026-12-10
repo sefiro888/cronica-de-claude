@@ -4,7 +4,7 @@ import { SCENARIO_OPTIONS as SCENARIOS } from '../battle/scenarioCatalog'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
-import { usePreferences, type AiDifficulty, type ScenarioId } from '../store/preferences'
+import { usePreferences, type AiDifficulty, type RivalPersonality, type ScenarioId } from '../store/preferences'
 import { useRecords } from '../store/records'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { playSynthCue } from '../services/audio'
@@ -71,6 +71,14 @@ const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   orcos: 'Versión de prueba: acumula Trofeos por las bajas y devora Despojos para fortalecer a tus Orcos.',
   colosos: 'Cría una manada en sus Nidos, alimenta a los superdepredadores y decide cuándo desencadenar la Extinción.',
 }
+
+/** Mejora 24 · carácter del rival: cómo mueve las piezas que no tienen un golpe a mano. */
+const PERSONALITIES: readonly { value: RivalPersonality; label: string; hint: string }[] = [
+  { value: 'auto', label: 'Según su facción', hint: 'Cada facción tiene su carácter propio.' },
+  { value: 'aggressive', label: 'Agresivo', hint: 'Avanza hacia tu Nexo en cuanto puede.' },
+  { value: 'guarded', label: 'Defensivo', hint: 'Sale a cerrar el paso a quien pisa su mitad del tablero.' },
+  { value: 'opportunist', label: 'Oportunista', hint: 'Se arrima a tus unidades más débiles para rematarlas.' },
+]
 
 /** Opciones del rival: el sorteo de siempre, o cualquiera de las demás facciones. */
 const DIFFICULTIES: readonly { value: AiDifficulty; label: string; hint: string }[] = [
@@ -182,6 +190,19 @@ export function PlayPage() {
             ))}
           </select>
           <small>{DIFFICULTIES.find((option) => option.value === preferences.aiDifficulty)?.hint}</small>
+        </div>
+        <div className={styles.setupField}>
+          <label htmlFor="personality">Carácter</label>
+          <select
+            id="personality"
+            value={preferences.rivalPersonality}
+            onChange={(event) => preferences.setRivalPersonality(event.target.value as RivalPersonality)}
+          >
+            {PERSONALITIES.map((option) => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
+          <small>{PERSONALITIES.find((option) => option.value === preferences.rivalPersonality)?.hint}</small>
         </div>
         <div className={styles.setupField}>
           <label htmlFor="stage">Escenario</label>

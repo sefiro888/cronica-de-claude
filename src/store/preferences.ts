@@ -12,6 +12,7 @@ export type ScenarioId = 'auto' | 'aether-citadel' | 'sanctuary' | 'caldera' | '
   | 'bastion-alba' | 'acropolis-olimpo' | 'baluarte-tercios' | 'umbral-vacio' | 'cripta-plaga' | 'desguace-goblin' | 'lago-kalevala' | 'valle-colosos'
   | 'llanura-centauros' | 'laberinto-minotauros' | 'bastion-orcos'
 export type AiDifficulty = 'easy' | 'normal' | 'hard'
+export type RivalPersonality = 'auto' | 'aggressive' | 'guarded' | 'opportunist'
 
 export interface PreferencesState {
   masterVolume: number
@@ -26,6 +27,8 @@ export interface PreferencesState {
   nexusWarning: 'off' | 'subtle' | 'pulse'
   aiDelayMs: number
   aiDifficulty: AiDifficulty
+  /** Mejora 24: carácter del rival; `auto` usa el de su facción. */
+  rivalPersonality: RivalPersonality
   selectedDeckId: string
   /**
    * Mazo del rival en las escaramuzas contra la IA. 'random' conserva el
@@ -81,6 +84,7 @@ export interface PreferencesState {
   setNexusWarning: (value: 'off' | 'subtle' | 'pulse') => void
   setAiDelay: (delay: number) => void
   setAiDifficulty: (difficulty: AiDifficulty) => void
+  setRivalPersonality: (personality: RivalPersonality) => void
   setSelectedDeck: (deckId: string) => void
   setOpponentDeck: (deckId: string) => void
   setCommander: (deckId: string, commanderId: string) => void
@@ -107,6 +111,7 @@ const defaults = {
   nexusWarning: 'subtle' as const,
   aiDelayMs: 520,
   aiDifficulty: 'normal' as AiDifficulty,
+  rivalPersonality: 'auto' as RivalPersonality,
   selectedDeckId: 'furia-caldera',
   opponentDeckId: 'random',
   commanderByDeck: {} as Readonly<Record<string, string>>,
@@ -133,6 +138,7 @@ export const usePreferences = create<PreferencesState>()(
       setNexusWarning: (nexusWarning) => set({ nexusWarning }),
       setAiDelay: (aiDelayMs) => set({ aiDelayMs }),
       setAiDifficulty: (aiDifficulty) => set({ aiDifficulty }),
+      setRivalPersonality: (rivalPersonality) => set({ rivalPersonality }),
       setSelectedDeck: (selectedDeckId) => set({ selectedDeckId }),
       setOpponentDeck: (opponentDeckId) => set({ opponentDeckId }),
       setCommander: (deckId, commanderId) =>
