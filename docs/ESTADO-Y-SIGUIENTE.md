@@ -2,6 +2,22 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 100: obstáculos en la versión publicada (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Comprobado:
+  - las 82 rutas literales de `/assets/…` del código están en Git;
+  - los 19 tipos de obstáculo escaneado (`scannedStyles` +
+    `scenarioScans` + `colossos` en `TerrainMarks.tsx`) tienen su
+    `-scan.glb` en Git;
+  - en https://sefiro888.github.io/cronica-de-claude/ los 19 responden
+    con HTTP 200.
+- Los `.glb` nuevos sin subir (`ancient-ruin`, `colossus-fossil` y
+  `volcanic-ruin`) no los pide el código, así que su ausencia no deja
+  ningún escenario sin obstáculos.
+- `src/battle/terrain/obstacleAssets.test.ts` (20 pruebas):
+  - lee las dos tablas de `TerrainMarks.tsx`;
+  - exige que cada modelo exista en `public/` y esté en `git ls-files`.
+
 ## Mejora 71: comentarista de momentos clave en la crónica (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/game/commentary.ts` · `commentaryFor(antes, después, yo)` compara

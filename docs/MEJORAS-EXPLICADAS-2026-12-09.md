@@ -144,7 +144,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 97. 🔴 **Pulir los siete campos nuevos.** Los escenarios de las facciones nuevas necesitan un repaso de acabado.
 98. 🔴 **Rutas y accesos al Nexo.** Revisar en cada mapa que se pueda llegar al Nexo de forma justa.
 99. 🔴 **Obstáculos por facción y modelos 3D nuevos.** Integrar los modelos 3D que hay sin usar (ruinas, fósil de coloso, ruina volcánica).
-100. 🔴 **Escenarios sin obstáculos publicados.** Comprobar en la web publicada que ningún mapa ha perdido sus obstáculos.
+100. 🟢 **Escenarios sin obstáculos publicados.** Comprobado (10 dic.): los 19 modelos de obstáculos que puede pedir un escenario se descargan bien de la versión publicada. Una prueba nueva falla si alguien añade un tipo de obstáculo sin subir su modelo. Comprobar en la web publicada que ningún mapa ha perdido sus obstáculos.
 101. 🔴 **Aprobar el suelo de Colosos.** Tu visto bueno al suelo del escenario de los dinosaurios.
 102. 🔴 **Posición del mazo físico.** Comprobar que el mazo 3D junto al Nexo queda bien colocado en todos los escenarios.
 103. 🔴 **Decoración animada por facción.** Más vida en el decorado de cada mundo; traer lo útil del proyecto Argon.

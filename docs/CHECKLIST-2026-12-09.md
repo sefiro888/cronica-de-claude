@@ -121,7 +121,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 97. 🔴 Pulir los siete campos nuevos
 98. 🔴 Valorar rutas y accesos al Nexo de cada mapa
 99. 🔴 Obstáculos propios por facción e integrar modelos 3D nuevos
-100. 🔴 Comprobar escenarios sin obstáculos en la versión publicada
+100. 🟢 Comprobar escenarios sin obstáculos en la versión publicada — hecho: los 19 modelos responden en la web y una prueba lo vigila
 101. 🔴 Aprobar el suelo de Colosos
 102. 🔴 Posición del mazo físico en todos los escenarios
 103. 🔴 Decoración animada y efectos por facción; traer lo útil de Argon
