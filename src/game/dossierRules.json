@@ -306,7 +306,7 @@
       "effects": [
         {
           "kind": "passive",
-          "id": "corsair-start-heal-adjacent",
+          "id": "start-heal-adjacent-ally",
           "value": 1
         }
       ]
@@ -1100,6 +1100,92 @@
         {
           "kind": "passive",
           "id": "start-buff-ally-choice",
+          "value": 1
+        }
+      ]
+    },
+    "chamana-de-la-ceniza": {
+      "rules": "Al comienzo de tu turno, puedes quemar unos Despojos de cualquier casilla: tu Nexo recupera 2 de Vida.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "horde-start-burn-spoils",
+          "value": 2
+        }
+      ]
+    },
+    "el-que-vuelve-de-la-pila": {
+      "rules": "Con 10 Trofeos: si esta unidad está en tu cementerio, al comienzo de tu turno vuelve al juego en una casilla con Despojos (y los devora).",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "horde-return-from-pile"
+        }
+      ]
+    },
+    "golpe-al-caido": {
+      "rules": "Inflige 2 de daño a una unidad. Si ya estaba dañada, inflige 4.",
+      "effects": [
+        {
+          "kind": "damage",
+          "amount": 2,
+          "target": "any-piece"
+        },
+        {
+          "kind": "passive",
+          "id": "unit-only"
+        },
+        {
+          "kind": "passive",
+          "id": "bonus-damage-wounded-target",
+          "value": 2
+        }
+      ]
+    },
+    "carne-para-la-horda": {
+      "rules": "Destruye una unidad aliada. Hasta dos unidades Orco aliadas ganan +2/+2 permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "horde-sacrifice-buff-orcs",
+          "value": 2
+        }
+      ]
+    },
+    "la-ultima-carga": {
+      "rules": "Quema todos tus Trofeos. Por cada 3 quemados, tus unidades tienen +1/+0 este turno. Todas tienen Perforar este turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "horde-last-charge"
+        }
+      ]
+    },
+    "hoguera-del-campamento": {
+      "rules": "Al comienzo de tu turno, una unidad aliada adyacente recupera 2 de Vida.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-heal-adjacent-ally",
+          "value": 2
+        }
+      ]
+    },
+    "pozo-de-despojos": {
+      "rules": "Cuando una unidad es destruida en cualquier parte del tablero, crea también Despojos en una casilla libre adyacente a esta estructura (una vez por turno).",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "horde-pit-spoils"
+        }
+      ]
+    },
+    "arena-de-desafios": {
+      "rules": "Tus unidades adyacentes tienen +1/+1 mientras atacan a unidades enemigas también adyacentes a esta estructura.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "horde-arena",
           "value": 1
         }
       ]

@@ -518,9 +518,12 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
       && !decision.chosenIds.includes(piece.instanceId)
       && (decision.reason === 'ally-mist' || pieceDefinition(piece)?.type === 'unit')
       && (!decision.adjacent || !decision.anchor || distance(piece.position, decision.anchor) === 1)
-      && (decision.reason !== 'ally-heal' || piece.currentHealth < maximumPieceHealth(piece)))
+      && (decision.reason !== 'ally-heal' || piece.currentHealth < maximumPieceHealth(piece))
+      && (decision.reason !== 'orc-buff' || pieceDefinition(piece)?.faction === 'orcos'))
       .map((piece) => ({ pieceId: piece.instanceId }));
   }
+  // Despojos que se pueden quemar (Chamana de la Ceniza).
+  if (decision.kind === 'spoils') return (state.spoils ?? []).map((to) => ({ to }));
   // Pieza enemiga entre las candidatas que fijó el efecto (Atalaya de Piedra: empate en cercanía).
   if (decision.kind === 'enemy') return state.board.filter((piece) => piece.owner !== decision.owner
     && (decision.candidateIds ?? []).includes(piece.instanceId)).map((piece) => ({ pieceId: piece.instanceId }));
@@ -971,6 +974,17 @@ const damagePieceDetailed = (
         (effect) => effect.kind === 'passive' && effect.id === 'horde-devour-adjacent',
       ))) next = consumeAdjacentSpoils(next, scavenger.instanceId);
       next = withPlayer(next, target.owner, { ...next.players[target.owner], unitDiedThisTurn: true });
+      // Pozo de Despojos: una vez por turno, cualquier muerte deja también Despojos junto al pozo.
+      for (const pit of next.board.filter((piece) => piece.firstEntryUsedTurn !== next.turn
+        && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-pit-spoils'))) {
+        const spot = [{ x: pit.position.x + 1, y: pit.position.y }, { x: pit.position.x - 1, y: pit.position.y },
+          { x: pit.position.x, y: pit.position.y + 1 }, { x: pit.position.x, y: pit.position.y - 1 }]
+          .find((cell) => isInsideBoard(cell) && !pieceAt(next, cell) && !isBlocked(next, cell)
+            && !(next.spoils ?? []).some((position) => position.x === cell.x && position.y === cell.y));
+        if (!spot) continue;
+        next = updatePiece(next, pit.instanceId, (piece) => ({ ...piece, firstEntryUsedTurn: next.turn }));
+        next = { ...next, spoils: [...(next.spoils ?? []), spot] };
+      }
       // Tumba de los Campeones: la primera unidad propia que muere cada turno cura 1 al Nexo.
       for (const tomb of next.board.filter((piece) => piece.owner === target.owner && piece.firstEntryUsedTurn !== next.turn
         && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'first-ally-death-heal-nexus'))) {
@@ -1364,7 +1378,7 @@ export const spellNeedsPiece = (card: CardDefinition): boolean =>
       (effect.kind === 'passive' && effect.id === 'curse-drain-health') ||
       (effect.kind === 'passive' && effect.id === 'target-attack-until-end') ||
       (effect.kind === 'passive' && (effect.id === 'mycelium-canto' || effect.id === 'mycelium-link')) ||
-      (effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn', 'slow-target'].includes(effect.id)) ||
+      (effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn', 'slow-target', 'horde-sacrifice-buff-orcs'].includes(effect.id)) ||
       (effect.kind === 'passive' && effect.id === 'target-permanent-buff') ||
       (effect.kind === 'passive' && (effect.id === 'target-shield' || effect.id === 'target-petardazo')) ||
       (effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed') ||
@@ -1531,6 +1545,19 @@ const resolveSpell = (
       // La Gran Embestida: tus unidades ganan Perforar hasta el final del turno (las palabras prestadas caducan al cerrar el turno).
       next = { ...next, board: next.board.map((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit' && !piece.grantedKeywords?.includes('pierce')
         ? { ...piece, grantedKeywords: [...(piece.grantedKeywords ?? []), 'pierce'] } : piece) };
+    } else if (effect.kind === 'passive' && effect.id === 'horde-sacrifice-buff-orcs' && targetPiece?.owner === caster) {
+      // Carne para la Horda: destruye la aliada elegida; hasta dos Orcos aliados ganan +2/+2 permanente.
+      next = damagePiece(next, targetPiece.instanceId, targetPiece.currentHealth + 99, caster, card.vfx.impactEffect, undefined, card);
+      next = queueDecision(next, caster, card.id, { kind: 'ally', remaining: 2, optional: true, reason: 'orc-buff', amount: effect.value ?? 2 });
+    } else if (effect.kind === 'passive' && effect.id === 'horde-last-charge') {
+      // La Última Carga: quema todos los Trofeos; +1 de Ataque por cada 3 y Perforar para todas, este turno.
+      const burnt = next.players[caster].trophies ?? 0;
+      next = withPlayer(next, caster, { ...next.players[caster], trophies: 0 });
+      const bonus = Math.floor(burnt / 3);
+      next = { ...next, board: next.board.map((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit'
+        ? { ...piece, attackModifier: piece.attackModifier + bonus,
+          grantedKeywords: piece.grantedKeywords?.includes('pierce') ? piece.grantedKeywords : [...(piece.grantedKeywords ?? []), 'pierce'] }
+        : piece) };
     } else if (effect.kind === 'passive' && effect.id === 'allies-move-until-end') {
       // El Gran Galope: tus unidades ganan Movimiento hasta el final del turno.
       next = addAlliesMovement(next, caster, effect.value ?? 1);
@@ -2478,6 +2505,7 @@ const cardTargetRejectionReason = (
       || effect.id === 'corsair-boarding' || effect.id === 'corsair-signal' || effect.id === 'corsair-escape'
       || effect.id === 'dwarf-open-gates-move' || effect.id === 'dwarf-safe-path' || effect.id === 'dwarf-oath'
       || effect.id === 'target-move-until-end' || effect.id === 'ally-reposition' || effect.id === 'grant-retreat-turn'
+      || effect.id === 'horde-sacrifice-buff-orcs'
     ),
   );
   if (friendlyBuff && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Solo puede apuntar a una unidad aliada.';
@@ -2486,7 +2514,7 @@ const cardTargetRejectionReason = (
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'repair-target-structure')
     && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'structure')) return 'Solo puede apuntar a una estructura aliada.';
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-boarding') && !inMist(state, piece.position)) return 'Solo puede apuntar a una unidad aliada en Niebla.';
-  if (card.effects.some((effect) => effect.kind === 'passive' && (effect.id === 'corsair-ambush-mist' || effect.id === 'enemy-unit-only')) && pieceDefinition(piece)?.type !== 'unit') return 'Solo puede apuntar a una unidad enemiga.';
+  if (card.effects.some((effect) => effect.kind === 'passive' && (effect.id === 'corsair-ambush-mist' || effect.id === 'enemy-unit-only' || effect.id === 'unit-only')) && pieceDefinition(piece)?.type !== 'unit') return 'Solo puede apuntar a una unidad enemiga.';
   const sacrificeReturn = card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed');
   if (sacrificeReturn && pieceDefinition(piece)?.type !== 'unit') return 'Solo puede apuntar a una unidad, no a una estructura.';
   const refreshMove = card.effects.some((effect) => effect.kind === 'refresh-move' || effect.kind === 'refresh-attack');
@@ -3114,6 +3142,20 @@ export const playCard = (
   return success(next);
 };
 
+/**
+ * Arena de Desafíos: tus unidades adyacentes a la arena tienen +1/+1 mientras
+ * atacan a unidades enemigas también adyacentes a ella. El +1 de Vida se
+ * aplica restando 1 al contragolpe que reciben en ese ataque. «Adyacente» a
+ * la arena incluye las diagonales: los ataques van en línea recta y, con
+ * adyacencia ortogonal, la propia arena taparía siempre el tiro.
+ */
+const ringDistance = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+
+const arenaOfChallenges = (state: MatchState, attacker: BoardPiece, defender: BoardPiece): number =>
+  pieceDefinition(defender)?.type === 'unit' && state.board.some((arena) => arena.owner === attacker.owner
+    && ringDistance(arena.position, attacker.position) === 1 && ringDistance(arena.position, defender.position) === 1
+    && pieceDefinition(arena)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-arena')) ? 1 : 0;
+
 /** Corsario de las Mil Tormentas: atacar desde Niebla daña también al Nexo enemigo. */
 const applyMistRaid = (state: MatchState, playerId: PlayerId, attackerId: string, card: CardDefinition, fromMist: boolean): MatchState => {
   const raid = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'corsair-mist-nexus-damage');
@@ -3469,6 +3511,7 @@ const computeAttackAmount = (
   const ownClosedGates = adjacentGate || anyGate ? (state.gates ?? []).filter((gate) => gate.owner === attacker.owner && !gate.open) : [];
   const gateBonus = (adjacentGate?.kind === 'passive' && ownClosedGates.some((gate) => distance(gate.position, attacker.position) === 1) ? adjacentGate.value ?? 1 : 0)
     + (anyGate?.kind === 'passive' && ownClosedGates.length ? anyGate.value ?? 1 : 0);
+  const arenaBonus = defender ? arenaOfChallenges(state, attacker, defender) : 0;
   const dischargeTarget = defender?.position ?? { x: attacker.position.x, y: nexusRow(opponentOf(attacker.owner)) };
   const dischargeBonus = hasDischarge(state, attacker) && dischargeLine(state, attacker, dischargeTarget).throughAlly
     ? 2 + (card.id === 'mosquetero-veterano' ? 1 : 0) : 0;
@@ -3489,7 +3532,7 @@ const computeAttackAmount = (
     && pieceDefinition(ally)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-marching-aura')).length : 0;
   const total = Math.max(0, (card.attack ?? 0) + attacker.attackModifier +
     (attackBuff?.kind === 'buff-self-on-attack' ? attackBuff.attack : 0) +
-    attackBonus(state, attacker, card, defender) + furorBonus + jarlBonus + mandateBonus + generalBonus + danzanteBonus + hordaBonus + mistAttackBonus + hordeThresholdAttackBonus + marchBonus + marchAura + chargeBonus + myceliumBonus + gateBonus +
+    attackBonus(state, attacker, card, defender) + furorBonus + jarlBonus + mandateBonus + generalBonus + danzanteBonus + hordaBonus + mistAttackBonus + hordeThresholdAttackBonus + marchBonus + marchAura + chargeBonus + myceliumBonus + gateBonus + arenaBonus +
     (card.type === 'unit' ? runoAttackBonus(state.players[attacker.owner].runo ?? 0) : 0) + formationAttackBonus(state, attacker) + judgementAttackBonus(state, attacker.owner, card) + dischargeBonus + dischargeSpellBonus - shielded - mistReduction);
   return defender && pieceDefinition(defender)?.type === 'structure' && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'double-structure-damage') ? total * 2 : total;
 };
@@ -3763,7 +3806,7 @@ export const attackPiece = (
   if (effectiveAttackRange(state, attacker, card) === 1 && defenderCard?.attack !== undefined) {
     const retaliation = Math.max(0, defenderCard.attack + defender.attackModifier +
       (defenderCard.type === 'unit' ? runoAttackBonus(next.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(next, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender) + judgementAttackBonus(state, defender.owner, defenderCard));
-    next = damagePieceDetailed(next, attackerId, retaliation, defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
+    next = damagePieceDetailed(next, attackerId, Math.max(0, retaliation - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
   }
   next = applyOnAttackExtras(next, playerId, attackerId, card, amount, defenderId, defenderPosition);
   next = applyMalacharDrain(next, playerId);
@@ -4446,8 +4489,30 @@ const elementGeneratorOf = (element: (typeof ELEMENTS)[number]): (typeof ELEMENT
 /** Los textos de la nueva oleada dicen «al comienzo»: se resuelven tras el
  * robo y antes de dar control al jugador, independientemente del mantenimiento
  * histórico que se cobra al terminar el turno. */
-const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState => {
+/**
+ * El Que Vuelve de la Pila: con 10 Trofeos, al comienzo de tu turno vuelve
+ * desde tu descarte a una casilla libre con Despojos, y los devora.
+ */
+const returnFromThePile = (state: MatchState, owner: PlayerId): MatchState => {
   let next = state;
+  if ((next.players[owner].trophies ?? 0) < 10) return next;
+  for (const entry of next.players[owner].discard.filter((candidate) => CARD_BY_ID[candidate.cardId]?.effects.some(
+    (effect) => effect.kind === 'passive' && effect.id === 'horde-return-from-pile'))) {
+    const card = CARD_BY_ID[entry.cardId]!;
+    const spot = (next.spoils ?? []).find((position) => !pieceAt(next, position) && !isBlocked(next, position));
+    if (!spot) break;
+    const risen: BoardPiece = { instanceId: `${entry.instanceId}-vuelve-${next.turn}`, cardId: entry.cardId, owner, position: spot,
+      currentHealth: card.health ?? 1, attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: next.turn, statuses: [] };
+    next = withPlayer(next, owner, { ...next.players[owner], discard: next.players[owner].discard.filter((candidate) => candidate.instanceId !== entry.instanceId) });
+    next = { ...next, board: [...next.board, risen],
+      spoils: (next.spoils ?? []).filter((position) => position.x !== spot.x || position.y !== spot.y) };
+    next = enqueue(next, { type: 'summon', actorId: owner, targetId: risen.instanceId, cardId: card.id, faction: card.faction, to: spot, effectId: 'ash-burst', durationMs: 420 });
+  }
+  return next;
+};
+
+const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState => {
+  let next = returnFromThePile(state, owner);
   for (const source of state.board.filter((piece) => piece.owner === owner)) {
     if (!next.board.some((piece) => piece.instanceId === source.instanceId)) continue;
     const effects = pieceDefinition(source)?.effects ?? [];
@@ -4459,6 +4524,9 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'dwarf-start-scry-closed-gate') {
         // Sala de las Llaves: escruta si controlas una puerta cerrada.
         if ((next.gates ?? []).some((gate) => gate.owner === owner && !gate.open)) next = enqueue(next, { type: 'spell', actorId: owner, targetId: source.instanceId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+      } else if (effect.id === 'horde-start-burn-spoils') {
+        // Chamana de la Ceniza: puedes quemar unos Despojos de cualquier casilla para curar al Nexo.
+        next = queueDecision(next, owner, source.cardId, { kind: 'spoils', remaining: 1, optional: true, amount: value });
       } else if (effect.id === 'start-buff-ally-choice') {
         // Corazón del Laberinto: una aliada elegida gana +1/+1 permanente.
         next = queueDecision(next, owner, source.cardId, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-buff', amount: value });
@@ -4484,7 +4552,7 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'start-heal-ally-choice') {
         // Taberna del Sin Puerto: cura a una unidad aliada dañada elegida.
         next = queueDecision(next, owner, source.cardId, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-heal', amount: value });
-      } else if (effect.id === 'corsair-start-heal-adjacent') {
+      } else if (effect.id === 'start-heal-adjacent-ally') {
         // Cocinero de a Bordo: otra aliada adyacente dañada (la más herida) recupera Vida.
         const current = next.board.find((piece) => piece.instanceId === source.instanceId);
         const target = current ? next.board.filter((piece) => piece.owner === owner && piece.instanceId !== current.instanceId
@@ -4868,10 +4936,14 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     if (decision.reason === 'ally-mist') next = { ...next, mist: createMist(next.mist ?? [], piece.position, decision.owner) };
     if (decision.reason === 'ally-shield') next = grantShield(next, piece.instanceId, amount);
     // Movimiento extra hasta el final del turno (el modificador se resta del Movimiento y se borra al cerrar el turno).
-    if (decision.reason === 'ally-buff') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit,
+    if (decision.reason === 'ally-buff' || decision.reason === 'orc-buff') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit,
       attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,
       currentHealth: unit.currentHealth + amount, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + amount }));
     if (decision.reason === 'ally-move') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, movementModifier: (unit.movementModifier ?? 0) - amount }));
+  } else if (decision.kind === 'spoils' && action.to) {
+    const burnt = action.to;
+    next = { ...next, spoils: (next.spoils ?? []).filter((position) => position.x !== burnt.x || position.y !== burnt.y) };
+    next = healNexus(next, decision.owner, decision.amount ?? 2);
   } else if (decision.kind === 'enemy' && piece) {
     next = damagePiece(next, piece.instanceId, decision.amount ?? 1, decision.owner, source?.vfx.impactEffect ?? 'impact', undefined, source);
   } else if (decision.kind === 'gate' && action.to) {

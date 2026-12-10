@@ -2,6 +2,40 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 41: Orcos según su dosier; mejora 41 terminada (10 de diciembre de 2026, Claude) — VIGENTE
+
+Las 8 cartas complementarias de Orcos (dosier en
+`tools/datos/dosieres-borradores.json`, ids `orcos-*`) ya siguen su texto.
+`dossierRules.json` tiene 110 cartas. La mejora 41 queda cerrada para las
+seis facciones nuevas.
+
+- Motor:
+  - Decisión nueva `spoils`: la Chamana de la Ceniza puede quemar unos
+    Despojos al comenzar tu turno (opcional) para curar 2 al Nexo.
+  - `returnFromThePile`: con 10 Trofeos, El Que Vuelve de la Pila vuelve
+    del descarte a unos Despojos libres al comenzar tu turno y los devora.
+  - Golpe al Caído reutiliza `bonus-damage-wounded-target` (2, o 4 si ya
+    estaba dañada) y `unit-only`, que ahora también rechaza estructuras.
+  - Carne para la Horda destruye la aliada elegida y abre la decisión
+    `orc-buff` (hasta dos Orcos, +2/+2 permanente). La IA sacrifica a su
+    aliada más débil.
+  - La Última Carga quema todos los Trofeos: +1 de Ataque por cada 3 y
+    Perforar para todas las unidades este turno.
+  - Pozo de Despojos: una vez por turno, cualquier muerte deja además
+    Despojos en una casilla libre junto al pozo.
+  - Arena de Desafíos: +1 de Ataque y −1 al contragolpe recibido. Decisión
+    de diseño: «adyacente» a la arena incluye las diagonales. Los ataques
+    van en línea recta, y con adyacencia ortogonal la propia arena taparía
+    siempre el tiro, así que la carta nunca se activaría.
+  - La pasiva `corsair-start-heal-adjacent` pasa a llamarse
+    `start-heal-adjacent-ally`, porque la usan también la Hoguera del
+    Campamento y otras facciones.
+- Pruebas:
+  - `orcos-dossier.test.ts`: 8 pruebas.
+  - Vitest completo: 1231.
+  - Propiedades del motor con 150 partidas: sin fallos.
+  - e2e `new-faction-routes`: 8 verdes.
+
 ## Mejora 41: Minotauros según su dosier (10 de diciembre de 2026, Claude) — VIGENTE
 
 Las 20 cartas complementarias de Minotauros ya siguen su dosier.

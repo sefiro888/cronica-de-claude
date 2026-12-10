@@ -129,6 +129,12 @@ const chooseEnemyTarget = (state: MatchState, card: CardDefinition, me: PlayerId
 };
 
 const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): SpellTarget | undefined => {
+  // Carne para la Horda sacrifica a la aliada elegida: la IA entrega a la más débil.
+  if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-sacrifice-buff-orcs')) {
+    const victim = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
+      .sort((a, b) => ((CARD_BY_ID[a.cardId]?.attack ?? 0) + a.currentHealth) - ((CARD_BY_ID[b.cardId]?.attack ?? 0) + b.currentHealth) || a.instanceId.localeCompare(b.instanceId))[0];
+    return victim ? { kind: 'piece', pieceId: victim.instanceId } : undefined;
+  }
   if (card.id === 'bajo-los-helechos' || card.id === 'la-ley-del-mas-grande'
     || card.effects.some((effect) => effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn'].includes(effect.id))) {
     const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
