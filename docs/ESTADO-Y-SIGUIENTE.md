@@ -2,6 +2,17 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 35 descartada tras medir (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Medí `runAiTurn` completo en las 26 facciones (30 pasos por partida):
+  - el peor caso es Marea, con 10 ms;
+  - le siguen Furia (6 ms) y Corsarios (4 ms);
+  - la media es de 0 a 2 ms.
+- En partida `useAiTurn` además reparte el turno en pasos con pausas.
+  Mover la IA a un Web Worker no se notaría, así que queda ⚪.
+- La medición fue una prueba temporal que no se ha guardado. Si algún día
+  la IA busca más hondo, conviene repetirla.
+
 ## Mejora 21: ritmo de cadenas largas y una prueba inestable corregida (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `eventTiming.ts`: `chainScale(event, backlog)`.

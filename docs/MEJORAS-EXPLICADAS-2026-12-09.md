@@ -61,7 +61,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 32. 🔴 **IA que usa el terreno.** Que la IA aproveche huecos, rampas y obstáculos del escenario.
 33. 🔴 **Dificultad dinámica.** Opción para que la IA suba o baje de nivel sola según cómo vayas.
 34. 🟢 **Banco de regresión por facción.** Hecho: cada facción juega una partida fija de IA contra IA y se guarda su desenlace; si un cambio altera cómo juega una facción, la prueba avisa. Un conjunto de partidas de prueba fijas para comprobar que un cambio en la IA no la empeora en ninguna facción.
-35. 🔴 **IA en hilo aparte.** Que la IA piense en segundo plano sin congelar la pantalla en las búsquedas largas.
+35. ⚪ **IA en hilo aparte.** Descartada (10 dic.) tras medirlo: el turno completo más lento de la IA, en las 26 facciones y en difícil, tarda 10 ms (Marea), y en partida ya va repartido en pasos con pausas. Un hilo aparte no se notaría. Que la IA piense en segundo plano sin congelar la pantalla en las búsquedas largas.
 36. 🔴 **Rival espejo.** Jugar contra la IA usando tu mismo mazo.
 37. 🔴 **Medir la IA en posiciones difíciles.** Pruebas de la IA en situaciones concretas y complicadas, en las 26 facciones.
 

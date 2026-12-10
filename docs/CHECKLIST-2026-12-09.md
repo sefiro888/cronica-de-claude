@@ -44,7 +44,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 32. 🔴 IA que usa huecos, rampas y obstáculos
 33. 🔴 Dificultad dinámica opcional
 34. 🟢 Banco de regresión de IA por facción — hecho: `ai-regression.test.ts` con instantánea
-35. 🔴 IA en hilo aparte para búsquedas largas
+35. ⚪ IA en hilo aparte — descartada tras medir: el peor turno completo tarda 10 ms
 36. 🔴 Rival espejo con tu propio mazo
 37. 🔴 Medición de IA en posiciones difíciles y las 26 facciones
 
