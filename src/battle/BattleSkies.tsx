@@ -1,7 +1,7 @@
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, NormalBlending } from 'three'
-import type { AmbientLight, Group, Mesh, MeshBasicMaterial, Points, PointsMaterial } from 'three'
+import type { AmbientLight, Group, HemisphereLight, WebGLRenderer, Mesh, MeshBasicMaterial, Points, PointsMaterial } from 'three'
 import type { AnimationEvent } from '../game'
 import type { GraphicsQuality, ScenarioId } from '../store/preferences'
 import { creatureKind, damageKind } from './creatureFx'
@@ -319,6 +319,62 @@ export function StepRipple({ at, tone, durationMs }: { at: readonly [number, num
   )
 }
 
+// ── Ciclo de luz ─────────────────────────────────────────────────────────
+
+/**
+ * Mejora 106 · la partida pasa por el día. Una luz hemisférica suave tiñe
+ * el campo según el turno: amanecer cálido al empezar, mediodía neutro,
+ * atardecer anaranjado y, en las partidas largas, noche azulada. Cambia
+ * despacio al pasar de turno. Va encima de la luz de cada escenario, sin
+ * sustituirla, así que su arte sigue mandando.
+ */
+const DAY_STOPS: readonly { readonly at: number; readonly sky: string; readonly ground: string; readonly intensity: number; readonly exposure: number }[] = [
+  { at: 1, sky: '#ffc58a', ground: '#5a3d2a', intensity: 0.45, exposure: 1 },
+  { at: 7, sky: '#ffffff', ground: '#4a4a4a', intensity: 0.1, exposure: 1.04 },
+  { at: 14, sky: '#ff8a48', ground: '#4a2416', intensity: 0.8, exposure: 0.88 },
+  { at: 22, sky: '#5b6cff', ground: '#101430', intensity: 0.95, exposure: 0.68 },
+]
+
+/** Tono e intensidad del ciclo de luz en un turno. */
+export function daylightAt(turn: number): { sky: Color; ground: Color; intensity: number; exposure: number } {
+  const stops = DAY_STOPS
+  const last = stops[stops.length - 1]!
+  if (turn >= last.at) return { sky: new Color(last.sky), ground: new Color(last.ground), intensity: last.intensity, exposure: last.exposure }
+  const index = Math.max(0, stops.findIndex((stop) => stop.at > turn) - 1)
+  const from = stops[index]!
+  const to = stops[index + 1]!
+  const t = Math.min(1, Math.max(0, (turn - from.at) / (to.at - from.at)))
+  return {
+    sky: new Color(from.sky).lerp(new Color(to.sky), t),
+    ground: new Color(from.ground).lerp(new Color(to.ground), t),
+    intensity: from.intensity + (to.intensity - from.intensity) * t,
+    exposure: from.exposure + (to.exposure - from.exposure) * t,
+  }
+}
+
+/** Fuera del componente: la regla de React no deja tocar el renderizador desde él. */
+const easeExposure = (gl: WebGLRenderer, exposure: number, blend: number) => { gl.toneMappingExposure += (exposure - gl.toneMappingExposure) * blend }
+const resetExposure = (gl: WebGLRenderer) => { gl.toneMappingExposure = 1 }
+
+function DaylightCycle({ turn }: { turn: number }) {
+  const light = useRef<HemisphereLight>(null)
+  const target = useMemo(() => daylightAt(turn), [turn])
+  const get = useThree((state) => state.get)
+  useEffect(() => () => { resetExposure(get().gl) }, [get])
+  useFrame(({ gl }, delta) => {
+    const current = light.current
+    if (!current) return
+    easeExposure(gl, target.exposure, Math.min(1, delta * 1.5))
+    // Unos dos segundos para llegar al tono del turno nuevo.
+    const blend = Math.min(1, delta * 1.5)
+    current.color.lerp(target.sky, blend)
+    current.groundColor.lerp(target.ground, blend)
+    current.intensity += (target.intensity - current.intensity) * blend
+  })
+  const start = daylightAt(turn)
+  return <hemisphereLight ref={light} name="ciclo-de-luz" args={[start.sky, start.ground, start.intensity]} />
+}
+
 export const BattleSkies = memo(function BattleSkies({ style, scenario, quality, reducedMotion, event, turn }: {
   style: SkyStyle; scenario?: ScenarioId; quality: GraphicsQuality; reducedMotion: boolean; event?: AnimationEvent; turn: number
 }) {
@@ -326,6 +382,7 @@ export const BattleSkies = memo(function BattleSkies({ style, scenario, quality,
     <>
       <Weather key={scenario ?? style} style={style} scenario={scenario} quality={quality} reducedMotion={reducedMotion} event={event} />
       <TensionLight reducedMotion={reducedMotion} />
+      <DaylightCycle turn={turn} />
       {quality !== 'low' && <DistantFlyers style={style} reducedMotion={reducedMotion} event={event} />}
       <BattleScars event={event} turn={turn} />
     </>

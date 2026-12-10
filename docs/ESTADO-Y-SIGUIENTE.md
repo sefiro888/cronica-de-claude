@@ -75,6 +75,19 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
     `#b8f27a`×180, Puerto `#e6f4ff`×260 y Corte Solar con el de piedra.
   - Prueba: `BattleSkies.test.ts` (ningún clima se repite en los 26). e2e
     `scenery-renewal` y `new-faction-routes` en verde. 🟢
+- **106 · ciclo de luz.** `DaylightCycle` en `BattleSkies`: una
+  `hemisphereLight` («ciclo-de-luz») y la exposición del renderizador siguen
+  `daylightAt(turno)`.
+  - Puntos: turno 1 amanecer (0,45, exp. 1); 7 mediodía (0,1, exp. 1,04);
+    14 atardecer (0,8, exp. 0,88); 22 o más noche azul (0,95, exp. 0,68).
+  - Interpolación lineal entre puntos y transición de unos dos segundos al
+    cambiar de turno. Al desmontar, la exposición vuelve a 1.
+  - El fondo pintado no se ve afectado; el tablero sí.
+  - La primera versión (solo la luz, sin exposición) no se notaba: medido,
+    el rojo medio del tablero bajaba de 192 a 172. Ahora baja a 164 de
+    noche y el atardecer es visiblemente más cálido.
+  - Pruebas en `BattleSkies.test.ts`; e2e `battle-ui`,
+    `scenery-renewal` y `duelos-y-poderes` en verde. 🟢
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.
