@@ -5,6 +5,7 @@ import { usePreferences } from '../store/preferences'
 import { playSynthCue } from '../services/audio'
 import { useAudioMix, useSoundtrack } from '../services/useAudioMix'
 import { AchievementToast } from '../components/AchievementToast'
+import { CardPalette } from './CardPalette'
 import { withBase } from '../utils/assets'
 import styles from './AppShell.module.css'
 
@@ -75,6 +76,7 @@ export function AppShell() {
           en ambas, cada navegación entre /battle y el resto la remontaría y
           perdería el registro de qué logros ya se anunciaron en esta sesión. */}
       <AchievementToast />
+      {!isBattle && <CardPalette />}
       {isBattle ? (
         <Outlet />
       ) : (

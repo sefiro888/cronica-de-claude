@@ -2,6 +2,22 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 80: paleta de cartas con Ctrl+K (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/layout/CardPalette.tsx` se monta en `AppShell` fuera de la batalla.
+  - Ctrl+K o Cmd+K abre la paleta; las flechas eligen e Intro abre la
+    carta.
+  - `searchCards` ignora tildes y pone primero los nombres que empiezan
+    por el texto.
+- La Galería acepta `?carta=<id>` y abre esa carta en el inspector. Al
+  cerrarla con Esc o con el botón, se limpia la URL.
+- Verificado en la vista previa: «dragon» → Dragón de Escarcha se abre;
+  Esc cierra y vuelve a `/gallery`.
+- Pruebas:
+  - `CardPalette.test.ts`: 2 pruebas.
+  - Vitest: 1246.
+  - e2e de Galería e inspector: 6 verdes.
+
 ## Mejora 72: resumen del rival antes de jugar (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/pages/rivalSummary.ts` calcula, para el mazo rival elegido:

@@ -97,7 +97,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 77. 🟡 Atajos de teclado (hechos 1–9, E, H, C; falta poder cambiarlos)
 78. 🟡 Historial navegable (hecha la crónica; falta ver el tablero de un turno pasado)
 79. 🟢 Modo foto
-80. 🔴 Paleta de órdenes para buscar cartas por nombre
+80. 🟢 Paleta de órdenes para buscar cartas por nombre — hecho: Ctrl+K en los menús
 81. 🔴 Marcadores de casilla para planificar
 82. 🔴 Mano ampliada en franja inferior
 83. 🟢 Confirmación configurable de acciones irreversibles — ya existía: aviso al ceder el turno (Ajustes) y confirmación al abandonar

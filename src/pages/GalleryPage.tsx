@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, GlossaryPanel } from '../components'
 import { CARDS, CARD_TYPES, FACTION_IDS, RARITIES, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
 import { RarityGem } from '../components/RarityGem'
@@ -36,6 +37,14 @@ export function GalleryPage() {
   const [keyword, setKeyword] = useState('all')
   const [sort, setSort] = useState<SortId>('collection')
   const [inspected, setInspected] = useState<CardDefinition>()
+  // Paleta de cartas (Ctrl+K): «?carta=id» abre esa carta directamente.
+  const [params, setParams] = useSearchParams()
+  const linkedCard = params.get('carta')
+  const shownCard = inspected ?? (linkedCard ? CARDS.find((entry) => entry.id === linkedCard) : undefined)
+  const closeInspector = () => {
+    setInspected(undefined)
+    if (linkedCard) setParams({}, { replace: true })
+  }
   const [glossaryOpen, setGlossaryOpen] = useState(false)
   // Ordenadas por su nombre en español, que es lo que se lee en el desplegable
   // (ordenarlas por el id interno dejaba un orden aparentemente arbitrario).
@@ -46,11 +55,15 @@ export function GalleryPage() {
   )
 
   useEffect(() => {
-    if (!inspected) return
-    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setInspected(undefined) }
+    if (!shownCard) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setInspected(undefined)
+      if (linkedCard) setParams({}, { replace: true })
+    }
     window.addEventListener('keydown', close)
     return () => window.removeEventListener('keydown', close)
-  }, [inspected])
+  }, [shownCard, linkedCard, setParams])
 
   const setCount = useMemo(() => new Set(CARDS.map((card) => card.set)).size, [])
   const filtered = useMemo(() => {
@@ -118,7 +131,7 @@ export function GalleryPage() {
         ))}
       </div>
       <section className={styles.grid} aria-live="polite">{ordered.map((card) => <Card key={card.id} card={card} size="gallery" onSelect={setInspected} onInspect={setInspected} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
-      <CardInspector card={inspected ?? null} onClose={() => setInspected(undefined)} />
+      <CardInspector card={shownCard ?? null} onClose={closeInspector} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
   )

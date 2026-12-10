@@ -118,7 +118,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 77. 🟡 **Atajos de teclado.** Ya funcionan: 1–9 (cartas), E (fin de turno), H (esconder mano), C (crónica), V (vista cenital), Z (zoom) y F1–F3 (cámaras). Falta poder cambiarlos.
 78. 🟡 **Historial navegable.** La crónica de la partida ya existe. Falta poder ver cómo estaba el tablero en un turno pasado.
 79. 🟢 **Modo foto.** Botón 📷: oculta la interfaz y deja mover la cámara libre.
-80. 🔴 **Buscar cartas por nombre.** Escribir el nombre de una carta para encontrarla.
+80. 🟢 **Buscar cartas por nombre.** Hecho: Ctrl+K abre un buscador de cartas por nombre (sin importar las tildes) desde cualquier menú; Intro abre la carta en la Galería. Escribir el nombre de una carta para encontrarla.
 81. 🔴 **Marcadores de casilla.** Poner marcas en casillas para planificar.
 82. 🔴 **Mano ampliada.** Una franja inferior más grande para leer bien las cartas de la mano.
 83. 🟢 **Confirmación configurable.** Ya existía: el aviso al ceder el turno se activa o desactiva en Ajustes, y abandonar la batalla siempre pide confirmación. Elegir si el juego pregunta antes de acciones que no se pueden deshacer.
