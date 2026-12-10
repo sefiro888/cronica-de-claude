@@ -87,7 +87,9 @@ test('coste por separado de hechizo, poder y destrucción del Nexo', async ({ pa
     ...base, turn: 4, phase: 'main', activePlayer: 'player', terrain: [],
     players: {
       player: {
-        ...base.players.player, mulliganTaken: true, hand: [{ cardId: 'resaca-subita', instanceId: 'hechizo' }],
+        ...base.players.player, mulliganTaken: true, // Con cartas de sobra: si el hechizo fuera la última, la mano vacía se
+        // pliega, el tablero crece y se mediría el cambio de tamaño del lienzo.
+        hand: [{ cardId: 'resaca-subita', instanceId: 'hechizo' }, ...base.players.player.hand.slice(0, 3)],
         resources: Array.from({ length: 6 }, (_, index) => ({ instanceId: `fuente-${index}`, cardId: 'fuente-marea', faction: 'marea', exhausted: false })),
       },
       ai: { ...base.players.ai, mulliganTaken: true, nexusHealth: 1 },

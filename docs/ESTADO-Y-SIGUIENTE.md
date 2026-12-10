@@ -42,6 +42,18 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - Pruebas:
   - Vitest 1488;
   - e2e `duelos-y-poderes`, 17 verdes.
+- **Seguimiento (06:50):** perfil del tramo del hechizo.
+  - No se compila ningún programa nuevo: la precompilación de la mejora 85
+    cubre el hechizo.
+  - El primer perfil mostraba `WebGLRenderer.setSize` con 109 ms. Era un
+    efecto de la prueba: el hechizo era la única carta, la mano vacía se
+    pliega (`handBar[data-tucked]`), el lienzo pasa de 534 a 658 px de
+    alto y se reasignan los búferes. En partida solo pasa al jugar la
+    última carta, o al plegar la mano con H.
+  - La medición da ahora 3 cartas más en la mano. El hechizo sigue en
+    unos 200 ms, repartidos entre React en modo desarrollo y subidas a la
+    GPU; sin medir la versión compilada no se puede separar lo que solo
+    ocurre en desarrollo.
 
 ## Mejora 93: perfilado automático en CI (10 de diciembre de 2026, Claude) — VIGENTE
 
