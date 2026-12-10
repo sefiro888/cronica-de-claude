@@ -2,6 +2,29 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 9: tamaño mínimo de las etiquetas al alejar la cámara (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **Diagnóstico:**
+  - las etiquetas `Html` usan `distanceFactor` 8.6, así que su escala
+    efectiva es 8.6 / (2·tan 22°·d);
+  - ×0,96 en el encuadre de partida (d = 11);
+  - ×1,52 en el mínimo (7);
+  - ×0,66 en el máximo (16,2): el nombre de 12 px bajaba a unos 8 px, y
+    menos en la fila del fondo.
+- **Arreglo:** `LabelZoomFloor`, en la escena junto a `OrbitControls`.
+  - Cada fotograma mide la distancia de la cámara a su objetivo y fija
+    `--label-zoom` en el contenedor, solo si cambia más de 0,02.
+  - `--label-scale` es ahora `calc(tamaño elegido × --label-zoom)`.
+  - `labelZoomFor` mantiene la escala efectiva en ×0,8 como mínimo.
+- No hay techo: el móvil acerca la cámara a propósito (`MOBILE_DISTANCE`
+  7,4). El giro ya estaba limitado (ángulo polar de 0,72 a 1,03).
+- Verificado en la vista previa con la rueda:
+  - alejando del todo, `--label-zoom` vale 1,218 y la etiqueta mide 82 px
+    (unos 63 px sin el suelo);
+  - acercando del todo vuelve a 1.
+- Pruebas: `labelZoom.test.ts` (2); Vitest 1286; e2e de etiquetas,
+  `mobile`, `battle-ui` y `battle-inspection`, 31 verdes.
+
 ## Mejora 35 descartada tras medir (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Medí `runAiTurn` completo en las 26 facciones (30 pasos por partida):

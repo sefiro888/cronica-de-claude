@@ -29,7 +29,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 6. 🟢 **Cifras hacia las esquinas.** El Ataque y la Vida van en las esquinas de la carta para no tapar la ilustración.
 7. 🟢 **Relieve y sombra.** La carta tiene algo de grosor y sombra en el suelo, para que no parezca un papel plano.
 8. 🟢 **Arte vivo en míticas.** Las míticas tienen un brillo animado sobre la ilustración, como si respirara.
-9. 🔴 **Lectura al girar y acercar la cámara.** Falta comprobar que cifras, estados y nombres se lean bien desde todos los ángulos y distancias de cámara, sobre todo muy cerca o muy de lado.
+9. 🟢 **Lectura al girar y acercar la cámara.** Hecho (10 dic.): al alejar la cámara del todo, los nombres y cifras de las fichas encogían hasta unos 8 px; ahora no bajan del 80 % de su tamaño. De cerca crecen, pero se leen bien, y el giro ya estaba limitado a ángulos cómodos. Falta comprobar que cifras, estados y nombres se lean bien desde todos los ángulos y distancias de cámara, sobre todo muy cerca o muy de lado.
 10. 🟢 **Alto contraste para fichas.** Hecho: en Ajustes, «Alto contraste en el tablero» pone nombres, cifras y estados sobre fondo negro con borde blanco. Una opción de accesibilidad que pondría bordes y cifras más marcados, para quien vea mal el contraste del arte.
 11. 🟢 **Paletas para daltonismo.** Ya existía el modo daltónico en Ajustes: cambia los colores de amigo y enemigo por otros que se distinguen sin ver rojo y verde.
 

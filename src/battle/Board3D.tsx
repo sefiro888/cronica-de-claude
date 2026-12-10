@@ -573,6 +573,35 @@ function useDeferredDecor(): boolean {
   return ready
 }
 
+/**
+ * Mejora 9 · lectura al alejar la cámara. Las etiquetas usan `distanceFactor`,
+ * así que su tamaño efectivo es 8.6 / (2·tan(22°)·distancia): ×0,96 en el
+ * encuadre de partida, pero ×0,66 al alejarse del todo, y el nombre bajaba a
+ * unos 8 px. Este suelo compensa por encima de ×0,8 ajustando `--label-zoom`
+ * en el contenedor. No toca el acercamiento: el móvil acerca a propósito.
+ */
+export const LABEL_SCALE_FLOOR = 0.8
+export const labelZoomFor = (distance: number): number => {
+  const effective = 8.6 / (2 * Math.tan(MathUtils.degToRad(CAMERA_FOV / 2)) * distance)
+  return Math.max(1, LABEL_SCALE_FLOOR / effective)
+}
+
+function LabelZoomFloor() {
+  const camera = useThree((state) => state.camera)
+  const controls = useThree((state) => state.controls) as unknown as { target?: Vector3 } | null
+  const host = useThree((state) => state.gl.domElement)
+  const last = useRef(1)
+  useFrame(() => {
+    const target = controls?.target
+    if (!target) return
+    const zoom = labelZoomFor(camera.position.distanceTo(target))
+    if (Math.abs(zoom - last.current) < 0.02) return
+    last.current = zoom
+    host.closest<HTMLElement>('[data-testid="battle-board"]')?.style.setProperty('--label-zoom', zoom.toFixed(3))
+  })
+  return null
+}
+
 /** Marca de planificación: un rombo violeta que no tapa la losa ni capta clics. */
 function PlanMarker({ surfaceY }: { surfaceY: number }) {
   return (
@@ -2563,6 +2592,7 @@ function Scene(props: Board3DProps) {
         maxDistance={props.photoMode ? 26 : CAMERA_MAX_DISTANCE}
         target={[...CAMERA_TARGET]}
       />
+      <LabelZoomFloor />
     </>
   )
 }
@@ -2640,7 +2670,7 @@ export function Board3D(props: Board3DProps) {
       className={styles.viewport}
       data-testid="battle-board"
       data-contrast={props.highContrast ? '' : undefined}
-      style={{ '--label-scale': props.boardTextScale ?? 1 } as CSSProperties}
+      style={{ '--label-scale': `calc(${props.boardTextScale ?? 1} * var(--label-zoom, 1))` } as CSSProperties}
     >
       {/* Con movimiento reducido el campo es estático; tras un modal opaco
           tampoco se ve. Dibujar sin pausa bloqueaba incluso el foco del
