@@ -42,6 +42,27 @@ const playAiTurn = (start: MatchState): MatchState => {
   return state
 }
 
+describe('la IA se abre paso entre el terreno (mejora 32)', () => {
+  // El movimiento va en línea recta: con una ruina o agua justo delante, la
+  // IA tiene que romperla o cambiar de columna. Con el jugador pasando, debe
+  // llegar al Nexo (a 1 de Vida) en pocos turnos.
+  for (const kind of ['rubble', 'water'] as const) {
+    for (const [index, deck] of STARTER_DECKS.entries()) {
+      it(`${deck.faction}: supera ${kind === 'rubble' ? 'la ruina' : 'el agua'} y remata en tres turnos`, () => {
+        let state: MatchState = { ...position(index, [piece('verdugo', 'sabueso-brasa', 'ai', 2, 5)], { player: 1, ai: 20 }), terrain: [{ kind, position: { x: 2, y: 6 } }] }
+        for (let turn = 0; turn < 3 && !state.winner; turn++) {
+          state = playAiTurn(state)
+          if (state.winner) break
+          const passed = applyAction(state, { type: 'end-turn', playerId: 'player' })
+          expect(passed.ok).toBe(true)
+          state = { ...passed.state, animations: [], players: { ...passed.state.players, player: { ...passed.state.players.player, hand: [] } } }
+        }
+        expect(state.winner, 'no supo superar el terreno').toBe('ai')
+      })
+    }
+  }
+})
+
 describe('la IA en finales mira la respuesta del jugador (mejora 29)', () => {
   // La IA tiene el Nexo a 2 y un solo ataque. Puede matar una unidad grande
   // (congelada, no puede actuar) o el sabueso que le ganaría el turno

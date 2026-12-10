@@ -31,7 +31,7 @@ exports[`banco de regresión de la IA por facción > centauros 1`] = `
     "shadow": 35,
   },
   "rival": "shadow",
-  "turn": 34,
+  "turn": 36,
   "winner": "ai",
 }
 `;
@@ -79,7 +79,7 @@ exports[`banco de regresión de la IA por facción > enanos 1`] = `
     "order": 35,
   },
   "rival": "order",
-  "turn": 46,
+  "turn": 32,
   "winner": "ai",
 }
 `;

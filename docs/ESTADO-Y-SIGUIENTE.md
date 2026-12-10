@@ -2,6 +2,40 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 32 (en parte) y dos arreglos de batalla (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **32: la IA ya no se atasca detrás del terreno.**
+  - Las unidades mueven en línea recta. Con agua o ruina justo delante,
+    `chooseMove` no encontraba ningún paso «útil» y Enanos y Centauros se
+    quedaban quietos para siempre.
+  - Ahora, si ningún paso acerca a la fila del Nexo rival, cuenta como
+    útil un paso lateral cuya casilla de delante esté libre
+    (`freesColumn` en `ai.ts`).
+  - Nuevas posiciones en `ai-puzzles.test.ts`: 26 facciones × (ruina,
+    agua), con el jugador pasando; la IA debe rematar en tres turnos por
+    los dos ejecutores. Total: 208.
+  - Banco de regresión actualizado: solo cambia el turno final de Enanos
+    (46 → 32) y Centauros (34 → 36); mismos ganadores y Nexos.
+  - Sigue 🟡: falta buscar la cobertura a propósito.
+- **Arreglo: `compileAsync` lanzaba un error sin capturar.**
+  - `ScenePrecompile` (mejora 85) e `ImpactDebris` usan ahora
+    `gl.compile` dentro de `try`.
+  - El sondeo de `compileAsync` lee `currentProgram.isReady()`; si el
+    material se libera antes, fallaba con «reading 'isReady'». Se vio en
+    la e2e de Laberinto (`new-faction-routes`).
+- **Arreglo: la placa de habilidad del duelo salía cortada a 1366 × 768.**
+  - Con tres avisos de resultado, la placa «Golpe veloz» quedaba 13 px
+    por debajo del borde de su lista desplazable. La e2e del remate solo
+    pasaba si medía a mitad de animación (fallaba o pasaba según el
+    momento, en cualquier commit).
+  - `--outcome-room` pasa de 42 a 62 px con tres avisos y de 72 a 90 px
+    con cuatro; asentada, la placa acaba 3 px por dentro.
+- Pruebas:
+  - Vitest 1541;
+  - propiedades del motor con `PROP_GAMES=150`;
+  - e2e `duelos-y-poderes`, `battle-ui`, `mobile`, `new-faction-routes`
+    y `game-flow`, 52 verdes.
+
 ## Mejora 91 cerrada y 86 medida (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **91: el escenario ya se carga por partes.** Medido con Playwright

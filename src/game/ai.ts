@@ -1,5 +1,6 @@
 import { BATTLE_TACTICAL_BUDGET, planTacticalAction, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
-import { distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
+import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
+import { isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
 import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
@@ -615,7 +616,14 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
         return hit.ok && hit.state.winner === me;
       }))
       : new Set<Position>();
-    const useful = moves.filter((cell) => lethal.has(cell) || targetsNear(cell) > 0 || guardDistance(cell) < guardDistance(piece.position)
+    // Mejora 32: si ningún paso acerca (agua o ruina justo delante), vale un
+    // paso lateral que deje libre la casilla de delante. Sin esto, Enanos y
+    // Centauros se quedaban parados para siempre detrás del agua.
+    const step = forwardStep(me);
+    const stuck = !moves.some((cell) => distanceToEnemyNexusRow(me, cell.y) < here);
+    const freesColumn = (cell: Position) => stuck && distanceToEnemyNexusRow(me, cell.y) === here
+      && cell.y + step >= 0 && cell.y + step < BOARD_SIZE && !isBlocked(state, { x: cell.x, y: cell.y + step });
+    const useful = moves.filter((cell) => lethal.has(cell) || freesColumn(cell) || targetsNear(cell) > 0 || guardDistance(cell) < guardDistance(piece.position)
       || (distanceToEnemyNexusRow(me, cell.y) < here
         && (inOwnHalf(me, cell.y) || escorted(cell) || state.turn >= SIEGE_PATIENCE_TURN)));
     if (!useful.length) return undefined;

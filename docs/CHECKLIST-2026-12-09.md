@@ -41,7 +41,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 29. 🟢 Búsqueda a dos turnos en finales — hecho: con el Nexo propio a 10 o menos, la IA evita dejar una respuesta letal (26 facciones)
 30. 🔴 IA que aprende del jugador
 31. 🟢 Explicación de la jugada de la IA en la crónica — hecho: «— por qué: …» en ataques, movimientos y hechizos
-32. 🔴 IA que usa huecos, rampas y obstáculos
+32. 🟡 IA que usa huecos, rampas y obstáculos — hecho: ya no se queda parada detrás de agua o ruina (cambia de columna); falta usar cobertura a propósito
 33. 🔴 Dificultad dinámica opcional
 34. 🟢 Banco de regresión de IA por facción — hecho: `ai-regression.test.ts` con instantánea
 35. ⚪ IA en hilo aparte — descartada tras medir: el peor turno completo tarda 10 ms
