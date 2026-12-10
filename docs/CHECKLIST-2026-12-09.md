@@ -38,7 +38,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 26. 🔴 Mejorar la IA de Goblins y Tercios
 27. 🔴 Planificar secuencias y usar mejor las mecánicas nuevas
 28. 🔴 IA que farolea con la mano
-29. 🔴 Búsqueda a dos turnos en finales
+29. 🟢 Búsqueda a dos turnos en finales — hecho: con el Nexo propio a 10 o menos, la IA evita dejar una respuesta letal (26 facciones)
 30. 🔴 IA que aprende del jugador
 31. 🟢 Explicación de la jugada de la IA en la crónica — hecho: «— por qué: …» en ataques, movimientos y hechizos
 32. 🔴 IA que usa huecos, rampas y obstáculos

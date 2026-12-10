@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { runAiTurn } from './ai'
+import { chooseNextAiAction, runAiTurn } from './ai'
 import { CARD_BY_ID } from './cards'
 import { STARTER_DECKS } from './decks'
-import { createMatch } from './engine'
+import { applyAction, createMatch } from './engine'
 import type { BoardPiece, MatchState, PlayerId } from './types'
 
 /**
@@ -28,6 +28,36 @@ const position = (index: number, board: readonly BoardPiece[], nexus: { player: 
     },
   }
 }
+
+/** El turno como lo juega la partida real: decisión a decisión con `chooseNextAiAction`. */
+const playAiTurn = (start: MatchState): MatchState => {
+  let state = start
+  for (let step = 0; step < 40 && state.activePlayer === 'ai' && !state.winner; step++) {
+    const result = applyAction(state, chooseNextAiAction(state, new Set(), 'normal', 'ai'))
+    if (!result.ok) break
+    state = { ...result.state, animations: [] }
+  }
+  return state
+}
+
+describe('la IA en finales mira la respuesta del jugador (mejora 29)', () => {
+  // La IA tiene el Nexo a 2 y un solo ataque. Puede matar una unidad grande
+  // (congelada, no puede actuar) o el sabueso que le ganaría el turno
+  // siguiente. Antes de la mejora 29 las 26 facciones mataban la grande.
+  const bigId = 'tiranosaurio-rex-el-ultimo-rey'
+  for (const [index, deck] of STARTER_DECKS.entries()) {
+    it(`${deck.faction}: elimina la amenaza letal antes que la pieza más valiosa`, () => {
+      const start = position(index, [
+        piece('amenaza', 'sabueso-brasa', 'player', 3, 0, { currentHealth: 1 }),
+        piece('grande', bigId, 'player', 4, 1, { currentHealth: 1, statuses: [{ kind: 'frozen', expiresOnTurn: 9 }] }),
+        piece('defensa', 'sabueso-brasa', 'ai', 4, 0),
+      ], { player: 20, ai: CARD_BY_ID['sabueso-brasa']!.attack ?? 2 })
+      const after = playAiTurn(start)
+      expect(after.board.some((entry) => entry.instanceId === 'amenaza'), 'dejó viva la amenaza letal').toBe(false)
+      expect(after.winner).toBeUndefined()
+    })
+  }
+})
 
 describe('la IA en posiciones difíciles (mejora 37)', () => {
   for (const [index, deck] of STARTER_DECKS.entries()) {

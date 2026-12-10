@@ -22,6 +22,43 @@ const opponent = (seat: PlayerId): PlayerId => seat === 'player' ? 'ai' : 'playe
 const isMove = (action: GameAction): action is Extract<GameAction, { type: 'move' }> => action.type === 'move'
 const isCard = (action: GameAction): action is Extract<GameAction, { type: 'play-card' }> => action.type === 'play-card'
 
+/**
+ * Daño que el rival puede hacer al Nexo propio en su respuesta, tras cerrar
+ * el turno: golpes directos más el mejor avance de una sola pieza. Lo usan
+ * el planificador (`danger`) y la defensa de finales de la IA base
+ * (mejora 29). `undefined` si no se pudo simular.
+ */
+export const replyNexusDamage = (
+  from: MatchState, me: PlayerId,
+  simulate: (state: MatchState, action: GameAction) => MatchState | undefined = (state, action) => {
+    const result = applyAction(state, action)
+    return result.ok ? { ...result.state, animations: [] } : undefined
+  },
+): { readonly total: number; readonly winner?: PlayerId; readonly nexusHealth: number } | undefined => {
+  const next = simulate(from, { type: 'end-turn', playerId: me })
+  if (!next) return undefined
+  if (next.winner) return { total: 0, winner: next.winner, nexusHealth: next.players[me].nexusHealth }
+  let direct = 0
+  let approach = 0
+  const enemy = opponent(me)
+  for (const piece of next.board) {
+    if (piece.owner !== enemy || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue
+    if (getValidAttacks(next, piece.instanceId).canAttackNexus) {
+      direct += previewAttackNexus(next, piece.instanceId)?.damage ?? 0
+      continue
+    }
+    if (distanceToEnemyNexusRow(enemy, piece.position.y) > (CARD_BY_ID[piece.cardId]?.movement ?? 0) + (CARD_BY_ID[piece.cardId]?.range ?? 1)) continue
+    const moves = getValidMoves(next, piece.instanceId)
+    for (const to of moves.slice(0, 5)) {
+      const moved = simulate(next, { type: 'move', playerId: enemy, pieceId: piece.instanceId, to })
+      if (moved && getValidAttacks(moved, piece.instanceId).canAttackNexus) {
+        approach = Math.max(approach, previewAttackNexus(moved, piece.instanceId)?.damage ?? 0)
+      }
+    }
+  }
+  return { total: direct + approach, nexusHealth: next.players[me].nexusHealth }
+}
+
 /** Valora material y posición sin leer cartas ni semillas del rival. */
 export const tacticalValue = (state: MatchState, me: PlayerId): number => {
   if (state.winner) return state.winner === me ? 100_000 : -100_000
@@ -127,29 +164,10 @@ export const planTacticalAction = (
   // desde esa posición. Para aproximaciones se valora el mejor avance de una
   // sola pieza, sin sumar movimientos que podrían disputarse la misma casilla.
   const danger = (from: MatchState): number => {
-    const next = simulate(from, { type: 'end-turn', playerId: me })
-    if (!next) return 0
-    if (next.winner) return next.winner === me ? -100_000 : 100_000
-    let direct = 0
-    let approach = 0
-    const enemy = opponent(me)
-    for (const piece of next.board) {
-      if (piece.owner !== enemy || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue
-      if (getValidAttacks(next, piece.instanceId).canAttackNexus) {
-        direct += previewAttackNexus(next, piece.instanceId)?.damage ?? 0
-        continue
-      }
-      if (distanceToEnemyNexusRow(enemy, piece.position.y) > (CARD_BY_ID[piece.cardId]?.movement ?? 0) + (CARD_BY_ID[piece.cardId]?.range ?? 1)) continue
-      const moves = getValidMoves(next, piece.instanceId)
-      for (const to of moves.slice(0, 5)) {
-        const moved = simulate(next, { type: 'move', playerId: enemy, pieceId: piece.instanceId, to })
-        if (moved && getValidAttacks(moved, piece.instanceId).canAttackNexus) {
-          approach = Math.max(approach, previewAttackNexus(moved, piece.instanceId)?.damage ?? 0)
-        }
-      }
-    }
-    const total = direct + approach
-    return total * 1.2 + (total >= next.players[me].nexusHealth ? 350 : 0)
+    const reply = replyNexusDamage(from, me, simulate)
+    if (!reply) return 0
+    if (reply.winner) return reply.winner === me ? -100_000 : 100_000
+    return reply.total * 1.2 + (reply.total >= reply.nexusHealth ? 350 : 0)
   }
 
   // Una Ofrenda puede valer por la carta siguiente. Solo se exploran

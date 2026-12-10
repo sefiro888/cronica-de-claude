@@ -2,6 +2,39 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 29: búsqueda a dos turnos en finales (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `aiTactics.ts` · `replyNexusDamage(estado, yo, simulate?)`:
+  - simula el cierre de turno y suma el daño directo del rival al Nexo
+    propio más el mejor avance de una sola pieza;
+  - es la lógica que ya usaba `danger` (solo para Duna), sacada a una
+    función compartida; `danger` la usa sin cambiar su resultado.
+- `ai.ts` · `chooseEndgameDefense` (`ENDGAME_NEXUS` = 10):
+  - si la respuesta rival sería letal, prueba cada `attack-piece` y elige
+    el que deja menos daño (entre iguales, el mejor `targetScore`);
+  - no actúa si hay un `attack-nexus` que gana ya, ni en dificultad fácil;
+  - en `chooseBaselineAiAction` va antes de la elección normal de
+    ataques;
+  - en `chooseNextAiAction` el planificador táctico (Marea, Goblins,
+    Tercios y Duna) no sustituye esa defensa.
+- **Hallazgo:** `runAiTurn` (simulaciones y pruebas) tiene su propio
+  ejecutor `actWithPiece` y no pasa por aquí. La partida real
+  (`useAiTurn`) usa `chooseNextAiAction`, así que la prueba nueva juega
+  decisión a decisión como la partida real (`playAiTurn`). Por eso el
+  banco `ai-regression` no cambia.
+- **Posición de prueba** (`ai-puzzles.test.ts`, 26 pruebas más; 156 en
+  total):
+  - la IA tiene el Nexo a 2 y un solo ataque, entre un sabueso a 1 de
+    Vida que la mataría y un tiranosaurio congelado;
+  - antes, las 26 facciones mataban al tiranosaurio; ahora las 26 matan
+    al sabueso.
+- Pruebas:
+  - Vitest 1487;
+  - `PROP_GAMES=150` en verde;
+  - e2e `ia-fluidez` y `new-faction-routes`, 8 verdes.
+- Una línea nueva en las novedades.
+- No es un cambio de equilibrio: corrige un fallo de juego en finales.
+
 ## Mejora 137: desconexiones durante una resolución (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **Revisado:**

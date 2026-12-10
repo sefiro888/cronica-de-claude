@@ -1,4 +1,4 @@
-import { BATTLE_TACTICAL_BUDGET, planTacticalAction, tacticalValue, type TacticalBudget } from './aiTactics';
+import { BATTLE_TACTICAL_BUDGET, planTacticalAction, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
 import { distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
 import { CARD_BY_ID } from './cards';
 import { canPayOffering, offeringCost, offeringOf } from './duna';
@@ -469,6 +469,43 @@ interface AttackPlan {
  * tablero de una vez, en lugar de recorrer sus fichas en orden fijo y lanzar
  * la primera que tenga algo a tiro.
  */
+/** Nexo propio a partir del cual la IA mira la respuesta del rival (mejora 29). */
+const ENDGAME_NEXUS = 10;
+
+/**
+ * Mejora 29 · búsqueda a dos turnos en finales: con el Nexo propio bajo, si
+ * la respuesta del rival tras cerrar el turno sería letal, se busca el
+ * ataque que la evita (el que deja menos daño posible, y entre iguales el
+ * mejor blanco). No actúa si hay un remate propio disponible.
+ */
+const chooseEndgameDefense = (state: MatchState, me: PlayerId): GameAction | undefined => {
+  if (state.players[me].nexusHealth > ENDGAME_NEXUS) return undefined;
+  const pieces = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit');
+  const attacks: GameAction[] = [];
+  for (const piece of pieces) {
+    const valid = getValidAttacks(state, piece.instanceId);
+    if (valid.canAttackNexus) {
+      const hit = applyAction(state, { type: 'attack-nexus', playerId: me, attackerId: piece.instanceId });
+      if (hit.ok && hit.state.winner === me) return undefined;
+    }
+    for (const defenderId of valid.pieceIds) attacks.push({ type: 'attack-piece', playerId: me, attackerId: piece.instanceId, defenderId });
+  }
+  if (!attacks.length) return undefined;
+  const now = replyNexusDamage(state, me);
+  if (!now || now.winner || now.total < now.nexusHealth) return undefined;
+  let best: { action: GameAction; total: number; target: number } | undefined;
+  for (const action of attacks) {
+    const result = applyAction(state, action);
+    if (!result.ok) continue;
+    const reply = replyNexusDamage({ ...result.state, animations: [] }, me);
+    if (!reply || (reply.winner && reply.winner !== me)) continue;
+    const total = reply.winner === me ? -1 : reply.total;
+    const target = action.type === 'attack-piece' ? targetScore(state, action.defenderId) : 0;
+    if (!best || total < best.total || (total === best.total && target > best.target)) best = { action, total, target };
+  }
+  return best && best.total < now.total ? best.action : undefined;
+};
+
 const chooseBestAttack = (state: MatchState, me: PlayerId): GameAction | undefined => {
   const enemy = state.players[rivalOf(me)];
   const plans: AttackPlan[] = [];
@@ -829,6 +866,12 @@ export const chooseBaselineAiAction = (
   const cardAction = chooseCardAction(state, skippedCardIds, me, expired);
   if (cardAction) return cardAction;
 
+  // Mejora 29: en finales, antes que el mejor blanco va el que evita perder.
+  if (difficulty !== 'easy') {
+    const defense = chooseEndgameDefense(state, me);
+    if (defense) return defense;
+  }
+
   // En difícil el combate se decide mirando el tablero entero de una vez y
   // eligiendo el mejor intercambio, no ficha por ficha en orden fijo.
   if (difficulty === 'hard') {
@@ -928,6 +971,12 @@ export const chooseNextAiAction = (
   if (faction === 'goblins' && state.pendingSpark) return chooseSparkAction(state, me, true) ?? fallback;
   if (state.pendingSpark || (faction !== 'tercios' && faction !== 'marea' && faction !== 'duna' && faction !== 'goblins')) return fallback;
   if (fallback.type === 'play-resource' || fallback.type === 'commander-power') return fallback;
+  // Mejora 29: si la base ha elegido el ataque que evita una respuesta
+  // letal, el planificador (que solo mira el turno propio) no lo cambia.
+  if (fallback.type === 'attack-piece' && state.players[me].nexusHealth <= ENDGAME_NEXUS) {
+    const defense = chooseEndgameDefense(state, me);
+    if (defense && JSON.stringify(defense) === JSON.stringify(fallback)) return fallback;
+  }
   const card = fallback.type === 'play-card' ? CARD_BY_ID[state.players[me].hand.find((item) => item.instanceId === fallback.cardInstanceId)?.cardId ?? ''] : undefined;
   if (card?.effects.some((effect) => effect.kind === 'spark')) return fallback;
   if (faction === 'duna' && (!card || (offeringOf(card) === undefined && !card.effects.some((effect) => effect.kind === 'judgement')))) return fallback;

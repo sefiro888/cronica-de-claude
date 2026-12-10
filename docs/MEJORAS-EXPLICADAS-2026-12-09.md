@@ -55,7 +55,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 26. 🔴 **IA de Goblins y Tercios.** Estas dos facciones tienen mecánicas especiales (azar y explosiones, formación) que la IA usa peor que un humano.
 27. 🔴 **Planificar secuencias.** Que la IA piense jugadas en varios pasos dentro del mismo turno (mover, luego hechizo, luego atacar) en vez de elegir cada acción por separado.
 28. 🔴 **IA que farolea.** Que la IA a veces guarde cartas o finja tener respuesta para despistar.
-29. 🔴 **Búsqueda a dos turnos en finales.** En los finales ajustados, que la IA calcule también la respuesta del jugador antes de decidir.
+29. 🟢 **Búsqueda a dos turnos en finales.** Hecho (10 dic.): cuando a la IA le quedan 10 de Vida o menos, antes de atacar calcula qué podrías hacerle tú en tu turno. Si podrías ganar, elige el ataque que te lo impide aunque haya un blanco más jugoso. Si ella puede ganar ya, remata. En una posición de prueba las 26 facciones fallaban antes y ahora aciertan. En los finales ajustados, que la IA calcule también la respuesta del jugador antes de decidir.
 30. 🔴 **IA que aprende del jugador.** Que se adapte a tu forma de jugar partida a partida (por ejemplo, si siempre atacas el Nexo, que defienda más).
 31. 🟢 **Explicar la jugada de la IA.** Hecho: en la crónica, las jugadas de la IA añaden «— por qué: …» (podía destruirla y seguir en pie, tenía paso libre a tu Nexo, acercarse a tu Nexo, era tu unidad con más Ataque…). Que la crónica diga por qué la IA hizo algo («Ataca a tu arquera porque es la que más daño le hace»).
 32. 🔴 **IA que usa el terreno.** Que la IA aproveche huecos, rampas y obstáculos del escenario.

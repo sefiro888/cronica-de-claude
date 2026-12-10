@@ -24,6 +24,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Cinco logros ocultos por descubrir.',
       'Un comentarista anota en la crónica los golpes grandes, las bajas dobles y cuando un Nexo empieza a temblar.',
       'La IA de Enanos y Centauros ya no deja pasar un remate al alcance.',
+      'En los finales, la IA mira tu respuesta y elimina antes la unidad que la mataría.',
       'Al terminar, una pregunta rápida: ¿te ha gustado la partida? (se guarda solo en tu navegador).',
       'En Mazos: jugadas memorables y el diario de tu comandante. En Jugar: tu rango con cada facción.',
     ],
