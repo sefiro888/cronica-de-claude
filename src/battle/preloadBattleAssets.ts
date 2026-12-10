@@ -5,6 +5,7 @@ import { withBase } from '../utils/assets'
 import { resolveScenario } from './scenarioForFaction'
 import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { isFactionStage } from './scenarios/factionStages'
+import { obstacleScanPath, scanKindFor, TERRAIN_STYLE } from './terrain/obstacleScans'
 
 const stageImports: Partial<Record<Exclude<ScenarioId, 'auto'>, () => Promise<unknown>>> = {
   'aether-citadel': () => import('./scenarios/AetherCitadel'),
@@ -41,9 +42,15 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
     const environment = SCENARIO_ENVIRONMENTS[stage]
     // Los dos mapas del escenario se leen con useTexture. Precargarlos en su
     // misma caché evita que Three.js vuelva a decodificarlos al abrir batalla.
-    if (environment) void import('@react-three/drei').then(({ useTexture }) => {
-      useTexture.preload(withBase(environment.panorama))
-      useTexture.preload(withBase(environment.floor))
+    // Mejora 91: el modelo escaneado de los obstáculos también se anticipa;
+    // sin él, las casillas con ruina esperaban a descargarlo al entrar.
+    const scan = scanKindFor(stage, TERRAIN_STYLE[stage] ?? 'stone', stage === 'valle-colosos')
+    void import('@react-three/drei').then(({ useGLTF, useTexture }) => {
+      if (environment) {
+        useTexture.preload(withBase(environment.panorama))
+        useTexture.preload(withBase(environment.floor))
+      }
+      if (scan) useGLTF.preload(withBase(obstacleScanPath(scan)))
     }).catch(() => {
       // Suspense repetirá la carga si se abandona la pantalla demasiado pronto.
     })

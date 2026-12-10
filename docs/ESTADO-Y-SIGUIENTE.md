@@ -2,6 +2,31 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 91 (en parte): la precarga incluye los modelos de obstáculos (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/battle/terrain/obstacleScans.ts` reúne lo que antes estaba
+  repartido:
+  - `TERRAIN_STYLE` (antes en `Board3D`);
+  - `SCANNED_STYLES` y `SCENARIO_SCANS` (antes en `TerrainMarks`);
+  - `scanKindFor`, `obstacleScanPath` y `ALL_SCAN_KINDS`.
+  - `TerrainMarks` y `Board3D` lo importan, sin cambiar su
+    comportamiento.
+- `preloadBattleAssets` (desde Jugar, en un momento libre) hace ahora
+  también `useGLTF.preload` del modelo de obstáculos del escenario
+  elegido. Antes, las casillas con ruina quedaban en `Suspense` hasta
+  descargarlo al entrar.
+- `obstacleAssets.test.ts` usa el módulo en vez de leer el fuente con
+  expresiones regulares, y comprueba que cada escenario resuelve un
+  modelo publicado.
+- La e2e de `scenario-preload` exige además `corsair-scan.glb` antes de
+  entrar.
+- Pruebas:
+  - Vitest de batalla 192, más la batería completa;
+  - e2e `scenario-preload`, `scenery-renewal` y `new-faction-routes`, 10
+    verdes.
+- **Sigue 🟡:** falta la carga del escenario por partes (primero el
+  tablero y luego la decoración lejana).
+
 ## Mejora 95: coste de hechizo, poder y destrucción del Nexo por separado (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `e2e/medir-efectos.spec.ts` es una medición dirigida: se salta salvo

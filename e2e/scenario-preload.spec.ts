@@ -8,7 +8,9 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     await page.goto('/play')
     await page.getByLabel('Escenario', { exact: true }).selectOption('puerto-corsarios')
     await expect.poll(() => [...loaded].some(path => path.includes('puerto-corsarios-vista-v2.webp'))
-      && [...loaded].some(path => path.includes('suelo-corsarios-v1.webp')), { timeout: 20000 }).toBe(true)
+      && [...loaded].some(path => path.includes('suelo-corsarios-v1.webp'))
+      // Mejora 91: también el modelo escaneado de sus obstáculos.
+      && [...loaded].some(path => path.includes('corsair-scan.glb')), { timeout: 20000 }).toBe(true)
     await page.getByRole('button', { name: /Entrar al tablero/i }).click()
     await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 30000 })
   })

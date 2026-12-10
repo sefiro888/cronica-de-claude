@@ -5,6 +5,7 @@ import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTextur
 import { Html, OrbitControls, PerformanceMonitor, useCursor, useTexture } from '@react-three/drei'
 import { BudgetSparkles } from './BudgetSparkles'
 import { ScenePrecompile } from './ScenePrecompile'
+import { TERRAIN_STYLE } from './terrain/obstacleScans'
 import { PARTICLE_BUDGET_LOW, ParticleBudgetContext } from './particleBudget'
 import { summarizePerf, usePerfLog } from '../store/perfLog'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
@@ -383,36 +384,6 @@ const CursorMarker = memo(function CursorMarker({ position, elevation = 0, reduc
     </group>
   )
 })
-
-/** Piedra de cada escenario para la losa de la casilla. */
-const TERRAIN_STYLE: Readonly<Record<Exclude<ScenarioId, 'auto'>, BoardTileStyle>> = {
-  'aether-citadel': 'stone',
-  caldera: 'basalt',
-  sanctuary: 'moss',
-  duna: 'sand',
-  fimbul: 'ice',
-  grove: 'forest',
-  shore: 'tide',
-  'puerto-corsarios': 'tide',
-  'puerta-profunda': 'stone',
-  'caverna-micelio': 'moss',
-  'llanura-centauros': 'forest',
-  'laberinto-minotauros': 'stone',
-  'bastion-orcos': 'basalt',
-  foundry: 'forge',
-  'jade-court': 'glaze',
-  'wheel-ghat': 'sandstone',
-  'solar-court': 'stone',
-  'bestiary-ravine': 'forest',
-  'valle-colosos': 'forest',
-  'bastion-alba': 'stone',
-  'acropolis-olimpo': 'stone',
-  'baluarte-tercios': 'sand',
-  'umbral-vacio': 'moss',
-  'cripta-plaga': 'moss',
-  'desguace-goblin': 'forge',
-  'lago-kalevala': 'forest',
-}
 
 /**
  * Qué dibujo de losa le toca a cada casilla. Los dos factores son primos

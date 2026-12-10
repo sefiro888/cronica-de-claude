@@ -16,6 +16,7 @@ import {
   type BoardTileStyle,
 } from '../textures'
 import { TILE_SIZE } from '../grid/gridCoordinates'
+import { obstacleScanPath, scanKindFor } from './obstacleScans'
 import type { Position } from '../../game/types'
 
 /**
@@ -1082,22 +1083,10 @@ function ColossusFossilBarrier({ position }: { position: Position }) {
   </group>
 }
 
-const scannedStyles = new Set<BoardTileStyle>(['stone', 'basalt', 'moss', 'sand', 'sandstone', 'tide', 'forest', 'ice', 'glaze', 'forge'])
-const scenarioScans: Partial<Record<ScenarioId, string>> = {
-  'puerto-corsarios': 'corsair',
-  'puerta-profunda': 'dwarf',
-  'bastion-orcos': 'orc',
-  'desguace-goblin': 'goblin',
-  'caverna-micelio': 'mycelium',
-  'llanura-centauros': 'centaur',
-  'laberinto-minotauros': 'minotaur',
-  'valle-colosos': 'colossos-fossil',
-}
-
 /** Photo-scanned 3D pieces. Clone the hierarchy because the existing break
  * animation moves each mesh independently; materials and geometry stay shared. */
 function ScannedObstacle({ kind, position }: { kind: string; position: Position }) {
-  const { scene } = useGLTF(withBase(`/assets/obstacles/${kind}-scan.glb`))
+  const { scene } = useGLTF(withBase(obstacleScanPath(kind)))
   const model = useMemo(() => {
     const copy = scene.clone(true)
     copy.traverse((child) => {
@@ -1136,7 +1125,7 @@ export const TerrainMarks = memo(function TerrainMarks({
 }) {
   const look = TERRAIN_LOOK[terrainStyle]
   if (rubble) {
-    const scanned = scenario && scenarioScans[scenario] || (colossos ? 'colossos' : scannedStyles.has(terrainStyle) ? terrainStyle : null)
+    const scanned = scanKindFor(scenario, terrainStyle, colossos)
     if (scanned) return <group name="ruina-bloqueante" position={[0, 0.02, 0]} scale={[1.14, 1.2, 1.14]}>
       <Suspense fallback={colossos ? <ColossusFossilBarrier position={position} /> : <RuinCrest style={terrainStyle} position={position} accent={accent} />}>
         <ScannedObstacle kind={scanned} position={position} />
