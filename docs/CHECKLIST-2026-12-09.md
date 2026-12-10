@@ -87,7 +87,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 69. 🟢 Consejo la primera vez que aparece una mecánica — hecho para las siete palabras clave
 70. 🔴 Recomendador de primera facción
 71. 🔴 Partida comentada por la IA
-72. 🔴 Resumen del rival antes de jugar
+72. 🟢 Resumen del rival antes de jugar — hecho en «Jugar»
 73. 🟢 Resaltar todas las jugadas legales — hecho: tecla V
 74. 🔴 Glosario con animación
 75. 🟢 Consejo concreto al perder — hecho

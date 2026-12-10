@@ -2,6 +2,20 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 72: resumen del rival antes de jugar (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/pages/rivalSummary.ts` calcula, para el mazo rival elegido:
+  - sus tres unidades más fuertes (Ataque + Vida);
+  - sus tres palabras clave más repetidas.
+- `PlayPage` lo muestra bajo el selector de rival, junto al comandante y
+  su poder. Con «Al azar» no sale nada.
+- Verificado en la vista previa con Oriel (Dragón de Escarcha 5/7…,
+  Guardia ×4).
+- Pruebas:
+  - `rivalSummary.test.ts`: 1 prueba.
+  - Vitest: 1243.
+  - e2e que pasan por `/play`: 9 verdes.
+
 ## Mejora 75: consejo concreto al perder (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/pages/battle/defeatAdvice.ts` elige una sola causa, por este

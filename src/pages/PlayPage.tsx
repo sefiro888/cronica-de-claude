@@ -1,3 +1,4 @@
+import { rivalSummary } from './rivalSummary'
 import { SCENARIO_OPTIONS as SCENARIOS } from '../battle/scenarioCatalog'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -96,6 +97,7 @@ export function PlayPage() {
     const timer = window.setTimeout(() => preloadBattleAssets(deck, preferences.scenario, commanderId, rival), 450)
     return () => window.clearTimeout(timer)
   }, [deck, preferences.scenario, commanderId, rival])
+  const summary = useMemo(() => rival && rivalSummary(rival), [rival])
   const rivalHint = rival
     ? DECK_DESCRIPTIONS[rival.faction] ?? ''
     // El número sale del catálogo: decía «las otras cinco» a mano y se quedó
@@ -155,6 +157,13 @@ export function PlayPage() {
             ))}
           </select>
           <small>{rivalHint}</small>
+          {rival && summary && (
+            <div className={styles.rivalSummary} data-testid="rival-summary">
+              <span><b>Comandante:</b> {COMMANDER_BY_ID[rival.commanderId]?.name} · {COMMANDER_BY_ID[rival.commanderId]?.power.name}</span>
+              <span><b>A vigilar:</b> {summary.threats.join(', ')}</span>
+              {summary.keywords.length > 0 && <span><b>Palabras clave:</b> {summary.keywords.map((entry) => `${entry.label} ×${entry.count}`).join(' · ')}</span>}
+            </div>
+          )}
         </div>
         <div className={styles.setupField}>
           <label htmlFor="difficulty">Dificultad</label>
