@@ -300,6 +300,12 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       return { median: samples[5], max: samples.at(-1), samples, hardMedian: hard[2], hardMax: hard.at(-1) }
     })
     console.log('IA_MESA_LLENA', JSON.stringify({ width, ...aiTiming }))
+    const programIds = () => page.evaluate(async (url) => {
+      const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+      return (_roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs ?? []).map(program => program.id)
+    }, url)
+    const programsBeforeSpell = await programIds()
+    if (process.env.DIAG_SPELL_CPU) await profiler.send('Profiler.start')
     const spell = await page.evaluate(async () => {
       const path = '/src/store/match.ts'
       const { useMatchStore } = await import(/* @vite-ignore */ path)
@@ -320,6 +326,41 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     })
     expect(spell.ok).toBe(true)
     console.log('HECHIZO', JSON.stringify({ width, ...spell }))
+    if (process.env.DIAG_SPELL_CPU) {
+      // Mayor tramo seguido sin volver al bucle: muestra qué funciones llenan
+      // el fotograma más largo del hechizo, no solo el total.
+      const { profile: spellProfile } = await profiler.send('Profiler.stop')
+      const nodes = new Map(spellProfile.nodes.map(node => [node.id, node]))
+      const parents = new Map<number, number>()
+      for (const node of spellProfile.nodes) for (const child of node.children ?? []) parents.set(child, node.id)
+      const deltas = spellProfile.timeDeltas ?? []
+      let worst = { start: 0, end: 0, ms: 0 }
+      let run = { start: 0, ms: 0 }
+      ;(spellProfile.samples ?? []).forEach((id, index) => {
+        const idle = nodes.get(id)?.callFrame.functionName === '(idle)'
+        if (idle) { run = { start: index + 1, ms: 0 }; return }
+        run.ms += (deltas[index] ?? 0) / 1000
+        if (run.ms > worst.ms) worst = { start: run.start, end: index, ms: run.ms }
+      })
+      const inclusive = new Map<string, number>()
+      for (let index = worst.start; index <= worst.end; index++) {
+        const seen = new Set<string>()
+        let id: number | undefined = spellProfile.samples![index]
+        while (id !== undefined) {
+          const frame = nodes.get(id)!.callFrame
+          const key = `${frame.functionName || '(anon)'} ${frame.url.split('/').slice(-1)[0]?.split('?')[0]}:${frame.lineNumber}`
+          if (!seen.has(key)) { seen.add(key); inclusive.set(key, (inclusive.get(key) ?? 0) + 1) }
+          id = parents.get(id)
+        }
+      }
+      console.log('CPU_HECHIZO_PEOR', JSON.stringify({ ms: Math.round(worst.ms), top: [...inclusive].sort((a, b) => b[1] - a[1]).slice(0, 40) }))
+    }
+    if (process.env.DIAG_PROGRAMS) console.log('PROGRAMAS_HECHIZO', JSON.stringify(await page.evaluate(async ({ url, before }) => {
+      const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+      return (_roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().gl.info.programs ?? [])
+        .filter(program => !before.includes(program.id))
+        .map(program => ({ id: program.id, name: program.name, key: program.cacheKey.slice(0, 160) }))
+    }, { url, before: programsBeforeSpell })))
     const lifecycle = await page.evaluate(async (url) => {
       const { _roots } = await import(url) as { _roots: Map<HTMLCanvasElement, { store: { getState: () => RootState } }> }
       const scene = _roots.get(document.querySelector<HTMLCanvasElement>('canvas')!)!.store.getState().scene

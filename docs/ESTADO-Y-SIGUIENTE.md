@@ -36,6 +36,20 @@ equilibrio, ideas F1–F100, Prioridad 4, descargas ni archivos sin permiso.
     fotogramas de más de 50 ms siguen (p95 ~64 ms a 1920 en la AMD
     integrada, 22–30 por combate): con la CPU ociosa casi todo el tiempo, el
     límite es la GPU, no la compilación. Queda para mirar más adelante.
+- **Fichas que se volvían a dibujar sin cambiar.** Contando renders de
+  `BoardCard` durante un hechizo con la mesa llena (32 fichas): **522**, y en
+  todos cambiaba solo `onPiece`. Sus dependencias (partida, selección,
+  ataques…) cambiaban en cada render de `BattlePage` y anulaban el `memo`.
+  - Nuevo `src/utils/useStableCallback.ts`: identidad fija que llama a la
+    versión más reciente (ref actualizada en `useLayoutEffect`).
+  - `onPiece`, `onCell` (64 `BoardCell` memorizadas) y `onNexus` lo usan.
+  - Resultado: **2 renders** de `BoardCard` en el mismo hechizo.
+  - `fluidez.spec.ts` gana dos diagnósticos: `DIAG_PROGRAMS` también lista
+    los programas compilados durante el hechizo (ninguno) y `DIAG_SPELL_CPU`
+    perfila el tramo más largo sin descanso del hechizo.
+  - Vitest completo (1605), tsc, eslint y 26 e2e de tablero (battle-ui,
+    drag-and-drop, game-flow, obstacles, marea-targeting, commander-power,
+    camara-atajos) en verde.
 
 ## Prioridad 2: IA que planifica secuencias (10 de diciembre de 2026, Claude) — VIGENTE
 

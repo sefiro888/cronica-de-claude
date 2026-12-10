@@ -112,6 +112,7 @@ import { DevourChoices } from './battle/DevourChoices'
 import { GateControls } from './battle/GateControls'
 import styles from './BattlePage.module.css'
 import { loadSeenFieldTips, loadSeenTips, markFieldTipSeen, markTipSeen, nextFieldTip, nextMechanicTip } from '../battle/mechanicTips'
+import { useStableCallback } from '../utils/useStableCallback'
 
 const TIP_PREFIX = 'Nueva mecánica · '
 const EMPTY_MARKS: ReadonlySet<string> = new Set()
@@ -907,7 +908,7 @@ export function BattlePage() {
     if (doAction({ type: 'commander-power', playerId: ME, target })) finishSelection()
   }
 
-  const onCell = useCallback((position: Position) => {
+  const onCell = useStableCallback((position: Position) => {
     if (photoMode) return
     // Pulsar la losa de un objetivo es pulsar el objetivo (ver hoveredOccupantId).
     const occupant = match?.board.find((piece) => piece.position.x === position.x && piece.position.y === position.y)
@@ -937,9 +938,9 @@ export function BattlePage() {
     if (selectedPiece && selectedPiece.owner === ME && match?.activePlayer === ME) {
       useMatchStore.setState({ message: moves.length > 0 ? 'No puede ir ahí: elige una de las casillas resaltadas.' : 'Esta unidad ya no puede moverse este turno.' })
     }
-  }, [photoMode, selectedInstance, selectedCard, selectedPiece, moves, attacks, breakableObstacles, doAction, finishSelection, ME, offering, match])
+  })
 
-  const onPiece = useCallback((pieceId: string) => {
+  const onPiece = useStableCallback((pieceId: string) => {
     if (photoMode || !match) return
     const piece = match.board.find((candidate) => candidate.instanceId === pieceId)
     if (!piece) return
@@ -962,14 +963,14 @@ export function BattlePage() {
     // turno, para poder planear mientras observas la jugada del rival.
     const state = useMatchStore.getState()
     state.viewPiece(state.viewedPieceId === pieceId ? undefined : pieceId)
-  }, [photoMode, match, selectedInstance, selectedCard, selectedPiece, attacks, doAction, finishSelection, ME, store.selectedPieceId, offering])
+  })
 
-  const onNexus = useCallback((playerId: PlayerId) => {
+  const onNexus = useStableCallback((playerId: PlayerId) => {
     if (photoMode) return
     if (playerId === RIVAL && selectedPiece && attacks.canAttackNexus) {
       if (doAction({ type: 'attack-nexus', playerId: ME, attackerId: selectedPiece.instanceId })) finishSelection()
     }
-  }, [photoMode, selectedPiece, attacks, doAction, finishSelection, ME, RIVAL])
+  })
 
   // ── Cursor de teclado sobre el tablero ────────────────────────────────────
   // Se apaga solo mientras haya un modal por encima (mulligan, escrutinio,
