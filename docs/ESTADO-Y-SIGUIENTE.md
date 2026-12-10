@@ -2,6 +2,26 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 93: perfilado automático en CI (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/game/perf-profile.test.ts` solo corre con `PERF_PROFILE=1`, así
+  que `npm run test` lo salta. Mide:
+  - decisiones de `chooseNextAiAction` en las 26 facciones (200 pasos
+    por partida, los dos lados): mediana, p95 y peor caso, con una tabla
+    por facción plegable;
+  - el ritmo del motor (`applyAction` por segundo);
+  - el tamaño de `dist/assets` (JS y CSS, y los cinco JS más grandes).
+  - Lo escribe en `GITHUB_STEP_SUMMARY`.
+  - Solo falla si una decisión pasa de 1,5 s.
+- `.github/workflows/comprobar.yml`: paso «Perfilado automático» después
+  de build y lint.
+- **Medida local:**
+  - 4875 decisiones, mediana 0,0 ms, p95 0,9 ms, peor 5,5 ms;
+  - motor a unas 29 000 acciones por segundo;
+  - JS 3056 KB en 73 archivos (el mayor, drei, con 858 KB) y CSS 370 KB.
+- Probar en local:
+  `GITHUB_STEP_SUMMARY=resumen.md PERF_PROFILE=1 npx vitest run src/game/perf-profile.test.ts`
+
 ## Audio: sintonías de victoria y derrota (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/services/audio.ts` · `voicesForCue('victory' | 'defeat')`, solo

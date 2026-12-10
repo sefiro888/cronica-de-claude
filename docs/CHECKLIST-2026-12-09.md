@@ -112,7 +112,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 90. 🟢 Presupuesto global de partículas — hecho: con FPS bajos, las 16 fuentes de chispas se reducen a la mitad
 91. 🔴 Carga progresiva del escenario y entrada más rápida
 92. 🔴 Compresión KTX2
-93. 🔴 Perfilado automático en CI
+93. 🟢 Perfilado automático en CI — hecho: IA, motor y tamaño de lo compilado en el resumen de cada ejecución de «Comprobar»
 94. 🟢 Memoria y liberación tras varias partidas — medido: sin fugas (contextos WebGL cerrados, memoria JS estable)
 95. 🔴 Medir hechizos, poderes y destrucción del Nexo por separado
 96. 🔴 Contrastar con una partida humana larga

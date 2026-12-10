@@ -26,3 +26,9 @@ jobs:
       - run: npm run test
       - run: npm run build
       - run: npm run lint
+      # Mejora 93: perfilado de IA, motor y tamaño de lo compilado, que queda
+      # en el resumen de la ejecución. Solo falla ante algo desmesurado.
+      - name: Perfilado automático
+        run: npx vitest run src/game/perf-profile.test.ts
+        env:
+          PERF_PROFILE: '1'
