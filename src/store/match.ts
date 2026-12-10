@@ -159,6 +159,15 @@ interface MatchStore {
   /** Vuelve a reproducir la última jugada. Solo presentación: el estado no cambia. */
   replayLastPlay: () => void
   /**
+   * Mejora 235: eventos de la jugada de `bestPlay`, para repetirla sola al
+   * terminar la partida. No se guarda en disco.
+   */
+  bestPlayEvents?: readonly AnimationEvent[]
+  /** Repite la mejor jugada a cámara lenta. Solo presentación. */
+  replayBestPlay: () => void
+  /** Pone en cola una copia a cámara lenta de esos eventos, si no hay nada reproduciéndose. */
+  replayEvents: (play: readonly AnimationEvent[] | undefined) => void
+  /**
    * Arranca una escaramuza contra la IA. `opponentDeckId` fija el rival; sin
    * él lo elige la semilla, como siempre. `setup` permite entrar con la Vida
    * ya mermada, que es como encadena combates la Torre del Nexo.
@@ -291,6 +300,7 @@ const initialState = {
   currentEvent: undefined as AnimationEvent | undefined,
   castImpacts: {} as Readonly<Record<string, CastImpact>>,
   lastPlay: undefined as readonly AnimationEvent[] | undefined,
+  bestPlayEvents: undefined as readonly AnimationEvent[] | undefined,
 }
 
 /** Sufijo de los eventos repetidos: la presentación los reconoce por él. */
@@ -518,7 +528,11 @@ export const useMatchStore = create<MatchStore>()(
       turnBoards: recordTurnBoard(current.turnBoards, cleaned, match.turn),
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],
-      bestPlay: updateBestPlay(current.bestPlay, match, cleaned, action, events),
+      ...((best) => ({
+        bestPlay: best,
+        // Si esta jugada pasa a ser la mejor, se guardan sus eventos.
+        bestPlayEvents: best !== current.bestPlay ? replayable(events) ?? current.bestPlayEvents : current.bestPlayEvents,
+      }))(updateBestPlay(current.bestPlay, match, cleaned, action, events)),
       pendingAnimations: [...current.pendingAnimations, ...events],
       castImpacts: withCastImpact(current.castImpacts, match, cleaned, events),
       lastPlay: replayable(events) ?? current.lastPlay,
@@ -545,8 +559,9 @@ export const useMatchStore = create<MatchStore>()(
       elapsedSeconds: cleaned.winner ? Math.max(1, Math.round((Date.now() - current.startedAtMs) / 1000)) : current.elapsedSeconds,
     }))
   },
-  replayLastPlay: () => {
-    const play = get().lastPlay
+  replayLastPlay: () => get().replayEvents(get().lastPlay),
+  replayBestPlay: () => get().replayEvents(get().bestPlayEvents),
+  replayEvents: (play) => {
     if (!play || get().pendingAnimations.length > 0 || get().currentEvent) return
     replayCount += 1
     const suffix = `${REPLAY_MARK}${replayCount}`

@@ -239,11 +239,22 @@ export function BattlePage() {
   // de que lo tape el diálogo. Con movimiento reducido el respiro es mínimo.
   const finishKey = match?.winner && !queueBusy ? `${match.winner}-${match.turn}` : null
   const [resultFor, setResultFor] = useState<string | null>(null)
+  // Mejora 235: antes del resumen, tu mejor jugada de la partida se repite
+  // sola a cámara lenta, una vez. Mientras se reproduce la cola está ocupada
+  // y `finishKey` vale null; al acabar vuelve y entonces sí sale el resumen.
+  const [bestReplayedFor, setBestReplayedFor] = useState<string | null>(null)
+  const wantsBestReplay = Boolean(finishKey && !preferences.reducedMotion && bestReplayedFor !== finishKey
+    && store.bestPlay?.by === ME && store.bestPlayEvents?.length)
   useEffect(() => {
     if (!finishKey) return undefined
-    const timer = window.setTimeout(() => setResultFor(finishKey), preferences.reducedMotion ? 400 : 2000)
+    const timer = window.setTimeout(() => {
+      if (wantsBestReplay) {
+        setBestReplayedFor(finishKey)
+        useMatchStore.getState().replayBestPlay()
+      } else setResultFor(finishKey)
+    }, preferences.reducedMotion ? 400 : wantsBestReplay ? 1400 : 2000)
     return () => window.clearTimeout(timer)
-  }, [finishKey, preferences.reducedMotion])
+  }, [finishKey, preferences.reducedMotion, wantsBestReplay])
 
   // ── Arrastrar una carta de la mano hasta su casilla ───────────────────────
   // La casilla bajo el cursor se guarda además en un ref porque la consultan

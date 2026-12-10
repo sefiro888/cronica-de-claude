@@ -41,6 +41,21 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
     subieron a 0,3.
   - Prueba: `StatusSigils.test.ts`. e2e `battle-ui`, `duelos-y-poderes` y
     `mobile`, 43 verdes. 🟢
+- **235 · la mejor jugada se repite sola.**
+  - `store/match.ts`:
+    - `bestPlayEvents` guarda `replayable(events)` cuando
+      `updateBestPlay` cambia la mejor jugada (no se guarda en disco);
+    - `replayEvents(play)` reúne la repetición a cámara lenta de antes;
+    - `replayLastPlay` y el nuevo `replayBestPlay` la usan.
+  - `BattlePage`: si la mejor jugada es tuya, hay eventos y no hay
+    movimiento reducido, el temporizador del resumen lanza
+    `replayBestPlay` a los 1,4 s, una vez (`bestReplayedFor`). Al vaciarse
+    la cola vuelve `finishKey` y el resumen sale a los 2 s, como antes.
+  - Pruebas: caso nuevo en `match.test.ts` y e2e nueva
+    `best-play-replay.spec.ts`. Verdes `nexus-collapse`,
+    `records-and-decks` y `lecciones`.
+  - `game-flow` volvió a fallar solo en paralelo, en la página de mazos;
+    por separado pasa dos veces. 🟢
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 

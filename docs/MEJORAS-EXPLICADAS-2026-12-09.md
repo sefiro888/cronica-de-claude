@@ -317,7 +317,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 234. 🟢 **V84 · Crónica con miniaturas.**
 
 ### Final de partida
-235. 🟡 **V85 · Tu mejor jugada.** Sale en el resumen y se puede repetir, pero no se reproduce sola.
+235. 🟢 **V85 · Tu mejor jugada.** Sale en el resumen y se puede repetir, pero no se reproduce sola. Hecho (10 dic.): cuando ganas, antes de que salga el resumen, tu mejor golpe de la partida se vuelve a ver solo, a cámara lenta y una única vez. Después aparece el resumen como siempre, con el botón para repetir el golpe final. Con movimiento reducido no se repite.
 236. 🟢 **V86 · Derrota con dignidad.** La música se apaga despacio al perder.
 237. 🟢 **V87 · Tablero que se vacía.** Las ganadoras saltan y las perdedoras se inclinan.
 238. 🟢 **V88 · Foto final.** Foto del desenlace descargable; se guardan las seis últimas.

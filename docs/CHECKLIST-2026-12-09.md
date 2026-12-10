@@ -292,7 +292,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 234. 🟢 V84 · Crónica con miniaturas — hecho
 
 ### Final de partida
-235. 🟡 V85 · Pantalla de victoria con tu mejor jugada — la jugada más dañina y la repetición están en el resumen; no se reproduce sola
+235. 🟢 V85 · Pantalla de victoria con tu mejor jugada — la jugada más dañina y la repetición están en el resumen; no se reproduce sola — hecho: al ganar, tu mejor jugada se repite sola a cámara lenta antes del resumen
 236. 🟢 V86 · Derrota con dignidad — hecho: tema de derrota y rotura del Nexo ya existían; ahora la música de batalla se apaga despacio
 237. 🟢 V87 · Tablero que se vacía — hecho: saltan las supervivientes del ganador, se inclinan las del perdedor, y el resumen espera 2 s para verlo
 238. 🟢 V88 · Fotografía final automática — hecho: foto del desenlace de fondo en el resumen, descargable; se guardan las seis últimas
