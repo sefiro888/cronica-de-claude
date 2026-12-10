@@ -124,8 +124,8 @@ const amountOf = (effect: CardEffect) => ('amount' in effect ? effect.amount : u
 
 describe('Mejora 254 · cada carta hace lo que dice', () => {
   it('hay un buen número de cartas medibles', () => {
-    // Baja al sustituir adaptaciones genéricas por reglas del dosier (mejora 41), que tienen sus propias pruebas.
-    expect(measurable.length).toBeGreaterThan(80);
+    // Baja al sustituir adaptaciones genéricas por reglas del dosier (mejora 41): esas cartas tienen su prueba en *-dossier.test.ts.
+    expect(measurable.length).toBeGreaterThan(70);
   });
 
   it('la cifra que aplica el motor aparece en el texto de la carta', () => {

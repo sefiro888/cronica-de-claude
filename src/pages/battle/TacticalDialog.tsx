@@ -18,6 +18,7 @@ const reasonTitles: Readonly<Record<string, string>> = {
   'ally-shift': 'Elige qué aliada adyacente se desplaza',
   'ally-shield': 'Elige quién gana escudo',
   'ally-move': 'Elige quién gana Movimiento este turno',
+  'ally-buff': 'Elige quién gana +1/+1 permanente',
   'tower-strike': 'Empate: elige a qué enemiga dispara la atalaya',
   'dwarf-safe-path': 'Elige la casilla del camino seguro',
   'corsair-boarding': 'Puedes mover una casilla a la unidad',

@@ -897,6 +897,212 @@
           "value": 1
         }
       ]
+    },
+    "minotauros-heraldo-de-los-reyes": {
+      "rules": "Al entrar, otra unidad aliada gana +1 Ataque hasta final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-ally-attack",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-arquitecto-del-laberinto": {
+      "rules": "Al entrar, una estructura aliada recupera 2 de Resistencia.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-heal-structure",
+          "value": 2
+        }
+      ]
+    },
+    "minotauros-juez-de-los-desafios": {
+      "rules": "Al entrar, una unidad aliada gana escudo 2.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-ally-shield",
+          "value": 2
+        }
+      ]
+    },
+    "minotauros-defensor-de-las-puertas": {
+      "rules": "Guardián. Al entrar, gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-self-shield",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-portador-del-gran-escudo": {
+      "rules": "Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-adjacent-ally-shield",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-heredero-del-asta-rota": {
+      "rules": "Al recibir daño y sobrevivir por primera vez cada turno, gana +1/+1 permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "grow-when-damaged",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-vigia-de-la-arena": {
+      "rules": "Al entrar, escruta 1.",
+      "effects": [
+        {
+          "kind": "scry",
+          "amount": 1
+        }
+      ]
+    },
+    "minotauros-el-ultimo-desafio": {
+      "rules": "Una unidad aliada gana +3 Ataque hasta final de turno y escudo 2.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-attack-until-end",
+          "value": 3
+        },
+        {
+          "kind": "passive",
+          "id": "target-shield",
+          "value": 2
+        }
+      ]
+    },
+    "minotauros-carga-del-rey": {
+      "rules": "Una unidad aliada gana +2 Movimiento hasta final de turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-move-until-end",
+          "value": 2
+        }
+      ]
+    },
+    "minotauros-grito-de-la-arena": {
+      "rules": "Una unidad aliada gana +2 Ataque hasta final de turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-attack-until-end",
+          "value": 2
+        }
+      ]
+    },
+    "minotauros-cerrar-el-pasaje": {
+      "rules": "Una unidad enemiga pierde 2 Movimiento hasta final de su próximo turno, mínimo 0.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "slow-target",
+          "value": 2
+        }
+      ]
+    },
+    "minotauros-furia-del-campeon": {
+      "rules": "Una unidad aliada gana +2/+2 permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-permanent-buff",
+          "value": 2
+        }
+      ]
+    },
+    "minotauros-rugido-del-laberinto": {
+      "rules": "Tus unidades ganan +2 Ataque hasta final de turno.",
+      "effects": [
+        {
+          "kind": "buff-all-allies-attack",
+          "amount": 2
+        }
+      ]
+    },
+    "minotauros-la-gran-embestida": {
+      "rules": "Tus unidades ganan +2 Movimiento y Perforar hasta final de turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "allies-move-until-end",
+          "value": 2
+        },
+        {
+          "kind": "passive",
+          "id": "allies-pierce-until-end"
+        }
+      ]
+    },
+    "minotauros-puerta-del-laberinto": {
+      "rules": "Al entrar, una unidad aliada adyacente gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-adjacent-ally-shield",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-salon-de-los-escudos": {
+      "rules": "Al comienzo de tu turno, una unidad aliada dañada elegida recupera 1 Vida.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-heal-ally-choice",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-corredor-de-bronce": {
+      "rules": "La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "centaur-first-move-buff"
+        }
+      ]
+    },
+    "minotauros-gradas-de-los-clanes": {
+      "rules": "Al comienzo de tu turno, escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-scry",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-tumba-de-los-campeones": {
+      "rules": "La primera vez cada turno que muere una unidad aliada, cura 1 de Vida a tu Nexo.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "first-ally-death-heal-nexus",
+          "value": 1
+        }
+      ]
+    },
+    "minotauros-corazon-del-laberinto": {
+      "rules": "Al comienzo de tu turno, una unidad aliada elegida gana +1/+1 permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-buff-ally-choice",
+          "value": 1
+        }
+      ]
     }
   }
 }

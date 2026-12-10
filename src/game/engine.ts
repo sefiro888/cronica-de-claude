@@ -971,6 +971,12 @@ const damagePieceDetailed = (
         (effect) => effect.kind === 'passive' && effect.id === 'horde-devour-adjacent',
       ))) next = consumeAdjacentSpoils(next, scavenger.instanceId);
       next = withPlayer(next, target.owner, { ...next.players[target.owner], unitDiedThisTurn: true });
+      // Tumba de los Campeones: la primera unidad propia que muere cada turno cura 1 al Nexo.
+      for (const tomb of next.board.filter((piece) => piece.owner === target.owner && piece.firstEntryUsedTurn !== next.turn
+        && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'first-ally-death-heal-nexus'))) {
+        next = updatePiece(next, tomb.instanceId, (piece) => ({ ...piece, firstEntryUsedTurn: next.turn }));
+        next = healNexus(next, target.owner, 1);
+      }
       const extraTrophy = dyingDefinition.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-extra-trophy-on-death');
       if (extraTrophy?.kind === 'passive') next = withPlayer(next, target.owner, {
         ...next.players[target.owner], trophies: (next.players[target.owner].trophies ?? 0) + (extraTrophy.value ?? 1),
@@ -1096,7 +1102,18 @@ const damagePieceDetailed = (
     const nexusBlast = dyingDefinition?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'death-damage-enemy-nexus');
     if (nexusBlast?.kind === 'passive' && dyingDefinition) next = damageEnemyNexus(next, target.owner, nexusBlast.value ?? 3, dyingDefinition, target.instanceId);
   }
+  if (target.currentHealth - finalAmount > 0) next = growAfterSurvivingHit(next, pieceId);
   return { state: target.currentHealth - finalAmount <= 0 ? stabilizeFormation(next) : next, dealt: finalAmount, healthBefore: target.currentHealth };
+};
+
+/** Heredero del Asta Rota: la primera vez cada turno que recibe daño y sobrevive, +1/+1 permanente. */
+const growAfterSurvivingHit = (state: MatchState, pieceId: string): MatchState => {
+  const piece = state.board.find((entry) => entry.instanceId === pieceId);
+  if (!piece || piece.growUsedTurn === state.turn
+    || !pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'grow-when-damaged')) return state;
+  return updatePiece(state, pieceId, (unit) => ({ ...unit, growUsedTurn: state.turn,
+    attackModifier: unit.attackModifier + 1, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + 1,
+    currentHealth: unit.currentHealth + 1, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + 1 }));
 };
 
 const damagePiece = (
@@ -1347,7 +1364,7 @@ export const spellNeedsPiece = (card: CardDefinition): boolean =>
       (effect.kind === 'passive' && effect.id === 'curse-drain-health') ||
       (effect.kind === 'passive' && effect.id === 'target-attack-until-end') ||
       (effect.kind === 'passive' && (effect.id === 'mycelium-canto' || effect.id === 'mycelium-link')) ||
-      (effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn'].includes(effect.id)) ||
+      (effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn', 'slow-target'].includes(effect.id)) ||
       (effect.kind === 'passive' && effect.id === 'target-permanent-buff') ||
       (effect.kind === 'passive' && (effect.id === 'target-shield' || effect.id === 'target-petardazo')) ||
       (effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed') ||
@@ -1507,6 +1524,13 @@ const resolveSpell = (
     } else if (effect.kind === 'passive' && effect.id === 'grant-retreat-turn' && targetPiece?.owner === caster) {
       // Retirada Fingida: +1 de Ataque y Retirada hasta el final del turno.
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, attackModifier: piece.attackModifier + (effect.value ?? 1), grantedRetreatTurn: next.turn }));
+    } else if (effect.kind === 'passive' && effect.id === 'slow-target' && targetPiece && targetPiece.owner !== caster) {
+      // Cerrar el Pasaje: pierde Movimiento hasta el final de su próximo turno (nunca baja de 0).
+      next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, movementModifier: (piece.movementModifier ?? 0) + (effect.value ?? 2) }));
+    } else if (effect.kind === 'passive' && effect.id === 'allies-pierce-until-end') {
+      // La Gran Embestida: tus unidades ganan Perforar hasta el final del turno (las palabras prestadas caducan al cerrar el turno).
+      next = { ...next, board: next.board.map((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit' && !piece.grantedKeywords?.includes('pierce')
+        ? { ...piece, grantedKeywords: [...(piece.grantedKeywords ?? []), 'pierce'] } : piece) };
     } else if (effect.kind === 'passive' && effect.id === 'allies-move-until-end') {
       // El Gran Galope: tus unidades ganan Movimiento hasta el final del turno.
       next = addAlliesMovement(next, caster, effect.value ?? 1);
@@ -2457,6 +2481,8 @@ const cardTargetRejectionReason = (
     ),
   );
   if (friendlyBuff && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Solo puede apuntar a una unidad aliada.';
+  if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'slow-target')
+    && (piece.owner === playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Solo puede apuntar a una unidad enemiga.';
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'repair-target-structure')
     && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'structure')) return 'Solo puede apuntar a una estructura aliada.';
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-boarding') && !inMist(state, piece.position)) return 'Solo puede apuntar a una unidad aliada en Niebla.';
@@ -2891,6 +2917,12 @@ export const playCard = (
         if (effect.kind !== 'passive') continue;
         // Centinela del Salón: escudo propio al entrar.
         if (effect.id === 'entry-self-shield') next = grantShield(next, piece.instanceId, effect.value ?? 1);
+        // Heraldo de los Reyes: otra aliada elegida gana Ataque hasta el final del turno.
+        if (effect.id === 'entry-ally-attack') next = queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false,
+          reason: 'ally-attack', amount: effect.value ?? 1, excludePieceId: piece.instanceId });
+        // Juez de los Desafíos: una aliada elegida (también ella misma) gana escudo.
+        if (effect.id === 'entry-ally-shield') next = queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false,
+          reason: 'ally-shield', amount: effect.value ?? 2 });
         // Sanador del Rebaño: cura a otra aliada elegida.
         if (effect.id === 'entry-ally-heal') next = queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false,
           reason: 'ally-heal', amount: effect.value ?? 3, excludePieceId: piece.instanceId });
@@ -4427,6 +4459,9 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'dwarf-start-scry-closed-gate') {
         // Sala de las Llaves: escruta si controlas una puerta cerrada.
         if ((next.gates ?? []).some((gate) => gate.owner === owner && !gate.open)) next = enqueue(next, { type: 'spell', actorId: owner, targetId: source.instanceId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+      } else if (effect.id === 'start-buff-ally-choice') {
+        // Corazón del Laberinto: una aliada elegida gana +1/+1 permanente.
+        next = queueDecision(next, owner, source.cardId, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-buff', amount: value });
       } else if (effect.id === 'start-allies-move') {
         // Refugio del Horizonte: tus unidades ganan Movimiento hasta el final del turno.
         next = addAlliesMovement(next, owner, value);
@@ -4833,6 +4868,9 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     if (decision.reason === 'ally-mist') next = { ...next, mist: createMist(next.mist ?? [], piece.position, decision.owner) };
     if (decision.reason === 'ally-shield') next = grantShield(next, piece.instanceId, amount);
     // Movimiento extra hasta el final del turno (el modificador se resta del Movimiento y se borra al cerrar el turno).
+    if (decision.reason === 'ally-buff') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit,
+      attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,
+      currentHealth: unit.currentHealth + amount, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + amount }));
     if (decision.reason === 'ally-move') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, movementModifier: (unit.movementModifier ?? 0) - amount }));
   } else if (decision.kind === 'enemy' && piece) {
     next = damagePiece(next, piece.instanceId, decision.amount ?? 1, decision.owner, source?.vfx.impactEffect ?? 'impact', undefined, source);

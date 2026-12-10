@@ -391,6 +391,8 @@ export interface BoardPiece {
   readonly centaurRetreatUsedTurn?: number;
   /** Retirada Fingida: turno en que la pieza tiene Retirada prestada. */
   readonly grantedRetreatTurn?: number;
+  /** Heredero del Asta Rota: turno en que ya creció por sobrevivir a un golpe. */
+  readonly growUsedTurn?: number;
   readonly dwarfExtraGateUsedTurn?: number;
   readonly dwarfMoveShieldUsedTurn?: number;
   /** Turno en que esta copia resolvió su habilidad de Saqueo. */
@@ -399,7 +401,7 @@ export interface BoardPiece {
   readonly killDrawUsedTurn?: number;
   /** Navegante del Faro Roto: turno en que ya dejó Niebla al moverse. */
   readonly leaveMistUsedTurn?: number;
-  /** Muelle de las Cadenas y Astillero de Niebla: turno en que ya concedieron su favor. */
+  /** Estructuras con un favor por turno (Muelle, Astillero, Corral, Tumba de los Campeones): turno en que ya lo concedieron. */
   readonly firstEntryUsedTurn?: number;
   readonly sparkFace?: 'cara' | 'cruz';
   readonly instanceId: string;
@@ -730,7 +732,7 @@ export interface BoardDecision {
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
-  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede';
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'ally-buff' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede';
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */
   readonly excludePieceId?: string;
   /** Piezas entre las que se elige (decisión `enemy`). */

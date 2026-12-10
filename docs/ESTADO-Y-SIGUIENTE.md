@@ -2,6 +2,30 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 41: Minotauros según su dosier (10 de diciembre de 2026, Claude) — VIGENTE
+
+Las 20 cartas complementarias de Minotauros ya siguen su dosier.
+`dossierRules.json` tiene 102 cartas.
+
+- Motor:
+  - `growAfterSurvivingHit`: el Heredero del Asta Rota gana +1/+1
+    permanente la primera vez cada turno que sobrevive a un golpe. Campo
+    `growUsedTurn`.
+  - Tumba de los Campeones (`first-ally-death-heal-nexus`): la primera
+    unidad propia que muere cada turno cura 1 al Nexo.
+  - Razón `ally-buff` (+1/+1 permanente) para el Corazón del Laberinto.
+  - Pasivas nuevas: `entry-ally-attack`, `entry-ally-shield`, `slow-target`
+    (solo contra una unidad enemiga) y `allies-pierce-until-end` (Perforar
+    prestado, que caduca con el turno).
+  - El Corredor de Bronce reutiliza `centaur-first-move-buff`.
+- Pruebas:
+  - `minotauros-dossier.test.ts`: 20 pruebas.
+  - El umbral de «cartas medibles» de `card-behaviour.test.ts` baja a 70,
+    porque las cartas del dosier tienen sus propias pruebas.
+  - Vitest completo: 1222.
+  - Propiedades del motor con 150 partidas: sin fallos.
+  - e2e `minotauros-smoke`: verde.
+
 ## Mejora 41: Centauros según su dosier (10 de diciembre de 2026, Claude) — VIGENTE
 
 Las 20 cartas complementarias de Centauros ya siguen su dosier.
