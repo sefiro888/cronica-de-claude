@@ -236,7 +236,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 188. 🟢 V38 · Círculo de lanzamiento — ya existía (RitualSeal)
 189. 🟢 V39 · Hechizo de área con radio visible — ya existía (sello en cada casilla afectada, rojo antes del golpe)
 190. 🟢 V40 · Poder de comandante con retrato — ya existía (foco del poder con el comandante)
-191. 🟡 V41 · Escena de poder por facción — el pulso del comandante y la firma de facción ya existen al usar el poder; falta una escena propia por facción
+191. 🟢 V41 · Escena de poder por facción — columna de luz y emblema de la facción (estandarte, cristal, runa, llama, gema o ídolo) que sube del altar al usar el poder
 192. 🟢 V42 · Curación con hilos de luz — hecho: hilos de luz de quien cura a cada aliado sanado, además de la columna
 193. 🟢 V43 · Mejoras con aura — hecho: resplandor naranja con Ataque potenciado
 194. 🟢 V44 · Contadores 3D — hecho: pilas de fichas junto a la carta para el escudo (azul) y los huevos del Nido (hueso)

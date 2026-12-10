@@ -33,6 +33,18 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
   - Comprobado en el navegador leyendo la escena: las transformaciones
     cambian en 400 ms en Acrópolis y Caldera.
   - Sigue 🟡: falta revisar Argon.
+- **191 · emblema de poder por facción.** Nuevo `src/battle/PowerEmblem.tsx`,
+  añadido en `EventEffects` junto a `CommanderPulse` (sin movimiento
+  reducido).
+  - Columna de luz aditiva de 1,2 de alto sobre el altar y, encima, el
+    emblema de `FACTION_ORNAMENT` en grande: sube de 0,9 a 2,15, gira 270°
+    y se apaga en el último tercio. Dura al menos 1,4 s.
+  - Solo materiales básicos aditivos: sin luces ni sombras.
+  - Revisado con capturas de Marea (ídolo) y Orden (estandarte). La
+    primera versión dejaba el emblema dentro de la columna y tapaba el
+    Nexo; se acortó la columna y se bajó su intensidad. Arcano se saltó
+    porque su poder pide objetivo.
+  - e2e `duelos-y-poderes` en verde. 🟢
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.

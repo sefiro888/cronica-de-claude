@@ -261,7 +261,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 188. 🟢 **V38 · Círculo de lanzamiento.** Un sello ritual aparece al lanzar.
 189. 🟢 **V39 · Radio de área visible.** Las casillas afectadas se marcan en rojo antes del golpe.
 190. 🟢 **V40 · Poder con retrato.** El poder del comandante sale a pantalla completa con su retrato.
-191. 🟡 **V41 · Escena de poder por facción.** Hay pulso y firma de facción al usar el poder, pero no una escena única por facción.
+191. 🟡 **V41 · Escena de poder por facción.** Hay pulso y firma de facción al usar el poder, pero no una escena única por facción. Hecho (10 dic.): al usar el poder del comandante, del altar sube una columna de luz con el color de la facción y, encima, su emblema en grande, que gira y se desvanece.
 192. 🟢 **V42 · Curación con hilos de luz.** Hilos de luz de quien cura a cada aliado curado.
 193. 🟢 **V43 · Mejoras con aura.** Resplandor naranja en las unidades con Ataque potenciado.
 194. 🟢 **V44 · Contadores 3D.** Pilas de fichas junto a la carta: azules para el escudo, color hueso para los huevos del Nido.

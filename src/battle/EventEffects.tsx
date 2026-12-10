@@ -21,6 +21,7 @@ import { RarityArrival } from './RarityArrival'
 import { Blessing, DrawCards, Fireball, FrostWave, HealingLight, PushWave, SkyJudgement } from './SpellStyles'
 import { spellKindFor } from './spellStyle'
 import { FactionSignature } from './FactionSignature'
+import { PowerEmblem } from './PowerEmblem'
 import { emblematicSpell } from './emblematicSpells'
 import { SpellChoreography } from './SpellChoreography'
 import { spellChoreography } from './spellScene'
@@ -590,6 +591,9 @@ export function EventEffects(props: EventEffectsProps) {
     </>}
     {!reducedMotion && event.type === 'spell' && event.cast?.kind === 'power' && commanderAt && (
       <CommanderPulse at={commanderAt} tone={toneOf(event.effectId, faction)} durationMs={event.durationMs} faction={faction} />
+    )}
+    {!reducedMotion && event.type === 'spell' && event.cast?.kind === 'power' && commanderAt && faction && (
+      <PowerEmblem at={commanderAt} faction={faction} durationMs={Math.max(event.durationMs, 1400)} />
     )}
     {event.type === 'spell' && event.cast && faction && (
       <SpellChoreography event={event} impact={impact} faction={faction} reducedMotion={reducedMotion} />
