@@ -68,6 +68,7 @@ import { ArenaReaction } from './ArenaReaction'
 import { BackdropCrumble } from './BackdropCrumble'
 import { EssenceCrystals } from './EssenceCrystals'
 import { PowerEmblem } from './PowerEmblem'
+import { StatusSigils, activeSigils } from './StatusSigils'
 import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_FALLEN, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
@@ -1049,6 +1050,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   const cursed = piece.statuses.some((status) => status.kind === 'cursed')
   const infected = piece.statuses.some((status) => status.kind === 'infected')
   const shielded = piece.statuses.reduce((total, status) => total + (status.kind === 'shielded' ? status.amount : 0), 0)
+  const sigils = useMemo(() => activeSigils(piece, turn), [piece, turn])
   const spent = active && piece.attackedThisTurn
   const glowColor = targetable ? '#ffd257' : mine ? '#f1c15f' : '#ff6b65'
   const artMaterial = useRef<MeshStandardMaterial>(null)
@@ -1419,6 +1421,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
           Nido en fichas de hueso al otro. */}
       <CounterStack count={shielded} color="#5fb6ff" rim="#d8eeff" x={0.46} z={-0.02} />
       {card.subtype === 'Nido' && <CounterStack count={piece.nestEggs ?? 2} color="#efe4c8" rim="#c9b48a" x={-0.46} z={-0.02} />}
+      <StatusSigils kinds={sigils} height={CARD_STAND_RISE * 2 + .26} reducedMotion={reducedMotion} phase={idlePhase} />
       {/* Aturdida: chispas orbitando por encima de la ficha. */}
       {stunned && !reducedMotion && (
         <group ref={stunOrbit} position={[0, 0.78, 0]} scale={CARD_SCALE}>

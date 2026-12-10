@@ -300,7 +300,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 219. 🟢 **V69 · Cartas agotadas apagadas.** Las que ya actuaron se ven más apagadas.
 220. 🟢 **V70 · Puede actuar.** Anillo en las que aún pueden hacer algo.
 221. 🟢 **V71 · Vida baja visible.** Aviso visual en las que están a punto de caer.
-222. 🟡 **V72 · Iconos de estado flotantes.** Hoy van en la etiqueta de la carta; faltan como iconos 3D sobre ella.
+222. 🟢 **V72 · Iconos de estado flotantes.** Hoy van en la etiqueta de la carta; faltan como iconos 3D sobre ella. Hecho (10 dic.): ahora, además, cada estado flota sobre la carta como un icono redondo de su color: copo azul (congelada), estrella dorada (aturdida), escudo (protegida), calavera morada (maldita), símbolo verde (infectada), ancla, silencio, oculta o ámbar. Se ven desde cualquier ángulo y oscilan suavemente, salvo con movimiento reducido.
 223. 🟢 **V73 · Flechas de amenaza.** A quién puede atacar cada enemigo.
 224. 🟢 **V74 · Comparador de fuerza.** «Vida 6 → 4» al apuntar.
 225. 🟢 **V75 · Resumen del turno rival.** Al volver tu turno, flechas fantasma azules con lo que hizo el rival.

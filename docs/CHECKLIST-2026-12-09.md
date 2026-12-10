@@ -275,7 +275,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 219. 🟢 V69 · Cartas agotadas apagadas — ya existía
 220. 🟢 V70 · Indicador de «puede actuar» — ya existía (anillo de disponibilidad)
 221. 🟢 V71 · Vida baja visible — hecho
-222. 🟡 V72 · Iconos de estado flotantes — iconos en la etiqueta; faltan en 3D
+222. 🟢 V72 · Iconos de estado flotantes — iconos en la etiqueta; faltan en 3D — hecho: además de la etiqueta, iconos de color flotando sobre la ficha (sprites 3D)
 223. 🟢 V73 · Flechas de amenaza — ya existía (ThreatOverlay)
 224. 🟢 V74 · Comparador de fuerza — ya existía (previsión «Vida 6 → 4»)
 225. 🟢 V75 · Resumen del turno rival — hecho: al volver tu turno, flechas fantasma azules con los movimientos y ataques del rival durante 4,5 s (e2e/resumen-rival)

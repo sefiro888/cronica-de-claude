@@ -29,6 +29,18 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
   - Prueba nueva: `ai-sequence-planning.test.ts`, tres partidas completas
     en difícil sin jugadas ilegales.
   - Vitest de `src/game`: 1129 verdes. 🟢
+- **222 · iconos de estado flotantes.** Nuevo `src/battle/StatusSigils.tsx`.
+  - `activeSigils` saca los estados activos de la ficha: descarta los
+    caducados y los escudos de 0, sin repetir y en orden fijo.
+  - `StatusSigils` los pinta como sprites de 0,3 en fila sobre el standee
+    (`CARD_STAND_RISE * 2 + 0,26`), con una `CanvasTexture` por estado:
+    círculo de color y glifo blanco. Llevan `depthTest` desactivado para que
+    no los tape nada y oscilan, salvo con movimiento reducido.
+  - Los símbolos de la etiqueta HTML siguen igual.
+  - Revisado con capturas: a escala 0,17 eran demasiado pequeños y se
+    subieron a 0,3.
+  - Prueba: `StatusSigils.test.ts`. e2e `battle-ui`, `duelos-y-poderes` y
+    `mobile`, 43 verdes. 🟢
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 
