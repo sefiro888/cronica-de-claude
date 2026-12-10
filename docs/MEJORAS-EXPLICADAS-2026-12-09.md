@@ -332,7 +332,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 245. 🟢 **V95 · Latido con el Nexo bajo.**
 
 ### Opciones y accesibilidad
-246. 🟡 **V96 · Intensidad de efectos.** Existe la calidad gráfica general; falta un control solo para los efectos.
+246. 🟢 **V96 · Intensidad de efectos.** Existe la calidad gráfica general; falta un control solo para los efectos. Hecho (10 dic.): en Ajustes hay «Intensidad de efectos» (Alta, Media o Baja), aparte de la calidad gráfica. Reduce las chispas del escenario y el temblor de cámara de los golpes para quien prefiera una mesa más tranquila.
 247. 🟢 **V97 · Reducir destellos.**
 248. 🟢 **V98 · Velocidad de animaciones.**
 249. 🟢 **V99 · Modo cine.**

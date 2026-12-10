@@ -2,6 +2,24 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## V96 (246): control de intensidad de efectos (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Preferencia `effectsIntensity` (`EffectsIntensity` = 1 | 0,6 | 0,3; 1
+  por defecto) con `setEffectsIntensity`.
+- Ajustes: selector «Intensidad de efectos» (Alta, Media o Baja), con
+  descripción, debajo de «Calidad visual».
+- `Board3D` recibe la prop `effectsIntensity`:
+  - presupuesto de partículas = intensidad × (1, o 0,5 si caen los FPS),
+    sobre `BudgetSparkles` de la mejora 90;
+  - `CameraRig` multiplica la magnitud del temblor por la intensidad.
+  - Con movimiento reducido ya no había temblor; eso no cambia.
+- Pruebas:
+  - e2e nueva `intensidad-efectos.spec.ts`: se elige «Baja», se guarda
+    0,3 y `/battle` carga sin errores de página;
+  - `mobile.spec` 24 y `scenario-options` en verde;
+  - Vitest 1487.
+- Novedades: la línea de Ajustes menciona la intensidad de efectos.
+
 ## Mejora 85 completa: precompilar toda la escena (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/battle/ScenePrecompile.tsx`:

@@ -205,6 +205,8 @@ interface Board3DProps {
   renderPaused?: boolean
   quality: GraphicsQuality
   showPerfTelemetry?: boolean
+  /** V96: multiplica partículas y temblor de cámara (1 = todo). */
+  effectsIntensity?: number
   scenario: ScenarioId
   /** Evento visual en reproducción, entregado por el director de animaciones. */
   activeEvent?: AnimationEvent
@@ -1925,7 +1927,7 @@ function ResponsiveCamera() {
  * y la magnitud crece con la cantidad — un golpazo se siente claramente más
  * fuerte que un pinchazo sin dejar de notarse ninguno de los dos.
  */
-function CameraRig({ event, reducedMotion, flip }: { event?: AnimationEvent; reducedMotion: boolean; flip: number }) {
+function CameraRig({ event, reducedMotion, flip, intensity = 1 }: { event?: AnimationEvent; reducedMotion: boolean; flip: number; intensity?: number }) {
   const shakeStart = useRef(-10)
   const shakeMagnitude = useRef(0.05)
   const direction = useRef(new Vector3(0, 0, -1))
@@ -1935,7 +1937,7 @@ function CameraRig({ event, reducedMotion, flip }: { event?: AnimationEvent; red
     if (!event) return
     const kick = (magnitude: number) => {
       shakeStart.current = performance.now()
-      shakeMagnitude.current = magnitude
+      shakeMagnitude.current = magnitude * intensity
       // La sacudida sigue la dirección del golpe. El temblor aleatorio
       // anterior se leía como ruido de cámara; un vaivén en el sentido del
       // impacto se lee como el peso del golpe llegando a la mesa.
@@ -1954,7 +1956,7 @@ function CameraRig({ event, reducedMotion, flip }: { event?: AnimationEvent; red
     // El poder de comandante también sacude: es un momento raro (una o dos
     // veces por partida) y merece sentirse especial.
     else if (event.type === 'spell' && /^commander-[a-z]+-power$/.test(event.effectId ?? '')) kick(0.08)
-  }, [event, flip])
+  }, [event, flip, intensity])
   useFrame(({ camera }) => {
     if (reducedMotion) return
     const since = (performance.now() - shakeStart.current) / 1000
@@ -2569,7 +2571,7 @@ function Scene(props: Board3DProps) {
       <RecentHits event={props.activeEvent} reducedMotion={props.reducedMotion} />
       </group>
       <ShadowScheduler busy={Boolean(props.activeEvent) || Boolean(props.dragging) || (props.pendingEvents?.length ?? 0) > 0} />
-      <CameraRig event={props.activeEvent} reducedMotion={props.reducedMotion} flip={props.localPlayerId === 'ai' ? -1 : 1} />
+      <CameraRig event={props.activeEvent} reducedMotion={props.reducedMotion} flip={props.localPlayerId === 'ai' ? -1 : 1} intensity={props.effectsIntensity} />
       <CombatPunch event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ActionCamera event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ResponsiveCamera />
@@ -2699,7 +2701,7 @@ export function Board3D(props: Board3DProps) {
           onIncline={() => setResolutionFactor(1)}
         />}
         {props.showPerfTelemetry && <PerfTelemetry scenario={props.scenario} quality={props.quality} />}
-        <ParticleBudgetContext.Provider value={resolutionFactor ? 1 : PARTICLE_BUDGET_LOW}>
+        <ParticleBudgetContext.Provider value={(props.effectsIntensity ?? 1) * (resolutionFactor ? 1 : PARTICLE_BUDGET_LOW)}>
           <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
         </ParticleBudgetContext.Provider>
       </Canvas>

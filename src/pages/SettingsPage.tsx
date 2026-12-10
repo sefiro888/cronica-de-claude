@@ -2,7 +2,7 @@ import { PACE_LABELS, PRESENTATION_PACES, type PresentationPace } from '../battl
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import { useState } from 'react'
-import { usePreferences, type AiDifficulty, type BindableAction, type GraphicsQuality, type ScenarioId } from '../store/preferences'
+import { usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 import { PerfLogPanel } from './settings/PerfLogPanel'
 
@@ -32,6 +32,13 @@ const KEY_BINDING_LABELS: readonly { action: BindableAction; label: string }[] =
   { action: 'overview', label: 'Ver todas tus jugadas' },
   { action: 'inspect', label: 'Ficha de la carta' },
 ]
+
+/** V96: aparte de la calidad gráfica, cuánto se notan partículas y temblores. */
+const EFFECTS_OPTIONS = [
+  { value: 1, label: 'Alta', hint: 'Todas las chispas y sacudidas' },
+  { value: 0.6, label: 'Media', hint: 'Algo más contenidos' },
+  { value: 0.3, label: 'Baja', hint: 'Mínimos, para no distraer' },
+] as const
 
 const TEXT_SCALE_OPTIONS = [
   { value: 1, label: 'Normal' },
@@ -99,6 +106,20 @@ export function SettingsPage() {
               ))}
             </select>
             <output>{QUALITY_OPTIONS.find((option) => option.value === settings.graphicsQuality)?.hint}</output>
+          </div>
+          <div className={styles.control}>
+            <label htmlFor="effectsIntensity">Intensidad de efectos</label>
+            <select
+              id="effectsIntensity"
+              className={styles.select}
+              value={settings.effectsIntensity}
+              onChange={(event) => settings.setEffectsIntensity(Number(event.target.value) as EffectsIntensity)}
+            >
+              {EFFECTS_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
+            </select>
+            <output>{EFFECTS_OPTIONS.find((option) => option.value === settings.effectsIntensity)?.hint}</output>
           </div>
           <div className={styles.toggleRow}><span><strong>Mostrar rendimiento</strong><small>FPS, llamadas de dibujo y texturas durante la batalla.</small></span><button className={styles.toggle} data-on={settings.showPerfTelemetry} onClick={() => settings.setShowPerfTelemetry(!settings.showPerfTelemetry)} aria-label="Mostrar rendimiento" aria-pressed={settings.showPerfTelemetry} /></div>
           {settings.showPerfTelemetry && <PerfLogPanel />}

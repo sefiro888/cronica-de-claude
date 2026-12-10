@@ -19,6 +19,9 @@ export const DEFAULT_KEY_BINDINGS: Readonly<Record<BindableAction, string>> = { 
 /** Teclas fijas de la batalla (cámara, crónica, Nexo, cursor): no se pueden reasignar. */
 export const RESERVED_KEYS: ReadonlySet<string> = new Set(['n', 'c', 'z', 'v', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
 
+/** V96 · multiplicador de partículas y temblor de cámara: alta, media o baja. */
+export type EffectsIntensity = 1 | 0.6 | 0.3
+
 export interface PreferencesState {
   masterVolume: number
   musicVolume: number
@@ -78,6 +81,8 @@ export interface PreferencesState {
   highContrastPieces: boolean
   /** Mejora 82: la carta de la mano bajo el ratón crece mucho más para leerla. */
   largeHand: boolean
+  /** V96: intensidad de efectos (partículas y temblor de cámara), aparte de la calidad gráfica. */
+  effectsIntensity: EffectsIntensity
   /**
    * Avisar al ceder el turno si quedan acciones sin usar (unidades sin mover,
    * cartas jugables, la fuente de Esencia del turno sin jugar). Pide una
@@ -108,6 +113,7 @@ export interface PreferencesState {
   setBoardTextScale: (scale: 1 | 1.2 | 1.4) => void
   setHighContrastPieces: (enabled: boolean) => void
   setLargeHand: (largeHand: boolean) => void
+  setEffectsIntensity: (intensity: EffectsIntensity) => void
   setConfirmEndTurn: (enabled: boolean) => void
   reset: () => void
 }
@@ -137,6 +143,7 @@ const defaults = {
   boardTextScale: 1 as const,
   highContrastPieces: false,
   largeHand: false,
+  effectsIntensity: 1 as EffectsIntensity,
   confirmEndTurn: true,
 }
 
@@ -175,6 +182,7 @@ export const usePreferences = create<PreferencesState>()(
       setBoardTextScale: (boardTextScale) => set({ boardTextScale }),
       setHighContrastPieces: (highContrastPieces) => set({ highContrastPieces }),
       setLargeHand: (largeHand) => set({ largeHand }),
+      setEffectsIntensity: (effectsIntensity) => set({ effectsIntensity }),
       setConfirmEndTurn: (confirmEndTurn) => set({ confirmEndTurn }),
       reset: () => set(defaults),
     }),

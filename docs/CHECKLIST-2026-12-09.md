@@ -307,7 +307,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 245. 🟢 V95 · Latido cuando tu Nexo está bajo — ya existía (zumbido de tensión que late más rápido cuanto peor va)
 
 ### Opciones y accesibilidad visual
-246. 🟡 V96 · Control de intensidad de efectos — existe la calidad gráfica baja, media o alta; falta un control solo para efectos
+246. 🟢 V96 · Control de intensidad de efectos — «Intensidad de efectos» (alta, media, baja) en Ajustes: partículas y temblor de cámara
 247. 🟢 V97 · Reducir destellos — hecho: opción en Ajustes
 248. 🟢 V98 · Velocidad de animaciones — ya existía (ritmo Cinemático, Normal o Rápido en Ajustes)
 249. 🟢 V99 · Modo cine — hecho: opción «Modo cine en el turno rival» en Ajustes (paneles y mano atenuados)

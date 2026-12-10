@@ -1397,6 +1397,7 @@ export function BattlePage() {
             renderPaused={Boolean(inspected || discardOwner || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || match.pendingDecisions?.length || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
             showPerfTelemetry={preferences.showPerfTelemetry}
+            effectsIntensity={preferences.effectsIntensity}
             scenario={scenario}
             activeEvent={visualEvent}
             waitingSpell={waitingSpell}
