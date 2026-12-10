@@ -105,12 +105,12 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ## Rendimiento
 84. 🟢 Menos dibujos y picos tras las cartas sin marco (316 dibujos, pico de 137 ms)
 85. 🟢 Precompilación — efectos de combate y, ahora, toda la escena al cargar el escenario (`ScenePrecompile`)
-86. 🔴 Instanciar losas y decoración
+86. 🔴 Instanciar losas y decoración — medido el 10 dic.: 240–300 llamadas de dibujo por escenario; se aplaza (rehacer `BoardCell` arriesga el aspecto)
 87. 🔴 Atlas de texturas para caras de carta
 88. 🔴 Detalle reducido de obstáculos a distancia
 89. 🔴 Sombras horneadas para decoración
 90. 🟢 Presupuesto global de partículas — hecho: con FPS bajos, las 16 fuentes de chispas se reducen a la mitad
-91. 🟡 Carga progresiva del escenario y entrada más rápida — hecho: la precarga desde Jugar incluye el modelo de obstáculos; falta cargar el escenario por partes
+91. 🟢 Carga progresiva del escenario y entrada más rápida — la precarga desde Jugar incluye el modelo de obstáculos; medido que el tablero jugable llega antes que el decorado
 92. 🔴 Compresión KTX2
 93. 🟢 Perfilado automático en CI — hecho: IA, motor y tamaño de lo compilado en el resumen de cada ejecución de «Comprobar»
 94. 🟢 Memoria y liberación tras varias partidas — medido: sin fugas (contextos WebGL cerrados, memoria JS estable)

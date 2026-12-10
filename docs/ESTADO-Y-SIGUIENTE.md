@@ -2,6 +2,33 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 91 cerrada y 86 medida (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **91: el escenario ya se carga por partes.** Medido con Playwright
+  (calidad media), en milisegundos desde que se abre `/battle`:
+
+  | Escenario | Tablero en el DOM | Vista y obstáculos | Decorado del escenario |
+  |---|---|---|---|
+  | Puerto Corsarios (servidor en frío) | 5040 | 5524 | 17 949 |
+  | Bosque (servidor en caliente) | 1855 | 2072 | 7999 |
+
+  - El `Suspense` de `scenario-stage` muestra `LoadingStage` mientras el
+    tablero ya se puede jugar.
+  - Con la precarga de la entrada anterior, los obstáculos llegan a la
+    vez que la vista.
+  - Queda 🟢.
+- **86 (agrupar losas): medida y aplazada.**
+  - 246 llamadas de dibujo en Caldera, 297 en Puerto Corsarios y 240 en
+    Bosque, en calidad alta;
+  - de ellas, entre 70 y 96 son mallas de casillas;
+  - agruparlas ahorraría como mucho un tercio, pero obliga a rehacer
+    `BoardCell` (variantes de losa, resaltados, clics), con riesgo para el
+    aspecto, y la cifra actual es cómoda. Sigue 🔴 con la nota.
+- **36 (rival espejo):** `startMatch` impide a propósito jugar contra el
+  propio mazo (comentario explícito en `match.ts`). Cambiarlo es decisión
+  del propietario; no se toca.
+- Las pruebas de medición eran temporales y no se han subido.
+
 ## Mejora 91 (en parte): la precarga incluye los modelos de obstáculos (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/battle/terrain/obstacleScans.ts` reúne lo que antes estaba
