@@ -435,7 +435,7 @@
       "effects": [
         {
           "kind": "passive",
-          "id": "corsair-first-entry-health",
+          "id": "first-entry-health",
           "value": 1
         }
       ]
@@ -455,7 +455,7 @@
       "effects": [
         {
           "kind": "passive",
-          "id": "corsair-start-heal-choice",
+          "id": "start-heal-ally-choice",
           "value": 1
         }
       ]
@@ -680,6 +680,220 @@
         {
           "kind": "passive",
           "id": "start-repair-self",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-rastreador-de-las-hierbas": {
+      "rules": "Al entrar, escruta 1.",
+      "effects": [
+        {
+          "kind": "scry",
+          "amount": 1
+        }
+      ]
+    },
+    "centauros-guardian-de-las-tiendas": {
+      "rules": "Guardián. Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-adjacent-ally-shield",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-sanador-del-rebano": {
+      "rules": "Al entrar, cura 3 a otra unidad aliada.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-ally-heal",
+          "value": 3
+        }
+      ]
+    },
+    "centauros-vigia-del-horizonte": {
+      "rules": "Al entrar, escruta 1.",
+      "effects": [
+        {
+          "kind": "scry",
+          "amount": 1
+        }
+      ]
+    },
+    "centauros-constructor-de-estandartes": {
+      "rules": "Al entrar, otra unidad aliada gana +1 Movimiento hasta final de turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-ally-move",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-heraldo-de-las-tribus": {
+      "rules": "Al entrar, tus otras unidades ganan +1 Movimiento hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-allies-move",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-veterano-del-alba": {
+      "rules": "Retirada. En marcha: +1 Ataque durante su ataque.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "centaur-retreat"
+        },
+        {
+          "kind": "passive",
+          "id": "centaur-marching-attack",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-carga-de-las-llanuras": {
+      "rules": "Una unidad aliada gana +2 Ataque hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-attack-until-end",
+          "value": 2
+        }
+      ]
+    },
+    "centauros-flecha-en-movimiento": {
+      "rules": "Inflige 3 de daño a una unidad enemiga. Si controlas una unidad en marcha, inflige 4 en su lugar.",
+      "effects": [
+        {
+          "kind": "damage",
+          "amount": 3,
+          "target": "enemy-piece"
+        },
+        {
+          "kind": "passive",
+          "id": "enemy-unit-only"
+        },
+        {
+          "kind": "passive",
+          "id": "centaur-spell-march-bonus",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-rumbo-al-horizonte": {
+      "rules": "Una unidad aliada gana +2 Movimiento hasta final de turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-move-until-end",
+          "value": 2
+        }
+      ]
+    },
+    "centauros-vuelta-entre-hierbas": {
+      "rules": "Mueve una unidad aliada hasta dos casillas a un destino legal. No recupera su ataque.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "ally-reposition",
+          "value": 2
+        }
+      ]
+    },
+    "centauros-lluvia-de-flechas": {
+      "rules": "Inflige 2 de daño a todas las unidades enemigas.",
+      "effects": [
+        {
+          "kind": "damage-all-enemies",
+          "amount": 2
+        }
+      ]
+    },
+    "centauros-retirada-fingida": {
+      "rules": "Una unidad aliada gana +1 Ataque y Retirada hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "grant-retreat-turn",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-el-gran-galope": {
+      "rules": "Tus unidades ganan +2 Ataque y +1 Movimiento hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "buff-all-allies-attack",
+          "amount": 2
+        },
+        {
+          "kind": "passive",
+          "id": "allies-move-until-end",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-campamento-de-las-tribus": {
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a tu Nexo.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-heal-nexus",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-tienda-del-sanador": {
+      "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada elegida.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-heal-ally-choice",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-mirador-de-la-llanura": {
+      "rules": "Al comienzo de tu turno, escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-scry",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-corral-de-la-caravana": {
+      "rules": "La primera unidad aliada que entra cada turno gana +1 Vida permanente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "first-entry-health",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-circulo-de-los-ancianos": {
+      "rules": "Al comienzo de tu turno, si controlas tres unidades, roba 1 carta.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-draw-if-three-units",
+          "value": 1
+        }
+      ]
+    },
+    "centauros-refugio-del-horizonte": {
+      "rules": "Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-allies-move",
           "value": 1
         }
       ]

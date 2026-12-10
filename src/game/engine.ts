@@ -484,6 +484,12 @@ const grantShield = (state: MatchState, pieceId: string, amount: number): MatchS
 }));
 
 /** Entrar en Niebla: favor de Marek y escudo del Astillero de Niebla (una vez por turno y astillero). */
+/** Movimiento extra hasta el final del turno para todas tus unidades (salvo `except`). */
+const addAlliesMovement = (state: MatchState, owner: PlayerId, amount: number, except?: string): MatchState => ({
+  ...state, board: state.board.map((piece) => piece.owner === owner && piece.instanceId !== except && pieceDefinition(piece)?.type === 'unit'
+    ? { ...piece, movementModifier: (piece.movementModifier ?? 0) - amount } : piece),
+});
+
 const applyMistArrival = (state: MatchState, pieceId: string): MatchState => {
   let next = applyMarekMistArrival(state, pieceId);
   const piece = next.board.find((entry) => entry.instanceId === pieceId);
@@ -585,7 +591,8 @@ const queueDecision = (state: MatchState, owner: PlayerId, sourceCardId: string,
 const queueCentaurRetreat = (state: MatchState, pieceId: string): MatchState => {
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   if (!piece || state.phase === 'finished' || piece.centaurRetreatUsedTurn === state.turn
-    || !pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-retreat')) return state;
+    || (piece.grantedRetreatTurn !== state.turn
+      && !pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-retreat'))) return state;
   return queueDecision(state, piece.owner, piece.cardId, { kind: 'move', remaining: 1, optional: true,
     distance: 1, onlyPieceId: pieceId, reason: 'centaur-retreat' });
 };
@@ -1340,7 +1347,7 @@ export const spellNeedsPiece = (card: CardDefinition): boolean =>
       (effect.kind === 'passive' && effect.id === 'curse-drain-health') ||
       (effect.kind === 'passive' && effect.id === 'target-attack-until-end') ||
       (effect.kind === 'passive' && (effect.id === 'mycelium-canto' || effect.id === 'mycelium-link')) ||
-      (effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure'].includes(effect.id)) ||
+      (effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn'].includes(effect.id)) ||
       (effect.kind === 'passive' && effect.id === 'target-permanent-buff') ||
       (effect.kind === 'passive' && (effect.id === 'target-shield' || effect.id === 'target-petardazo')) ||
       (effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed') ||
@@ -1491,6 +1498,18 @@ const resolveSpell = (
     } else if (effect.kind === 'passive' && effect.id === 'repair-target-structure' && targetPiece?.owner === caster) {
       // La Puerta Resiste: repara la estructura elegida.
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, currentHealth: Math.min(maximumPieceHealth(piece), piece.currentHealth + (effect.value ?? 3)) }));
+    } else if (effect.kind === 'passive' && effect.id === 'target-move-until-end' && targetPiece?.owner === caster) {
+      // Rumbo al Horizonte: Movimiento extra hasta el final del turno.
+      next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, movementModifier: (piece.movementModifier ?? 0) - (effect.value ?? 2) }));
+    } else if (effect.kind === 'passive' && effect.id === 'ally-reposition' && targetPiece?.owner === caster) {
+      // Vuelta entre Hierbas: mueve hasta dos casillas; no recupera su ataque.
+      next = queueDecision(next, caster, card.id, { kind: 'move', remaining: 1, optional: false, distance: effect.value ?? 2, onlyPieceId: targetPiece.instanceId });
+    } else if (effect.kind === 'passive' && effect.id === 'grant-retreat-turn' && targetPiece?.owner === caster) {
+      // Retirada Fingida: +1 de Ataque y Retirada hasta el final del turno.
+      next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, attackModifier: piece.attackModifier + (effect.value ?? 1), grantedRetreatTurn: next.turn }));
+    } else if (effect.kind === 'passive' && effect.id === 'allies-move-until-end') {
+      // El Gran Galope: tus unidades ganan Movimiento hasta el final del turno.
+      next = addAlliesMovement(next, caster, effect.value ?? 1);
     } else if (effect.kind === 'passive' && effect.id === 'corsair-heal-if-looted') {
       if (next.players[caster].corsairLootActivatedTurn === next.turn) next = healNexus(next, caster, effect.value ?? 2);
     } else if (effect.kind === 'passive' && effect.id === 'mycelium-power-buff') {
@@ -2434,13 +2453,14 @@ const cardTargetRejectionReason = (
       || effect.id === 'mycelium-canto' || effect.id === 'mycelium-link'
       || effect.id === 'corsair-boarding' || effect.id === 'corsair-signal' || effect.id === 'corsair-escape'
       || effect.id === 'dwarf-open-gates-move' || effect.id === 'dwarf-safe-path' || effect.id === 'dwarf-oath'
+      || effect.id === 'target-move-until-end' || effect.id === 'ally-reposition' || effect.id === 'grant-retreat-turn'
     ),
   );
   if (friendlyBuff && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Solo puede apuntar a una unidad aliada.';
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'repair-target-structure')
     && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'structure')) return 'Solo puede apuntar a una estructura aliada.';
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-boarding') && !inMist(state, piece.position)) return 'Solo puede apuntar a una unidad aliada en Niebla.';
-  if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-ambush-mist') && pieceDefinition(piece)?.type !== 'unit') return 'Solo puede apuntar a una unidad enemiga.';
+  if (card.effects.some((effect) => effect.kind === 'passive' && (effect.id === 'corsair-ambush-mist' || effect.id === 'enemy-unit-only')) && pieceDefinition(piece)?.type !== 'unit') return 'Solo puede apuntar a una unidad enemiga.';
   const sacrificeReturn = card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed');
   if (sacrificeReturn && pieceDefinition(piece)?.type !== 'unit') return 'Solo puede apuntar a una unidad, no a una estructura.';
   const refreshMove = card.effects.some((effect) => effect.kind === 'refresh-move' || effect.kind === 'refresh-attack');
@@ -2871,6 +2891,14 @@ export const playCard = (
         if (effect.kind !== 'passive') continue;
         // Centinela del Salón: escudo propio al entrar.
         if (effect.id === 'entry-self-shield') next = grantShield(next, piece.instanceId, effect.value ?? 1);
+        // Sanador del Rebaño: cura a otra aliada elegida.
+        if (effect.id === 'entry-ally-heal') next = queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false,
+          reason: 'ally-heal', amount: effect.value ?? 3, excludePieceId: piece.instanceId });
+        // Constructor de Estandartes: otra aliada elegida gana Movimiento hasta el final del turno.
+        if (effect.id === 'entry-ally-move') next = queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false,
+          reason: 'ally-move', amount: effect.value ?? 1, excludePieceId: piece.instanceId });
+        // Heraldo de las Tribus: tus otras unidades ganan Movimiento hasta el final del turno.
+        if (effect.id === 'entry-allies-move') next = addAlliesMovement(next, playerId, effect.value ?? 1, piece.instanceId);
         // Portador del Gran Escudo, Muralla del Salón: escudo a una aliada adyacente elegida.
         if (effect.id === 'entry-adjacent-ally-shield') next = queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false,
           reason: 'ally-shield', amount: effect.value ?? 1, adjacent: true, anchor: piece.position, excludePieceId: piece.instanceId });
@@ -2919,7 +2947,7 @@ export const playCard = (
     // Muelle de las Cadenas: la primera unidad aliada que entra cada turno gana +1 Vida permanente.
     const docked = card.type === 'unit' ? next.board.find((candidate) => candidate.instanceId === piece.instanceId) : undefined;
     const dock = docked && next.board.find((candidate) => candidate.owner === playerId && candidate.firstEntryUsedTurn !== next.turn
-      && pieceDefinition(candidate)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-first-entry-health'));
+      && pieceDefinition(candidate)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'first-entry-health'));
     if (docked && dock) {
       next = updatePiece(next, dock.instanceId, (candidate) => ({ ...candidate, firstEntryUsedTurn: next.turn }));
       next = updatePiece(next, docked.instanceId, (candidate) => ({ ...candidate, currentHealth: candidate.currentHealth + 1, permanentHealthBonus: (candidate.permanentHealthBonus ?? 0) + 1 }));
@@ -4399,6 +4427,9 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'dwarf-start-scry-closed-gate') {
         // Sala de las Llaves: escruta si controlas una puerta cerrada.
         if ((next.gates ?? []).some((gate) => gate.owner === owner && !gate.open)) next = enqueue(next, { type: 'spell', actorId: owner, targetId: source.instanceId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+      } else if (effect.id === 'start-allies-move') {
+        // Refugio del Horizonte: tus unidades ganan Movimiento hasta el final del turno.
+        next = addAlliesMovement(next, owner, value);
       } else if (effect.id === 'start-repair-self') {
         // Gran Puerta Profunda: se repara a sí misma.
         next = updatePiece(next, source.instanceId, (piece) => ({ ...piece, currentHealth: Math.min(maximumPieceHealth(piece), piece.currentHealth + value) }));
@@ -4415,7 +4446,7 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'corsair-start-mist-own') {
         // Faro del Puerto Oculto: Niebla en una casilla propia ocupada.
         next = queueDecision(next, owner, source.cardId, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-mist' });
-      } else if (effect.id === 'corsair-start-heal-choice') {
+      } else if (effect.id === 'start-heal-ally-choice') {
         // Taberna del Sin Puerto: cura a una unidad aliada dañada elegida.
         next = queueDecision(next, owner, source.cardId, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-heal', amount: value });
       } else if (effect.id === 'corsair-start-heal-adjacent') {
@@ -4801,6 +4832,8 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     if (decision.reason === 'ally-heal') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, currentHealth: Math.min(maximumPieceHealth(unit), unit.currentHealth + amount) }));
     if (decision.reason === 'ally-mist') next = { ...next, mist: createMist(next.mist ?? [], piece.position, decision.owner) };
     if (decision.reason === 'ally-shield') next = grantShield(next, piece.instanceId, amount);
+    // Movimiento extra hasta el final del turno (el modificador se resta del Movimiento y se borra al cerrar el turno).
+    if (decision.reason === 'ally-move') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, movementModifier: (unit.movementModifier ?? 0) - amount }));
   } else if (decision.kind === 'enemy' && piece) {
     next = damagePiece(next, piece.instanceId, decision.amount ?? 1, decision.owner, source?.vfx.impactEffect ?? 'impact', undefined, source);
   } else if (decision.kind === 'gate' && action.to) {

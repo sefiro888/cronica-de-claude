@@ -389,6 +389,8 @@ export interface BoardPiece {
   readonly minotaurArenaUsedTurn?: number;
   readonly centaurBannerUsedTurn?: number;
   readonly centaurRetreatUsedTurn?: number;
+  /** Retirada Fingida: turno en que la pieza tiene Retirada prestada. */
+  readonly grantedRetreatTurn?: number;
   readonly dwarfExtraGateUsedTurn?: number;
   readonly dwarfMoveShieldUsedTurn?: number;
   /** Turno en que esta copia resolvió su habilidad de Saqueo. */
@@ -728,7 +730,7 @@ export interface BoardDecision {
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
-  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede';
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede';
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */
   readonly excludePieceId?: string;
   /** Piezas entre las que se elige (decisión `enemy`). */

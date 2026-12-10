@@ -2,6 +2,33 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 41: Centauros según su dosier (10 de diciembre de 2026, Claude) — VIGENTE
+
+Las 20 cartas complementarias de Centauros ya siguen su dosier.
+`dossierRules.json` tiene 82 cartas.
+
+- Motor:
+  - Razón `ally-move`: Movimiento extra hasta el final del turno, guardado
+    como `movementModifier` negativo.
+  - Ayudante `addAlliesMovement`.
+  - Pasivas nuevas: `entry-ally-heal`, `entry-ally-move`,
+    `entry-allies-move`, `target-move-until-end`, `ally-reposition`,
+    `grant-retreat-turn` (campo de pieza `grantedRetreatTurn`, que también
+    vale para `queueCentaurRetreat`), `allies-move-until-end`,
+    `start-allies-move` y `enemy-unit-only` (para limitar el objetivo a
+    unidades).
+  - Renombrados a nombres genéricos: `corsair-start-heal-choice` →
+    `start-heal-ally-choice` y `corsair-first-entry-health` →
+    `first-entry-health`.
+- Pruebas:
+  - `centauros-dossier.test.ts`: 19 pruebas para 20 cartas.
+  - La del Veterano descuenta la ganancia por moverse que ya da la facción
+    o el comandante, comparando con una unidad de alcance 2 sin la
+    habilidad.
+  - Vitest completo: 1203.
+  - Propiedades del motor con 150 partidas: sin fallos.
+  - e2e `centauros-smoke`: verde.
+
 ## Mejora 41: Enanos según su dosier (10 de diciembre de 2026, Claude) — VIGENTE
 
 Las 20 cartas complementarias de Enanos ya siguen su dosier mediante
