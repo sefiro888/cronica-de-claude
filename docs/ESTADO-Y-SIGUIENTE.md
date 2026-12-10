@@ -2,6 +2,49 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Audio: los cuatro paquetes de Kenney que faltaban (10 de diciembre de 2026, Claude) — VIGENTE
+
+- El propietario dio en Chrome el permiso de descargas múltiples para
+  kenney.nl y pidió integrarlos. Se bajaron RPG Audio, Interface Sounds, UI
+  Audio y Music Jingles (290 OGG, todos CC0). Los zips quedan en
+  Descargas, fuera del repositorio.
+- Solo se suben los 21 archivos que usa el juego (288 KB), cada carpeta con
+  su `LICENSE-Kenney-CC0.txt`:
+  - `public/assets/audio/rpg`: `bookFlip1-3`, `bookOpen`, `handleCoins`
+    (×2) y `knifeSlice` (×2);
+  - `public/assets/audio/interface`: `confirmation_001-004`;
+  - `public/assets/audio/ui`: `click1-5`;
+  - `public/assets/audio/jingles`: `jingles_HIT15` y `jingles_HIT03`.
+- `audioSamples.ts`:
+  - cada capa lleva ahora `files` (rutas bajo `assets/audio/`) en vez de
+    un nombre con cinco variantes fijas. Los golpes de Impact Sounds siguen
+    igual mediante `impact(name)`;
+  - asignaciones nuevas:
+    - `draw`: papel (`bookFlip`);
+    - `resource`: monedas;
+    - `reveal`: libro que se abre;
+    - `ui`: clic de UI Audio, en lugar del golpe genérico;
+    - `turn`: `confirmation`;
+    - `attack-slash` suma el corte de una hoja;
+    - `victory` y `defeat`: fanfarrias de orquesta.
+- **Elección de las fanfarrias:** no se pudieron escuchar. Se analizaron
+  en el navegador las 34 de las series «Hit» y «Pizzicato» (duración,
+  acorde final mayor o menor y si la melodía sube o baja).
+  - Victoria: HIT15 (1,16 s, acorde mayor, sube).
+  - Derrota: HIT03 (0,75 s, acorde menor, baja).
+  - **El propietario debe escucharlas**; cambiarlas es tocar dos rutas en
+    `SAMPLE_CUES`.
+- En `audio.ts`, con fanfarria grabada ya no suena la sintetizada debajo
+  (chocaban dos melodías). Si la grabación no carga, suena la sintetizada
+  de la entrada «Audio jingles».
+- Pruebas:
+  - `audioSamples.test.ts`: cada archivo existe y cada carpeta tiene
+    licencia; señales con grabación; la fanfarria sintetizada se calla
+    cuando hay grabación;
+  - en el navegador, los 104 archivos cargan y se decodifican;
+  - Vitest 1553;
+  - e2e `duelos-y-poderes`, `foto-final` y `settings`, 20 verdes.
+
 ## Mejora 92 (en parte): texturas de los obstáculos a la mitad de peso (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Los 19 `public/assets/obstacles/*-scan.glb` ya llevaban texturas de

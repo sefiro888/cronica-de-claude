@@ -11,15 +11,30 @@ afterEach(() => {
 })
 
 describe('golpes grabados (Kenney, CC0)', () => {
-  it('cada archivo que pide el juego existe en public/assets/audio/impacts', () => {
-    const missing = sampleFiles().filter((file) => !existsSync(join(process.cwd(), 'public/assets/audio/impacts', file)))
+  it('cada archivo que pide el juego existe en public/assets/audio, con la licencia de su paquete', () => {
+    const missing = sampleFiles().filter((file) => !existsSync(join(process.cwd(), 'public/assets/audio', file)))
     expect(missing).toEqual([])
-    expect(existsSync(join(process.cwd(), 'public/assets/audio/impacts/LICENSE-Kenney-CC0.txt'))).toBe(true)
+    for (const folder of new Set(sampleFiles().map((file) => file.split('/')[0]))) {
+      expect(existsSync(join(process.cwd(), 'public/assets/audio', folder!, 'LICENSE-Kenney-CC0.txt')), folder).toBe(true)
+    }
   })
 
-  it('los golpes tienen grabación y la señal de victoria sigue sintetizada', () => {
-    for (const cue of ['attack-slash', 'attack-crush', 'impact', 'destroy'] as const) expect(SAMPLE_CUES[cue]?.length).toBeGreaterThan(0)
-    expect(SAMPLE_CUES.victory).toBeUndefined()
+  it('golpes, cartas, interfaz y fanfarrias tienen grabación', () => {
+    for (const cue of ['attack-slash', 'attack-crush', 'impact', 'destroy', 'draw', 'resource', 'ui', 'turn', 'victory', 'defeat'] as const) {
+      expect(SAMPLE_CUES[cue]?.length, cue).toBeGreaterThan(0)
+    }
+    // Las señales sin grabación adecuada siguen sintetizadas.
+    expect(SAMPLE_CUES.summon).toBeUndefined()
+  })
+
+  it('con la fanfarria grabada no suena la sintetizada debajo', () => {
+    const spy = installFakeAudio()
+    playSynthCue('victory')
+    expect(spy.oscillators).toBeGreaterThan(0)
+    const before = spy.oscillators
+    __loadSampleForTests(SAMPLE_CUES.victory![0]!.files[0]!, {} as AudioBuffer)
+    playSynthCue('victory')
+    expect(spy.oscillators).toBe(before)
   })
 
   it('sin muestras cargadas el golpe sigue sonando con el sintetizador', () => {
@@ -32,7 +47,7 @@ describe('golpes grabados (Kenney, CC0)', () => {
     const spy = installFakeAudio()
     playSynthCue('impact')
     const synthOnly = spy.bufferSources
-    for (const layer of SAMPLE_CUES.impact!) __loadSampleForTests(`${layer.name}_000.ogg`, {} as AudioBuffer)
+    for (const layer of SAMPLE_CUES.impact!) __loadSampleForTests(layer.files[0]!, {} as AudioBuffer)
     playSynthCue('impact')
     expect(spy.bufferSources - 2 * synthOnly).toBe(SAMPLE_CUES.impact!.length)
   })

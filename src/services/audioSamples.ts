@@ -1,16 +1,17 @@
 import type { SoundCue } from './audio'
 
 /**
- * Golpes grabados (pack «Impact Sounds» de Kenney, licencia CC0, en
- * `public/assets/audio/impacts`). El propietario pidió que los ataques no
+ * Sonidos grabados de Kenney, todos con licencia CC0, en `public/assets/audio`:
+ * `impacts` (Impact Sounds), `rpg` (RPG Audio), `interface` (Interface
+ * Sounds), `ui` (UI Audio) y `jingles` (Music Jingles). Golpes grabados: El propietario pidió que los ataques no
  * sonaran «rayantes y mecánicos»: para estas señales suena una grabación real
  * elegida al azar entre sus variantes, con un pequeño cambio de velocidad para
  * que dos golpes seguidos nunca sean idénticos. Las señales sin muestras, o si
  * un archivo no carga, siguen con el sintetizador de `audio.ts`.
  */
 export interface SampleLayer {
-  /** Nombre base del archivo, sin `_00N.ogg`. */
-  readonly name: string
+  /** Variantes de la capa, relativas a `assets/audio/`; suena una al azar. */
+  readonly files: readonly string[]
   /** Volumen relativo de esta capa. */
   readonly gain: number
   /** Velocidad de reproducción (por debajo de 1 suena más grave y pesado). */
@@ -19,30 +20,46 @@ export interface SampleLayer {
   readonly at?: number
 }
 
-const VARIANTS = 5
+/** Las cinco variantes `_000…_004` de un golpe de Impact Sounds. */
+const impact = (name: string): readonly string[] => Array.from({ length: 5 }, (_, index) => `impacts/${name}_${String(index).padStart(3, '0')}.ogg`)
+const numbered = (folder: string, name: string, from: number, to: number, pad = 0): readonly string[] =>
+  Array.from({ length: to - from + 1 }, (_, index) => `${folder}/${name}${String(from + index).padStart(pad, '0')}.ogg`)
 
 export const SAMPLE_CUES: Partial<Record<SoundCue, readonly SampleLayer[]>> = {
-  attack: [{ name: 'impactPunch_medium', gain: 0.9 }],
-  'attack-slash': [{ name: 'impactMetal_light', gain: 0.85 }, { name: 'impactPlate_light', gain: 0.45, at: 0.02 }],
-  'attack-claw': [{ name: 'impactSoft_medium', gain: 0.95, rate: 1.1 }],
-  'attack-crush': [{ name: 'impactPunch_heavy', gain: 1 }, { name: 'impactWood_heavy', gain: 0.55, rate: 0.85, at: 0.02 }],
-  'attack-arrow': [{ name: 'impactWood_light', gain: 0.8, rate: 1.15 }],
-  'attack-shot': [{ name: 'impactPlank_medium', gain: 0.9 }],
-  impact: [{ name: 'impactPunch_medium', gain: 0.9 }, { name: 'impactPlate_medium', gain: 0.4, at: 0.015 }],
-  destroy: [{ name: 'impactPlate_heavy', gain: 1, rate: 0.9 }, { name: 'impactMetal_heavy', gain: 0.6, rate: 0.8, at: 0.06 }],
-  land: [{ name: 'impactSoft_heavy', gain: 0.9, rate: 0.85 }],
-  move: [{ name: 'footstep_concrete', gain: 0.55 }],
-  'move-heavy': [{ name: 'footstep_wood', gain: 0.8, rate: 0.7 }, { name: 'impactSoft_heavy', gain: 0.35, rate: 0.7 }],
-  shield: [{ name: 'impactMetal_medium', gain: 0.75 }],
-  freeze: [{ name: 'impactGlass_medium', gain: 0.75 }],
-  thunder: [{ name: 'impactMining', gain: 0.9, rate: 0.75 }],
-  ui: [{ name: 'impactGeneric_light', gain: 0.45, rate: 1.2 }],
+  attack: [{ files: impact('impactPunch_medium'), gain: 0.9 }],
+  // El tajo suma el corte de una hoja (RPG Audio) al choque de metal.
+  'attack-slash': [{ files: impact('impactMetal_light'), gain: 0.85 }, { files: impact('impactPlate_light'), gain: 0.45, at: 0.02 },
+    { files: ['rpg/knifeSlice.ogg', 'rpg/knifeSlice2.ogg'], gain: 0.5 }],
+  'attack-claw': [{ files: impact('impactSoft_medium'), gain: 0.95, rate: 1.1 }],
+  'attack-crush': [{ files: impact('impactPunch_heavy'), gain: 1 }, { files: impact('impactWood_heavy'), gain: 0.55, rate: 0.85, at: 0.02 }],
+  'attack-arrow': [{ files: impact('impactWood_light'), gain: 0.8, rate: 1.15 }],
+  'attack-shot': [{ files: impact('impactPlank_medium'), gain: 0.9 }],
+  impact: [{ files: impact('impactPunch_medium'), gain: 0.9 }, { files: impact('impactPlate_medium'), gain: 0.4, at: 0.015 }],
+  destroy: [{ files: impact('impactPlate_heavy'), gain: 1, rate: 0.9 }, { files: impact('impactMetal_heavy'), gain: 0.6, rate: 0.8, at: 0.06 }],
+  land: [{ files: impact('impactSoft_heavy'), gain: 0.9, rate: 0.85 }],
+  move: [{ files: impact('footstep_concrete'), gain: 0.55 }],
+  'move-heavy': [{ files: impact('footstep_wood'), gain: 0.8, rate: 0.7 }, { files: impact('impactSoft_heavy'), gain: 0.35, rate: 0.7 }],
+  shield: [{ files: impact('impactMetal_medium'), gain: 0.75 }],
+  freeze: [{ files: impact('impactGlass_medium'), gain: 0.75 }],
+  thunder: [{ files: impact('impactMining'), gain: 0.9, rate: 0.75 }],
+  // Cartas y Esencia (RPG Audio): papel al robar, monedas al bajar una fuente,
+  // libro que se abre al revelar.
+  draw: [{ files: numbered('rpg', 'bookFlip', 1, 3), gain: 0.7 }],
+  resource: [{ files: ['rpg/handleCoins.ogg', 'rpg/handleCoins2.ogg'], gain: 0.6 }],
+  reveal: [{ files: ['rpg/bookOpen.ogg'], gain: 0.7 }],
+  // Interfaz (UI Audio e Interface Sounds).
+  ui: [{ files: numbered('ui', 'click', 1, 5), gain: 0.5 }],
+  turn: [{ files: numbered('interface', 'confirmation_', 1, 4, 3), gain: 0.55 }],
+  // Fanfarrias de orquesta (Music Jingles): elegidas por análisis, la de
+  // victoria acaba en acorde mayor y sube; la de derrota, menor y baja.
+  victory: [{ files: ['jingles/jingles_HIT15.ogg'], gain: 0.85 }],
+  defeat: [{ files: ['jingles/jingles_HIT03.ogg'], gain: 0.85 }],
 }
 
 /** Todos los archivos que hay que cargar, sin repetir. */
 export const sampleFiles = (): readonly string[] => [...new Set(Object.values(SAMPLE_CUES)
   .flatMap((layers) => layers ?? [])
-  .flatMap((layer) => Array.from({ length: VARIANTS }, (_, index) => `${layer.name}_${String(index).padStart(3, '0')}.ogg`)))]
+  .flatMap((layer) => layer.files))]
 
 const baseUrl = (): string => {
   try {
@@ -65,7 +82,7 @@ export const preloadSamples = (context: BaseAudioContext): Promise<void> => {
   if (typeof fetch !== 'function' || typeof context.decodeAudioData !== 'function') return Promise.resolve()
   loading = Promise.all(sampleFiles().map(async (file) => {
     try {
-      const response = await fetch(`${baseUrl()}assets/audio/impacts/${file}`)
+      const response = await fetch(`${baseUrl()}assets/audio/${file}`)
       if (!response.ok) return
       buffers.set(file, await context.decodeAudioData(await response.arrayBuffer()))
     } catch {
@@ -76,8 +93,8 @@ export const preloadSamples = (context: BaseAudioContext): Promise<void> => {
 }
 
 /** Variante al azar ya cargada de una capa, o nada si no hay ninguna. */
-const pickBuffer = (name: string): AudioBuffer | undefined => {
-  const ready = Array.from({ length: VARIANTS }, (_, index) => buffers.get(`${name}_${String(index).padStart(3, '0')}.ogg`))
+const pickBuffer = (files: readonly string[]): AudioBuffer | undefined => {
+  const ready = files.map((file) => buffers.get(file))
     .filter((buffer): buffer is AudioBuffer => buffer !== undefined)
   return ready[Math.floor(Math.random() * ready.length)]
 }
@@ -95,7 +112,7 @@ export const playSampleCue = (
 ): boolean => {
   const layers = SAMPLE_CUES[cue]
   if (!layers) return false
-  const ready = layers.map((layer) => ({ layer, buffer: pickBuffer(layer.name) }))
+  const ready = layers.map((layer) => ({ layer, buffer: pickBuffer(layer.files) }))
   if (!ready[0]?.buffer) return false
   const jitter = 0.94 + Math.random() * 0.12
   for (const { layer, buffer } of ready) {

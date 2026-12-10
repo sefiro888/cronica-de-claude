@@ -497,6 +497,9 @@ export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0): void 
   // Golpes, pasos y estados suenan con grabaciones (audioSamples.ts); el
   // sintetizador queda debajo, muy bajo, solo para dar el timbre de la facción.
   const sampled = playSampleCue(active.context, cue, output, active.reverb, startAt)
+  // Las fanfarrias grabadas ya son una melodía: la sintetizada debajo
+  // chocaría con ella, así que solo suena si la grabación no está.
+  if (sampled && (cue === 'victory' || cue === 'defeat')) return
   const level = sampled ? 0.22 : 1
   for (const voice of factionVoices(voicesForCue(cue), faction)) {
     renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, level, output)
