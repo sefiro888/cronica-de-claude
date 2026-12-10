@@ -173,7 +173,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 ## Calidad y entrega
 139. 🟢 Repositorio cronica-de-claude y GitHub Pages
 140. 🟢 README con el enlace de juego correcto
-141. 🟡 Semilla reproducible (`?seed=`; falta mostrarla en partida)
+141. 🟢 Semilla reproducible — `?seed=` y visible en la crónica con «Copiar enlace»
 142. 🔴 Rama y PR por bloque
 143. 🔴 Plantilla de PR con verificación
 144. 🔴 Notas de versión en el menú

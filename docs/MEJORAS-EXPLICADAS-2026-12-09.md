@@ -197,7 +197,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 
 139. 🟢 **Repositorio y GitHub Pages.** El juego está en sefiro888/cronica-de-claude y se publica solo en la web.
 140. 🟢 **README con el enlace correcto.** La portada del repositorio apunta al enlace bueno del juego.
-141. 🟡 **Semilla reproducible.** Con `?seed=` en la dirección se repite la misma partida. Falta mostrar la semilla dentro de la partida.
+141. 🟢 **Semilla reproducible.** Hecho (10 dic.): al abrir la crónica se ve la semilla de la partida y un botón copia el enlace para repetirla. Con `?seed=` en la dirección se repite la misma partida. Falta mostrar la semilla dentro de la partida.
 142. 🔴 **Rama y PR por bloque.** Trabajar cada bloque en su rama y revisarlo antes de unirlo.
 143. 🔴 **Plantilla de PR.** Una lista fija de comprobaciones en cada revisión.
 144. 🔴 **Notas de versión en el menú.** Ver las novedades desde el propio juego.

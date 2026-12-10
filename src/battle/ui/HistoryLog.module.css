@@ -48,3 +48,8 @@
 .turnGrid span[data-owner='player'] { background: rgba(216, 178, 94, 0.85); color: #1b1305; }
 .turnGrid span[data-owner='ai'] { background: rgba(196, 72, 62, 0.9); color: #fff; }
 .turnGrid small { position: absolute; right: 1px; bottom: 0; font-size: 7px; }
+
+/* Mejora 141 · semilla visible para repetir la partida. */
+.seed { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: rgba(234, 223, 198, 0.7); font-size: 10px; }
+.seed code { color: #f3e7cc; }
+.seed button { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; font-size: 10px; cursor: pointer; }

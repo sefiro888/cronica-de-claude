@@ -15,6 +15,8 @@ interface HistoryLogProps {
   readonly entries: readonly string[]
   /** Mejora 78: tablero al final de cada turno; pulsar «Turno N» lo despliega. */
   readonly turnBoards?: Readonly<Record<number, TurnBoard>>
+  /** Mejora 141: semilla de la partida, para repetirla con «?seed=». */
+  readonly seed?: number
 }
 
 const FILTERS: readonly { id: Filter; label: string }[] = [
@@ -33,7 +35,8 @@ const isTyping = (target: EventTarget | null) =>
  * flechas. La tecla C la abre desde cualquier parte para repasar qué hizo la
  * IA sin buscar el panel con el ratón.
  */
-export const HistoryLog = memo(function HistoryLog({ chronicle, entries, turnBoards }: HistoryLogProps) {
+export const HistoryLog = memo(function HistoryLog({ chronicle, entries, turnBoards, seed }: HistoryLogProps) {
+  const [copied, setCopied] = useState(false)
   const [open, setOpen] = useState(false)
   const [shownTurn, setShownTurn] = useState<number>()
   const [filter, setFilter] = useState<Filter>('all')
@@ -145,6 +148,15 @@ export const HistoryLog = memo(function HistoryLog({ chronicle, entries, turnBoa
               </li>
             ))}
           </ol>
+          {seed !== undefined && (
+            <p className={styles.seed} data-testid="match-seed">
+              Semilla <code>{seed}</code>
+              <button type="button" onClick={() => {
+                const link = `${window.location.origin}${withBase('/battle')}?seed=${seed}`
+                void navigator.clipboard?.writeText(link).then(() => setCopied(true), () => setCopied(false))
+              }}>{copied ? 'Enlace copiado' : 'Copiar enlace'}</button>
+            </p>
+          )}
         </>
       ) : (
         latest && <p className={styles.latest}>{latest.text}</p>

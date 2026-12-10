@@ -2,6 +2,18 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 141: semilla visible en la crónica (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `HistoryLog` recibe `seed` (`match.seed`). Abierta, muestra «Semilla N»
+  y «Copiar enlace».
+- El enlace es `origin + withBase('/battle') + ?seed=N` y se copia con el
+  portapapeles.
+- En GitHub Pages el enlace directo funciona porque el flujo copia
+  `index.html` a `404.html`.
+- Verificado en la vista previa: «Semilla 7», igual que en el estado
+  guardado.
+- Pruebas: Vitest 1286; e2e de la crónica, 13 verdes.
+
 ## Mejora 9: tamaño mínimo de las etiquetas al alejar la cámara (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **Diagnóstico:**
