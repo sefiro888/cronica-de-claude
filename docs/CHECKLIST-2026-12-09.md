@@ -126,7 +126,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 102. 🟢 Posición del mazo físico en todos los escenarios — e2e en los 26 escenarios a 1366 × 768 y revisadas las capturas
 103. 🟡 Decoración animada y efectos por facción; traer lo útil de Argon — hecho: los remates de facción se mueven (estandarte, llama, cristales, runas, gema, ídolo); falta revisar Argon
 104. 🔴 Revisar el audio jugando
-105. 🔴 Clima por escenario
+105. 🟢 Clima por escenario — cada uno de los 26 escenarios tiene un clima distinto (antes se compartía por tipo de losa)
 106. 🔴 Ciclo de luz durante la partida
 107. 🟢 Música adaptativa — ya existía: capa de tensión (`setBattleTension`) que crece con los turnos y la Vida del Nexo más tocado
 108. 🔴 Tema musical por facción

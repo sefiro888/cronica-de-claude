@@ -3,7 +3,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, NormalBlending } from 'three'
 import type { AmbientLight, Group, Mesh, MeshBasicMaterial, Points, PointsMaterial } from 'three'
 import type { AnimationEvent } from '../game'
-import type { GraphicsQuality } from '../store/preferences'
+import type { GraphicsQuality, ScenarioId } from '../store/preferences'
 import { creatureKind, damageKind } from './creatureFx'
 import { gridToWorldX, gridToWorldZ } from './grid/gridCoordinates'
 import { useBattleStrain } from './scenarios/BattleClimate'
@@ -23,7 +23,7 @@ const isHeavy = (event?: AnimationEvent) =>
 
 // ── Clima ────────────────────────────────────────────────────────────────
 
-interface WeatherLook {
+export interface WeatherLook {
   readonly color: string
   readonly count: number
   readonly size: number
@@ -53,14 +53,46 @@ const WEATHER: Readonly<Record<SkyStyle, WeatherLook>> = {
   stone: { color: '#ffe6b0', count: 90, size: 0.07, fall: 0.15, drift: 0.4, glow: true },
 }
 
+/**
+ * Mejora 105 · clima propio de cada escenario. Varios escenarios compartían
+ * losa y, con ella, el mismo clima (seis con piedra, cuatro con musgo, cinco
+ * con bosque). Estos lo cambian por uno de su sitio; el resto usa el de su
+ * losa.
+ */
+export const SCENARIO_WEATHER: Partial<Record<ScenarioId, WeatherLook>> = {
+  // Piedra
+  'aether-citadel': { color: '#8fd4ff', count: 140, size: 0.08, fall: -0.45, drift: 0.3, glow: true },
+  'puerta-profunda': { color: '#a89c8c', count: 160, size: 0.06, fall: 0.35, drift: 0.2, glow: false },
+  'laberinto-minotauros': { color: '#d8bc8a', count: 220, size: 0.065, fall: 0.2, drift: 2.6, glow: false },
+  'bastion-alba': { color: '#fff6e0', count: 90, size: 0.13, fall: 0.45, drift: 0.7, glow: false },
+  'acropolis-olimpo': { color: '#b9c98a', count: 100, size: 0.11, fall: 0.55, drift: 1.3, glow: false },
+  // Musgo
+  'caverna-micelio': { color: '#b8f27a', count: 180, size: 0.08, fall: -0.35, drift: 0.25, glow: true },
+  'umbral-vacio': { color: '#b06ae0', count: 170, size: 0.09, fall: -0.5, drift: 0.35, glow: true },
+  'cripta-plaga': { color: '#9fb36a', count: 200, size: 0.07, fall: 0.4, drift: 0.3, glow: false },
+  // Bosque
+  'llanura-centauros': { color: '#e8e0a0', count: 160, size: 0.07, fall: 0.15, drift: 3, glow: false },
+  'bestiary-ravine': { color: '#a07a4a', count: 120, size: 0.1, fall: 0.6, drift: 1.6, glow: false },
+  'valle-colosos': { color: '#c9b48a', count: 200, size: 0.07, fall: 0.3, drift: 1.5, glow: false },
+  'lago-kalevala': { color: '#d9ff9a', count: 90, size: 0.07, fall: -0.1, drift: 0.3, glow: true },
+  // Resto
+  'puerto-corsarios': { color: '#e6f4ff', count: 260, size: 0.06, fall: 0.2, drift: 3.5, glow: false },
+  'bastion-orcos': { color: '#8a7a6a', count: 220, size: 0.09, fall: 0.5, drift: 1, glow: false },
+  'desguace-goblin': { color: '#d6e85a', count: 170, size: 0.07, fall: -1.6, drift: 0.5, glow: true },
+  'baluarte-tercios': { color: '#cfc6b8', count: 200, size: 0.09, fall: 0.1, drift: 1.2, glow: false },
+}
+
+/** Clima con el que se juega en un escenario: el suyo o, si no tiene, el de su losa. */
+export const weatherFor = (style: SkyStyle, scenario?: ScenarioId): WeatherLook => (scenario && SCENARIO_WEATHER[scenario]) || WEATHER[style]
+
 /** Número pseudoaleatorio estable en [0, 1) para una semilla entera. */
 const hash = (seed: number) => { const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x) }
 
 const SPAN = 22
 const HEIGHT = 12
 
-function Weather({ style, quality, reducedMotion, event }: { style: SkyStyle; quality: GraphicsQuality; reducedMotion: boolean; event?: AnimationEvent }) {
-  const look = WEATHER[style]
+function Weather({ style, scenario, quality, reducedMotion, event }: { style: SkyStyle; scenario?: ScenarioId; quality: GraphicsQuality; reducedMotion: boolean; event?: AnimationEvent }) {
+  const look = weatherFor(style, scenario)
   const strain = useBattleStrain()
   const count = Math.round(look.count * (quality === 'high' ? 1 : 0.5))
   const points = useRef<Points>(null)
@@ -287,12 +319,12 @@ export function StepRipple({ at, tone, durationMs }: { at: readonly [number, num
   )
 }
 
-export const BattleSkies = memo(function BattleSkies({ style, quality, reducedMotion, event, turn }: {
-  style: SkyStyle; quality: GraphicsQuality; reducedMotion: boolean; event?: AnimationEvent; turn: number
+export const BattleSkies = memo(function BattleSkies({ style, scenario, quality, reducedMotion, event, turn }: {
+  style: SkyStyle; scenario?: ScenarioId; quality: GraphicsQuality; reducedMotion: boolean; event?: AnimationEvent; turn: number
 }) {
   return (
     <>
-      <Weather style={style} quality={quality} reducedMotion={reducedMotion} event={event} />
+      <Weather key={scenario ?? style} style={style} scenario={scenario} quality={quality} reducedMotion={reducedMotion} event={event} />
       <TensionLight reducedMotion={reducedMotion} />
       {quality !== 'low' && <DistantFlyers style={style} reducedMotion={reducedMotion} event={event} />}
       <BattleScars event={event} turn={turn} />

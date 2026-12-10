@@ -2323,7 +2323,7 @@ function Scene(props: Board3DProps) {
       </group>
       {/* Clima, luz de tensión, criaturas lejanas y cicatrices: dentro del
           proveedor de clima porque leen su tensión. */}
-      {decorReady && <BattleSkies style={terrainStyle} quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} turn={props.state.turn} />}
+      {decorReady && <BattleSkies style={terrainStyle} scenario={props.scenario} quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} turn={props.state.turn} />}
       </BattleClimateProvider>
       <group name="battle-view" rotation={[0, props.localPlayerId === 'ai' ? Math.PI : 0, 0]}>
       <BoardRim style={terrainStyle} />

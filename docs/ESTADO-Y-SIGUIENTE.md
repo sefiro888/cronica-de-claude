@@ -68,6 +68,13 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
     del Alba (6 fuentes propias, 2 agotadas; 4 del rival).
   - Prueba: `EssenceCrystals.test.ts`. e2e `battle-ui` y `mobile`, 26
     verdes. 🟢
+- **105 · clima por escenario.** `BattleSkies` recibe `scenario`;
+  `SCENARIO_WEATHER` da clima propio a 16 escenarios que compartían losa y
+  `weatherFor` cae al de la losa en el resto.
+  - Comprobado leyendo la escena: Umbral `#b06ae0`×170, Micelio
+    `#b8f27a`×180, Puerto `#e6f4ff`×260 y Corte Solar con el de piedra.
+  - Prueba: `BattleSkies.test.ts` (ningún clima se repite en los 26). e2e
+    `scenery-renewal` y `new-faction-routes` en verde. 🟢
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.
