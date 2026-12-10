@@ -1,0 +1,313 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`banco de regresión de la IA por facción > arcane 1`] = `
+{
+  "nexus": {
+    "arcane": 0,
+    "samsara": 35,
+  },
+  "rival": "samsara",
+  "turn": 62,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > bestiario 1`] = `
+{
+  "nexus": {
+    "bestiario": 34,
+    "orcos": 0,
+  },
+  "rival": "orcos",
+  "turn": 33,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > centauros 1`] = `
+{
+  "nexus": {
+    "centauros": 0,
+    "shadow": 35,
+  },
+  "rival": "shadow",
+  "turn": 34,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > colosos 1`] = `
+{
+  "nexus": {
+    "colosos": 0,
+    "duna": 35,
+  },
+  "rival": "duna",
+  "turn": 38,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > corsarios 1`] = `
+{
+  "nexus": {
+    "arcane": 30,
+    "corsarios": 0,
+  },
+  "rival": "arcane",
+  "turn": 42,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > duna 1`] = `
+{
+  "nexus": {
+    "duna": 0,
+    "plaga": 31,
+  },
+  "rival": "plaga",
+  "turn": 40,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > enanos 1`] = `
+{
+  "nexus": {
+    "enanos": 0,
+    "order": 35,
+  },
+  "rival": "order",
+  "turn": 46,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > fimbul 1`] = `
+{
+  "nexus": {
+    "fimbul": 35,
+    "marea": 0,
+  },
+  "rival": "marea",
+  "turn": 75,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > forja 1`] = `
+{
+  "nexus": {
+    "enanos": 0,
+    "forja": 35,
+  },
+  "rival": "enanos",
+  "turn": 45,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > fury 1`] = `
+{
+  "nexus": {
+    "fimbul": 35,
+    "fury": 0,
+  },
+  "rival": "fimbul",
+  "turn": 34,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > goblins 1`] = `
+{
+  "nexus": {
+    "centauros": 0,
+    "goblins": 35,
+  },
+  "rival": "centauros",
+  "turn": 51,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > hongos 1`] = `
+{
+  "nexus": {
+    "hongos": 0,
+    "nature": 35,
+  },
+  "rival": "nature",
+  "turn": 44,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > jade 1`] = `
+{
+  "nexus": {
+    "goblins": 0,
+    "jade": 35,
+  },
+  "rival": "goblins",
+  "turn": 33,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > kalevala 1`] = `
+{
+  "nexus": {
+    "colosos": 0,
+    "kalevala": 30,
+  },
+  "rival": "colosos",
+  "turn": 23,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > marea 1`] = `
+{
+  "nexus": {
+    "hongos": 0,
+    "marea": 35,
+  },
+  "rival": "hongos",
+  "turn": 39,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > minotauros 1`] = `
+{
+  "nexus": {
+    "minotauros": 0,
+    "void": 35,
+  },
+  "rival": "void",
+  "turn": 48,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > nature 1`] = `
+{
+  "nexus": {
+    "jade": 35,
+    "nature": 0,
+  },
+  "rival": "jade",
+  "turn": 30,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > olimpo 1`] = `
+{
+  "nexus": {
+    "olimpo": 33,
+    "tercios": 0,
+  },
+  "rival": "tercios",
+  "turn": 19,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > orcos 1`] = `
+{
+  "nexus": {
+    "fury": 0,
+    "orcos": 34,
+  },
+  "rival": "fury",
+  "turn": 43,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > order 1`] = `
+{
+  "nexus": {
+    "olimpo": 0,
+    "order": 27,
+  },
+  "rival": "olimpo",
+  "turn": 36,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > plaga 1`] = `
+{
+  "nexus": {
+    "corsarios": 0,
+    "plaga": 35,
+  },
+  "rival": "corsarios",
+  "turn": 25,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > samsara 1`] = `
+{
+  "nexus": {
+    "forja": 0,
+    "samsara": 35,
+  },
+  "rival": "forja",
+  "turn": 55,
+  "winner": "player",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > shadow 1`] = `
+{
+  "nexus": {
+    "shadow": 35,
+    "sol": 24,
+  },
+  "rival": "sol",
+  "turn": 81,
+  "winner": "sin terminar",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > sol 1`] = `
+{
+  "nexus": {
+    "kalevala": 29,
+    "sol": 0,
+  },
+  "rival": "kalevala",
+  "turn": 26,
+  "winner": "ai",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > tercios 1`] = `
+{
+  "nexus": {
+    "minotauros": 28,
+    "tercios": 22,
+  },
+  "rival": "minotauros",
+  "turn": 81,
+  "winner": "sin terminar",
+}
+`;
+
+exports[`banco de regresión de la IA por facción > void 1`] = `
+{
+  "nexus": {
+    "bestiario": 0,
+    "void": 28,
+  },
+  "rival": "bestiario",
+  "turn": 51,
+  "winner": "player",
+}
+`;

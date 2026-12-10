@@ -2,6 +2,21 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 34: banco de regresión de la IA por facción (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/game/ai-regression.test.ts`: cada uno de los 26 mazos iniciales
+  juega una partida fija de IA contra IA (semilla 900 + índice; rival en
+  índice + 7, con 80 pasos como máximo).
+- El ganador, el turno y la Vida de los Nexos se guardan en
+  `src/game/__snapshots__/ai-regression.test.ts.snap`.
+- Es determinista: dos ejecuciones seguidas coinciden.
+- Si un cambio en la IA o en las cartas altera una partida, la prueba
+  falla. Revisa la diferencia y, si el cambio es buscado, actualiza con
+  `npx vitest run -u src/game/ai-regression.test.ts`.
+- No es un objetivo de equilibrio: el equilibrio sigue aparcado.
+- Estado inicial: 13 victorias del primer jugador, 11 del segundo y 2
+  partidas sin terminar en 80 pasos.
+
 ## Mejora 77: atajos configurables; la vista de jugadas pasa a J (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **Corrección:** la vista de jugadas de la mejora 73 usaba V, que ya era
