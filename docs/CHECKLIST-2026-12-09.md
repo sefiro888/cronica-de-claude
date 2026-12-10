@@ -283,7 +283,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 
 ### Interfaz en batalla
 227. 🟢 V77 · Banner de turno con facción — ya existía (aviso de turno con el comandante)
-228. 🟡 V78 · Reserva de Esencia con cristales 3D — la reserva ya muestra una gema con el sigilo de cada fuente; faltan cristales en 3D
+228. 🟢 V78 · Reserva de Esencia con cristales 3D — arco de cristales 3D junto a cada altar, uno por fuente: brillan y giran si están disponibles, apagados en el suelo si están agotados
 229. 🟢 V79 · Coste pagado visible — hecho: «−N» flotante junto a la reserva al gastar Esencia
 230. 🟢 V80 · Mano con cartas jugables destacadas — ya existía
 231. 🟢 V81 · Botón de fin de turno con latido — hecho

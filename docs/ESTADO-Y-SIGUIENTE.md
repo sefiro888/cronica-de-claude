@@ -56,6 +56,18 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
   - Revisado con capturas antes y después de atacar al Nexo en Caldera.
   - Prueba: `BackdropCrumble.test.ts`. e2e `battle-ui` y
     `duelos-y-poderes`, 19 verdes. 🟢
+- **228 · cristales de Esencia en el campo.** Nuevo
+  `src/battle/EssenceCrystals.tsx`, uno por jugador en `Board3D`.
+  - Hasta 12 cristales (octaedros) en arco hacia fuera del altar
+    (`crystalSlot`), con `accentColor` de la facción de cada fuente.
+  - Disponibles: flotan a 0,32 y giran. Agotados: oscurecidos, tumbados en
+    el suelo. Con movimiento reducido no giran.
+  - Una `instancedMesh` por jugador con color por instancia y material
+    básico: dos llamadas de dibujo en total, sin luces.
+  - La reserva HTML no cambia. Revisado con capturas en Caldera y Bastión
+    del Alba (6 fuentes propias, 2 agotadas; 4 del rival).
+  - Prueba: `EssenceCrystals.test.ts`. e2e `battle-ui` y `mobile`, 26
+    verdes. 🟢
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.

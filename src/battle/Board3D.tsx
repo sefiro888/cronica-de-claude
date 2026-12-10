@@ -66,6 +66,7 @@ import { ImpactFlash } from './ImpactFlash'
 import { attackKindFor } from './attackStyle'
 import { ArenaReaction } from './ArenaReaction'
 import { BackdropCrumble } from './BackdropCrumble'
+import { EssenceCrystals } from './EssenceCrystals'
 import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_FALLEN, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
@@ -2519,6 +2520,8 @@ function Scene(props: Board3DProps) {
       {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
       <ArenaReaction event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <BackdropCrumble event={props.activeEvent} reducedMotion={props.reducedMotion} />
+      <EssenceCrystals owner="player" resources={props.state.players.player.resources} reducedMotion={props.reducedMotion} />
+      <EssenceCrystals owner="ai" resources={props.state.players.ai.resources} reducedMotion={props.reducedMotion} />
       {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} /></group>}
       <group name={REFLECTION_SKIP_FALLEN}>
         {/* Las bajas usan la textura de su carta. Si llegan antes de que acabe

@@ -308,7 +308,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 
 ### Interfaz en batalla
 227. 🟢 **V77 · Banner de turno con facción.**
-228. 🟡 **V78 · Cristales 3D en la reserva.** La reserva muestra una gema por fuente, pero plana; faltan cristales en 3D. Enlaza con la nueva propuesta de gasto de Esencia.
+228. 🟢 **V78 · Cristales 3D en la reserva.** La reserva muestra una gema por fuente, pero plana; faltan cristales en 3D. Enlaza con la nueva propuesta de gasto de Esencia. Hecho (10 dic.): alrededor del altar de cada jugador flota un arco de cristales en 3D, uno por fuente y del color de su facción. Los disponibles brillan y giran; los agotados se apagan y caen al suelo. Así también ves de un vistazo cuánta Esencia le queda al rival.
 229. 🟢 **V79 · Coste pagado visible.** «−N» que flota junto a la reserva al gastar.
 230. 🟢 **V80 · Cartas jugables destacadas.**
 231. 🟢 **V81 · Fin de turno con latido.** El botón late cuando ya no puedes hacer nada.
