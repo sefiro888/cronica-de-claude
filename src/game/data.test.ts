@@ -63,7 +63,8 @@ describe('catálogo del Nexo', () => {
       expect(existsSync(join(process.cwd(), 'public', card.art.fallback))).toBe(true);
       // Arte final integrado: todo id del set debe tener su WebP real.
       expect(existsSync(join(process.cwd(), 'public', card.art.webp)), `${card.id}.webp`).toBe(true);
-      expect(card.rules.length).toBeGreaterThan(10);
+      // Una carta cuyo dosier es solo una palabra clave («Guardián.») tiene un texto breve.
+      expect(card.rules.length, card.id).toBeGreaterThan(card.keywords.length ? 5 : 10);
       expect(card.flavor.length).toBeGreaterThan(10);
       expect(Object.values(card.vfx).some(Boolean)).toBe(true);
     }

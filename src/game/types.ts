@@ -716,7 +716,7 @@ export interface BoardDecision {
   readonly id: string;
   readonly owner: PlayerId;
   readonly sourceCardId: string;
-  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist' | 'ally';
+  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist' | 'ally' | 'enemy';
   readonly remaining: number;
   readonly chosenIds: readonly string[];
   readonly optional: boolean;
@@ -728,9 +728,11 @@ export interface BoardDecision {
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
-  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede';
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede';
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */
   readonly excludePieceId?: string;
+  /** Piezas entre las que se elige (decisión `enemy`). */
+  readonly candidateIds?: readonly string[];
   readonly networkSourceId?: string;
 }
 

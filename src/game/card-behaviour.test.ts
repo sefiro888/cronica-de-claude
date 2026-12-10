@@ -224,7 +224,9 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
       // Mejora 41: necesitan una red de Hongos; su escenario está en hongos-dossier.test.ts.
       'hongos-la-gran-conexion',
       // Exige una aliada en Niebla: tiene su propia prueba en corsarios-dossier.test.ts.
-      'corsarios-abordaje-entre-brumas']);
+      'corsarios-abordaje-entre-brumas',
+      // Exige una estructura aliada: tiene su propia prueba en enanos-dossier.test.ts.
+      'enanos-la-puerta-resiste']);
     for (const card of CARDS.filter((candidate) => candidate.type === 'instant' && !SITUATIONAL.has(candidate.id))) {
       let acted = false;
       for (const board of BOARDS) {

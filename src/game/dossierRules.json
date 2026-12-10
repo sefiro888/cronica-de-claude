@@ -325,7 +325,7 @@
       "effects": [
         {
           "kind": "passive",
-          "id": "corsair-entry-ally-attack",
+          "id": "entry-adjacent-ally-attack",
           "value": 1
         }
       ]
@@ -476,6 +476,210 @@
         {
           "kind": "passive",
           "id": "corsair-start-scry-mist-draw",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-explorador-del-umbral": {
+      "rules": "Al entrar, escruta 1.",
+      "effects": [
+        {
+          "kind": "scry",
+          "amount": 1
+        }
+      ]
+    },
+    "enanos-heraldo-del-porton": {
+      "rules": "Al entrar, otra unidad aliada adyacente gana +1 Ataque hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-adjacent-ally-attack",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-veterano-de-las-profundidades": {
+      "rules": "Guardián.",
+      "effects": []
+    },
+    "enanos-tallador-de-runas-de-piedra": {
+      "rules": "Al entrar, una estructura aliada recupera 2 de Resistencia.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-heal-structure",
+          "value": 2
+        }
+      ]
+    },
+    "enanos-constructor-de-murallas": {
+      "rules": "Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-entry-gate",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-centinela-del-salon": {
+      "rules": "Al entrar, gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-self-shield",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-portador-del-gran-escudo": {
+      "rules": "Guardián. Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-adjacent-ally-shield",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-defensor-de-los-ancestros": {
+      "rules": "Mientras controles una puerta cerrada, tiene +1 Ataque.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-closed-gate-attack",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-abrir-las-puertas": {
+      "rules": "Abre hasta dos puertas propias. Una unidad aliada gana +1 Movimiento hasta el final del turno.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-open-gates-move",
+          "value": 2
+        }
+      ]
+    },
+    "enanos-alarma-del-baluarte": {
+      "rules": "Tus unidades ganan escudo 1.",
+      "effects": [
+        {
+          "kind": "shield-all-allies",
+          "amount": 1
+        }
+      ]
+    },
+    "enanos-cerco-de-escudos": {
+      "rules": "Dos unidades aliadas elegidas ganan escudo 2 cada una.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "choose-allies-shield",
+          "value": 2
+        }
+      ]
+    },
+    "enanos-ultima-linea": {
+      "rules": "Una unidad aliada gana +2/+2 permanente y Guardián.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "target-permanent-buff",
+          "value": 2
+        },
+        {
+          "kind": "grant-keyword",
+          "keyword": "guard"
+        }
+      ]
+    },
+    "enanos-camino-seguro": {
+      "rules": "Mueve una unidad aliada una casilla a un destino legal; gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-safe-path",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-juramento-del-portero": {
+      "rules": "Una unidad aliada gana +1/+2 permanente. Si está adyacente a una puerta propia, roba 1 carta.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-oath"
+        }
+      ]
+    },
+    "enanos-la-puerta-resiste": {
+      "rules": "Repara 3 de Resistencia a una estructura aliada y cura 3 de Vida a tu Nexo.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "repair-target-structure",
+          "value": 3
+        },
+        {
+          "kind": "heal-nexus",
+          "amount": 3
+        }
+      ]
+    },
+    "enanos-puerta-de-los-ancestros": {
+      "rules": "Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-entry-gate",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-sala-de-las-llaves": {
+      "rules": "Al comienzo de tu turno, si controlas una puerta cerrada, escruta 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-start-scry-closed-gate",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-muralla-del-salon": {
+      "rules": "Al entrar, una unidad aliada adyacente gana escudo 1.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "entry-adjacent-ally-shield",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-atalaya-de-piedra": {
+      "rules": "Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana; en empate, eliges.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "start-strike-nearest-enemy",
+          "value": 1
+        }
+      ]
+    },
+    "enanos-gran-puerta-profunda": {
+      "rules": "Al entrar, crea hasta dos puertas cerradas en casillas vacías adyacentes. Al comienzo de tu turno, repara 1 a esta estructura.",
+      "effects": [
+        {
+          "kind": "passive",
+          "id": "dwarf-entry-gate",
+          "value": 2
+        },
+        {
+          "kind": "passive",
+          "id": "start-repair-self",
           "value": 1
         }
       ]

@@ -130,7 +130,7 @@ const chooseEnemyTarget = (state: MatchState, card: CardDefinition, me: PlayerId
 
 const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): SpellTarget | undefined => {
   if (card.id === 'bajo-los-helechos' || card.id === 'la-ley-del-mas-grande'
-    || card.effects.some((effect) => effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape'].includes(effect.id))) {
+    || card.effects.some((effect) => effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure'].includes(effect.id))) {
     const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
       .sort((a, b) => (CARD_BY_ID[b.cardId]?.attack ?? 0) - (CARD_BY_ID[a.cardId]?.attack ?? 0))[0];
     return ally ? { kind: 'piece', pieceId: ally.instanceId } : undefined;

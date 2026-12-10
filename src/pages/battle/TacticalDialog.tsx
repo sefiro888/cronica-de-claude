@@ -16,12 +16,15 @@ const reasonTitles: Readonly<Record<string, string>> = {
   'ally-heal': 'Elige a qué unidad aliada curar',
   'ally-mist': 'Elige qué casilla propia cubre la Niebla',
   'ally-shift': 'Elige qué aliada adyacente se desplaza',
+  'ally-shield': 'Elige quién gana escudo',
+  'tower-strike': 'Empate: elige a qué enemiga dispara la atalaya',
+  'dwarf-safe-path': 'Elige la casilla del camino seguro',
   'corsair-boarding': 'Puedes mover una casilla a la unidad',
   'corsair-escape': 'Elige el destino de la huida',
   'corsair-leave-mist': 'Dejar Niebla en la casilla abandonada',
 };
 
-const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red', 'mycelium-power': 'Elige la red que florecerá', ally: 'Elige una unidad aliada' };
+const descriptions = { formation: 'Concede Formación', move: 'Elige una unidad y su destino', sink: 'Elige una unidad para Canto', line: 'Elige la fila o columna', gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red', 'mycelium-power': 'Elige la red que florecerá', ally: 'Elige una unidad aliada', enemy: 'Elige una unidad enemiga' };
 
 export function TacticalDialog({ match, onChoose }: { readonly match: MatchState; readonly onChoose: (action: GameAction) => void }) {
   const [selectedPiece, setSelectedPiece] = useState('');

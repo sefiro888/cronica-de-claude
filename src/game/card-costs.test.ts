@@ -33,6 +33,8 @@ const BOARDS: readonly (readonly BoardPiece[])[] = [
     piece('enemiga', 'oso-forestal', 'ai', 0, 2, { currentHealth: 2, statuses: [{ kind: 'infected', infectorId: 'player' }] })],
   [piece('aliada', 'concavenator-el-jorobado', 'player', 3, 5), piece('otra', 'oso-forestal', 'player', 4, 5),
     piece('enemiga', 'torre-horizonte', 'ai', 3, 2), piece('vecina', 'oso-forestal', 'ai', 4, 2)],
+  // Estructura propia dañada: La Puerta Resiste solo apunta a una estructura aliada.
+  [piece('muro', 'torre-horizonte', 'player', 3, 6, { currentHealth: 1 }), piece('enemiga', 'oso-forestal', 'ai', 3, 2)],
 ];
 
 const totalCost = (card: CardDefinition) =>

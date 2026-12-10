@@ -2,6 +2,40 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 41: Enanos según su dosier (10 de diciembre de 2026, Claude) — VIGENTE
+
+Las 20 cartas complementarias de Enanos ya siguen su dosier mediante
+`dossierRules.json`, que tiene 62 cartas.
+
+- Motor:
+  - Elección nueva de tipo `enemy` con `candidateIds` (Atalaya de Piedra:
+    en un empate de cercanía elige el jugador).
+  - Razón `ally-shield` para escudar a una aliada (Portador, Muralla, Cerco
+    de Escudos con dos elecciones). Las elecciones de aliada excluyen las ya
+    elegidas.
+  - Pasivas nuevas: `entry-self-shield`, `entry-adjacent-ally-shield`,
+    `dwarf-open-gates-move`, `choose-allies-shield`, `dwarf-safe-path`,
+    `dwarf-oath`, `repair-target-structure`,
+    `dwarf-start-scry-closed-gate`, `start-strike-nearest-enemy` y
+    `start-repair-self`.
+  - Se reutilizan `dwarf-entry-gate`, `dwarf-closed-gate-attack`,
+    `entry-heal-structure`, `target-permanent-buff`, `grant-keyword` y
+    `shield-all-allies`.
+- `corsair-entry-ally-attack` se ha renombrado a
+  `entry-adjacent-ally-attack`, porque también lo usa el Heraldo del
+  Portón.
+- Abrir las Puertas abre las dos puertas propias cerradas más cercanas a la
+  aliada elegida. Es automático porque no existe una elección de puertas;
+  pendiente de mejorar si el propietario lo pide.
+- Pruebas:
+  - `enanos-dossier.test.ts`: 20 pruebas.
+  - `data.test.ts` admite reglas breves si la carta tiene palabra clave
+    («Guardián.»).
+  - En `card-costs.test.ts` hay un tablero nuevo con una estructura propia.
+  - Vitest completo: 1184.
+  - Propiedades del motor con 150 partidas: sin fallos.
+  - e2e `enanos-smoke` y `enanos-puerta-profunda`: verdes.
+
 ## Mejora 41: Corsarios según su dosier (9 de diciembre de 2026, Claude) — VIGENTE
 
 Las 22 cartas complementarias de Corsarios tenían habilidades adaptadas casi
