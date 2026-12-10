@@ -549,11 +549,23 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
     const mobile = state.board.filter((ally) => ally.owner === me && ally.instanceId !== pieceId && CARD_BY_ID[ally.cardId]?.type === 'unit');
     const escorted = (cell: Position) => mobile.filter((ally) => near(cell, ally) <= 2).length >= SIEGE_ESCORT;
     const here = distanceToEnemyNexusRow(me, piece.position.y);
-    const useful = moves.filter((cell) => targetsNear(cell) > 0 || guardDistance(cell) < guardDistance(piece.position)
+    // Mejora 37: el Nexo rival también es presa. Sin esto, Enanos y Centauros
+    // no cruzaban sin escolta aunque el paso les diera el remate (posiciones
+    // de ai-puzzles.test.ts). Se simula solo con el Nexo rival bajo.
+    const lethal = state.players[rival].nexusHealth <= 10
+      ? new Set(moves.filter((cell) => {
+        const moved = applyAction(state, { type: 'move', playerId: me, pieceId, to: cell });
+        if (!moved.ok || !getValidAttacks(moved.state, pieceId).canAttackNexus) return false;
+        const hit = applyAction(moved.state, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
+        return hit.ok && hit.state.winner === me;
+      }))
+      : new Set<Position>();
+    const useful = moves.filter((cell) => lethal.has(cell) || targetsNear(cell) > 0 || guardDistance(cell) < guardDistance(piece.position)
       || (distanceToEnemyNexusRow(me, cell.y) < here
         && (inOwnHalf(me, cell.y) || escorted(cell) || state.turn >= SIEGE_PATIENCE_TURN)));
     if (!useful.length) return undefined;
-    return [...useful].sort((left, right) => targetsNear(right) - targetsNear(left) || guardDistance(left) - guardDistance(right)
+    return [...useful].sort((left, right) => Number(lethal.has(right)) - Number(lethal.has(left))
+      || targetsNear(right) - targetsNear(left) || guardDistance(left) - guardDistance(right)
       || Number(escorted(right)) - Number(escorted(left))
       || distanceToEnemyNexusRow(me, left.y) - distanceToEnemyNexusRow(me, right.y) || left.x - right.x)[0];
   }

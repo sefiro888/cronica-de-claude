@@ -2,6 +2,32 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 37: la IA en posiciones difíciles; arreglado el remate de Enanos y Centauros (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/game/ai-puzzles.test.ts`: 3 posiciones × 26 facciones (78
+  pruebas), con la IA jugando `runAiTurn`:
+  1. remata al Nexo rival (1 de Vida) con una unidad en la fila de
+     ataque;
+  2. avanza una casilla y remata;
+  3. elimina la unidad que le ganaría el turno siguiente (su Nexo a 2).
+- **Fallo encontrado:** Enanos y Centauros no jugaban la posición 2.
+  Terminaban el turno sin mover, aunque el movimiento era legal.
+  - Causa: la regla de asedio de `chooseMove` (`SIEGE`) solo deja cruzar
+    a la mitad rival con escolta, con una presa adyacente o desde el
+    turno 16, y el Nexo rival no contaba como presa.
+- **Arreglo:**
+  - si el Nexo rival tiene 10 de Vida o menos, se simula
+    mover → `attack-nexus` en cada destino;
+  - un destino que da la victoria cuenta como útil y se prefiere a los
+    demás.
+  - Es un error corregido, no un ajuste de equilibrio.
+- Pruebas:
+  - Vitest 1380;
+  - el banco `ai-regression` no cambia (las partidas de referencia no
+    llegan a esa situación);
+  - `PROP_GAMES=150` en verde;
+  - e2e `ia-fluidez` y `new-faction-routes`, 8 verdes.
+
 ## Mejora 143: plantilla de PR (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `.github/pull_request_template.md` incluye:

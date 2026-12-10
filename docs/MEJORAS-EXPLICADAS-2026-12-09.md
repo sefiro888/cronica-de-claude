@@ -63,7 +63,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 34. 🟢 **Banco de regresión por facción.** Hecho: cada facción juega una partida fija de IA contra IA y se guarda su desenlace; si un cambio altera cómo juega una facción, la prueba avisa. Un conjunto de partidas de prueba fijas para comprobar que un cambio en la IA no la empeora en ninguna facción.
 35. ⚪ **IA en hilo aparte.** Descartada (10 dic.) tras medirlo: el turno completo más lento de la IA, en las 26 facciones y en difícil, tarda 10 ms (Marea), y en partida ya va repartido en pasos con pausas. Un hilo aparte no se notaría. Que la IA piense en segundo plano sin congelar la pantalla en las búsquedas largas.
 36. 🔴 **Rival espejo.** Jugar contra la IA usando tu mismo mazo.
-37. 🔴 **Medir la IA en posiciones difíciles.** Pruebas de la IA en situaciones concretas y complicadas, en las 26 facciones.
+37. 🟢 **Medir la IA en posiciones difíciles.** Hecho (10 dic.): las 26 facciones se ponen a prueba en tres posiciones con una jugada correcta clara: rematar al Nexo, avanzar y rematar, y eliminar la unidad que las mataría. Enanos y Centauros fallaban la segunda (no cruzaban sin escolta aunque tuvieran la victoria al alcance); ya está arreglado. Es un error corregido, no un cambio de equilibrio. Pruebas de la IA en situaciones concretas y complicadas, en las 26 facciones.
 
 ## Equilibrio y facciones
 
