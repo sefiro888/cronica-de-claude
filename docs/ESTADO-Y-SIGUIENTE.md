@@ -2,6 +2,31 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 138: recuperar guardados rotos (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **Pruebas en la vista previa:**
+  - JSON inválido en `cronicas-nexo-match` y en las preferencias: ya se
+    recuperaba (Inicio, Ajustes y la batalla cargan; la batalla empieza
+    una partida nueva).
+  - JSON válido con forma rota (`players: {}`, `board: null`): **Inicio
+    salía en blanco**, porque `resumableMatch` leía `nexusHealth` de un
+    Nexo inexistente.
+- **Arreglo en `match.ts`:**
+  - `isRestorableMatch` exige turno, semilla, fase, bando activo, tablero
+    como lista y los dos asientos con `nexusHealth` numérica, `hand` y
+    `deck`;
+  - si no lo cumple, `restorePersistedMatch` descarta la partida guardada
+    con todo su registro;
+  - las listas (historial, crónica, registro, Vida y efectos) que no sean
+    listas, y `turnBoards` si no es un objeto, vuelven a su valor inicial.
+- Verificado: con el mismo guardado roto, Inicio carga. Después se
+  restauraron los guardados de la vista previa.
+- No se ha tocado la caché del navegador ni el *service worker*, si
+  existe; queda pendiente si hiciera falta.
+- Pruebas: `matchRestore.test.ts` (3); Vitest 1299; e2e `game-flow`,
+  `home`, `battle-ui`, `records-and-decks`, `quality-of-life` y
+  `new-faction-routes`, 31 verdes.
+
 ## Mejora 116: diario del comandante (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/store/commanderDiary.ts`: `diaryEntries(records, comandante, 8)`

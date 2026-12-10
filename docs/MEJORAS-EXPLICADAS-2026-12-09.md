@@ -191,7 +191,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 135. 🔴 **Prueba real con dos equipos.** Jugar en línea de verdad entre dos ordenadores.
 136. 🔴 **Privacidad de semilla y orden.** Que en línea nadie pueda adivinar el orden de las cartas del otro.
 137. 🔴 **Desconexiones.** Qué pasa si alguien se desconecta en mitad de una animación.
-138. 🔴 **Recuperar guardados.** Recuperar partidas si el navegador borra datos o la caché falla.
+138. 🟢 **Recuperar guardados.** Hecho (10 dic.): probé guardados estropeados. Si el texto no es JSON ya se recuperaba solo, pero un guardado con JSON válido y la partida a medias dejaba Inicio en blanco. Ahora esa partida se descarta y el juego arranca con normalidad. Recuperar partidas si el navegador borra datos o la caché falla.
 
 ## Calidad y entrega
 

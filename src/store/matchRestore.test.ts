@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest'
+import { STARTER_DECKS } from '../game/decks'
+import { createMatch } from '../game/engine'
+import type { MatchState } from '../game/types'
+import { isRestorableMatch, restorePersistedMatch } from './match'
+
+const initial = { match: undefined as MatchState | undefined, history: [], chronicle: [], matchLog: [], healthHistory: [], resolvedEffects: [], turnBoards: {} }
+
+describe('recuperación de guardados (mejora 138)', () => {
+  const real = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 12)
+
+  it('una partida de verdad se restaura con su registro', () => {
+    expect(isRestorableMatch(real)).toBe(true)
+    const restored = restorePersistedMatch({ match: real, history: ['hola'] }, initial)
+    expect(restored.match?.seed).toBe(12)
+    expect(restored.history).toEqual(['hola'])
+  })
+
+  it('una partida con forma rota se descarta entera y no rompe nada', () => {
+    const broken = { match: { turn: 3, players: {}, board: null }, history: ['de la partida rota'] }
+    expect(restorePersistedMatch(broken, initial)).toBe(initial)
+    expect(restorePersistedMatch('basura', initial)).toBe(initial)
+    expect(isRestorableMatch({ ...real, players: { ...real.players, ai: { ...real.players.ai, nexusHealth: '35' } } })).toBe(false)
+  })
+
+  it('las listas que no son listas vuelven a su valor inicial', () => {
+    const restored = restorePersistedMatch({ match: real, history: 'x', chronicle: null, turnBoards: 4 }, initial)
+    expect(restored.history).toEqual([])
+    expect(restored.chronicle).toEqual([])
+    expect(restored.turnBoards).toEqual({})
+  })
+})

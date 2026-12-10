@@ -383,6 +383,33 @@ const drainAnimations = (state: MatchState): { match: MatchState; events: readon
 const MATCH_PERSIST_VERSION = 2
 
 /** La prueba ilustrada queda archivada; las partidas guardadas vuelven a la mesa 3D. */
+/**
+ * Mejora 138 · recuperación de guardados. Un guardado con JSON válido pero
+ * forma rota (truncado, de una versión muy antigua o editado a mano) dejaba
+ * Inicio en blanco: `resumableMatch` leía la Vida de un Nexo inexistente. Si
+ * la partida no tiene la forma mínima se descarta con todo su registro, y
+ * las listas que no sean listas vuelven a su valor inicial.
+ */
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
+const isRestorableSeat = (value: unknown): boolean =>
+  isRecord(value) && typeof value.nexusHealth === 'number' && Array.isArray(value.hand) && Array.isArray(value.deck)
+export const isRestorableMatch = (value: unknown): value is MatchState =>
+  isRecord(value) && typeof value.turn === 'number' && typeof value.seed === 'number' && typeof value.phase === 'string'
+  && (value.activePlayer === 'player' || value.activePlayer === 'ai') && Array.isArray(value.board)
+  && isRecord(value.players) && isRestorableSeat(value.players.player) && isRestorableSeat(value.players.ai)
+
+const LIST_KEYS = ['history', 'chronicle', 'matchLog', 'healthHistory', 'resolvedEffects'] as const
+
+export const restorePersistedMatch = <T extends Pick<MatchStore, 'match' | typeof LIST_KEYS[number] | 'turnBoards'>>(persisted: unknown, current: T): T => {
+  if (!isRecord(persisted)) return current
+  if (persisted.match !== undefined && !isRestorableMatch(persisted.match)) return current
+  const saved: Record<string, unknown> = { ...persisted }
+  for (const key of LIST_KEYS) if (!Array.isArray(saved[key])) delete saved[key]
+  if (!isRecord(saved.turnBoards)) delete saved.turnBoards
+  const match = persisted.match as MatchState | undefined
+  return { ...current, ...saved, match: match ? restoreThreeDimensionalBoard(match) : current.match }
+}
+
 const restoreThreeDimensionalBoard = (match: MatchState): MatchState => {
   if (match.boardLayout !== 'goblin-illustrated') return match
   const occupied = new Set(match.board.map(({ position }) => `${position.x},${position.y}`))
@@ -554,10 +581,7 @@ export const useMatchStore = create<MatchStore>()(
       name: 'cronicas-nexo-match',
       storage: unchangedStorage(),
       version: MATCH_PERSIST_VERSION,
-      merge: (persisted, current) => {
-        const saved = persisted as Partial<MatchStore> | undefined
-        return { ...current, ...saved, match: saved?.match ? restoreThreeDimensionalBoard(saved.match) : current.match }
-      },
+      merge: (persisted, current) => restorePersistedMatch(persisted, current),
       // Solo el estado necesario para retomar la partida: nunca la cola de
       // animaciones ni la selección en curso, que no tienen sentido tras recargar.
       partialize: (state) => ({
