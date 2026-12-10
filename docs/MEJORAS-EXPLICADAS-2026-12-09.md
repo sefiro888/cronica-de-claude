@@ -108,14 +108,14 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 70. 🟢 **Recomendador de primera facción.** Hecho: en «Jugar», «¿No sabes qué facción elegir?» hace dos preguntas (cómo te gusta ganar y qué partida prefieres) y recomienda una de las seis facciones básicas, con un botón para elegir su mazo. Unas preguntas para sugerirte con qué facción empezar.
 71. 🔴 **Partida comentada.** La IA comenta en voz de texto lo que pasa y por qué.
 72. 🟢 **Resumen del rival antes de jugar.** Hecho: al elegir rival en «Jugar» se ven su comandante y poder, sus tres cartas más fuertes y sus palabras clave más repetidas. Ver qué hace la facción rival antes de empezar.
-73. 🟢 **Resaltar todas las jugadas legales.** Hecho: la tecla V ilumina a la vez todas las casillas a las que pueden moverse y todos los objetivos que pueden atacar tus unidades que aún pueden actuar. Ver de golpe todo lo que puedes hacer.
+73. 🟢 **Resaltar todas las jugadas legales.** Hecho: la tecla J (configurable en Ajustes) ilumina a la vez todas las casillas a las que pueden moverse y todos los objetivos que pueden atacar tus unidades que aún pueden actuar. Ver de golpe todo lo que puedes hacer.
 74. 🔴 **Glosario con animación.** Que el glosario enseñe cada palabra clave con una animación corta.
 75. 🟢 **Consejo concreto al perder.** Hecho: tras una derrota, el resumen da una frase sacada de esa partida (golpe final enorme, carta rival decisiva, derrota rápida o Nexo rival casi caído). Al perder, una recomendación sobre qué pudiste hacer mejor.
 76. 🔴 **Partida guiada por facción.** Un tutorial propio de cada facción.
 
 ## Control de PC e interfaz
 
-77. 🟡 **Atajos de teclado.** Ya funcionan: 1–9 (cartas), E (fin de turno), H (esconder mano), C (crónica), V (vista cenital), Z (zoom) y F1–F3 (cámaras). Falta poder cambiarlos.
+77. 🟢 **Atajos de teclado.** Hecho: en Ajustes se pueden cambiar las teclas de ceder el turno, esconder la mano, ver todas las jugadas y abrir la ficha; las letras que usan la cámara, la crónica o el Nexo están protegidas. Ya funcionan: 1–9 (cartas), E (fin de turno), H (esconder mano), C (crónica), V (vista cenital), Z (zoom) y F1–F3 (cámaras). Falta poder cambiarlos.
 78. 🟡 **Historial navegable.** La crónica de la partida ya existe. Falta poder ver cómo estaba el tablero en un turno pasado.
 79. 🟢 **Modo foto.** Botón 📷: oculta la interfaz y deja mover la cámara libre.
 80. 🟢 **Buscar cartas por nombre.** Hecho: Ctrl+K abre un buscador de cartas por nombre (sin importar las tildes) desde cualquier menú; Intro abre la carta en la Galería. Escribir el nombre de una carta para encontrarla.

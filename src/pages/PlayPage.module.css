@@ -133,7 +133,7 @@
 .advisor summary { cursor: pointer; color: var(--gold-bright, #e8c477); font-weight: 700; }
 .advisorQuestion { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .advisorQuestion span { min-width: 12rem; color: #b9b2a3; }
-.advisorQuestion button, .advisorResult button { padding: 5px 10px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; cursor: pointer; }
+.advisorQuestion button, .advisorResult button { min-height: 36px; padding: 6px 12px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; cursor: pointer; }
 .advisorQuestion button[aria-pressed='true'] { background: rgba(215, 180, 103, 0.22); border-color: #e8c477; }
 .advisorResult { margin: 12px 0 2px; line-height: 1.5; }
 .advisorResult strong { color: var(--gold-bright, #e8c477); }

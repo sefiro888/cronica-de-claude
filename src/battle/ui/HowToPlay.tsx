@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import styles from './HowToPlay.module.css'
+import { usePreferences } from '../../store/preferences'
 
 /** Clave de localStorage que recuerda si ya se mostró la guía automáticamente. */
 export const HOWTO_SEEN_KEY = 'cronicas-nexo-howto-visto'
@@ -54,6 +55,7 @@ interface HowToPlayProps {
 }
 
 export function HowToPlay({ onClose }: HowToPlayProps) {
+  const keys = usePreferences((state) => state.keyBindings)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -91,7 +93,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
             <li><kbd>Enter</kbd> actúa en la casilla enfocada (elegir, mover, atacar o desplegar)</li>
             <li><kbd>N</kbd> ataca al Nexo rival con la unidad elegida</li>
             <li><kbd>1</kbd>…<kbd>9</kbd> eligen la carta de la mano en esa posición</li>
-            <li><kbd>E</kbd> cede el turno · <kbd>I</kbd> ficha de la carta · <kbd>H</kbd> esconde la mano · <kbd>V</kbd> muestra todas tus jugadas · clic derecho marca una casilla · <kbd>Esc</kbd> cancela</li>
+            <li><kbd>{keys.endTurn.toUpperCase()}</kbd> cede el turno · <kbd>{keys.inspect.toUpperCase()}</kbd> ficha de la carta · <kbd>{keys.tuckHand.toUpperCase()}</kbd> esconde la mano · <kbd>{keys.overview.toUpperCase()}</kbd> muestra todas tus jugadas · clic derecho marca una casilla · <kbd>Esc</kbd> cancela (se cambian en Ajustes)</li>
             <li><kbd>C</kbd> abre la crónica de batalla; las flechas recorren las jugadas</li>
             <li><kbd>Z</kbd> acerca la cámara a la ficha elegida · <kbd>V</kbd> vista desde arriba · <kbd>F1</kbd>…<kbd>F3</kbd> vistas guardadas (<kbd>Mayús</kbd> + <kbd>F1</kbd>…<kbd>F3</kbd> guarda la actual)</li>
           </ul>

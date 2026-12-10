@@ -471,7 +471,7 @@ export function BattlePage() {
         store.selectPiece(undefined)
         store.inspect(undefined)
       }
-      if (event.key.toLowerCase() === 'i') {
+      if (event.key.toLowerCase() === usePreferences.getState().keyBindings.inspect) {
         if (store.inspectedCardId) return
         const current = store.match
         const hand = current?.players[ME].hand.find((card) => card.instanceId === store.selectedHandId)
@@ -539,7 +539,7 @@ export function BattlePage() {
     if (!canPlayHandCard(match, ME, selectedCard, selectedInstance)) return []
     return [...getValidDeploymentPositions(match, ME)]
   }, [match, selectedCard, selectedInstance, ME])
-  // Vista de jugadas (tecla V): sin nada seleccionado, todas las casillas a
+  // Vista de jugadas (tecla J, configurable): sin nada seleccionado, todas las casillas a
   // las que puede moverse y todos los objetivos que puede atacar cada unidad
   // propia que aún puede actuar, para ver de golpe el turno entero.
   const [playsOverview, setPlaysOverview] = useState(false)
@@ -1043,17 +1043,17 @@ export function BattlePage() {
       if (inspected) return
       if (event.altKey || event.ctrlKey || event.metaKey) return
       const key = event.key.toLowerCase()
-      if (key === 'e' && match?.activePlayer === ME && !match.winner && !queueBusy) {
+      if (key === preferences.keyBindings.endTurn && match?.activePlayer === ME && !match.winner && !queueBusy) {
         event.preventDefault()
         endTurn()
         return
       }
-      if (key === 'h') {
+      if (key === preferences.keyBindings.tuckHand) {
         event.preventDefault()
         setHandTucked((current) => !current)
         return
       }
-      if (key === 'v') {
+      if (key === preferences.keyBindings.overview) {
         event.preventDefault()
         setPlaysOverview((current) => !current)
         return
@@ -1071,7 +1071,7 @@ export function BattlePage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect])
+  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect, preferences.keyBindings])
 
   const closeHowTo = useCallback(() => {
     const firstTime = !hasSeenHowTo()

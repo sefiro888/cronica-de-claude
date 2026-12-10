@@ -2,6 +2,28 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 77: atajos configurables; la vista de jugadas pasa a J (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **Corrección:** la vista de jugadas de la mejora 73 usaba V, que ya era
+  la vista cenital (`CameraHotkeys.tsx`). Ahora va en J por defecto.
+- Preferencia `keyBindings`:
+  - acciones `endTurn`, `tuckHand`, `overview` e `inspect`;
+  - valores por defecto E, H, J e I;
+  - `setKeyBinding` rechaza lo que no sea una letra, las teclas
+    reservadas (`RESERVED_KEYS`: N, C, Z, V, 1–9) y las letras ya usadas.
+- Editor en Ajustes: «Atajos de teclado en la batalla», con un aviso si la
+  letra no está libre y un botón «Restablecer».
+- `HowToPlay` muestra las letras elegidas.
+- **Corrección móvil:** los botones del recomendador (mejora 70) medían
+  29 px de alto y fallaba `mobile.spec.ts` («objetivos táctiles» en
+  `/play`). Ahora tienen 36 px como mínimo, igual que el editor de
+  atajos. Esa e2e no corre en CI; conviene pasarla tras tocar botones.
+- Verificado en la vista previa: V se rechaza con aviso y T se acepta.
+- Pruebas:
+  - `keyBindings.test.ts`: 2 pruebas.
+  - Vitest: 1253.
+  - e2e de atajos, Ajustes y móvil: verdes (`mobile.spec.ts`: 24).
+
 ## Mejora 81: marcas de planificación (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `BoardCell` atiende `onContextMenu` (sin menú del navegador) y pinta
@@ -139,7 +161,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 
 ## Mejoras 73 y 83 (10 de diciembre de 2026, Claude) — VIGENTE
 
-- **73. Vista de jugadas (tecla V).**
+- **73. Vista de jugadas (tecla J; al principio era V, que chocaba con la vista cenital).**
   - En `BattlePage.tsx`, `playsOverview` / `overviewPlays` alternan con V.
   - Sin nada seleccionado, ilumina la unión de las casillas de movimiento y
     de los objetivos de ataque (incluido el Nexo) de todas tus unidades.

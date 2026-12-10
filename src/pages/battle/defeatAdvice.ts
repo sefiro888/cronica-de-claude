@@ -29,7 +29,7 @@ export const defeatAdvice = (match: MatchState, me: PlayerId, history: readonly 
   }
   const rivalNexus = match.players[rival].nexusHealth
   if (rivalNexus <= 8) {
-    return `Al Nexo rival solo le quedaban ${rivalNexus} de Vida. Con la tecla V ves todos tus ataques posibles: busca los que llegan al Nexo.`
+    return `Al Nexo rival solo le quedaban ${rivalNexus} de Vida. Con la tecla J (o la que elegiste en Ajustes) ves todos tus ataques posibles: busca los que llegan al Nexo.`
   }
   return undefined
 }

@@ -65,3 +65,10 @@
   .select, .control button { min-height: 44px; }
   .toggleRow { padding-top: 6px; padding-bottom: 6px; }
 }
+
+/* Mejora 77 · atajos configurables. */
+.keyBindings { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.keyBinding { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.keyBinding input { width: 2.6em; min-height: 36px; padding: 4px 0; border: 1px solid rgba(215, 180, 103, 0.5); border-radius: 4px; background: #06080d; color: #f3e7cc; font: 700 14px/1 monospace; text-align: center; cursor: pointer; }
+.keyBinding input:focus { outline: 2px solid #e8c477; }
+.keyReset { min-height: 36px; padding: 6px 12px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; cursor: pointer; }

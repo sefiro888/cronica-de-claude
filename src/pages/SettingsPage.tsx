@@ -1,7 +1,8 @@
 import { PACE_LABELS, PRESENTATION_PACES, type PresentationPace } from '../battle/presentation'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { playSynthCue, resumeAudio } from '../services/audio'
-import { usePreferences, type AiDifficulty, type GraphicsQuality, type ScenarioId } from '../store/preferences'
+import { useState } from 'react'
+import { usePreferences, type AiDifficulty, type BindableAction, type GraphicsQuality, type ScenarioId } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 
 const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: string }[] = [
@@ -23,6 +24,14 @@ const SPEED_OPTIONS = [
   { value: 2, label: 'Muy rápida' },
 ] as const
 
+/** Mejora 77: atajos que se pueden cambiar, con su nombre visible. */
+const KEY_BINDING_LABELS: readonly { action: BindableAction; label: string }[] = [
+  { action: 'endTurn', label: 'Ceder el turno' },
+  { action: 'tuckHand', label: 'Esconder la mano' },
+  { action: 'overview', label: 'Ver todas tus jugadas' },
+  { action: 'inspect', label: 'Ficha de la carta' },
+]
+
 const TEXT_SCALE_OPTIONS = [
   { value: 1, label: 'Normal' },
   { value: 1.2, label: 'Grande' },
@@ -31,6 +40,7 @@ const TEXT_SCALE_OPTIONS = [
 
 export function SettingsPage() {
   const settings = usePreferences()
+  const [keyNotice, setKeyNotice] = useState<string>()
   const volumes = [
     ['masterVolume', 'Volumen general'],
     ['musicVolume', 'Música'],
@@ -128,6 +138,28 @@ export function SettingsPage() {
           <div className={styles.toggleRow}><span><strong>Alto contraste en el tablero</strong><small>Nombres, Ataque, Vida y estados de las fichas sobre fondo negro con borde marcado, para leerlos sobre cualquier ilustración.</small></span><button className={styles.toggle} data-on={settings.highContrastPieces} onClick={() => settings.setHighContrastPieces(!settings.highContrastPieces)} aria-label="Alto contraste en el tablero" aria-pressed={settings.highContrastPieces} /></div>
           <div className={styles.toggleRow}><span><strong>Modo daltonismo</strong><small>Cambia el verde de "casilla de despliegue" por ámbar, para no confundirlo con el rojo de "casilla amenazada".</small></span><button className={styles.toggle} data-on={settings.colorblindMode} onClick={() => settings.setColorblindMode(!settings.colorblindMode)} aria-label="Modo daltonismo" aria-pressed={settings.colorblindMode} /></div>
           <div className={styles.toggleRow}><span><strong>Avisar al ceder el turno</strong><small>Si te quedan unidades sin actuar, cartas jugables o la fuente de Esencia del turno sin jugar, la primera pulsación avisa y la segunda cede igualmente.</small></span><button className={styles.toggle} data-on={settings.confirmEndTurn} onClick={() => settings.setConfirmEndTurn(!settings.confirmEndTurn)} aria-label="Avisar al ceder el turno" aria-pressed={settings.confirmEndTurn} /></div>
+          <div className={styles.control} data-testid="key-bindings">
+            <label>Atajos de teclado en la batalla</label>
+            <div className={styles.keyBindings}>
+              {KEY_BINDING_LABELS.map(({ action, label }) => (
+                <label key={action} className={styles.keyBinding}>
+                  <span>{label}</span>
+                  <input
+                    value={settings.keyBindings[action].toUpperCase()}
+                    aria-label={`Tecla para ${label.toLowerCase()}`}
+                    readOnly
+                    onKeyDown={(event) => {
+                      if (event.key === 'Tab') return
+                      event.preventDefault()
+                      setKeyNotice(settings.setKeyBinding(action, event.key) ? undefined : `«${event.key.toUpperCase()}» no está libre: la usan la cámara, la crónica, el Nexo, las cartas de la mano u otro atajo.`)
+                    }}
+                  />
+                </label>
+              ))}
+              <button type="button" className={styles.keyReset} onClick={() => { settings.resetKeyBindings(); setKeyNotice(undefined) }}>Restablecer</button>
+            </div>
+            <output>{keyNotice ?? 'Pulsa una casilla y luego la letra que quieras.'}</output>
+          </div>
           <div className={styles.control}>
             <label htmlFor="boardTextScale">Tamaño del texto en el tablero</label>
             <select

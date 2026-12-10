@@ -13,6 +13,11 @@ export type ScenarioId = 'auto' | 'aether-citadel' | 'sanctuary' | 'caldera' | '
   | 'llanura-centauros' | 'laberinto-minotauros' | 'bastion-orcos'
 export type AiDifficulty = 'easy' | 'normal' | 'hard'
 export type RivalPersonality = 'auto' | 'aggressive' | 'guarded' | 'opportunist'
+/** Mejora 77: atajos de la batalla que el jugador puede cambiar. */
+export type BindableAction = 'endTurn' | 'tuckHand' | 'overview' | 'inspect'
+export const DEFAULT_KEY_BINDINGS: Readonly<Record<BindableAction, string>> = { endTurn: 'e', tuckHand: 'h', overview: 'j', inspect: 'i' }
+/** Teclas fijas de la batalla (cámara, crónica, Nexo, cursor): no se pueden reasignar. */
+export const RESERVED_KEYS: ReadonlySet<string> = new Set(['n', 'c', 'z', 'v', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
 
 export interface PreferencesState {
   masterVolume: number
@@ -29,6 +34,7 @@ export interface PreferencesState {
   aiDifficulty: AiDifficulty
   /** Mejora 24: carácter del rival; `auto` usa el de su facción. */
   rivalPersonality: RivalPersonality
+  keyBindings: Readonly<Record<BindableAction, string>>
   selectedDeckId: string
   /**
    * Mazo del rival en las escaramuzas contra la IA. 'random' conserva el
@@ -85,6 +91,9 @@ export interface PreferencesState {
   setAiDelay: (delay: number) => void
   setAiDifficulty: (difficulty: AiDifficulty) => void
   setRivalPersonality: (personality: RivalPersonality) => void
+  /** Asigna una letra a una acción; devuelve false si la letra está reservada o ya en uso. */
+  setKeyBinding: (action: BindableAction, key: string) => boolean
+  resetKeyBindings: () => void
   setSelectedDeck: (deckId: string) => void
   setOpponentDeck: (deckId: string) => void
   setCommander: (deckId: string, commanderId: string) => void
@@ -112,6 +121,7 @@ const defaults = {
   aiDelayMs: 520,
   aiDifficulty: 'normal' as AiDifficulty,
   rivalPersonality: 'auto' as RivalPersonality,
+  keyBindings: DEFAULT_KEY_BINDINGS,
   selectedDeckId: 'furia-caldera',
   opponentDeckId: 'random',
   commanderByDeck: {} as Readonly<Record<string, string>>,
@@ -139,6 +149,15 @@ export const usePreferences = create<PreferencesState>()(
       setAiDelay: (aiDelayMs) => set({ aiDelayMs }),
       setAiDifficulty: (aiDifficulty) => set({ aiDifficulty }),
       setRivalPersonality: (rivalPersonality) => set({ rivalPersonality }),
+      setKeyBinding: (action, key) => {
+        const letter = key.toLowerCase()
+        const current = usePreferences.getState().keyBindings
+        const taken = Object.entries(current).some(([other, bound]) => other !== action && bound === letter)
+        if (!/^[a-z]$/.test(letter) || RESERVED_KEYS.has(letter) || taken) return false
+        set({ keyBindings: { ...current, [action]: letter } })
+        return true
+      },
+      resetKeyBindings: () => set({ keyBindings: DEFAULT_KEY_BINDINGS }),
       setSelectedDeck: (selectedDeckId) => set({ selectedDeckId }),
       setOpponentDeck: (opponentDeckId) => set({ opponentDeckId }),
       setCommander: (deckId, commanderId) =>

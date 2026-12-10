@@ -88,13 +88,13 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 70. 🟢 Recomendador de primera facción — hecho en «Jugar»
 71. 🔴 Partida comentada por la IA
 72. 🟢 Resumen del rival antes de jugar — hecho en «Jugar»
-73. 🟢 Resaltar todas las jugadas legales — hecho: tecla V
+73. 🟢 Resaltar todas las jugadas legales — hecho: tecla J (configurable)
 74. 🔴 Glosario con animación
 75. 🟢 Consejo concreto al perder — hecho
 76. 🔴 Partida guiada por facción
 
 ## Control de PC e interfaz
-77. 🟡 Atajos de teclado (hechos 1–9, E, H, C; falta poder cambiarlos)
+77. 🟢 Atajos de teclado — hechos y configurables en Ajustes (ceder turno, mano, jugadas, ficha)
 78. 🟡 Historial navegable (hecha la crónica; falta ver el tablero de un turno pasado)
 79. 🟢 Modo foto
 80. 🟢 Paleta de órdenes para buscar cartas por nombre — hecho: Ctrl+K en los menús
