@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import type { AnimationEvent } from '../../game'
 import type { GraphicsQuality } from '../../store/preferences'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
@@ -40,7 +40,7 @@ export function TidalShore({ quality, reducedMotion, event }: TidalShoreProps) {
     <BoneBeacon quality={quality} reducedMotion={reducedMotion} />
     <TidalFoam quality={quality} reducedMotion={reducedMotion} event={event} />
     <AtmosphericPlumes vents={SPRAY} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 32 : 14} scale={[16, 1.5, 14]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 32 : 14} scale={[16, 1.5, 14]}
       position={[0, 0.1, -1]} size={1.2} speed={reducedMotion ? 0 : 0.17} opacity={0.27} color="#d8e4df" />}
   </>
 }

@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import type { AnimationEvent } from '../../game'
 import type { GraphicsQuality } from '../../store/preferences'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
@@ -35,7 +35,7 @@ export function JadeCourt({ quality, reducedMotion }: JadeCourtProps) {
     <JadeMoonGate quality={quality} />
     <JadeBronzeDing quality={quality} />
     <AtmosphericPlumes vents={INCENSE} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 22 : 10} scale={[13, 2.7, 12]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 22 : 10} scale={[13, 2.7, 12]}
       position={[0, 0.8, -1]} size={1.1} speed={reducedMotion ? 0 : 0.12} opacity={0.22} color="#e8d0a0" />}
   </>
 }

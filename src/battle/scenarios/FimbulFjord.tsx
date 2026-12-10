@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import type { AnimationEvent } from '../../game'
 import type { GraphicsQuality } from '../../store/preferences'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
@@ -57,7 +57,7 @@ export function FimbulFjord({ quality, reducedMotion }: FimbulProps) {
       <meshBasicMaterial map={contactShadowTexture()} color="#08121b" transparent opacity={0.35} depthWrite={false} />
     </mesh>
     <AtmosphericPlumes vents={MIST} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 70 : 32} scale={[17, 4, 16]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 70 : 32} scale={[17, 4, 16]}
       position={[0, 1.4, 0]} size={1.4} color="#d0dfe7" opacity={0.48} speed={reducedMotion ? 0 : 0.16} />}
   </>
 }

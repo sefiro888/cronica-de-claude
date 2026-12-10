@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import { useMemo } from 'react'
 import { ExtrudeGeometry, Shape } from 'three'
 import type { AnimationEvent } from '../../game'
@@ -185,7 +185,7 @@ export function DunaNecropolis({ quality, reducedMotion }: DunaProps) {
     <Hypostyle quality={quality} />
     <Obelisk side={-1} quality={quality} />
     <Obelisk side={1} quality={quality} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 30 : 14} scale={[15, 1.9, 14]} size={1.1}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 30 : 14} scale={[15, 1.9, 14]} size={1.1}
       speed={reducedMotion ? 0 : 0.12} color="#ddc69a" opacity={0.22} position={[0, 0.5, 0]} />}
   </>
 }

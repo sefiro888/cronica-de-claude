@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import type { AnimationEvent } from '../../game'
 import type { GraphicsQuality } from '../../store/preferences'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
@@ -40,7 +40,7 @@ export function ForgeYard({ quality, reducedMotion, event }: ForgeYardProps) {
     <CoupledGears quality={quality} reducedMotion={reducedMotion} />
     <MoltenRun quality={quality} reducedMotion={reducedMotion} />
     <AtmosphericPlumes vents={STEAM} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 32 : 14} scale={[13, 2.7, 12]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 32 : 14} scale={[13, 2.7, 12]}
       position={[0, 1, -1]} size={1.25} speed={reducedMotion ? 0 : 0.24} opacity={0.32} color="#d7b383" />}
   </>
 }

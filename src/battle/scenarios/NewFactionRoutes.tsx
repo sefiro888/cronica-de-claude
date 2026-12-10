@@ -1,4 +1,4 @@
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import { useMemo } from 'react'
 import { NEW_FACTION_ROUTE_ROWS, type NewFactionRoute } from '../../game/terrain'
 import type { GraphicsQuality } from '../../store/preferences'
@@ -71,7 +71,7 @@ export function NewFactionRoutes({ layout, quality, reducedMotion }: StageProps)
     </group>
     <BorderDetail layout={layout} x={-5.1} z={-3.1} /><BorderDetail layout={layout} x={5.1} z={-3.1} />
     <BorderDetail layout={layout} x={-5.1} z={3.1} /><BorderDetail layout={layout} x={5.1} z={3.1} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 19 : 9} position={[0, .18, 0]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 19 : 9} position={[0, .18, 0]}
       scale={[9, 1.5, 8]} size={1} speed={reducedMotion ? 0 : .1} opacity={.12} color={look.mote} />}
   </>
 }

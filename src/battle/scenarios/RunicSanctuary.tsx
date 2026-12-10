@@ -1,5 +1,6 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles, Stars } from '@react-three/drei'
+import { Stars } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { AdditiveBlending, DoubleSide, Vector2 } from 'three'
@@ -183,7 +184,7 @@ export function RunicSanctuary({ quality, reducedMotion, event }: SanctuaryProps
     <ColdBrazier x={-4.55} quality={quality} />
     <ColdBrazier x={4.55} quality={quality} />
     <AtmosphericPlumes vents={MIST} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 24 : 12} scale={[13, 1.6, 12]} size={1.25}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 24 : 12} scale={[13, 1.6, 12]} size={1.25}
       speed={reducedMotion ? 0 : 0.12} color="#a2cbbb" opacity={0.28} position={[0, 0.4, 0]} />}
   </>
 }

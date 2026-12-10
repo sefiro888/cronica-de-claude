@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { BackSide, Color, CylinderGeometry, Matrix4, Quaternion, Vector3 } from 'three'
@@ -160,7 +160,7 @@ export function CalderaScenario({ quality, reducedMotion, event }: CalderaScenar
     <BasaltEscarpments quality={quality} />
     <GreatAnvil quality={quality} flare={flare} />
     <AtmosphericPlumes vents={VENTS} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 44 : 22} scale={[15, 3.5, 15]} size={1.7}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 44 : 22} scale={[15, 3.5, 15]} size={1.7}
       speed={reducedMotion ? 0 : 0.45} color="#ffc17a" opacity={0.45} position={[0, -0.7, 0]} />}
   </>
 }

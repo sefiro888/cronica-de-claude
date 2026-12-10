@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import type { AnimationEvent } from '../../game'
 import type { GraphicsQuality } from '../../store/preferences'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
@@ -44,7 +44,7 @@ export function VerdantGrove({ quality, reducedMotion }: GroveProps) {
     <LeafLitter quality={quality} />
     <FernUnderstory quality={quality} reducedMotion={reducedMotion} />
     <AtmosphericPlumes vents={MIST} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 65 : 28}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 65 : 28}
       scale={[13, 4, 13]} position={[0, 1.8, -1]} size={1.3}
       speed={reducedMotion ? 0 : 0.12} opacity={0.35} color="#dfd7ac" />}
   </>

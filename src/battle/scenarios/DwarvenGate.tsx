@@ -1,4 +1,4 @@
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import type { GraphicsQuality } from '../../store/preferences'
 import { DWARVEN_GATE_ROWS, dwarvenCellElevation } from '../../game/terrain'
 import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
@@ -79,7 +79,7 @@ export function DwarvenGate({ quality, reducedMotion }: { quality: GraphicsQuali
     <Beacon x={-4.85} z={-3.1} /><Beacon x={4.85} z={-3.1} />
     <Beacon x={-4.85} z={3.1} /><Beacon x={4.85} z={3.1} />
     <AtmosphericPlumes vents={STEAM} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 24 : 12} position={[0, .6, 0]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 24 : 12} position={[0, .6, 0]}
       scale={[9, 1.5, 8]} size={1} speed={reducedMotion ? 0 : .18} opacity={.16} color="#edbe7e" />}
   </>
 }

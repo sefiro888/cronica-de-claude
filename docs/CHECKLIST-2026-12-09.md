@@ -109,7 +109,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 87. 🔴 Atlas de texturas para caras de carta
 88. 🔴 Detalle reducido de obstáculos a distancia
 89. 🔴 Sombras horneadas para decoración
-90. 🔴 Presupuesto global de partículas
+90. 🟢 Presupuesto global de partículas — hecho: con FPS bajos, las 16 fuentes de chispas se reducen a la mitad
 91. 🔴 Carga progresiva del escenario y entrada más rápida
 92. 🔴 Compresión KTX2
 93. 🔴 Perfilado automático en CI

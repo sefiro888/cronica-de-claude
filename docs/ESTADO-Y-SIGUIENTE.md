@@ -2,6 +2,29 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 90: presupuesto global de partículas (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/battle/particleBudget.ts`:
+  - `ParticleBudgetContext` (1 por defecto) y `PARTICLE_BUDGET_LOW` = 0,5;
+  - `budgetedCount(n, presupuesto)` nunca devuelve menos de 1.
+- `src/battle/BudgetSparkles.tsx`: `Sparkles` de drei con el presupuesto
+  aplicado.
+- Los 16 `<Sparkles>` de `Board3D` y los 14 escenarios usan ahora
+  `BudgetSparkles`; ya no se importa `Sparkles` directamente.
+- `Board3D` envuelve la escena con el proveedor:
+  - el presupuesto es 0,5 cuando `PerformanceMonitor` declina (el mismo
+    `resolutionFactor` que ya bajaba la resolución) y vuelve a 1 al
+    recuperarse;
+  - los recuentos por calidad (alta/media/baja) siguen igual y el
+    presupuesto se aplica encima.
+- Pruebas:
+  - `particleBudget.test.ts`;
+  - Vitest de batalla, 191;
+  - e2e `battle-ui`, `scenario-options`, `scenario-preload`,
+    `scenery-renewal` y `new-faction-routes`, 14 verdes;
+  - la vista previa carga `/battle` sin errores nuevos.
+- No se ha forzado una caída real de FPS para verlo en pantalla.
+
 ## Mejora 100: obstáculos en la versión publicada (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Comprobado:

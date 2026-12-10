@@ -1,5 +1,5 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { BackSide, Color } from 'three'
@@ -212,7 +212,7 @@ export function AetherCitadel({ quality, reducedMotion, event }: AetherCitadelPr
     <CitadelBanner side={1} reducedMotion={reducedMotion} />
     <PortalGlow reducedMotion={reducedMotion} pulse={pulse} />
     <DawnClouds quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 24 : 12} scale={[10, 1.3, 8]} position={[0, 0.4, -0.5]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 24 : 12} scale={[10, 1.3, 8]} position={[0, 0.4, -0.5]}
       size={0.9} speed={reducedMotion ? 0 : 0.16} opacity={0.3} color="#f3dfaf" />}
   </>
 }

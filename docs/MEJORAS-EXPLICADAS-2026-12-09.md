@@ -131,7 +131,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 87. 🔴 **Atlas de texturas.** Juntar las caras de carta en una sola imagen grande, para cargar menos.
 88. 🔴 **Detalle reducido a distancia.** Obstáculos más simples cuando están lejos.
 89. 🔴 **Sombras horneadas.** Sombras de la decoración pintadas de antemano en vez de calcularse.
-90. 🔴 **Presupuesto de partículas.** Un límite global de partículas para que no se disparen en los momentos con muchos efectos.
+90. 🟢 **Presupuesto de partículas.** Hecho (10 dic.): hasta ahora, cuando el juego notaba que iba lento, solo bajaba la resolución. Ahora además reduce a la mitad todas las chispas y motas de ambiente del escenario a la vez, y las recupera cuando vuelve a ir bien. Un límite global de partículas para que no se disparen en los momentos con muchos efectos.
 91. 🔴 **Carga progresiva.** Entrar antes en la batalla y cargar el escenario por partes.
 92. 🔴 **Compresión KTX2.** Un formato de textura que ocupa menos memoria de vídeo.
 93. 🔴 **Perfilado automático.** Medir el rendimiento en cada cambio de forma automática.

@@ -2,7 +2,9 @@ import { factionForScenario } from './scenarioForFaction'
 import { isFactionStage } from './scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
 import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTexture'
-import { Html, OrbitControls, PerformanceMonitor, Sparkles, useCursor, useTexture } from '@react-three/drei'
+import { Html, OrbitControls, PerformanceMonitor, useCursor, useTexture } from '@react-three/drei'
+import { BudgetSparkles } from './BudgetSparkles'
+import { PARTICLE_BUDGET_LOW, ParticleBudgetContext } from './particleBudget'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
@@ -845,7 +847,7 @@ const BoardAtmosphere = memo(function BoardAtmosphere({ terrainStyle, quality, r
     sandstone: { count: 26, color: '#ffd08a', size: 2.4, speed: 0.18, opacity: 0.44, height: 1.4, y: 0.46 },
   }[terrainStyle]
   return (
-    <Sparkles
+    <BudgetSparkles
       count={quality === 'high' ? look.count : Math.round(look.count * 0.55)}
       scale={[span, look.height, span]}
       position={[0, look.y, 0]}
@@ -1356,7 +1358,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
         // Sin raycast: los puntos cuentan como parte de la ficha para el clic y
         // three los toca con un margen de 1 unidad de mundo, así que el aura se
         // tragaba los clics y el hover de las casillas y fichas vecinas.
-        <Sparkles count={card.rarity === 'mythic' ? 14 : 5} scale={[0.9, 1.1, 0.5]} position={[0, 0.55, 0]} size={card.rarity === 'mythic' ? 3.2 : 2.2}
+        <BudgetSparkles count={card.rarity === 'mythic' ? 14 : 5} scale={[0.9, 1.1, 0.5]} position={[0, 0.55, 0]} size={card.rarity === 'mythic' ? 3.2 : 2.2}
           speed={0.35} opacity={0.8} color={card.rarity === 'mythic' ? '#ffd76a' : '#9fd0ff'} raycast={() => null} />
       )}
       <group ref={facing}>
@@ -2685,7 +2687,9 @@ export function Board3D(props: Board3DProps) {
           onIncline={() => setResolutionFactor(1)}
         />}
         {props.showPerfTelemetry && <PerfTelemetry />}
-        <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
+        <ParticleBudgetContext.Provider value={resolutionFactor ? 1 : PARTICLE_BUDGET_LOW}>
+          <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
+        </ParticleBudgetContext.Provider>
       </Canvas>
       {!props.photoMode && !props.reduceFlashes && <ImpactFlash event={props.activeEvent} reducedMotion={props.reducedMotion} />}
       {lowResNotice === 'shown' && !props.photoMode && <output className={styles.lowResNotice} role="status">Resolución reducida para mantener la fluidez</output>}

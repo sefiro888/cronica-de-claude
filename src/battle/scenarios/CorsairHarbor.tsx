@@ -1,4 +1,5 @@
-import { Sparkles, useTexture } from '@react-three/drei'
+import { useTexture } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { DoubleSide } from 'three'
@@ -146,7 +147,7 @@ export function CorsairHarbor({ quality, reducedMotion }: { quality: GraphicsQua
       <mesh position={[0, .38, 0]}><sphereGeometry args={[.085, 8, 8]} /><meshStandardMaterial color="#aa8660" metalness={.4} roughness={.5} /></mesh>
     </group>)}
     <AtmosphericPlumes vents={FOG} quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 30 : 14} position={[0, .4, 0]}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 30 : 14} position={[0, .4, 0]}
       scale={[10, 1.5, 8]} size={1} speed={reducedMotion ? 0 : .15} opacity={.2} color="#96c8bb" />}
   </>
 }

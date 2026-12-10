@@ -1,4 +1,4 @@
-import { Sparkles } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import type { GraphicsQuality } from '../../store/preferences'
 import { MYCELIUM_CROSSROADS_ROWS } from '../../game/terrain'
 import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
@@ -70,7 +70,7 @@ export function MyceliumCrossroads({ quality, reducedMotion }: { quality: Graphi
     </group>
     <FungalLamp x={-4.8} z={-3.1} /><FungalLamp x={4.8} z={-3.1} />
     <FungalLamp x={-4.8} z={3.1} /><FungalLamp x={4.8} z={3.1} />
-    {quality !== 'low' && <Sparkles count={quality === 'high' ? 25 : 12}
+    {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 25 : 12}
       position={[0, .15, 0]} scale={[9, 1.4, 8]} size={1.2}
       speed={reducedMotion ? 0 : .12} opacity={.14} color="#cca8e1" />}
   </>

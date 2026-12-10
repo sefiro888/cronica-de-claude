@@ -1,5 +1,6 @@
 import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight } from './ScenarioLights'
-import { Sparkles, useTexture } from '@react-three/drei'
+import { useTexture } from '@react-three/drei'
+import { BudgetSparkles } from '../BudgetSparkles'
 import { useEffect, useMemo } from 'react'
 import { DoubleSide, Shape, ShapeGeometry, SRGBColorSpace } from 'three'
 import type { GraphicsQuality } from '../../store/preferences'
@@ -332,7 +333,7 @@ export default function FactionStage({ scenario, quality, reducedMotion }: {
     <ScenarioDirectionalLight color={fill} position={[7, 5, -9]} intensity={.65} />
     <DistantVista image={`/assets/scenarios/${scenario}-vista-v1${quality === 'low' ? '-low' : ''}.webp`} />
     <Model quality={quality} reducedMotion={reducedMotion} />
-    {quality !== 'low' && !reducedMotion && <Sparkles position={[0, .9, -3]} scale={[12, 2, 9]}
+    {quality !== 'low' && !reducedMotion && <BudgetSparkles position={[0, .9, -3]} scale={[12, 2, 9]}
       count={quality === 'high' ? 36 : 20} color={mote} size={1.45} speed={.16} opacity={.36} />}
   </group>
 }
