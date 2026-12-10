@@ -63,6 +63,21 @@ describe('la IA se abre paso entre el terreno (mejora 32)', () => {
   }
 })
 
+describe('la IA se parapeta ante tiradores (mejora 32)', () => {
+  it('a igual avance, el paso lateral elige la casilla con cobertura', () => {
+    const shooter = Object.values(CARD_BY_ID).find((card) => card.type === 'unit' && (card.range ?? 1) > 1)!
+    const start: MatchState = {
+      ...position(0, [piece('verdugo', 'sabueso-brasa', 'ai', 2, 5), piece('tirador', shooter.id, 'player', 6, 0)], { player: 20, ai: 20 }),
+      terrain: [{ kind: 'water', position: { x: 2, y: 6 } }, { kind: 'cover', position: { x: 3, y: 5 } }],
+    }
+    const action = chooseNextAiAction(start, new Set(), 'normal', 'ai')
+    expect(action).toMatchObject({ type: 'move', pieceId: 'verdugo', to: { x: 3, y: 5 } })
+    // Sin tiradores rivales, la cobertura no pesa y manda el desempate de siempre.
+    const calm = { ...start, board: start.board.filter((entry) => entry.instanceId !== 'tirador') }
+    expect(chooseNextAiAction(calm, new Set(), 'normal', 'ai')).not.toMatchObject({ to: { x: 3, y: 5 } })
+  })
+})
+
 describe('la IA en finales mira la respuesta del jugador (mejora 29)', () => {
   // La IA tiene el Nexo a 2 y un solo ataque. Puede matar una unidad grande
   // (congelada, no puede actuar) o el sabueso que le ganaría el turno

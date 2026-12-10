@@ -16,7 +16,13 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
     los dos ejecutores. Total: 208.
   - Banco de regresión actualizado: solo cambia el turno final de Enanos
     (46 → 32) y Centauros (34 → 36); mismos ganadores y Nexos.
-  - Sigue 🟡: falta buscar la cobertura a propósito.
+  - **Cobertura (segundo commit):** si el rival tiene alguna unidad con
+    `range > 1`, `covered(cell)` desempata a favor de la casilla con
+    cobertura, a igual avance, en las dos ordenaciones de `chooseMove`.
+    Nueva posición «se parapeta ante tiradores» (sin tirador elige otra
+    casilla). El banco cambia solo en Olimpo: mismo ganador, Nexo 33 → 32,
+    turno 19 → 21.
+  - Queda 🟢.
 - **Arreglo: `compileAsync` lanzaba un error sin capturar.**
   - `ScenePrecompile` (mejora 85) e `ImpactDebris` usan ahora
     `gl.compile` dentro de `try`.

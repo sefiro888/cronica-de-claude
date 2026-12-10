@@ -207,11 +207,11 @@ exports[`banco de regresión de la IA por facción > nature 1`] = `
 exports[`banco de regresión de la IA por facción > olimpo 1`] = `
 {
   "nexus": {
-    "olimpo": 33,
+    "olimpo": 32,
     "tercios": 0,
   },
   "rival": "tercios",
-  "turn": 19,
+  "turn": 21,
   "winner": "player",
 }
 `;

@@ -1,6 +1,6 @@
 import { BATTLE_TACTICAL_BUDGET, planTacticalAction, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
 import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
-import { isBlocked } from './terrain';
+import { givesCover, isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
 import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
@@ -598,6 +598,10 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
   const preyWeakness = (cell: Position) => personality !== 'opportunist' ? 0
     : enemies.filter((enemy) => near(cell, enemy) === 1).reduce((best, enemy) => Math.max(best, 10 - enemy.currentHealth), 0);
   const targetsNear = (cell: Position) => enemies.filter((enemy) => near(cell, enemy) === 1).length;
+  // Mejora 32: la cobertura resta daño a los disparos. Si el rival tiene
+  // tiradores, a igual avance se prefiere la casilla parapetada.
+  const rivalShoots = enemies.some((enemy) => (CARD_BY_ID[enemy.cardId]?.range ?? 1) > 1);
+  const covered = (cell: Position) => Number(rivalShoots && givesCover(state, cell));
   if (piece && besieger(state, me)) {
     // Asedio: cruzar a la mitad rival solo con escolta (otra unidad propia
     // a 2 casillas o menos del destino), salvo que haya presa al lado o ya
@@ -630,7 +634,7 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
     return [...useful].sort((left, right) => Number(lethal.has(right)) - Number(lethal.has(left))
       || targetsNear(right) - targetsNear(left) || guardDistance(left) - guardDistance(right)
       || Number(escorted(right)) - Number(escorted(left))
-      || distanceToEnemyNexusRow(me, left.y) - distanceToEnemyNexusRow(me, right.y) || left.x - right.x)[0];
+      || distanceToEnemyNexusRow(me, left.y) - distanceToEnemyNexusRow(me, right.y) || covered(right) - covered(left) || left.x - right.x)[0];
   }
   return [...moves].sort((left, right) => {
     // Avanza hacia el Nexo rival y prefiere casillas con objetivos adyacentes.
@@ -639,7 +643,7 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
     const leftTargets = state.board.filter((piece) => piece.owner === rival && Math.abs(piece.position.x - left.x) + Math.abs(piece.position.y - left.y) === 1).length;
     const rightTargets = state.board.filter((piece) => piece.owner === rival && Math.abs(piece.position.x - right.x) + Math.abs(piece.position.y - right.y) === 1).length;
     return rightTargets - leftTargets || preyWeakness(right) - preyWeakness(left) || guardDistance(left) - guardDistance(right)
-      || spoilsMoveValue(state, card, right) - spoilsMoveValue(state, card, left) || leftDistance - rightDistance || left.x - right.x;
+      || spoilsMoveValue(state, card, right) - spoilsMoveValue(state, card, left) || leftDistance - rightDistance || covered(right) - covered(left) || left.x - right.x;
   })[0];
 };
 
