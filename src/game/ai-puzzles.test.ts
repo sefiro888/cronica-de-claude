@@ -29,7 +29,9 @@ const position = (index: number, board: readonly BoardPiece[], nexus: { player: 
   }
 }
 
-/** El turno como lo juega la partida real: decisión a decisión con `chooseNextAiAction`. */
+/** El turno como lo juega la partida real: decisión a decisión con `chooseNextAiAction`.
+ * `runAiTurn` es otro ejecutor, el de las simulaciones; las posiciones de la
+ * mejora 37 se comprueban con los dos. */
 const playAiTurn = (start: MatchState): MatchState => {
   let state = start
   for (let step = 0; step < 40 && state.activePlayer === 'ai' && !state.winner; step++) {
@@ -63,16 +65,18 @@ describe('la IA en posiciones difíciles (mejora 37)', () => {
   for (const [index, deck] of STARTER_DECKS.entries()) {
     it(`${deck.faction}: remata al Nexo rival cuando puede`, () => {
       const start = position(index, [piece('verdugo', 'sabueso-brasa', 'ai', 3, 7)], { player: 1, ai: 20 })
-      const after = runAiTurn(start, 'ai')
-      expect(after.winner, 'tenía el remate a mano y no lo dio').toBe('ai')
+      for (const after of [playAiTurn(start), runAiTurn(start, 'ai')]) {
+        expect(after.winner, 'tenía el remate a mano y no lo dio').toBe('ai')
+      }
     })
   }
 
   for (const [index, deck] of STARTER_DECKS.entries()) {
     it(`${deck.faction}: avanza una casilla y remata`, () => {
       const start = position(index, [piece('verdugo', 'sabueso-brasa', 'ai', 3, 6)], { player: 1, ai: 20 })
-      const after = runAiTurn(start, 'ai')
-      expect(after.winner, 'podía mover y rematar en el mismo turno').toBe('ai')
+      for (const after of [playAiTurn(start), runAiTurn(start, 'ai')]) {
+        expect(after.winner, 'podía mover y rematar en el mismo turno').toBe('ai')
+      }
     })
   }
 
@@ -80,8 +84,9 @@ describe('la IA en posiciones difíciles (mejora 37)', () => {
     it(`${deck.faction}: suma dos ataques para el remate`, () => {
       const attack = CARD_BY_ID['sabueso-brasa']!.attack ?? 1
       const start = position(index, [piece('uno', 'sabueso-brasa', 'ai', 2, 7), piece('dos', 'sabueso-brasa', 'ai', 5, 7)], { player: attack + 1, ai: 20 })
-      const after = runAiTurn(start, 'ai')
-      expect(after.winner, 'entre las dos tenía el remate').toBe('ai')
+      for (const after of [playAiTurn(start), runAiTurn(start, 'ai')]) {
+        expect(after.winner, 'entre las dos tenía el remate').toBe('ai')
+      }
     })
   }
 
@@ -93,8 +98,9 @@ describe('la IA en posiciones difíciles (mejora 37)', () => {
         piece('izquierda', 'sabueso-brasa', 'ai', 2, 0),
         piece('derecha', 'sabueso-brasa', 'ai', 4, 0),
       ], { player: 20, ai: 2 })
-      const after = runAiTurn(start, 'ai')
-      expect(after.board.some((entry) => entry.instanceId === 'amenaza'), 'dejó viva la amenaza a su Nexo').toBe(false)
+      for (const after of [playAiTurn(start), runAiTurn(start, 'ai')]) {
+        expect(after.board.some((entry) => entry.instanceId === 'amenaza'), 'dejó viva la amenaza a su Nexo').toBe(false)
+      }
     })
   }
 
@@ -104,8 +110,9 @@ describe('la IA en posiciones difíciles (mejora 37)', () => {
         piece('amenaza', 'sabueso-brasa', 'player', 3, 0, { currentHealth: 1 }),
         piece('defensa', 'sabueso-brasa', 'ai', 3, 1),
       ], { player: 20, ai: 2 })
-      const after = runAiTurn(start, 'ai')
-      expect(after.board.some((entry) => entry.instanceId === 'amenaza'), 'dejó viva la amenaza a su Nexo').toBe(false)
+      for (const after of [playAiTurn(start), runAiTurn(start, 'ai')]) {
+        expect(after.board.some((entry) => entry.instanceId === 'amenaza'), 'dejó viva la amenaza a su Nexo').toBe(false)
+      }
     })
   }
 })

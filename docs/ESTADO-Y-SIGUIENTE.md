@@ -34,6 +34,19 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   - e2e `ia-fluidez` y `new-faction-routes`, 8 verdes.
 - Una línea nueva en las novedades.
 - No es un cambio de equilibrio: corrige un fallo de juego en finales.
+- **Ampliación (05:55):**
+  - al repetir las cinco posiciones de la mejora 37 con el recorrido
+    real, Marea, Goblins y Tercios fallaban la de «dos unidades contra una
+    amenaza que una sola no tumba»;
+  - `chooseEndgameDefense` valora ahora también el segundo ataque de otra
+    pieza propia;
+  - las posiciones de la 37 se comprueban con los dos ejecutores
+    (`playAiTurn` y `runAiTurn`); la de la 29, solo con el real;
+  - 156 pruebas de posiciones en verde, Vitest 1487, `PROP_GAMES=150` y
+    e2e `new-faction-routes` y `game-flow` (9) en verde.
+  - Nota: `e2e/ia-fluidez.spec.ts` se salta por defecto (es de
+    medición); los «8 verdes» anotados en la mejora 37 eran sobre todo de
+    `new-faction-routes`.
 
 ## Mejora 137: desconexiones durante una resolución (10 de diciembre de 2026, Claude) — VIGENTE
 

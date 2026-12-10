@@ -493,13 +493,31 @@ const chooseEndgameDefense = (state: MatchState, me: PlayerId): GameAction | und
   if (!attacks.length) return undefined;
   const now = replyNexusDamage(state, me);
   if (!now || now.winner || now.total < now.nexusHealth) return undefined;
+  const replyTotal = (position: MatchState): number | undefined => {
+    const reply = replyNexusDamage(position, me);
+    if (!reply || (reply.winner && reply.winner !== me)) return undefined;
+    return reply.winner === me ? -1 : reply.total;
+  };
   let best: { action: GameAction; total: number; target: number } | undefined;
   for (const action of attacks) {
     const result = applyAction(state, action);
     if (!result.ok) continue;
-    const reply = replyNexusDamage({ ...result.state, animations: [] }, me);
-    if (!reply || (reply.winner && reply.winner !== me)) continue;
-    const total = reply.winner === me ? -1 : reply.total;
+    const after = { ...result.state, animations: [] };
+    let total = replyTotal(after);
+    if (total === undefined) continue;
+    // Una amenaza que un solo golpe no tumba: se mira también el segundo
+    // ataque de otra pieza propia, que es el que la remata.
+    if (total >= now.nexusHealth && !after.winner) {
+      for (const second of pieces) {
+        if (action.type === 'attack-piece' && second.instanceId === action.attackerId) continue;
+        for (const defenderId of after.board.some((entry) => entry.instanceId === second.instanceId) ? getValidAttacks(after, second.instanceId).pieceIds : []) {
+          const follow = applyAction(after, { type: 'attack-piece', playerId: me, attackerId: second.instanceId, defenderId });
+          if (!follow.ok) continue;
+          const followTotal = replyTotal({ ...follow.state, animations: [] });
+          if (followTotal !== undefined && followTotal < total) total = followTotal;
+        }
+      }
+    }
     const target = action.type === 'attack-piece' ? targetScore(state, action.defenderId) : 0;
     if (!best || total < best.total || (total === best.total && target > best.target)) best = { action, total, target };
   }
