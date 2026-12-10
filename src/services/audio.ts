@@ -1,4 +1,5 @@
 import type { FactionId } from '../game/types'
+import type { ScenarioId } from '../store/preferences'
 import { factionVoices } from './factionTimbres'
 import { playSampleCue, preloadSamples } from './audioSamples'
 
@@ -527,6 +528,14 @@ export type MusicTheme = 'aether-citadel' | 'sanctuary' | 'caldera' | 'duna' | '
  * en un juego de tablero la capa de fondo tiene que poder ignorarse mientras
  * se piensa la jugada.
  */
+export interface AmbienceDetail {
+  kind: 'chime' | 'drip' | 'ember' | 'sandgust' | 'icecrack' | 'bird' | 'hoof' | 'stomp' | 'bell' | 'bubble' | 'anvil' | 'creak' | 'whisper' | 'howl'
+  /** Separación mínima y máxima entre sucesos, en segundos. */
+  everyMin: number
+  everyMax: number
+  gain: number
+}
+
 interface AmbienceProfile {
   air: {
     /** Espectro del lecho: 'brown' pesa hacia los graves, 'pink' es más neutro. */
@@ -547,13 +556,13 @@ interface AmbienceProfile {
     /** Desafinado entre las voces, en cents: da el batido lento característico. */
     detune: number
   }
-  detail: {
-    kind: 'chime' | 'drip' | 'ember' | 'sandgust' | 'icecrack'
-    /** Separación mínima y máxima entre sucesos, en segundos. */
-    everyMin: number
-    everyMax: number
-    gain: number
-  }
+  detail: AmbienceDetail
+  /**
+   * Mejora 244: segunda fuente de sucesos, propia del escenario (pájaros,
+   * cascos, campanas, el crujir de un barco...). Corre con su propio reloj,
+   * así que se cruza con la primera sin seguir ningún patrón.
+   */
+  extra?: AmbienceDetail
   /**
    * `motif`: la MÚSICA propiamente dicha, que antes no existía. Las tres capas
    * anteriores dan ambiente pero ningún sitio tenía tema propio.
@@ -658,9 +667,83 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, MotifVoice>> = {
   colosos: voice('inSen', 131, 'sine', 900, 7),
 }
 
-/** Perfil con el que suena una partida: el ambiente del sitio y, si se sabe, el motivo de la facción. */
-export const ambienceFor = (theme: MusicTheme, faction?: FactionId): AmbienceProfile =>
-  faction ? { ...AMBIENCE[theme], motif: { ...AMBIENCE[theme].motif, ...FACTION_MOTIF[faction] } } : AMBIENCE[theme]
+type ScenarioAmbience = {
+  readonly air?: Partial<AmbienceProfile['air']>
+  readonly echo?: Partial<AmbienceProfile['echo']>
+  readonly detail?: AmbienceDetail
+  readonly extra: AmbienceDetail
+}
+
+/**
+ * Mejora 244: retoque sonoro de cada uno de los 26 escenarios. Antes solo
+ * había diez ambientes y dieciséis escenarios sonaban igual que otro (el
+ * Laberinto, la Llanura, el Valle y la Caverna compartían el bosque). Cada
+ * escenario lleva ahora su segunda capa de sucesos y, donde comparte ambiente,
+ * su propio aire, eco o suceso principal.
+ */
+export const SCENARIO_AMBIENCE: Readonly<Record<Exclude<ScenarioId, 'auto'>, ScenarioAmbience>> = {
+  // Ambientes propios: solo ganan la segunda capa.
+  'aether-citadel': { extra: { kind: 'howl', everyMin: 18, everyMax: 34, gain: 0.07 } },
+  sanctuary: { extra: { kind: 'bell', everyMin: 22, everyMax: 40, gain: 0.07 } },
+  caldera: { extra: { kind: 'bubble', everyMin: 6, everyMax: 14, gain: 0.08 } },
+  duna: { extra: { kind: 'howl', everyMin: 16, everyMax: 30, gain: 0.06 } },
+  fimbul: { extra: { kind: 'howl', everyMin: 12, everyMax: 24, gain: 0.08 } },
+  grove: { extra: { kind: 'bird', everyMin: 6, everyMax: 15, gain: 0.07 } },
+  shore: { extra: { kind: 'creak', everyMin: 14, everyMax: 28, gain: 0.06 } },
+  foundry: { extra: { kind: 'anvil', everyMin: 4, everyMax: 10, gain: 0.07 } },
+  'jade-court': { extra: { kind: 'bell', everyMin: 20, everyMax: 38, gain: 0.06 } },
+  'wheel-ghat': { extra: { kind: 'bell', everyMin: 16, everyMax: 30, gain: 0.06 } },
+  // Escenarios que comparten ambiente: aire, eco y sucesos propios.
+  // Bastión del Alba: murallas altas, viento y campana de la torre.
+  'bastion-alba': { air: { cutoff: 700, gain: 0.15 }, echo: { time: 0.55, feedback: 0.3 }, extra: { kind: 'bell', everyMin: 14, everyMax: 26, gain: 0.08 } },
+  // Acrópolis: cumbre abierta, aire claro y aves altas.
+  'acropolis-olimpo': { air: { cutoff: 1000, sweep: 520 }, echo: { time: 0.6, feedback: 0.2, mix: 0.18 }, extra: { kind: 'bird', everyMin: 9, everyMax: 20, gain: 0.06 } },
+  // Baluarte de los Tercios: campamento en la meseta, cascos de caballería.
+  'baluarte-tercios': { detail: { kind: 'sandgust', everyMin: 8, everyMax: 18, gain: 0.1 }, extra: { kind: 'hoof', everyMin: 10, everyMax: 22, gain: 0.08 } },
+  // Corte Solar: patio de piedra caliente, campanillas y eco corto.
+  'solar-court': { air: { cutoff: 950, sweep: 400 }, echo: { time: 0.38, feedback: 0.28, mix: 0.2 }, detail: { kind: 'chime', everyMin: 8, everyMax: 18, gain: 0.12 }, extra: { kind: 'howl', everyMin: 20, everyMax: 36, gain: 0.05 } },
+  // Umbral del Vacío: aire casi quieto y susurros que no vienen de ningún sitio.
+  'umbral-vacio': { air: { cutoff: 260, sweep: 90, gain: 0.13 }, echo: { time: 0.9, feedback: 0.4, mix: 0.32 }, detail: { kind: 'whisper', everyMin: 7, everyMax: 15, gain: 0.08 }, extra: { kind: 'icecrack', everyMin: 18, everyMax: 32, gain: 0.06 } },
+  // Cripta de la Plaga: humedad, burbujeo de los pozos y alguna campana rota.
+  'cripta-plaga': { air: { cutoff: 300, gain: 0.17 }, detail: { kind: 'bubble', everyMin: 4, everyMax: 10, gain: 0.09 }, extra: { kind: 'whisper', everyMin: 14, everyMax: 26, gain: 0.06 } },
+  // Bastión Orco: hoguera de campamento y tambores de guerra a lo lejos.
+  'bastion-orcos': { air: { cutoff: 260, gain: 0.2 }, echo: { time: 0.45, feedback: 0.25, mix: 0.18 }, extra: { kind: 'stomp', everyMin: 9, everyMax: 18, gain: 0.09 } },
+  // Desguace Goblin: chatarra que cruje y golpes de martillo sin ritmo.
+  'desguace-goblin': { detail: { kind: 'creak', everyMin: 5, everyMax: 12, gain: 0.07 }, extra: { kind: 'anvil', everyMin: 3, everyMax: 8, gain: 0.06 } },
+  // Puerta Profunda: forja enana bajo la montaña, eco de galería.
+  'puerta-profunda': { echo: { time: 0.7, feedback: 0.42, mix: 0.34 }, detail: { kind: 'drip', everyMin: 3, everyMax: 8, gain: 0.1 }, extra: { kind: 'anvil', everyMin: 5, everyMax: 12, gain: 0.08 } },
+  // Puerto Corsario: maderas del muelle, cabos y gaviotas.
+  'puerto-corsarios': { extra: { kind: 'creak', everyMin: 7, everyMax: 15, gain: 0.07 }, detail: { kind: 'bird', everyMin: 10, everyMax: 22, gain: 0.06 } },
+  // Lago Kalevala: agua quieta, aire frío y algún crujido del hielo de la orilla.
+  'lago-kalevala': { air: { cutoff: 900, breath: 0.035 }, echo: { time: 0.8, feedback: 0.3, mix: 0.24 }, extra: { kind: 'icecrack', everyMin: 16, everyMax: 30, gain: 0.07 } },
+  // Caverna del Micelio: cueva húmeda, goteo constante y burbujas de esporas.
+  'caverna-micelio': { air: { color: 'brown', cutoff: 320, sweep: 120, gain: 0.17 }, echo: { time: 0.62, feedback: 0.4, mix: 0.32 }, detail: { kind: 'drip', everyMin: 2.5, everyMax: 7, gain: 0.11 }, extra: { kind: 'bubble', everyMin: 7, everyMax: 15, gain: 0.07 } },
+  // Llanura de los Centauros: estepa abierta, viento y galope lejano.
+  'llanura-centauros': { air: { cutoff: 1250, sweep: 600, gain: 0.18 }, echo: { time: 0.28, feedback: 0.08, mix: 0.06 }, detail: { kind: 'howl', everyMin: 10, everyMax: 20, gain: 0.07 }, extra: { kind: 'hoof', everyMin: 8, everyMax: 18, gain: 0.08 } },
+  // Valle de los Colosos: selva prehistórica, aves y pisadas enormes.
+  'valle-colosos': { air: { cutoff: 640, gain: 0.2 }, detail: { kind: 'bird', everyMin: 4, everyMax: 10, gain: 0.07 }, extra: { kind: 'stomp', everyMin: 14, everyMax: 28, gain: 0.1 } },
+  // Laberinto: pasillos de piedra, eco largo, pasos pesados.
+  'laberinto-minotauros': { air: { color: 'brown', cutoff: 360, gain: 0.16 }, echo: { time: 0.58, feedback: 0.4, mix: 0.3 }, detail: { kind: 'drip', everyMin: 5, everyMax: 12, gain: 0.1 }, extra: { kind: 'stomp', everyMin: 12, everyMax: 24, gain: 0.08 } },
+  // Barranco de las Bestias: hojas, aves y aullidos lejanos.
+  'bestiary-ravine': { echo: { time: 0.48, feedback: 0.28, mix: 0.2 }, detail: { kind: 'bird', everyMin: 5, everyMax: 12, gain: 0.07 }, extra: { kind: 'howl', everyMin: 14, everyMax: 28, gain: 0.06 } },
+}
+
+/**
+ * Perfil con el que suena una partida: el ambiente del sitio, el retoque del
+ * escenario (mejora 244) y, si se sabe, el motivo de la facción.
+ */
+export const ambienceFor = (theme: MusicTheme, faction?: FactionId, scenario?: ScenarioId): AmbienceProfile => {
+  const base = AMBIENCE[theme]
+  const local = scenario && scenario !== 'auto' ? SCENARIO_AMBIENCE[scenario] : undefined
+  return {
+    ...base,
+    air: local?.air ? { ...base.air, ...local.air } : base.air,
+    echo: local?.echo ? { ...base.echo, ...local.echo } : base.echo,
+    detail: local?.detail ?? base.detail,
+    ...(local ? { extra: local.extra } : {}),
+    motif: faction ? { ...base.motif, ...FACTION_MOTIF[faction] } : base.motif,
+  }
+}
 
 export const AMBIENCE: Record<MusicTheme, AmbienceProfile> = {
   // Altura y aire libre: viento fino, tono luminoso, campanillas de cristal.
@@ -837,7 +920,10 @@ const buildNoiseLoop = (context: AudioContext, color: 'brown' | 'pink', seconds 
 interface AmbienceHandle {
   theme: MusicTheme
   faction?: FactionId
+  scenario?: ScenarioId
   timer: number
+  /** Reloj de la segunda capa de sucesos (mejora 244). */
+  extraTimer: number
   /** Temporizador propio de la capa melódica, aparte del de los sucesos. */
   phraseTimer: number
   /**
@@ -856,15 +942,171 @@ interface AmbienceHandle {
 
 let ambience: AmbienceHandle | null = null
 
+/** Registra una fuente para pararla al cambiar de sitio. */
+const track = (handle: AmbienceHandle, source: AudioScheduledSourceNode) => {
+  handle.sources.add(source)
+  source.addEventListener('ended', () => handle.sources.delete(source))
+}
+
+/** Nota corta con envolvente de ataque y caída, opcionalmente deslizando de altura. */
+const blip = (context: AudioContext, handle: AmbienceHandle, out: AudioNode, options: {
+  freq: number; to?: number; wave?: OscillatorType; at: number; duration: number; peak: number; attack?: number
+}) => {
+  const osc = context.createOscillator()
+  const env = context.createGain()
+  osc.type = options.wave ?? 'sine'
+  osc.frequency.setValueAtTime(options.freq, options.at)
+  if (options.to) osc.frequency.exponentialRampToValueAtTime(options.to, options.at + options.duration)
+  env.gain.setValueAtTime(0.0001, options.at)
+  env.gain.exponentialRampToValueAtTime(Math.max(0.0002, options.peak), options.at + (options.attack ?? 0.01))
+  env.gain.exponentialRampToValueAtTime(0.0001, options.at + options.duration)
+  osc.connect(env).connect(out)
+  osc.start(options.at)
+  osc.stop(options.at + options.duration + 0.05)
+  track(handle, osc)
+}
+
+/** Ráfaga de ruido filtrado con su propio filtro y envolvente. */
+const noiseBurst = (context: AudioContext, handle: AmbienceHandle, out: AudioNode, options: {
+  at: number; duration: number; peak: number; type: BiquadFilterType; freq: number; to?: number; q: number; attackShare?: number
+}) => {
+  const buffer = context.createBuffer(1, Math.max(1, Math.floor(context.sampleRate * options.duration)), context.sampleRate)
+  const data = buffer.getChannelData(0)
+  for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1
+  const source = context.createBufferSource()
+  source.buffer = buffer
+  const filter = context.createBiquadFilter()
+  filter.type = options.type
+  filter.Q.value = options.q
+  filter.frequency.setValueAtTime(options.freq, options.at)
+  if (options.to) filter.frequency.exponentialRampToValueAtTime(options.to, options.at + options.duration)
+  const env = context.createGain()
+  env.gain.setValueAtTime(0.0001, options.at)
+  env.gain.exponentialRampToValueAtTime(Math.max(0.0002, options.peak), options.at + options.duration * (options.attackShare ?? 0.05))
+  env.gain.exponentialRampToValueAtTime(0.0001, options.at + options.duration)
+  source.connect(filter).connect(env).connect(out)
+  source.start(options.at)
+  source.stop(options.at + options.duration)
+  track(handle, source)
+}
+
+/**
+ * Mejora 244: los sucesos nuevos de los escenarios. Devuelve false si el tipo
+ * es de los cinco originales, que siguen en `playDetail`.
+ */
+const playRichDetail = (context: AudioContext, handle: AmbienceHandle, detail: AmbienceDetail, out: AudioNode, at: number): boolean => {
+  const level = detail.gain * (0.6 + Math.random() * 0.4)
+  switch (detail.kind) {
+    case 'bird': {
+      // Dos a cuatro piadas cortas que suben de tono, con un silbido final.
+      const notes = 2 + Math.floor(Math.random() * 3)
+      const base = 2300 + Math.random() * 1300
+      for (let i = 0; i < notes; i += 1) {
+        blip(context, handle, out, { freq: base * (1 + i * 0.04), to: base * 1.35, at: at + i * (0.11 + Math.random() * 0.05), duration: 0.08, peak: level, attack: 0.006 })
+      }
+      return true
+    }
+    case 'hoof': {
+      // Galope lejano: golpes graves en grupos de tres, a ritmo de carrera.
+      const strides = 3 + Math.floor(Math.random() * 3)
+      for (let i = 0; i < strides * 3; i += 1) {
+        const t = at + Math.floor(i / 3) * 0.42 + (i % 3) * 0.09
+        blip(context, handle, out, { freq: 95 + Math.random() * 25, to: 50, at: t, duration: 0.12, peak: level * (0.5 + (i / (strides * 3)) * 0.5), attack: 0.004 })
+      }
+      return true
+    }
+    case 'stomp': {
+      // Pisadas enormes y espaciadas: tono muy grave con un golpe de ruido.
+      const steps = 2 + Math.floor(Math.random() * 3)
+      for (let i = 0; i < steps; i += 1) {
+        const t = at + i * (0.85 + Math.random() * 0.2)
+        blip(context, handle, out, { freq: 58, to: 32, at: t, duration: 0.55, peak: level, attack: 0.008 })
+        noiseBurst(context, handle, out, { at: t, duration: 0.25, peak: level * 0.5, type: 'lowpass', freq: 320, q: 0.7 })
+      }
+      return true
+    }
+    case 'bell': {
+      // Campana lejana: parciales inarmónicos (1, 2,76 y 5,4) y cola larga.
+      const base = 170 + Math.random() * 110
+      for (const [ratio, share] of [[1, 1], [2.76, 0.4], [5.4, 0.18]] as const) {
+        blip(context, handle, out, { freq: base * ratio, at, duration: 4.2 / Math.sqrt(ratio), peak: level * share, attack: 0.02 })
+      }
+      return true
+    }
+    case 'bubble': {
+      // Burbujas: tono que sube deprisa, de una a tres seguidas.
+      const count = 1 + Math.floor(Math.random() * 3)
+      for (let i = 0; i < count; i += 1) {
+        const f = 260 + Math.random() * 260
+        blip(context, handle, out, { freq: f, to: f * 2.6, at: at + i * (0.14 + Math.random() * 0.12), duration: 0.13, peak: level, attack: 0.01 })
+      }
+      return true
+    }
+    case 'anvil': {
+      // Martillo sobre yunque: parciales metálicos y un chasquido de ruido.
+      const base = 880 + Math.random() * 420
+      for (const [ratio, share] of [[1, 1], [2.71, 0.5], [5.17, 0.25]] as const) {
+        blip(context, handle, out, { freq: base * ratio, at, duration: 0.9 / ratio + 0.15, peak: level * share, attack: 0.002 })
+      }
+      noiseBurst(context, handle, out, { at, duration: 0.05, peak: level * 0.7, type: 'highpass', freq: 2500, q: 0.7 })
+      return true
+    }
+    case 'creak': {
+      // Madera o chatarra que cruje: sierra grave con la altura temblando.
+      const duration = 0.6 + Math.random() * 0.5
+      const osc = context.createOscillator()
+      const wobble = context.createOscillator()
+      const wobbleDepth = context.createGain()
+      const filter = context.createBiquadFilter()
+      const env = context.createGain()
+      osc.type = 'sawtooth'
+      osc.frequency.value = 110 + Math.random() * 60
+      wobble.frequency.value = 18 + Math.random() * 14
+      wobbleDepth.gain.value = 22
+      wobble.connect(wobbleDepth).connect(osc.frequency)
+      filter.type = 'bandpass'
+      filter.frequency.value = 700 + Math.random() * 400
+      filter.Q.value = 3
+      env.gain.setValueAtTime(0.0001, at)
+      env.gain.exponentialRampToValueAtTime(level, at + duration * 0.3)
+      env.gain.exponentialRampToValueAtTime(0.0001, at + duration)
+      osc.connect(filter).connect(env).connect(out)
+      osc.start(at); wobble.start(at)
+      osc.stop(at + duration + 0.05); wobble.stop(at + duration + 0.05)
+      track(handle, osc); track(handle, wobble)
+      return true
+    }
+    case 'whisper': {
+      // Susurro: ruido muy estrecho que cambia de vocal sin llegar a decir nada.
+      const duration = 1.2 + Math.random() * 1.2
+      const from = 600 + Math.random() * 900
+      noiseBurst(context, handle, out, { at, duration, peak: level, type: 'bandpass', freq: from, to: from * (Math.random() < 0.5 ? 0.6 : 1.7), q: 9, attackShare: 0.4 })
+      return true
+    }
+    case 'howl': {
+      // Aullido del viento: banda estrecha que sube y vuelve a caer.
+      const duration = 2.4 + Math.random() * 1.8
+      const from = 380 + Math.random() * 200
+      noiseBurst(context, handle, out, { at, duration: duration / 2, peak: level, type: 'bandpass', freq: from, to: from * 2.1, q: 12, attackShare: 0.6 })
+      noiseBurst(context, handle, out, { at: at + duration / 2, duration: duration / 2, peak: level * 0.8, type: 'bandpass', freq: from * 2.1, to: from * 1.1, q: 12, attackShare: 0.1 })
+      return true
+    }
+    default:
+      return false
+  }
+}
+
 /** Un suceso suelto del ambiente: gota, chispa o campanilla. */
-const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbienceProfile): void => {
+const playDetail = (active: Engine, handle: AmbienceHandle, detail: AmbienceDetail): void => {
   const { context } = active
   const at = context.currentTime + 0.02
   const gain = context.createGain()
   gain.connect(handle.bus)
   gain.connect(active.reverb)
+  if (handle.echo) gain.connect(handle.echo)
+  if (playRichDetail(context, handle, detail, gain, at)) return
 
-  if (profile.detail.kind === 'ember') {
+  if (detail.kind === 'ember') {
     // Brasa: chasquido corto de ruido, con la altura variando en cada disparo.
     const duration = 0.09 + Math.random() * 0.1
     const buffer = context.createBuffer(1, Math.max(1, Math.floor(context.sampleRate * duration)), context.sampleRate)
@@ -876,7 +1118,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
     filter.type = 'bandpass'
     filter.Q.value = 1.2
     filter.frequency.value = 900 + Math.random() * 2200
-    gain.gain.setValueAtTime(profile.detail.gain * (0.5 + Math.random() * 0.5), at)
+    gain.gain.setValueAtTime(detail.gain * (0.5 + Math.random() * 0.5), at)
     gain.gain.exponentialRampToValueAtTime(0.0001, at + duration)
     source.connect(filter).connect(gain)
     source.start(at)
@@ -886,7 +1128,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
     return
   }
 
-  if (profile.detail.kind === 'sandgust') {
+  if (detail.kind === 'sandgust') {
     // Racha de arena: ruido filtrado que entra y sale despacio, con el corte
     // barriendo hacia arriba — el siseo del grano al levantarse y posarse.
     const duration = 1.6 + Math.random() * 1.8
@@ -901,7 +1143,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
     filter.frequency.setValueAtTime(700 + Math.random() * 400, at)
     filter.frequency.linearRampToValueAtTime(2200 + Math.random() * 900, at + duration)
     gain.gain.setValueAtTime(0.0001, at)
-    gain.gain.exponentialRampToValueAtTime(profile.detail.gain * (0.6 + Math.random() * 0.5), at + duration * 0.35)
+    gain.gain.exponentialRampToValueAtTime(detail.gain * (0.6 + Math.random() * 0.5), at + duration * 0.35)
     gain.gain.exponentialRampToValueAtTime(0.0001, at + duration)
     source.connect(filter).connect(gain)
     source.start(at)
@@ -911,7 +1153,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
     return
   }
 
-  if (profile.detail.kind === 'icecrack') {
+  if (detail.kind === 'icecrack') {
     // Crujido del lago helado: un golpe seco de ruido grave y, pegado detrás,
     // un tono descendente muy filtrado — es la grieta propagándose bajo la
     // superficie, que es lo que le da el punto inquietante y lo separa de un
@@ -931,7 +1173,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
     filter.Q.value = 6
     filter.frequency.setValueAtTime(1400 + Math.random() * 900, at)
     filter.frequency.exponentialRampToValueAtTime(180 + Math.random() * 120, at + duration)
-    gain.gain.setValueAtTime(profile.detail.gain * (0.6 + Math.random() * 0.5), at)
+    gain.gain.setValueAtTime(detail.gain * (0.6 + Math.random() * 0.5), at)
     gain.gain.exponentialRampToValueAtTime(0.0001, at + duration)
     source.connect(filter).connect(gain)
     source.start(at)
@@ -941,7 +1183,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
     return
   }
 
-  const drip = profile.detail.kind === 'drip'
+  const drip = detail.kind === 'drip'
   const duration = drip ? 0.3 : 2.6
   const base = drip ? 640 + Math.random() * 520 : 880 * Math.pow(2, Math.floor(Math.random() * 3) / 3)
   const oscillator = context.createOscillator()
@@ -950,7 +1192,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
   // La gota baja de tono al caer; la campanilla se queda quieta y se apaga.
   if (drip) oscillator.frequency.exponentialRampToValueAtTime(base * 0.45, at + duration)
   gain.gain.setValueAtTime(0.0001, at)
-  gain.gain.exponentialRampToValueAtTime(profile.detail.gain, at + (drip ? 0.008 : 0.06))
+  gain.gain.exponentialRampToValueAtTime(detail.gain, at + (drip ? 0.008 : 0.06))
   gain.gain.exponentialRampToValueAtTime(0.0001, at + duration)
   oscillator.connect(gain)
   oscillator.start(at)
@@ -966,7 +1208,7 @@ const playDetail = (active: Engine, handle: AmbienceHandle, profile: AmbiencePro
     partial.type = 'sine'
     partial.frequency.value = base * 1.5
     partialGain.gain.setValueAtTime(0.0001, at)
-    partialGain.gain.exponentialRampToValueAtTime(profile.detail.gain * 0.35, at + 0.08)
+    partialGain.gain.exponentialRampToValueAtTime(detail.gain * 0.35, at + 0.08)
     partialGain.gain.exponentialRampToValueAtTime(0.0001, at + duration * 0.7)
     partial.connect(partialGain)
     partialGain.connect(handle.bus)
@@ -1063,13 +1305,13 @@ const schedulePhrase = (active: Engine, handle: AmbienceHandle, profile: Ambienc
   }, rest * 1000)
 }
 
-const scheduleDetail = (active: Engine, handle: AmbienceHandle, profile: AmbienceProfile): void => {
-  const { everyMin, everyMax } = profile.detail
+const scheduleDetail = (active: Engine, handle: AmbienceHandle, detail: AmbienceDetail, slot: 'timer' | 'extraTimer' = 'timer'): void => {
+  const { everyMin, everyMax } = detail
   const wait = (everyMin + Math.random() * (everyMax - everyMin)) * 1000
-  handle.timer = window.setTimeout(() => {
+  handle[slot] = window.setTimeout(() => {
     if (ambience !== handle) return
-    playDetail(active, handle, profile)
-    scheduleDetail(active, handle, profile)
+    playDetail(active, handle, detail)
+    scheduleDetail(active, handle, detail, slot)
   }, wait)
 }
 
@@ -1078,14 +1320,14 @@ const scheduleDetail = (active: Engine, handle: AmbienceHandle, profile: Ambienc
  * segundos para que no aparezca de golpe al abrir la partida. Pedir el mismo
  * ambiente que ya suena no hace nada, así se puede llamar en cada render.
  */
-export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId): void => {
-  if (ambience?.theme === theme && ambience.faction === faction) return
+export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId, scenario?: ScenarioId): void => {
+  if (ambience?.theme === theme && ambience.faction === faction && ambience.scenario === scenario) return
   stopAmbientMusic()
   const active = getEngine()
   if (!active) return
   if (active.context.state === 'suspended') void active.context.resume()
   const { context } = active
-  const profile = ambienceFor(theme, faction)
+  const profile = ambienceFor(theme, faction, scenario)
   const bus = context.createGain()
   bus.connect(active.music)
   const now = context.currentTime
@@ -1095,7 +1337,9 @@ export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId): void 
   const handle: AmbienceHandle = {
     theme,
     faction,
+    scenario,
     timer: 0,
+    extraTimer: 0,
     phraseTimer: 0,
     // Arranca a media escala para que el primer paseo pueda ir en las dos
     // direcciones sin rebotar contra un extremo.
@@ -1163,8 +1407,9 @@ export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId): void 
     handle.sources.add(voice)
   }
 
-  // Capa 3: los sucesos sueltos.
-  scheduleDetail(active, handle, profile)
+  // Capa 3: los sucesos sueltos, y los propios del escenario (mejora 244).
+  scheduleDetail(active, handle, profile.detail)
+  if (profile.extra) scheduleDetail(active, handle, profile.extra, 'extraTimer')
 
   // Capa 4: la musica. Entra con el primer silencio ya cumplido, no de golpe
   // al abrir la partida: lo primero que se oye es el sitio, y el tema llega
@@ -1178,6 +1423,7 @@ export const stopAmbientMusic = (): void => {
   if (!handle) return
   ambience = null
   window.clearTimeout(handle.timer)
+  window.clearTimeout(handle.extraTimer)
   window.clearTimeout(handle.phraseTimer)
   const stopAll = () => {
     for (const source of handle.sources) {
@@ -1214,6 +1460,7 @@ export const currentMusicTheme = (): MusicTheme | null => ambience?.theme ?? nul
 export const __resetAudioForTests = (): void => {
   if (ambience) {
     window.clearTimeout(ambience.timer)
+    window.clearTimeout(ambience.extraTimer)
     window.clearTimeout(ambience.phraseTimer)
     ambience = null
   }

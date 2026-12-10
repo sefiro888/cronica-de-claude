@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { currentMusicTheme, resumeAudio, setAudioMix, setBattleTension, startAmbientMusic, stopAmbientMusic, stopBattleTension, type MusicTheme } from './audio'
-import { usePreferences } from '../store/preferences'
+import { usePreferences, type ScenarioId } from '../store/preferences'
 import type { FactionId } from '../game/types'
 
 /**
@@ -40,7 +40,7 @@ export const useAudioMix = (): void => {
  * pantalla o al ocultar la pestaña (nada peor que una música que sigue sonando
  * desde una pestaña de fondo).
  */
-export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: FactionId): void => {
+export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: FactionId, scenario?: ScenarioId): void => {
   const musicVolume = usePreferences((state) => state.musicVolume)
   const masterVolume = usePreferences((state) => state.masterVolume)
   const muted = usePreferences((state) => state.muted)
@@ -58,17 +58,17 @@ export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: Fac
       stopMine()
       return undefined
     }
-    startAmbientMusic(theme, faction)
+    startAmbientMusic(theme, faction, scenario)
     const onVisibility = () => {
       if (document.hidden) stopMine()
-      else startAmbientMusic(theme, faction)
+      else startAmbientMusic(theme, faction, scenario)
     }
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       document.removeEventListener('visibilitychange', onVisibility)
       stopMine()
     }
-  }, [theme, audible, faction])
+  }, [theme, audible, faction, scenario])
 }
 
 /**

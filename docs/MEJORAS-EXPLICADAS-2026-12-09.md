@@ -328,7 +328,16 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 241. 🟢 **V91 · Sonido espacial.** El sonido suena a izquierda o derecha según dónde pasa.
 242. 🟢 **V92 · Silencio dramático.** La música casi desaparece en el golpe decisivo.
 243. 🟢 **V93 · Pasos por tipo de unidad.**
-244. 🟡 **V94 · Ambiente más rico.** Cada escenario tiene su ambiente sonoro, pero es sencillo.
+244. 🟢 **V94 · Ambiente más rico.** Antes había 10 ambientes para 26 escenarios, así que 16 sonaban igual que otro (Laberinto, Llanura, Valle y Caverna compartían el del bosque). Hecho el 10 dic.: los 26 suenan distinto, con su propio aire y eco. Además, cada uno tiene una segunda capa de sonidos sueltos:
+   - pájaros en el Valle y el Barranco;
+   - galope lejano en la Llanura y el Baluarte;
+   - pisadas enormes en el Valle, el Laberinto y el Bastión Orco;
+   - campanas en el Bastión del Alba, el Santuario y la Corte de Jade;
+   - burbujas en la Caldera, la Cripta y la Caverna;
+   - yunque en la Fundición, el Desguace y la Puerta Profunda;
+   - maderas que crujen en el Puerto y la Costa;
+   - susurros en el Umbral del Vacío;
+   - aullidos del viento en las cumbres y la estepa.
 245. 🟢 **V95 · Latido con el Nexo bajo.**
 
 ### Opciones y accesibilidad

@@ -84,6 +84,16 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
     `lecciones.spec.ts` ajustado al nuevo enlace.
   - Vitest completo: 1597 pasan, 9 omitidas. e2e de lecciones, guía,
     battle-ui y game-flow en verde.
+- **244 · ambiente por escenario (🟢).** En `src/services/audio.ts`:
+  - `SCENARIO_AMBIENCE` cubre los 26 escenarios: retoque de aire y eco,
+    suceso principal propio y `extra`, una segunda capa con su propio reloj
+    (`extraTimer`).
+  - 9 sucesos nuevos sintetizados en `playRichDetail`: bird, hoof, stomp,
+    bell, bubble, anvil, creak, whisper y howl.
+  - `ambienceFor(theme, faction, scenario)`; `useSoundtrack` y
+    `startAmbientMusic` reciben el escenario.
+  - Prueba: ningún escenario repite huella sonora. En el navegador, 35 s con
+    sonido en 4 escenarios, sin errores. Falta que el propietario lo escuche.
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 

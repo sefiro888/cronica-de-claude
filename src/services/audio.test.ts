@@ -227,6 +227,30 @@ describe('tema musical por facción (mejora 108)', () => {
     expect(mixed.echo).toBe(AMBIENCE.caldera.echo)
     expect(mixed.motif.scale).toBe(FACTION_MOTIF.arcane.scale)
     expect(mixed.motif.rest).toBe(AMBIENCE.caldera.motif.rest)
-    expect(ambienceFor('caldera')).toBe(AMBIENCE.caldera)
+    expect(ambienceFor('caldera')).toEqual(AMBIENCE.caldera)
+  })
+})
+
+describe('ambiente por escenario (mejora 244)', () => {
+  it('los 26 escenarios tienen segunda capa y ninguno suena igual que otro', async () => {
+    const { SCENARIO_AMBIENCE, ambienceFor } = await import('./audio')
+    const { factionStageMusic, isFactionStage } = await import('../battle/scenarios/factionStages')
+    const scenarios = Object.keys(SCENARIO_AMBIENCE) as (keyof typeof SCENARIO_AMBIENCE)[]
+    expect(scenarios).toHaveLength(26)
+    const themeOf = (id: string) => (isFactionStage(id as never) ? factionStageMusic[id as keyof typeof factionStageMusic] : ({ 'puerto-corsarios': 'shore', 'puerta-profunda': 'foundry', 'caverna-micelio': 'grove', 'llanura-centauros': 'grove', 'valle-colosos': 'grove', 'laberinto-minotauros': 'grove', 'bestiary-ravine': 'grove', 'bastion-orcos': 'caldera', 'solar-court': 'duna' } as Record<string, string>)[id] ?? id) as Parameters<typeof ambienceFor>[0]
+    const prints = scenarios.map((id) => {
+      const profile = ambienceFor(themeOf(id), undefined, id)
+      expect(profile.extra).toBeDefined()
+      return JSON.stringify([profile.air, profile.echo, profile.detail, profile.extra, profile.drone])
+    })
+    expect(new Set(prints).size).toBe(26)
+  })
+
+  it('cada suceso nuevo suena sin errores', async () => {
+    const { startAmbientMusic, stopAmbientMusic } = await import('./audio')
+    for (const scenario of ['valle-colosos', 'llanura-centauros', 'umbral-vacio', 'puerto-corsarios', 'desguace-goblin', 'bastion-alba', 'caverna-micelio'] as const) {
+      expect(() => startAmbientMusic('grove', undefined, scenario)).not.toThrow()
+      stopAmbientMusic()
+    }
   })
 })

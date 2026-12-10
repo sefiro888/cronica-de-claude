@@ -303,7 +303,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 241. 🟢 V91 · Sonido espacial — hecho: panorámica según la columna del suceso
 242. 🟢 V92 · Silencio dramático — hecho: la música cae casi a cero durante la presentación del golpe decisivo
 243. 🟢 V93 · Pasos por tipo de unidad — hecho: retumbo grave para lo pesado, aleteo para voladoras, roce para el resto
-244. 🟡 V94 · Ambiente por escenario más rico — cada escenario ya tiene su perfil de ambiente sonoro; falta enriquecerlo
+244. 🟢 V94 · Ambiente por escenario más rico — hecho el 10 dic.: los 26 escenarios suenan distinto y tienen una segunda capa de sucesos propios
 245. 🟢 V95 · Latido cuando tu Nexo está bajo — ya existía (zumbido de tensión que late más rápido cuanto peor va)
 
 ### Opciones y accesibilidad visual
