@@ -2,6 +2,47 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 95: coste de hechizo, poder y destrucción del Nexo por separado (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `e2e/medir-efectos.spec.ts` es una medición dirigida: se salta salvo
+  con `RUN_EFFECTS_PERF=1`.
+  - Monta Marea contra Tercios a 1366 × 768, en calidad media y ritmo
+    cinematográfico.
+  - Mide 4 s de fotogramas (`requestAnimationFrame`) en reposo, tras
+    Resaca súbita, tras el poder de comandante y tras el ataque que
+    destruye el Nexo.
+  - Antes de cada tramo espera a que se vacíe `pendingAnimations`, para
+    no medir la animación anterior.
+  - Añade la tabla a `tools/captures/medir-efectos.md` (carpeta ignorada).
+- **Hallazgo y arreglo:**
+  - el peor fotograma de la destrucción del Nexo era de unos 480 ms,
+    repetible;
+  - un perfil de CPU (CDP `Profiler`) dio 391 ms en `getEngine`:
+    `duckMusic` (que llama el golpe final en `useEventDirector`) pedía el
+    motor de audio antes de mirar `mix.muted`, así que con el juego
+    silenciado creaba el `AudioContext` y su reverb justo en ese momento;
+  - ahora `duckMusic` sale antes si está silenciado. `setBattleTension`
+    ya estaba protegido por `useBattleTension`.
+- **Medida tras el arreglo** (servidor de desarrollo):
+
+  | Tramo | Peor fotograma | Fotogramas de más de 50 ms |
+  |---|---|---|
+  | Reposo | 16,5 ms | 0 |
+  | Hechizo | 203 ms | 8 |
+  | Poder | 147 ms | 4 |
+  | Destrucción del Nexo | 141 ms (antes ~480 ms) | 8 |
+
+- **Lo que queda** en esos picos de unos 150–200 ms:
+  - render de React en modo desarrollo (`jsxDEV`, que no existe en la
+    versión publicada);
+  - compilación de sombreadores de los efectos que se crean en ese
+    momento (`getProgram`, `getProgramInfoLog`).
+  - No se puede medir contra la versión compilada con esta e2e, porque
+    importa `/src/store/match.ts` del servidor de desarrollo.
+- Pruebas:
+  - Vitest 1488;
+  - e2e `duelos-y-poderes`, 17 verdes.
+
 ## Mejora 93: perfilado automático en CI (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/game/perf-profile.test.ts` solo corre con `PERF_PROFILE=1`, así

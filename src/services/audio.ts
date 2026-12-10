@@ -404,8 +404,12 @@ export const setAudioMix = (next: Partial<typeof mix>): void => {
  * suena en el silencio.
  */
 export const duckMusic = (holdSeconds: number): void => {
+  // Mejora 95: mirar el silencio ANTES de pedir el motor. Crear el
+  // AudioContext y su reverb es síncrono y costaba ~400 ms justo en el golpe
+  // final de una partida silenciada (medido en e2e/medir-efectos.spec.ts).
+  if (mix.muted) return
   const active = getEngine()
-  if (!active || mix.muted) return
+  if (!active) return
   const { gain } = active.duck
   const now = active.context.currentTime
   gain.cancelScheduledValues(now)

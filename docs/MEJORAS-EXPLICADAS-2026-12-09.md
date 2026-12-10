@@ -136,7 +136,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 92. 🔴 **Compresión KTX2.** Un formato de textura que ocupa menos memoria de vídeo.
 93. 🟢 **Perfilado automático.** Medir el rendimiento en cada cambio de forma automática. Hecho (10 dic.): cada vez que se publica un cambio, GitHub mide cuánto tarda la IA en decidir en las 26 facciones, cuántas acciones por segundo aguanta el motor y cuánto pesa el juego compilado, y lo deja escrito en la página de esa comprobación. Así se ve enseguida si un cambio vuelve el juego más lento o más pesado.
 94. 🟢 **Memoria tras varias partidas.** Medido (10 dic.): entré y salí de la batalla cuatro veces seguidas sin recargar. Al salir, el navegador libera cada tablero entero y la memoria se mantiene estable, así que no hay nada que arreglar. Comprobar que el juego no va acumulando memoria partida tras partida.
-95. 🔴 **Medir efectos por separado.** Medir el coste de hechizos, poderes y la destrucción del Nexo, uno por uno.
+95. 🟢 **Medir efectos por separado.** Medir el coste de hechizos, poderes y la destrucción del Nexo, uno por uno. Hecho (10 dic.): medimos por separado cuánto se atasca la imagen con un hechizo, un poder y el golpe que destruye el Nexo. El golpe final provocaba un parón de casi medio segundo cuando el juego estaba silenciado: el sistema de sonido se encendía justo en ese momento sin hacer falta. Arreglado: el peor tirón baja de unos 480 ms a unos 140 ms.
 96. 🔴 **Contrastar con una partida humana larga.** Medir el rendimiento jugando de verdad una partida entera.
 
 ## Escenarios, arte y audio
