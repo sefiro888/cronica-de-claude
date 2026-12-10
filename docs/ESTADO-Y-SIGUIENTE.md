@@ -2,6 +2,33 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 92 (en parte): texturas de los obstáculos a la mitad de peso (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Los 19 `public/assets/obstacles/*-scan.glb` ya llevaban texturas de
+  1024 × 1024, pero en JPEG de calidad casi máxima (unos 700 KB cada una).
+- Nuevo `tools/recomprimir_texturas_glb.py` (Python con PIL, sin
+  dependencias nuevas):
+  - reconstruye el GLB con las texturas recomprimidas;
+  - color base a calidad 84, normales a 92 sin submuestreo, el resto a 88;
+  - solo sustituye una textura si pesa menos.
+- Resultado: de 76 MB a 38 MB en total. Por ejemplo, Centauros pasa de
+  8582 a 3770 KB y Orcos de 7449 a 3342 KB. `stone`, `moss`, `ice` y
+  `glaze` apenas cambian (ya eran ligeras).
+- Calidad:
+  - PSNR mínimo por textura, 33,8 dB (Orcos); la mayoría, por encima de
+    35;
+  - capturas en el juego (1920 × 1080, calidad alta) de Bastión Orcos y
+    Llanura de Centauros, antes y después: PSNR de pantalla de 37,7 y
+    42,7 dB, y sin diferencia visible en los obstáculos (lo que cambia son
+    las partículas animadas).
+- Pruebas:
+  - Vitest de batalla 192;
+  - e2e `scenario-preload`, `scenery-renewal` y `new-faction-routes`, 10
+    verdes.
+- Sigue 🟡: KTX2/Basis necesitaría `toktx` o similar, que no está
+  instalado. Los .glb sin subir (`ancient-ruin`, `colossus-fossil`,
+  `volcanic-ruin`) no se han tocado.
+
 ## Mejora 98: rutas y accesos al Nexo de cada mapa; 107 ya existía (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **98:** nuevo `src/game/map-routes.test.ts`.

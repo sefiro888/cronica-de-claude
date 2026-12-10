@@ -111,7 +111,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 89. 🔴 Sombras horneadas para decoración
 90. 🟢 Presupuesto global de partículas — hecho: con FPS bajos, las 16 fuentes de chispas se reducen a la mitad
 91. 🟢 Carga progresiva del escenario y entrada más rápida — la precarga desde Jugar incluye el modelo de obstáculos; medido que el tablero jugable llega antes que el decorado
-92. 🔴 Compresión KTX2
+92. 🟡 Compresión KTX2 — hecho: texturas de los 19 obstáculos recomprimidas (76 → 38 MB, sin diferencia visible); KTX2 necesitaría herramientas externas
 93. 🟢 Perfilado automático en CI — hecho: IA, motor y tamaño de lo compilado en el resumen de cada ejecución de «Comprobar»
 94. 🟢 Memoria y liberación tras varias partidas — medido: sin fugas (contextos WebGL cerrados, memoria JS estable)
 95. 🟢 Medir hechizos, poderes y destrucción del Nexo por separado — hecho: `e2e/medir-efectos.spec.ts`; arreglado un parón de ~400 ms al destruir el Nexo con el sonido silenciado
