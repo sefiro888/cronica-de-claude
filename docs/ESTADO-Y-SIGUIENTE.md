@@ -2,6 +2,27 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 145: encuesta tras la partida (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/store/matchSurvey.ts` (persist `cronicas-nexo-encuesta`):
+  - cada entrada guarda `{ seed, answer: 'si' | 'regular' | 'no', won, at }`;
+  - una respuesta por semilla (responder otra vez sustituye la anterior);
+  - conserva las últimas 100;
+  - `surveyTally` cuenta las respuestas.
+  - No se envía a ningún sitio.
+- `src/pages/battle/MatchSurvey.tsx`:
+  - va en `MatchResultDialog`, encima de «Descargar registro», con
+    `aria-pressed` y botones de 32 px;
+  - estilos `.survey` en `BattlePage.module.css`.
+- Una línea nueva en las novedades de Inicio.
+- Pruebas:
+  - `matchSurvey.test.ts` (2);
+  - la e2e de `foto-final` (derrota a 1366 × 768) comprueba ahora además
+    que se responde y se guarda con la semilla, y que «Volver al inicio»
+    sigue a la vista;
+  - e2e `foto-final` y `records-and-decks`, 12 verdes.
+- Pendiente si el propietario lo quiere: mostrar el recuento en Ajustes.
+
 ## Mejora 90: presupuesto global de partículas (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/battle/particleBudget.ts`:

@@ -1,4 +1,5 @@
 import { defeatAdvice } from './defeatAdvice'
+import { MatchSurvey } from './MatchSurvey'
 import { useState, type CSSProperties } from 'react'
 import { freshFinalPhoto } from '../../battle/finalPhotos'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, contributionScore, matchMvp, type MatchState, type PlayerId, type PlayerStats } from '../../game'
@@ -198,6 +199,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
               con ganador) en vez de empezar una nueva. */}
           <button onClick={props.onHome}>Volver al inicio</button>
         </div>
+        <MatchSurvey seed={props.match.seed} won={won} />
         <button
           className={styles.downloadLog}
           onClick={props.onDownloadLog}

@@ -201,7 +201,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 142. 🔴 **Rama y PR por bloque.** Trabajar cada bloque en su rama y revisarlo antes de unirlo.
 143. 🟢 **Plantilla de PR.** Hecho (10 dic.): cada PR nueva en GitHub trae una lista de comprobación con las pruebas, la vista previa, los tres documentos de registro y las reglas del proyecto. Una lista fija de comprobaciones en cada revisión.
 144. 🟢 **Notas de versión en el menú.** Hecho (10 dic.): al final de Inicio hay un desplegable «Novedades» con lo último que ha cambiado, contado para jugadores. Ver las novedades desde el propio juego.
-145. 🔴 **Encuesta tras la partida.** Una pregunta rápida al terminar.
+145. 🟢 **Encuesta tras la partida.** Hecho (10 dic.): debajo del resumen final aparecen tres botones (Sí, Regular, No). La respuesta se guarda solo en el navegador del jugador; no se envía a ningún sitio. Una pregunta rápida al terminar.
 146. 🟢 **Exportar mazo como código.** Ya existía: en Mazos, «Compartir código» copia el mazo y «Importar código» lo carga. Compartir mazos con un texto corto.
 147. 🔴 **Telemetría local opcional.** Estadísticas de juego guardadas solo en tu equipo.
 148. 🟢 **Pruebas de propiedad del motor.** Pruebas automáticas con miles de partidas al azar para cazar fallos raros. **Hecho:** un «agitador» juega partidas lanzando acciones al azar, muchas ilegales a propósito, y tras cada una comprueba que una acción rechazada no cambia nada, que el estado sigue siendo legal (nadie fuera del tablero, dos fichas en una casilla, Vida negativa, cartas duplicadas o evaporadas, cifras rotas), que el turno no retrocede y que repetir las mismas acciones da exactamente la misma partida. Probado con 400 partidas sin un solo fallo.

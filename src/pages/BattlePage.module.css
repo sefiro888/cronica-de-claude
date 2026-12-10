@@ -577,6 +577,10 @@
 .resultActions { display: flex; justify-content: center; gap: 10px; }
 .resultActions button, .resultActions a { padding: 11px 18px; border: 1px solid var(--line-bright); background: rgba(215,180,103,.1); cursor: pointer; }
 .resultActions button:disabled { opacity: .5; cursor: default; }
+.survey { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; color: #b9b3a5; font-size: 11px; }
+.survey span { margin-right: 4px; }
+.survey button { min-height: 32px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.18); background: none; color: inherit; cursor: pointer; font-size: 11px; }
+.survey button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold-bright); background: rgba(215,180,103,.12); }
 .rematchWaiting { margin: -12px 0 20px; color: var(--gold); font-size: 11px; }
 /* Botón secundario, discreto a propósito: es para quien quiera dar feedback
    detallado, no una acción principal de la pantalla de resultado. */

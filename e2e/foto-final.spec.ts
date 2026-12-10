@@ -68,4 +68,9 @@ test('la derrota muestra un consejo concreto sin sacar los botones de pantalla a
   }, url)
   await expect(page.getByTestId('defeat-advice')).toContainText('muy pronto', { timeout: 10000 })
   await expect(page.getByRole('button', { name: 'Volver al inicio' })).toBeInViewport()
+  // Mejora 145: la encuesta va debajo y se guarda solo en este navegador.
+  await page.getByTestId('match-survey').getByRole('button', { name: /Regular/ }).click()
+  await expect(page.getByTestId('match-survey')).toContainText('Gracias')
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('cronicas-nexo-encuesta') ?? '{}'))
+  expect(saved.state.entries).toEqual([expect.objectContaining({ seed: 42, answer: 'regular', won: false })])
 })

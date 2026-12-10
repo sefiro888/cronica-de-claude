@@ -177,7 +177,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 142. 🔴 Rama y PR por bloque
 143. 🟢 Plantilla de PR con verificación — hecho: `.github/pull_request_template.md`
 144. 🟢 Notas de versión — hecho: «Novedades» plegable al final de Inicio
-145. 🔴 Encuesta tras la partida
+145. 🟢 Encuesta tras la partida — hecho: «¿Te ha gustado esta partida?» en el resumen final, solo en local
 146. 🟢 Exportar mazo como código — ya existía («Compartir código» e «Importar código» en Mazos)
 147. 🔴 Telemetría local opcional
 148. 🟢 Pruebas de propiedad del motor — agitador de acciones al azar (legales e ilegales) con comprobación tras cada acción, determinismo y las 26 facciones (`engine-properties.test.ts`)
