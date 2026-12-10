@@ -176,7 +176,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 141. 🟢 Semilla reproducible — `?seed=` y visible en la crónica con «Copiar enlace»
 142. 🔴 Rama y PR por bloque
 143. 🔴 Plantilla de PR con verificación
-144. 🔴 Notas de versión en el menú
+144. 🟢 Notas de versión — hecho: «Novedades» plegable al final de Inicio
 145. 🔴 Encuesta tras la partida
 146. 🟢 Exportar mazo como código — ya existía («Compartir código» e «Importar código» en Mazos)
 147. 🔴 Telemetría local opcional

@@ -1,0 +1,27 @@
+/**
+ * Mejora 144 · notas de versión visibles en Inicio. La entrada más reciente
+ * va primero. Frases para jugadores, sin nombres de archivos.
+ */
+export interface ReleaseNote {
+  readonly date: string
+  readonly title: string
+  readonly items: readonly string[]
+}
+
+export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  {
+    date: '10 de diciembre de 2026',
+    title: 'Noche de mejoras',
+    items: [
+      'Minotauros y Orcos con todas sus cartas especiales en juego.',
+      'Golpes, pasos y estados con sonidos grabados.',
+      'Tecla J: ver todas tus jugadas posibles. Clic derecho: marcar casillas.',
+      'Atajos de teclado configurables, alto contraste y mano ampliada en Ajustes.',
+      'La crónica explica por qué jugó así el rival, enseña el tablero de turnos pasados y la semilla de la partida.',
+      'Puedes elegir el carácter del rival y ver un resumen de su mazo antes de jugar.',
+      'Glosario con animaciones, consejos al descubrir una mecánica y un consejo tras cada derrota.',
+      'Ctrl+K para buscar cualquier carta; estadísticas de tus partidas por carta en la Galería.',
+      'Cinco logros ocultos por descubrir.',
+    ],
+  },
+]

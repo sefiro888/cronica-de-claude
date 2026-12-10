@@ -106,3 +106,10 @@
 @media (prefers-reduced-motion: reduce) { .faction:hover, .primary:hover, .secondary:hover { transform: none; translate: none; } .faction:hover > img { transform: none; } }
 
 /* Racha y sobres en la portada. */
+
+/* Mejora 144 · novedades plegadas al final de Inicio. */
+.releaseNotes { width: min(720px, calc(100% - 2rem)); margin: 0 auto 3rem; padding: .8rem 1.1rem; border: 1px solid rgba(228, 193, 113, .3); border-radius: .8rem; background: rgba(10, 12, 18, .7); color: #d9d1bf; }
+.releaseNotes summary { min-height: 36px; display: flex; align-items: center; cursor: pointer; color: #e8cd85; font-weight: 700; letter-spacing: .04em; }
+.releaseNotes h3 { margin: .6rem 0 .3rem; font-size: 1rem; color: #f4ecdb; }
+.releaseNotes h3 small { margin-left: .5rem; color: rgba(217, 209, 191, .6); font-size: .75rem; font-weight: 400; }
+.releaseNotes ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .88rem; line-height: 1.45; }

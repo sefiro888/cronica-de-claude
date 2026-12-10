@@ -2,6 +2,23 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 144: notas de versión en Inicio (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/pages/home/releaseNotes.ts`: lista `RELEASE_NOTES`, la más
+  reciente primero, con frases para jugadores.
+- `HomePage` termina con un `<details>` plegado («Novedades · fecha»), así
+  que no cambia la distribución de la página.
+- **Para quien siga:** al publicar algo visible para el jugador, añade una
+  línea o una entrada nueva arriba en `RELEASE_NOTES`.
+- **Aviso sobre la vista previa:** el servidor de desarrollo se quedó
+  sirviendo una versión intermedia de `HomePage.tsx`, editada sin el
+  import, y la página salía en blanco. `touch` del archivo lo resolvió. Si
+  la vista previa sale en blanco tras editar con scripts, revisa la consola
+  antes de buscar el error en el código.
+- Verificado en la vista previa: 9 puntos, 720 px y sin desbordamiento.
+- Pruebas: Vitest 1291; e2e de Inicio, `world-interface`, `mobile` y
+  `game-flow`, 32 verdes.
+
 ## Mejora 121: estadísticas por carta (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/store/cardStats.ts` (persistido como

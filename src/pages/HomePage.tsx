@@ -1,5 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { RELEASE_NOTES } from './home/releaseNotes'
 import { CARD_BY_ID, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS } from '../game'
 import { FactionSigil } from '../components/FactionSigil'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
@@ -106,6 +107,15 @@ export function HomePage() {
         <span className={styles.calloutSeal} aria-hidden="true">{TOWER_FLOORS}<span>LA ASCENSIÓN</span></span>
       </section>
       <div className={styles.closing}><span aria-hidden="true">✦</span><p>La próxima crónica empieza con una decisión.</p><Link className={styles.secondary} to="/play">Elige tu comandante <span aria-hidden="true">→</span></Link></div>
+      <details className={styles.releaseNotes} data-testid="release-notes">
+        <summary>Novedades · {RELEASE_NOTES[0]!.date}</summary>
+        {RELEASE_NOTES.map((note) => (
+          <section key={note.date}>
+            <h3>{note.title} <small>{note.date}</small></h3>
+            <ul>{note.items.map((item) => <li key={item}>{item}</li>)}</ul>
+          </section>
+        ))}
+      </details>
     </div>
   )
 }
