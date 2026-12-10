@@ -317,6 +317,11 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 251. 🔴 Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma
 252. ⚪ 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
 
+## Ideas a futuro (preguntar antes)
+Cien ideas más (F1–F100), guardadas en
+[IDEAS-FUTURAS-2026-12-10.md](IDEAS-FUTURAS-2026-12-10.md). No entran en la
+lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
+
 ## Fallos encontrados al revisar
 254. 🟢 **URGENTE** · Cada carta hace exactamente lo que dice su texto y cuesta exactamente la Esencia que muestra — costes comprobados en las 742 cartas; textos cruzados con el motor; prueba de comportamiento carta a carta (`card-behaviour.test.ts`) con 9 cartas corregidas en total
 253. 🟢 Un ataque nada más cargar la batalla (antes de que la escena termine de montarse) deja el lienzo 3D en blanco para siempre. Ya pasaba antes de las mejoras del 9 de diciembre (comprobado en `8407142`). Puede darse al reanudar una partida guardada en el turno de la IA. Reproducción: lección 2 y un ataque justo tras cargar. Corregido: las bajas pedían la textura de la carta fuera de un `Suspense` y la suspensión desmontaba la raíz de R3F; prueba `e2e/lienzo-carga.spec.ts`.

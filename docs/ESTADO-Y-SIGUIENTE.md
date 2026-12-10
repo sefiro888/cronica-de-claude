@@ -2,6 +2,17 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Las 100 ideas nuevas que Claude propuso en el chat quedan en
+  `docs/IDEAS-FUTURAS-2026-12-10.md`, numeradas F1–F100.
+- Decisión del propietario: no entran en la lista por prioridad ni se
+  empiezan por iniciativa propia, pero no se olvidan. Se pregunta antes de
+  hacer cualquiera.
+- La checklist enlaza el documento en «Ideas a futuro (preguntar antes)».
+- La lista vigente sigue siendo la de prioridades 1 a 4, más lo aparcado y
+  lo descartado. La prioridad 4 la decide el propietario.
+
 ## Prioridad 3 de arte y ambiente: 99 en parte (10 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
