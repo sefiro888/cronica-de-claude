@@ -599,6 +599,69 @@ interface AmbienceProfile {
   echo: { time: number; feedback: number; mix: number }
 }
 
+type MotifVoice = Pick<AmbienceProfile['motif'], 'root' | 'scale' | 'wave' | 'tone' | 'harmony'>
+
+const MODES = {
+  ionian: [0, 2, 4, 5, 7, 9, 11, 12],
+  dorian: [0, 2, 3, 5, 7, 9, 10, 12],
+  lydian: [0, 2, 4, 6, 7, 9, 11, 12],
+  mixolydian: [0, 2, 4, 5, 7, 9, 10, 12],
+  aeolian: [0, 2, 3, 5, 7, 8, 10, 12],
+  harmonicMinor: [0, 2, 3, 5, 7, 8, 11, 12],
+  phrygianDominant: [0, 1, 4, 5, 7, 8, 10, 12],
+  doubleHarmonic: [0, 1, 4, 5, 7, 8, 11, 12],
+  hungarianMinor: [0, 2, 3, 6, 7, 8, 11, 12],
+  wholeTone: [0, 2, 4, 6, 8, 10, 12],
+  octatonic: [0, 1, 3, 4, 6, 7, 9, 10, 12],
+  pentatonicMajor: [0, 2, 4, 7, 9, 12],
+  pentatonicMinor: [0, 3, 5, 7, 10, 12],
+  inSen: [0, 1, 5, 7, 10, 12],
+} as const
+
+const voice = (scale: keyof typeof MODES, root: number, wave: OscillatorType, tone: number, harmony: number): MotifVoice =>
+  ({ scale: MODES[scale], root, wave, tone, harmony })
+
+/**
+ * Mejora 108 · tema propio de cada facción. El motivo (la parte musical)
+ * pasa a depender de la facción con la que juegas: su modo, su registro, su
+ * timbre y su segunda voz. El escenario conserva su ambiente (aire, bordón,
+ * detalles y eco) y el ritmo de las frases. Así Furia suena en frigio
+ * dominante con sierra grave, Arcano en lidio con seno agudo y los Orcos en
+ * pentatónica menor muy grave, aunque jueguen en el mismo sitio.
+ */
+export const FACTION_MOTIF: Readonly<Record<FactionId, MotifVoice>> = {
+  fury: voice('phrygianDominant', 196, 'sawtooth', 1400, 0),
+  arcane: voice('lydian', 392, 'sine', 2600, 12),
+  nature: voice('pentatonicMajor', 330, 'triangle', 1800, 7),
+  order: voice('ionian', 294, 'triangle', 2200, 12),
+  shadow: voice('harmonicMinor', 220, 'sine', 1200, 0),
+  void: voice('wholeTone', 247, 'sine', 1600, 6),
+  duna: voice('doubleHarmonic', 262, 'sawtooth', 1500, 0),
+  fimbul: voice('aeolian', 349, 'sine', 2400, 12),
+  samsara: voice('mixolydian', 277, 'triangle', 1700, 7),
+  jade: voice('pentatonicMajor', 440, 'sine', 2600, 12),
+  olimpo: voice('dorian', 330, 'triangle', 2000, 7),
+  sol: voice('lydian', 294, 'triangle', 2400, 7),
+  bestiario: voice('pentatonicMinor', 165, 'sawtooth', 1100, 0),
+  plaga: voice('hungarianMinor', 208, 'square', 900, 0),
+  marea: voice('dorian', 262, 'sine', 1800, 12),
+  forja: voice('mixolydian', 196, 'square', 1200, 0),
+  goblins: voice('octatonic', 370, 'square', 1600, 0),
+  tercios: voice('phrygianDominant', 247, 'triangle', 1800, 7),
+  kalevala: voice('aeolian', 294, 'triangle', 2000, 7),
+  orcos: voice('pentatonicMinor', 147, 'sawtooth', 900, 0),
+  corsarios: voice('dorian', 220, 'sawtooth', 1500, 0),
+  hongos: voice('wholeTone', 311, 'triangle', 1900, 12),
+  enanos: voice('aeolian', 175, 'square', 1000, 7),
+  centauros: voice('mixolydian', 330, 'triangle', 2200, 7),
+  minotauros: voice('harmonicMinor', 185, 'sawtooth', 1200, 0),
+  colosos: voice('inSen', 131, 'sine', 900, 7),
+}
+
+/** Perfil con el que suena una partida: el ambiente del sitio y, si se sabe, el motivo de la facción. */
+export const ambienceFor = (theme: MusicTheme, faction?: FactionId): AmbienceProfile =>
+  faction ? { ...AMBIENCE[theme], motif: { ...AMBIENCE[theme].motif, ...FACTION_MOTIF[faction] } } : AMBIENCE[theme]
+
 export const AMBIENCE: Record<MusicTheme, AmbienceProfile> = {
   // Altura y aire libre: viento fino, tono luminoso, campanillas de cristal.
   'aether-citadel': {
@@ -773,6 +836,7 @@ const buildNoiseLoop = (context: AudioContext, color: 'brown' | 'pink', seconds 
 
 interface AmbienceHandle {
   theme: MusicTheme
+  faction?: FactionId
   timer: number
   /** Temporizador propio de la capa melódica, aparte del de los sucesos. */
   phraseTimer: number
@@ -1014,14 +1078,14 @@ const scheduleDetail = (active: Engine, handle: AmbienceHandle, profile: Ambienc
  * segundos para que no aparezca de golpe al abrir la partida. Pedir el mismo
  * ambiente que ya suena no hace nada, así se puede llamar en cada render.
  */
-export const startAmbientMusic = (theme: MusicTheme): void => {
-  if (ambience?.theme === theme) return
+export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId): void => {
+  if (ambience?.theme === theme && ambience.faction === faction) return
   stopAmbientMusic()
   const active = getEngine()
   if (!active) return
   if (active.context.state === 'suspended') void active.context.resume()
   const { context } = active
-  const profile = AMBIENCE[theme]
+  const profile = ambienceFor(theme, faction)
   const bus = context.createGain()
   bus.connect(active.music)
   const now = context.currentTime
@@ -1030,6 +1094,7 @@ export const startAmbientMusic = (theme: MusicTheme): void => {
 
   const handle: AmbienceHandle = {
     theme,
+    faction,
     timer: 0,
     phraseTimer: 0,
     // Arranca a media escala para que el primer paseo pueda ir en las dos

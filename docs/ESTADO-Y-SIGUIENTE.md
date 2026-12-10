@@ -88,6 +88,17 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
     noche y el atardecer es visiblemente más cálido.
   - Pruebas en `BattleSkies.test.ts`; e2e `battle-ui`,
     `scenery-renewal` y `duelos-y-poderes` en verde. 🟢
+- **108 · motivo musical por facción.** En `src/services/audio.ts`:
+  - `FACTION_MOTIF` da a cada una de las 26 facciones modo (`MODES`: 14
+    escalas), fundamental, onda, corte del filtro y segunda voz. Las 26
+    combinaciones son distintas.
+  - `ambienceFor(theme, faction)` mezcla ese motivo con el perfil del
+    escenario, que conserva aire, bordón, detalle, eco y ritmo de frase.
+  - `startAmbientMusic(theme, faction)` y `useSoundtrack(…, faction)`;
+    `BattlePage` pasa la facción del comandante propio. El menú no cambia.
+  - Comprobado en el navegador: con música activa suena `caldera` con
+    Furia y la consola no da errores. Prueba en `audio.test.ts`.
+  - Sigue 🟡: es síntesis, sin música grabada.
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.

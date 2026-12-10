@@ -211,3 +211,22 @@ describe('capa melódica', () => {
     expect(spy.oscillators).toBeGreaterThan(alArrancar)
   })
 })
+
+describe('tema musical por facción (mejora 108)', () => {
+  it('cada facción tiene un motivo propio y conserva el ambiente del sitio', async () => {
+    const { AMBIENCE, FACTION_MOTIF, ambienceFor } = await import('./audio')
+    const { FACTION_IDS } = await import('../game/types')
+    const keys = FACTION_IDS.map((faction) => {
+      const motif = FACTION_MOTIF[faction]
+      expect(motif, faction).toBeDefined()
+      return `${motif.scale.join('.')}|${motif.root}|${motif.wave}|${motif.harmony}`
+    })
+    expect(new Set(keys).size).toBe(FACTION_IDS.length)
+    const mixed = ambienceFor('caldera', 'arcane')
+    expect(mixed.air).toBe(AMBIENCE.caldera.air)
+    expect(mixed.echo).toBe(AMBIENCE.caldera.echo)
+    expect(mixed.motif.scale).toBe(FACTION_MOTIF.arcane.scale)
+    expect(mixed.motif.rest).toBe(AMBIENCE.caldera.motif.rest)
+    expect(ambienceFor('caldera')).toBe(AMBIENCE.caldera)
+  })
+})
