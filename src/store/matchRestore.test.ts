@@ -30,3 +30,12 @@ describe('recuperación de guardados (mejora 138)', () => {
     expect(restored.turnBoards).toEqual({})
   })
 })
+
+describe('recuperación del historial (mejora 138)', () => {
+  it('descarta lo que no es una lista y los registros incompletos', async () => {
+    const { restoreRecords } = await import('./records')
+    expect(restoreRecords('x')).toEqual([])
+    const good = { id: 'a', finishedAt: 1, deckId: 'd', deckName: 'D', commanderName: 'C', opponentDeckName: 'R', won: true, turns: 9, seconds: 9, damageDealt: 3, seed: 1 }
+    expect(restoreRecords([good, { id: 'b' }, null, 7])).toEqual([good])
+  })
+})

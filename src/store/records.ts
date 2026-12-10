@@ -50,6 +50,14 @@ interface RecordsState {
   clear: () => void
 }
 
+/** Mejora 138: se quedan solo los registros con los campos que usan el historial y los logros. */
+export const restoreRecords = (value: unknown): MatchRecord[] =>
+  Array.isArray(value)
+    ? value.filter((entry): entry is MatchRecord => typeof entry === 'object' && entry !== null
+      && typeof entry.id === 'string' && typeof entry.finishedAt === 'number' && typeof entry.deckId === 'string'
+      && typeof entry.won === 'boolean' && typeof entry.turns === 'number' && typeof entry.seed === 'number')
+    : []
+
 export const useRecords = create<RecordsState>()(
   persist(
     (set) => ({
@@ -64,7 +72,12 @@ export const useRecords = create<RecordsState>()(
         })),
       clear: () => set({ records: [] }),
     }),
-    { name: 'cronicas-nexo-records', version: 1 },
+    {
+      name: 'cronicas-nexo-records',
+      version: 1,
+      // Mejora 138: un historial con forma rota no debe tumbar Inicio ni los logros.
+      merge: (persisted, current) => ({ ...current, records: restoreRecords((persisted as { records?: unknown } | undefined)?.records) }),
+    },
   ),
 )
 

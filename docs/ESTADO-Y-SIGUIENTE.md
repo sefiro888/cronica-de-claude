@@ -23,6 +23,10 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   restauraron los guardados de la vista previa.
 - No se ha tocado la caché del navegador ni el *service worker*, si
   existe; queda pendiente si hiciera falta.
+- Ampliado en otro commit al historial (`records.ts`): `restoreRecords`
+  descarta lo que no sea una lista y los registros sin `id`,
+  `finishedAt`, `deckId`, `won`, `turns` o `seed`. Las preferencias ya
+  completaban los campos que faltan con sus valores por defecto.
 - Pruebas: `matchRestore.test.ts` (3); Vitest 1299; e2e `game-flow`,
   `home`, `battle-ui`, `records-and-decks`, `quality-of-life` y
   `new-faction-routes`, 31 verdes.
