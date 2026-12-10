@@ -1,9 +1,20 @@
 import { expect, test } from '@playwright/test'
 import { STARTER_DECKS, createMatch, type MatchState } from '../src/game'
+import { TERRAIN_STYLE } from '../src/battle/terrain/obstacleScans'
+import { boardLayoutForScenario } from '../src/battle/scenarioForFaction'
+import type { ScenarioId } from '../src/store/preferences'
 
-for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
-  test(`mazo visible junto al tablero a ${width} × ${height}`, async ({ page }) => {
-    const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42)
+// Mejora 102: además de Caldera a dos resoluciones, todos los escenarios a
+// 1366 × 768, la más justa (el mazo no puede quedar bajo los paneles).
+const SCENARIOS = Object.keys(TERRAIN_STYLE)
+const cases = [
+  ...([[1920, 1080], [1366, 768]] as const).map(([width, height]) => ({ width, height, scenario: 'caldera' })),
+  ...SCENARIOS.filter((scenario) => scenario !== 'caldera').map((scenario) => ({ width: 1366, height: 768, scenario })),
+]
+for (const { width, height, scenario } of cases) {
+  test(`mazo visible junto al tablero en ${scenario} a ${width} × ${height}`, async ({ page }) => {
+    // Con el trazado de su escenario: si no cuadra, el juego empieza otra partida.
+    const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42, { boardLayout: boardLayoutForScenario(scenario as ScenarioId) })
     const match: MatchState = { ...base, phase: 'main', turn: 5, activePlayer: 'player', animations: [],
       players: {
         player: { ...base.players.player, mulliganTaken: true },
@@ -11,24 +22,25 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       },
     }
     await page.setViewportSize({ width, height })
-    await page.addInitScript((savedMatch) => {
+    await page.addInitScript(({ savedMatch, scenario }) => {
       localStorage.setItem('cronicas-nexo-howto-visto', '1')
       localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
-        scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: true,
+        scenario, graphicsQuality: 'low', muted: true, reducedMotion: true,
       }, version: 7 }))
       localStorage.setItem('cronicas-nexo-match', JSON.stringify({ state: {
         match: savedMatch, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0,
       }, version: 2 }))
-    }, match)
+    }, { savedMatch: match, scenario })
     await page.goto('/battle')
     const dock = page.getByTestId('battle-deck-dock')
     await expect(dock).toBeVisible()
     await expect(dock).toHaveAttribute('aria-label', new RegExp(`Tu mazo boca abajo: ${match.players.player.deck.length} cartas`))
+    await expect(page.getByRole('dialog', { name: /Preparación de tu mano/i })).toHaveCount(0)
     const box = (await dock.boundingBox())!
     expect(box.x).toBeGreaterThan(190)
     expect(box.x + box.width).toBeLessThan(width - 190)
     expect(box.y + box.height).toBeLessThan(height - 170)
-    if (process.env.RUN_SHOTS) await page.screenshot({ path: `tools/captures/deck-dock-${width}.png` })
+    if (process.env.RUN_SHOTS) await page.screenshot({ path: `tools/captures/deck-dock-${scenario}-${width}.png` })
   })
 }
 

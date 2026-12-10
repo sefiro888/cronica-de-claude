@@ -28,6 +28,13 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 
   - **Para el propietario:** Centauros y Orcos tardan dos turnos más que
     el resto. No se toca: rutas y equilibrio son decisión suya.
+- **102 (mazo físico en todos los escenarios):** `e2e/deck-dock.spec.ts`
+  recorre además los 26 escenarios (`TERRAIN_STYLE`) a 1366 × 768.
+  - Crea la partida con `boardLayoutForScenario`: con el trazado estándar
+    en un escenario de ruta propia, el juego empezaba otra partida y la
+    prueba medía con el mulligan abierto. Ahora exige que no esté.
+  - 30 verdes; revisadas las capturas (`RUN_SHOTS=1`): el mazo queda junto
+    al tablero sin chocar con el decorado. 🟢
 - **107 (música adaptativa) ya estaba hecha:** `setBattleTension` añade
   una capa grave con pulso que crece con los turnos y la Vida del Nexo
   más tocado (`useBattleTension` en `BattlePage`). Se marca 🟢.
