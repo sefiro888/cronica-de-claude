@@ -196,7 +196,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 156. 🟢 V6 · Onda al aterrizar — hecho: las vecinas se mecen al aterrizar una rara, mítica o estructura
 157. 🟢 V7 · Estructuras que se construyen — hecho: las estructuras emergen del suelo en cuatro capas
 158. 🟢 V8 · Fuente jugada visible — hecho: chispa de la mano a la reserva al jugar una fuente
-159. 🟡 V9 · Robo con vuelo — solo con hechizos de robo
+159. 🟢 V9 · Robo con vuelo — también el robo del inicio de turno (comprobado con e2e en `deck-dock.spec.ts`)
 160. 🟢 V10 · Mano en abanico 3D — ya existía (abanico con giro y elevación al pasar el ratón)
 
 ### Movimiento

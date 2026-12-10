@@ -2,6 +2,17 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## V9 (159): el robo del turno ya volaba; queda cubierto por una prueba (10 de diciembre de 2026, Claude) — VIGENTE
+
+- La nota «solo con hechizos de robo» estaba desfasada:
+  - `drawInternal` emite el evento `draw` en todos los robos, también el
+    de inicio de turno (`engine.ts`, cierre de turno);
+  - `BattleDeckDock` lo anima (`deck-drawn-card`) y `HandFan` marca la
+    llegada (`data-arriving`).
+- Nueva e2e en `deck-dock.spec.ts`: la IA, sin mano, cierra su turno sola
+  y el robo del jugador vuela y llega; la mano crece en uno. 5 verdes.
+- No hay cambios de código del juego.
+
 ## V96 (246): control de intensidad de efectos (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Preferencia `effectsIntensity` (`EffectsIntensity` = 1 | 0,6 | 0,3; 1

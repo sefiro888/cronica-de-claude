@@ -221,7 +221,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 156. 🟢 **V6 · Onda al aterrizar.** Las cartas vecinas se mecen cuando aterriza una rara, mítica o estructura.
 157. 🟢 **V7 · Estructuras que se construyen.** Las estructuras salen del suelo en cuatro capas, como si se levantaran.
 158. 🟢 **V8 · Fuente jugada visible.** Al jugar una fuente, una chispa vuela de la mano a la reserva de Esencia.
-159. 🟡 **V9 · Robo con vuelo.** La carta robada vuela a la mano, pero solo con hechizos de robo; el robo normal del turno aún no lo hace.
+159. 🟢 **V9 · Robo con vuelo.** La carta robada vuela del mazo a la mano. Comprobado (10 dic.): también lo hace el robo normal al empezar tu turno; la nota anterior se había quedado vieja. Una prueba nueva lo vigila.
 160. 🟢 **V10 · Mano en abanico 3D.** La mano se abre en abanico y la carta se levanta al pasar el ratón.
 
 ### Movimiento

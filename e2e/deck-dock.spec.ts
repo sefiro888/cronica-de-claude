@@ -99,3 +99,46 @@ test('al robar, la carta sale del mazo y llega a su hueco de la mano', async ({ 
   await expect(page.getByTestId('deck-drawn-card')).toHaveCount(0)
   await expect(page.locator('[data-arriving]')).toHaveCount(0)
 })
+
+// V9 (159): el robo normal llega dentro del cierre de turno del rival, no
+// con la acción `draw`; también ha de volar del mazo a la mano.
+test('el robo del inicio de turno también vuela del mazo a la mano', async ({ page }) => {
+  const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 44)
+  const match: MatchState = { ...base, phase: 'main', turn: 5, activePlayer: 'ai', animations: [],
+    players: {
+      player: { ...base.players.player, mulliganTaken: true },
+      ai: { ...base.players.ai, mulliganTaken: true, hand: [] },
+    },
+  }
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript((savedMatch) => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
+      scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: false,
+    }, version: 7 }))
+    localStorage.setItem('cronicas-nexo-match', JSON.stringify({ state: {
+      match: savedMatch, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0,
+    }, version: 2 }))
+  }, match)
+  await page.goto('/battle')
+  await expect(page.getByTestId('battle-deck-dock')).toBeVisible()
+  const handBefore = match.players.player.hand.length
+  const seen = await page.evaluate(() => new Promise<{ flight: boolean; arriving: boolean }>((resolve) => {
+    let flight = false
+    let arriving = false
+    const observer = new MutationObserver(() => {
+      flight ||= Boolean(document.querySelector('[data-testid="deck-drawn-card"]'))
+      arriving ||= Boolean(document.querySelector('[data-arriving]'))
+      if (flight && arriving) { observer.disconnect(); resolve({ flight, arriving }) }
+    })
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true })
+    window.setTimeout(() => { observer.disconnect(); resolve({ flight, arriving }) }, 15_000)
+  }))
+  expect(seen).toEqual({ flight: true, arriving: true })
+  const handAfter = await page.evaluate(async () => {
+    const modulePath = '/src/store/match.ts'
+    const { useMatchStore } = await import(modulePath)
+    return useMatchStore.getState().match.players.player.hand.length as number
+  })
+  expect(handAfter).toBe(handBefore + 1)
+})
