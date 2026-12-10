@@ -163,6 +163,9 @@ interface Board3DProps {
   colorblindMode?: boolean
   /** Escala del texto sobre las cartas del tablero (nombre, ATQ/VID, estados). */
   boardTextScale?: number
+  /** Mejora 81: casillas que el jugador ha marcado para planificar (clave «x,y»). */
+  markedCells?: ReadonlySet<string>
+  onCellMark?: (position: Position) => void
   /** Alto contraste en las etiquetas de las fichas (Ajustes). */
   highContrast?: boolean
   validTargets: readonly string[]
@@ -570,7 +573,23 @@ function useDeferredDecor(): boolean {
   return ready
 }
 
-const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, colossos, scenario, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover }: { position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; colossos: boolean; scenario: ScenarioId; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
+/** Marca de planificación: un rombo violeta que no tapa la losa ni capta clics. */
+function PlanMarker({ surfaceY }: { surfaceY: number }) {
+  return (
+    <group position={[0, surfaceY, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, Math.PI / 4]} raycast={() => null}>
+        <ringGeometry args={[TILE_SIZE * .26, TILE_SIZE * .34, 4]} />
+        <meshBasicMaterial color="#c58bff" toneMapped={false} transparent opacity={0.95} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, .18, 0]} raycast={() => null}>
+        <octahedronGeometry args={[.07]} />
+        <meshBasicMaterial color="#e2c4ff" toneMapped={false} />
+      </mesh>
+    </group>
+  )
+}
+
+const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, colossos, scenario, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover, marked = false, onMark }: { marked?: boolean; onMark?: (position: Position) => void; position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; colossos: boolean; scenario: ScenarioId; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
   const [hovered, setHovered] = useState(false)
   useCursor(hovered && (valid || breach))
   const onClick = () => onCell(position)
@@ -624,6 +643,13 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
       castShadow={elevation > 0}
       userData={{ validCell: valid, breakableObstacle: breach, cell: position }}
       onClick={(event) => { event.stopPropagation(); onClick() }}
+      onContextMenu={(event) => {
+        // Mejora 81: clic derecho marca la casilla para planificar (sin menú del navegador).
+        if (!onMark) return
+        event.stopPropagation()
+        event.nativeEvent.preventDefault()
+        onMark(position)
+      }}
       onPointerEnter={() => { setHovered(true); onHover?.(position) }}
       onPointerLeave={() => { setHovered(false); onHover?.(undefined) }}
     >
@@ -654,6 +680,7 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
       </>}
       <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} colossos={colossos} scenario={scenario} />
       {scorched && <ScorchMarks position={position} reducedMotion={reducedMotion} />}
+      {marked && <PlanMarker surfaceY={height / 2 + .02} />}
     </mesh>
   )
 })
@@ -2330,6 +2357,8 @@ function Scene(props: Board3DProps) {
             reducedMotion={props.reducedMotion}
             onCell={props.onCell}
             onHover={props.onCellHover}
+            marked={props.markedCells?.has(key) ?? false}
+            onMark={props.photoMode ? undefined : props.onCellMark}
           />
         )
       })}

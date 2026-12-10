@@ -114,6 +114,7 @@ import styles from './BattlePage.module.css'
 import { loadSeenFieldTips, loadSeenTips, markFieldTipSeen, markTipSeen, nextFieldTip, nextMechanicTip } from '../battle/mechanicTips'
 
 const TIP_PREFIX = 'Nueva mecánica · '
+const EMPTY_MARKS: ReadonlySet<string> = new Set()
 
 export function BattlePage() {
   const navigate = useNavigate()
@@ -542,6 +543,18 @@ export function BattlePage() {
   // las que puede moverse y todos los objetivos que puede atacar cada unidad
   // propia que aún puede actuar, para ver de golpe el turno entero.
   const [playsOverview, setPlaysOverview] = useState(false)
+  // Mejora 81: marcas de planificación con clic derecho; se borran al empezar otra partida.
+  const [marks, setMarks] = useState<{ seed?: number; cells: ReadonlySet<string> }>({ cells: new Set() })
+  const markedCells = marks.seed === match?.seed ? marks.cells : EMPTY_MARKS
+  const toggleCellMark = useCallback((position: Position) => {
+    const key = `${position.x},${position.y}`
+    setMarks((current) => {
+      const cells = new Set(current.seed === match?.seed ? current.cells : [])
+      if (cells.has(key)) cells.delete(key)
+      else cells.add(key)
+      return { seed: match?.seed, cells }
+    })
+  }, [match?.seed])
   const overviewActive = playsOverview && !selectedPiece && !selectedCard
     && match?.activePlayer === ME && !match?.winner
   const overviewPlays = useMemo(() => {
@@ -1366,6 +1379,8 @@ export function BattlePage() {
             colorblindMode={preferences.colorblindMode}
             boardTextScale={preferences.boardTextScale}
             highContrast={preferences.highContrastPieces}
+            markedCells={markedCells}
+            onCellMark={toggleCellMark}
             validTargets={duelOnBoard ? [duelOnBoard.defender] : castTargetOnBoard ? [castTargetOnBoard] : boardTargets}
             readyPieceIds={readyPieceIds}
             nexusAlert={nexusAlert}

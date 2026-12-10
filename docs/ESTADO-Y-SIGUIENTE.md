@@ -2,6 +2,18 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 81: marcas de planificación (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `BoardCell` atiende `onContextMenu` (sin menú del navegador) y pinta
+  `PlanMarker`, un rombo violeta que no capta clics.
+- `BattlePage` guarda las marcas atadas a `match.seed`, así que se borran
+  solas al empezar otra partida. En modo foto no se puede marcar.
+- Anotado en la guía (`HowToPlay`).
+- Verificado en la vista previa: un clic derecho pone la marca y otro la
+  quita.
+- Vitest: 1251. e2e `battle-ui`, `battle-inspection` y `drag-and-drop`:
+  verdes.
+
 ## Mejora 24: elegir el carácter del rival (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Preferencia `rivalPersonality`: `auto` (por defecto), `aggressive`,
