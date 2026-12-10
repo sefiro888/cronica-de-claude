@@ -2,6 +2,30 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 85 completa: precompilar toda la escena (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/battle/ScenePrecompile.tsx`:
+  - llama a `gl.compileAsync(scene, camera)` en `requestIdleCallback`
+    (con 1,5 s de tope; si no hay `requestIdleCallback`, a los 600 ms);
+  - se monta dentro del `Suspense` del escenario en `Board3D`, así que
+    solo corre con el escenario ya cargado;
+  - lleva `key={scenario}` para repetirse al cambiar de escenario.
+- **Medida** con Playwright (calidad media): contando `linkProgram`
+  después de cargar, al pulsar V (vista cenital) y arrastrar la cámara:
+
+  | Escenario | Sin precompilar | Con precompilar |
+  |---|---|---|
+  | Puerto Corsarios | 12 compilaciones tardías | 0 |
+  | Caldera | 0 | 0 |
+  | Bosque | 0 | 0 |
+
+  Al cargar se compilan de 6 a 17 programas más, en un momento libre.
+- La prueba de medición era temporal y no se ha subido.
+- Pruebas:
+  - Vitest de batalla, 191;
+  - e2e `battle-ui`, `scenario-options`, `scenario-preload`,
+    `scenery-renewal` y `duelos-y-poderes`, 23 verdes.
+
 ## Mejora 29: búsqueda a dos turnos en finales (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `aiTactics.ts` · `replyNexusDamage(estado, yo, simulate?)`:

@@ -4,6 +4,7 @@ import { cardFrameFor } from '../presentation/cardFrames'
 import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTexture'
 import { Html, OrbitControls, PerformanceMonitor, useCursor, useTexture } from '@react-three/drei'
 import { BudgetSparkles } from './BudgetSparkles'
+import { ScenePrecompile } from './ScenePrecompile'
 import { PARTICLE_BUDGET_LOW, ParticleBudgetContext } from './particleBudget'
 import { summarizePerf, usePerfLog } from '../store/perfLog'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
@@ -2342,6 +2343,7 @@ function Scene(props: Board3DProps) {
         ) : (
           <SanctuaryScenario quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         )}
+        <ScenePrecompile key={props.scenario} />
       </Suspense>
       </group>
       {/* Clima, luz de tensión, criaturas lejanas y cicatrices: dentro del

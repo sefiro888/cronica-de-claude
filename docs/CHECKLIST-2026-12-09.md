@@ -104,7 +104,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ## Rendimiento
 84. 🟢 Menos dibujos y picos tras las cartas sin marco (316 dibujos, pico de 137 ms)
-85. 🟡 Precompilación (hecha para efectos de combate, no para toda la escena)
+85. 🟢 Precompilación — efectos de combate y, ahora, toda la escena al cargar el escenario (`ScenePrecompile`)
 86. 🔴 Instanciar losas y decoración
 87. 🔴 Atlas de texturas para caras de carta
 88. 🔴 Detalle reducido de obstáculos a distancia

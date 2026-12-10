@@ -126,7 +126,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 ## Rendimiento
 
 84. 🟢 **Menos dibujos tras quitar los marcos.** Al quitar los marcos, la escena pasó a 316 dibujos y el peor tirón quedó en 137 ms.
-85. 🟡 **Precompilación.** Los efectos de combate se preparan antes de usarse, para que no tiren el ritmo la primera vez. Falta hacer lo mismo con toda la escena.
+85. 🟢 **Precompilación.** Los efectos de combate se preparan antes de usarse, para que no tiren el ritmo la primera vez. Hecho también con toda la escena (10 dic.): al terminar de cargar el escenario se prepara todo, aunque no esté a la vista. En Puerto Corsarios, girar la cámara obligaba a preparar 12 cosas sobre la marcha y ahora ninguna.
 86. 🔴 **Instanciar losas y decoración.** Dibujar las losas repetidas de una sola vez, para ganar fluidez.
 87. 🔴 **Atlas de texturas.** Juntar las caras de carta en una sola imagen grande, para cargar menos.
 88. 🔴 **Detalle reducido a distancia.** Obstáculos más simples cuando están lejos.
