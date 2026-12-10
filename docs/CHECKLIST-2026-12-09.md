@@ -106,12 +106,12 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 84. 🟢 Menos dibujos y picos tras las cartas sin marco (316 dibujos, pico de 137 ms)
 85. 🟢 Precompilación — efectos de combate y, ahora, toda la escena al cargar el escenario (`ScenePrecompile`)
 86. 🔴 Instanciar losas y decoración — medido el 10 dic.: 240–300 llamadas de dibujo por escenario; se aplaza (rehacer `BoardCell` arriesga el aspecto) · Remedido en los 26 escenarios: 225–421 llamadas; casillas 78–164 mallas, decorado 14–110, interfaz 3D ~105. Lo que más ahorraría es instanciar las losas (rehacer `BoardCell`). Informe: `RUN_DRAWCALLS=1` con `e2e/medir-llamadas.spec.ts`
-87. 🔴 Atlas de texturas para caras de carta
+87. ⚪ Atlas de texturas para caras de carta — medido el 10 dic.: no compensa; las caras suman ≤35 MB con el tablero lleno y cada ficha seguiría siendo un dibujo aparte
 88. ⚪ Detalle reducido de obstáculos a distancia — medido el 10 dic.: la escena dibuja 73 000–234 000 triángulos (los obstáculos, 52 000–158 000); no compensa, el coste está en las llamadas de dibujo (86)
-89. 🔴 Sombras horneadas para decoración
+89. ⚪ Sombras horneadas para decoración — medido el 10 dic.: el mapa de sombras ya se rehace solo con movimiento (1 de cada 4 fotogramas en reposo); lo que pesa son los obstáculos (hasta 158 000 triángulos), y hornearlos cambiaría cómo caen sus sombras sobre las casillas
 90. 🟢 Presupuesto global de partículas — hecho: con FPS bajos, las 16 fuentes de chispas se reducen a la mitad
 91. 🟢 Carga progresiva del escenario y entrada más rápida — la precarga desde Jugar incluye el modelo de obstáculos; medido que el tablero jugable llega antes que el decorado
-92. 🟡 Compresión KTX2 — hecho: texturas de los 19 obstáculos recomprimidas (76 → 38 MB, sin diferencia visible); KTX2 necesitaría herramientas externas
+92. 🟡 Compresión KTX2 — hecho: texturas de los 19 obstáculos recomprimidas (76 → 38 MB, sin diferencia visible); KTX2 necesitaría herramientas externas · Medido el 10 dic.: 53–71 MB de texturas por escenario (40 imágenes únicas); KTX2 ahorraría buena parte, pero pide instalar un compresor externo y un decodificador en el juego: decisión del propietario
 93. 🟢 Perfilado automático en CI — hecho: IA, motor y tamaño de lo compilado en el resumen de cada ejecución de «Comprobar»
 94. 🟢 Memoria y liberación tras varias partidas — medido: sin fugas (contextos WebGL cerrados, memoria JS estable)
 95. 🟢 Medir hechizos, poderes y destrucción del Nexo por separado — hecho: `e2e/medir-efectos.spec.ts`; arreglado un parón de ~400 ms al destruir el Nexo con el sonido silenciado

@@ -94,6 +94,27 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
     `startAmbientMusic` reciben el escenario.
   - Prueba: ningún escenario repite huella sonora. En el navegador, 35 s con
     sonido en 4 escenarios, sin errores. Falta que el propietario lo escuche.
+- **87, 89 y 92 · medidos (10 dic.).** `e2e/medir-llamadas.spec.ts`
+  (`RUN_DRAWCALLS=1`) ahora también informa de quién proyecta sombra y de la
+  memoria de texturas por imagen única.
+  - Sombras:
+    - Fundición: obstáculos 16 mallas / 158 000 triángulos; decorado
+      28 / 47 000.
+    - Jade: decorado 65 / 27 500.
+    - El mapa se rehace solo con movimiento (`ShadowScheduler`).
+    - 89 ⚪: hornear cambiaría la caída de sombras sobre las casillas. Un
+      proxy simplificado en una capa solo de sombras sería la vía, pero
+      necesita simplificar mallas (lo mismo que la 88).
+  - Texturas:
+    - 53–71 MB, unas 40 imágenes únicas. Las clonadas por casilla comparten
+      `Source`, así que no se duplican.
+    - Caras de carta: 640² en su mayoría; ≤35 MB con el tablero lleno.
+    - 87 ⚪: el atlas no ahorra dibujos.
+    - 92: queda 🟡, a decisión del propietario, porque pide instalar un
+      codificador.
+- **142 · rama y PR por bloque:** cambia cómo se publica (Pages sale de
+  `main`); se pregunta al propietario antes de aplicarlo.
+- **25:** sigue esperando la decisión del propietario sobre cartas de Enanos.
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 
