@@ -2,6 +2,32 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 147: telemetría local opcional (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/store/perfLog.ts` (persist `cronicas-nexo-telemetria`, últimas 30):
+  - `summarizePerf(fpsPorSegundo, pausas)` da la media y el percentil 10;
+    descarta las visitas de menos de 10 s;
+  - `perfSummaryLine` da el texto para Ajustes.
+- `PerfTelemetry` en `Board3D`:
+  - solo existe con «Mostrar rendimiento» activado;
+  - además del contador en pantalla, acumula los FPS de cada segundo y
+    las pausas;
+  - al desmontarse, registra `{ escenario, calidad, segundos, media,
+    tramo bajo, pausas }`.
+- `src/pages/settings/PerfLogPanel.tsx`: va bajo el interruptor de
+  Ajustes, con el resumen, «Descargar medidas» (JSON) y «Borrar».
+- Nada se envía fuera del navegador.
+- Pruebas:
+  - `perfLog.test.ts` (2);
+  - e2e nueva `telemetria-local.spec.ts`: partida ya empezada (con el
+    cambio de mano abierto el lienzo está en pausa y no mide), 13 s en el
+    tablero, vuelta a Ajustes, resumen guardado y luego borrado;
+  - e2e de Ajustes y móvil, 27 verdes;
+  - Vitest 1460.
+- En la vista previa no se pudo medir: el panel estaba oculto y en
+  segundo plano no se dibujan fotogramas. Por eso se comprobó con
+  Playwright.
+
 ## Mejora 145: encuesta tras la partida (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/store/matchSurvey.ts` (persist `cronicas-nexo-encuesta`):

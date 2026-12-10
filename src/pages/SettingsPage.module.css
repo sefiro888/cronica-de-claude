@@ -66,6 +66,10 @@
   .toggleRow { padding-top: 6px; padding-bottom: 6px; }
 }
 
+/* Mejora 147 · telemetría local. */
+.perfLog { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.perfLog small { flex: 1 1 260px; color: #85827b; }
+
 /* Mejora 77 · atajos configurables. */
 .keyBindings { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .keyBinding { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }

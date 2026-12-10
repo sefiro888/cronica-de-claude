@@ -179,7 +179,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 144. 🟢 Notas de versión — hecho: «Novedades» plegable al final de Inicio
 145. 🟢 Encuesta tras la partida — hecho: «¿Te ha gustado esta partida?» en el resumen final, solo en local
 146. 🟢 Exportar mazo como código — ya existía («Compartir código» e «Importar código» en Mazos)
-147. 🔴 Telemetría local opcional
+147. 🟢 Telemetría local opcional — hecho: con «Mostrar rendimiento», resumen de FPS por batalla en Ajustes (descargable, solo en local)
 148. 🟢 Pruebas de propiedad del motor — agitador de acciones al azar (legales e ilegales) con comprobación tras cada acción, determinismo y las 26 facciones (`engine-properties.test.ts`)
 149. 🔴 Hoja de ruta pública
 150. 🔴 Instalador o Steam al terminar el juego

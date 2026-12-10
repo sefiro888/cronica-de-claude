@@ -4,6 +4,7 @@ import { playSynthCue, resumeAudio } from '../services/audio'
 import { useState } from 'react'
 import { usePreferences, type AiDifficulty, type BindableAction, type GraphicsQuality, type ScenarioId } from '../store/preferences'
 import styles from './SettingsPage.module.css'
+import { PerfLogPanel } from './settings/PerfLogPanel'
 
 const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: string }[] = [
   { value: 'easy', label: 'Fácil', hint: 'El rival pelea en el tablero pero no remata tu Nexo. Ideal para aprender.' },
@@ -100,6 +101,7 @@ export function SettingsPage() {
             <output>{QUALITY_OPTIONS.find((option) => option.value === settings.graphicsQuality)?.hint}</output>
           </div>
           <div className={styles.toggleRow}><span><strong>Mostrar rendimiento</strong><small>FPS, llamadas de dibujo y texturas durante la batalla.</small></span><button className={styles.toggle} data-on={settings.showPerfTelemetry} onClick={() => settings.setShowPerfTelemetry(!settings.showPerfTelemetry)} aria-label="Mostrar rendimiento" aria-pressed={settings.showPerfTelemetry} /></div>
+          {settings.showPerfTelemetry && <PerfLogPanel />}
           <div className={styles.control}>
             <label htmlFor="animationSpeed">Velocidad de animaciones</label>
             <select

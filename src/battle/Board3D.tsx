@@ -5,6 +5,7 @@ import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTextur
 import { Html, OrbitControls, PerformanceMonitor, useCursor, useTexture } from '@react-three/drei'
 import { BudgetSparkles } from './BudgetSparkles'
 import { PARTICLE_BUDGET_LOW, ParticleBudgetContext } from './particleBudget'
+import { summarizePerf, usePerfLog } from '../store/perfLog'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
@@ -2629,9 +2630,16 @@ function ShadowScheduler({ busy }: { busy: boolean }) {
 }
 
 /** Solo escribe en el HUD cada segundo; no provoca re-renderizados de React. */
-function PerfTelemetry() {
+function PerfTelemetry({ scenario, quality }: { scenario: string; quality: string }) {
   const { gl } = useThree()
   const sample = useRef({ frames: 0, seconds: 0, slow: 0 })
+  // Mejora 147: FPS de cada segundo y pausas de toda la visita, para el
+  // resumen que se guarda solo en este navegador al salir del tablero.
+  const visit = useRef({ fps: [] as number[], pauses: 0 })
+  useEffect(() => () => {
+    const summary = summarizePerf(visit.current.fps, visit.current.pauses)
+    if (summary) usePerfLog.getState().record({ at: new Date().toISOString(), scenario, quality, ...summary })
+  }, [scenario, quality])
   useFrame((_, delta) => {
     if (delta <= 0) return
     const current = sample.current
@@ -2639,6 +2647,7 @@ function PerfTelemetry() {
     // usuario hubiera mirado una pestaña oculta durante minutos.
     if (delta > .25) {
       current.slow += 1
+      visit.current.pauses += 1
       return
     }
     current.frames += 1
@@ -2646,6 +2655,7 @@ function PerfTelemetry() {
     if (delta > .05) current.slow += 1
     if (current.seconds < 1) return
     const hud = document.getElementById('battle-perf-telemetry')
+    visit.current.fps.push(current.frames / current.seconds)
     if (hud) hud.textContent = `${Math.round(current.frames / current.seconds)} FPS · ${gl.info.render.calls} dibujos · ${gl.info.memory.textures} texturas · ${current.slow} pausas · DPR ${gl.getPixelRatio().toFixed(2)}`
     sample.current = { frames: 0, seconds: 0, slow: 0 }
   })
@@ -2686,7 +2696,7 @@ export function Board3D(props: Board3DProps) {
           onDecline={() => { setResolutionFactor(0); setLowResNotice((current) => current ?? 'shown') }}
           onIncline={() => setResolutionFactor(1)}
         />}
-        {props.showPerfTelemetry && <PerfTelemetry />}
+        {props.showPerfTelemetry && <PerfTelemetry scenario={props.scenario} quality={props.quality} />}
         <ParticleBudgetContext.Provider value={resolutionFactor ? 1 : PARTICLE_BUDGET_LOW}>
           <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
         </ParticleBudgetContext.Provider>
