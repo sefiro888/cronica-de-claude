@@ -2,6 +2,25 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 78: tablero de turnos pasados en la crónica (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/battle/ui/turnBoards.ts`:
+  - guarda una foto compacta (carta, bando, casilla, Vida y los dos
+    Nexos) tras cada acción;
+  - la clave es el turno en que se jugó, así que queda la del final de
+    cada turno;
+  - conserva solo los 40 últimos turnos.
+- `match.ts` añade el campo `turnBoards`. Se reinicia con cada partida y se
+  guarda con la partida; las partidas guardadas antes empiezan vacías.
+- `HistoryLog`: «Turno N ▸ tablero» despliega `TurnBoardView`, una
+  cuadrícula de 8 × 8 con la inicial y la Vida de cada ficha.
+- Verificado en la vista previa: tras dos turnos aparecen los tableros 1
+  y 2, y el 2 muestra las 2 fichas.
+- Pruebas: Vitest 1280; e2e de la crónica y `battle-ui`, 15 verdes.
+- La batería e2e completa de esta noche dio 218 verdes y 1 fallo: el
+  encaje a 1366 px de `duelos-y-poderes`. Repetida sola pasa, así que es
+  inestable bajo carga.
+
 ## Mejora 34: banco de regresión de la IA por facción (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/game/ai-regression.test.ts`: cada uno de los 26 mazos iniciales
