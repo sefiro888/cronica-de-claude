@@ -40,7 +40,11 @@ for (const { width, height, scenario } of cases) {
     expect(box.x).toBeGreaterThan(190)
     expect(box.x + box.width).toBeLessThan(width - 190)
     expect(box.y + box.height).toBeLessThan(height - 170)
-    if (process.env.RUN_SHOTS) await page.screenshot({ path: `tools/captures/deck-dock-${scenario}-${width}.png` })
+    // Para revisar a ojo se espera al decorado, que llega después del tablero (mejora 91).
+    if (process.env.RUN_SHOTS) {
+      await page.waitForTimeout(12_000)
+      await page.screenshot({ path: `tools/captures/deck-dock-${scenario}-${width}.png` })
+    }
   })
 }
 

@@ -33,8 +33,12 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   - Crea la partida con `boardLayoutForScenario`: con el trazado estándar
     en un escenario de ruta propia, el juego empezaba otra partida y la
     prueba medía con el mulligan abierto. Ahora exige que no esté.
-  - 30 verdes; revisadas las capturas (`RUN_SHOTS=1`): el mazo queda junto
-    al tablero sin chocar con el decorado. 🟢
+  - 30 verdes.
+  - Capturas con `RUN_SHOTS=1`: la primera tanda salió en parte con el
+    marcador de carga (el decorado llega después del tablero), así que con
+    `RUN_SHOTS` la prueba espera ahora 12 s antes de capturar. Revisadas
+    las 26 con el decorado cargado: el mazo queda a la izquierda del
+    tablero sin chocar con nada. 🟢
 - **107 (música adaptativa) ya estaba hecha:** `setBattleTension` añade
   una capa grave con pulso que crece con los turnos y la Vida del Nexo
   más tocado (`useBattleTension` en `BattlePage`). Se marca 🟢.
