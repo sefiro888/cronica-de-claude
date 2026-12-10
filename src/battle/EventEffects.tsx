@@ -5,6 +5,7 @@ import { AdditiveBlending, DoubleSide, MathUtils } from 'three'
 import type { Group, Mesh, MeshBasicMaterial, PointLight, Sprite } from 'three'
 import type { AnimationEvent, FactionId, Position } from '../game'
 import { CARD_BY_ID, COMMANDER_BY_ID } from '../game'
+import { FACTION_BY_ID } from '../game/factions'
 import {
   gridToWorldX as boardX,
   gridToWorldZ as boardZ,
@@ -401,6 +402,8 @@ interface EventEffectsProps {
   readonly reducedMotion: boolean
   /** A quién afectó la carta lanzada (ver castImpact): da los objetivos de los hechizos de área. */
   readonly impact?: CastImpact
+  /** Facción de quien gana la partida, para su escena de victoria (mejora 109). */
+  readonly winnerFaction?: FactionId
 }
 
 /**
@@ -419,7 +422,7 @@ const powerFor = (amount?: number): number => Math.max(0, Math.min(1, ((amount ?
 const RARITY_POWER: Readonly<Record<string, number>> = { common: 0, uncommon: 0.15, rare: 0.4, mythic: 0.75 }
 const rarityPower = (cardId?: string): number => RARITY_POWER[cardId ? CARD_BY_ID[cardId]?.rarity ?? 'common' : 'common'] ?? 0
 
-function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
+function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffectsProps) {
   const timing: TimedProps = { durationMs: event.durationMs, reducedMotion }
   const tone = toneOf(event.effectId, event.faction ?? (event.cast?.kind === 'power' ? COMMANDER_BY_ID[event.cast.sourceId]?.faction : undefined))
   const card = event.cardId ? CARD_BY_ID[event.cardId] : undefined
@@ -570,7 +573,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
     }
     case 'victory': {
       const at = event.targetId ? NEXUS_POSITION[event.targetId] : undefined
-      return !reducedMotion && at ? <VictoryClimax at={at} tone={tone} durationMs={event.durationMs} /> : null
+      // Mejora 109: la victoria lleva el color y el emblema de quien gana; el
+      // motor marca casi todas como «shadow-victory», así que el tono de su
+      // efecto no servía.
+      if (reducedMotion || !at) return null
+      // El emblema del ganador lo mantiene Board3D más allá del evento.
+      return <VictoryClimax at={at} tone={winnerFaction ? FACTION_BY_ID[winnerFaction].accentColor : tone} durationMs={event.durationMs} />
     }
     default:
       return null

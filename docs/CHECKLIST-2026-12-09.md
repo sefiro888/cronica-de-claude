@@ -130,7 +130,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 106. 🟢 Ciclo de luz durante la partida — amanecer, mediodía, atardecer (turno 14) y noche (turno 22) con transición suave
 107. 🟢 Música adaptativa — ya existía: capa de tensión (`setBattleTension`) que crece con los turnos y la Vida del Nexo más tocado
 108. 🟡 Tema musical por facción — hecho con síntesis: cada facción tiene su modo, registro y timbre sobre el ambiente del escenario; falta música grabada (no hay CC0 adecuada)
-109. 🔴 Animación de victoria por facción
+109. 🟢 Animación de victoria por facción — anillos con el color del ganador y su emblema flotando sobre el Nexo derribado unos 4 s
 110. 🔴 Mapa del mundo del Nexo
 111. 🔴 Historia desbloqueable por carta
 112. 🔴 Dorsos de carta por temporada

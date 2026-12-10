@@ -37,7 +37,17 @@ function Emblem({ faction, color }: { faction: FactionId; color: string }) {
   </>
 }
 
-export function PowerEmblem({ at, faction, durationMs }: { at: readonly [number, number]; faction: FactionId; durationMs: number }) {
+export function PowerEmblem({ at, faction, durationMs, size = 1, name = 'emblema-poder', column: withColumn = true, base = .9, rise = 1.25 }: {
+  at: readonly [number, number]; faction: FactionId; durationMs: number
+  /** Escala del conjunto: la victoria (mejora 109) lo usa más grande. */
+  size?: number
+  name?: string
+  /** Columna de luz bajo el emblema; la victoria va sin ella para no tapar el Nexo. */
+  column?: boolean
+  /** Altura de partida y cuánto sube: en la victoria la cámara está cerca y debe quedar bajo. */
+  base?: number
+  rise?: number
+}) {
   const color = FACTION_BY_ID[faction].accentColor
   const started = useRef<number | null>(null)
   const emblem = useRef<Group>(null)
@@ -52,7 +62,7 @@ export function PowerEmblem({ at, faction, durationMs }: { at: readonly [number,
       ;(column.current.material as Material & { opacity: number }).opacity = fade * .2
     }
     if (emblem.current) {
-      emblem.current.position.y = .9 + MathUtils.smoothstep(p, 0, .5) * 1.25
+      emblem.current.position.y = base + MathUtils.smoothstep(p, 0, .5) * rise
       emblem.current.rotation.y = p * Math.PI * 1.5
       emblem.current.scale.setScalar(.4 + MathUtils.smoothstep(p, 0, .35) * .8)
       emblem.current.traverse((child) => {
@@ -61,11 +71,11 @@ export function PowerEmblem({ at, faction, durationMs }: { at: readonly [number,
       })
     }
   })
-  return <group name={`emblema-poder-${faction}`} position={[at[0], 0, at[1]]}>
-    <mesh ref={column} position={[0, .6, 0]}>
+  return <group name={`${name}-${faction}`} position={[at[0], 0, at[1]]} scale={size}>
+    {withColumn && <mesh ref={column} position={[0, .6, 0]}>
       <cylinderGeometry args={[.28, .4, 1.2, 24, 1, true]} />
       {glowMaterial(color)}
-    </mesh>
+    </mesh>}
     <group ref={emblem}><Emblem faction={faction} color={color} /></group>
   </group>
 }

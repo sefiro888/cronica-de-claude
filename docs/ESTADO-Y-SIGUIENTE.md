@@ -99,6 +99,30 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
   - Comprobado en el navegador: con música activa suena `caldera` con
     Furia y la consola no da errores. Prueba en `audio.test.ts`.
   - Sigue 🟡: es síntesis, sin música grabada.
+- **109 · victoria por facción.**
+  - `EventEffects` recibe `winnerFaction` (del comandante de
+    `state.winner`). `VictoryClimax` usa su `accentColor`: el motor marca
+    las victorias por ataque o poder como `shadow-victory`, así que antes
+    salían casi siempre moradas.
+  - El evento solo dura 900 ms. Por eso `Board3D` (`Scene`) guarda el
+    evento de victoria y, mientras `phase === 'finished'`, mantiene
+    `PowerEmblem` 4,2 s sobre el Nexo derribado: tamaño 1,3, sin columna,
+    `base` 0,45 y `rise` 0,3. A `PowerEmblem` se le añadieron `size`,
+    `name`, `column`, `base` y `rise`.
+  - Revisado con capturas de Orden y Furia. Proyectado a pantalla, el
+    emblema queda en y ≈ 185 de 900. Las dos primeras versiones no se
+    veían: la columna lo tapaba en blanco y, después, subía bajo la
+    cabecera.
+- Pruebas finales del bloque:
+  - Vitest 1564 verdes y 9 omitidas;
+  - e2e `battle-ui`, `duelos-y-poderes` y `game-flow` en verde.
+  - `game-flow` falló una vez en paralelo con otras e2e, antes de llegar a
+    la batalla. Sin los cambios pasa, y con ellos pasó dos veces seguidas:
+    fallo intermitente.
+- Estado de la prioridad 3:
+  - 🟢 191, 210, 228, 105, 106 y 109;
+  - 🟡 99 (faltan los modelos sin subir), 103 (falta revisar Argon) y 108
+    (falta música grabada).
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.

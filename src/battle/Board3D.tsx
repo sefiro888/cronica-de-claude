@@ -67,6 +67,7 @@ import { attackKindFor } from './attackStyle'
 import { ArenaReaction } from './ArenaReaction'
 import { BackdropCrumble } from './BackdropCrumble'
 import { EssenceCrystals } from './EssenceCrystals'
+import { PowerEmblem } from './PowerEmblem'
 import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_FALLEN, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
@@ -2111,6 +2112,12 @@ function LoadingStage() {
 
 function Scene(props: Board3DProps) {
   const decorReady = useDeferredDecor()
+  // Mejora 109: el evento de victoria dura menos de un segundo; la escena la
+  // recuerda para que el emblema del ganador se quede sobre el Nexo caído.
+  const [victory, setVictory] = useState<AnimationEvent>()
+  if (props.activeEvent?.type === 'victory' && victory?.id !== props.activeEvent.id) setVictory(props.activeEvent)
+  const winnerFaction = props.state.winner ? COMMANDER_BY_ID[props.state.players[props.state.winner].commanderId]?.faction : undefined
+  const victoryAt = victory?.targetId ? NEXUS_WORLD[victory.targetId] : undefined
   // Conjuntos O(1) precalculados una vez por cambio de estado: evitan el
   // barrido .some() por cada una de las 64 casillas en cada render.
   const breachSet = useMemo(() => new Set(props.breakableObstacles?.map(cellKey)), [props.breakableObstacles])
@@ -2520,9 +2527,12 @@ function Scene(props: Board3DProps) {
       {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
       <ArenaReaction event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <BackdropCrumble event={props.activeEvent} reducedMotion={props.reducedMotion} />
+      {victory && victoryAt && winnerFaction && props.state.phase === 'finished' && !props.reducedMotion && (
+        <PowerEmblem key={victory.id} at={victoryAt} faction={winnerFaction} durationMs={4200} size={1.3} column={false} base={.45} rise={.3} name="emblema-victoria" />
+      )}
       <EssenceCrystals owner="player" resources={props.state.players.player.resources} reducedMotion={props.reducedMotion} />
       <EssenceCrystals owner="ai" resources={props.state.players.ai.resources} reducedMotion={props.reducedMotion} />
-      {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} /></group>}
+      {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} winnerFaction={winnerFaction} /></group>}
       <group name={REFLECTION_SKIP_FALLEN}>
         {/* Las bajas usan la textura de su carta. Si llegan antes de que acabe
             de cargar (un ataque nada más abrir la batalla), sin este límite
