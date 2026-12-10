@@ -56,6 +56,21 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
     `records-and-decks` y `lecciones`.
   - `game-flow` volvió a fallar solo en paralelo, en la página de mazos;
     por separado pasa dos veces. 🟢
+- **88 · medido, no compensa (⚪).** Triángulos por fotograma: Fundición
+  234 000 (obstáculos 158 000), Laberinto 174 000, Puerta Profunda 170 000,
+  Bastión Orco 73 000. Sería poco incluso con LOD. `meshoptimizer` solo
+  llega como dependencia de `@types/three`, otra razón para no usarlo en
+  producción.
+- **86 · remedido, sigue 🔴.** Nuevo `e2e/medir-llamadas.spec.ts`, que solo
+  corre con `RUN_DRAWCALLS=1`: llamadas y mallas visibles por escenario.
+  - Llamadas: 225 (Valle de Colosos) a 421 (Acrópolis).
+  - Mallas: casillas 78–164, decorado 14–110 y resto ~105.
+  - Lo que más ahorraría es instanciar `BoardCell`: 24 variantes de
+    `DetailedTileMaterial`, color y emisivo por casilla, clic, ratón encima,
+    peligros y marcas. Es un rediseño del núcleo del tablero; no se hace a
+    ciegas.
+  - Los remates de la 99 suman 3–8 mallas por ruina; si se agrupa la
+    decoración, entran ahí.
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 
