@@ -22,6 +22,7 @@ import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffec
 import { usePreferences } from './preferences'
 import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { generateTerrain } from '../game/terrain'
+import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
 
 /**
  * Entrada compacta del registro de partida (para el botón "Descargar
@@ -128,6 +129,8 @@ interface MatchStore {
   message?: string
   history: readonly string[]
   chronicle: readonly ChronicleEntry[]
+  /** Mejora 78: tablero al final de cada turno (los últimos 40), para repasarlo desde la crónica. */
+  turnBoards: Readonly<Record<number, TurnBoard>>
   /** Registro compacto de toda la partida, para exportar (ver MatchLogEntry). Nunca se recorta. */
   matchLog: readonly MatchLogEntry[]
   /** Vida de los dos Nexos tras cada acción, para la gráfica del resumen final. */
@@ -276,6 +279,7 @@ const initialState = {
   resolvedEffects: [] as readonly ResolvedEffect[],
   history: [] as readonly string[],
   chronicle: [] as readonly ChronicleEntry[],
+  turnBoards: {} as Readonly<Record<number, TurnBoard>>,
   matchLog: [] as readonly MatchLogEntry[],
   healthHistory: [] as readonly HealthSnapshot[],
   bestPlay: undefined as BestPlay | undefined,
@@ -480,6 +484,7 @@ export const useMatchStore = create<MatchStore>()(
       history: [...current.history.slice(-9), description],
       chronicle: chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: aiReason ? `${description} — por qué: ${aiReason}` : description, cardId: logEntry.card }),
       matchLog: [...current.matchLog, logEntry],
+      turnBoards: recordTurnBoard(current.turnBoards, cleaned, match.turn),
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],
       bestPlay: updateBestPlay(current.bestPlay, match, cleaned, action, events),
@@ -561,6 +566,7 @@ export const useMatchStore = create<MatchStore>()(
         match: state.match,
         history: state.history,
         chronicle: state.chronicle,
+        turnBoards: state.turnBoards,
         matchLog: state.matchLog,
         healthHistory: state.healthHistory,
         bestPlay: state.bestPlay,

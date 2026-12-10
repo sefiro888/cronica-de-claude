@@ -3,6 +3,8 @@ import type { ChronicleEntry } from '../../store/match'
 import { CARD_BY_ID } from '../../game'
 import { withBase } from '../../utils/assets'
 import styles from './HistoryLog.module.css'
+import { TurnBoardView } from './TurnBoardView'
+import type { TurnBoard } from './turnBoards'
 
 type Filter = 'all' | 'player' | 'ai'
 
@@ -11,6 +13,8 @@ interface HistoryLogProps {
   readonly chronicle: readonly ChronicleEntry[]
   /** Frases sueltas de siempre: respaldo para esas partidas antiguas. */
   readonly entries: readonly string[]
+  /** Mejora 78: tablero al final de cada turno; pulsar «Turno N» lo despliega. */
+  readonly turnBoards?: Readonly<Record<number, TurnBoard>>
 }
 
 const FILTERS: readonly { id: Filter; label: string }[] = [
@@ -29,8 +33,9 @@ const isTyping = (target: EventTarget | null) =>
  * flechas. La tecla C la abre desde cualquier parte para repasar qué hizo la
  * IA sin buscar el panel con el ratón.
  */
-export const HistoryLog = memo(function HistoryLog({ chronicle, entries }: HistoryLogProps) {
+export const HistoryLog = memo(function HistoryLog({ chronicle, entries, turnBoards }: HistoryLogProps) {
   const [open, setOpen] = useState(false)
+  const [shownTurn, setShownTurn] = useState<number>()
   const [filter, setFilter] = useState<Filter>('all')
   const listRef = useRef<HTMLOListElement>(null)
   const focusOnOpen = useRef(false)
@@ -115,7 +120,18 @@ export const HistoryLog = memo(function HistoryLog({ chronicle, entries }: Histo
             {groups.length === 0 && <li className={styles.empty}>Aún no hay jugadas de este bando.</li>}
             {groups.map((group, groupIndex) => (
               <li key={`${group.turn}-${groupIndex}`} className={styles.turn}>
-                {group.turn > 0 && <span className={styles.turnLabel}>Turno {group.turn}</span>}
+                {group.turn > 0 && (turnBoards?.[group.turn] ? (
+                  <button
+                    type="button"
+                    className={`${styles.turnLabel} ${styles.turnLabelButton}`}
+                    aria-expanded={shownTurn === group.turn}
+                    title="Ver el tablero al final de este turno"
+                    onClick={() => setShownTurn((current) => current === group.turn ? undefined : group.turn)}
+                  >
+                    Turno {group.turn} {shownTurn === group.turn ? '▾' : '▸'} tablero
+                  </button>
+                ) : <span className={styles.turnLabel}>Turno {group.turn}</span>)}
+                {shownTurn === group.turn && turnBoards?.[group.turn] && <TurnBoardView turn={group.turn} board={turnBoards[group.turn]!} />}
                 <ol>
                   {group.lines.map((line, index) => (
                     <li key={`${line.text}-${index}`} tabIndex={-1} data-by={line.by ?? 'info'}>

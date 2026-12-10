@@ -37,3 +37,14 @@
 /* Retrato de la carta protagonista (V84): reconocerla sin leer el nombre. */
 .list li[tabindex] { display: flex; gap: 7px; align-items: flex-start; }
 .thumb { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 3px; object-fit: cover; object-position: 50% 30%; border: 1px solid rgba(215, 180, 103, 0.35); }
+
+/* Mejora 78 · tablero de un turno pasado. */
+.turnLabelButton { padding: 2px 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.turnLabelButton:hover, .turnLabelButton:focus-visible { color: #fff2cf; }
+.turnBoard { margin: 4px 0 8px; display: grid; gap: 3px; justify-items: center; }
+.turnBoard figcaption { color: rgba(234, 223, 198, 0.75); font-size: 10px; }
+.turnGrid { display: grid; gap: 1px; width: min(100%, 208px); }
+.turnGrid span { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: rgba(255, 255, 255, 0.05); border-radius: 2px; font-size: 9px; line-height: 1; }
+.turnGrid span[data-owner='player'] { background: rgba(216, 178, 94, 0.85); color: #1b1305; }
+.turnGrid span[data-owner='ai'] { background: rgba(196, 72, 62, 0.9); color: #fff; }
+.turnGrid small { position: absolute; right: 1px; bottom: 0; font-size: 7px; }
