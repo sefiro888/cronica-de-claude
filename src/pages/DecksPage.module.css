@@ -244,3 +244,10 @@
 .memorable span { display: grid; gap: 2px; min-width: 0; }
 .memorable strong { color: #f4ecdb; font-size: .95rem; }
 .memorable small { color: rgba(217, 209, 191, .7); font-size: .78rem; }
+
+/* Mejora 116 · diario del comandante. */
+.diary { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.diary li { padding-left: 10px; border-left: 2px solid rgba(196, 72, 62, .6); }
+.diary li[data-won] { border-left-color: rgba(216, 178, 94, .85); }
+.diary small { color: rgba(217, 209, 191, .6); font-size: .74rem; }
+.diary p { margin: 2px 0 0; color: #ddd4c1; font-size: .86rem; line-height: 1.45; font-style: italic; }

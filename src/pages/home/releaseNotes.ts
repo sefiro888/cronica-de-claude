@@ -22,6 +22,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Glosario con animaciones, consejos al descubrir una mecánica y un consejo tras cada derrota.',
       'Ctrl+K para buscar cualquier carta; estadísticas de tus partidas por carta en la Galería.',
       'Cinco logros ocultos por descubrir.',
+      'En Mazos: jugadas memorables y el diario de tu comandante. En Jugar: tu rango con cada facción.',
     ],
   },
 ]

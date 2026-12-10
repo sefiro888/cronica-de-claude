@@ -139,7 +139,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ## Progresión
 114. 🟢 Rango por facción — hecho: de Recluta a Leyenda según victorias, visible en Jugar
 115. 🔴 Misiones diarias libres
-116. 🔴 Diario del comandante
+116. 🟢 Diario del comandante — hecho: «Diario de …» en Mazos con sus últimas 8 partidas
 117. 🟢 Logros ocultos — hecho: 5 (Revancha, Noctámbulo, Reloj de arena, Remontada, Asedio paciente)
 118. 🔴 Taller de cartas
 119. 🔴 Mazos temáticos desbloqueables

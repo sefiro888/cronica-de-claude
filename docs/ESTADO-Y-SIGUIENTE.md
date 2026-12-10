@@ -2,6 +2,21 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 116: diario del comandante (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/store/commanderDiary.ts`: `diaryEntries(records, comandante, 8)`
+  convierte el historial en entradas en primera persona. Cada una dice el
+  resultado, el rival («otra persona» en PvP), el turno, los minutos, el
+  daño y el mejor golpe si existe `highlight`.
+- `DecksPage` incluye el panel `CommanderDiary` («Diario de {comandante}»)
+  para el comandante del mazo elegido. Sin partidas, no se muestra.
+- `releaseNotes.ts`: añadida una línea con jugadas memorables, diario y
+  rango.
+- Verificado en la vista previa con dos registros inyectados (después se
+  restauró el historial).
+- Pruebas: `commanderDiary.test.ts`; Vitest 1296; e2e de Mazos e Inicio,
+  15 verdes.
+
 ## Mejora 114: rango por facción (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/store/factionRank.ts`:

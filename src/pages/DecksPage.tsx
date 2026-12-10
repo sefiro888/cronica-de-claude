@@ -7,6 +7,7 @@ import { FactionSigil } from '../components/FactionSigil'
 import { usePreferences } from '../store/preferences'
 import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeByOpponent, summarizeRecords, useRecords } from '../store/records'
 import { evaluateAchievements } from '../store/achievements'
+import { diaryEntries } from '../store/commanderDiary'
 import { withBase } from '../utils/assets'
 import { decodeDeckCode, encodeDeckCode } from '../utils/deckCode'
 import styles from './DecksPage.module.css'
@@ -283,6 +284,7 @@ function DeckEditor({ selected, selectDeck }: { selected: DeckDefinition; select
       <CardInspector card={(inspected && CARD_BY_ID[inspected]) || null} onClose={() => setInspected(undefined)} />
       <AchievementsPanel />
       <MemorablePlays />
+      <CommanderDiary commanderName={COMMANDER_BY_ID[selected.commanderId]?.name} />
       <MatchHistory />
     </div>
   )
@@ -323,6 +325,26 @@ const relativeDay = (timestamp: number): string => {
   if (days <= 0) return 'Hoy'
   if (days === 1) return 'Ayer'
   return `Hace ${days} días`
+}
+
+/** Mejora 116: las últimas partidas del comandante del mazo elegido, como diario. */
+function CommanderDiary({ commanderName }: { commanderName?: string }) {
+  const records = useRecords((state) => state.records)
+  const entries = useMemo(() => commanderName ? diaryEntries(records, commanderName) : [], [records, commanderName])
+  if (!commanderName || entries.length === 0) return null
+  return (
+    <section className={styles.history} data-testid="commander-diary">
+      <header className={styles.historyHeader}><h3>Diario de {commanderName}</h3></header>
+      <ol className={styles.diary}>
+        {entries.map((entry) => (
+          <li key={entry.id} data-won={entry.won || undefined}>
+            <small>{relativeDay(entry.finishedAt)}</small>
+            <p>{entry.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
 }
 
 /** Mejora 122: tus golpes más fuertes, con la carta que los dio. */

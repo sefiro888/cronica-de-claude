@@ -163,7 +163,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 
 114. 🟢 **Rango por facción.** Hecho (10 dic.): en «Jugar» se ve tu rango con la facción elegida (Recluta, Iniciado, Adepto, Veterano, Campeón, Leyenda) y cuántas victorias faltan para el siguiente. No cambia cartas ni reglas. Subir de nivel con cada facción que juegues.
 115. 🔴 **Misiones diarias.** Retos del día, libres y sin obligación.
-116. 🔴 **Diario del comandante.** Un registro de tus partidas con cada comandante.
+116. 🟢 **Diario del comandante.** Hecho (10 dic.): en Mazos, el comandante del mazo elegido lleva un diario con sus últimas partidas («Victoria frente a Tercios en el turno 11… Mi mejor golpe: …»). Un registro de tus partidas con cada comandante.
 117. 🟢 **Logros ocultos.** Hecho (10 dic.): cinco logros que no dicen cuáles son hasta conseguirlos: Revancha (ganar con la semilla con la que perdiste), Noctámbulo, Reloj de arena (ganar en 3 minutos), Remontada (ganar tras tres derrotas seguidas) y Asedio paciente (ganar una partida de media hora). Recompensas por hazañas raras.
 118. 🔴 **Taller de cartas.** Crear o mejorar cartas.
 119. 🔴 **Mazos temáticos desbloqueables.** Mazos preparados que se ganan jugando.
