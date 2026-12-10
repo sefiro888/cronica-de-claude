@@ -1,5 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
+import { BufferAttribute as ThreeBufferAttribute, BufferGeometry, Points as ThreePoints, PointsMaterial as ThreePointsMaterial } from 'three'
 import type { BufferAttribute, Object3D, PointLight, Points, PointsMaterial } from 'three'
 import type { AnimationEvent } from '../game'
 import { BOARD_WORLD_SIZE } from './grid/gridCoordinates'
@@ -20,6 +21,23 @@ import { glowTexture } from './textures'
  */
 
 const DUST_COUNT = 90
+
+/**
+ * El polvo empieza oculto y Three.js no compila lo que no se ve: su programa
+ * se compilaba con el primer golpe fuerte, en mitad del combate (medido en
+ * `fluidez.spec.ts`: dos programas nuevos durante el ataque). Este testigo
+ * con el mismo material lo deja preparado en `PrepareCombatEffects`.
+ */
+let dustKeeper: ThreePoints | undefined
+export function arenaDustWarmup(): ThreePoints {
+  if (!dustKeeper) {
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new ThreeBufferAttribute(new Float32Array(3), 3))
+    dustKeeper = new ThreePoints(geometry, new ThreePointsMaterial({ map: glowTexture('gold'), size: 0.05, transparent: true, depthWrite: false, sizeAttenuation: true }))
+    dustKeeper.frustumCulled = false
+  }
+  return dustKeeper
+}
 const REACTION_MS = 1400
 
 /** Fuerza de la reacción del escenario para un evento; 0 si no la merece. */

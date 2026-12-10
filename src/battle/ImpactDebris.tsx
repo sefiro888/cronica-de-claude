@@ -1,6 +1,6 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, CanvasTexture, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TetrahedronGeometry } from 'three'
+import { BoxGeometry, CanvasTexture, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TetrahedronGeometry, WebGLRenderTarget } from 'three'
 import { CARD_BY_ID } from '../game'
 import { glowTexture } from './textures'
 import { choreographyWarmup } from './SpellChoreography'
@@ -8,6 +8,7 @@ import { emblematicWarmup } from './EmblematicSpell'
 import { sheenWarmup } from './CardSheen'
 import { shatterWarmup } from './CardShatter'
 import { livingArtWarmup } from './livingArt'
+import { arenaDustWarmup } from './ArenaReaction'
 
 type HitMaterial = 'stone' | 'metal' | 'crystal' | 'organic' | 'spirit'
 // Los impactos sucesivos comparten geometría y material. Así se evita crear y
@@ -63,6 +64,7 @@ export function PrepareCombatEffects({ cardIds = [] }: { readonly cardIds?: read
       fragments.add(sheenWarmup().clone())
       fragments.add(shatterWarmup().clone())
       fragments.add(livingArtWarmup().clone())
+      fragments.add(arenaDustWarmup().clone())
       for (const keeper of emblematicWarmup(spellKey.split('|'))) fragments.add(keeper.clone())
       for (const kind of ['metal', 'crystal', 'stone', 'organic'] as const) {
         const mesh = new InstancedMesh(fragmentGeometries[kind], fragmentMaterials[kind], 1)
@@ -73,6 +75,18 @@ export function PrepareCombatEffects({ cardIds = [] }: { readonly cardIds?: read
       // material se libera antes de estar listo (ver ScenePrecompile).
       try {
         gl.compile(fragments, camera, scene)
+        // El agua que refleja vuelve a dibujar la escena en una textura, con
+        // otro espacio de color y sin tono: son programas distintos. Sin esta
+        // segunda pasada, el primer efecto reflejado se compilaba al golpear.
+        const target = new WebGLRenderTarget(1, 1)
+        const previous = gl.getRenderTarget()
+        try {
+          gl.setRenderTarget(target)
+          gl.compile(fragments, camera, scene)
+        } finally {
+          gl.setRenderTarget(previous)
+          target.dispose()
+        }
       } catch {
         // El render normal compilará el material si el dispositivo no admite esta preparación.
       }

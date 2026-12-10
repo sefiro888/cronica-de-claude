@@ -19,6 +19,23 @@ equilibrio, ideas F1–F100, Prioridad 4, descargas ni archivos sin permiso.
     color plano casi negro.
   - e2e de scenery-renewal y humo de Minotauros, Centauros y Hongos en
     verde; vitest de `src/battle` en verde.
+- **Prueba intermitente `game-flow`.** La página Jugar es un fragmento
+  aparte; con otra prueba usando la CPU, su título tardaba más de 5 s. Ahora
+  espera hasta 20 s (y la galería, 20 s a sus 742 cartas). Probado en
+  paralelo con `battle-ui`: las dos pasan.
+- **Tirón de compilación en combate.** `fluidez.spec.ts` (RUN_FLUIDITY=1,
+  DIAG_PROGRAMS=1) mostraba dos programas nuevos al atacar: el polvo de
+  `ArenaReaction`, que empieza oculto, en sus variantes de pantalla y de
+  reflejo.
+  - `arenaDustWarmup()` en `ArenaReaction.tsx` y se añade a
+    `PrepareCombatEffects`.
+  - `PrepareCombatEffects` compila también con un `WebGLRenderTarget` puesto,
+    para las variantes que dibuja el agua que refleja (espacio de color
+    lineal y sin tono).
+  - Resultado: 0 programas nuevos durante el combate (antes 2). Los
+    fotogramas de más de 50 ms siguen (p95 ~64 ms a 1920 en la AMD
+    integrada, 22–30 por combate): con la CPU ociosa casi todo el tiempo, el
+    límite es la GPU, no la compilación. Queda para mirar más adelante.
 
 ## Prioridad 2: IA que planifica secuencias (10 de diciembre de 2026, Claude) — VIGENTE
 
