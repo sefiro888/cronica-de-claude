@@ -1,3 +1,4 @@
+import { defeatAdvice } from './defeatAdvice'
 import { useState, type CSSProperties } from 'react'
 import { freshFinalPhoto } from '../../battle/finalPhotos'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, contributionScore, matchMvp, type MatchState, type PlayerId, type PlayerStats } from '../../game'
@@ -96,6 +97,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   const { streak } = useProfile()
   const won = props.match.winner === props.me
   const mvp = matchMvp(props.match)
+  const advice = won ? undefined : defeatAdvice(props.match, props.me, props.healthHistory)
   const mvpCard = mvp && CARD_BY_ID[mvp.cardId]
   // La foto se toma en el tablero un instante antes de que se abra el resumen.
   const [photo] = useState(() => freshFinalPhoto())
@@ -117,6 +119,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           <div><strong>{props.stats.cardsPlayed}</strong><span>Jugadas</span></div>
         </div>
         <HealthChart history={props.healthHistory} me={props.me} />
+        {advice && <p className={styles.defeatAdvice} data-testid="defeat-advice"><strong>Para la próxima:</strong> {advice}</p>}
         {mvp && contributionScore(mvp) > 0 && (
           <div className={`${heroStyles.bestShowcase} ${heroStyles.mvpShowcase}`} data-mine={mvp.owner === props.me || undefined}>
             {mvpCard && <span className={heroStyles.podium}><img src={withBase(mvpCard.art.webp)} alt="" /></span>}

@@ -110,7 +110,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 72. 🔴 **Resumen del rival antes de jugar.** Ver qué hace la facción rival antes de empezar.
 73. 🟢 **Resaltar todas las jugadas legales.** Hecho: la tecla V ilumina a la vez todas las casillas a las que pueden moverse y todos los objetivos que pueden atacar tus unidades que aún pueden actuar. Ver de golpe todo lo que puedes hacer.
 74. 🔴 **Glosario con animación.** Que el glosario enseñe cada palabra clave con una animación corta.
-75. 🔴 **Consejo concreto al perder.** Al perder, una recomendación sobre qué pudiste hacer mejor.
+75. 🟢 **Consejo concreto al perder.** Hecho: tras una derrota, el resumen da una frase sacada de esa partida (golpe final enorme, carta rival decisiva, derrota rápida o Nexo rival casi caído). Al perder, una recomendación sobre qué pudiste hacer mejor.
 76. 🔴 **Partida guiada por facción.** Un tutorial propio de cada facción.
 
 ## Control de PC e interfaz

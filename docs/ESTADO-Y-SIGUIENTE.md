@@ -2,6 +2,21 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 75: consejo concreto al perder (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/pages/battle/defeatAdvice.ts` elige una sola causa, por este
+  orden:
+  - un golpe final de 10 o más de Vida;
+  - una carta rival que fue el MVP con mucho daño o muchas bajas;
+  - una derrota antes del turno 11;
+  - un Nexo rival con 8 o menos de Vida.
+- `MatchResultDialog` lo muestra bajo la gráfica como «Para la próxima: …».
+- Pruebas:
+  - `defeatAdvice.test.ts`: 4 pruebas.
+  - e2e nueva en `foto-final.spec.ts`: derrota a 1366 × 768 con el
+    consejo visible y «Volver al inicio» dentro de la pantalla. Las 3
+    pruebas de ese archivo: verdes.
+
 ## Mejora 69: consejo la primera vez que aparece una mecánica (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/battle/mechanicTips.ts`: `KEYWORD_TIPS` explica las siete palabras

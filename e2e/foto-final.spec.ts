@@ -41,3 +41,31 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     if (process.env.RUN_SHOTS) await page.screenshot({ path: `e2e/__shots__/foto-final-${width}x${height}.png` })
   })
 }
+
+// Mejora 75: tras una derrota sale un consejo concreto y el resumen sigue cabiendo.
+test('la derrota muestra un consejo concreto sin sacar los botones de pantalla a 1366 × 768', async ({ page }) => {
+  const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42)
+  const match: MatchState = {
+    ...base, turn: 6, phase: 'main', terrain: [],
+    board: [piece('a', 'heraldo-de-la-ruina', 'player', 2, 5), piece('c', 'clerigo-luz', 'ai', 5, 2)],
+    players: { player: { ...base.players.player, mulliganTaken: true }, ai: { ...base.players.ai, mulliganTaken: true } },
+  }
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.addInitScript((saved) => {
+    localStorage.setItem('cronicas-nexo-howto-visto', '1')
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { scenario: 'aether-citadel', graphicsQuality: 'medium', muted: true }, version: 7 }))
+    localStorage.setItem('cronicas-nexo-match', JSON.stringify({ state: { match: saved, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0 }, version: 2 }))
+  }, match)
+  const module = matchStoreUrl(page)
+  await page.goto('/battle')
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
+  const url = await module
+  await page.waitForTimeout(3000)
+  await page.evaluate(async (module) => {
+    const { useMatchStore } = await import(/* @vite-ignore */ module) as { useMatchStore: { getState: () => { match: Record<string, unknown> }; setState: (patch: unknown) => void } }
+    const state = useMatchStore.getState()
+    useMatchStore.setState({ match: { ...state.match, winner: 'ai' } })
+  }, url)
+  await expect(page.getByTestId('defeat-advice')).toContainText('muy pronto', { timeout: 10000 })
+  await expect(page.getByRole('button', { name: 'Volver al inicio' })).toBeInViewport()
+})

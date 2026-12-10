@@ -1311,3 +1311,18 @@
 .battle[data-cinema] .handContext:hover,
 .battle[data-cinema] [data-testid="hand-scroll-rail"]:hover { opacity: 1; }
 .leftPanel, .rightPanel, .handLedger, .handContext { transition: opacity .4s ease; }
+
+/* Mejora 75 · consejo concreto tras una derrota. */
+.defeatAdvice {
+  margin: 8px auto 0;
+  max-width: 34rem;
+  padding: 8px 12px;
+  border-left: 3px solid #d8b25e;
+  border-radius: 4px;
+  background: rgba(20, 14, 8, 0.72);
+  color: #f1e4c6;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  text-align: left;
+}
+.defeatAdvice strong { color: #ffd98a; }

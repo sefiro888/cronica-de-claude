@@ -90,7 +90,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 72. 🔴 Resumen del rival antes de jugar
 73. 🟢 Resaltar todas las jugadas legales — hecho: tecla V
 74. 🔴 Glosario con animación
-75. 🔴 Consejo concreto al perder
+75. 🟢 Consejo concreto al perder — hecho
 76. 🔴 Partida guiada por facción
 
 ## Control de PC e interfaz
