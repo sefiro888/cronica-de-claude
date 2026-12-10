@@ -4,12 +4,17 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 
 ## Mejora 37: la IA en posiciones difíciles; arreglado el remate de Enanos y Centauros (10 de diciembre de 2026, Claude) — VIGENTE
 
-- `src/game/ai-puzzles.test.ts`: 3 posiciones × 26 facciones (78
+- `src/game/ai-puzzles.test.ts`: 5 posiciones × 26 facciones (130
   pruebas), con la IA jugando `runAiTurn`:
   1. remata al Nexo rival (1 de Vida) con una unidad en la fila de
      ataque;
   2. avanza una casilla y remata;
   3. elimina la unidad que le ganaría el turno siguiente (su Nexo a 2).
+  4. suma dos ataques para el remate (añadida después);
+  5. usa dos unidades contra una amenaza que una sola no tumba (añadida
+     después).
+  - En total, 130 pruebas: las cinco posiciones pasan en las 26 facciones
+    tras el arreglo.
 - **Fallo encontrado:** Enanos y Centauros no jugaban la posición 2.
   Terminaban el turno sin mover, aunque el movimiento era legal.
   - Causa: la regla de asedio de `chooseMove` (`SIEGE`) solo deja cruzar

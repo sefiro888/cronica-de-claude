@@ -47,6 +47,28 @@ describe('la IA en posiciones difíciles (mejora 37)', () => {
   }
 
   for (const [index, deck] of STARTER_DECKS.entries()) {
+    it(`${deck.faction}: suma dos ataques para el remate`, () => {
+      const attack = CARD_BY_ID['sabueso-brasa']!.attack ?? 1
+      const start = position(index, [piece('uno', 'sabueso-brasa', 'ai', 2, 7), piece('dos', 'sabueso-brasa', 'ai', 5, 7)], { player: attack + 1, ai: 20 })
+      const after = runAiTurn(start, 'ai')
+      expect(after.winner, 'entre las dos tenía el remate').toBe('ai')
+    })
+  }
+
+  for (const [index, deck] of STARTER_DECKS.entries()) {
+    it(`${deck.faction}: usa dos unidades contra una amenaza que una sola no tumba`, () => {
+      const attack = CARD_BY_ID['sabueso-brasa']!.attack ?? 1
+      const start = position(index, [
+        piece('amenaza', 'sabueso-brasa', 'player', 3, 0, { currentHealth: attack + 1 }),
+        piece('izquierda', 'sabueso-brasa', 'ai', 2, 0),
+        piece('derecha', 'sabueso-brasa', 'ai', 4, 0),
+      ], { player: 20, ai: 2 })
+      const after = runAiTurn(start, 'ai')
+      expect(after.board.some((entry) => entry.instanceId === 'amenaza'), 'dejó viva la amenaza a su Nexo').toBe(false)
+    })
+  }
+
+  for (const [index, deck] of STARTER_DECKS.entries()) {
     it(`${deck.faction}: elimina la unidad que le ganaría el turno siguiente`, () => {
       const start = position(index, [
         piece('amenaza', 'sabueso-brasa', 'player', 3, 0, { currentHealth: 1 }),
