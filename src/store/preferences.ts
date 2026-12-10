@@ -76,6 +76,8 @@ export interface PreferencesState {
   boardTextScale: 1 | 1.2 | 1.4
   /** Alto contraste en las fichas: cifras y nombres sobre fondo negro opaco con borde marcado (mejora 10). */
   highContrastPieces: boolean
+  /** Mejora 82: la carta de la mano bajo el ratón crece mucho más para leerla. */
+  largeHand: boolean
   /**
    * Avisar al ceder el turno si quedan acciones sin usar (unidades sin mover,
    * cartas jugables, la fuente de Esencia del turno sin jugar). Pide una
@@ -105,6 +107,7 @@ export interface PreferencesState {
   setColorblindMode: (enabled: boolean) => void
   setBoardTextScale: (scale: 1 | 1.2 | 1.4) => void
   setHighContrastPieces: (enabled: boolean) => void
+  setLargeHand: (largeHand: boolean) => void
   setConfirmEndTurn: (enabled: boolean) => void
   reset: () => void
 }
@@ -133,6 +136,7 @@ const defaults = {
   colorblindMode: false,
   boardTextScale: 1 as const,
   highContrastPieces: false,
+  largeHand: false,
   confirmEndTurn: true,
 }
 
@@ -170,6 +174,7 @@ export const usePreferences = create<PreferencesState>()(
       setColorblindMode: (colorblindMode) => set({ colorblindMode }),
       setBoardTextScale: (boardTextScale) => set({ boardTextScale }),
       setHighContrastPieces: (highContrastPieces) => set({ highContrastPieces }),
+      setLargeHand: (largeHand) => set({ largeHand }),
       setConfirmEndTurn: (confirmEndTurn) => set({ confirmEndTurn }),
       reset: () => set(defaults),
     }),

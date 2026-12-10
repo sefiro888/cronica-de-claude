@@ -194,3 +194,12 @@
 /* La mano llena conserva los títulos de los extremos: una curvatura fuerte los hundía bajo el carril. */
 .hand[data-full-hand] .fanCard { transform: rotate(var(--fan-rotation)) translateY(calc(var(--fan-lift) + 4px)); }
 @media (max-width: 760px) { .hand[data-full-hand] .fanCard { transform: translateY(4px); } }
+
+/* Mejora 82 · mano ampliada: la carta bajo el ratón crece hacia arriba para
+   leerla; la elegida no, para no tapar la fila de despliegue. */
+@media (min-width: 761px) and (hover: hover) {
+  .hand[data-large] .fanCard:hover .lift {
+    transform: rotate(calc(var(--fan-rotation, 0deg) * -1)) translateY(-96px) scale(1.55);
+  }
+  .hand[data-large] .fanCard:hover { z-index: 80 !important; }
+}

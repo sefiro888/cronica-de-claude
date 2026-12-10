@@ -2,6 +2,20 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 82: mano ampliada (10 de diciembre de 2026, Claude) — VIGENTE
+
+- Preferencia `largeHand` (desactivada por defecto), con su interruptor
+  en Ajustes.
+- `HandFan` recibe `large` y pone `data-large`.
+- En escritorio con ratón, la carta bajo el cursor sube 96 px y crece
+  ×1,55. La franja no cambia de alto, así que el encaje de la pantalla y
+  sus pruebas siguen igual. La carta elegida no crece más, para no tapar
+  la fila de despliegue.
+- Verificado en la vista previa a 1024 px de ancho: matriz ×1,55, 158 px
+  de ancho y la carta entera dentro de la pantalla.
+- Pruebas: Vitest 1282; e2e `battle-ui`, `drag-and-drop`, `mobile`,
+  `scenario-options` y `quality-of-life`, 37 verdes.
+
 ## Mejora 74: glosario con animación (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/components/GlossaryAnimation.tsx` y su `.module.css`: escenas SVG

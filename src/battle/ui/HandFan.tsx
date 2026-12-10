@@ -20,13 +20,15 @@ interface HandFanProps {
   /** Cartas fijadas: se muestran primero en el abanico, en su mismo orden relativo. */
   readonly favoriteIds?: ReadonlySet<string>
   readonly onToggleFavorite?: (instanceId: string) => void
+  /** Mejora 82: ampliación grande de la carta bajo el ratón. */
+  readonly large?: boolean
 }
 
 /**
  * Mano en abanico del jugador. Memoizada: solo se vuelve a renderizar cuando
  * cambia la partida o la selección, no en cada evento visual de la cola.
  */
-export const HandFan = memo(function HandFan({ match, reducedMotion, arrivingId, localPlayerId, selectedHandId, onSelect, onInspect, onDragStart, draggingId, favoriteIds, onToggleFavorite }: HandFanProps) {
+export const HandFan = memo(function HandFan({ match, reducedMotion, arrivingId, localPlayerId, selectedHandId, onSelect, onInspect, onDragStart, draggingId, favoriteIds, onToggleFavorite, large }: HandFanProps) {
   const player = match.players[localPlayerId]
   const count = player.hand.length
   // Las cartas fijadas van primero, conservando su orden relativo entre sí
@@ -45,7 +47,7 @@ export const HandFan = memo(function HandFan({ match, reducedMotion, arrivingId,
   const liftStep = dense ? 0.48 : Math.min(3.6, 20 / Math.max(1, count))
   return (
     <div className={styles.handViewport} data-testid="hand-scroll-rail">
-    <div className={styles.hand} style={{ '--fan-count': count } as CSSProperties} aria-label="Tu mano" data-full-hand={dense || undefined} data-reduced-motion={reducedMotion || undefined}>
+    <div className={styles.hand} style={{ '--fan-count': count } as CSSProperties} aria-label="Tu mano" data-full-hand={dense || undefined} data-reduced-motion={reducedMotion || undefined} data-large={large || undefined}>
       {orderedHand.map((instance, index) => {
         const card = CARD_BY_ID[instance.cardId]
         if (!card) return null

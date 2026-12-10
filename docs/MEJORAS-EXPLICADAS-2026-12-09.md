@@ -120,7 +120,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 79. 🟢 **Modo foto.** Botón 📷: oculta la interfaz y deja mover la cámara libre.
 80. 🟢 **Buscar cartas por nombre.** Hecho: Ctrl+K abre un buscador de cartas por nombre (sin importar las tildes) desde cualquier menú; Intro abre la carta en la Galería. Escribir el nombre de una carta para encontrarla.
 81. 🟢 **Marcadores de casilla.** Hecho: con clic derecho se pone o quita un rombo violeta en cualquier casilla; las marcas se borran al empezar otra partida. Poner marcas en casillas para planificar.
-82. 🔴 **Mano ampliada.** Una franja inferior más grande para leer bien las cartas de la mano.
+82. 🟢 **Mano ampliada.** Hecho (10 dic.) como opción de Ajustes: en vez de agrandar la franja, que descuadraba la pantalla, la carta bajo el ratón crece hacia arriba hasta leerse sin abrir la ficha. Una franja inferior más grande para leer bien las cartas de la mano.
 83. 🟢 **Confirmación configurable.** Ya existía: el aviso al ceder el turno se activa o desactiva en Ajustes, y abandonar la batalla siempre pide confirmación. Elegir si el juego pregunta antes de acciones que no se pueden deshacer.
 
 ## Rendimiento

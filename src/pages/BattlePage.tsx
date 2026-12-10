@@ -1778,6 +1778,7 @@ export function BattlePage() {
           draggingId={drag.draggingId}
           favoriteIds={favoriteHandIds}
           onToggleFavorite={toggleFavoriteHand}
+          large={preferences.largeHand}
         />
         <section className={styles.handContext} aria-label="Información de la mano">
           <span className={styles.ledgerTitle}>{selectedCard ? 'Carta elegida' : selectedPiece || viewedPiece ? 'Ficha consultada' : 'Tu mano'}</span>
