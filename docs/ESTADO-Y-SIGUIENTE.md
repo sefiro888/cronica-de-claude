@@ -2,6 +2,41 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Audio: golpes grabados (10 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario autorizó descargar bibliotecas de audio («la respuesta es
+sí»). Se descargaron desde Chrome los packs CC0 de Kenney. Solo llegó
+**Impact Sounds**: Chrome dejó pasar la primera descarga y frenó las
+siguientes (RPG Audio, Interface Sounds, UI Audio y Music Jingles), casi
+seguro por el permiso de «descargas automáticas múltiples» del sitio, que
+debe dar el propietario.
+
+- Archivos y licencia:
+  - `public/assets/audio/impacts/`: 90 OGG (932 KB).
+  - `LICENSE-Kenney-CC0.txt`: CC0, sin atribución obligatoria.
+  - El zip original queda en Descargas, fuera del repositorio.
+- Módulo nuevo `src/services/audioSamples.ts`:
+  - `SAMPLE_CUES` asigna capas grabadas a ataques (por tipo), impacto,
+    destrucción, aterrizaje, pasos, escudo, hielo, trueno y clic de interfaz.
+  - Cada golpe elige una de cinco variantes al azar y varía su velocidad
+    ±6 %.
+  - Las muestras se cargan en segundo plano al crear el motor de audio. Si
+    no cargan, suena el sintetizador como antes.
+  - Con grabación, el sintetizador queda debajo a 0,22 solo para el timbre
+    de facción.
+- Pruebas:
+  - `audioSamples.test.ts`: 4 pruebas (archivos existentes, respaldo,
+    una fuente por capa).
+  - El doble de WebAudio gana `playbackRate`.
+  - En el navegador, las 90 muestras se decodifican.
+  - Vitest completo: 1235. e2e `duelos-y-poderes`: 17 verdes.
+- Siguiente en audio:
+  - Bajar los otros cuatro packs (hay que permitir en Chrome las descargas
+    múltiples de kenney.nl).
+  - Fanfarrias de victoria y derrota con Music Jingles.
+  - Música de fondo grabada (falta una fuente CC0; OpenGameArt bloquea las
+    consultas automáticas).
+
 ## Mejora 41: Orcos según su dosier; mejora 41 terminada (10 de diciembre de 2026, Claude) — VIGENTE
 
 Las 8 cartas complementarias de Orcos (dosier en

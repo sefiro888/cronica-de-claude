@@ -1,5 +1,6 @@
 import type { FactionId } from '../game/types'
 import { factionVoices } from './factionTimbres'
+import { playSampleCue, preloadSamples } from './audioSamples'
 
 export type SoundCue =
   | 'draw'
@@ -364,6 +365,7 @@ const getEngine = (): Engine | null => {
 
     engine = { context, sfx, music, duck, reverb }
     applyMix()
+    void preloadSamples(context)
     return engine
   } catch {
     return null
@@ -479,8 +481,12 @@ export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0): void 
     panner.connect(active.sfx)
     output = panner
   }
+  // Golpes, pasos y estados suenan con grabaciones (audioSamples.ts); el
+  // sintetizador queda debajo, muy bajo, solo para dar el timbre de la facción.
+  const sampled = playSampleCue(active.context, cue, output, active.reverb, startAt)
+  const level = sampled ? 0.22 : 1
   for (const voice of factionVoices(voicesForCue(cue), faction)) {
-    renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, 1, output)
+    renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, level, output)
   }
 }
 

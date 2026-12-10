@@ -33,6 +33,7 @@ const node = () => {
     gain: param(),
     Q: param(),
     delayTime: param(),
+    playbackRate: param(),
     type: 'sine',
     loop: false,
     buffer: null as AudioBuffer | null,
