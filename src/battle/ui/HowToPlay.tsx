@@ -91,7 +91,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
             <li><kbd>Enter</kbd> actúa en la casilla enfocada (elegir, mover, atacar o desplegar)</li>
             <li><kbd>N</kbd> ataca al Nexo rival con la unidad elegida</li>
             <li><kbd>1</kbd>…<kbd>9</kbd> eligen la carta de la mano en esa posición</li>
-            <li><kbd>E</kbd> cede el turno · <kbd>I</kbd> ficha de la carta · <kbd>H</kbd> esconde la mano · <kbd>Esc</kbd> cancela</li>
+            <li><kbd>E</kbd> cede el turno · <kbd>I</kbd> ficha de la carta · <kbd>H</kbd> esconde la mano · <kbd>V</kbd> muestra todas tus jugadas · <kbd>Esc</kbd> cancela</li>
             <li><kbd>C</kbd> abre la crónica de batalla; las flechas recorren las jugadas</li>
             <li><kbd>Z</kbd> acerca la cámara a la ficha elegida · <kbd>V</kbd> vista desde arriba · <kbd>F1</kbd>…<kbd>F3</kbd> vistas guardadas (<kbd>Mayús</kbd> + <kbd>F1</kbd>…<kbd>F3</kbd> guarda la actual)</li>
           </ul>

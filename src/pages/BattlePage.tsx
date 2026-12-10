@@ -515,7 +515,28 @@ export function BattlePage() {
     if (!canPlayHandCard(match, ME, selectedCard, selectedInstance)) return []
     return [...getValidDeploymentPositions(match, ME)]
   }, [match, selectedCard, selectedInstance, ME])
-  const validCells = selectedCard ? deployCells : moves
+  // Vista de jugadas (tecla V): sin nada seleccionado, todas las casillas a
+  // las que puede moverse y todos los objetivos que puede atacar cada unidad
+  // propia que aún puede actuar, para ver de golpe el turno entero.
+  const [playsOverview, setPlaysOverview] = useState(false)
+  const overviewActive = playsOverview && !selectedPiece && !selectedCard
+    && match?.activePlayer === ME && !match?.winner
+  const overviewPlays = useMemo(() => {
+    const cells: Position[] = []
+    const targets = new Set<string>()
+    if (!overviewActive || !match) return { cells, targets: [] as string[] }
+    for (const piece of match.board) {
+      if (piece.owner !== ME || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue
+      for (const cell of getValidMoves(match, piece.instanceId)) {
+        if (!cells.some((entry) => entry.x === cell.x && entry.y === cell.y)) cells.push(cell)
+      }
+      const options = getValidAttacks(match, piece.instanceId)
+      options.pieceIds.forEach((id) => targets.add(id))
+      if (options.canAttackNexus) targets.add(`${RIVAL}-nexus`)
+    }
+    return { cells, targets: [...targets] }
+  }, [overviewActive, match, ME, RIVAL])
+  const validCells = selectedCard ? deployCells : overviewActive ? overviewPlays.cells : moves
   const movementHazards = useMemo<ReadonlyMap<string, MovementHazard>>(() => {
     const hazards = new Map<string, MovementHazard>()
     if (!match || !selectedPiece || selectedCard || match.activePlayer !== ME || match.winner) return hazards
@@ -590,9 +611,10 @@ export function BattlePage() {
   }, [match, selectedCard, ME])
 
   const boardTargets = useMemo(() => {
+    if (overviewActive) return overviewPlays.targets
     const base = selectedCard ? spellTargets : attacks.pieceIds
     return attacks.canAttackNexus && !selectedCard ? [...base, `${RIVAL}-nexus`] : base
-  }, [selectedCard, spellTargets, attacks, RIVAL])
+  }, [selectedCard, spellTargets, attacks, RIVAL, overviewActive, overviewPlays])
 
   // ── Vista previa de daño: qué pasaría si se confirma el ataque ────────────
   // Solo tiene sentido con una ficha propia seleccionada (modo ataque, no
@@ -993,6 +1015,11 @@ export function BattlePage() {
       if (key === 'h') {
         event.preventDefault()
         setHandTucked((current) => !current)
+        return
+      }
+      if (key === 'v') {
+        event.preventDefault()
+        setPlaysOverview((current) => !current)
         return
       }
       // 1–9 eligen la carta de la mano en esa posición, de izquierda a

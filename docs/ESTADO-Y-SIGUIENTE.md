@@ -2,6 +2,20 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejoras 73 y 83 (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **73. Vista de jugadas (tecla V).**
+  - En `BattlePage.tsx`, `playsOverview` / `overviewPlays` alternan con V.
+  - Sin nada seleccionado, ilumina la unión de las casillas de movimiento y
+    de los objetivos de ataque (incluido el Nexo) de todas tus unidades.
+  - Se apaga sola al seleccionar algo.
+  - Anotada en la guía (`HowToPlay.tsx`).
+  - Verificada en la vista previa: se iluminan a la vez las casillas de dos
+    unidades.
+  - e2e `battle-ui` y `battle-inspection`: verdes.
+- **83. Confirmación configurable.** Ya existía: «Avisar al ceder el
+  turno» en Ajustes y confirmación al abandonar. Solo se marca como hecha.
+
 ## Mejora 22: el MVP cuenta los efectos automáticos (10 de diciembre de 2026, Claude) — VIGENTE
 
 `recordContributions` (`src/game/contributions.ts`) ignoraba las acciones

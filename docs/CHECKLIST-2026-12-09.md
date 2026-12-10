@@ -88,7 +88,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 70. 🔴 Recomendador de primera facción
 71. 🔴 Partida comentada por la IA
 72. 🔴 Resumen del rival antes de jugar
-73. 🔴 Resaltar todas las jugadas legales
+73. 🟢 Resaltar todas las jugadas legales — hecho: tecla V
 74. 🔴 Glosario con animación
 75. 🔴 Consejo concreto al perder
 76. 🔴 Partida guiada por facción
@@ -100,7 +100,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 80. 🔴 Paleta de órdenes para buscar cartas por nombre
 81. 🔴 Marcadores de casilla para planificar
 82. 🔴 Mano ampliada en franja inferior
-83. 🔴 Confirmación configurable de acciones irreversibles
+83. 🟢 Confirmación configurable de acciones irreversibles — ya existía: aviso al ceder el turno (Ajustes) y confirmación al abandonar
 
 ## Rendimiento
 84. 🟢 Menos dibujos y picos tras las cartas sin marco (316 dibujos, pico de 137 ms)

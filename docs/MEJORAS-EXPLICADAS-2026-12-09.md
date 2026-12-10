@@ -108,7 +108,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 70. 🔴 **Recomendador de primera facción.** Unas preguntas para sugerirte con qué facción empezar.
 71. 🔴 **Partida comentada.** La IA comenta en voz de texto lo que pasa y por qué.
 72. 🔴 **Resumen del rival antes de jugar.** Ver qué hace la facción rival antes de empezar.
-73. 🔴 **Resaltar todas las jugadas legales.** Ver de golpe todo lo que puedes hacer.
+73. 🟢 **Resaltar todas las jugadas legales.** Hecho: la tecla V ilumina a la vez todas las casillas a las que pueden moverse y todos los objetivos que pueden atacar tus unidades que aún pueden actuar. Ver de golpe todo lo que puedes hacer.
 74. 🔴 **Glosario con animación.** Que el glosario enseñe cada palabra clave con una animación corta.
 75. 🔴 **Consejo concreto al perder.** Al perder, una recomendación sobre qué pudiste hacer mejor.
 76. 🔴 **Partida guiada por facción.** Un tutorial propio de cada facción.
@@ -121,7 +121,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 80. 🔴 **Buscar cartas por nombre.** Escribir el nombre de una carta para encontrarla.
 81. 🔴 **Marcadores de casilla.** Poner marcas en casillas para planificar.
 82. 🔴 **Mano ampliada.** Una franja inferior más grande para leer bien las cartas de la mano.
-83. 🔴 **Confirmación configurable.** Elegir si el juego pregunta antes de acciones que no se pueden deshacer.
+83. 🟢 **Confirmación configurable.** Ya existía: el aviso al ceder el turno se activa o desactiva en Ajustes, y abandonar la batalla siempre pide confirmación. Elegir si el juego pregunta antes de acciones que no se pueden deshacer.
 
 ## Rendimiento
 
