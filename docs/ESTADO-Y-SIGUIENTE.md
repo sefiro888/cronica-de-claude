@@ -2,6 +2,23 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 31: por qué jugó así la IA (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/game/aiExplain.ts` (`explainAiAction`) redacta el motivo a partir
+  del resultado de la jugada, no de la búsqueda interna de la IA:
+  - una baja, con o sin su unidad en pie;
+  - un desgaste;
+  - paso libre al Nexo, con la Vida que te queda;
+  - avanzar o replegarse;
+  - un hechizo contra tu unidad con más Ataque.
+- `store/match.ts` lo añade a la entrada de la crónica como «— por qué: …».
+  El historial corto no cambia.
+- Pruebas:
+  - `aiExplain.test.ts`: 3 pruebas.
+  - Vitest: 1250.
+  - e2e `cronica`, `drag-and-drop`, `game-flow` y `records-and-decks`: 13
+    verdes.
+
 ## Mejora 70: recomendador de primera facción (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/pages/factionAdvice.ts` (`ADVISOR`) combina 3 estilos × 2

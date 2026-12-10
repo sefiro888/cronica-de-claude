@@ -40,7 +40,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 28. 🔴 IA que farolea con la mano
 29. 🔴 Búsqueda a dos turnos en finales
 30. 🔴 IA que aprende del jugador
-31. 🔴 Explicación de la jugada de la IA en la crónica
+31. 🟢 Explicación de la jugada de la IA en la crónica — hecho: «— por qué: …» en ataques, movimientos y hechizos
 32. 🔴 IA que usa huecos, rampas y obstáculos
 33. 🔴 Dificultad dinámica opcional
 34. 🔴 Banco de regresión de IA por facción

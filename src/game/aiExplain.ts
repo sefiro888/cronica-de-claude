@@ -1,0 +1,42 @@
+import { CARD_BY_ID } from './cards'
+import { nexusRow } from './board'
+import type { GameAction, MatchState } from './types'
+
+/**
+ * Mejora 31 · por qué jugó así la IA: una frase corta para la crónica,
+ * sacada de lo que la jugada consiguió (no de suposiciones sobre su
+ * búsqueda), para que el jugador entienda la amenaza que acaba de ver.
+ */
+export const explainAiAction = (before: MatchState, action: GameAction, after: MatchState): string | undefined => {
+  if (action.playerId !== 'ai') return undefined
+  const alive = (id: string) => after.board.some((piece) => piece.instanceId === id)
+  if (action.type === 'attack-piece') {
+    const defender = before.board.find((piece) => piece.instanceId === action.defenderId)
+    if (!defender) return undefined
+    if (!alive(action.defenderId)) {
+      return alive(action.attackerId) ? 'podía destruirla y seguir en pie' : 'cambió su unidad por la tuya'
+    }
+    return 'desgastar a tu unidad antes de rematarla'
+  }
+  if (action.type === 'attack-nexus') {
+    return `tenía paso libre a tu Nexo (te quedan ${after.players.player.nexusHealth})`
+  }
+  if (action.type === 'move') {
+    const from = before.board.find((piece) => piece.instanceId === action.pieceId)?.position
+    if (!from) return undefined
+    const goal = nexusRow('player')
+    const toward = Math.abs(goal - from.y) - Math.abs(goal - action.to.y)
+    if (toward > 0) return 'acercarse a tu Nexo'
+    if (toward < 0) return 'replegarse hacia su Nexo'
+    return undefined
+  }
+  if (action.type === 'play-card' && action.target?.kind === 'piece') {
+    const targetId = action.target.pieceId
+    const target = before.board.find((piece) => piece.instanceId === targetId)
+    if (!target || target.owner !== 'player') return undefined
+    const attackOf = (cardId: string) => CARD_BY_ID[cardId]?.attack ?? 0
+    const strongest = Math.max(...before.board.filter((piece) => piece.owner === 'player').map((piece) => attackOf(piece.cardId) + piece.attackModifier))
+    if (attackOf(target.cardId) + target.attackModifier >= strongest) return 'era tu unidad con más Ataque'
+  }
+  return undefined
+}

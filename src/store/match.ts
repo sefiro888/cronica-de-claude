@@ -1,3 +1,4 @@
+import { explainAiAction } from '../game/aiExplain'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { unchangedStorage } from './unchangedStorage'
@@ -472,11 +473,12 @@ export const useMatchStore = create<MatchStore>()(
     const logEntry: MatchLogEntry = { turn: match.turn, by: action.playerId, type: action.type, ...compactAction(match, action), ok: true }
     const { match: cleaned, events } = drainAnimations(result.state)
     const description = actionDescription(match, action, events)
+    const aiReason = explainAiAction(match, action, cleaned)
     set((current) => ({
       match: cleaned,
       message: undefined,
       history: [...current.history.slice(-9), description],
-      chronicle: chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: description, cardId: logEntry.card }),
+      chronicle: chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: aiReason ? `${description} — por qué: ${aiReason}` : description, cardId: logEntry.card }),
       matchLog: [...current.matchLog, logEntry],
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],
