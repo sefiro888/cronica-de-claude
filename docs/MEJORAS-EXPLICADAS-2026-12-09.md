@@ -164,7 +164,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 114. 🔴 **Rango por facción.** Subir de nivel con cada facción que juegues.
 115. 🔴 **Misiones diarias.** Retos del día, libres y sin obligación.
 116. 🔴 **Diario del comandante.** Un registro de tus partidas con cada comandante.
-117. 🔴 **Logros ocultos.** Recompensas por hazañas raras.
+117. 🟢 **Logros ocultos.** Hecho (10 dic.): cinco logros que no dicen cuáles son hasta conseguirlos: Revancha (ganar con la semilla con la que perdiste), Noctámbulo, Reloj de arena (ganar en 3 minutos), Remontada (ganar tras tres derrotas seguidas) y Asedio paciente (ganar una partida de media hora). Recompensas por hazañas raras.
 118. 🔴 **Taller de cartas.** Crear o mejorar cartas.
 119. 🔴 **Mazos temáticos desbloqueables.** Mazos preparados que se ganan jugando.
 120. 🔴 **Temporadas cosméticas.** Novedades visuales por temporada.
@@ -202,7 +202,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 143. 🔴 **Plantilla de PR.** Una lista fija de comprobaciones en cada revisión.
 144. 🔴 **Notas de versión en el menú.** Ver las novedades desde el propio juego.
 145. 🔴 **Encuesta tras la partida.** Una pregunta rápida al terminar.
-146. 🔴 **Exportar mazo como código.** Compartir mazos con un texto corto.
+146. 🟢 **Exportar mazo como código.** Ya existía: en Mazos, «Compartir código» copia el mazo y «Importar código» lo carga. Compartir mazos con un texto corto.
 147. 🔴 **Telemetría local opcional.** Estadísticas de juego guardadas solo en tu equipo.
 148. 🟢 **Pruebas de propiedad del motor.** Pruebas automáticas con miles de partidas al azar para cazar fallos raros. **Hecho:** un «agitador» juega partidas lanzando acciones al azar, muchas ilegales a propósito, y tras cada una comprueba que una acción rechazada no cambia nada, que el estado sigue siendo legal (nadie fuera del tablero, dos fichas en una casilla, Vida negativa, cartas duplicadas o evaporadas, cifras rotas), que el turno no retrocede y que repetir las mismas acciones da exactamente la misma partida. Probado con 400 partidas sin un solo fallo.
 149. 🔴 **Hoja de ruta pública.** Una página con lo que viene.

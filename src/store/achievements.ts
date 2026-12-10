@@ -10,6 +10,8 @@ export interface Achievement {
   readonly unlocked: boolean
   /** Progreso 0..1 hacia el desbloqueo, para mostrar una barra. */
   readonly progress: number
+  /** Mejora 117: logro oculto; mientras no se consigue no se dice cuál es. */
+  readonly hidden?: boolean
 }
 
 const factionOfDeck = (deckId: string): string | undefined =>
@@ -36,6 +38,10 @@ export const evaluateAchievements = (records: readonly MatchRecord[]): readonly 
     id, name, description, icon, unlocked: value >= goal, progress: ratio(value, goal),
   })
 
+  const secret = (id: string, name: string, description: string, icon: string, done: boolean): Achievement => done
+    ? { id, name, description, icon, unlocked: true, progress: 1, hidden: true }
+    : { id, name: 'Logro oculto', description: 'Sigue jugando para descubrirlo.', icon: '❔', unlocked: false, progress: 0, hidden: true }
+
   return [
     define('primera-sangre', 'Primera sangre', 'Gana tu primera escaramuza.', '⚔️', wins.length, 1),
     define('veterano', 'Veterano del Nexo', 'Juega 10 escaramuzas.', '🛡️', records.length, 10),
@@ -49,5 +55,16 @@ export const evaluateAchievements = (records: readonly MatchRecord[]): readonly 
     define('racha-legendaria', 'Racha legendaria', 'Encadena 5 victorias seguidas.', '🌟', bestStreak, 5),
     define('duelista', 'Duelista', 'Gana tu primera partida contra otra persona.', '🤝', pvpWins, 1),
     define('cronista', 'Cronista del Nexo', 'Acumula 25 victorias.', '📜', wins.length, 25),
+    // Mejora 117: logros ocultos (el historial va de la más reciente a la más antigua).
+    secret('revancha', 'Revancha', 'Gana una partida con la misma semilla con la que antes perdiste.', '🔁',
+      records.some((record, index) => record.won && records.slice(index + 1).some((older) => !older.won && older.seed === record.seed))),
+    secret('noctambulo', 'Noctámbulo', 'Termina una partida entre la medianoche y las cinco de la mañana.', '🌙',
+      records.some((record) => new Date(record.finishedAt).getHours() < 5)),
+    secret('reloj-de-arena', 'Reloj de arena', 'Gana una partida en tres minutos o menos.', '⌛',
+      wins.some((record) => record.seconds > 0 && record.seconds <= 180)),
+    secret('remontada', 'Remontada', 'Gana justo después de perder tres partidas seguidas.', '🪶',
+      records.some((record, index) => record.won && records.length > index + 3 && records.slice(index + 1, index + 4).every((older) => !older.won))),
+    secret('asedio-paciente', 'Asedio paciente', 'Gana una partida que dure media hora o más.', '🏰',
+      wins.some((record) => record.seconds >= 1800)),
   ]
 }

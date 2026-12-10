@@ -88,3 +88,32 @@ describe('logros', () => {
     expect(get(wins, 'cronista').unlocked).toBe(true)
   })
 })
+
+describe('logros ocultos (mejora 117)', () => {
+  const at = (hour: number, day = 3) => new Date(2026, 11, day, hour, 30).getTime()
+  const find = (records: MatchRecord[], id: string) => evaluateAchievements(records).find((achievement) => achievement.id === id)!
+
+  it('mientras no se consiguen no dicen cuáles son', () => {
+    const locked = find([], 'revancha')
+    expect(locked).toMatchObject({ hidden: true, unlocked: false, name: 'Logro oculto' })
+    expect(locked.description).not.toContain('semilla')
+  })
+
+  it('revancha: ganar con la semilla de una derrota anterior', () => {
+    const lost = { ...rec('furia-caldera', false, 12, at(15, 1)), seed: 77 }
+    const won = { ...rec('furia-caldera', true, 12, at(15, 2)), seed: 77 }
+    expect(find([won, lost], 'revancha')).toMatchObject({ unlocked: true, name: 'Revancha' })
+    expect(find([lost, won], 'revancha').unlocked).toBe(false)
+  })
+
+  it('noctámbulo, reloj de arena, remontada y asedio paciente', () => {
+    expect(find([rec('furia-caldera', false, 12, at(2))], 'noctambulo').unlocked).toBe(true)
+    expect(find([rec('furia-caldera', false, 12, at(14))], 'noctambulo').unlocked).toBe(false)
+    expect(find([{ ...rec('furia-caldera', true, 12, at(14)), seconds: 180 }], 'reloj-de-arena').unlocked).toBe(true)
+    expect(find([{ ...rec('furia-caldera', true, 12, at(14)), seconds: 181 }], 'reloj-de-arena').unlocked).toBe(false)
+    const losses = [1, 2, 3].map((day) => rec('furia-caldera', false, 12, at(14, day)))
+    expect(find([rec('furia-caldera', true, 12, at(14, 4)), ...losses.reverse()], 'remontada').unlocked).toBe(true)
+    expect(find([rec('furia-caldera', true, 12, at(14, 4)), ...losses.slice(0, 2)], 'remontada').unlocked).toBe(false)
+    expect(find([{ ...rec('furia-caldera', true, 12, at(14)), seconds: 1800 }], 'asedio-paciente').unlocked).toBe(true)
+  })
+})

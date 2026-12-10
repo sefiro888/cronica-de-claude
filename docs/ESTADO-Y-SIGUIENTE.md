@@ -2,6 +2,25 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 117: logros ocultos; la 146 ya existía (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `achievements.ts`: campo `hidden` y ayudante `secret`. Mientras no se
+  consigue, el logro sale como «Logro oculto · Sigue jugando para
+  descubrirlo» con ❔ y sin barra.
+- Los cinco logros ocultos, calculados con lo que ya guarda cada
+  `MatchRecord` (el historial va de la más reciente a la más antigua):
+  - **Revancha:** ganar con la semilla de una derrota anterior.
+  - **Noctámbulo:** terminar entre las 0 y las 5.
+  - **Reloj de arena:** ganar en 180 s o menos.
+  - **Remontada:** ganar justo tras tres derrotas seguidas.
+  - **Asedio paciente:** ganar una partida de 1800 s o más.
+- El aviso de logro y el recuento «X / N» de Inicio los tratan como al
+  resto, así que el total pasa de 12 a 17.
+- **146:** compartir e importar un mazo como código ya estaba en
+  `DecksPage`; solo se marca como hecha.
+- Pruebas: 3 nuevas en `achievements.test.ts`; Vitest 1289; e2e
+  `records-and-decks`, `decks-inspect` y de Inicio, 15 verdes.
+
 ## Mejora 141: semilla visible en la crónica (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `HistoryLog` recibe `seed` (`match.seed`). Abierta, muestra «Semilla N»

@@ -140,7 +140,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 114. 🔴 Rango por facción
 115. 🔴 Misiones diarias libres
 116. 🔴 Diario del comandante
-117. 🔴 Logros ocultos
+117. 🟢 Logros ocultos — hecho: 5 (Revancha, Noctámbulo, Reloj de arena, Remontada, Asedio paciente)
 118. 🔴 Taller de cartas
 119. 🔴 Mazos temáticos desbloqueables
 120. 🔴 Temporadas cosméticas
@@ -178,7 +178,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 143. 🔴 Plantilla de PR con verificación
 144. 🔴 Notas de versión en el menú
 145. 🔴 Encuesta tras la partida
-146. 🔴 Exportar mazo como código
+146. 🟢 Exportar mazo como código — ya existía («Compartir código» e «Importar código» en Mazos)
 147. 🔴 Telemetría local opcional
 148. 🟢 Pruebas de propiedad del motor — agitador de acciones al azar (legales e ilegales) con comprobación tras cada acción, determinismo y las 26 facciones (`engine-properties.test.ts`)
 149. 🔴 Hoja de ruta pública
