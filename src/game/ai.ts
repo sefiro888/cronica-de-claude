@@ -6,6 +6,7 @@ import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
 import {
   applyAction,
+  canPlayHandCard,
   effectiveCost,
   getValidAttacks,
   getValidDevourTargets,
@@ -233,6 +234,10 @@ const actionForCard = (state: MatchState, instance: CardInstance, me: PlayerId):
   const card = CARD_BY_ID[instance.cardId];
   if (!card || card.type === 'mana') return undefined;
   if (!planManaPayment(state.players[me].resources, effectiveCost(state, me, card)).payable) return undefined;
+  // Las demás condiciones del motor (Sacrificio sin unidad que ofrecer,
+  // Trofeos, puertas…). Sin esto, el Quinto Sol intentaba jugar sus cartas de
+  // Sacrificio con el tablero vacío y el jugador veía el error del motor.
+  if (!canPlayHandCard(state, me, card, instance)) return undefined;
   // El campo solo se añade cuando de verdad se ofrenda: así las acciones de
   // las otras seis facciones salen exactamente igual que antes.
   const offering = shouldOffer(state, card, me) ? { offering: true } : {};
@@ -266,6 +271,7 @@ const chooseCardAction = (state: MatchState, skipped: ReadonlySet<string>, me: P
     );
     if (displaces) {
       if (!planManaPayment(state.players[me].resources, effectiveCost(state, me, candidate.card)).payable) continue;
+      if (!canPlayHandCard(state, me, candidate.card, candidate.instance)) continue;
       if (expired?.()) continue;
       baseline ??= positionalValue(state, me, expired);
       if (expired?.()) continue;

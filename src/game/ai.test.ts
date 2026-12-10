@@ -118,6 +118,33 @@ describe('IA básica determinista', () => {
     expect(runAiTurn(state).players.ai.hand.map((card) => card.instanceId)).toContain('ai-freeze');
   });
 
+  it('no intenta un Sacrificio sin unidad propia que ofrecer (Quinto Sol)', () => {
+    const base = match();
+    const sun = (id: string) => ({ instanceId: id, cardId: 'fuente-sol', faction: 'sol' as const, exhausted: false });
+    const state: MatchState = {
+      ...base,
+      activePlayer: 'ai',
+      turn: 6,
+      players: {
+        ...base.players,
+        ai: {
+          ...base.players.ai,
+          hand: [{ instanceId: 'ai-heart', cardId: 'corazon-ofrecido' }, { instanceId: 'ai-knife', cardId: 'portador-del-cuchillo' }],
+          deck: [],
+          resources: ['s1', 's2', 's3', 's4', 's5', 's6'].map(sun),
+          resourcePlayedThisTurn: true,
+        },
+      },
+      board: [],
+      animations: [],
+    };
+    // Antes la IA elegía estas cartas, el motor las rechazaba y el jugador
+    // veía «Necesitas una unidad propia que sacrificar».
+    const action = chooseNextAiAction(state);
+    expect(action.type === 'play-card' && ['ai-heart', 'ai-knife'].includes(action.cardInstanceId)).toBe(false);
+    expect(applyAction(state, action).ok).toBe(true);
+  });
+
   it('produce exactamente las mismas decisiones a partir del mismo estado y semilla', () => {
     const base = match(9981);
     const state: MatchState = {
