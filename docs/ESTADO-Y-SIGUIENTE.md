@@ -145,6 +145,23 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
     radial (verificado con capturas en la Costa y la Cripta).
   - Pruebas: vitest completo con 1602 pasan, y e2e de battle-ui,
     scenery-renewal y obstacles en verde.
+- **99 · modelos nuevos integrados (🟢, con permiso del propietario).**
+  - Comprimidos a KTX2 con `tools/comprimir_ktx2_obstaculos.mjs` y
+    renombrados `ancient-ruin-scan.glb` (4,7→2,5 MB) y
+    `volcanic-ruin-scan.glb` (1,9→0,9 MB). Son de `generate_obstacles.py`
+    con rocas CC0 de Poly Haven y texturas propias.
+  - `SCENARIO_VARIANTS` en `obstacleScans.ts`: ruina antigua en Acrópolis,
+    Corte Solar y Bastión del Alba; ruina volcánica en Caldera. Sale en las
+    casillas con `(x + y)` impar (`usesVariant`); `scanKindFor` recibe la
+    posición. La precarga pide también la variante.
+  - A la roca lunar de la volcánica se le puso `baseColorFactor` 0,30/0,25/0,23:
+    salía blanca sobre el basalto.
+  - `colossus-fossil` probado en el Valle y **descartado**: su cráneo redondo
+    con ojos parecía un muñeco junto a los escaneos. Sigue local sin subir,
+    igual que `assets-source/*` y `tools/blender/*`.
+  - Capturas revisadas en Caldera, Acrópolis, Corte Solar, Alba y Valle.
+    Vitest completo (1605), tsc, eslint, y e2e de obstacles y
+    scenario-preload (17) en verde.
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 

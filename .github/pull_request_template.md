@@ -23,4 +23,4 @@
 
 - Sin marcos ni bordes 3D en las cartas del tablero.
 - Sin cambios de equilibrio por porcentaje de victorias.
-- No se suben `assets-source/grab3d`, `assets-source/tevy`, `public/assets/obstacles/*.glb` ni `tools/blender/*`.
+- No se suben `assets-source/grab3d`, `assets-source/tevy`, `public/assets/obstacles/colossus-fossil.glb` ni `tools/blender/*`.

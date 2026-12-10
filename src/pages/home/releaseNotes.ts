@@ -14,6 +14,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     title: 'Noche de mejoras',
     items: [
       'Minotauros y Orcos con todas sus cartas especiales en juego.',
+      'Ruinas nuevas en la Acrópolis, la Corte Solar, el Bastión del Alba y la Caldera.',
       'Golpes, pasos y estados con sonidos grabados.',
       'Tecla J: ver todas tus jugadas posibles. Clic derecho: marcar casillas.',
       'Atajos de teclado configurables, alto contraste, mano ampliada e intensidad de efectos en Ajustes.',

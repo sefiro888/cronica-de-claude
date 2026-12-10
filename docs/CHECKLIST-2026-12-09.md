@@ -120,7 +120,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ## Escenarios, arte y audio
 97. 🔴 Pulir los siete campos nuevos
 98. 🟢 Valorar rutas y accesos al Nexo de cada mapa — prueba con el motor en los 9 trazados; Centauros y Orcos tardan 2 turnos más (decisión del propietario)
-99. 🟡 Obstáculos propios por facción e integrar modelos 3D nuevos — hecho: remate de facción junto a cada ruina (estandarte, cristales, piedra rúnica, brasero, tótem o ídolo); los modelos nuevos sin subir siguen esperando permiso
+99. 🟢 Obstáculos propios por facción e integrar modelos 3D nuevos — hecho: remate de facción junto a cada ruina (estandarte, cristales, piedra rúnica, brasero, tótem o ídolo); ruina antigua (Acrópolis, Corte Solar, Bastión del Alba) y ruina volcánica (Caldera) alternan con la de siempre; el cráneo fósil se probó y se descartó por desentonar
 100. 🟢 Comprobar escenarios sin obstáculos en la versión publicada — hecho: los 19 modelos responden en la web y una prueba lo vigila
 101. 🔴 Aprobar el suelo de Colosos
 102. 🟢 Posición del mazo físico en todos los escenarios — e2e en los 26 escenarios a 1366 × 768 y revisadas las capturas

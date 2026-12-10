@@ -1128,7 +1128,7 @@ export const TerrainMarks = memo(function TerrainMarks({
 }) {
   const look = TERRAIN_LOOK[terrainStyle]
   if (rubble) {
-    const scanned = scanKindFor(scenario, terrainStyle, colossos)
+    const scanned = scanKindFor(scenario, terrainStyle, colossos, position)
     const faction = scenario ? factionForScenario(scenario) : undefined
     const ornament = faction && accent ? <FactionRuinOrnament faction={faction} accent={accent} position={position} /> : null
     if (scanned) return <group name="ruina-bloqueante" position={[0, 0.02, 0]} scale={[1.14, 1.2, 1.14]}>

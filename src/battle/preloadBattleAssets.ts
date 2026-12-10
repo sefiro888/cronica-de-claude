@@ -5,7 +5,7 @@ import { withBase } from '../utils/assets'
 import { resolveScenario } from './scenarioForFaction'
 import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { isFactionStage } from './scenarios/factionStages'
-import { obstacleScanPath, scanKindFor, TERRAIN_STYLE } from './terrain/obstacleScans'
+import { obstacleScanPath, scanKindFor, SCENARIO_VARIANTS, TERRAIN_STYLE } from './terrain/obstacleScans'
 
 const stageImports: Partial<Record<Exclude<ScenarioId, 'auto'>, () => Promise<unknown>>> = {
   'aether-citadel': () => import('./scenarios/AetherCitadel'),
@@ -45,12 +45,14 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
     // Mejora 91: el modelo escaneado de los obstáculos también se anticipa;
     // sin él, las casillas con ruina esperaban a descargarlo al entrar.
     const scan = scanKindFor(stage, TERRAIN_STYLE[stage] ?? 'stone', stage === 'valle-colosos')
+    const variant = SCENARIO_VARIANTS[stage]
     void Promise.all([import('@react-three/drei'), import('./ktx2')]).then(([{ useGLTF, useTexture }, { withKtx2 }]) => {
       if (environment) {
         useTexture.preload(withBase(environment.panorama))
         useTexture.preload(withBase(environment.floor))
       }
       if (scan) useGLTF.preload(withBase(obstacleScanPath(scan)), false, false, withKtx2)
+      if (variant) useGLTF.preload(withBase(obstacleScanPath(variant)), false, false, withKtx2)
     }).catch(() => {
       // Suspense repetirá la carga si se abandona la pantalla demasiado pronto.
     })
