@@ -55,6 +55,17 @@ describe('timbre de las señales', () => {
     }
   })
 
+  it('victoria y derrota son sintonías: melodía y acorde final, no un pitido (audio)', () => {
+    for (const cue of ['victory', 'defeat'] as const) {
+      const voices = voicesForCue(cue)
+      expect(voices.length, cue).toBeGreaterThanOrEqual(6)
+      expect(cueDuration(cue), cue).toBeGreaterThan(1.2)
+      // El acorde final: tres o más voces que empiezan a la vez al final.
+      const last = Math.max(...voices.map((voice) => voice.at))
+      expect(voices.filter((voice) => voice.at === last).length, cue).toBeGreaterThanOrEqual(3)
+    }
+  })
+
   it('la victoria suena mayor y la derrota grave: no son la misma señal', () => {
     const victory = voicesForCue('victory')
     const defeat = voicesForCue('defeat')

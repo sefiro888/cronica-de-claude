@@ -259,28 +259,37 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'triangle', freq: 659, at: 0.13, duration: 0.34, gain: 0.28, attack: 0.01 },
       ]
     case 'victory': {
-      // Fanfarria mayor de cuatro notas.
+      // Sintonía de victoria: arpegio mayor que sube y se abre en un acorde
+      // con bajo y un destello agudo. Cabe en un segundo y medio.
       const root = 392
-      return [0, 4, 7, 12].map((semitones, index) => ({
-        wave: 'triangle' as const,
-        freq: step(root, semitones),
-        at: index * 0.12,
-        duration: index === 3 ? 0.8 : 0.36,
-        gain: 0.32,
-        attack: 0.015,
+      const melody = [0, 5, 9, 12].map((semitones, index) => ({
+        wave: 'triangle' as const, freq: step(root, semitones), at: index * 0.1, duration: 0.24, gain: 0.28, attack: 0.012,
       }))
+      const chord = [5, 9, 12].map((semitones) => ({
+        wave: 'triangle' as const, freq: step(root, semitones), at: 0.42, duration: 1.05, gain: 0.14, attack: 0.03,
+      }))
+      return [
+        ...melody,
+        ...chord,
+        { wave: 'sine', freq: step(root, -19), at: 0.42, duration: 1, gain: 0.22, attack: 0.02 },
+        { wave: 'sine', freq: step(root, 24), toFreq: step(root, 29), at: 0.42, duration: 0.35, gain: 0.08, attack: 0.01 },
+      ]
     }
     case 'defeat': {
-      // Caída menor: la misma forma que la victoria, invertida y grave.
+      // Sintonía de derrota: caída menor que se posa en un acorde grave con
+      // un zumbido de fondo. Misma duración que la victoria, color opuesto.
       const root = 262
-      return [0, -3, -8].map((semitones, index) => ({
-        wave: 'sawtooth' as const,
-        freq: step(root, semitones),
-        at: index * 0.18,
-        duration: index === 2 ? 0.9 : 0.4,
-        gain: 0.26,
-        attack: 0.03,
+      const melody = [3, 0, -4].map((semitones, index) => ({
+        wave: 'sawtooth' as const, freq: step(root, semitones), at: index * 0.2, duration: 0.32, gain: 0.2, attack: 0.03,
       }))
+      const chord = [-12, -9, -5].map((semitones) => ({
+        wave: 'triangle' as const, freq: step(root, semitones), at: 0.62, duration: 0.85, gain: 0.13, attack: 0.05,
+      }))
+      return [
+        ...melody,
+        ...chord,
+        { wave: 'sawtooth', freq: step(root, -24), at: 0.62, duration: 0.85, gain: 0.12, attack: 0.08 },
+      ]
     }
     case 'ui':
     default:

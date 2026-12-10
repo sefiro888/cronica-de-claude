@@ -2,6 +2,23 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Audio: sintonías de victoria y derrota (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/services/audio.ts` · `voicesForCue('victory' | 'defeat')`, solo
+  síntesis y sin archivos nuevos:
+  - **victoria:** arpegio mayor de cuatro notas que sube y se abre en un
+    acorde de tres voces con bajo y un destello agudo que barre;
+  - **derrota:** caída menor de tres notas que se posa en un acorde grave
+    con un zumbido de diente de sierra.
+  - Las dos duran unos 1,47 s, dentro del límite de 1,5 s de las pruebas.
+  - Pasan por el limitador de la mezcla que ya existía.
+  - Se siguen disparando desde `useEventDirector` con el evento `victory`.
+- Prueba nueva en `audio.test.ts`: 6 voces o más, más de 1,2 s y acorde
+  final de 3 voces o más que empiezan a la vez.
+- Vitest 1488.
+- Sin escuchar en este bloque: el propietario debería oírlas al jugar
+  (encaja con la mejora 104, «Revisar el audio jugando»).
+
 ## V9 (159): el robo del turno ya volaba; queda cubierto por una prueba (10 de diciembre de 2026, Claude) — VIGENTE
 
 - La nota «solo con hechizos de robo» estaba desfasada:
