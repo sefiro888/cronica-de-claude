@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { CARD_GLOSSARY } from './GlossaryText'
 import styles from './GlossaryPanel.module.css'
+import { GlossaryAnimation, hasGlossaryAnimation } from './GlossaryAnimation'
 
 export interface GlossaryPanelProps {
   readonly onClose: () => void
@@ -36,9 +37,12 @@ export function GlossaryPanel({ onClose }: GlossaryPanelProps) {
         </header>
         <dl className={styles.list}>
           {sorted.map((entry) => (
-            <div key={entry.id} className={styles.entry}>
+            <div key={entry.id} className={styles.entry} data-animated={hasGlossaryAnimation(entry.id) || undefined}>
               <dt>{entry.label}</dt>
-              <dd>{entry.definition}</dd>
+              <dd>
+                <span>{entry.definition}</span>
+                <GlossaryAnimation id={entry.id} />
+              </dd>
             </div>
           ))}
         </dl>

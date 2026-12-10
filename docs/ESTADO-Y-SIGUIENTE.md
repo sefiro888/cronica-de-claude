@@ -2,6 +2,20 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 74: glosario con animación (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `src/components/GlossaryAnimation.tsx` y su `.module.css`: escenas SVG
+  de 3 × 3 casillas, con los dos Nexos como barras, hechas solo con CSS.
+- Términos animados: impulso, golpe veloz, guardia, volador, perforar,
+  vínculo vital, aturdir, alcance, adyacencia, congelar y escudo.
+- Con movimiento reducido quedan quietas.
+- `GlossaryPanel` coloca la escena dentro del `dd` para que el HTML siga
+  siendo válido. Sale en la batalla y en la Galería.
+- Verificado en la vista previa: hay 11 escenas, todas animadas y dentro
+  de su tarjeta.
+- Pruebas: `GlossaryAnimation.test.tsx` (2), Vitest 1282 y e2e del
+  glosario (9) verdes.
+
 ## Mejora 78: tablero de turnos pasados en la crónica (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/battle/ui/turnBoards.ts`:

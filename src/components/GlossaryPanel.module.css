@@ -49,3 +49,6 @@
 @media (prefers-reduced-motion: reduce) {
   .backdrop, .panel { animation: none; }
 }
+
+/* Mejora 74 · animación junto a los términos que se entienden viéndolos. */
+.entry[data-animated] dd { display: flex; gap: 0.9rem; align-items: center; justify-content: space-between; }

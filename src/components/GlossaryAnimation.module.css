@@ -1,0 +1,33 @@
+.stage { flex: none; overflow: visible; }
+.cell { fill: rgba(255, 255, 255, 0.04); stroke: rgba(228, 193, 113, 0.22); stroke-width: 0.6; }
+.cell[data-reach] { fill: rgba(143, 212, 255, 0.22); animation: reach 2.4s ease-in-out infinite; }
+.nexusRival { fill: #b4433b; }
+.nexusOwn { fill: #d8b25e; }
+.ally { fill: #e8c477; stroke: #6b4f1a; stroke-width: 1; }
+.enemy { fill: #d0574d; stroke: #5e1a15; stroke-width: 1; }
+.shieldIcon { fill: #8fb8ff; }
+.bolt { fill: #ffd27a; animation: pierce 2.4s ease-in infinite; }
+.heart { fill: #ff7aa8; animation: heart 2.4s ease-out infinite; }
+.stars { fill: #ffd65a; animation: spin 1.6s linear infinite; }
+.bubble { fill: none; stroke: #6fd8ff; stroke-width: 1.4; animation: bubble 2.4s ease-in-out infinite; }
+.freeze { animation: freeze 2.4s ease-in-out infinite; }
+.enterMove, .enterStrike { transform-box: fill-box; transform-origin: center; }
+.enterMove { animation: enterMove 2.4s ease-in-out infinite; }
+.enterStrike { animation: enterStrike 2.4s ease-in-out infinite; }
+.guardHit { animation: guardHit 2.4s ease-in-out infinite; }
+.fly { animation: fly 2.4s ease-in-out infinite; }
+
+@keyframes reach { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+@keyframes enterMove { 0% { transform: scale(0); } 25% { transform: scale(1); } 60%, 100% { transform: translateY(-20px); } }
+@keyframes enterStrike { 0% { transform: scale(0); } 25% { transform: scale(1); } 45% { transform: translateY(-9px); } 60%, 100% { transform: translateY(0); } }
+@keyframes guardHit { 0%, 20% { transform: translate(0, 0); } 45% { transform: translate(0, -9px); } 60%, 100% { transform: translate(0, 0); } }
+@keyframes fly { 0% { transform: translate(0, 0); } 50% { transform: translate(8px, -20px); } 100% { transform: translate(0, -40px); } }
+@keyframes pierce { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(-46px); opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+@keyframes heart { 0%, 30% { transform: translateY(-20px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bubble { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; stroke-width: 2.2; } }
+@keyframes freeze { 0%, 30% { fill: #d0574d; } 60%, 100% { fill: #9fd8ff; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * { animation: none !important; }
+}

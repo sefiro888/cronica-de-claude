@@ -89,7 +89,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 71. 🔴 Partida comentada por la IA
 72. 🟢 Resumen del rival antes de jugar — hecho en «Jugar»
 73. 🟢 Resaltar todas las jugadas legales — hecho: tecla J (configurable)
-74. 🔴 Glosario con animación
+74. 🟢 Glosario con animación — hecho: 11 términos con escena animada
 75. 🟢 Consejo concreto al perder — hecho
 76. 🔴 Partida guiada por facción
 

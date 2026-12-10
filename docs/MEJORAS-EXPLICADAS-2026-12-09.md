@@ -109,7 +109,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 71. 🔴 **Partida comentada.** La IA comenta en voz de texto lo que pasa y por qué.
 72. 🟢 **Resumen del rival antes de jugar.** Hecho: al elegir rival en «Jugar» se ven su comandante y poder, sus tres cartas más fuertes y sus palabras clave más repetidas. Ver qué hace la facción rival antes de empezar.
 73. 🟢 **Resaltar todas las jugadas legales.** Hecho: la tecla J (configurable en Ajustes) ilumina a la vez todas las casillas a las que pueden moverse y todos los objetivos que pueden atacar tus unidades que aún pueden actuar. Ver de golpe todo lo que puedes hacer.
-74. 🔴 **Glosario con animación.** Que el glosario enseñe cada palabra clave con una animación corta.
+74. 🟢 **Glosario con animación.** Hecho (10 dic.): en el glosario, Impulso, Golpe veloz, Guardia, Volador, Perforar, Vínculo vital, Aturdir, Alcance, Adyacente, Congelar y Escudo llevan un tablerito de 3 × 3 donde se ve el efecto en acción. Que el glosario enseñe cada palabra clave con una animación corta.
 75. 🟢 **Consejo concreto al perder.** Hecho: tras una derrota, el resumen da una frase sacada de esa partida (golpe final enorme, carta rival decisiva, derrota rápida o Nexo rival casi caído). Al perder, una recomendación sobre qué pudiste hacer mejor.
 76. 🔴 **Partida guiada por facción.** Un tutorial propio de cada facción.
 
