@@ -5,7 +5,7 @@ import type { DeckDefinition, DeckEntry } from '../game'
 import { CardInspector } from '../components'
 import { FactionSigil } from '../components/FactionSigil'
 import { usePreferences } from '../store/preferences'
-import { aiRecords, currentStreak, pvpRecords, summarizeByDeck, summarizeByOpponent, summarizeRecords, useRecords } from '../store/records'
+import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeByOpponent, summarizeRecords, useRecords } from '../store/records'
 import { evaluateAchievements } from '../store/achievements'
 import { withBase } from '../utils/assets'
 import { decodeDeckCode, encodeDeckCode } from '../utils/deckCode'
@@ -282,6 +282,7 @@ function DeckEditor({ selected, selectDeck }: { selected: DeckDefinition; select
       </div>
       <CardInspector card={(inspected && CARD_BY_ID[inspected]) || null} onClose={() => setInspected(undefined)} />
       <AchievementsPanel />
+      <MemorablePlays />
       <MatchHistory />
     </div>
   )
@@ -322,6 +323,32 @@ const relativeDay = (timestamp: number): string => {
   if (days <= 0) return 'Hoy'
   if (days === 1) return 'Ayer'
   return `Hace ${days} días`
+}
+
+/** Mejora 122: tus golpes más fuertes, con la carta que los dio. */
+function MemorablePlays() {
+  const records = useRecords((state) => state.records)
+  const plays = useMemo(() => memorablePlays(records), [records])
+  if (plays.length === 0) return null
+  return (
+    <section className={styles.history} data-testid="memorable-plays">
+      <header className={styles.historyHeader}><h3>Jugadas memorables</h3></header>
+      <ol className={styles.memorable}>
+        {plays.map((record) => {
+          const card = record.highlight?.cardId ? CARD_BY_ID[record.highlight.cardId] : undefined
+          return (
+            <li key={record.id}>
+              {card?.art.webp && <img src={withBase(card.art.webp)} alt="" loading="lazy" />}
+              <span>
+                <strong>{record.highlight!.amount} de daño</strong>
+                <small>{card?.name ?? 'Golpe'} · turno {record.highlight!.turn} · contra {record.opponentDeckName}{record.won ? ' · victoria' : ''}</small>
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
 }
 
 function MatchHistory() {

@@ -10,6 +10,7 @@ interface RecordOutcome {
   readonly won: boolean
   readonly seconds: number
   readonly mode: 'ai' | 'pvp'
+  readonly bestPlay?: { readonly cardId?: string; readonly amount: number; readonly turn: number; readonly by: PlayerId }
 }
 
 /**
@@ -42,6 +43,9 @@ export const buildMatchRecord = (
     damageDealt: playerState.stats.damageDealt,
     seed: match.seed,
     mode: outcome.mode,
+    ...(outcome.bestPlay && outcome.bestPlay.by === me
+      ? { highlight: { cardId: outcome.bestPlay.cardId, amount: outcome.bestPlay.amount, turn: outcome.bestPlay.turn } }
+      : {}),
   }
 }
 
@@ -96,6 +100,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
         won: match.winner === me,
         seconds: elapsedSeconds,
         mode: isPvp ? 'pvp' : 'ai',
+        bestPlay: useMatchStore.getState().bestPlay,
       }),
     )
     // Mejora 121: cada carta jugada desde la mano suma una partida (y una victoria si se ganó).

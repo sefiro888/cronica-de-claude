@@ -169,7 +169,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 119. 🔴 **Mazos temáticos desbloqueables.** Mazos preparados que se ganan jugando.
 120. 🔴 **Temporadas cosméticas.** Novedades visuales por temporada.
 121. 🟢 **Estadísticas por carta.** Hecho (10 dic.): al abrir una carta en la Galería se ve en cuántas de tus partidas la jugaste y cuántas de esas ganaste. Cuánto gana, mata y rinde cada carta.
-122. 🔴 **Galería de jugadas memorables.** Guardar tus mejores momentos.
+122. 🟢 **Galería de jugadas memorables.** Hecho (10 dic.): en Mazos, junto a los logros, «Jugadas memorables» enseña tus seis golpes más fuertes con la carta que los dio, el turno y el rival. Guardar tus mejores momentos.
 123. 🔴 **Títulos con historia.** Títulos para tu perfil, cada uno con su relato.
 
 ## Modos de juego

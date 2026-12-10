@@ -22,7 +22,16 @@ export interface MatchRecord {
    * registros guardados antes de que existiera el PvP: tratar como 'ai'.
    */
   readonly mode?: 'ai' | 'pvp'
+  /** Mejora 122: tu golpe más fuerte de la partida, si fue el mayor de los dos bandos. */
+  readonly highlight?: { readonly cardId?: string; readonly amount: number; readonly turn: number }
 }
+
+/** Mejora 122 · las jugadas más memorables: los golpes más fuertes de tus partidas, del mayor al menor. */
+export const memorablePlays = (records: readonly MatchRecord[], limit = 6): readonly MatchRecord[] =>
+  records.filter((record) => record.highlight && record.highlight.amount > 0)
+    .slice()
+    .sort((a, b) => b.highlight!.amount - a.highlight!.amount || b.finishedAt - a.finishedAt)
+    .slice(0, limit)
 
 /** Recuento agregado que se muestra junto al historial. */
 export interface RecordSummary {

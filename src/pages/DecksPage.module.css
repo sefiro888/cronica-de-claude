@@ -236,3 +236,11 @@
   .importInput { min-height: 44px; }
   .poolCard, .addMark { min-height: 40px; }
 }
+
+/* Mejora 122 · jugadas memorables. */
+.memorable { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.memorable li { display: flex; align-items: center; gap: 10px; }
+.memorable img { width: 40px; height: 40px; flex: none; border-radius: 6px; object-fit: cover; border: 1px solid rgba(228, 193, 113, .35); }
+.memorable span { display: grid; gap: 2px; min-width: 0; }
+.memorable strong { color: #f4ecdb; font-size: .95rem; }
+.memorable small { color: rgba(217, 209, 191, .7); font-size: .78rem; }

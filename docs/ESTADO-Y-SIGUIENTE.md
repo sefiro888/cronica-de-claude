@@ -2,6 +2,21 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 122: jugadas memorables (10 de diciembre de 2026, Claude) — VIGENTE
+
+- `MatchRecord` añade el campo opcional `highlight` (carta, daño y turno).
+- `buildMatchRecord` lo rellena desde `bestPlay` de la tienda, solo si la
+  mejor jugada de la partida fue tuya.
+- `memorablePlays(records, 6)` ordena por daño y, a igual daño, por la más
+  reciente.
+- `DecksPage` incluye el panel `MemorablePlays` tras los logros. Si no hay
+  ninguna jugada, no se muestra.
+- Las partidas guardadas antes no traen `highlight` y no aparecen.
+- Verificado en la vista previa con dos registros inyectados (después se
+  restauró el historial): orden 11 y 7, con su arte.
+- Pruebas: `memorablePlays.test.ts` (2); Vitest 1293; e2e
+  `records-and-decks`, `decks-inspect` y `mobile`, 36 verdes.
+
 ## Mejora 144: notas de versión en Inicio (10 de diciembre de 2026, Claude) — VIGENTE
 
 - `src/pages/home/releaseNotes.ts`: lista `RELEASE_NOTES`, la más
