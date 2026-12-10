@@ -24,6 +24,15 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
   - Prueba: `FactionRuinOrnament.test.ts`.
   - Sigue 🟡: integrar `ancient-ruin`, `colossus-fossil` y `volcanic-ruin`
     necesita que el propietario autorice subirlos.
+- **103 · los remates se mueven** (`useFrame` en `FactionRuinOrnament`).
+  - El estandarte ondea; la llama titila (escala con tres frecuencias);
+    los cristales giran y flotan; la gema del tótem gira; el ídolo flota;
+    las runas y el ídolo laten (`emissiveIntensity`).
+  - La fase depende de la casilla, para que no se muevan a la vez.
+  - Con movimiento reducido, `frameloop="demand"` los deja quietos.
+  - Comprobado en el navegador leyendo la escena: las transformaciones
+    cambian en 400 ms en Acrópolis y Caldera.
+  - Sigue 🟡: falta revisar Argon.
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.

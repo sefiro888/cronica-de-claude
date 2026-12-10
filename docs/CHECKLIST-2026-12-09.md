@@ -124,7 +124,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 100. 🟢 Comprobar escenarios sin obstáculos en la versión publicada — hecho: los 19 modelos responden en la web y una prueba lo vigila
 101. 🔴 Aprobar el suelo de Colosos
 102. 🟢 Posición del mazo físico en todos los escenarios — e2e en los 26 escenarios a 1366 × 768 y revisadas las capturas
-103. 🔴 Decoración animada y efectos por facción; traer lo útil de Argon
+103. 🟡 Decoración animada y efectos por facción; traer lo útil de Argon — hecho: los remates de facción se mueven (estandarte, llama, cristales, runas, gema, ídolo); falta revisar Argon
 104. 🔴 Revisar el audio jugando
 105. 🔴 Clima por escenario
 106. 🔴 Ciclo de luz durante la partida

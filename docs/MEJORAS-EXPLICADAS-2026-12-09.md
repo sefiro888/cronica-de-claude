@@ -147,7 +147,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 100. 🟢 **Escenarios sin obstáculos publicados.** Comprobado (10 dic.): los 19 modelos de obstáculos que puede pedir un escenario se descargan bien de la versión publicada. Una prueba nueva falla si alguien añade un tipo de obstáculo sin subir su modelo. Comprobar en la web publicada que ningún mapa ha perdido sus obstáculos.
 101. 🔴 **Aprobar el suelo de Colosos.** Tu visto bueno al suelo del escenario de los dinosaurios.
 102. 🟢 **Posición del mazo físico.** Comprobar que el mazo 3D junto al Nexo queda bien colocado en todos los escenarios. Hecho (10 dic.): una prueba abre la batalla en los 26 escenarios y comprueba que el mazo se ve junto al tablero, sin quedar bajo los paneles; las capturas confirman que no choca con el decorado.
-103. 🔴 **Decoración animada por facción.** Más vida en el decorado de cada mundo; traer lo útil del proyecto Argon.
+103. 🟡 **Decoración animada por facción.** Más vida en el decorado de cada mundo; traer lo útil del proyecto Argon. En parte (10 dic.): los remates de facción junto a las ruinas cobran vida: el estandarte ondea, la llama del brasero titila, los cristales giran y flotan, las runas y los ídolos laten y la gema del tótem gira. Cada casilla va a su ritmo. Con movimiento reducido se quedan quietos. Falta revisar qué se puede aprovechar de Argon.
 104. 🔴 **Revisar el audio jugando.** Escuchar el sonido en partidas reales y ajustar volúmenes.
 105. 🔴 **Clima por escenario.** Lluvia, nieve o viento según el mundo.
 106. 🔴 **Ciclo de luz.** Que la luz cambie de día a noche durante la partida.
