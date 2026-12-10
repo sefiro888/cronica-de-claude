@@ -135,7 +135,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 91. 🔴 **Carga progresiva.** Entrar antes en la batalla y cargar el escenario por partes.
 92. 🔴 **Compresión KTX2.** Un formato de textura que ocupa menos memoria de vídeo.
 93. 🔴 **Perfilado automático.** Medir el rendimiento en cada cambio de forma automática.
-94. 🔴 **Memoria tras varias partidas.** Comprobar que el juego no va acumulando memoria partida tras partida.
+94. 🟢 **Memoria tras varias partidas.** Medido (10 dic.): entré y salí de la batalla cuatro veces seguidas sin recargar. Al salir, el navegador libera cada tablero entero y la memoria se mantiene estable, así que no hay nada que arreglar. Comprobar que el juego no va acumulando memoria partida tras partida.
 95. 🔴 **Medir efectos por separado.** Medir el coste de hechizos, poderes y la destrucción del Nexo, uno por uno.
 96. 🔴 **Contrastar con una partida humana larga.** Medir el rendimiento jugando de verdad una partida entera.
 

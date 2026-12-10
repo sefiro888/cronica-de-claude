@@ -2,6 +2,22 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 94: memoria tras varias partidas, medida sin fugas (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **Método:** en la vista previa entré y salí de `/battle` varias veces
+  sin recargar (con `pushState`), y en paralelo:
+  - envolví `createTexture`/`deleteTexture` y `createBuffer`/`deleteBuffer`
+    de WebGL2: parecía que quedaban +39 texturas y +78 búferes por visita;
+  - registré los contextos WebGL creados: tras 3 visitas, los 3 tenían
+    `isContextLost() === true` y no quedaba ningún canvas en el DOM.
+- **Conclusión:** R3F fuerza la pérdida del contexto al desmontar y el
+  navegador libera esos recursos sin llamar a `delete*`, así que aquel
+  contador era un falso positivo. La memoria JS se mantiene en 98–113 MB
+  en cuatro visitas (ruido normal).
+- Las caras de carta ya usan `FaceTextureCache`, con cuenta de usos y
+  liberación diferida.
+- No hay cambios de código.
+
 ## Mejora 136: lo que ve el invitado en multijugador (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **Fugas encontradas en `guestMatchView`:**
