@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createMatch, mulliganOpeningHand, reorderTopCards, STARTER_DECKS, type GameAction, type MatchState } from '../game'
+import { deriveSeed } from '../game/random'
 import { useMatchStore } from '../store/match'
 import { useNetworkStore } from '../store/network'
 import { usePreferences, type ScenarioId } from '../store/preferences'
@@ -74,16 +75,34 @@ const presentationFor = (state: ReturnType<typeof useMatchStore.getState>) => ({
 
 /** La vista del invitado conserva los tamaños públicos, no los identificadores
  * ni modificadores de las cartas ocultas del anfitrión. La autoridad conserva
- * el estado real. La semilla y el mazo propio del invitado requieren aún una
- * revisión separada para impedir inferencias y permitir Escrutinio privado. */
+ * el estado real.
+ *
+ * Mejora 136: además se ocultan (1) la semilla real, que junto a la lista
+ * pública del mazo permitía reconstruir el orden de robo del anfitrión; se
+ * envía una derivada, estable durante la partida; (2) los estados del azar de
+ * combate y de Chispa, que adelantaban tiradas; y (3) el identificador y la
+ * carta de los robos del anfitrión: los ids son la posición en la lista del
+ * mazo (`player-card-17`) y delataban qué carta se robaba. */
+export const GUEST_SEED_SALT = 0x5eed
 export const guestMatchView = (match: MatchState): MatchState => {
   const host = match.players.player
   const hidden = (size: number, zone: string) => Array.from({ length: size }, (_, index) => ({
     instanceId: `hidden-host-${zone}-${index}`, cardId: 'hidden-card',
   }))
-  return { ...match, players: { ...match.players, player: {
-    ...host, hand: hidden(host.hand.length, 'hand'), deck: hidden(host.deck.length, 'deck'),
-  } } }
+  const secret = new Set([...host.hand, ...host.deck].map((card) => card.instanceId))
+  const animations = match.animations?.map((event) => event.type === 'draw' && (event.actorId === 'player' || (event.targetId && secret.has(event.targetId)))
+    ? { ...event, targetId: undefined, cardId: undefined }
+    : event)
+  return {
+    ...match,
+    seed: deriveSeed(match.seed, GUEST_SEED_SALT),
+    combatRandomState: undefined,
+    sparkRandomState: undefined,
+    ...(animations ? { animations } : {}),
+    players: { ...match.players, player: {
+      ...host, hand: hidden(host.hand.length, 'hand'), deck: hidden(host.deck.length, 'deck'),
+    } },
+  }
 }
 
 export const useNetworkSync = (

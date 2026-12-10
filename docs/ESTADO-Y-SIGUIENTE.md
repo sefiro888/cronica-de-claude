@@ -2,6 +2,30 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 136 (en parte): lo que ve el invitado en multijugador (10 de diciembre de 2026, Claude) — VIGENTE
+
+- **Fugas encontradas en `guestMatchView`:**
+  - se enviaba la semilla real. Con ella y la lista pública del mazo
+    (`deriveSeed(seed, 1)` más `shuffleSeeded`), el invitado podía
+    reconstruir todo el orden de robo del anfitrión;
+  - los estados del azar de combate y de Chispa adelantaban tiradas;
+  - los eventos `draw` del anfitrión llevaban el `instanceId` real, que es
+    la posición en la lista del mazo (`player-card-17`), y en algún caso
+    el `cardId`. Delataban la carta robada.
+- **Arreglo:**
+  - `seed` pasa a ser `deriveSeed(seed, GUEST_SEED_SALT)`, estable durante
+    la partida. Todos los usos fuera del motor (claves, marcas, registro,
+    sincronización) solo necesitan identificar la partida;
+  - `combatRandomState` y `sparkRandomState` se envían vacíos;
+  - los robos del anfitrión llegan sin `targetId` ni `cardId`.
+- **Pendiente (por eso queda 🟡):**
+  - revisar si `pendingDecisions` del anfitrión incluye opciones con
+    cartas de su mano o de su mazo;
+  - las e2e en vivo de multijugador se saltan sin el servicio, que está
+    aparcado.
+- Pruebas: `guestPrivacy.test.ts` (2); Vitest 1302; multijugador
+  unitario, 22 verdes.
+
 ## Mejora 138: recuperar guardados rotos (10 de diciembre de 2026, Claude) — VIGENTE
 
 - **Pruebas en la vista previa:**

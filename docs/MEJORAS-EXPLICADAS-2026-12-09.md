@@ -189,7 +189,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 ## Multijugador y guardados
 
 135. 🔴 **Prueba real con dos equipos.** Jugar en línea de verdad entre dos ordenadores.
-136. 🔴 **Privacidad de semilla y orden.** Que en línea nadie pueda adivinar el orden de las cartas del otro.
+136. 🟡 **Privacidad de semilla y orden.** Avance (10 dic.): en multijugador, el invitado ya no recibe la semilla real (con ella y la lista pública del mazo podía saber el orden de robo del anfitrión), ni el estado del azar, ni qué carta roba el anfitrión. Falta revisar si alguna elección pendiente del anfitrión enseña cartas de su mano o de su mazo. Que en línea nadie pueda adivinar el orden de las cartas del otro.
 137. 🔴 **Desconexiones.** Qué pasa si alguien se desconecta en mitad de una animación.
 138. 🟢 **Recuperar guardados.** Hecho (10 dic.): probé guardados estropeados. Si el texto no es JSON ya se recuperaba solo, pero un guardado con JSON válido y la partida a medias dejaba Inicio en blanco. Ahora esa partida se descarta y el juego arranca con normalidad. Recuperar partidas si el navegador borra datos o la caché falla.
 

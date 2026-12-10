@@ -166,7 +166,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 
 ## Multijugador y guardados
 135. 🔴 Prueba real con dos equipos
-136. 🔴 Privacidad de semilla y orden de cartas
+136. 🟡 Privacidad de semilla y orden de cartas — hecho: semilla derivada, azar oculto y robos del anfitrión anónimos; falta revisar las elecciones pendientes del anfitrión
 137. 🔴 Desconexiones durante una resolución
 138. 🟢 Recuperación de guardados — hecho: un guardado de partida con forma rota se descarta en vez de dejar Inicio en blanco
 
