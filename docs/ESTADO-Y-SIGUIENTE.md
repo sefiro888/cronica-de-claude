@@ -2,6 +2,34 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Prioridad 2: IA que planifica secuencias (10 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
+88, 86 y 76.
+
+- **27 · planificador para todas las facciones en difícil.**
+  - En `chooseNextAiAction` (`ai.ts`), `general` activa
+    `planTacticalAction` con `difficulty === 'hard'` para toda facción que no
+    sea una de las cuatro especialistas (Tercios, Marea, Duna y Goblins), que
+    siguen igual desde normal.
+  - En `aiTactics.ts`, `canPlanCard` acepta cualquier carta sin Chispa para
+    esas facciones.
+  - Mismo presupuesto: `BATTLE_TACTICAL_BUDGET`, 54 simulaciones y 28 ms.
+  - Medición emparejada con `ai-tactical-ab`, ahora configurable con
+    `TACTICAL_AB_FACTIONS`, `TACTICAL_AB_DIFFICULTY` y
+    `TACTICAL_AB_ISOLATION=0`. En difícil, 3 semillas, 8 facciones y 6
+    rivales, en los dos asientos:
+    - victorias de 86 a 104 en 270 partidas;
+    - fury 12→13, arcane 18→20, order 21→21, orcos 21→22, enanos 4→5,
+      centauros 2→10, minotauros 7→7, corsarios 1→6;
+    - acciones rechazadas de enanos, de 16 a 0;
+    - tiempo por decisión: p50 0,53 ms, p95 5 ms, máximo 20 ms.
+  - Sin cambios en cartas ni en normal o fácil: no es equilibrio, es
+    mejorar la IA.
+  - Prueba nueva: `ai-sequence-planning.test.ts`, tres partidas completas
+    en difícil sin jugadas ilegales.
+  - Vitest de `src/game`: 1129 verdes. 🟢
+
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 
 - Las 100 ideas nuevas que Claude propuso en el chat quedan en

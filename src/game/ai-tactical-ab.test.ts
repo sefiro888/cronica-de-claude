@@ -7,7 +7,8 @@ import { applyAction, createMatch } from './engine'
 import type { FactionId, MatchState, PlayerId } from './types'
 
 const seats = ['player', 'ai'] as const
-const treatments = ['tercios', 'marea', 'duna', 'goblins'] as const
+const treatments = (process.env.TACTICAL_AB_FACTIONS?.split(',') ?? ['tercios', 'marea', 'duna', 'goblins']) as FactionId[]
+const difficulty = (process.env.TACTICAL_AB_DIFFICULTY ?? 'normal') as 'normal' | 'hard'
 const opponents = ['samsara', 'fury', 'arcane', 'order', 'marea', 'goblins'] as const
 const deck = (faction: FactionId) => STARTER_DECKS.find((entry) => entry.faction === faction)!
 
@@ -31,8 +32,8 @@ function play(
     const upgraded = tactical && active === seat
     const start = upgraded ? performance.now() : 0
     const action = upgraded
-      ? chooseNextAiAction(state, skipped, 'normal', active, { maxSimulations: BATTLE_TACTICAL_BUDGET.maxSimulations })
-      : chooseBaselineAiAction(state, skipped, 'normal', active)
+      ? chooseNextAiAction(state, skipped, difficulty, active, { maxSimulations: BATTLE_TACTICAL_BUDGET.maxSimulations })
+      : chooseBaselineAiAction(state, skipped, difficulty, active)
     if (upgraded) timings.push(performance.now() - start)
     let result = applyAction(state, action)
     if (!result.ok) {
@@ -82,7 +83,7 @@ describe.skipIf(process.env.RUN_TACTICAL_AB !== '1')('comparación emparejada de
       }
     })
     const isolation = []
-    for (const rival of ['fury', 'arcane', 'order', 'goblins'] as const) {
+    for (const rival of (process.env.TACTICAL_AB_ISOLATION === '0' ? [] : ['fury', 'arcane', 'order', 'goblins'] as const)) {
       let controlWins = 0
       let trialWins = 0
       let limits = 0

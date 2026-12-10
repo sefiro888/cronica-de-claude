@@ -93,7 +93,10 @@ const canPlanCard = (cardId: string, faction: FactionId): boolean => {
   if (faction === 'duna') return offeringOf(card) !== undefined || card.effects.some((effect) => effect.kind === 'judgement')
   if (faction === 'marea') return card.effects.some((effect) => effect.kind === 'push-target' || effect.kind === 'push-all-enemies')
   if (faction === 'tercios') return card.type !== 'instant'
-  return faction === 'goblins' && card.effects.some((effect) => effect.kind === 'passive' && effect.id.includes('petardazo'))
+  if (faction === 'goblins') return card.effects.some((effect) => effect.kind === 'passive' && effect.id.includes('petardazo'))
+  // Mejora 27: el resto de facciones (solo en difícil) planifica con todas
+  // sus unidades y hechizos.
+  return true
 }
 
 const candidates = (state: MatchState, me: PlayerId, faction: FactionId, skipped: ReadonlySet<string>, fallback?: GameAction): GameAction[] => {

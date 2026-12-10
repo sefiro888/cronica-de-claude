@@ -992,14 +992,19 @@ export const chooseNextAiAction = (
   budget: TacticalBudget = BATTLE_TACTICAL_BUDGET,
 ): GameAction => {
   const faction = seatFaction(state, me);
-  const scoped = difficulty !== 'easy' && (faction === 'tercios' || faction === 'marea' || faction === 'duna' || faction === 'goblins');
+  const specialist = faction === 'tercios' || faction === 'marea' || faction === 'duna' || faction === 'goblins';
+  // Mejora 27: en difícil, todas las facciones planifican secuencias de
+  // hasta tres acciones (mover, lanzar, atacar) en vez de elegir cada una
+  // por separado. Las cuatro especialistas ya lo hacían desde normal.
+  const general = difficulty === 'hard' && !specialist && faction !== undefined;
+  const scoped = difficulty !== 'easy' && (specialist || general);
   const started = performance.now();
   const timeout = scoped ? budget.maxMs : undefined;
   const fallback = chooseBaselineAiAction(state, skipped, difficulty, me,
     timeout === undefined ? undefined : () => performance.now() - started >= timeout * .5);
   if (difficulty === 'easy' || state.winner || state.activePlayer !== me || state.pendingDecisions?.length) return fallback;
   if (faction === 'goblins' && state.pendingSpark) return chooseSparkAction(state, me, true) ?? fallback;
-  if (state.pendingSpark || (faction !== 'tercios' && faction !== 'marea' && faction !== 'duna' && faction !== 'goblins')) return fallback;
+  if (state.pendingSpark || !scoped || !faction) return fallback;
   if (fallback.type === 'play-resource' || fallback.type === 'commander-power') return fallback;
   // Mejora 29: si la base ha elegido el ataque que evita una respuesta
   // letal, el planificador (que solo mira el turno propio) no lo cambia.
