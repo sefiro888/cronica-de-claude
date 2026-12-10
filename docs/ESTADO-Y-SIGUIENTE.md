@@ -115,6 +115,21 @@ El propietario pidió seguir sin parar por prioridad. Plan: 27, 222, 235,
 - **142 · rama y PR por bloque:** cambia cómo se publica (Pages sale de
   `main`); se pregunta al propietario antes de aplicarlo.
 - **25:** sigue esperando la decisión del propietario sobre cartas de Enanos.
+- **92 · KTX2 (🟢, autorizado por el propietario el 10 dic.).**
+  - Dependencias de desarrollo: `ktx2-encoder`, `@gltf-transform/*` y
+    `sharp`. Solo para preparar archivos; no viajan con el juego.
+  - `tools/comprimir_ktx2_obstaculos.mjs`: convierte todo a ETC1S (normales
+    en modo normal_map, calidad 255). Solo toca los `*-scan.glb`
+    versionados; los 3 GLB sin versionar no se tocan.
+  - Juego: `src/battle/ktx2.ts` con un `KTX2Loader` compartido;
+    `detectSupport` usa un contexto WebGL de prueba, así que funciona
+    también en la precarga. El transcoder está copiado de three en
+    `public/assets/basis/`; si se actualiza three, hay que volver a
+    copiarlo.
+  - Verificado en la Fundición: las texturas llegan como BC7 (formato
+    36492) y la diferencia media con el original es 0,14 de 255.
+  - Pruebas: vitest de `src/battle`, y e2e de `scenario-preload` y
+    `battle-ui`, en verde.
 
 ## Ideas a futuro guardadas (10 de diciembre de 2026, Claude) — VIGENTE
 

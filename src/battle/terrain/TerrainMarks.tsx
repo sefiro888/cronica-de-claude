@@ -17,6 +17,7 @@ import {
 } from '../textures'
 import { TILE_SIZE } from '../grid/gridCoordinates'
 import { obstacleScanPath, scanKindFor } from './obstacleScans'
+import { withKtx2 } from '../ktx2'
 import { FactionRuinOrnament } from './FactionRuinOrnament'
 import { factionForScenario } from '../scenarioForFaction'
 import type { Position } from '../../game/types'
@@ -1088,7 +1089,7 @@ function ColossusFossilBarrier({ position }: { position: Position }) {
 /** Photo-scanned 3D pieces. Clone the hierarchy because the existing break
  * animation moves each mesh independently; materials and geometry stay shared. */
 function ScannedObstacle({ kind, position }: { kind: string; position: Position }) {
-  const { scene } = useGLTF(withBase(obstacleScanPath(kind)))
+  const { scene } = useGLTF(withBase(obstacleScanPath(kind)), false, false, withKtx2)
   const model = useMemo(() => {
     const copy = scene.clone(true)
     copy.traverse((child) => {

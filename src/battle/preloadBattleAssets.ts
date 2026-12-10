@@ -45,12 +45,12 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
     // Mejora 91: el modelo escaneado de los obstáculos también se anticipa;
     // sin él, las casillas con ruina esperaban a descargarlo al entrar.
     const scan = scanKindFor(stage, TERRAIN_STYLE[stage] ?? 'stone', stage === 'valle-colosos')
-    void import('@react-three/drei').then(({ useGLTF, useTexture }) => {
+    void Promise.all([import('@react-three/drei'), import('./ktx2')]).then(([{ useGLTF, useTexture }, { withKtx2 }]) => {
       if (environment) {
         useTexture.preload(withBase(environment.panorama))
         useTexture.preload(withBase(environment.floor))
       }
-      if (scan) useGLTF.preload(withBase(obstacleScanPath(scan)))
+      if (scan) useGLTF.preload(withBase(obstacleScanPath(scan)), false, false, withKtx2)
     }).catch(() => {
       // Suspense repetirá la carga si se abandona la pantalla demasiado pronto.
     })
