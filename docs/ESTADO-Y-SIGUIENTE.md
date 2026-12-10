@@ -45,6 +45,17 @@ El propietario pidió empezar en orden la prioridad 3: 99, 103, 191, 210,
     Nexo; se acortó la columna y se bajó su intensidad. Arcano se saltó
     porque su poder pide objetivo.
   - e2e `duelos-y-poderes` en verde. 🟢
+- **210 · cascotes que se acumulan.** Nuevo `src/battle/BackdropCrumble.tsx`,
+  junto a `ArenaReaction` en `Board3D`.
+  - Con una baja o daño al Nexo (`arenaReactionFor ≥ 0,75`), 5 cascotes
+    caen con rebote en el borde más cercano al suceso; si es el Nexo, a los
+    lados del altar, porque detrás el propio Nexo los tapaba.
+  - Se quedan toda la partida. Una sola `instancedMesh` de 60 piezas
+    (una llamada de dibujo); al llenarse, se reutilizan las más antiguas.
+  - Con movimiento reducido aparecen ya en el suelo.
+  - Revisado con capturas antes y después de atacar al Nexo en Caldera.
+  - Prueba: `BackdropCrumble.test.ts`. e2e `battle-ui` y
+    `duelos-y-poderes`, 19 verdes. 🟢
 - Pruebas:
   - Vitest de batalla 194;
   - e2e `obstacles`, `scenery-renewal` y `new-faction-routes`, 23 verdes.

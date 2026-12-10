@@ -284,7 +284,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 207. 🟢 **V57 · Fauna ambiental.** Criaturas lejanas que se espantan.
 208. 🟢 **V58 · Partículas por escenario.** Cada mundo tiene sus partículas en el aire.
 209. ⚪ **V59 · Reflejos húmedos o helados.** Aplazada por lo que cuestan en rendimiento.
-210. 🟡 **V60 · Decoración destructible.** Los obstáculos ya se rompen; el decorado de fondo no.
+210. 🟢 **V60 · Decoración destructible.** Los obstáculos ya se rompen; el decorado de fondo no. Hecho (10 dic.): cada baja o golpe al Nexo arranca cascotes del borde del tablero en ese lado (junto al altar si es el Nexo). Caen rebotando y se quedan el resto de la partida, así que el campo se ve cada vez más castigado.
 211. 🟢 **V61 · Bordes con relieve de facción.** El marco del tablero tiene el estilo de la facción.
 212. ⚪ **V62 · Desenfoque al apuntar.** Aplazada por lo que cuesta en rendimiento.
 

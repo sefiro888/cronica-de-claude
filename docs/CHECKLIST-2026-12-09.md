@@ -259,7 +259,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 207. 🟢 V57 · Fauna ambiental — ya existía (criaturas lejanas que se espantan)
 208. 🟢 V58 · Partículas por escenario en reposo — ya existía (BattleSkies)
 209. ⚪ V59 · Reflejos en suelos húmedos o helados — aplazada: reflejos reales cuestan rendimiento; decidir tras medir en equipos modestos
-210. 🟡 V60 · Decoración destructible — los obstáculos ya se derriban con cascotes; la decoración de fondo no
+210. 🟢 V60 · Decoración destructible — los obstáculos se derriban y, además, cada baja o golpe al Nexo arranca cascotes del borde que se quedan toda la partida
 211. 🟢 V61 · Bordes del tablero con relieve de facción — ya existía (FactionFrame)
 212. ⚪ V62 · Profundidad de campo al apuntar — aplazada: la profundidad de campo es posprocesado caro; decidir tras medir
 
