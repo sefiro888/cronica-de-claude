@@ -34,7 +34,6 @@ const shield = (piece: BoardPiece): number => piece.statuses.find((entry) => ent
 /** Mantiene un marcador por ejemplar; solo atribuye un efecto cuando su fuente se conoce. */
 export const recordContributions = (before: MatchState, action: GameAction, after: MatchState): MatchState => {
   const sources = actionSources(before, action)
-  if (!sources.length) return after
   const deltas = new Map<string, CardContribution>()
   const award = (source: Source, metric: 'damage' | 'kills' | 'lifeGained' | 'support', amount: number) => {
     if (amount <= 0) return
@@ -43,8 +42,20 @@ export const recordContributions = (before: MatchState, action: GameAction, afte
     }
     deltas.set(source.instanceId, { ...previous, [metric]: previous[metric] + amount })
   }
-  const sourceFor = (owner: PlayerId, eventCardId?: string): Source | undefined =>
+  /**
+   * Efectos automáticos sin acción que los nombre (veneno, estructuras que
+   * golpean al comenzar el turno, auras): se atribuyen a la pieza de esa carta
+   * que hay en el tablero, preferiendo la que está en la casilla de origen.
+   */
+  const boardFallback = (owner: PlayerId, eventCardId: string | undefined, from?: { x: number; y: number }): Source | undefined => {
+    if (!eventCardId) return undefined
+    const candidates = [...before.board, ...after.board].filter((piece) => piece.owner === owner && piece.cardId === eventCardId)
+    const piece = candidates.find((entry) => from && entry.position.x === from.x && entry.position.y === from.y) ?? candidates[0]
+    return piece && { instanceId: piece.instanceId, cardId: piece.cardId, owner }
+  }
+  const sourceFor = (owner: PlayerId, eventCardId?: string, from?: { x: number; y: number }): Source | undefined =>
     sources.find((entry) => entry.owner === owner && (!eventCardId || entry.cardId === eventCardId))
+    ?? boardFallback(owner, eventCardId, from)
   const beforePieces = new Map(before.board.map((piece) => [piece.instanceId, piece]))
 
   for (const event of after.animations.slice(before.animations.length)) {
@@ -53,7 +64,7 @@ export const recordContributions = (before: MatchState, action: GameAction, afte
     const victimOwner = victim?.owner ?? (event.targetId === 'player-nexus' ? 'player' : event.targetId === 'ai-nexus' ? 'ai' : undefined)
     if (!victimOwner) continue
     const owner: PlayerId = victimOwner === 'player' ? 'ai' : 'player'
-    const source = sourceFor(owner, event.cardId)
+    const source = sourceFor(owner, event.cardId, event.from)
     if (!source) continue
     const actual = event.type === 'damage' && event.pieceHealth
       ? Math.min(event.amount ?? 0, Math.max(0, event.pieceHealth.before)) : event.amount ?? 0

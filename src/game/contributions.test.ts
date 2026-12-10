@@ -48,4 +48,15 @@ describe('MVP por contribución de cada ejemplar', () => {
     expect(result.ok, result.error?.message).toBe(true)
     expect(result.state.contributions?.sabueso?.damage).toBeGreaterThan(0)
   })
+
+  it('atribuye a su pieza el daño automático al pasar turno (estructuras, veneno)', () => {
+    const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 5)
+    const tower = { ...piece('atalaya', 'enanos-atalaya-de-piedra', 'ai', 4), position: { x: 4, y: 1 } }
+    const before: MatchState = { ...base, board: [piece('blanco', 'sabueso-brasa', 'player', 3), tower] }
+    const after: MatchState = { ...before, animations: [...before.animations,
+      { id: 'z', type: 'damage', targetId: 'blanco', amount: 3, cardId: tower.cardId, from: tower.position, pieceHealth: { before: 3, after: 0 }, durationMs: 300 },
+    ] }
+    const updated = recordContributions(before, { type: 'end-turn', playerId: 'player' }, after)
+    expect(updated.contributions?.atalaya).toMatchObject({ damage: 3, kills: 1, owner: 'ai' })
+  })
 })

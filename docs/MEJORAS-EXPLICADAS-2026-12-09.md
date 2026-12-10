@@ -45,7 +45,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 19. 🟢 **Chispas por facción.** Las chispas de impacto tienen el color de la facción atacante.
 20. 🟢 **Previsión del daño al apuntar.** Al apuntar un ataque se ve cuánto daño harás y cuánto recibirás. Hoy es el «parte del choque», con el porqué de cada cosa.
 21. 🔴 **Ritmo de secuencias largas.** Cuando se encadenan muchos efectos a la vez (un barrido que mata a tres, y cada muerte dispara algo), las animaciones pueden acumularse. Falta repasar ese ritmo para que no se haga largo ni confuso.
-22. 🔴 **MVP de efectos sin origen.** Al final de la partida se elige la carta más valiosa (MVP). Los daños automáticos, como el veneno o los efectos de estructura, no siempre se atribuyen a quien los causó, así que el MVP puede ser injusto.
+22. 🟢 **MVP de efectos sin origen.** Hecho: si la acción no nombra la fuente, el daño se atribuye a la pieza de esa carta que hay en el tablero (prefiriendo la de la casilla de origen). Al final de la partida se elige la carta más valiosa (MVP). Los daños automáticos, como el veneno o los efectos de estructura, no siempre se atribuyen a quien los causó, así que el MVP puede ser injusto.
 
 ## Inteligencia artificial
 

@@ -2,6 +2,18 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Mejora 22: el MVP cuenta los efectos automáticos (10 de diciembre de 2026, Claude) — VIGENTE
+
+`recordContributions` (`src/game/contributions.ts`) ignoraba las acciones
+sin fuente, como `end-turn`. Por eso el daño de estructuras al comenzar el
+turno, el veneno y otros efectos automáticos no sumaban para el MVP. Ahora,
+si la acción no nombra la fuente, cada evento de daño se atribuye a la
+pieza de su `cardId` en el tablero, prefiriendo la que está en la casilla
+de origen (`from`).
+
+- Prueba nueva en `contributions.test.ts`.
+- Vitest completo: 1236.
+
 ## Audio: golpes grabados (10 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario autorizó descargar bibliotecas de audio («la respuesta es
