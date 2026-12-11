@@ -8,7 +8,6 @@ import { usePreferences, type AiDifficulty, type RivalPersonality, type Scenario
 import { useRecords } from '../store/records'
 import { factionRank, factionRankLine } from '../store/factionRank'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
-import { playSynthCue } from '../services/audio'
 import { withBase } from '../utils/assets'
 import { preloadBattleAssets } from '../battle/preloadBattleAssets'
 import { FACTION_LESSONS, LESSONS } from '../game/tutorialLessons'
@@ -123,7 +122,7 @@ export function PlayPage() {
     : `Se sortea entre las otras ${STARTER_DECKS.length - 1} facciones al empezar.`
 
   const start = () => {
-    if (!preferences.muted) playSynthCue('ui')
+    // La campanilla la pone la capa de menús (AppShell): aquí sonaba doble.
     navigate('/battle')
   }
 

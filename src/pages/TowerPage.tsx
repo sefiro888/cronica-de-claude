@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, STARTER_DECKS } from '../game'
 import { FactionSigil } from '../components'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
-import { playSynthCue } from '../services/audio'
 import { usePreferences } from '../store/preferences'
 import {
   BLESSINGS,
@@ -74,7 +73,7 @@ export function TowerPage() {
   }, [run])
   const enterFloor = () => {
     if (!run || !towerCanEnter(run)) return
-    if (!preferences.muted) playSynthCue('ui')
+    // La campanilla la pone la capa de menús (AppShell): aquí sonaba doble.
     navigate('/battle?tower=1')
   }
 

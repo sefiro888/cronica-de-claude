@@ -356,3 +356,15 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 
 253. 🟢 **Lienzo en blanco al atacar nada más cargar.** Si atacabas justo al cargar la batalla, la escena 3D se quedaba en blanco. Corregido y con prueba.
 254. 🟢 **URGENTE · Las cartas hacen lo que dicen y cuestan lo que marcan.** **Costes: comprobados.** Una prueba automática juega las 742 cartas jugables con exactamente su coste; todas se juegan gastando justo eso, y ninguna se puede jugar con una Esencia menos. Lo que muestra la mano es lo mismo que cobra el juego. **Textos: revisados de forma automática** (habilidades escritas frente a activadas, efectos declarados que nadie aplicaba, cifras del texto frente a las programadas) y corregidas 7 cartas: Esqueleto Guerrero (no resucitaba), Arquera del Nilo (no sumaba su daño con Juicio), Altar de Combustión (los voladores lo sobrevolaban), Coheteador (no volaba), Jinete de jabalí (sin Impulso) y Acorazado de latas (sin Guardia); además, 8 cartas tenían Guardia o Volador sin decirlo en su texto y ahora lo dicen. **Comportamiento: comprobado.** Unas 130 cartas se juegan y se mide el resultado exacto (daño, robo, curación, escudo, Ataque, congelar, aturdir, destruir…); ninguna de las 200 instantáneas se juega sin hacer nada; las 9 situacionales y los efectos al atacar tienen su escenario. Aparecieron dos fallos más, ya corregidos: el Leviatán de las Simas no empujaba al entrar y la Tejedora de Algas no ralentizaba.
+
+
+## Peticiones del 11 de diciembre, explicadas
+
+- **255 · Cristales que estallan**: al pagar una carta, cada cristal de Esencia gastado salta en pedazos. Lo hace en el tablero y en el panel de abajo a la izquierda, y cada facción a su manera: la Furia suelta brasas, el Arcano cristal roto, la Marea agua…
+- **256 · Marcador de daño**: el «4 → 0» ya no parece «4 → o». Además, el aviso late en rojo cuando la unidad se queda a cero.
+- **257 · Qué hace**: las etiquetas «+1 Ataque», «Entra en juego»… son pequeñas, van debajo del nombre y llevan un símbolo que corresponde a lo que cambia.
+- **258 · Avisos de efecto**: se leen bien encima del escenario.
+- **259 · Firma de facción**: en vez de un dibujo de cuadraditos sale el emblema de la facción.
+- **260 · Rematar**: al pulsarlo, el ataque se hace solo de verdad.
+- **261 · Menú**: música más bonita y sonidos al elegir opciones.
+- **262 · Partidas analizadas**: la IA apenas te ataca el Nexo.

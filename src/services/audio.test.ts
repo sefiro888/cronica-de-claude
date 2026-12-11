@@ -15,7 +15,7 @@ import {
 
 const CUES: readonly SoundCue[] = [
   'draw', 'resource', 'summon', 'spell', 'move', 'attack', 'impact',
-  'destroy', 'freeze', 'shield', 'reveal', 'spotlight', 'land', 'trait', 'turn', 'victory', 'defeat', 'ui',
+  'destroy', 'freeze', 'shield', 'reveal', 'spotlight', 'land', 'trait', 'turn', 'victory', 'defeat', 'ui', 'ui-select', 'ui-hover',
   'attack-slash', 'attack-claw', 'attack-crush', 'attack-spectral', 'attack-arrow', 'attack-shot', 'attack-bolt', 'attack-breath',
 ]
 
@@ -108,6 +108,33 @@ describe('motor', () => {
 })
 
 describe('ambiente del escenario', () => {
+  it('el menú suena con acordes de fondo y un tema que no calla medio minuto', () => {
+    const menu = AMBIENCE.menu
+    expect(menu.pad?.chords.length).toBeGreaterThanOrEqual(4)
+    expect(menu.motif.rest[1]).toBeLessThanOrEqual(12)
+    // Solo el menú lleva acordes: en la batalla se descartaron por sonar a órgano.
+    for (const [theme, profile] of Object.entries(AMBIENCE)) if (theme !== 'menu') expect(profile.pad, theme).toBeUndefined()
+  })
+
+  it('los acordes del menú se encadenan y paran al salir', () => {
+    vi.useFakeTimers()
+    const spy = installFakeAudio()
+    startAmbientMusic('menu')
+    const first = spy.oscillators
+    vi.advanceTimersByTime((AMBIENCE.menu.pad!.seconds + 0.5) * 1000)
+    expect(spy.oscillators).toBeGreaterThan(first)
+    stopAmbientMusic()
+    vi.advanceTimersByTime(1000)
+    const stopped = spy.oscillators
+    vi.advanceTimersByTime(60_000)
+    expect(spy.oscillators).toBe(stopped)
+  })
+
+  it('elegir una opción del menú suena más rico que el clic de siempre', () => {
+    expect(voicesForCue('ui-select').length).toBeGreaterThan(voicesForCue('ui').length)
+    expect(cueDuration('ui-hover')).toBeLessThan(0.1)
+  })
+
   it('monta las tres capas y suelta sucesos sueltos con el tiempo', () => {
     vi.useFakeTimers()
     const spy = installFakeAudio()

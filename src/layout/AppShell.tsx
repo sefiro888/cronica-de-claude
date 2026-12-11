@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { PLAYABLE_FACTIONS } from '../game'
 import { usePreferences } from '../store/preferences'
@@ -65,6 +65,25 @@ export function AppShell() {
     activo?.scrollIntoView({ inline: 'center', block: 'nearest' })
   }, [location.pathname])
 
+  /**
+   * Sonidos de los menús (11 dic., a petición del propietario): elegir una
+   * opción (Jugar, Torre, una facción, una sección…) suena a campanilla, y
+   * pasar el ratón por un botón, a un roce muy suave. Se escucha en toda la
+   * capa de menús en vez de en cada botón, así ninguno se queda mudo.
+   */
+  const hovered = useRef<Element | null>(null)
+  const menuClick = (event: MouseEvent) => {
+    const option = (event.target as Element).closest('a, button, [role="button"]')
+    if (option && !option.closest('[data-silent-click]')) playSynthCue('ui-select')
+  }
+  const menuHover = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    const option = (event.target as Element).closest('a, button, [role="button"]')
+    if (option === hovered.current) return
+    hovered.current = option
+    if (option) playSynthCue('ui-hover')
+  }
+
   const toggleSound = () => {
     if (muted) playSynthCue('ui')
     setMuted(!muted)
@@ -80,7 +99,8 @@ export function AppShell() {
       {isBattle ? (
         <Outlet />
       ) : (
-        <div className={styles.shell} data-immersive={location.pathname === '/' || location.pathname === '/tower'}>
+        <div className={styles.shell} data-immersive={location.pathname === '/' || location.pathname === '/tower'}
+          onClickCapture={menuClick} onPointerOver={menuHover}>
           <img className={styles.worldBackdrop} src={withBase('/assets/interface/nexo-convergencia-v1-small.webp')} alt="" aria-hidden="true" />
           <header className={styles.header}>
             <NavLink to="/" className={styles.brand} aria-label="Crónicas del Nexo, inicio">

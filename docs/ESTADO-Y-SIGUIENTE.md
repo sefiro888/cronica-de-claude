@@ -2,7 +2,39 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Mejoras seguidas sin el propietario (10 de diciembre de 2026, noche, Claude) — VIGENTE
+## Peticiones con capturas del propietario (11 de diciembre de 2026, Claude) — VIGENTE
+
+Hecho y probado (checklist 255–262):
+
+- **Cristales de Esencia que estallan** al gastarse, con ocho estilos según la facción. Se ven en el tablero y en el panel «Reserva de Esencia». Prueba `e2e/esencia-estallido.spec.ts`.
+- **Botón «Rematar»**: no atacaba. La escena del golpe de gracia reiniciaba su temporizador con cada redibujado. Ahora sale la escena y el ataque se hace solo. El botón es más vistoso. Prueba `e2e/rematar.spec.ts`.
+- **Panel «Qué hace»**:
+  - la firma de facción va en un medallón con el emblema de la facción;
+  - los cambios de las unidades van en píldoras pequeñas con su símbolo.
+- **Marcador de daño y sello de baja** con cifras rectas y más presencia.
+- **Avisos de efecto** opacos; el contraataque lleva su propio término.
+- **Menú**:
+  - tema nuevo, con melodía sobre cuatro acordes de fondo; solo el menú usa acordes;
+  - campanilla al elegir una opción y roce al pasar el ratón.
+  - Las páginas Jugar y Torre ya no suenan doble.
+- **Estadísticas**: el daño causado ya no suma el daño sobrante. Una partida de Colosos marcaba 1192.
+- **Análisis de cuatro partidas** en [ANALISIS-PARTIDAS-2026-12-11.md](ANALISIS-PARTIDAS-2026-12-11.md). Lo principal: la IA casi no ataca el Nexo rival. Queda pendiente de que decida el propietario.
+
+Decisiones del propietario:
+
+- **La Liga contra la IA deja de estar aparcada** (checklist 263). Decidido:
+  - 26 facciones, todos contra todos y a una vuelta;
+  - los 8 primeros juegan la copa, con cruces por sorteo, eliminación directa y cada cruce al mejor de 3;
+  - si el jugador no se clasifica, ve la copa simulada.
+- Se detalla en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md).
+
+Pendiente:
+
+- 264: mejorar la rejilla de las 26 facciones, con ilustración propia.
+- La Liga.
+- Decidir si se hace más agresiva la IA.
+
+## Mejoras seguidas sin el propietario (10 de diciembre de 2026, noche, Claude) — HISTÓRICA (11 dic.: ya publicada)
 
 El propietario se fue y pidió: «haz mejoras sin parar una tras otra y ya
 las subimos todas de golpe». Por eso estos bloques van en **commits locales

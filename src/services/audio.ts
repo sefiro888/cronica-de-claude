@@ -25,6 +25,10 @@ export type SoundCue =
   | 'victory'
   | 'defeat'
   | 'ui'
+  // Menús (11 dic.): elegir una opción suena a campanilla y pasar el ratón
+  // por encima, a un roce muy suave.
+  | 'ui-select'
+  | 'ui-hover'
   // Un sonido por tipo de ataque (ver battle/attackStyle.ts): antes todos
   // los golpes sonaban con el mismo silbido.
   | 'attack-slash'
@@ -292,6 +296,17 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'sawtooth', freq: step(root, -24), at: 0.62, duration: 0.85, gain: 0.12, attack: 0.08 },
       ]
     }
+    case 'ui-select':
+      // Dos notas de campanilla en quinta (La y Mi, del tono del menú) con un
+      // brillo encima: confirma sin sonar a pitido de máquina.
+      return [
+        { wave: 'triangle', freq: 880, at: 0, duration: 0.32, gain: 0.2, attack: 0.004 },
+        { wave: 'sine', freq: 1318.5, at: 0.07, duration: 0.42, gain: 0.17, attack: 0.004 },
+        { wave: 'sine', freq: 2637, at: 0.07, duration: 0.22, gain: 0.05, attack: 0.002 },
+        { wave: 'noise', freq: 5200, toFreq: 2600, at: 0, duration: 0.05, gain: 0.07, q: 0.8 },
+      ]
+    case 'ui-hover':
+      return [{ wave: 'sine', freq: 1760, toFreq: 1975, at: 0, duration: 0.05, gain: 0.045, attack: 0.003 }]
     case 'ui':
     default:
       return [{ wave: 'sine', freq: 640, toFreq: 820, at: 0, duration: 0.07, gain: 0.22 }]
@@ -600,6 +615,23 @@ interface AmbienceProfile {
     harmony: number
   }
   /**
+   * Acordes lentos de fondo. Solo para el menú: en la batalla se descartaron
+   * porque sonaban a órgano de juguete bajo una partida de media hora. En la
+   * portada, en cambio, el tema de quintas sueltas callaba hasta medio minuto
+   * y la pantalla parecía muda. Cada acorde entra y sale con fundidos largos
+   * y se solapa con el siguiente, así que no se oyen cortes.
+   */
+  pad?: {
+    /** Nota de referencia en Hz; los acordes van en semitonos sobre ella. */
+    root: number
+    chords: readonly (readonly number[])[]
+    /** Lo que dura cada acorde antes de dar paso al siguiente. */
+    seconds: number
+    gain: number
+    /** Pasa-bajos del acorde: por debajo de ~1 kHz suena a cuerda lejana. */
+    cutoff: number
+  }
+  /**
    * El eco del sitio. Una cueva cerrada devuelve el sonido, un desierto
    * abierto no devuelve nada y un bosque lo absorbe entre las hojas: es la
    * pista más fuerte de dónde está uno, y hasta ahora las seis escenas
@@ -875,13 +907,17 @@ export const AMBIENCE: Record<MusicTheme, AmbienceProfile> = {
   },
   // Portada y menús: lo más discreto posible, solo tono y alguna campanilla.
   menu: {
-    air: { color: 'pink', cutoff: 500, sweep: 200, breath: 0.04, gain: 0.09 },
-    drone: { root: 110, intervals: [0, 7, 16], wave: 'sine', gain: 0.055, detune: 5 },
-    detail: { kind: 'chime', everyMin: 11, everyMax: 24, gain: 0.12 },
-    // Portada: quintas y octavas sueltas, sin tercera, para no comprometer el
-    // carácter antes de que el jugador elija sitio.
-    motif: { root: 220, scale: [0, 7, 12, 16], wave: 'sine', tone: 1400, note: 2.2, step: 1.1, phrase: [2, 3], rest: [14, 26], gain: 0.04, harmony: 0 },
-    echo: { time: 0.5, feedback: 0.2, mix: 0.16 },
+    air: { color: 'pink', cutoff: 520, sweep: 220, breath: 0.04, gain: 0.07 },
+    drone: { root: 55, intervals: [0, 7, 12], wave: 'sine', gain: 0.05, detune: 5 },
+    detail: { kind: 'chime', everyMin: 7, everyMax: 16, gain: 0.1 },
+    // Portada (revisada el 11 dic. a petición del propietario): antes eran
+    // quintas sueltas con hasta 26 s de silencio y el menú parecía mudo.
+    // Ahora un paseo por la pentatónica menor de La, que encaja sobre los
+    // cuatro acordes del fondo, con frases más largas y seguidas.
+    motif: { root: 440, scale: [0, 3, 5, 7, 10, 12, 15], wave: 'triangle', tone: 1900, note: 1.5, step: 0.62, phrase: [3, 6], rest: [4, 9], gain: 0.034, harmony: 0 },
+    // La menor, Fa, Do y Sol: la progresión épica clásica, sin estridencias.
+    pad: { root: 220, chords: [[0, 3, 7, 12], [-4, 0, 3, 8], [-9, -5, -2, 3], [-2, 2, 5, 10]], seconds: 8, gain: 0.016, cutoff: 950 },
+    echo: { time: 0.5, feedback: 0.26, mix: 0.22 },
   },
 }
 
@@ -926,6 +962,8 @@ interface AmbienceHandle {
   extraTimer: number
   /** Temporizador propio de la capa melódica, aparte del de los sucesos. */
   phraseTimer: number
+  /** Reloj de los acordes de fondo (solo el menú los tiene). */
+  padTimer?: number
   /**
    * Grado de la escala en el que se quedó la frase anterior. Guardarlo es lo
    * que hace que la melodía sea un PASEO y no una sucesión de notas sueltas:
@@ -1305,6 +1343,44 @@ const schedulePhrase = (active: Engine, handle: AmbienceHandle, profile: Ambienc
   }, rest * 1000)
 }
 
+/** Un acorde del fondo: dos osciladores por nota, ligeramente desafinados. */
+const playPadChord = (active: Engine, handle: AmbienceHandle, pad: NonNullable<AmbienceProfile['pad']>, index: number): void => {
+  const { context } = active
+  const at = context.currentTime + 0.05
+  const fade = Math.min(3, pad.seconds * 0.4)
+  const end = at + pad.seconds + fade
+  const filter = context.createBiquadFilter()
+  filter.type = 'lowpass'
+  filter.frequency.value = pad.cutoff
+  filter.Q.value = 0.3
+  const env = context.createGain()
+  env.gain.setValueAtTime(0.0001, at)
+  env.gain.exponentialRampToValueAtTime(pad.gain, at + fade)
+  env.gain.setValueAtTime(pad.gain, at + pad.seconds)
+  env.gain.exponentialRampToValueAtTime(0.0001, end)
+  filter.connect(env)
+  env.connect(handle.bus)
+  env.connect(active.reverb)
+  for (const semitones of pad.chords[index % pad.chords.length]!) {
+    for (const [wave, cents] of [['triangle', -7], ['sine', 7]] as const) {
+      const osc = context.createOscillator()
+      osc.type = wave
+      osc.frequency.value = step(pad.root, semitones)
+      osc.detune.value = cents
+      osc.connect(filter)
+      osc.start(at)
+      osc.stop(end + 0.05)
+      track(handle, osc)
+    }
+  }
+}
+
+const schedulePad = (active: Engine, handle: AmbienceHandle, pad: NonNullable<AmbienceProfile['pad']>, index = 0): void => {
+  if (ambience !== handle) return
+  playPadChord(active, handle, pad, index)
+  handle.padTimer = window.setTimeout(() => schedulePad(active, handle, pad, index + 1), pad.seconds * 1000)
+}
+
 const scheduleDetail = (active: Engine, handle: AmbienceHandle, detail: AmbienceDetail, slot: 'timer' | 'extraTimer' = 'timer'): void => {
   const { everyMin, everyMax } = detail
   const wait = (everyMin + Math.random() * (everyMax - everyMin)) * 1000
@@ -1410,6 +1486,7 @@ export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId, scenar
   // Capa 3: los sucesos sueltos, y los propios del escenario (mejora 244).
   scheduleDetail(active, handle, profile.detail)
   if (profile.extra) scheduleDetail(active, handle, profile.extra, 'extraTimer')
+  if (profile.pad) schedulePad(active, handle, profile.pad)
 
   // Capa 4: la musica. Entra con el primer silencio ya cumplido, no de golpe
   // al abrir la partida: lo primero que se oye es el sitio, y el tema llega
@@ -1425,6 +1502,7 @@ export const stopAmbientMusic = (): void => {
   window.clearTimeout(handle.timer)
   window.clearTimeout(handle.extraTimer)
   window.clearTimeout(handle.phraseTimer)
+  window.clearTimeout(handle.padTimer)
   const stopAll = () => {
     for (const source of handle.sources) {
       try {
