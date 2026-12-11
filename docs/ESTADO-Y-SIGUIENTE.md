@@ -28,11 +28,29 @@ Decisiones del propietario:
   - si el jugador no se clasifica, ve la copa simulada.
 - Se detalla en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md).
 
+Después, la misma noche:
+
+- **264, hecho**: las fichas de facción de Ilustraciones llevan el retrato de su comandante, el emblema y el recuento de ilustraciones.
+- **265, propuesta**: cartas por descubrir en sobres de facción. Está en [CARTAS-POR-DESCUBRIR.md](CARTAS-POR-DESCUBRIR.md) y espera las respuestas del propietario. Él prepara 520 ilustraciones nuevas, 20 por facción.
+- **263, Liga, en curso**. Hecho:
+  - la lógica (`src/league/league.ts`): calendario por el método del círculo, clasificación con desempates y copa sorteada al mejor de 3;
+  - la simulación IA contra IA (`simulate.ts`, unos 40 ms por partido);
+  - la temporada guardada (`src/store/league.ts`);
+  - la pantalla (`src/pages/LeaguePage.tsx`).
+
+  Una temporada simulada entera llega a campeón en 6,5 s (`RUN_LEAGUE_FULL=1`).
+
+  Falta:
+  - enlazarla al menú (`/liga`) y a la batalla (`?liga=1`, con `src/league/battle.ts` ya probado);
+  - la prueba de navegador.
+
+  No se ha enlazado aún para no tocar la batalla durante la batería completa de pruebas.
+
 Pendiente:
 
-- 264: mejorar la rejilla de las 26 facciones, con ilustración propia.
-- La Liga.
+- Terminar de enlazar la Liga.
 - Decidir si se hace más agresiva la IA.
+- Las respuestas sobre las cartas por descubrir.
 
 ## Mejoras seguidas sin el propietario (10 de diciembre de 2026, noche, Claude) — HISTÓRICA (11 dic.: ya publicada)
 
