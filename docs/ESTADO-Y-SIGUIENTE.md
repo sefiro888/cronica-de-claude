@@ -89,6 +89,32 @@ Pruebas:
   - vitest de `src/battle`;
   - e2e de hongos (cruces y humo), scenery-renewal, scenario-preload y battle-ui, en verde.
 
+**Diez mejoras de golpe** (11 dic.; el propietario pidió «sigue con el orden de prioridades y haz unas 10 de golpe, las que veas más importantes»):
+
+1. Una temporada guardada que ya no encaja (facciones cambiadas o guardado dañado) se descarta al cargar y el historial se conserva (`isUsableSeason`, `merge` del store).
+2. Tu calendario: los 25 partidos con resultado y diferencia de Nexo, con la jornada en curso marcada.
+3. La ficha del rival junto a «Jugar el partido»: puesto, puntos, racha y cómo acabó vuestro partido de liga.
+4. Al empezar se elige comandante: los dos de cada facción, con `setCommander`, igual que en Jugar.
+5. Resumen de tu temporada al acabar la liga: puesto, victorias, mejor racha, mejor victoria y hasta dónde llegaste en la copa (`seasonSummary`).
+6. El diálogo de final de un partido de Liga dice cómo quedas: «Liga: vas N.º con P puntos» o el marcador del cruce de copa (`leagueStandingNote`).
+7. Abandonar la temporada pide confirmación dentro de la página, no con la ventana del navegador.
+8. Accesibilidad de la Liga:
+   - la tabla tiene título oculto, cabeceras y abreviaturas;
+   - las rachas se leen en palabras;
+   - los avisos se anuncian (`role="status"`);
+   - el foco se ve.
+9. «Cómo funciona la Liga», dentro de la propia pantalla: puntos, desempates, casa y fuera, copa y guardado. No hay página de ayuda general de modos.
+10. **Fallo encontrado y arreglado:** la e2e del remate de `duelos-y-poderes` fallaba siempre.
+    - Causa: con las cifras más grandes del marcador del 11 dic., la placa «Golpe veloz» quedaba cortada 2 px a 1366 × 768.
+    - Arreglo: `.fighter .traits` tiene `min-height: 50px`.
+    - La prueba admite el equipo cargado: 120 s en total y 15 s por paso.
+    - Pasa 3 de 3, y el archivo entero 17 de 17.
+
+Pruebas:
+- e2e de la Liga, ampliadas: calendario, ficha, nota de Liga, confirmación de abandono, reglas y resumen;
+- vitest: 1646 pasan;
+- build: correcta.
+
 Pendiente:
 
 - Decidir si se hace más agresiva la IA.
