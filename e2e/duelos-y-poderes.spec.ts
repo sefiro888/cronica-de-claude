@@ -119,6 +119,9 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
   })
 }
 test('el remate deja visibles los resultados y las habilidades a 1366 × 768', async ({ page }) => {
+  // Dos duelos seguidos con sus escenas: con el equipo cargado (batería
+  // completa) no caben en los 60 s por defecto ni en 5 s por comprobación.
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 1366, height: 768 })
   const base = createMatch(deck('jade'), deck('tercios'), 921)
   const fiber = fiberModuleUrl(page)
@@ -145,11 +148,11 @@ test('el remate deja visibles los resultados y las habilidades a 1366 × 768', a
   expect(result.ok, result.message).toBe(true)
   const duel = page.getByTestId('combat-duel')
   await expect(duel).toHaveAttribute('data-finisher', 'true', { timeout: 20000 })
-  await expect(duel.getByRole('status', { name: 'Combo por 2' })).toBeVisible()
+  await expect(duel.getByRole('status', { name: 'Combo por 2' })).toBeVisible({ timeout: 15000 })
   const ability = duel.getByTestId('battle-plate').filter({ hasText: 'Golpe veloz' })
-  await expect(ability).toBeVisible()
+  await expect(ability).toBeVisible({ timeout: 15000 })
   await expect(duel.locator('[data-role="defender"]')).toContainText('Destruida', { timeout: 20000 })
-  await expect(duel.locator('[data-role="attacker"]')).toContainText('¡Contraataque!')
+  await expect(duel.locator('[data-role="attacker"]')).toContainText('¡Contraataque!', { timeout: 15000 })
   // La placa entra con una animación: se mide hasta que se asienta, sin aflojar la condición.
   await expect.poll(() => ability.evaluate((plate) => {
     const arena = plate.closest('[data-testid="combat-duel"]')!.getBoundingClientRect()
@@ -157,7 +160,7 @@ test('el remate deja visibles los resultados y las habilidades a 1366 × 768', a
     const list = plate.closest('ul')!.getBoundingClientRect()
     return bounds.top >= arena.top && bounds.bottom <= arena.bottom && bounds.bottom <= list.bottom
       && !getComputedStyle(plate, '::before').backgroundImage.includes('repeating-')
-  }), { timeout: 5000 }).toBe(true)
+  }), { timeout: 10000 }).toBe(true)
   await page.screenshot({ path: 'tools/captures/duelos-y-poderes/remate-legible-1366.png' })
 })
 

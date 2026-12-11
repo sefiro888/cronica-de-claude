@@ -799,7 +799,10 @@
     max-height: calc(100% - var(--pedestal-top));
   }
   .fighter[data-rarity] .cardWrap > article { --card-width: min(13vw, 12rem, max(6rem, calc((100cqh - 252px - var(--outcome-room, 0px)) * .6667))); }
-  .fighter .traits { min-height: 0; overflow: auto; padding: 3px; scrollbar-width: thin; pointer-events: auto; }
+  /* Al menos una placa entera (42 px más el relleno): con las cifras más
+     grandes del marcador (11 dic.) la fila bajaba a 43 px y la placa de
+     habilidad quedaba cortada 2 px a 1366 × 768. */
+  .fighter .traits { min-height: 50px; overflow: auto; padding: 3px; scrollbar-width: thin; pointer-events: auto; }
 }
 .contactSeal { position: absolute; z-index: 4; top: 42%; inset-inline-start: -16px; display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--foe); background: #111925e8; box-shadow: 0 0 12px var(--foe); animation: outcomeRise 180ms ease-out both; }
 .fighter[data-role='attacker'] .contactSeal { inset-inline-start: auto; inset-inline-end: -16px; }

@@ -176,3 +176,8 @@
 .danger { border: 1px solid #ff8a76; color: #fff; background: #8a2a22; }
 .cancel { border: 1px solid rgba(255, 255, 255, .2); color: #ddd6c6; background: transparent; }
 :is(.pick, .primary, .pager button, .leaders button, .danger, .cancel, .abandon):focus-visible { outline: 2px solid #ffe7a8; outline-offset: 3px; }
+
+.rules { padding: 14px 20px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #0d1018; color: #b9b2a3; font-size: 13px; line-height: 1.6; }
+.rules summary { color: var(--gold); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; cursor: pointer; }
+.rules ul { display: grid; gap: 6px; margin: 12px 0 0; padding-left: 18px; }
+.rules strong { color: #fff3d0; }

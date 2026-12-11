@@ -183,6 +183,23 @@ function RivalScouting({ season, rival }: { season: LeagueSeason; rival: string 
   )
 }
 
+/** Mejora 9: las reglas de la Liga, a mano en la propia pantalla. */
+function LeagueRules({ open = false }: { open?: boolean }) {
+  return (
+    <details className={styles.rules} open={open} data-testid="reglas-liga">
+      <summary>Cómo funciona la Liga</summary>
+      <ul>
+        <li><strong>Liga:</strong> las 26 facciones juegan todas contra todas una vez, 25 jornadas. Tú juegas tu partido; los demás los juega la IA contra sí misma.</li>
+        <li><strong>Puntos:</strong> victoria 3, derrota 0. No hay empates: si una partida se alarga sin final, gana quien conserva más Vida de Nexo.</li>
+        <li><strong>Desempates:</strong> puntos; si empatan dos, quién ganó su partido; después la diferencia de Nexo (Vida quitada menos Vida perdida) y, por último, quién gana más rápido.</li>
+        <li><strong>En casa o fuera:</strong> el local pone el escenario de su facción.</li>
+        <li><strong>Copa del Nexo:</strong> los 8 primeros, cruces por sorteo, eliminación directa y cada cruce al mejor de 3. Si no entras, la ves jugar hasta el campeón.</li>
+        <li><strong>Guardado:</strong> la temporada se guarda en este navegador; puedes dejarla y seguir otro día.</li>
+      </ul>
+    </details>
+  )
+}
+
 const CUP_REACH_LABEL = { quarter: 'cuartos de final', semi: 'semifinales', final: 'la final', champion: 'campeón' } as const
 
 /** Mejora 5: el resumen de tu temporada, en cuanto termina la liga. */
@@ -256,6 +273,7 @@ export function LeaguePage() {
           )}
           <button type="button" className={styles.primary} data-testid="empezar-liga" onClick={() => start(choice)}>Empezar la temporada</button>
         </section>
+        <LeagueRules open />
         {history.length > 0 && (
           <section className={styles.panel} aria-labelledby="historial">
             <h2 id="historial">Temporadas anteriores</h2>
@@ -334,6 +352,7 @@ export function LeaguePage() {
           <MyCalendar season={season} />
         </div>
       </div>
+      <LeagueRules />
       {/* Mejora 7: confirmación dentro de la página, no la ventana del navegador. */}
       {confirmAbandon ? (
         <div className={styles.confirm} role="alertdialog" aria-labelledby="abandonar-titulo" data-testid="confirmar-abandono">

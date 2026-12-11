@@ -18,6 +18,7 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   // El store de partidas ya se carga con la Liga: se escucha desde el principio.
   const module = matchStoreUrl(page)
   await page.goto('/liga')
+  await expect(page.getByTestId('reglas-liga')).toContainText('Desempates')
   await page.getByTestId('empezar-liga').click()
   const play = page.getByTestId('jugar-liga')
   await expect(play).toBeEnabled({ timeout: 20000 })
