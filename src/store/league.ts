@@ -38,6 +38,25 @@ interface LeagueStore {
   recordPlayerResult: (result: LeagueResult) => void
 }
 
+/**
+ * ¿Sirve todavía una temporada guardada? Si cambian las facciones (una nueva,
+ * un mazo renombrado) o el guardado está dañado, la pantalla se rompería al
+ * buscar equipos que ya no existen: se descarta y se conserva el historial.
+ */
+export const isUsableSeason = (season: unknown): season is LeagueSeason => {
+  if (!season || typeof season !== 'object') return false
+  const candidate = season as Partial<LeagueSeason>
+  const decks = new Set(STARTER_DECKS.map((deck) => deck.id))
+  if (!Array.isArray(candidate.teams) || !Array.isArray(candidate.fixtures) || !Array.isArray(candidate.cup) || !Array.isArray(candidate.positionsByRound)) return false
+  if (candidate.teams.length !== decks.size || candidate.teams.some((team) => !decks.has(team))) return false
+  if (typeof candidate.playerTeam !== 'string' || !decks.has(candidate.playerTeam)) return false
+  if (!['league', 'cup', 'finished'].includes(candidate.phase as string) || typeof candidate.round !== 'number') return false
+  const expected = (decks.size * (decks.size - 1)) / 2
+  return candidate.fixtures.length === expected
+    && candidate.fixtures.every((fixture) => decks.has(fixture.home) && decks.has(fixture.away))
+    && candidate.cup.every((tie) => decks.has(tie.a) && decks.has(tie.b))
+}
+
 /** Lo siguiente que hay que simular, o undefined si toca al jugador o se acabó. */
 export const nextSimulation = (season: LeagueSeason): { kind: 'league'; home: string; away: string; round: number } | { kind: 'cup'; tieId: string; home: string; away: string; game: number } | undefined => {
   if (season.phase === 'league') {
@@ -121,7 +140,19 @@ export const useLeague = create<LeagueStore>()(
         if (next.phase === 'finished' && season.phase !== 'finished') set((current) => ({ history: [historyEntry(next), ...current.history].slice(0, 20) }))
       },
     }),
-    { name: 'cronicas-nexo-liga', version: 1, partialize: ({ season, history }) => ({ season, history }) },
+    {
+      name: 'cronicas-nexo-liga',
+      version: 1,
+      partialize: ({ season, history }) => ({ season, history }),
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<Pick<LeagueStore, 'season' | 'history'>>
+        return {
+          ...current,
+          season: isUsableSeason(saved.season) ? saved.season : undefined,
+          history: Array.isArray(saved.history) ? saved.history : [],
+        }
+      },
+    },
   ),
 )
 

@@ -61,3 +61,26 @@ describe.skipIf(process.env.RUN_LEAGUE_FULL !== '1')('temporada completa', () =>
     expect(season.fixtures.every((fixture) => fixture.result)).toBe(true)
   }, 120_000)
 })
+
+describe('temporada guardada dañada o antigua', () => {
+  it('se acepta una temporada recién creada y se rechaza una con facciones que ya no existen', async () => {
+    const { isUsableSeason } = await import('./league')
+    const season = createSeason(TEAMS, PLAYER, 3)
+    expect(isUsableSeason(season)).toBe(true)
+    expect(isUsableSeason(undefined)).toBe(false)
+    expect(isUsableSeason({ ...season, teams: [...TEAMS.slice(1), 'mazo-desaparecido'] })).toBe(false)
+    expect(isUsableSeason({ ...season, fixtures: season.fixtures.slice(1) })).toBe(false)
+    expect(isUsableSeason({ ...season, playerTeam: 'otro' })).toBe(false)
+    expect(isUsableSeason({ ...season, phase: 'rara' })).toBe(false)
+  })
+
+  it('al cargar del navegador, la dañada se descarta y el historial se queda', async () => {
+    localStorage.setItem('cronicas-nexo-liga', JSON.stringify({
+      state: { season: { teams: ['x'] }, history: [{ id: 'liga-1', playerTeam: PLAYER, position: 3, finishedAt: 1 }] },
+      version: 1,
+    }))
+    await useLeague.persist.rehydrate()
+    expect(useLeague.getState().season).toBeUndefined()
+    expect(useLeague.getState().history).toHaveLength(1)
+  })
+})
