@@ -335,4 +335,4 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 260. ⚪ Botón «Rematar · Golpe de gracia al Nexo rival»: más espectacular y que funcione, es decir, que al pulsarlo se haga solo el ataque al Nexo rival
 261. 🟡 Música y sonidos del menú principal (Jugar, Torre…): más ricos y agradables
 262. ⚪ Sacar conclusiones de cuatro partidas guardadas por el propietario (9 y 11 de diciembre)
-263. ⚪ **Liga contra la IA** (deja de estar aparcada): todos contra todos, clasificación y, al final, eliminatorias de los 8 primeros por una copa, a eliminación directa y al mejor de 3 partidas. Diseño en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md)
+263. ⚪ **Liga contra la IA** (deja de estar aparcada): todos contra todos, clasificación y, al final, eliminatorias de los 8 primeros por una copa, a eliminación directa y al mejor de 3 partidas. Decidido: 26 facciones a una vuelta, cruces por sorteo y, si no pasas, la copa se ve simulada. Diseño en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md)

@@ -63,3 +63,9 @@ Con esos datos salen varias tablas:
 2. La IA entrenada y medida en las 26 facciones (mejoras 34 y 37). Si no, la liga la ganan siempre las mismas.
 3. Simulación rápida de partidas IA contra IA en un hilo aparte (mejora 35). Ya existe la medición de equilibrio en el proyecto, y se puede reutilizar.
 4. Guardar la liga en el navegador, con la posibilidad de continuar una liga a medias.
+
+## Decisiones del propietario (11 de diciembre de 2026)
+
+- Fase de liga con **las 26 facciones, a una vuelta** (25 jornadas). El jugador juega su partido de cada jornada; los demás se simulan IA contra IA.
+- Copa: pasan los **8 primeros** y los cruces se hacen **por sorteo**. Eliminación directa, cada cruce al mejor de 3.
+- Si el jugador no queda entre los 8, **ve la copa simulada** (resultados y campeón).
