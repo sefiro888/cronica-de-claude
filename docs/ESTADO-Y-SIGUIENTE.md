@@ -77,6 +77,18 @@ Pruebas:
   - build: correcta.
 - Publicado en `origin`.
 
+**97 · campos nuevos, otro paso:**
+- Capturas a 1600 × 900 de los siete campos nuevos, con una prueba temporal ya borrada.
+- En la Caverna del Micelio, los diez huecos mostraban un plano morado liso. Nuevo `src/battle/scenarios/MyceliumChasms.tsx`:
+  - fondo con brillo radial que respira;
+  - dos hebras finas de micelio por hueco;
+  - siete esporas que suben;
+  - tres mallas instanciadas, quietas con movimiento reducido.
+- El abismo de la Puerta Profunda no se toca: su nota dice que se dejó oscuro a propósito.
+- Pruebas:
+  - vitest de `src/battle`;
+  - e2e de hongos (cruces y humo), scenery-renewal, scenario-preload y battle-ui, en verde.
+
 Pendiente:
 
 - Decidir si se hace más agresiva la IA.
