@@ -32,6 +32,8 @@ function Team({ team, me, compact = false }: { team: string; me: string; compact
   )
 }
 
+const TIES_PER_STAGE: Readonly<Record<CupStage, number>> = { quarter: 4, semi: 2, final: 1 }
+
 const STAGE_LABEL: Readonly<Record<CupStage, string>> = { quarter: 'Cuartos de final', semi: 'Semifinales', final: 'Final' }
 
 function Standings({ season }: { season: LeagueSeason }) {
@@ -102,7 +104,8 @@ function Bracket({ season }: { season: LeagueSeason }) {
   const tie = (entry: CupTie) => {
     const [a, b] = tieScore(entry)
     return (
-      <li key={entry.id} className={styles.tie} data-me={entry.a === season.playerTeam || entry.b === season.playerTeam || undefined}>
+      // La clave cambia con cada partida jugada: el cruce destella al actualizarse.
+      <li key={`${entry.id}-${entry.games.filter((game) => game.result).length}`} className={styles.tie} data-me={entry.a === season.playerTeam || entry.b === season.playerTeam || undefined}>
         <span data-won={entry.winner === entry.a || undefined}><Team team={entry.a} me={season.playerTeam} compact /><b>{a}</b></span>
         <span data-won={entry.winner === entry.b || undefined}><Team team={entry.b} me={season.playerTeam} compact /><b>{b}</b></span>
       </li>
@@ -115,7 +118,14 @@ function Bracket({ season }: { season: LeagueSeason }) {
         {stages.map((stage) => (
           <div key={stage} className={styles.stage}>
             <h3>{STAGE_LABEL[stage]}</h3>
-            <ul>{season.cup.filter((entry) => entry.stage === stage).map(tie)}</ul>
+            <ul>
+              {season.cup.filter((entry) => entry.stage === stage).map(tie)}
+              {season.cup.every((entry) => entry.stage !== stage) && Array.from({ length: TIES_PER_STAGE[stage] }, (_, at) => (
+                <li key={`${stage}-pendiente-${at}`} className={styles.tie} data-pending>
+                  <span>Por decidir</span><span>Por decidir</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
@@ -188,7 +198,10 @@ export function LeaguePage() {
           {season.phase === 'league' ? `Jornada ${season.round + 1} de ${total}` : season.phase === 'cup' ? 'Copa del Nexo' : 'Temporada terminada'}
         </span>
         <h1>Liga del Nexo</h1>
-        <p>Juegas con <strong>{nameOf(season.playerTeam)}</strong> · vas {myPosition}.º</p>
+        <p>
+          Juegas con <strong>{nameOf(season.playerTeam)}</strong> · {season.phase === 'league' ? `vas ${myPosition}.º` : `acabaste la liga ${myPosition}.º`}
+          {season.phase !== 'league' && (myPosition <= CUP_TEAMS ? ' y entraste en la copa' : ', fuera de la copa')}
+        </p>
       </header>
 
       {season.phase === 'finished' && season.champion && (
@@ -210,15 +223,16 @@ export function LeaguePage() {
             <b>vs</b>
             <Team team={rival} me={season.playerTeam} />
           </div>
-          <button type="button" className={styles.primary} data-testid="jugar-liga" disabled={simulating} onClick={() => navigate('/battle?liga=1')}>
-            {simulating ? 'Esperando al resto de la jornada…' : 'Jugar el partido'}
+          <button type="button" className={styles.primary} data-testid="jugar-liga" onClick={() => navigate('/battle?liga=1')}>
+            Jugar el partido
           </button>
+          {simulating && <p className={styles.live}>Los demás partidos se están jugando ahora mismo…</p>}
         </section>
       )}
       {!matchUp && season.phase !== 'finished' && (
         <section className={styles.next}>
-          <small>{season.phase === 'cup' ? 'No sigues en la copa' : 'Jornada en juego'}</small>
-          <p>{simulating ? 'Se están jugando los demás partidos…' : 'Todo listo.'}</p>
+          <small>{season.phase === 'cup' ? 'Ya no sigues en la copa' : 'Jornada en juego'}</small>
+          <p className={simulating ? styles.live : undefined}>{simulating ? (season.phase === 'cup' ? 'La copa se está jugando: mira cómo avanza el cuadro.' : 'Se están jugando los demás partidos…') : 'Todo listo.'}</p>
         </section>
       )}
 

@@ -71,7 +71,14 @@ export const applySimulation = (season: LeagueSeason): LeagueSeason => {
   return recordCupResult(season, next.tieId, result)
 }
 
-const yieldToBrowser = () => new Promise<void>((resolve) => window.setTimeout(resolve, 0))
+const yieldToBrowser = (ms = 0) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
+
+/**
+ * La copa se juega a la vista (decisión del propietario: «ves la copa
+ * simulada»): una partida cada poco, para que el cuadro se vaya rellenando
+ * delante del jugador en vez de aparecer resuelto de golpe.
+ */
+export const CUP_STEP_MS = 900
 
 const historyEntry = (season: LeagueSeason): LeagueHistoryEntry => {
   const last = season.positionsByRound[season.positionsByRound.length - 1] ?? []
@@ -98,7 +105,7 @@ export const useLeague = create<LeagueStore>()(
             const next = applySimulation(season)
             set({ season: next })
             if (next.phase === 'finished') set((current) => ({ history: [historyEntry(next), ...current.history].slice(0, 20) }))
-            await yieldToBrowser()
+            await yieldToBrowser(next.phase === 'cup' ? CUP_STEP_MS : 0)
           }
         } finally {
           set({ simulating: false })

@@ -120,3 +120,13 @@
   .formHead, .form { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .trophy { animation: none; } }
+
+.tie { animation: tieFlash 900ms ease-out; }
+.tie[data-pending] { animation: none; opacity: .45; border-style: dashed; color: #8d877b; font-size: 12px; font-style: italic; }
+.tie[data-pending] > span { padding: 3px 0; }
+@keyframes tieFlash {
+  from { box-shadow: 0 0 0 2px #ffe7a8, 0 0 26px #e9c780aa; }
+}
+.live { margin: 0; color: #e9c780; font-size: 13px; animation: livePulse 1.4s ease-in-out infinite alternate; }
+@keyframes livePulse { from { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .tie, .live { animation: none; } }
