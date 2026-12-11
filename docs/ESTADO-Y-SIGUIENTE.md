@@ -46,9 +46,20 @@ Después, la misma noche:
 
   No se ha enlazado aún para no tocar la batalla durante la batería completa de pruebas.
 
+**Liga terminada y publicada** (mismo día, más tarde):
+- tiene su entrada «Liga» en el menú, con el icono de copa, en la ruta `/liga`;
+- el partido propio se juega en `/battle?liga=1`. El rival y el escenario (el del local) los pone el calendario;
+- la partida lleva una marca (`leaguePreparation`), así que recargar no crea otra;
+- al terminar se anota una sola vez y el diálogo ofrece «Volver a la Liga».
+
+Pruebas:
+- batería completa e2e antes del enlace: 251 pasan y 0 fallan;
+- después del enlace: `e2e/liga.spec.ts` (empezar, jugar, ganar y ver la jornada 2 con 3 puntos), Torre, inicio, lecciones, battle-ui, rematar e ilustraciones, 16 de 16;
+- vitest: 1640 pasan;
+- build: correcta.
+
 Pendiente:
 
-- Terminar de enlazar la Liga.
 - Decidir si se hace más agresiva la IA.
 - Las respuestas sobre las cartas por descubrir.
 

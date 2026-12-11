@@ -31,3 +31,32 @@ export const playerLeagueResult = (matchUp: LeagueMatchUp, playerTeam: string, s
     simulated: false,
   }
 }
+
+type LeagueStamped = MatchState & {
+  readonly leaguePreparation?: string
+  /** Vida de Nexo de cada asiento al empezar: para la diferencia de Nexo. */
+  readonly leagueStart?: { readonly player: number; readonly ai: number }
+}
+
+export const leagueMatchIsPrepared = (match: MatchState | undefined, key: string): boolean =>
+  (match as LeagueStamped | undefined)?.leaguePreparation === key
+
+export const isLeagueStamped = (match: MatchState | undefined): boolean =>
+  Boolean((match as LeagueStamped | undefined)?.leaguePreparation)
+
+/** La marca viaja con el guardado: recargar la página no empieza otra partida. */
+export const prepareLeagueMatch = (match: MatchState, key: string): MatchState => {
+  const stamped: LeagueStamped = {
+    ...match,
+    leaguePreparation: key,
+    leagueStart: { player: match.players.player.nexusHealth, ai: match.players.ai.nexusHealth },
+  }
+  return stamped
+}
+
+/** Vida de salida guardada en la partida (o la actual si faltara la marca). */
+export const leagueStartOf = (match: MatchState): Pick<MatchState, 'players'> => {
+  const start = (match as LeagueStamped).leagueStart
+  if (!start) return match
+  return { players: { ...match.players, player: { ...match.players.player, nexusHealth: start.player }, ai: { ...match.players.ai, nexusHealth: start.ai } } }
+}

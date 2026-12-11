@@ -368,3 +368,13 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 - **260 · Rematar**: al pulsarlo, el ataque se hace solo de verdad.
 - **261 · Menú**: música más bonita y sonidos al elegir opciones.
 - **262 · Partidas analizadas**: la IA apenas te ataca el Nexo.
+
+### Liga del Nexo (263)
+
+Nueva entrada «Liga» en el menú. Eliges facción y empieza una temporada:
+- las 26 facciones, todos contra todos, a una vuelta (25 jornadas);
+- en cada jornada juegas tu partido y los otros 12 los disputa la IA contra sí misma en segundos;
+- la clasificación muestra puntos (3 por victoria), diferencia de Nexo, flechas de subida y bajada, los últimos resultados y la zona de copa;
+- al acabar, los 8 primeros van a la Copa del Nexo, con cruces por sorteo al mejor de 3;
+- si no te clasificas, ves la copa simulada hasta el campeón;
+- la temporada se guarda en el navegador y se puede seguir otro día.

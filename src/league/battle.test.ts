@@ -19,3 +19,16 @@ describe('partido de liga jugado por el jugador', () => {
     expect(leagueMatchKey('liga-1', { home: 'a', away: 'b', label: 'Jornada 1' })).not.toBe(leagueMatchKey('liga-1', { home: 'a', away: 'b', label: 'Final · partida 1' }))
   })
 })
+
+describe('marca de partido de liga', () => {
+  it('guarda la Vida de salida y se reconoce por su clave', async () => {
+    const { leagueMatchIsPrepared, leagueStartOf, prepareLeagueMatch, isLeagueStamped } = await import('./battle')
+    const match = state(35, 30)
+    const stamped = prepareLeagueMatch(match, 'k1')
+    expect(leagueMatchIsPrepared(stamped, 'k1')).toBe(true)
+    expect(leagueMatchIsPrepared(stamped, 'k2')).toBe(false)
+    expect(isLeagueStamped(match)).toBe(false)
+    const later = { ...stamped, players: { player: { nexusHealth: 10 }, ai: { nexusHealth: 0 } } } as unknown as MatchState
+    expect(leagueStartOf(later).players.ai.nexusHealth).toBe(30)
+  })
+})

@@ -79,6 +79,8 @@ import { useNetworkStore } from '../store/network'
 import { rejoinRoom } from '../multiplayer/room'
 import { clearTicket, readTicket } from '../multiplayer/ticket'
 import { usePreferences } from '../store/preferences'
+import { fixtureSeed, playerMatchUp, useLeague } from '../store/league'
+import { isLeagueStamped, leagueMatchIsPrepared, leagueMatchKey, leagueStartOf, playerLeagueResult, prepareLeagueMatch } from '../league/battle'
 import { opponentForFloor, towerBattleSetup, prepareTowerMatch, towerCanEnter, towerMatchIsPrepared, useTower } from '../store/tower'
 import { summarizeRecords, useRecords } from '../store/records'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
@@ -162,6 +164,8 @@ export function BattlePage() {
   // «?seed=N» reproduce una partida concreta; sin él cada escaramuza es distinta.
   /** «?tower=1»: esta partida es un piso de la Torre del Nexo. */
   const isTowerMatch = searchParams.get('tower') === '1'
+  /** «?liga=1»: el partido de la jornada (o del cruce de copa) de la Liga. */
+  const isLeagueMatch = searchParams.get('liga') === '1'
   // Lección del tutorial jugable (`/battle?leccion=…`): partida preparada y
   // determinista, así que el estado de partida «al empezar» se reconstruye
   // siempre igual para comparar las metas.
@@ -350,6 +354,18 @@ export function BattlePage() {
     useTower.getState().finishFloor(match.winner === ME, match.players[ME].nexusHealth)
   }, [isTowerMatch, match, ME])
 
+  // Partido de Liga terminado: se anota una sola vez en el calendario.
+  const leagueReported = useRef<MatchState | undefined>(undefined)
+  useEffect(() => {
+    if (!isLeagueMatch || !match?.winner) return
+    const season = useLeague.getState().season
+    const matchUp = season && playerMatchUp(season)
+    if (!season || !matchUp || !leagueMatchIsPrepared(match, leagueMatchKey(season.id, matchUp))) return
+    if (leagueReported.current === match) return
+    leagueReported.current = match
+    useLeague.getState().recordPlayerResult(playerLeagueResult(matchUp, season.playerTeam, leagueStartOf(match), match))
+  }, [isLeagueMatch, match])
+
   const recorder = useMatchRecorder({
     me: ME,
     rival: RIVAL,
@@ -391,6 +407,30 @@ export function BattlePage() {
     const selectedDeck = STARTER_DECKS.find((deck) => deck.id === preferences.selectedDeckId)
     // La Torre manda sobre los ajustes normales: fija rival, Vida de entrada y
     // castigo del rival según la bendición elegida en el piso anterior.
+    // Liga: el rival y el escenario (el del local) los pone el calendario.
+    if (isLeagueMatch) {
+      const season = useLeague.getState().season
+      const matchUp = season && playerMatchUp(season)
+      if (!season || !matchUp) {
+        if (!store.match?.winner) navigate('/liga', { replace: true })
+        return
+      }
+      const key = leagueMatchKey(season.id, matchUp)
+      if (leagueMatchIsPrepared(store.match, key)) return
+      // El partido recién anotado sigue en pantalla con su resultado.
+      if (store.match?.winner && isLeagueStamped(store.match)) return
+      const playerDeck = STARTER_DECKS.find((deck) => deck.id === season.playerTeam)
+      const rivalId = matchUp.home === season.playerTeam ? matchUp.away : matchUp.home
+      const rivalDeck = STARTER_DECKS.find((deck) => deck.id === rivalId)
+      const homeDeck = STARTER_DECKS.find((deck) => deck.id === matchUp.home)
+      if (!playerDeck || !rivalDeck || !homeDeck) { navigate('/liga', { replace: true }); return }
+      const prepared = createMatch(playerDeck, rivalDeck, forcedSeed ?? fixtureSeed(season, matchUp.home, matchUp.away, [...matchUp.label].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) | 0, 0)), {
+        playerCommanderId: preferences.commanderByDeck[playerDeck.id],
+        boardLayout: boardLayoutForScenario(resolveScenario('auto', homeDeck.faction)),
+      })
+      useMatchStore.getState().startFromMatch(prepareLeagueMatch(prepared, key))
+      return
+    }
     const towerRun = isTowerMatch ? useTower.getState().run : undefined
     if (isTowerMatch && (!towerRun || !towerCanEnter(towerRun))) {
       if (!store.match?.winner) navigate('/tower', { replace: true })
@@ -415,6 +455,7 @@ export function BattlePage() {
       store.match
       && selectedDeck
       && !('towerPreparation' in store.match)
+      && !isLeagueStamped(store.match)
       && store.match.players.player.commanderId === commanderElegido
       && store.match.boardLayout === boardLayoutForScenario(resolveScenario(preferences.scenario, selectedDeck.faction))
       && (!chosenOpponent || store.match.players.ai.commanderId === chosenOpponent.commanderId),
@@ -440,7 +481,7 @@ export function BattlePage() {
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, navigate, lesson])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, navigate, lesson])
 
   // Lección superada: se recuerda en este navegador para marcarla en «Jugar».
   useEffect(() => {
@@ -1979,6 +2020,8 @@ export function BattlePage() {
           bestPlay={store.bestPlay}
           isPvp={Boolean(room)}
           isTower={isTowerMatch}
+          isLeague={isLeagueMatch}
+          onLeague={() => { store.reset(); navigate('/liga') }}
           onTower={() => { store.reset(); navigate('/tower') }}
           rematchSelf={rematchSelf}
           rematchPeer={rematchPeer}

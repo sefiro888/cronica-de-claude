@@ -31,6 +31,8 @@ interface MatchResultDialogProps {
   /** La partida es un piso de la Torre del Nexo. */
   isTower?: boolean
   onTower: () => void
+  isLeague?: boolean
+  onLeague?: () => void
   rematchPeer: boolean
   onRematch: () => void
   onRepeat: () => void
@@ -191,6 +193,8 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
               bendición o se ve hasta dónde se llegó. */}
           {props.isTower
             ? <button onClick={props.onTower}>Volver a la Torre</button>
+            : props.isLeague
+              ? <button onClick={props.onLeague} data-testid="volver-liga">Volver a la Liga</button>
             : props.isPvp
               ? <button onClick={props.onRematch} disabled={props.rematchSelf}>{props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
               : <button onClick={props.onRepeat}>Repetir</button>}

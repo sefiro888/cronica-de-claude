@@ -22,18 +22,21 @@ const ICONS = {
   gallery: 'M9.5 3.5h6l1 .9v14.2l-1 .9h-6l-1-.9V4.4ZM8.5 6 4 7.6l3.4 11.1 1.1-.4M16.5 6 21 7.6l-3.4 11.1-1.1-.4M12.5 8.5v5',
   art: 'M4 5h16v14H4ZM4 15l5-5 4 4 3-3 4 4M15.5 8.5h.01',
   decks: 'M6 7h11v13H6ZM9 4h11v13M3 10v10',
+  // Copa: cáliz con asas y peana.
+  league: 'M7 4h10v4a5 5 0 0 1-10 0ZM7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 13v4M8.5 20h7M9.5 17h5',
   album: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2ZM5 18a2 2 0 0 1 2-2h12M12 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z',
 } as const
 
 /**
  * Secciones de la barra. `groupEnd` cierra un grupo y pone después un rombo
- * separador: jugar (Inicio, Jugar, Torre), mundo (Atlas, Multijugador) y
+ * separador: jugar (Inicio, Jugar, Torre, Liga), mundo (Atlas, Multijugador) y
  * colección (Galería, Ilustraciones, Mazos, Álbum).
  */
 const links: readonly { readonly to: string; readonly label: string; readonly icon: keyof typeof ICONS; readonly primary?: boolean; readonly groupEnd?: boolean }[] = [
   { to: '/', label: 'Inicio', icon: 'home' },
   { to: '/play', label: 'Jugar', icon: 'play', primary: true },
-  { to: '/tower', label: 'Torre', icon: 'tower', groupEnd: true },
+  { to: '/tower', label: 'Torre', icon: 'tower' },
+  { to: '/liga', label: 'Liga', icon: 'league', groupEnd: true },
   { to: '/atlas', label: 'Atlas', icon: 'atlas' },
   { to: '/multiplayer', label: 'Multijugador', icon: 'versus', groupEnd: true },
   { to: '/gallery', label: 'Galería', icon: 'gallery' },

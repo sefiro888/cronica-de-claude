@@ -10,11 +10,12 @@ test('las 26 fichas de facción llevan arte y abren su facción', async ({ page 
   const tiles = page.getByTestId('ficha-faccion')
   await expect(tiles).toHaveCount(26)
   for (const tile of await tiles.all()) {
-    await expect(tile.locator('img')).toHaveCount(1)
+    // Retrato del comandante (el emblema puede ser otra imagen).
+    await expect(tile.locator('img[loading="lazy"]')).toHaveCount(1)
     await expect(tile).toContainText('ilustraciones')
   }
   // Las imágenes cargan de verdad (no se quedan rotas).
-  const first = tiles.first().locator('img')
+  const first = tiles.first().locator('img[loading="lazy"]')
   await expect.poll(() => first.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
   await tiles.filter({ hasText: 'Marea' }).click()
   await expect(page).toHaveURL(/faccion=marea/)
