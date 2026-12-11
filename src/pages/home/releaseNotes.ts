@@ -10,6 +10,18 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    date: '11 de diciembre de 2026',
+    title: 'La Liga del Nexo',
+    items: [
+      'Nueva Liga: las 26 facciones, todos contra todos, y la Copa del Nexo para los ocho mejores, al mejor de tres.',
+      'Los cristales de Esencia estallan al gastarse, cada facción a su manera.',
+      'El botón «Rematar» ya funciona: escena de golpe de gracia y ataque automático al Nexo.',
+      'Marcadores de daño, avisos de efecto y firma de facción más claros en combate.',
+      'Música y sonidos nuevos en el menú principal.',
+      'Ilustraciones: cada facción con el retrato de su comandante.',
+    ],
+  },
+  {
     date: '10 de diciembre de 2026',
     title: 'Noche de mejoras',
     items: [

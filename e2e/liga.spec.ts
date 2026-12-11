@@ -42,3 +42,29 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   await expect(mine.locator('td').nth(6)).toHaveText('3')
   if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/liga-jornada2.png`, fullPage: true })
 })
+
+test('la portada lleva a la Liga y la Liga cabe en el móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 })
+  await page.addInitScript(() => {
+    localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true }, version: 7 }))
+  })
+  await page.goto('/')
+  const callout = page.getByTestId('liga-portada')
+  await callout.scrollIntoViewIfNeeded()
+  await expect(callout).toContainText('Una copa')
+  if (process.env.SHOTS_DIR) await callout.screenshot({ path: `${process.env.SHOTS_DIR}/liga-portada.png` })
+  await callout.getByRole('link', { name: /Liga/ }).click()
+  await expect(page).toHaveURL(/\/liga$/)
+  await page.getByTestId('empezar-liga').click()
+  await expect(page.getByTestId('jugar-liga')).toBeVisible()
+  // Móvil: nada se sale por la derecha.
+  await page.setViewportSize({ width: 375, height: 812 })
+  await expect(page.getByTestId('clasificacion-liga')).toBeVisible()
+  // La página recorta lo que sobra (overflow-x: clip), así que se mide el
+  // borde derecho de lo que importa, no el ancho de desplazamiento.
+  for (const id of ['clasificacion-liga', 'tu-partido']) {
+    const box = (await page.getByTestId(id).boundingBox())!
+    expect(box.x + box.width, id).toBeLessThanOrEqual(375)
+  }
+  if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/liga-movil.png`, fullPage: true })
+})

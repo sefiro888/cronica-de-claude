@@ -111,13 +111,24 @@
 .abandon { justify-self: start; padding: 0; border: none; color: #8d877b; background: transparent; font-size: 12px; text-decoration: underline; cursor: pointer; }
 .abandon:hover { color: #ff9d8a; }
 
+/* Los hijos de la rejilla no deben ensanchar la página más que la pantalla. */
+.page > *, .columns > * { min-width: 0; }
 @media (max-width: 980px) {
-  .columns { grid-template-columns: 1fr; }
-  .bracket { grid-template-columns: 1fr; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .bracket { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .page { padding: 28px 12px 90px; }
+  .panel { padding: 16px 12px; }
+  /* En el móvil: puesto, facción, jugados, ganados y puntos. */
+  .table th:nth-child(5), .table td:nth-child(5),
+  .table th:nth-child(6), .table td:nth-child(6),
   .formHead, .form { display: none; }
+  .table .left { max-width: 0; width: 100%; }
+  .table .left .team { max-width: 100%; }
+  .versus { flex-direction: column; gap: 8px; }
+  .team:not([data-compact]) { font-size: 18px; max-width: 100%; }
+  .team:not([data-compact]) > span:first-child { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .trophy { animation: none; } }
 

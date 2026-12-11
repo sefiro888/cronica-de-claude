@@ -55,6 +55,19 @@
 .calloutContent p { font-size: 14px; line-height: 1.9; color: #bac4c9; max-width: 360px; margin: 0 0 30px; }
 .calloutSeal { position: absolute; right: 7%; bottom: 60px; font: 400 48px var(--display); color: #f3e1ba; text-align: center; text-shadow: 0 2px 20px #000; }
 .calloutSeal span { display: block; font: 9px system-ui, sans-serif; letter-spacing: .3em; margin-top: 10px; }
+.leagueCallout {
+  position: relative; display: grid; justify-items: center; gap: 14px; padding: 70px 24px 74px; text-align: center; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #e9c78026, transparent 60%), linear-gradient(180deg, #0b1117, #121722 60%, #0d131b);
+  border-top: 1px solid #e9c78033;
+}
+.leagueCallout h2 { margin: 0; font: 400 clamp(32px, 3.6vw, 54px)/1.1 var(--display); letter-spacing: -.02em; }
+.leagueCallout p { margin: 0; max-width: 520px; color: #bac4c9; font-size: 14px; line-height: 1.8; }
+.leagueCallout .leagueStatus { color: #ffe7a8; font-weight: 600; }
+.leagueSigils { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin-bottom: 8px; }
+.leagueSigils > * { width: 30px; height: 30px; opacity: .85; filter: drop-shadow(0 0 6px #0009); animation: sigilRise 600ms ease-out both; }
+.leagueSigils > *:nth-child(odd) { animation-delay: 80ms; }
+@keyframes sigilRise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .leagueSigils > * { animation: none; } }
 .closing { padding: 55px 20px 65px; text-align: center; background: radial-gradient(ellipse at top, #243439, #101921 70%); }
 .closing > span { color: #e1bf83; font-size: 28px; }
 .closing p { color: #e6ded0; font: 400 24px var(--display); }

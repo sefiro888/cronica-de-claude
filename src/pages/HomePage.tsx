@@ -12,6 +12,9 @@ import { usePreferences } from '../store/preferences'
 import { useRecords } from '../store/records'
 import { useCollection } from '../store/collection'
 import { TOWER_FLOORS } from '../store/tower'
+import { isLeagueStamped } from '../league/battle'
+import { roundCount, standings } from '../league/league'
+import { useLeague } from '../store/league'
 import { withBase } from '../utils/assets'
 import { gameFacts, resumableMatch, summarizeForHome } from './home/homeSummary'
 import { WORLD_CHAPTERS, WORLD_CREATURES } from './home/worldAtlas'
@@ -27,7 +30,11 @@ export function HomePage() {
   const records = useRecords((state) => state.records)
   const packs = useCollection((state) => state.packs)
   const match = useMatchStore((state) => state.match)
-  const resumePath = match && 'towerPreparation' in match ? '/battle?tower=1' : '/battle'
+  // Una partida de la Torre o de la Liga se reanuda en su modo: en «/battle» a
+  // secas se tomaría por escaramuza y empezaría otra.
+  const resumePath = match && 'towerPreparation' in match ? '/battle?tower=1'
+    : isLeagueStamped(match) ? '/battle?liga=1'
+      : '/battle'
   const setSelectedDeck = usePreferences((state) => state.setSelectedDeck)
   const resume = useMemo(() => resumableMatch(match), [match])
   const me = useMemo(() => summarizeForHome(records), [records])
@@ -35,6 +42,15 @@ export function HomePage() {
   const achievements = useMemo(() => evaluateAchievements(records), [records])
   const unlocked = achievements.filter((achievement) => achievement.unlocked).length
   const facts = useMemo(() => gameFacts(), [])
+  const season = useLeague((state) => state.season)
+  const seasonLine = useMemo(() => {
+    if (!season) return undefined
+    const position = standings(season).findIndex((row) => row.team === season.playerTeam) + 1
+    const team = FACTION_BY_ID[STARTER_DECKS.find((deck) => deck.id === season.playerTeam)?.faction ?? 'fury'].name
+    if (season.phase === 'league') return `Tu temporada con ${team}: jornada ${season.round + 1} de ${roundCount(season)}, vas ${position}.º`
+    if (season.phase === 'cup') return `Tu temporada con ${team}: se juega la Copa del Nexo`
+    return `Tu temporada con ${team} ha terminado: ${season.champion === season.playerTeam ? '¡eres campeón!' : 'mira quién se llevó la copa'}`
+  }, [season])
 
   return (
     <div className={styles.page}>
@@ -105,6 +121,16 @@ export function HomePage() {
         <WorldAtmosphere tower />
         <div className={styles.calloutContent}><span className={styles.eyebrow}>El desafío de los conquistadores</span><h2 id="tower-callout-title">Una cima.<br />{TOWER_FLOORS} razones para caer.</h2><p>Tu Nexo conserva las heridas. Tus decisiones, las consecuencias. Asciende hasta enfrentarte a ti mismo.</p><Link className={styles.primary} to="/tower">Descubrir la Torre <span aria-hidden="true">↗</span></Link></div>
         <span className={styles.calloutSeal} aria-hidden="true">{TOWER_FLOORS}<span>LA ASCENSIÓN</span></span>
+      </section>
+      <section className={styles.leagueCallout} aria-labelledby="league-callout-title" data-testid="liga-portada">
+        <div className={styles.leagueSigils} aria-hidden="true">
+          {PLAYABLE_FACTIONS.map((faction) => <FactionSigil key={faction.id} faction={faction.id} size="small" decorative />)}
+        </div>
+        <span className={styles.eyebrow}>Una temporada entera</span>
+        <h2 id="league-callout-title">{PLAYABLE_FACTIONS.length} facciones. Una copa.</h2>
+        <p>Todos contra todos, jornada a jornada. Los ocho mejores se juegan la Copa del Nexo al mejor de tres.</p>
+        {seasonLine && <p className={styles.leagueStatus}>{seasonLine}</p>}
+        <Link className={styles.primary} to="/liga">{season ? 'Seguir la temporada' : 'Jugar la Liga'} <span aria-hidden="true">↗</span></Link>
       </section>
       <div className={styles.closing}><span aria-hidden="true">✦</span><p>La próxima crónica empieza con una decisión.</p><Link className={styles.secondary} to="/play">Elige tu comandante <span aria-hidden="true">→</span></Link></div>
       <details className={styles.releaseNotes} data-testid="release-notes">
