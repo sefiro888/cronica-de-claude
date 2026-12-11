@@ -46,7 +46,7 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
     // sin él, las casillas con ruina esperaban a descargarlo al entrar.
     const scan = scanKindFor(stage, TERRAIN_STYLE[stage] ?? 'stone', stage === 'valle-colosos')
     const variant = SCENARIO_VARIANTS[stage]
-    void Promise.all([import('@react-three/drei'), import('./ktx2')]).then(([{ useGLTF, useTexture }, { withKtx2 }]) => {
+    void Promise.all([import('./dreiLoaders'), import('./ktx2')]).then(([{ useGLTF, useTexture }, { withKtx2 }]) => {
       if (environment) {
         useTexture.preload(withBase(environment.panorama))
         useTexture.preload(withBase(environment.floor))

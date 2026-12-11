@@ -50,6 +50,30 @@ equilibrio, ideas F1–F100, Prioridad 4, descargas ni archivos sin permiso.
   - Vitest completo (1605), tsc, eslint y 26 e2e de tablero (battle-ui,
     drag-and-drop, game-flow, obstacles, marea-targeting, commander-power,
     camara-atajos) en verde.
+  - Prueba unitaria nueva: `useStableCallback.test.ts`.
+- **1,5 MB menos de JavaScript.** `preloadBattleAssets.ts` hacía
+  `import('@react-three/drei')`: un import dinámico del paquete entero no se
+  puede podar, así que el chunk `drei` pesaba 1,5 MB e importaba de forma
+  estática hls.js (0,5 MB, solo para `useVideoTexture`, que el juego no usa).
+  - Nuevo `src/battle/dreiLoaders.ts`, que reexporta solo `useGLTF` y
+    `useTexture`; la precarga lo importa a él.
+  - `npm run build`: JS total de 4.965 KB a 3.446 KB; desaparecen los chunks
+    `drei` y `hls`. El nuevo `Texture-*.js` (500 KB) es el renderizador de
+    three, que antes iba dentro de `drei`.
+- **Fallo de IA: Quinto Sol y el Sacrificio.** Barrido nuevo
+  `ai-rejections-sweep.test.ts` (`RUN_AI_REJECTIONS=1`, ~1 min): 26
+  facciones × 2 rivales × normal/difícil × 2 semillas, contando jugadas que
+  el motor rechaza.
+  - Antes: solo Sol, 19 rechazos `target-required` con Tzitzimitl, Portador
+    del Cuchillo, Colibrí del Sur y Corazón Ofrecido (Sacrificio sin unidad
+    propia). En partida real el jugador veía «Necesitas una unidad propia que
+    sacrificar» y la crónica apuntaba una acción fallida.
+  - `actionForCard` y la rama de desplazamiento de `chooseCardAction`
+    (`ai.ts`) consultan ahora `canPlayHandCard`, la misma comprobación que
+    usa el planificador de difícil y la mano del jugador.
+  - Después: 0 rechazos y ninguna partida sin terminar. Regresión fija en
+    `ai.test.ts` (falla sin el arreglo). No cambia cartas ni equilibrio.
+  - Vitest de `src/game`: 1160 pasan.
 
 ## Prioridad 2: IA que planifica secuencias (10 de diciembre de 2026, Claude) — VIGENTE
 
