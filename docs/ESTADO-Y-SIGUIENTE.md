@@ -58,6 +58,25 @@ Pruebas:
 - vitest: 1640 pasan;
 - build: correcta.
 
+**Repaso de la Liga** (11 dic., madrugada; el propietario pidió «haz mejoras por orden de prioridad, no pares»):
+- **Fallo arreglado:** «Continuar partida» en la portada abría un partido de Liga a medias como escaramuza y se perdía. Ahora va a `/battle?liga=1`.
+- **Copa a la vista:**
+  - la copa simulada avanza una partida cada 0,9 s (`CUP_STEP_MS`) y el cruce recién jugado destella;
+  - semifinales y final muestran «Por decidir» hasta que se juegan;
+  - al acabar la liga se dice tu puesto final y si entraste en la copa;
+  - el botón de jugar ya no espera a que termine la simulación del resto.
+- **Portada:**
+  - bloque de la Liga con los 26 emblemas y cómo va tu temporada;
+  - Novedades del 11 de diciembre.
+- **Móvil:** la clasificación muestra puesto, facción, PJ, G y puntos, y el partido se pone en columna. La prueba mide el borde derecho real, porque la página recorta con `overflow-x: clip` y el ancho de desplazamiento no lo detecta.
+- **Pruebas:**
+  - `e2e/liga-copa.spec.ts`: liga entera por código hasta la copa y la copa hasta el campeón;
+  - `e2e/liga.spec.ts`: jornada, portada y móvil;
+  - más Torre, lecciones, battle-ui, rematar e inicio, 12 de 12;
+  - vitest: 1640 pasan;
+  - build: correcta.
+- Publicado en `origin`.
+
 Pendiente:
 
 - Decidir si se hace más agresiva la IA.

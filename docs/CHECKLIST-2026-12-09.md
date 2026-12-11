@@ -157,7 +157,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 126. ⚪ ~~Rompecabezas «gana este turno»~~ — descartado por el propietario
 127. ⚪ ~~Partida a tres bandos~~ — descartado por el propietario
 128. ⚪ ~~Modo caos~~ — descartado por el propietario
-129. 🔴 Liga contra la IA — el único modo nuevo que se hará, cuando la IA esté entrenada; diseño en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md)
+129. 🟢 Liga contra la IA — hecha el 11 dic. (ver 263); diseño en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md)
 130. ⚪ ~~Carta heredada en la Torre~~ — descartado por el propietario
 131. ⚪ ~~Contrarreloj por turno~~ — descartado por el propietario
 132. ⚪ ~~Batalla de comandantes~~ — descartado por el propietario
