@@ -48,5 +48,9 @@ test('la liga termina en copa y la copa en campeón', async ({ page }) => {
     }, url)
   }
   await expect(page.getByTestId('campeon-liga')).toBeVisible({ timeout: 60000 })
+  // Resumen de la temporada: ganó toda la liga y cayó en cuartos.
+  const summary = page.getByTestId('resumen-temporada')
+  await expect(summary).toContainText('25 de 25')
+  await expect(summary).toContainText('Llegaste a cuartos de final')
   if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/liga-campeon.png`, fullPage: true })
 })

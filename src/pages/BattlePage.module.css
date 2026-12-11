@@ -582,6 +582,7 @@
 .survey button { min-height: 32px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.18); background: none; color: inherit; cursor: pointer; font-size: 11px; }
 .survey button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold-bright); background: rgba(215,180,103,.12); }
 .rematchWaiting { margin: -12px 0 20px; color: var(--gold); font-size: 11px; }
+.leagueNote { margin: -6px 0 18px; padding: 8px 14px; border: 1px solid #e9c78066; border-radius: 999px; color: #ffe7a8; background: #e9c78014; font-size: 13px; font-weight: 700; text-align: center; }
 /* Botón secundario, discreto a propósito: es para quien quiera dar feedback
    detallado, no una acción principal de la pantalla de resultado. */
 .downloadLog { display: block; width: 100%; margin-top: 14px; padding: 8px; border: 1px dashed rgba(255,255,255,.18); background: none; color: #8f8b82; cursor: pointer; font-size: 10px; letter-spacing: .04em; transition: color .15s ease, border-color .15s ease; }

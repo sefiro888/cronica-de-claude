@@ -22,6 +22,10 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   const play = page.getByTestId('jugar-liga')
   await expect(play).toBeEnabled({ timeout: 20000 })
   await expect(page.getByText('Jornada 1 de 25')).toBeVisible()
+  // Ficha del rival y tu calendario de 25 partidos, con la jornada 1 marcada.
+  await expect(page.getByTestId('ficha-rival')).toContainText('puntos')
+  await expect(page.getByTestId('calendario-liga').locator('li')).toHaveCount(25)
+  await expect(page.getByTestId('calendario-liga').locator('li[data-current]')).toContainText('J1')
   if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/liga-jornada.png`, fullPage: true })
 
   await play.click()
@@ -35,11 +39,20 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   }, url)
   const back = page.getByTestId('volver-liga')
   await expect(back).toBeVisible({ timeout: 15000 })
+  await expect(page.getByTestId('nota-liga')).toContainText(/Liga: vas \d+\.º con 3 puntos/)
   await back.click()
   await expect(page).toHaveURL(/\/liga$/)
   await expect(page.getByText('Jornada 2 de 25')).toBeVisible({ timeout: 20000 })
   const mine = page.getByTestId('clasificacion-liga').locator('tr[data-me]')
   await expect(mine.locator('td').nth(6)).toHaveText('3')
+  await expect(page.getByTestId('calendario-liga').locator('li').first()).toHaveAttribute('data-result', 'win')
+  // Abandonar pide confirmación dentro de la página; «Seguir jugando» la cancela.
+  await page.getByRole('button', { name: 'Abandonar la temporada' }).click()
+  await page.getByTestId('confirmar-abandono').getByRole('button', { name: 'Seguir jugando' }).click()
+  await expect(page.getByText('Jornada 2 de 25')).toBeVisible()
+  await page.getByRole('button', { name: 'Abandonar la temporada' }).click()
+  await page.getByRole('button', { name: 'Sí, abandonar' }).click()
+  await expect(page.getByTestId('empezar-liga')).toBeVisible()
   if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/liga-jornada2.png`, fullPage: true })
 })
 

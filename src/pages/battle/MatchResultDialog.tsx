@@ -32,6 +32,8 @@ interface MatchResultDialogProps {
   isTower?: boolean
   onTower: () => void
   isLeague?: boolean
+  /** Cómo queda el jugador en la Liga tras este partido. */
+  leagueNote?: string
   onLeague?: () => void
   rematchPeer: boolean
   onRematch: () => void
@@ -182,6 +184,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             ))}
           </div>
         )}
+        {props.leagueNote && <p className={styles.leagueNote} data-testid="nota-liga">{props.leagueNote}</p>}
         {/* En PvP la revancha exige que los dos lados la pidan: uno solo
             repitiendo no basta, sería jugar contra un rival que no lo sabe. */}
         {props.isPvp && props.rematchSelf && !props.rematchPeer && (

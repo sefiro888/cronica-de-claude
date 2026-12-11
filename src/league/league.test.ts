@@ -152,3 +152,20 @@ describe('Liga contra la IA: copa', () => {
     expect(playerTie(outsider)).toBeUndefined()
   })
 })
+
+describe('Liga contra la IA: tu temporada', () => {
+  it('calendario de 25 partidos, racha y mejor victoria', async () => {
+    const { teamCalendar, seasonSummary } = await import('./league')
+    const season = playLeague(createSeason(TEAMS, PLAYER, 61))
+    expect(teamCalendar(season, PLAYER)).toHaveLength(25)
+    const summary = seasonSummary(season, PLAYER)
+    // En la liga de prueba gana siempre el de menor índice: PLAYER (TEAMS[0]) lo gana todo.
+    expect(summary).toMatchObject({ played: 25, won: 25, lost: 0, longestWinStreak: 25 })
+    expect(summary.bestWin?.margin).toBe(30)
+    expect(summary.cupReach).toBe('quarter')
+    const last = seasonSummary(season, TEAMS[25]!)
+    expect(last.won).toBe(0)
+    expect(last.bestWin).toBeUndefined()
+    expect(last.cupReach).toBeUndefined()
+  })
+})

@@ -1,5 +1,5 @@
 import type { MatchState } from '../game'
-import type { LeagueResult } from './league'
+import { standings, tieScore, type LeagueResult, type LeagueSeason } from './league'
 
 /**
  * Partido de liga jugado de verdad: el jugador ocupa siempre el asiento
@@ -59,4 +59,25 @@ export const leagueStartOf = (match: MatchState): Pick<MatchState, 'players'> =>
   const start = (match as LeagueStamped).leagueStart
   if (!start) return match
   return { players: { ...match.players, player: { ...match.players.player, nexusHealth: start.player }, ai: { ...match.players.ai, nexusHealth: start.ai } } }
+}
+
+/**
+ * Línea para el diálogo de final de partido: cómo queda el jugador tras
+ * anotar el resultado. En liga, puesto y puntos; en copa, el cruce.
+ */
+export const leagueStandingNote = (season: LeagueSeason | undefined): string | undefined => {
+  if (!season) return undefined
+  const table = standings(season)
+  const index = table.findIndex((row) => row.team === season.playerTeam)
+  const row = table[index]
+  if (season.phase === 'league' && row) return `Liga: vas ${index + 1}.º con ${row.points} puntos`
+  const tie = [...season.cup].reverse().find((entry) => entry.a === season.playerTeam || entry.b === season.playerTeam)
+  if (!tie) return row ? `Liga terminada: acabaste ${index + 1}.º, fuera de la copa` : undefined
+  const [a, b] = tieScore(tie)
+  const mine = tie.a === season.playerTeam ? a : b
+  const theirs = tie.a === season.playerTeam ? b : a
+  const stage = tie.stage === 'quarter' ? 'cuartos' : tie.stage === 'semi' ? 'semifinal' : 'final'
+  if (season.champion === season.playerTeam) return '¡Campeón de la Copa del Nexo!'
+  if (tie.winner) return tie.winner === season.playerTeam ? `Copa: pasas la ${stage} ${mine} – ${theirs}` : `Copa: caes en ${stage} ${mine} – ${theirs}`
+  return `Copa, ${stage}: vas ${mine} – ${theirs}`
 }

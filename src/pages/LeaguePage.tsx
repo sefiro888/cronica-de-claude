@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { FACTION_BY_ID, STARTER_DECKS, type FactionId } from '../game'
+import { COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck, type FactionId } from '../game'
 import { FactionSigil } from '../components/FactionSigil'
 import {
-  CUP_TEAMS, positionChange, roundCount, roundFixtures, standings, tieScore, type CupStage, type CupTie, type LeagueSeason,
+  CUP_TEAMS, fixtureMargin, positionChange, roundCount, roundFixtures, seasonSummary, standings, teamCalendar, tieScore,
+  type CupStage, type CupTie, type LeagueSeason,
 } from '../league/league'
 import { nextSimulation, playerMatchUp, useLeague } from '../store/league'
 import { usePreferences } from '../store/preferences'
@@ -42,15 +43,16 @@ function Standings({ season }: { season: LeagueSeason }) {
     <section className={styles.panel} aria-labelledby="clasificacion">
       <h2 id="clasificacion">Clasificación</h2>
       <table className={styles.table} data-testid="clasificacion-liga">
+        <caption className={styles.srOnly}>Clasificación de la liga: puesto, facción, partidos jugados, ganados, perdidos, diferencia de Nexo, puntos y últimos resultados. Los {CUP_TEAMS} primeros van a la copa.</caption>
         <thead>
-          <tr><th>#</th><th className={styles.left}>Facción</th><th title="Partidos jugados">PJ</th><th title="Ganados">G</th><th title="Perdidos">P</th>
-            <th title="Diferencia de Nexo: Vida quitada menos Vida perdida">Dif.</th><th>Pts</th><th className={styles.formHead}>Últimos</th></tr>
+          <tr><th scope="col">#</th><th scope="col" className={styles.left}>Facción</th><th scope="col" title="Partidos jugados"><abbr title="Partidos jugados">PJ</abbr></th><th scope="col"><abbr title="Ganados">G</abbr></th><th scope="col"><abbr title="Perdidos">P</abbr></th>
+            <th scope="col" title="Diferencia de Nexo: Vida quitada menos Vida perdida">Dif.</th><th scope="col"><abbr title="Puntos">Pts</abbr></th><th scope="col" className={styles.formHead}>Últimos</th></tr>
         </thead>
         <tbody>
           {rows.map((row, index) => {
             const change = positionChange(season, row.team)
             return (
-              <tr key={row.team} data-me={row.team === season.playerTeam || undefined} data-cup={index < CUP_TEAMS || undefined}
+              <tr key={row.team} data-me={row.team === season.playerTeam || undefined} aria-current={row.team === season.playerTeam ? 'true' : undefined} data-cup={index < CUP_TEAMS || undefined}
                 data-cut={index === CUP_TEAMS - 1 || undefined}>
                 <td className={styles.position}>
                   {index + 1}
@@ -60,7 +62,9 @@ function Standings({ season }: { season: LeagueSeason }) {
                 <td>{row.played}</td><td>{row.won}</td><td>{row.lost}</td>
                 <td>{row.nexusDiff > 0 ? `+${row.nexusDiff}` : row.nexusDiff}</td>
                 <td className={styles.points}>{row.points}</td>
-                <td className={styles.form}>{row.form.map((mark, at) => <b key={at} data-win={mark === 'W' || undefined}>{mark === 'W' ? 'V' : 'D'}</b>)}</td>
+                <td className={styles.form} aria-label={`Últimos: ${row.form.map((mark) => (mark === 'W' ? 'victoria' : 'derrota')).join(', ') || 'ninguno'}`}>
+                  {row.form.map((mark, at) => <b key={at} aria-hidden="true" data-win={mark === 'W' || undefined}>{mark === 'W' ? 'V' : 'D'}</b>)}
+                </td>
               </tr>
             )
           })}
@@ -133,11 +137,83 @@ function Bracket({ season }: { season: LeagueSeason }) {
   )
 }
 
+/** Mejora 2: tus 25 partidos de liga, con el de la jornada en curso marcado. */
+function MyCalendar({ season }: { season: LeagueSeason }) {
+  const fixtures = teamCalendar(season, season.playerTeam)
+  return (
+    <section className={styles.panel} aria-labelledby="calendario">
+      <h2 id="calendario">Tu calendario</h2>
+      <ol className={styles.calendar} data-testid="calendario-liga">
+        {fixtures.map((fixture) => {
+          const rival = fixture.home === season.playerTeam ? fixture.away : fixture.home
+          const won = fixture.result && fixture.result.winner === season.playerTeam
+          const current = season.phase === 'league' && fixture.round === season.round
+          const margin = fixtureMargin(fixture, season.playerTeam)
+          return (
+            <li key={fixture.round} data-current={current || undefined} aria-current={current ? 'step' : undefined}
+              data-result={fixture.result ? (won ? 'win' : 'loss') : undefined}>
+              <span className={styles.calendarRound}>J{fixture.round + 1}</span>
+              <Team team={rival} me={season.playerTeam} compact />
+              <small>{fixture.home === season.playerTeam ? 'casa' : 'fuera'}</small>
+              <b>{fixture.result ? `${won ? 'V' : 'D'} ${margin > 0 ? `+${margin}` : margin}` : current ? 'ahora' : '—'}</b>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
+
+/** Mejora 3: cómo llega el rival y qué pasó la última vez. */
+function RivalScouting({ season, rival }: { season: LeagueSeason; rival: string }) {
+  const table = standings(season)
+  const index = table.findIndex((row) => row.team === rival)
+  const row = table[index]
+  const meeting = season.fixtures.find((fixture) => fixture.result
+    && ((fixture.home === rival && fixture.away === season.playerTeam) || (fixture.home === season.playerTeam && fixture.away === rival)))
+  if (!row) return null
+  return (
+    <p className={styles.scouting} data-testid="ficha-rival">
+      <span>{nameOf(rival)}: <strong>{index + 1}.º</strong> con {row.points} puntos</span>
+      {row.form.length > 0 && <span className={styles.form} aria-label={`Racha del rival: ${row.form.map((mark) => (mark === 'W' ? 'victoria' : 'derrota')).join(', ')}`}>
+        {row.form.map((mark, at) => <b key={at} aria-hidden="true" data-win={mark === 'W' || undefined}>{mark === 'W' ? 'V' : 'D'}</b>)}
+      </span>}
+      {meeting && <span>En liga {meeting.result!.winner === season.playerTeam ? 'le ganaste' : 'te ganó'} ({meeting.result!.turns} turnos)</span>}
+    </p>
+  )
+}
+
+const CUP_REACH_LABEL = { quarter: 'cuartos de final', semi: 'semifinales', final: 'la final', champion: 'campeón' } as const
+
+/** Mejora 5: el resumen de tu temporada, en cuanto termina la liga. */
+function MySeason({ season }: { season: LeagueSeason }) {
+  const summary = seasonSummary(season, season.playerTeam)
+  const position = standings(season).findIndex((row) => row.team === season.playerTeam) + 1
+  return (
+    <section className={styles.panel} aria-labelledby="tu-temporada" data-testid="resumen-temporada">
+      <h2 id="tu-temporada">Tu temporada</h2>
+      <dl className={styles.summary}>
+        <div><dt>Puesto en liga</dt><dd>{position}.º</dd></div>
+        <div><dt>Victorias</dt><dd>{summary.won} de {summary.played}</dd></div>
+        <div><dt>Mejor racha</dt><dd>{summary.longestWinStreak} seguidas</dd></div>
+        {summary.bestWin && <div><dt>Mejor victoria</dt><dd>+{summary.bestWin.margin} a {nameOf(summary.bestWin.rival)} (J{summary.bestWin.round + 1})</dd></div>}
+        <div><dt>Copa</dt><dd>{summary.cupReach ? (summary.cupReach === 'champion' ? '¡Campeón!' : `Llegaste a ${CUP_REACH_LABEL[summary.cupReach]}`) : 'No entraste'}</dd></div>
+      </dl>
+    </section>
+  )
+}
+
 export function LeaguePage() {
   const navigate = useNavigate()
   const { season, history, simulating, start, abandon, simulatePending } = useLeague()
   const selectedDeckId = usePreferences((state) => state.selectedDeckId)
+  const commanderByDeck = usePreferences((state) => state.commanderByDeck)
+  const setCommander = usePreferences((state) => state.setCommander)
   const [choice, setChoice] = useState(selectedDeckId)
+  const [confirmAbandon, setConfirmAbandon] = useState(false)
+  const chosenDeck = STARTER_DECKS.find((deck) => deck.id === choice)
+  const leaders = chosenDeck ? COMMANDERS.filter((option) => option.faction === chosenDeck.faction) : []
+  const leader = chosenDeck ? commanderForDeck(chosenDeck, commanderByDeck[chosenDeck.id]) : undefined
   const pending = season ? nextSimulation(season) : undefined
 
   // Lo que no juega el jugador se simula solo al entrar.
@@ -166,6 +242,18 @@ export function LeaguePage() {
               </button>
             ))}
           </div>
+          {chosenDeck && leader && leaders.length > 1 && (
+            <div className={styles.leaders} role="group" aria-label={`Comandante de ${FACTION_BY_ID[chosenDeck.faction].name}`}>
+              <span>Al mando</span>
+              {leaders.map((option) => (
+                <button key={option.id} type="button" aria-pressed={option.id === leader.id} data-selected={option.id === leader.id || undefined}
+                  onClick={() => setCommander(chosenDeck.id, option.id)} title={option.rules}>
+                  {option.name}
+                </button>
+              ))}
+              <small>{leader.rules}</small>
+            </div>
+          )}
           <button type="button" className={styles.primary} data-testid="empezar-liga" onClick={() => start(choice)}>Empezar la temporada</button>
         </section>
         {history.length > 0 && (
@@ -223,27 +311,39 @@ export function LeaguePage() {
             <b>vs</b>
             <Team team={rival} me={season.playerTeam} />
           </div>
+          <RivalScouting season={season} rival={rival} />
           <button type="button" className={styles.primary} data-testid="jugar-liga" onClick={() => navigate('/battle?liga=1')}>
             Jugar el partido
           </button>
-          {simulating && <p className={styles.live}>Los demás partidos se están jugando ahora mismo…</p>}
+          <p className={styles.live} role="status" aria-live="polite">{simulating ? 'Los demás partidos se están jugando ahora mismo…' : ''}</p>
         </section>
       )}
       {!matchUp && season.phase !== 'finished' && (
         <section className={styles.next}>
           <small>{season.phase === 'cup' ? 'Ya no sigues en la copa' : 'Jornada en juego'}</small>
-          <p className={simulating ? styles.live : undefined}>{simulating ? (season.phase === 'cup' ? 'La copa se está jugando: mira cómo avanza el cuadro.' : 'Se están jugando los demás partidos…') : 'Todo listo.'}</p>
+          <p className={simulating ? styles.live : undefined} role="status" aria-live="polite">{simulating ? (season.phase === 'cup' ? 'La copa se está jugando: mira cómo avanza el cuadro.' : 'Se están jugando los demás partidos…') : 'Todo listo.'}</p>
         </section>
       )}
 
+      {season.phase !== 'league' && <MySeason season={season} />}
       {season.phase !== 'league' && <Bracket season={season} />}
       <div className={styles.columns}>
         <Standings season={season} />
-        <RoundResults key={season.round} season={season} />
+        <div className={styles.side}>
+          <RoundResults key={season.round} season={season} />
+          <MyCalendar season={season} />
+        </div>
       </div>
-      <button type="button" className={styles.abandon} onClick={() => { if (window.confirm('¿Abandonar esta temporada? Se perderá lo jugado.')) abandon() }}>
-        Abandonar la temporada
-      </button>
+      {/* Mejora 7: confirmación dentro de la página, no la ventana del navegador. */}
+      {confirmAbandon ? (
+        <div className={styles.confirm} role="alertdialog" aria-labelledby="abandonar-titulo" data-testid="confirmar-abandono">
+          <strong id="abandonar-titulo">¿Abandonar esta temporada? Se perderá todo lo jugado.</strong>
+          <button type="button" className={styles.danger} onClick={() => { setConfirmAbandon(false); abandon() }} autoFocus>Sí, abandonar</button>
+          <button type="button" className={styles.cancel} onClick={() => setConfirmAbandon(false)}>Seguir jugando</button>
+        </div>
+      ) : (
+        <button type="button" className={styles.abandon} onClick={() => setConfirmAbandon(true)}>Abandonar la temporada</button>
+      )}
     </div>
   )
 }

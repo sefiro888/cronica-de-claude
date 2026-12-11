@@ -324,3 +324,55 @@ export const playerTie = (season: LeagueSeason): CupTie | undefined =>
 
 /** Cuántas victorias lleva cada equipo de un cruce: para pintar «1 – 0». */
 export const tieScore = (tie: CupTie): readonly [number, number] => [winsOf(tie, tie.a), winsOf(tie, tie.b)]
+
+// ── Tu temporada ─────────────────────────────────────────────────────────────
+
+/** Los partidos de liga de un equipo, por jornada. */
+export const teamCalendar = (season: LeagueSeason, team: string): LeagueFixture[] =>
+  season.fixtures.filter((fixture) => fixture.home === team || fixture.away === team).sort((a, b) => a.round - b.round)
+
+/** Diferencia de Nexo de un partido visto por un equipo (positiva si quitó más de lo que perdió). */
+export const fixtureMargin = (fixture: LeagueFixture, team: string): number => {
+  if (!fixture.result) return 0
+  const { homeLost, awayLost } = fixture.result
+  return fixture.home === team ? awayLost - homeLost : homeLost - awayLost
+}
+
+export interface SeasonSummary {
+  readonly played: number
+  readonly won: number
+  readonly lost: number
+  readonly longestWinStreak: number
+  /** La victoria con más diferencia de Nexo. */
+  readonly bestWin?: { readonly rival: string; readonly margin: number; readonly round: number }
+  /** Hasta dónde llegó en la copa: undefined si no entró. */
+  readonly cupReach?: CupStage | 'champion'
+}
+
+export const seasonSummary = (season: LeagueSeason, team: string): SeasonSummary => {
+  const played = teamCalendar(season, team).filter((fixture) => fixture.result)
+  let streak = 0
+  let longest = 0
+  let bestWin: SeasonSummary['bestWin']
+  for (const fixture of played) {
+    const won = fixture.result!.winner === team
+    streak = won ? streak + 1 : 0
+    longest = Math.max(longest, streak)
+    const margin = fixtureMargin(fixture, team)
+    if (won && (!bestWin || margin > bestWin.margin)) {
+      bestWin = { rival: fixture.home === team ? fixture.away : fixture.home, margin, round: fixture.round }
+    }
+  }
+  const ties = season.cup.filter((tie) => tie.a === team || tie.b === team)
+  const order: CupStage[] = ['quarter', 'semi', 'final']
+  const furthest = ties.map((tie) => tie.stage).sort((a, b) => order.indexOf(b) - order.indexOf(a))[0]
+  const won = played.filter((fixture) => fixture.result!.winner === team).length
+  return {
+    played: played.length,
+    won,
+    lost: played.length - won,
+    longestWinStreak: longest,
+    bestWin,
+    cupReach: season.champion === team ? 'champion' : furthest,
+  }
+}

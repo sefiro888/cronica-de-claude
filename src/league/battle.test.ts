@@ -32,3 +32,17 @@ describe('marca de partido de liga', () => {
     expect(leagueStartOf(later).players.ai.nexusHealth).toBe(30)
   })
 })
+
+describe('nota de Liga al acabar el partido', () => {
+  it('en liga dice puesto y puntos', async () => {
+    const { leagueStandingNote } = await import('./battle')
+    const { createSeason, recordLeagueResult, playerFixture } = await import('./league')
+    const { STARTER_DECKS } = await import('../game')
+    const teams = STARTER_DECKS.map((deck) => deck.id)
+    let season = createSeason(teams, teams[0]!, 8)
+    const mine = playerFixture(season)!
+    season = recordLeagueResult(season, mine, { winner: teams[0]!, turns: 10, homeLost: 0, awayLost: 35, simulated: false })
+    expect(leagueStandingNote(season)).toBe('Liga: vas 1.º con 3 puntos')
+    expect(leagueStandingNote(undefined)).toBeUndefined()
+  })
+})

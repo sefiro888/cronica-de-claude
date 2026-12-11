@@ -80,7 +80,7 @@ import { rejoinRoom } from '../multiplayer/room'
 import { clearTicket, readTicket } from '../multiplayer/ticket'
 import { usePreferences } from '../store/preferences'
 import { fixtureSeed, playerMatchUp, useLeague } from '../store/league'
-import { isLeagueStamped, leagueMatchIsPrepared, leagueMatchKey, leagueStartOf, playerLeagueResult, prepareLeagueMatch } from '../league/battle'
+import { isLeagueStamped, leagueStandingNote, leagueMatchIsPrepared, leagueMatchKey, leagueStartOf, playerLeagueResult, prepareLeagueMatch } from '../league/battle'
 import { opponentForFloor, towerBattleSetup, prepareTowerMatch, towerCanEnter, towerMatchIsPrepared, useTower } from '../store/tower'
 import { summarizeRecords, useRecords } from '../store/records'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
@@ -166,6 +166,9 @@ export function BattlePage() {
   const isTowerMatch = searchParams.get('tower') === '1'
   /** «?liga=1»: el partido de la jornada (o del cruce de copa) de la Liga. */
   const isLeagueMatch = searchParams.get('liga') === '1'
+  const leagueSeason = useLeague((state) => state.season)
+  // Se calcula solo cuando cambia la temporada, no en cada redibujado de la batalla.
+  const leagueNote = useMemo(() => (isLeagueMatch ? leagueStandingNote(leagueSeason) : undefined), [isLeagueMatch, leagueSeason])
   // Lección del tutorial jugable (`/battle?leccion=…`): partida preparada y
   // determinista, así que el estado de partida «al empezar» se reconstruye
   // siempre igual para comparar las metas.
@@ -2021,6 +2024,7 @@ export function BattlePage() {
           isPvp={Boolean(room)}
           isTower={isTowerMatch}
           isLeague={isLeagueMatch}
+          leagueNote={leagueNote}
           onLeague={() => { store.reset(); navigate('/liga') }}
           onTower={() => { store.reset(); navigate('/tower') }}
           rematchSelf={rematchSelf}
