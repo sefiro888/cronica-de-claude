@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { FACTION_BY_ID, type CommanderDefinition } from '../../game'
 import { withBase } from '../../utils/assets'
 import styles from './FinishingBlow.module.css'
@@ -13,10 +13,14 @@ export const FINISHING_BLOW_MS = 2200
  * cualquier otro ataque); la escena no decide nada.
  */
 export function FinishingBlow({ commander, attackerName, onDone }: { commander: CommanderDefinition; attackerName: string; onDone: () => void }) {
+  // El temporizador se arma una sola vez: si dependiera de `onDone`, cada
+  // redibujado del padre lo reiniciaría y el golpe no llegaría nunca.
+  const done = useRef(onDone)
+  useEffect(() => { done.current = onDone })
   useEffect(() => {
-    const timer = window.setTimeout(onDone, FINISHING_BLOW_MS)
+    const timer = window.setTimeout(() => done.current(), FINISHING_BLOW_MS)
     return () => window.clearTimeout(timer)
-  }, [onDone])
+  }, [])
   return (
     <div className={styles.scene} style={{ '--accent': FACTION_BY_ID[commander.faction].accentColor } as CSSProperties} role="status" aria-live="assertive">
       <span className={styles.darken} aria-hidden="true" />

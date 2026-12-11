@@ -66,6 +66,7 @@ import { GameIcon } from '../components/GameIcon'
 import { inspectionStatuses } from '../battle/inspectionStatuses'
 import { useNetworkSync } from '../multiplayer/useNetworkSync'
 import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
+import { playSynthCue } from '../services/audio'
 import { REPLAY_MARK } from '../store/match'
 import { threatLinks } from '../battle/threats'
 import { TRAIT_FX_MS, type TraitFx } from '../battle/TraitFlourish'
@@ -818,11 +819,15 @@ export function BattlePage() {
     state.selectPiece(undefined)
   }, [])
   // Al acabar la escena del golpe de gracia se lanza el ataque al Nexo de verdad.
-  const launchFinisher = useCallback(() => {
+  // Identidad estable a propósito (11 dic.): la escena cuenta su tiempo en un
+  // efecto que dependía de esta función, y como la página se redibuja con
+  // cada cambio del almacén, el temporizador se reiniciaba y el ataque podía
+  // no llegar nunca. El propietario lo vio: «Rematar» no hacía nada.
+  const launchFinisher = useStableCallback(() => {
     const pieceId = finishing
     setFinishing(undefined)
     if (pieceId && doAction({ type: 'attack-nexus', playerId: ME, attackerId: pieceId })) finishSelection()
-  }, [finishing, doAction, finishSelection, ME])
+  })
 
   // Soltar una carta sobre una casilla la juega ahí directamente. Se mantiene
   // en un ref porque quien lo dispara es el hook de arrastre, montado antes de
@@ -1470,9 +1475,17 @@ export function BattlePage() {
           {/* Rematar: sale cuando una unidad propia puede derribar el Nexo
               rival este turno; lanza la escena del comandante y luego el golpe. */}
           {finisher && !finishing && !photoMode && (
-            <button type="button" className={styles.finishButton} onClick={() => setFinishing(finisher.pieceId)}>
-              <span aria-hidden="true">⚔</span> Rematar
-              <small>Golpe de gracia al Nexo rival</small>
+            <button type="button" className={styles.finishButton} data-testid="rematar"
+              onClick={() => {
+                if (!preferences.muted) playSynthCue('spotlight')
+                // Sin comandante no hay escena: se golpea directamente.
+                if (COMMANDER_BY_ID[match.players[ME].commanderId]) setFinishing(finisher.pieceId)
+                else if (doAction({ type: 'attack-nexus', playerId: ME, attackerId: finisher.pieceId })) finishSelection()
+              }}>
+              <span className={styles.finishEmbers} aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ '--i': index } as CSSProperties} />)}</span>
+              <span className={styles.finishSwords} aria-hidden="true">⚔</span>
+              <span className={styles.finishLabel}>Rematar</span>
+              <small>Golpe de gracia al Nexo rival ({finisher.damage} de daño)</small>
             </button>
           )}
           {/* Repetir la última jugada a cámara lenta: el estado no cambia, solo
