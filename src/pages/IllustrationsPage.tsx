@@ -14,6 +14,10 @@ import styles from './IllustrationsPage.module.css'
  * facción, lee su introducción, y SOLO ENTONCES aparecen sus ilustraciones—
  * en vez de volcar las 362 cartas de las 14 facciones juntas de golpe.
  */
+/** Ilustraciones de una facción: sus cartas más su comandante. */
+const illustrationCount = (faction: FactionId): number =>
+  cardsForFaction(faction).length + COMMANDERS.filter((candidate) => candidate.faction === faction).length
+
 export function IllustrationsPage() {
   const [params, setParams] = useSearchParams()
   const [inspected, setInspected] = useState<CardDefinition>()
@@ -42,20 +46,31 @@ export function IllustrationsPage() {
         </header>
         <p className={styles.intro}>Elige una facción para conocerla y ver su arte, sin marcos ni estadísticas de por medio.</p>
         <div className={styles.pickerGrid}>
-          {PLAYABLE_FACTIONS.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              className={styles.pickerTile}
-              data-faction={option.id}
-              style={{ '--faction-color': option.color, '--faction-accent': option.accentColor } as CSSProperties}
-              onClick={() => selectFaction(option.id)}
-            >
-              <FactionSigil faction={option.id} size="large" />
-              <strong>{FACTION_LABELS[option.id]}</strong>
-              <span>{option.description}</span>
-            </button>
-          ))}
+          {/* Fichas de facción (11 dic., a petición del propietario): antes
+              eran un icono diminuto sobre una tarjeta oscura casi vacía. Ahora
+              cada una lleva de fondo el retrato de su comandante, el emblema
+              en un medallón y cuántas ilustraciones guarda. */}
+          {PLAYABLE_FACTIONS.map((option) => {
+            const leader = COMMANDERS.find((candidate) => candidate.faction === option.id)
+            return (
+              <button
+                key={option.id}
+                type="button"
+                className={styles.pickerTile}
+                data-faction={option.id}
+                data-testid="ficha-faccion"
+                style={{ '--faction-color': option.color, '--faction-accent': option.accentColor } as CSSProperties}
+                onClick={() => selectFaction(option.id)}
+              >
+                {leader && <img className={styles.pickerArt} src={withBase(leader.art.webp)} alt="" loading="lazy" decoding="async" />}
+                <span className={styles.pickerShade} aria-hidden="true" />
+                <span className={styles.pickerMedal}><FactionSigil faction={option.id} size="large" /></span>
+                <strong>{FACTION_LABELS[option.id]}</strong>
+                <span className={styles.pickerText}>{option.description}</span>
+                <small className={styles.pickerCount}>{illustrationCount(option.id)} ilustraciones{leader ? ` · ${leader.name}` : ''}</small>
+              </button>
+            )
+          })}
         </div>
         {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
       </div>

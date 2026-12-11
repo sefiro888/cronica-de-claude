@@ -21,6 +21,40 @@
 .pickerTile strong { font-family: var(--display); font-size: 17px; font-weight: 600; }
 .pickerTile span { color: #a49f93; font-size: 12px; line-height: 1.5; }
 
+/* Fichas con arte (11 dic.): retrato del comandante de fondo, sombra que deja
+   leer el texto, medallón con el emblema y recuento de ilustraciones. */
+.pickerTile {
+  position: relative; isolation: isolate; overflow: hidden; justify-content: flex-end;
+  min-height: 270px; padding: 20px 16px 16px; border-color: color-mix(in srgb, var(--faction-accent) 30%, transparent); border-radius: 10px;
+  background: #0b0d14;
+  box-shadow: 0 10px 26px #0008;
+  transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+.pickerArt {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+  filter: saturate(1.05) brightness(.85); transform: scale(1.02); transition: transform 500ms ease, filter 300ms ease;
+}
+.pickerShade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, transparent 18%, color-mix(in srgb, var(--faction-color) 30%, #07080dcc) 56%, #07080d 88%),
+    radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--faction-accent) 32%, transparent), transparent 60%);
+}
+.pickerMedal {
+  display: grid; place-items: center; width: 62px; height: 62px; margin-bottom: 2px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--faction-accent) 40%, #1a1c26), #090a10 72%);
+  box-shadow: 0 0 0 1.5px var(--faction-accent), 0 0 20px color-mix(in srgb, var(--faction-accent) 55%, transparent), 0 6px 14px #000a;
+}
+.pickerTile strong { font-size: 19px; text-shadow: 0 2px 6px #000, 0 0 16px color-mix(in srgb, var(--faction-accent) 50%, transparent); }
+.pickerTile .pickerText { color: #e3ddd0; text-shadow: 0 1px 3px #000; }
+.pickerCount { color: var(--faction-accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 3px #000; }
+.pickerTile:hover, .pickerTile:focus-visible {
+  border-color: var(--faction-accent); transform: translateY(-4px);
+  box-shadow: 0 16px 34px #000a, 0 0 26px color-mix(in srgb, var(--faction-accent) 40%, transparent);
+}
+.pickerTile:hover .pickerArt, .pickerTile:focus-visible .pickerArt { transform: scale(1.08); filter: saturate(1.15) brightness(1); }
+@media (prefers-reduced-motion: reduce) { .pickerTile, .pickerArt { transition: none; } }
+
 /* ── Paso 2: introducción a la facción ── */
 .introStage {
   margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 14px;
