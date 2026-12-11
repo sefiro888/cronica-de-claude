@@ -21,3 +21,13 @@ test('la Galería muestra la historia de una mítica según tus partidas', async
   await expect(page.getByRole('dialog')).toBeVisible({ timeout: 20000 })
   await expect(page.getByTestId('historia-carta')).toHaveCount(0)
 })
+
+test('Mazos cuenta la historia del comandante y nombra tipos en español', async ({ page }) => {
+  await page.goto('/decks')
+  const story = page.getByTestId('historia-comandante')
+  await expect(story).toBeVisible({ timeout: 20000 })
+  await story.locator('summary').click()
+  await expect(story.locator('p')).toContainText(/\w{20,}|.{60,}/)
+  await expect(page.getByText(/· (Common|Uncommon|Rare|Mythic)\b/)).toHaveCount(0)
+  await expect(page.getByText('Unidad · Común').first()).toBeVisible()
+})

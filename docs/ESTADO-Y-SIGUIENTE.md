@@ -158,6 +158,13 @@ Pruebas:
   - vitest: 1652 pasan;
   - e2e de barrido, historia, liga, copa, battle-ui, duelos (17), crónica, galería, inspector y obstáculos: todas pasan.
 
+**Ampliación de la 111 y un fallo de idioma.**
+
+- Los 32 comandantes tienen su historia (`COMMANDER_STORIES` en `cardStories.ts`). Se despliega en Mazos, bajo el comandante del mazo elegido: «Historia de Kaela».
+- **Fallo:** en la lista de cartas de Mazos, el tipo y la rareza salían en inglés («unit · common»). Ahora usa `CARD_TYPE_LABELS` y `RARITY_LABELS`: «Unidad · Común».
+- Un barrido de texto en las 11 páginas no encontró más palabras en inglés.
+- Prueba: la e2e `historia-carta` cubre las dos cosas.
+
 **Arreglo de la comprobación de GitHub.** El flujo «Comprobar» fallaba desde la mejora 92 (b18adfd): `eslint .` revisaba `public/assets/basis/basis_transcoder.js`, que es código compilado de terceros. Se añadió esa carpeta a `ignores` de `eslint.config.js` y la comprobación vuelve a pasar (commit f5d3556).
 
 Publicado: bd0f0e1 y f5d3556 en origin; GitHub Pages desplegó bien.

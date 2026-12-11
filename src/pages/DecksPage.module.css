@@ -68,6 +68,10 @@
 .factionMark span { transform: rotate(-45deg); }
 .summary h2 { margin: 25px 0 4px; font-family: var(--display); font-size: 30px; font-weight: 500; }
 .commander { color: var(--gold); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.commanderStory { margin: 8px 0 4px; color: #cfc6b2; font-size: 13px; line-height: 1.5; }
+.commanderStory summary { cursor: pointer; color: var(--gold); font-size: 12px; font-weight: 700; }
+.commanderStory summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.commanderStory p { margin: 6px 0 0; font-style: italic; }
 .commanderRule { margin: 21px 0; padding: 14px; border-left: 2px solid var(--gold); color: #a9a59c; font-size: 12px; line-height: 1.55; background: rgba(255,255,255,.022); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.08); }
 .stat { padding: 14px 7px; text-align: center; border-right: 1px solid rgba(255,255,255,.08); }

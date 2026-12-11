@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, STARTER_DECKS, cardsForFaction, validateDeck } from '../game'
 import type { DeckDefinition, DeckEntry } from '../game'
 import { CardInspector } from '../components'
+import { CARD_TYPE_LABELS } from '../components/Card'
+import { RARITY_LABELS } from '../components/RarityGem'
 import { FactionSigil } from '../components/FactionSigil'
 import { usePreferences } from '../store/preferences'
 import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeByOpponent, summarizeRecords, useRecords } from '../store/records'
 import { evaluateAchievements } from '../store/achievements'
 import { diaryEntries } from '../store/commanderDiary'
 import { withBase } from '../utils/assets'
+import { COMMANDER_STORIES } from '../game/cardStories'
 import { decodeDeckCode, encodeDeckCode } from '../utils/deckCode'
 import styles from './DecksPage.module.css'
 
@@ -174,6 +177,12 @@ function DeckEditor({ selected, selectDeck }: { selected: DeckDefinition; select
           </div>
           <h2>{selected.name}</h2><div className={styles.commander}>{commander?.name} · {commander?.title}</div>
           <p className={styles.commanderRule}>{commander?.rules}</p>
+          {commander && COMMANDER_STORIES[commander.id] && (
+            <details className={styles.commanderStory} data-testid="historia-comandante">
+              <summary>Historia de {commander.name}</summary>
+              <p>{COMMANDER_STORIES[commander.id]}</p>
+            </details>
+          )}
           <div className={styles.stats}><div className={styles.stat}><strong>{validation.totalCards}</strong><span>Total</span></div><div className={styles.stat}><strong>{validation.manaCards}</strong><span>Esencia</span></div><div className={styles.stat}><strong>{validation.nonManaCards}</strong><span>Acción</span></div></div>
           {/* Curva de coste: cuántas cartas de acción hay por coste, para ver
               de un vistazo si el mazo arranca rápido o va a por el final. */}
@@ -233,7 +242,7 @@ function DeckEditor({ selected, selectDeck }: { selected: DeckDefinition; select
                 aria-label={`Ver la ficha de ${card.name}`}
               >
                 <img className={styles.art} src={withBase(card.art.webp)} alt="" />
-                <div><h4>{card.name}</h4><p>{card.type} · {card.rarity}{card.unique ? ' · única' : ''}</p></div>
+                <div><h4>{card.name}</h4><p>{CARD_TYPE_LABELS[card.type]} · {RARITY_LABELS[card.rarity]}{card.unique ? ' · única' : ''}</p></div>
               </button>
               {/* Dos rótulos del mismo dato: en móvil no cabe «Coste 3» a la
                   derecha de cada fila, pero el coste es justo lo que hay que
@@ -258,7 +267,7 @@ function DeckEditor({ selected, selectDeck }: { selected: DeckDefinition; select
                       aria-label={`Ver la ficha de ${card.name}`}
                     >
                       <img className={styles.art} src={withBase(card.art.webp)} alt="" />
-                      <div><h4>{card.name}</h4><p>{card.type} · {card.rarity}</p></div>
+                      <div><h4>{card.name}</h4><p>{CARD_TYPE_LABELS[card.type]} · {RARITY_LABELS[card.rarity]}</p></div>
                       <span className={styles.cost}>{card.type === 'mana' ? 'Fuente' : `Coste ${card.cost.generic + colorCost}`}</span>
                       <span className={styles.costShort} aria-hidden="true">{card.type === 'mana' ? '◆' : card.cost.generic + colorCost}</span>
                     </button>

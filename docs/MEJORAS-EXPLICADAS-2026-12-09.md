@@ -155,7 +155,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 108. 🟡 **Tema musical por facción.** Una melodía propia de cada facción. En parte (10 dic.): la música de fondo (frases sueltas que no se repiten) ahora depende de tu facción: Furia suena en un modo oriental con timbre áspero y grave, Arcano en un modo luminoso y agudo, los Orcos muy graves, los Goblins con un modo raro y chispeante… El escenario sigue poniendo su ambiente (viento, eco, gotas o chispas). Sigue en amarillo porque es música sintetizada: para temas grabados haría falta música con licencia libre que encaje.
 109. 🟢 **Victoria por facción.** Una animación de victoria propia de cada facción. Hecho (10 dic.): al ganar, los anillos de la victoria salen con el color de tu facción (antes casi siempre salían morados) y sobre el Nexo derribado aparece tu emblema, el estandarte, la llama, el cristal…, que flota y gira unos cuatro segundos.
 110. 🔴 **Mapa del mundo del Nexo.** Un mapa navegable del mundo; ya existe la ilustración del atlas.
-111. 🟢 **Historia por carta.** Hecho el 11 dic.: las 91 cartas míticas tienen una historia propia que se abre en la Galería al jugarlas 3 partidas («Juégala N partidas más» hasta entonces). Las demás cartas muestran tu registro con ellas.
+111. 🟢 **Historia por carta.** Hecho el 11 dic.: las 91 cartas míticas tienen una historia propia que se abre en la Galería al jugarlas 3 partidas («Juégala N partidas más» hasta entonces). Las demás cartas muestran tu registro con ellas. Los 32 comandantes tienen también su historia, que se lee en Mazos.
 112. 🔴 **Dorsos por temporada.** Reversos de carta distintos que cambian con el tiempo.
 113. 🔴 **Voz del narrador.** Una voz que narra los momentos clave.
 

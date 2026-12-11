@@ -27,3 +27,12 @@ describe('desbloqueo de la historia', () => {
     expect(cardStoryState('carta-que-no-existe', 9)).toBeUndefined()
   })
 })
+
+describe('historias de comandante', () => {
+  it('cada comandante tiene la suya', async () => {
+    const { COMMANDER_STORIES } = await import('./cardStories')
+    const { COMMANDERS } = await import('./index')
+    expect(COMMANDERS.filter((commander) => !COMMANDER_STORIES[commander.id]).map((commander) => commander.id)).toEqual([])
+    expect(Object.keys(COMMANDER_STORIES).filter((id) => !COMMANDERS.some((commander) => commander.id === id))).toEqual([])
+  })
+})

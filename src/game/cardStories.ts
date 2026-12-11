@@ -139,3 +139,42 @@ export const cardStoryState = (cardId: string, played: number): CardStoryState |
   if (!text) return undefined
   return played >= STORY_UNLOCK_PLAYS ? { status: 'unlocked', text } : { status: 'locked', remaining: STORY_UNLOCK_PLAYS - Math.max(0, played) }
 }
+
+/**
+ * Historia de cada comandante (ampliación de la 111). Se lee en la página de
+ * Mazos, bajo el comandante del mazo elegido. Textos originales.
+ */
+export const COMMANDER_STORIES: Readonly<Record<string, string>> = {
+  'kaela-corazon-caldera': 'Nació en las faldas de la Caldera el año en que la montaña tembló tres veces. Aprendió a leer la lava antes que las letras, y su pueblo la sigue porque nunca ha confundido una erupción con una amenaza.',
+  'oriel-custodio-septima-runa': 'Seis custodios antes que él murieron intentando leer la Séptima Runa. Oriel no la leyó: se sentó a su lado veinte años, hasta que la runa decidió hablarle.',
+  'verdania-guardiana-raices': 'Dicen que se durmió en el bosque siendo niña y despertó siendo su guardiana. No recuerda su nombre de antes; los árboles le pusieron este.',
+  'asterin-protector-luz': 'Hizo un juramento a los quince años y no ha tenido que romperlo nunca, aunque muchos le han dado motivos. Su escudo lleva marcados todos los golpes que paró por otros.',
+  'malachar-reidor-sombra': 'Fue bufón de una corte que ya no existe. Aprendió allí que el miedo se contagia mejor con una sonrisa, y desde entonces no ha dejado de sonreír.',
+  'nyxaris-heraldo-vacio': 'Nadie la ha visto llegar a ninguna parte; siempre estaba ya allí. Los cartógrafos dejaron de dibujarla en los mapas porque nunca coincidía con su posición.',
+  'borran-yunque-vivo': 'El herrero más terco de la Caldera se negó a soltar su yunque ni para dormir. Un día la forja decidió que eran la misma cosa, y ya no hubo forma de separarlos.',
+  'sialu-lengua-de-hielo': 'Pronuncia cada palabra como si pesara, y el frío le hace caso. En la torre la llaman cuando hay que callar a una tormenta.',
+  'marnak-raiz-profunda': 'Se plantó a meditar en un claro y el bosque creció a su alrededor. Cuando por fin abre los ojos, los animales del lugar ya no le tienen miedo: le tienen respeto.',
+  'veyra-espada-consagrada': 'Heredó la espada de su maestra junto con una sola instrucción: no desenvainarla por orgullo. En veinte años la ha sacado muchas veces, y ninguna por eso.',
+  'oren-el-tercer-luto': 'Perdió a su familia, después a su pueblo y después a su miedo. Viste de negro por los tres, y nadie se atreve a preguntarle por el cuarto.',
+  'zeph-sin-orilla': 'No tiene patria ni recuerdos de infancia. Apareció un día en mitad de un mar sin costa, y desde entonces todos los caminos le parecen igual de cortos.',
+  'khaeris-la-balanza': 'Fue escriba del tribunal del desierto hasta que el tribunal se quedó sin jueces. Ocupó el sitio vacío sin que nadie se lo pidiera, y nadie se ha atrevido a quitárselo.',
+  'hildr-la-que-elige': 'Recorre los campos de batalla del norte cuando cae la tarde. No se lleva al más fuerte ni al más valiente: se lleva al que todavía tiene algo que hacer.',
+  'indrayani-la-rueda': 'Ha visto a su pueblo morir y renacer tantas veces que ya no llora ninguna de las dos cosas. Se limita a empujar la rueda para que no se detenga.',
+  'xiwangmu-la-reina-madre': 'Cuida un jardín cuyos frutos tardan milenios en madurar. Los emperadores le piden uno; ella les pide paciencia, que es más difícil de conseguir.',
+  'nemesis-la-que-mide': 'Lleva una vara de medir y una balanza, y nunca le falta trabajo. Los héroes la temen más que a los monstruos, porque los monstruos no le preocupan.',
+  'itzpapalotl-mariposa-obsidiana': 'Sus alas son de navajas de obsidiana y su vuelo anuncia el alba. Lo que toma para el sol lo devuelve en luz, y nunca ha faltado un amanecer.',
+  'vaelith-la-guardabestias': 'Creció entre criaturas que nadie más se atrevía a mirar. No les dio órdenes: les preguntó, una a una, si querían acompañarla. Casi todas dijeron que sí.',
+  'kessra-paciente-cero': 'Fue la primera en caer enferma y la única que no se fue del todo. Ahora camina delante de la plaga como quien guía a un rebaño hambriento.',
+  'nerith-voz-de-la-resaca': 'Habla con la voz del mar que se retira. Los pescadores aprenden su canto antes que a nadar, porque saben que el mar siempre regresa a por lo suyo.',
+  'torvald-maestro-del-yunque': 'Dirige el gremio desde un banco de trabajo, no desde un trono. Ha montado más máquinas de las que recuerda y no ha firmado ninguna.',
+  'bromuro-el-afortunado': 'Ha sobrevivido a cada experimento del gremio, aunque no siempre entero. Los demás goblins lo siguen convencidos de que la suerte también se contagia.',
+  'farnesio-duque-de-parma': 'Pasó más años en campaña que en casa y conoce cada plaza fuerte por su barro. Sus soldados dicen que nunca grita: espera a que el cuadro haga el trabajo.',
+  'vainamoinen-el-cantor-eterno': 'Vino al mundo ya anciano, con la voz hecha y la barba larga. Canta para que los barcos naveguen y las heridas cierren, y sabe que cada canto le cuesta algo.',
+  'ghorak-el-que-cuenta-cascos': 'Guarda en su memoria el nombre de cada casco de la pila de trofeos. Cuando la horda duda, él recita la lista entera, y la horda deja de dudar.',
+  'marek-el-sin-puerto': 'Lo expulsaron de todos los puertos de la costa, así que convirtió su cubierta en uno. Su tripulación es la única que nunca ha pedido volver a tierra.',
+  'lumino-voz-de-la-red': 'Siente cada pisada de la caverna a través del micelio. Cuando habla, no lo hace él: lo hacen todos los que están conectados a la red.',
+  'brottor-guardian-del-umbral': 'Lleva las llaves de todas las puertas de la fortaleza colgadas del cinturón. Sabe que abrir una a tiempo vale tanto como mantenerla cerrada.',
+  'sairon-explorador-del-horizonte': 'Ha galopado más lejos que cualquier otro centauro de la llanura y siempre vuelve. Dice que el horizonte se alcanza, pero solo si se va acompañado.',
+  'dhorak-rey-del-umbral-de-arena': 'Ganó su corona en la arena, embistiendo en línea recta contra todo un ejército. Desde entonces ningún minotauro le discute el camino más corto.',
+  'turia-la-madre-de-la-manada': 'Guía a la manada desde hace cuarenta inviernos y conoce cada ruta de migración. Últimamente se detiene a mirar el cielo, como si esperara algo que todavía no ha llegado.',
+}
