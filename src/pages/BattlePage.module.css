@@ -1302,6 +1302,17 @@
   .liveEffect, .liveEffect[data-duel] { top: auto; bottom: 16%; width: min(325px, 72vw); }
 }
 .liveEffect { display: grid; gap: 4px; }
+/* Avisos de efecto sobre el tablero (11 dic.): el propietario los veía
+   apagados y casi transparentes encima del escenario. Fondo opaco, borde
+   del color del término y texto claro, para leerlos de un vistazo. */
+.liveEffect [data-testid='battle-plate'] {
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--rune) 45%, transparent), transparent 60%),
+    linear-gradient(118deg, color-mix(in srgb, var(--rune) 30%, #10121c), #0b0d16 78%);
+  border-width: 2px;
+  box-shadow: 0 0 0 2px #000c, 0 0 26px color-mix(in srgb, var(--rune) 55%, transparent), 0 10px 24px #000d;
+}
+.liveEffect [data-testid='battle-plate'] small { color: #fff4e6; font-weight: 650; }
 
 .breachHint {
   position: absolute;

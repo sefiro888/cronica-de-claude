@@ -83,7 +83,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     await expect(powers).toContainText('MandatoTuyo')
     const cast = page.getByTestId('cast-spotlight')
     await expect(cast).toContainText('Mandato · Tuyo', { timeout: 15000 })
-    await expect(cast.locator('[data-faction-art="jade"][data-kind="spell"]')).toBeVisible()
+    await expect(cast.locator('[data-testid="firma-faccion"][data-faction="jade"]')).toBeVisible()
     await expect(cast.locator('section').filter({ hasText: 'Caligrafía imperial' })).toHaveCSS('opacity', '1')
     await page.screenshot({ path: `tools/captures/duelos-y-poderes/hechizo-jade-${width}.png` })
     await expect(cast).toBeHidden({ timeout: 20000 })

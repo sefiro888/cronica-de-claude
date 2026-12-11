@@ -782,3 +782,45 @@
 .overlay[data-kind='power'] .impactHeadline { font-size: clamp(15px, 1.3vw, 19px); }
 .overlay[data-reduced-motion] .powerRules, .overlay[data-reduced-motion] .powerOnce { animation: none; opacity: 1; }
 @media (max-width: 760px) { .powerRules { font-size: 14px; } .powerRulesPanel { font-size: 13px; } }
+
+/* ── Qué hace, revisado el 11 dic. (capturas del propietario) ────────────────
+   Firma de facción en medallón y etiquetas de cambio en píldoras pequeñas
+   que ya no tapan el nombre de la unidad. */
+.castInscription {
+  grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; min-height: 52px; padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 10px;
+  background: radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%), #0a0c12b3;
+}
+.inscriptionMedal {
+  position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 55%, #fff2) , #0b0d14 72%);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 80%, #fff), 0 0 16px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.inscriptionMedal > span:last-child { width: 28px; height: 28px; }
+.inscriptionRing {
+  position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--accent) 70%, #fff);
+  animation: inscriptionSpin 14s linear infinite;
+}
+@keyframes inscriptionSpin { to { transform: rotate(360deg); } }
+.inscriptionWords { display: grid; gap: 2px; min-width: 0; }
+.inscriptionWords small { font: 700 9px/1.1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 60%, #fff); }
+.inscriptionWords strong { font: 800 14px/1.15 var(--display); color: #fff3d6; text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
+.inscriptionTrail { width: 30px; height: 30px; opacity: .55; }
+.inscriptionTrail svg { width: 100%; height: 100%; }
+.castInscription svg { height: auto; }
+
+.affected li { grid-template-columns: 34px minmax(0, 1fr); row-gap: 4px; padding: 6px 8px; }
+.affected img { width: 34px; height: 34px; }
+.affectedName { font-size: 13px; }
+.impactPlates { justify-content: flex-start; }
+.changeChip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 3px; border-radius: 999px;
+  font: 800 11.5px/1.2 var(--display); white-space: nowrap; color: #eaf6ff;
+  background: linear-gradient(180deg, #2a4a66, #15283a); border: 1px solid #7fc8ffaa;
+}
+.changeChip i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; font-style: normal; font-size: 10px; background: #0008; }
+.changeChip[data-tone='boon'] { color: #eaffea; background: linear-gradient(180deg, #2f6a3a, #173a20); border-color: #7fe39a; }
+.changeChip[data-tone='harm'] { color: #fff0ec; background: linear-gradient(180deg, #8a2b22, #45120f); border-color: #ff8f7a; }
+.changeChip[data-tone='control'] { color: #eef8ff; background: linear-gradient(180deg, #2d5a80, #142c44); border-color: #9fd6ff; }
+.changeChip [data-harm-life] { transform: rotate(45deg); }
+.overlay[data-reduced-motion] .inscriptionRing { animation: none; }

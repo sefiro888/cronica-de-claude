@@ -1,7 +1,8 @@
 import { useEffect, type CSSProperties } from 'react'
 import { Card, CARD_TYPE_LABELS } from '../../components'
+import { FactionSigil } from '../../components/FactionSigil'
 import { glossaryEntriesIn, KeywordGlyph } from '../../components/keywordIdentity'
-import { CARD_BY_ID, FACTION_BY_ID, type FactionId, type PlayerId } from '../../game'
+import { CARD_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
 import { spotlightHeading, type Spotlight } from '../../battle/presentation'
 import { durationLabel, impactHeadline, type ImpactChange } from '../../battle/castImpact'
 import { BattlePlate } from './BattlePlate'
@@ -35,9 +36,31 @@ const PANEL_SKIP = new Set(['nexo', 'adyacencia'])
 /** Cuántas unidades afectadas se listan: más no cabe a 1366 × 768. */
 const IMPACT_ROWS = 5
 
-function ChangeChip({ change, faction }: { change: ImpactChange; faction: FactionId }) {
-  const fallback = change.tone === 'harm' ? 'impacto' : change.tone === 'boon' ? 'curacion' : 'movimiento'
-  return <BattlePlate label={change.label} keyword={change.glossaryId ?? fallback} faction={faction} active compact />
+/**
+ * Etiqueta de cambio en una unidad afectada. Antes era una placa grande con
+ * el icono genérico del tono (un corazón en «+1 Ataque»): tapaba el nombre y
+ * el icono no venía a cuento. Ahora es una píldora pequeña con un símbolo que
+ * dice lo que cambia (11 dic., a petición del propietario).
+ */
+export const changeSymbol = (change: ImpactChange): string => {
+  const { label } = change
+  if (/Ataque/.test(label)) return '⚔'
+  if (/Vida/.test(label)) return change.tone === 'harm' ? '✚' : '♥'
+  if (/Escudo/.test(label)) return '⛨'
+  if (/Movimiento|Desplazada/.test(label)) return '➜'
+  if (/Entra en juego/.test(label)) return '✦'
+  if (/Destruida|Hundida/.test(label)) return '✖'
+  if (change.tone === 'control') return '❄'
+  return change.tone === 'harm' ? '✖' : '✦'
+}
+
+function ChangeChip({ change }: { change: ImpactChange }) {
+  return (
+    <span className={styles.changeChip} data-tone={change.tone}>
+      <i aria-hidden="true" data-harm-life={(change.tone === 'harm' && /Vida/.test(change.label)) || undefined}>{changeSymbol(change)}</i>
+      {change.label}
+    </span>
+  )
 }
 
 /**
@@ -160,9 +183,19 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
             </header>
             {power && <p className={styles.powerRulesPanel}>{spotlight.card.rules}</p>}
 
+            {/* Firma de la facción: antes un trazo de cuadraditos estirado;
+                ahora el emblema de la facción en un medallón que brilla con
+                su color, y el nombre de la firma en dos líneas. */}
             <div className={styles.castInscription}>
-              <FactionBattleArt faction={spotlight.card.faction} kind="spell" reducedMotion={reducedMotion} />
-              <span>{spotlight.tide ? spotlight.tide === 'high' ? 'Pleamar · Ola creciente' : 'Bajamar · Corriente de retorno' : `Firma de ${FACTION_BY_ID[spotlight.card.faction].name} · ${signature.name}`}</span>
+              <span className={styles.inscriptionMedal} data-testid="firma-faccion" data-faction={spotlight.card.faction} aria-hidden="true">
+                <span className={styles.inscriptionRing} />
+                <FactionSigil faction={spotlight.card.faction} decorative size="small" />
+              </span>
+              <span className={styles.inscriptionWords}>
+                <small>{spotlight.tide ? spotlight.tide === 'high' ? 'Pleamar' : 'Bajamar' : `Firma de ${FACTION_BY_ID[spotlight.card.faction].name}`}</small>
+                <strong>{spotlight.tide ? spotlight.tide === 'high' ? 'Ola creciente' : 'Corriente de retorno' : signature.name}</strong>
+              </span>
+              <span className={styles.inscriptionTrail} aria-hidden="true"><FactionBattleArt faction={spotlight.card.faction} kind="seal" reducedMotion={reducedMotion} /></span>
             </div>
             {(impact?.mandate || impact?.sun || spotlight.payment || spotlight.sparkFace) && <ul className={styles.castLedger}>
               {spotlight.payment && <li><BattlePlate label={`Ofrenda · −${spotlight.payment.offering} Vida`} keyword="ofrenda" faction="duna"
@@ -189,7 +222,7 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
                           {card && <img src={withBase(card.art.webp)} alt="" />}
                           <span className={styles.affectedName}>{card?.name ?? 'Unidad'}</span>
                           <span className={styles.impactPlates}>
-                            {piece.changes.map((change) => <ChangeChip key={change.label} change={change} faction={spotlight.card.faction} />)}
+                            {piece.changes.map((change) => <ChangeChip key={change.label} change={change} />)}
                           </span>
                         </li>
                       )

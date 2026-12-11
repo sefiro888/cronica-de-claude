@@ -70,7 +70,7 @@ const eventResult = (event: AnimationEvent): PlateResult | undefined => {
         : id === 'duna-offering' ? ['Ofrenda', 'ofrenda']
           : id === 'olimpo-hybris-backlash' ? ['Castigo de Hybris', 'hybris']
             : periodic ? [periodic, periodic === 'Contagio' ? 'contagio' : periodic === 'Quemadura' ? 'abrasar' : 'maldicion']
-              : [event.retaliation ? 'Contraataque' : 'Impacto', 'impacto']
+              : event.retaliation ? ['Contraataque', 'contraataque'] : ['Impacto', 'impacto']
       return { label: mechanic[0]!, keyword: mechanic[1]!, metric: `−${amount}`, text: `${periodic ? `${periodic} · ` : ''}−${amount} Vida` }
     }
     case 'shield': {

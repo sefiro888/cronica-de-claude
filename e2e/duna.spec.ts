@@ -65,7 +65,7 @@ test('la Ofrenda de Duna se puede pagar desde la mesa', async ({ page }) => {
   await page.getByRole('button', { name: 'Resolver carta', exact: true }).click()
   const cast = page.getByTestId('cast-spotlight')
   await expect(cast).toContainText('Ofrenda · −3 Vida', { timeout: 15000 })
-  await expect(cast.locator('[data-faction-art="duna"][data-kind="spell"]').first()).toBeVisible()
+  await expect(cast.locator('[data-testid="firma-faccion"][data-faction="duna"]')).toBeVisible()
   await page.screenshot({ path: 'tools/captures/duelos-y-poderes/hechizo-duna.png' })
   expect(consoleErrors).toEqual([])
 })

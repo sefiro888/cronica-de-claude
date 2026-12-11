@@ -36,7 +36,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [390, 844]] as const) 
     await expect(dialog).toBeHidden();
     const spell = page.getByTestId('cast-spotlight');
     await expect(spell).toContainText(`Chispa · ${face === 'cara' ? 'Cara' : 'Cruz'}`);
-    await expect(spell.locator('[data-faction-art="goblins"][data-kind="spell"]').first()).toBeVisible();
+    await expect(spell.locator('[data-testid="firma-faccion"][data-faction="goblins"]')).toBeVisible();
     await page.screenshot({ path: `tools/captures/duelos-y-poderes/chispa-${width}.png` });
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('cronicas-nexo-match')!).state.match);
     expect(saved.pendingSpark).toBeUndefined();
