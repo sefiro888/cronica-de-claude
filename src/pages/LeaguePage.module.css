@@ -85,6 +85,7 @@
 .results li > small { grid-column: 1 / -1; color: #7d776b; font-size: 10px; text-align: center; }
 .results li[data-me] { box-shadow: inset 0 0 0 1px #e9c78066; }
 
+.halfPlayed { margin: 0; padding: 8px 12px; border-left: 3px solid var(--gold); border-radius: 6px; background: rgba(214, 174, 92, .1); color: #e8dcc0; font-size: 14px; }
 .bracket { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: center; }
 .stage h3 { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; text-align: center; }
 .stage ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }

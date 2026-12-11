@@ -24,6 +24,7 @@ import { usePreferences } from './preferences'
 import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
+import { rivalryOpening } from '../game/rivalries'
 
 /**
  * Entrada compacta del registro de partida (para el botón "Descargar
@@ -59,6 +60,18 @@ export interface ChronicleEntry {
 
 /** Jugadas que conserva la crónica: suficientes para repasar varios turnos sin hinchar el guardado. */
 export const CHRONICLE_LIMIT = 60
+
+/**
+ * Mejora 52: la crónica abre con la escaramuza y, si los comandantes son de
+ * facciones rivales, con el nombre de la rivalidad y una frase de cada uno.
+ */
+const openingChronicle = (match: MatchState): readonly ChronicleEntry[] => {
+  const start: ChronicleEntry = { turn: match.turn, text: 'La escaramuza comienza. Robas diez cartas.' }
+  const player = COMMANDER_BY_ID[match.players.player.commanderId]
+  const ai = COMMANDER_BY_ID[match.players.ai.commanderId]
+  if (!player || !ai) return [start]
+  return [start, ...rivalryOpening(player, ai).map((line) => ({ ...line, turn: match.turn }))]
+}
 
 const chronicled = (current: readonly ChronicleEntry[], entry: ChronicleEntry): readonly ChronicleEntry[] =>
   [...current.slice(-(CHRONICLE_LIMIT - 1)), entry]
@@ -467,7 +480,7 @@ export const useMatchStore = create<MatchStore>()(
       ...initialState,
       match: cleaned,
       history: ['La escaramuza comienza. Robas diez cartas.'],
-      chronicle: [{ turn: 1, text: 'La escaramuza comienza. Robas diez cartas.' }],
+      chronicle: openingChronicle(cleaned),
       healthHistory: [healthSnapshot(cleaned)],
       selectedHandId: undefined,
       selectedPieceId: undefined,
@@ -485,7 +498,7 @@ export const useMatchStore = create<MatchStore>()(
       match: cleaned,
       mode,
       history: ['La escaramuza comienza. Robas diez cartas.'],
-      chronicle: [{ turn: cleaned.turn, text: 'La escaramuza comienza. Robas diez cartas.' }],
+      chronicle: openingChronicle(cleaned),
       healthHistory: [healthSnapshot(cleaned)],
       selectedHandId: undefined,
       selectedPieceId: undefined,

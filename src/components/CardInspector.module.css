@@ -140,6 +140,9 @@
 .rulesPanel p { position: relative; z-index: 1; margin: 0; font-family: var(--display, Georgia, serif); font-size: clamp(.98rem, 1.25vw, 1.13rem); font-weight: 600; line-height: 1.55; }
 .sectionLabel { position: absolute; z-index: 2; top: -.62rem; left: 1rem; padding: .14rem .5rem; border: 1px solid rgba(215,181,105,.35); border-radius: 99px; color: #dac589; background: #1c1b20; font-size: .58rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .flavor { margin: 1.15rem .6rem; padding-left: 1rem; border-left: 2px solid rgba(211,175,93,.52); color: #bfb6a3; font-family: var(--display, Georgia, serif); font-size: .93rem; font-style: italic; line-height: 1.5; }
+.story { position: relative; margin: 1.1rem .6rem 1.15rem; padding: .95rem .85rem .7rem; border: 1px solid rgba(211,175,93,.22); border-radius: 8px; background: rgba(24,19,12,.5); }
+.story p { margin: .35rem 0 0; color: #d6cdb8; font-size: .9rem; line-height: 1.55; }
+.story .storyLocked { color: #9b927f; font-style: italic; }
 
 .metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin: 0; }
 .metaItem { display: grid; min-width: 0; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: .6rem; padding: .55rem .65rem; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.018); }

@@ -11,6 +11,7 @@ import { KEYWORD_LABELS } from '../utils/cardLabels';
 import { withBase } from '../utils/assets';
 import { FACTION_BY_ID } from '../game/factions';
 import { FullArtwork } from './FullArtwork';
+import type { CardStoryState } from '../game/cardStories';
 import styles from './CardInspector.module.css';
 
 export interface CardInspectorProps {
@@ -18,6 +19,8 @@ export interface CardInspectorProps {
   readonly costExplanation?: string;
   /** Mejora 121: resumen de tus partidas con esta carta. */
   readonly playRecord?: string;
+  /** Mejora 111: historia de la carta, abierta o con las partidas que faltan. */
+  readonly story?: CardStoryState;
   readonly combatStats?: CardStatValues;
   readonly card: CardDefinition | null;
   readonly open?: boolean;
@@ -57,6 +60,7 @@ export function CardInspector({
   cost,
   costExplanation,
   playRecord,
+  story,
   className,
   onClose,
 }: CardInspectorProps) {
@@ -181,6 +185,15 @@ export function CardInspector({
           </div>
 
           <blockquote className={styles.flavor}>«{card.flavor}»</blockquote>
+
+          {story && (
+            <section className={styles.story} data-testid="historia-carta" data-status={story.status}>
+              <span className={styles.sectionLabel}>Historia</span>
+              {story.status === 'unlocked'
+                ? <p>{story.text}</p>
+                : <p className={styles.storyLocked}>Juégala {story.remaining} {story.remaining === 1 ? 'partida más' : 'partidas más'} para desbloquear su historia.</p>}
+            </section>
+          )}
 
           <dl className={styles.metadata}>
             <MetaItem label="Coste" value={formatManaCost(cost ?? card.cost)} />

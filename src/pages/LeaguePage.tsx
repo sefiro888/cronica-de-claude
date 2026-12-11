@@ -8,6 +8,8 @@ import {
 } from '../league/league'
 import { nextSimulation, playerMatchUp, useLeague } from '../store/league'
 import { usePreferences } from '../store/preferences'
+import { useMatchStore } from '../store/match'
+import { leagueMatchIsPrepared, leagueMatchKey } from '../league/battle'
 import styles from './LeaguePage.module.css'
 
 /**
@@ -232,6 +234,7 @@ export function LeaguePage() {
   const leaders = chosenDeck ? COMMANDERS.filter((option) => option.faction === chosenDeck.faction) : []
   const leader = chosenDeck ? commanderForDeck(chosenDeck, commanderByDeck[chosenDeck.id]) : undefined
   const pending = season ? nextSimulation(season) : undefined
+  const savedMatch = useMatchStore((state) => state.match)
 
   // Lo que no juega el jugador se simula solo al entrar.
   useEffect(() => {
@@ -296,6 +299,8 @@ export function LeaguePage() {
   const rival = matchUp && (matchUp.home === season.playerTeam ? matchUp.away : matchUp.home)
   const total = roundCount(season)
   const myPosition = standings(season).findIndex((row) => row.team === season.playerTeam) + 1
+  // Partido de esta jornada empezado y sin terminar: se ofrece continuarlo.
+  const halfPlayed = matchUp && savedMatch && !savedMatch.winner && leagueMatchIsPrepared(savedMatch, leagueMatchKey(season.id, matchUp)) ? savedMatch : undefined
 
   return (
     <div className={styles.page}>
@@ -330,8 +335,9 @@ export function LeaguePage() {
             <Team team={rival} me={season.playerTeam} />
           </div>
           <RivalScouting season={season} rival={rival} />
+          {halfPlayed && <p className={styles.halfPlayed} data-testid="liga-a-medias">Lo dejaste a medias en el turno {halfPlayed.turn}: sigue donde ibas.</p>}
           <button type="button" className={styles.primary} data-testid="jugar-liga" onClick={() => navigate('/battle?liga=1')}>
-            Jugar el partido
+            {halfPlayed ? 'Continuar el partido' : 'Jugar el partido'}
           </button>
           <p className={styles.live} role="status" aria-live="polite">{simulating ? 'Los demás partidos se están jugando ahora mismo…' : ''}</p>
         </section>

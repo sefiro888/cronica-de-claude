@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { cardStoryState } from '../game/cardStories'
 import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, GlossaryPanel } from '../components'
 import { cardStatLine, useCardStats } from '../store/cardStats'
@@ -133,7 +134,7 @@ export function GalleryPage() {
         ))}
       </div>
       <section className={styles.grid} aria-live="polite">{ordered.map((card) => <Card key={card.id} card={card} size="gallery" onSelect={setInspected} onInspect={setInspected} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
-      <CardInspector card={shownCard ?? null} onClose={closeInspector} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} />
+      <CardInspector card={shownCard ?? null} onClose={closeInspector} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
   )

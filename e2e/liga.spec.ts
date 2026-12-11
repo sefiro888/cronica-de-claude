@@ -32,6 +32,12 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   await play.click()
   await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
   const url = await module
+  // Salir a mitad: la Liga ofrece continuar el mismo partido.
+  await page.goto('/liga')
+  await expect(page.getByTestId('liga-a-medias')).toContainText('turno')
+  await expect(page.getByTestId('jugar-liga')).toHaveText('Continuar el partido')
+  await page.getByTestId('jugar-liga').click()
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
   await page.evaluate(async (url) => {
     const { useMatchStore } = await import(/* @vite-ignore */ url) as { useMatchStore: typeof MatchStoreHook }
     const store = useMatchStore.getState()

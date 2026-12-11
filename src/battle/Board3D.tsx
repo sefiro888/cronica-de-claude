@@ -1729,7 +1729,7 @@ function Nexus({
         <boxGeometry args={[0.9, 0.5, 1.1]} />
       </mesh>
       <Html ref={portraitLabel} center position={[0, 0.66, 0]} distanceFactor={6.5} zIndexRange={[14, 0]} className={styles.nexusCard}>
-        <div data-nexus-form={faction} data-wear={nexusWear(integrity)} data-targetable={targetable || undefined} data-hit={justHit || undefined} data-integrity={damage > 0.65 ? 'critical' : damage > 0.2 ? 'wounded' : undefined}
+        <div data-nexus-form={faction} title={form?.name} data-wear={nexusWear(integrity)} data-targetable={targetable || undefined} data-hit={justHit || undefined} data-integrity={damage > 0.65 ? 'critical' : damage > 0.2 ? 'wounded' : undefined}
           data-collapsed={collapse ? true : undefined} data-reduced-motion={reducedMotion || collapse?.settled || undefined}
           style={collapse ? { '--rupture-duration': `${collapse.durationMs}ms` } as CSSProperties : undefined}>
           <img src={withBase(commanderArt)} alt="" />

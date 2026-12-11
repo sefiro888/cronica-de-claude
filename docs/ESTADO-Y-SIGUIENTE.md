@@ -120,6 +120,55 @@ Pendiente:
 - Decidir si se hace más agresiva la IA.
 - Las respuestas sobre las cartas por descubrir.
 
+**Segundo bloque de mejoras** (11 dic., tarde). El propietario pidió «más mejoras pendientes del plan, 20 de golpe». En la pregunta eligió:
+
+- de progresión, solo **Historia por carta (111)**;
+- de ambiente, **Diálogos de rivalidad (52)** y **Nexo por facción (48)**;
+- la pregunta de IA la saltó, así que no se tocó nada de IA (28, 30, 33, 36).
+
+Después dijo que se ausentaba: «no pares de trabajar… no me hagas preguntas».
+
+1. **111 · Historia por carta.** `src/game/cardStories.ts` tiene 91 historias originales, una por carta mítica.
+   - Se abren en el inspector de la Galería tras jugar la carta 3 partidas (`STORY_UNLOCK_PLAYS`, `cardStoryState`).
+   - Hasta entonces dice «Juégala N partidas más».
+   - El resto de cartas sigue con su registro de «Tus partidas».
+   - Pruebas: vitest y la e2e `historia-carta`.
+2. **52 · Diálogos de rivalidad.** `src/game/rivalries.ts` tiene 22 parejas.
+   - `openingChronicle` en `store/match.ts` abre la crónica con «⚔ Rivalidad · título» y una frase de cada comandante.
+   - Comprobado en el navegador con Tercios contra Centauros.
+3. **48 · Nexo por facción.** Ya existía (`nexusForms.ts`, commit 240bb09); se añade el nombre del Nexo como `title`, en el tablero y en el duelo.
+4. **Liga, partido a medias.** Si el partido de la jornada está empezado y sin terminar:
+   - la Liga muestra «Lo dejaste a medias en el turno N»;
+   - el botón pasa a «Continuar el partido».
+   - La e2e de la Liga lo cubre.
+5. **Limpieza (252).** Fuera las 14 texturas procedurales sin uso y 2 ayudantes huérfanos de `textures.ts` (unas 990 líneas).
+6. **Barrido de páginas.** `e2e/barrido-paginas.spec.ts` recorre las 11 páginas sin batalla: errores de consola, peticiones fallidas, respuestas 4xx/5xx e imágenes rotas. Todas limpias.
+7. **Revisiones 43, 44 y 56.** Están en [REVISIONES-2026-12-11](REVISIONES-2026-12-11.md):
+   - sin parecidos de arte;
+   - 622 ilustraciones cuadradas y 179 verticales 2:3;
+   - Enjambre con cuatro choques de nombres o temas, y sin sus ilustraciones en el proyecto.
+8. **Comprobado sin cambios.** El cuadro de copa en móvil ya pasaba a una columna.
+
+Pruebas:
+
+- **Batería completa** antes de subir las diez mejoras: 254 pasan.
+  - Falló «obstáculos de Caldera» por tiempo, con el equipo cargado; sola pasa 15 de 15.
+- **Tras este bloque:**
+  - tsc, eslint y build limpios;
+  - vitest: 1652 pasan;
+  - e2e de barrido, historia, liga, copa, battle-ui, duelos (17), crónica, galería, inspector y obstáculos: todas pasan.
+
+No hecho y por qué:
+
+- **Rendimiento de combate.** Lo dejo sin tocar: las mediciones anteriores (9 y 10 dic.) no encontraron una causa única y los intentos no mejoraron de forma medible.
+- **Lo que decide el propietario:**
+  - reglas nuevas (57–66);
+  - IA (26, 28, 30, 33, 36);
+  - progresión aparte de la 111;
+  - Enjambre;
+  - cartas por descubrir;
+  - F1–F100.
+
 ## Mejoras seguidas sin el propietario (10 de diciembre de 2026, noche, Claude) — HISTÓRICA (11 dic.: ya publicada)
 
 El propietario se fue y pidió: «haz mejoras sin parar una tras otra y ya

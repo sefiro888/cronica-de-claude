@@ -8,10 +8,10 @@ números, el mismo semáforo y, para cada mejora, **qué es en el juego** y
 
 | Estado | Cuántas |
 | --- | --- |
-| 🟢 Hechas | 116 |
+| 🟢 Hechas | 123 |
 | 🟡 A medias | 16 |
-| 🔴 Pendientes | 105 |
-| ⚪ Descartadas o aplazadas | 17 |
+| 🔴 Pendientes | 99 |
+| ⚪ Descartadas o aplazadas | 16 |
 | **Total** | **254** |
 
 Las 100 ideas visuales (V1–V100) están casi todas hechas. Lo pendiente se
@@ -72,20 +72,20 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 40. 🔴 **Partidas humanas con las siete nuevas.** Jugar de verdad con Orcos, Corsarios, Hongos, Enanos, Centauros, Minotauros y Colosos, porque la simulación no lo dice todo.
 41. 🟢 **Mecánicas del dosier en vez de adaptaciones.** Algunas facciones nuevas entraron con una versión simplificada de su mecánica; falta llevarlas a lo que dice su dosier. **Hecho: Hongos** — sus 20 cartas hacen ya lo que dice su dosier (curar, reparar, dar Ataque o Movimiento dentro de la red, escudos, escrutar, robar con red grande…), con una prueba por carta. **Hecho: Corsarios** — sus 22 cartas siguen su dosier (desplazar aliadas, escrutar, Niebla al moverse o al huir, golpes desde la Niebla, Saqueo que da Ataque o escruta, robar al cazar…), también con una prueba por carta. **Hecho: Enanos** — sus 20 cartas siguen su dosier (escudos al entrar, puertas, reparar, abrir puertas, la Atalaya que dispara a la enemiga más cercana…), con una prueba por carta. **Hecho: Centauros** — sus 20 cartas siguen su dosier (Movimiento extra, curar al entrar, Retirada y «en marcha», lluvia de flechas, campamentos…), con una prueba por carta. **Hecho: Minotauros** — sus 20 cartas siguen su dosier (escudos y Ataque al entrar, el Heredero que crece al sobrevivir, ralentizar, Perforar temporal, la Tumba que cura al Nexo…), con una prueba por carta. **Hecho: Orcos** — sus 8 cartas complementarias siguen su dosier (quemar Despojos para curar al Nexo, el que vuelve de la pila con 10 Trofeos, sacrificar para fortalecer Orcos, la Última Carga que quema Trofeos, el Pozo y la Arena de Desafíos), con una prueba por carta. Mejora terminada.
 42. 🔴 **Revisar costes y textos tras jugar.** Ajustar lo que se note raro al jugar: costes, curvas, redacción e historias de las cartas.
-43. 🔴 **Revisar parecidos de arte.** Comprobar que el arte de Hongos, Enanos, Corsarios y Minotauros no se parezca demasiado a juegos conocidos.
-44. 🔴 **Proporción de arte, símbolos y fuentes.** Revisar que todas las facciones tengan ilustraciones, sigilos y fuentes con el mismo nivel de acabado.
+43. 🟢 **Revisar parecidos de arte.** Hecho el 11 dic.: se miraron las 124 ilustraciones de Hongos, Enanos, Corsarios y Minotauros. Son arquetipos genéricos de fantasía, sin personajes, logos ni diseños reconocibles. Detalle en [REVISIONES-2026-12-11](REVISIONES-2026-12-11.md).
+44. 🟢 **Proporción de arte, símbolos y fuentes.** Hecho el 11 dic.: de las 814 ilustraciones, 622 son cuadradas (facciones originales) y 179 verticales 2:3 (las nuevas). La carta recorta para llenar su ventana, así que conviven; las 520 que vienen conviene pedirlas en 2:3.
 45. 🟢 **Lectura de poderes y contadores.** Cada contador de facción se pulsa y explica qué es, qué hace ahora y qué falta; aviso grande al cruzar un umbral. Publicado.
 46. 🔴 **Mazos híbridos.** Mazos que mezclen dos facciones.
 47. 🔴 **Mejoras de comandante en partida.** Que el comandante suba de nivel durante la partida y elijas entre dos mejoras.
-48. 🔴 **Nexo con silueta por facción.** Que el Nexo no sea igual para todos: cada facción con su forma propia.
+48. 🟢 **Nexo con silueta por facción.** Ya existía: cada facción tiene su forma (el Corazón del Micelio, el Portal de las Profundidades, la Rueda de los Retornos…) en la corona 3D y en el duelo. Desde el 11 dic. su nombre aparece al pasar el ratón.
 49. 🔴 **Carta legendaria por facción.** Una carta única y muy especial por facción.
 50. 🟢 **Frases de entrada y muerte.** Las cartas clave dicen una frase al morir, y las raras y míticas lanzan un grito al entrar.
 51. 🔴 **Ventaja leve en el escenario propio.** Un pequeño bono al jugar en el mundo de tu facción.
-52. 🔴 **Diálogos de rivalidad.** Frases especiales entre comandantes enemigos históricos (Orden contra Sombra, por ejemplo).
+52. 🟢 **Diálogos de rivalidad.** Hecho el 11 dic.: 22 parejas de facciones rivales (Orden contra Sombra, Tercios contra Centauros, Enanos contra Goblins…). Al empezar, la crónica abre con el nombre de la rivalidad y una frase de cada comandante. Textos originales.
 53. 🔴 **Comandante alternativo para las 26.** Hoy solo algunas facciones tienen segundo comandante a elegir.
 54. 🔴 **Fuentes con efecto menor.** Que algunas fuentes de Esencia hagan algo pequeño además de dar Esencia.
 55. 🔴 **Fichas con arte variante.** Versiones coleccionables de cartas con otra ilustración.
-56. 🔴 **Revisar el dosier de Enjambre.** Repasarlo antes de integrarlo.
+56. 🟢 **Revisar el dosier de Enjambre.** Revisado el 11 dic.: faltan sus ilustraciones en el proyecto, «Metamorfosis» ya es de Olimpo, una carta se llama `plaga` como la facción y la «Nube de esporas» pisa a Hongos. Sigue esperando tu decisión.
 
 ## Táctica y reglas
 
@@ -155,7 +155,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 108. 🟡 **Tema musical por facción.** Una melodía propia de cada facción. En parte (10 dic.): la música de fondo (frases sueltas que no se repiten) ahora depende de tu facción: Furia suena en un modo oriental con timbre áspero y grave, Arcano en un modo luminoso y agudo, los Orcos muy graves, los Goblins con un modo raro y chispeante… El escenario sigue poniendo su ambiente (viento, eco, gotas o chispas). Sigue en amarillo porque es música sintetizada: para temas grabados haría falta música con licencia libre que encaje.
 109. 🟢 **Victoria por facción.** Una animación de victoria propia de cada facción. Hecho (10 dic.): al ganar, los anillos de la victoria salen con el color de tu facción (antes casi siempre salían morados) y sobre el Nexo derribado aparece tu emblema, el estandarte, la llama, el cristal…, que flota y gira unos cuatro segundos.
 110. 🔴 **Mapa del mundo del Nexo.** Un mapa navegable del mundo; ya existe la ilustración del atlas.
-111. 🔴 **Historia por carta.** Relatos que se desbloquean al usar cada carta.
+111. 🟢 **Historia por carta.** Hecho el 11 dic.: las 91 cartas míticas tienen una historia propia que se abre en la Galería al jugarlas 3 partidas («Juégala N partidas más» hasta entonces). Las demás cartas muestran tu registro con ellas.
 112. 🔴 **Dorsos por temporada.** Reversos de carta distintos que cambian con el tiempo.
 113. 🔴 **Voz del narrador.** Una voz que narra los momentos clave.
 
@@ -350,7 +350,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 ## Rescatable
 
 251. 🔴 **Tablero ilustrado de Goblins.** Un prototipo de tablero pintado a mano que pausaste el 29 de noviembre. Está guardado; decides tú si se retoma o se borra.
-252. ⚪ **Texturas procedurales antiguas.** Sustituidas por el arte actual; se pueden borrar.
+252. 🟢 **Texturas procedurales antiguas.** Borradas el 11 dic.: 14 texturas y 2 ayudantes que nadie usaba, unas 990 líneas menos.
 
 ## Fallos encontrados
 

@@ -54,20 +54,20 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 40. 🔴 Partidas humanas con las siete facciones nuevas
 41. 🟢 Mecánicas distintivas del dosier en vez de adaptaciones — Hongos (20), Corsarios (22), Enanos (20), Centauros (20), Minotauros (20) y Orcos (8) hechos. Publicado.
 42. 🔴 Revisar costes, curvas, textos e historias tras jugar
-43. 🔴 Revisar parecidos de arte (Hongos, Enanos, Corsarios, Minotauros)
-44. 🔴 Revisar proporción de ilustración, símbolos y fuentes de todas las facciones
+43. 🟢 Revisar parecidos de arte (Hongos, Enanos, Corsarios, Minotauros) — 124 ilustraciones revisadas el 11 dic.: arquetipos genéricos, ningún personaje reconocible ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
+44. 🟢 Revisar proporción de ilustración, símbolos y fuentes de todas las facciones — medidas las 814: 622 cuadradas y 179 verticales 2:3; las nuevas conviene pedirlas en 2:3 ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 45. 🟢 Lectura de poderes y contadores de ambos bandos donde falte — publicado: cada contador de facción se pulsa y explica qué es, qué hace ahora y qué falta; aviso grande al cruzar un umbral
 46. 🔴 Mazos híbridos de dos facciones
 47. 🔴 Mejoras de comandante a elegir durante la partida
-48. 🔴 Nexo con silueta propia por facción
+48. 🟢 Nexo con silueta propia por facción — ya existía (`nexusForms.ts`, corona 3D y relieve del duelo); el 11 dic. se añade su nombre al pasar el ratón
 49. 🔴 Carta legendaria por facción
 50. 🟢 Frases de entrada y muerte de cartas clave — epitafio al morir y frases de comandante ya existían; añadido el grito de entrada por facción (raras y míticas, `entryCries.ts`)
 51. 🔴 Ventaja leve en el escenario propio
-52. 🔴 Diálogos de rivalidad
+52. 🟢 Diálogos de rivalidad — 22 rivalidades originales (`rivalries.ts`); la crónica abre con el título y una frase de cada comandante
 53. 🔴 Comandante alternativo para las 26 facciones
 54. 🔴 Fuentes con efecto menor
 55. 🔴 Fichas coleccionables con arte variante
-56. 🔴 Revisar el dosier de Enjambre
+56. 🟢 Revisar el dosier de Enjambre — revisado el 11 dic.: faltan las ilustraciones, choques con «Metamorfosis», `plaga` y las esporas de Hongos; sigue bloqueado por el propietario ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 
 ## Táctica y reglas
 57. 🔴 Iniciativa por velocidad
@@ -132,7 +132,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 108. 🟡 Tema musical por facción — hecho con síntesis: cada facción tiene su modo, registro y timbre sobre el ambiente del escenario; falta música grabada (no hay CC0 adecuada)
 109. 🟢 Animación de victoria por facción — anillos con el color del ganador y su emblema flotando sobre el Nexo derribado unos 4 s
 110. 🔴 Mapa del mundo del Nexo
-111. 🔴 Historia desbloqueable por carta
+111. 🟢 Historia desbloqueable por carta — 91 historias (todas las míticas) en la Galería, se abren tras 3 partidas con la carta (`cardStories.ts`); el resto muestra tu registro
 112. 🔴 Dorsos de carta por temporada
 113. 🔴 Voz del narrador
 
@@ -315,7 +315,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 
 ## Rescatable: existe en el proyecto pero no se usa
 251. 🔴 Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma
-252. ⚪ 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
+252. 🟢 Borradas el 11 dic. (unas 990 líneas) · 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
 
 ## Ideas a futuro (preguntar antes)
 Cien ideas más (F1–F100), guardadas en

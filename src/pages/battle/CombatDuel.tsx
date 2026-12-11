@@ -86,7 +86,7 @@ function NexusMonolith({ artUrl, faction, name, health, maxHealth, damage }: {
   const wear = nexusWear(ratio)
   const form = faction ? NEXUS_FORMS[faction] : undefined
   return (
-    <div className={styles.monolith} data-testid="duel-nexus" data-nexus-form={faction} style={form ? { '--accent': form.tint } as CSSProperties : undefined} data-wear={wear} data-critical={ratio <= 0.25 || undefined} data-hit={damage > 0 || undefined}>
+    <div className={styles.monolith} data-testid="duel-nexus" data-nexus-form={faction} title={form ? `Nexo · ${form.name}` : undefined} style={form ? { '--accent': form.tint } as CSSProperties : undefined} data-wear={wear} data-critical={ratio <= 0.25 || undefined} data-hit={damage > 0 || undefined}>
       <span className={styles.monolithAura} />
       <span className={styles.orbit} aria-hidden="true">
         {ORBIT.map((shard, index) => (
