@@ -505,6 +505,19 @@ describe('combate, daño y destrucción', () => {
       .toBe((CARD_BY_ID['berserker-ignivoro']!.health ?? 0) - 1);
   });
 
+  it('el daño que sobra al rematar no suma al daño causado', () => {
+    const state: MatchState = {
+      ...freshMatch(),
+      board: [
+        makePiece('berserker', 'berserker-ignivoro', 'player', { x: 2, y: 2 }),
+        makePiece('target', 'centinela-cristal', 'ai', { x: 2, y: 1 }, { currentHealth: 1 }),
+      ],
+    };
+    const result = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'berserker', defenderId: 'target' });
+    expect(result.ok).toBe(true);
+    expect(result.state.players.player.stats.damageDealt).toBe(1);
+  });
+
   it('el combate cuerpo a cuerpo (Alcance 1) es mutuo: la defensora también daña al atacante', () => {
     const state: MatchState = {
       ...freshMatch(),

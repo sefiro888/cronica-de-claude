@@ -819,7 +819,9 @@ const damagePieceDetailed = (
     const source = next.players[sourceOwner];
     next = withPlayer(next, sourceOwner, {
       ...source,
-      stats: { ...source.stats, damageDealt: source.stats.damageDealt + finalAmount },
+      // Solo cuenta la Vida que de verdad se quita: el daño que sobra al
+      // rematar no suma. Una partida de Colosos marcaba 1192 de daño.
+      stats: { ...source.stats, damageDealt: source.stats.damageDealt + Math.min(finalAmount, Math.max(0, target.currentHealth)) },
     });
   }
   next = enqueue(next, {
@@ -1225,7 +1227,7 @@ const damageNexus = (
   });
   next = withPlayer(next, sourceId, {
     ...source,
-    stats: { ...source.stats, damageDealt: source.stats.damageDealt + amount },
+    stats: { ...source.stats, damageDealt: source.stats.damageDealt + Math.min(amount, Math.max(0, target.nexusHealth)) },
   });
   next = enqueue(next, {
     type: 'nexus-damage', actorId, targetId: `${targetId}-nexus`, amount, piercing,
