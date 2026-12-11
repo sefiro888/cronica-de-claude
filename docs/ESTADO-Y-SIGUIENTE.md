@@ -158,6 +158,10 @@ Pruebas:
   - vitest: 1652 pasan;
   - e2e de barrido, historia, liga, copa, battle-ui, duelos (17), crónica, galería, inspector y obstáculos: todas pasan.
 
+**Arreglo de la comprobación de GitHub.** El flujo «Comprobar» fallaba desde la mejora 92 (b18adfd): `eslint .` revisaba `public/assets/basis/basis_transcoder.js`, que es código compilado de terceros. Se añadió esa carpeta a `ignores` de `eslint.config.js` y la comprobación vuelve a pasar (commit f5d3556).
+
+Publicado: bd0f0e1 y f5d3556 en origin; GitHub Pages desplegó bien.
+
 No hecho y por qué:
 
 - **Rendimiento de combate.** Lo dejo sin tocar: las mediciones anteriores (9 y 10 dic.) no encontraron una causa única y los intentos no mejoraron de forma medible.
