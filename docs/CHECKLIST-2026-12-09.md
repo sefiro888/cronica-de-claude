@@ -325,3 +325,14 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 ## Fallos encontrados al revisar
 254. 🟢 **URGENTE** · Cada carta hace exactamente lo que dice su texto y cuesta exactamente la Esencia que muestra — costes comprobados en las 742 cartas; textos cruzados con el motor; prueba de comportamiento carta a carta (`card-behaviour.test.ts`) con 9 cartas corregidas en total
 253. 🟢 Un ataque nada más cargar la batalla (antes de que la escena termine de montarse) deja el lienzo 3D en blanco para siempre. Ya pasaba antes de las mejoras del 9 de diciembre (comprobado en `8407142`). Puede darse al reanudar una partida guardada en el turno de la IA. Reproducción: lección 2 y un ataque justo tras cargar. Corregido: las bajas pedían la textura de la carta fuera de un `Suspense` y la suspensión desmontaba la raíz de R3F; prueba `e2e/lienzo-carga.spec.ts`.
+
+## Peticiones del propietario del 11 de diciembre (con capturas)
+255. 🟢 Los cristales de Esencia estallan al gastarse, y cada facción a su manera: en el tablero (esquirlas, onda en el suelo) y en el panel «Reserva de Esencia» (fogonazo, columna de luz, onda y esquirlas). Ocho estilos: brasas (Furia, Forja, Orcos, Goblins), cristal roto (Arcano, Fimbul, Jade, Kalevala), esporas (Naturaleza, Hongos, Plaga), remolino (Sombra, Vacío, Samsara), rayos (Orden, Olimpo, Sol), arena (Duna, Tercios, Centauros), salpicadura (Marea, Corsarios) y cascotes (Enanos, Minotauros, Colosos, Bestiario). Prueba `e2e/esencia-estallido.spec.ts`
+256. ⚪ Mejorar el marcador de daño «RESISTENCIA 4 → 0 −6» y el cartel «DERRIBADA · Faro de la Fractura»: que se lea mejor y sea más vistoso
+257. ⚪ Mejorar el panel «Qué hace» (por ejemplo, «Afecta a 5 unidades tuyas»): la lista de unidades con sus etiquetas «+1 Ataque» y «Entra en juego» se ve apelotonada; las etiquetas tapan el nombre y llevan un icono que no viene a cuento (un corazón en «+1 Ataque»)
+258. ⚪ Mejorar el aviso «Contraataque» (por ejemplo, «Tejedor de Entropía · Carguero Oxidado · −2 Vida»): ahora sale apagado y casi transparente, y cuesta leerlo
+259. ⚪ Mejorar el icono de la firma de facción que sale en «Qué hace», a la izquierda del nombre (por ejemplo, «Firma de Forja · Presión de caldera»): ahora es un esquema de cuadraditos; tiene que ser un icono propio y vistoso para cada facción
+260. ⚪ Botón «Rematar · Golpe de gracia al Nexo rival»: más espectacular y que funcione, es decir, que al pulsarlo se haga solo el ataque al Nexo rival
+261. 🟡 Música y sonidos del menú principal (Jugar, Torre…): más ricos y agradables
+262. ⚪ Sacar conclusiones de cuatro partidas guardadas por el propietario (9 y 11 de diciembre)
+263. ⚪ **Liga contra la IA** (deja de estar aparcada): todos contra todos, clasificación y, al final, eliminatorias de los 8 primeros por una copa, a eliminación directa y al mejor de 3 partidas. Diseño en [LIGA-CONTRA-IA.md](LIGA-CONTRA-IA.md)

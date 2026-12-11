@@ -1,0 +1,93 @@
+import { useState, type CSSProperties } from 'react'
+import { FACTION_BY_ID } from '../../game/factions'
+import type { ResourceState } from '../../game/types'
+import { BURST_STYLE, type BurstStyle } from '../essenceBurst'
+import styles from './EssenceBursts.module.css'
+
+/**
+ * Estallido de los cristales del panel «Reserva de Esencia» (11 dic.,
+ * petición del propietario). Cuando una fuente pasa de disponible a agotada,
+ * su gema suelta un fogonazo, una onda y catorce esquirlas que se mueven según
+ * el estilo de su facción: brasas que suben, cristal roto, esporas que flotan,
+ * remolino, rayos, polvo de arena, salpicadura o cascotes. Cada estallido
+ * ocupa la casilla de su gema en la rejilla sin moverla (va en posición
+ * absoluta). Se detecta durante el render comparando con el estado anterior,
+ * sin efectos, como el «−N» de EssenceSpend.
+ */
+export const PIP_SHARDS = 14
+
+export interface PipShard {
+  /** Punto medio y final del vuelo, en píxeles desde el centro de la gema. */
+  mx: number
+  my: number
+  x: number
+  y: number
+  size: number
+  delay: number
+  duration: number
+}
+
+/** Vuelo de la esquirla `index` en el panel, según el estilo de la facción. */
+export const pipShard = (style: BurstStyle, index: number): PipShard => {
+  const angle = (index / PIP_SHARDS) * Math.PI * 2 + index * .55
+  const cos = Math.cos(angle) * 1.6
+  const sin = Math.sin(angle) * 1.6
+  const tier = index % 3
+  const odd = index % 2
+  switch (style) {
+    case 'embers':
+      return { mx: cos * 10, my: -45 - tier * 12, x: cos * 18 + sin * 6, y: -100 - tier * 22, size: (4 + odd) * 1.7, delay: tier * .04, duration: (.9) * 1.35 + tier * .12 }
+    case 'spores':
+      return { mx: cos * 22 + 6, my: sin * 12 - 18, x: cos * 34 - 4, y: sin * 10 - 30 + tier * 8, size: (5 + tier) * 1.7, delay: tier * .06, duration: (1.15) * 1.35 }
+    case 'spiral': {
+      const turn = angle + 2.2
+      return { mx: Math.cos(turn) * 22, my: Math.sin(turn) * 22 - 26, x: Math.cos(turn + 2.4) * 48, y: Math.sin(turn + 2.4) * 28 - 70, size: (5) * 1.7, delay: index * .02, duration: (.95) * 1.35 }
+    }
+    case 'radiant':
+      return { mx: cos * 26, my: sin * 26, x: cos * 52, y: sin * 52, size: (3 + odd) * 1.7, delay: 0, duration: (.6) * 1.35 }
+    case 'sand':
+      return { mx: cos * 26, my: -8 - tier * 3, x: cos * 46, y: 10 + tier * 3, size: (3 + odd) * 1.7, delay: tier * .03, duration: (.8) * 1.35 }
+    case 'splash':
+      return { mx: cos * 12, my: -64 - tier * 12, x: cos * 26, y: 26, size: (4 + odd) * 1.7, delay: tier * .03, duration: (.85) * 1.35 }
+    case 'rubble':
+      return { mx: cos * 16, my: -18 - odd * 6, x: cos * 26, y: 22, size: (7 + tier) * 1.7, delay: 0, duration: (.7) * 1.35 }
+    default:
+      return { mx: cos * 20, my: sin * 20 - 14, x: cos * 38, y: sin * 26 + 18, size: (5 + tier) * 1.7, delay: 0, duration: (.8) * 1.35 }
+  }
+}
+
+interface Burst { id: string; index: number; faction: ResourceState['faction']; key: number }
+
+export function EssenceBursts({ resources, reducedMotion = false }: { resources: readonly ResourceState[]; reducedMotion?: boolean }) {
+  const [previous, setPrevious] = useState(resources)
+  const [bursts, setBursts] = useState<readonly Burst[]>([])
+  const [serial, setSerial] = useState(0)
+  if (resources !== previous) {
+    const was = new Map(previous.map((resource) => [resource.instanceId, resource.exhausted]))
+    const fresh = reducedMotion ? [] : resources.slice(0, 12).flatMap((resource, index) =>
+      was.get(resource.instanceId) === false && resource.exhausted ? [{ id: resource.instanceId, index, faction: resource.faction, key: serial + index }] : [])
+    if (fresh.length) {
+      setBursts([...bursts.filter((burst) => !fresh.some((entry) => entry.id === burst.id)), ...fresh])
+      setSerial(serial + 12)
+    }
+    setPrevious(resources)
+  }
+  return bursts.map((burst) => {
+    const style = BURST_STYLE[burst.faction]
+    return (
+      <i key={burst.key} className={styles.burst} data-style={style} data-testid="estallido-esencia" aria-hidden="true"
+        // Con posición absoluta, una línea final «auto» llegaría hasta el borde de
+        // la rejilla: hay que cerrar la casilla con «span 1».
+        style={{ gridColumn: `${burst.index + 1} / span 1`, gridRow: '1 / span 1', '--burst-color': FACTION_BY_ID[burst.faction].accentColor } as CSSProperties}
+        onAnimationEnd={(event) => { if (event.target === event.currentTarget) setBursts((current) => current.filter((entry) => entry.key !== burst.key)) }}>
+        <b className={styles.flash} />
+        <b className={styles.ring} />
+        {Array.from({ length: PIP_SHARDS }, (_, index) => {
+          const shard = pipShard(style, index)
+          return <em key={index} style={{ '--mx': `${shard.mx}px`, '--my': `${shard.my}px`, '--x': `${shard.x}px`, '--y': `${shard.y}px`,
+            '--size': `${shard.size}px`, animationDelay: `${shard.delay}s`, animationDuration: `${shard.duration}s` } as CSSProperties} />
+        })}
+      </i>
+    )
+  })
+}

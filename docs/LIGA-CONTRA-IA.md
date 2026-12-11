@@ -1,8 +1,15 @@
-# Liga contra la IA — nota de diseño (para más adelante)
+# Liga contra la IA — nota de diseño
 
-**Estado**: aparcada hasta que la IA esté entrenada. Es el **único modo nuevo**
-que se hará: el propietario descartó el resto el 9 de diciembre de 2026, y
-Aventuras y Laboratorio se borraron del juego ese mismo día.
+**Estado**: el 11 de diciembre de 2026 el propietario la pidió para ya (deja
+de estar aparcada). Es el **único modo nuevo** que se hará: el propietario
+descartó el resto el 9 de diciembre de 2026, y Aventuras y Laboratorio se
+borraron del juego ese mismo día.
+
+## Lo que añadió el propietario el 11 de diciembre
+
+- Fase de liga: **todos contra todos**, con clasificación.
+- Después, **eliminatorias de los 8 primeros** de la clasificación, con **una copa** en juego.
+- Eliminación directa (cuartos, semifinales y final), cada cruce **al mejor de 3 partidas**.
 
 ## Lo que pidió el propietario
 

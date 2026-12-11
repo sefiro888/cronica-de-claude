@@ -1,4 +1,5 @@
 import { DiscardFlight, EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
+import { EssenceBursts } from '../battle/ui/EssenceBursts'
 import { factionStageMusic, isFactionStage } from '../battle/scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
 import { effectiveAttack } from '../game/fimbul'
@@ -1768,6 +1769,7 @@ export function BattlePage() {
                   data-spend={(payment?.payable && payment.resourceIds.includes(resource.instanceId)) || undefined}
                 ><FactionSigil faction={resource.faction} decorative size="small" /></span>
               ))}
+              <EssenceBursts resources={player.resources} reducedMotion={preferences.reducedMotion} />
             </span>
             <span className={styles.essenceChannel} aria-hidden="true"><i /></span>
           </div>
