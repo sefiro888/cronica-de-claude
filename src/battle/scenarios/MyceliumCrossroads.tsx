@@ -5,6 +5,7 @@ import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
 import { DistantVista } from './architecture/DistantVista'
 import { ScenarioAmbientLight, ScenarioDirectionalLight, ScenarioHemisphereLight } from './ScenarioLights'
 import { useSupportMaps } from './supportMaps'
+import { MyceliumChasms } from './MyceliumChasms'
 
 const ledges = MYCELIUM_CROSSROADS_ROWS.flatMap((row, y) =>
   [...row.matchAll(/#+/g)].map((run) => ({
@@ -70,6 +71,7 @@ export function MyceliumCrossroads({ quality, reducedMotion }: { quality: Graphi
         <meshStandardMaterial color="#4c3f4a" roughness={.85} />
       </mesh>)}
     </group>
+    <MyceliumChasms reducedMotion={reducedMotion} />
     <FungalLamp x={-4.8} z={-3.1} /><FungalLamp x={4.8} z={-3.1} />
     <FungalLamp x={-4.8} z={3.1} /><FungalLamp x={4.8} z={3.1} />
     {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 25 : 12}
