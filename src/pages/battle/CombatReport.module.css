@@ -9,6 +9,22 @@
   animation: reportIn .22s ease-out;
 }
 .report[data-finisher] { border-color: #ff8a6b; box-shadow: 0 14px 40px #000c, 0 0 30px #ff5a3a55, inset 0 0 24px #ff8a6b1c; }
+/* En escritorio el parte cabe entre las dos cartas del duelo: más ancho tapaba
+   la Vida, «¡Contraataca!» y las placas de habilidad de cada lado. */
+@media (min-width: 761px) {
+  /* Con el parte más estrecho los nombres pasan a dos líneas en vez de cortarse. */
+  .side strong { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.12; white-space: normal; }
+  .report { container-type: inline-size; width: min(900px, max(420px, calc(100% - 2 * (clamp(150px, 15vw, 200px) + clamp(8px, 1.6vw, 28px) + 14px)))); }
+}
+/* Parte estrecho: los retratos sobran (las cartas grandes están al lado) y el
+   sitio es para el nombre y las cifras. */
+@container (max-width: 660px) {
+  .side img { display: none; }
+  .blow { min-width: 80px; }
+  .arrow { width: 60px; }
+  .amount { font-size: 38px; }
+  .side strong { font-size: 16px; }
+}
 @keyframes reportIn { from { opacity: 0; transform: translate(-50%, 10px) scale(.98); } }
 
 .head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid #ffffff14; }

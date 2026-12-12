@@ -172,6 +172,19 @@ describe('rótulo de combate', () => {
     expect(exchange.attacker).toMatchObject({ damage: 1, destroyed: false })
   })
 
+  it('mientras el golpe va en camino no da el resultado por hecho', () => {
+    const hit: AnimationEvent = { id: 'e2', type: 'damage', targetId: 'defensor', amount: 3, durationMs: 300 }
+    let exchange = clashExchange(openExchange(attack, 'ai')!, [hit])
+    expect(exchange.awaitingHit).toBe(true)
+    exchange = foldExchange(exchange, { id: 'e1', type: 'damage', targetId: 'atacante', amount: 1, durationMs: 300 })
+    expect(exchange.awaitingHit).toBe(true)
+    exchange = foldExchange(exchange, hit)
+    expect(exchange).toMatchObject({ awaitingHit: false, defender: { damage: 3 } })
+    // Sin daño en la cola (o tras otra jugada) el 0 es de verdad.
+    expect(clashExchange(openExchange(attack, 'ai')!, []).awaitingHit).toBe(false)
+    expect(clashExchange(openExchange(attack, 'ai')!, [{ ...attack, id: 'otro' }, hit]).awaitingHit).toBe(false)
+  })
+
   it('empieza presentando las cartas y pasa al golpe cuando se reproduce', () => {
     const exchange = openExchange(attack, 'ai')!
     expect(exchange.phase).toBe('intro')

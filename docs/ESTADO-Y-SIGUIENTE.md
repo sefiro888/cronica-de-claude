@@ -2,6 +2,35 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## El parte de combate ya no tapa las cartas (12 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario mandó dos capturas del duelo. Lo que quería enseñar era que el
+parte de abajo tapaba cosas; el «0 de daño» salía porque el golpe aún no había
+llegado.
+
+- **Parte entre las cartas.** En escritorio el parte mide como mucho el hueco
+  entre las dos cartas del duelo (`CombatReport.module.css`). Antes, a lo ancho,
+  tapaba «VIDA 4 → 1», «¡Contraataca!», «Vínculo vital», «Guardia» y
+  «Perforar». Si el parte queda estrecho (consulta de contenedor ≤ 660 px), se
+  quitan los retratos, que ya están grandes al lado, y los nombres pasan a dos
+  líneas en vez de cortarse.
+- **Rareza en la placa.** «Tu bando · Rara» va en una sola línea; en una
+  tercera fila se salía de la placa (`CombatDuel.tsx`).
+- **Combo encima del parte.** El aviso «Combo ×N» queda por encima del borde
+  y ya no tapa «A distancia · Alcance».
+- **Golpe en camino.** Mientras la embestida o el proyectil aún no han llegado,
+  el parte dice «Lanza el golpe…» y «El golpe va en camino…» con la cifra de
+  Ataque, en vez de «0 de daño», «Sale ileso» y «No recibe daño». Se hace con
+  `awaitingHit` y `hitIncoming` en `presentation.ts`; el director le pasa la
+  cola pendiente.
+- **Pruebas.**
+  - Nueva prueba unitaria del golpe en camino.
+  - `e2e/parte-choque.spec.ts` comprueba que el parte no se solapa con ninguna
+    de las dos cartas a 1366 × 768.
+  - Pasan tsc, lint, vitest (1654) y la compilación.
+  - Pasan las e2e del combate (combat-effects, duelos-y-poderes, parte-choque y
+    battle-ui).
+
 ## Peticiones con capturas del propietario (11 de diciembre de 2026, Claude) — VIGENTE
 
 Hecho y probado (checklist 255–262):

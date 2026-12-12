@@ -243,6 +243,12 @@ export interface CombatExchange {
    */
   readonly finisher?: boolean
   readonly attackAbility?: AnimationEvent['attackAbility']
+  /**
+   * El golpe ya está resuelto pero aún no ha llegado a la defensora (la
+   * embestida o el proyectil siguen en camino). Mientras dure, el parte no
+   * debe decir «0 de daño» ni «No recibe daño»: todavía no se sabe en pantalla.
+   */
+  readonly awaitingHit?: boolean
 }
 
 /** Fracción de Vida del Nexo por debajo de la cual un golpe se trata como decisivo. */
@@ -310,7 +316,9 @@ const withTrigger = (side: CombatSide, trait: string): readonly string[] =>
  * llegan detrás del ataque. Devuelve el mismo objeto si el evento no le
  * afecta, para que React no repinte el duelo con cada robo o fuente.
  */
-export const foldExchange = (exchange: CombatExchange, event: AnimationEvent): CombatExchange => {
+export const foldExchange = (current: CombatExchange, event: AnimationEvent): CombatExchange => {
+  const exchange = event.type === 'damage' || event.type === 'nexus-damage' || event.type === 'shield' || event.type === 'destroy'
+    ? landed(current, event) : current
   const side = (id?: string) => (id === exchange.attacker.id ? 'attacker' : id === exchange.defender.id ? 'defender' : undefined)
   if (event.type === 'damage' || event.type === 'nexus-damage') {
     // Perforar: el sobrante cae sobre el Nexo y lo firma el atacante.
@@ -347,9 +355,33 @@ export const foldExchange = (exchange: CombatExchange, event: AnimationEvent): C
   return exchange
 }
 
-/** El rótulo pasa a «golpe» cuando el ataque empieza a reproducirse. */
-export const clashExchange = (exchange: CombatExchange): CombatExchange =>
-  exchange.phase === 'clash' ? exchange : { ...exchange, phase: 'clash' }
+/**
+ * ¿Le espera a la defensora un golpe en la cola? Busca daño, escudo o caída
+ * sobre ella antes de que empiece otra jugada.
+ */
+export const hitIncoming = (defenderId: string, pending: readonly AnimationEvent[]): boolean => {
+  for (const event of pending) {
+    if (endsExchange(event)) return false
+    if (event.targetId !== defenderId) continue
+    if ((event.type === 'damage' || event.type === 'nexus-damage') && (event.amount ?? 0) > 0) return true
+    if (event.type === 'shield' && protectionEffect(event) === 'absorb') return true
+    if (event.type === 'destroy') return true
+  }
+  return false
+}
+
+/**
+ * El rótulo pasa a «golpe» cuando el ataque empieza a reproducirse. Con la
+ * cola pendiente sabe si el golpe aún tiene que llegar a la defensora.
+ */
+export const clashExchange = (exchange: CombatExchange, pending?: readonly AnimationEvent[]): CombatExchange => {
+  const awaitingHit = pending ? hitIncoming(exchange.defender.id, pending) : exchange.awaitingHit
+  return exchange.phase === 'clash' && awaitingHit === exchange.awaitingHit ? exchange : { ...exchange, phase: 'clash', awaitingHit }
+}
+
+/** El golpe ha llegado a la defensora: el parte ya puede contar el resultado. */
+const landed = (exchange: CombatExchange, event: AnimationEvent): CombatExchange =>
+  exchange.awaitingHit && event.targetId === exchange.defender.id ? { ...exchange, awaitingHit: false } : exchange
 
 /** Eventos que cierran el duelo: empieza otra cosa distinta. */
 export const endsExchange = (event: AnimationEvent): boolean =>

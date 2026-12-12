@@ -51,4 +51,15 @@ test('el choque se explica al apuntar y al resolverse', async ({ page }) => {
   await expect(forecast).toBeHidden()
   await expect(page.getByTestId('duel-story')).toContainText(/Ataque 4 contra Vida 3|Clérigo de Luz cae/, { timeout: 5000 })
   await expect(page.getByTestId('duel-story')).toContainText('Clérigo de Luz cae', { timeout: 8000 })
+  // El parte cabe entre las dos cartas: no tapa su Vida ni sus placas.
+  const overlap = await page.evaluate(() => {
+    const report = document.querySelector('[data-testid="combat-report"]')!.getBoundingClientRect()
+    return [...document.querySelectorAll('[data-role="attacker"], [data-role="defender"]')].map((fighter) => {
+      const box = fighter.getBoundingClientRect()
+      return Math.max(0, Math.min(report.right, box.right) - Math.max(report.left, box.left))
+    })
+  })
+  expect(overlap.length).toBe(2)
+  expect(Math.max(...overlap)).toBe(0)
+  if (process.env.E2E_SHOT) await page.screenshot({ path: process.env.E2E_SHOT })
 })

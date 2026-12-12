@@ -353,9 +353,10 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
         run.owner = owner
         if (run.count >= 2) setCombo({ key: currentEvent.id, count: run.count, owner })
         setExchange((open) => {
-          if (open?.key === currentEvent.id) return clashExchange(open)
+          const pending = state.pendingAnimations
+          if (open?.key === currentEvent.id) return clashExchange(open, pending)
           const opened = openExchange(currentEvent, attacker?.owner ?? state.match?.activePlayer ?? me, state.match?.board)
-          return opened ? clashExchange(opened) : undefined
+          return opened ? clashExchange(opened, pending) : undefined
         })
       } else if (endsExchange(currentEvent)) {
         setExchange(undefined)

@@ -32,7 +32,10 @@ interface Effect {
  */
 export function CombatReport({ exchange, me, commanderIds, nexusHealth, children }: CombatReportProps & { readonly children?: ReactNode }) {
   const { attacker, defender } = exchange
-  const intro = exchange.phase === 'intro'
+  // Mientras el golpe va en camino se presenta igual que antes de lanzarlo:
+  // aún no hay daño que contar y un «0» haría creer que no ha hecho nada.
+  const intro = exchange.phase === 'intro' || Boolean(exchange.awaitingHit)
+  const flying = exchange.phase === 'clash' && Boolean(exchange.awaitingHit)
   const attackCard = attacker.cardId ? CARD_BY_ID[attacker.cardId] : undefined
   const defendCard = defender.cardId ? CARD_BY_ID[defender.cardId] : undefined
   const nexusCommander = defender.nexus ? COMMANDER_BY_ID[commanderIds[defender.owner]] : undefined
@@ -49,12 +52,12 @@ export function CombatReport({ exchange, me, commanderIds, nexusHealth, children
   const defenderAfter = defender.nexus ? nexusNow : defender.health?.after ?? defenderBefore
   const defenderFalls = defender.destroyed || (!intro && defenderAfter !== undefined && defenderAfter <= 0)
 
-  const attackerVerdict: { tone: Tone; text: string } = intro ? { tone: 'wait', text: 'Prepara el golpe' }
+  const attackerVerdict: { tone: Tone; text: string } = intro ? { tone: 'wait', text: flying ? 'Lanza el golpe…' : 'Prepara el golpe' }
     : attacker.destroyed || (attacker.damage > 0 && attackerAfter !== undefined && attackerAfter <= 0)
       ? { tone: 'dead', text: `Cae en el contragolpe (−${attacker.damage})` }
       : attacker.damage > 0 ? { tone: 'hurt', text: `Recibe ${attacker.damage} · queda con ${attackerAfter ?? '?'}` }
         : { tone: 'safe', text: 'Sale ileso' }
-  const defenderVerdict: { tone: Tone; text: string } = intro ? { tone: 'wait', text: defender.nexus ? 'El Nexo va a recibir el golpe' : 'Va a recibir el golpe' }
+  const defenderVerdict: { tone: Tone; text: string } = intro ? { tone: 'wait', text: flying ? 'El golpe va en camino…' : defender.nexus ? 'El Nexo va a recibir el golpe' : 'Va a recibir el golpe' }
     : defender.renacer !== undefined ? { tone: 'dead', text: `Cae y vuelve a la mano (+${defender.renacer}/+${defender.renacer})` }
       : defenderFalls ? { tone: 'dead', text: defender.nexus ? '¡Nexo derribado!' : 'Destruida' }
         : defender.damage === 0 && defender.absorbed > 0 ? { tone: 'safe', text: 'El escudo detiene todo el golpe' }
@@ -105,7 +108,7 @@ export function CombatReport({ exchange, me, commanderIds, nexusHealth, children
       </div>
 
       <div className={styles.blow} data-lethal={defenderFalls || undefined}>
-        <span className={styles.amount} key={`${exchange.phase}-${defender.damage}`}>{intro ? attack : defender.damage}</span>
+        <span className={styles.amount} key={`${exchange.phase}-${intro}-${defender.damage}`}>{intro ? attack : defender.damage}</span>
         <span className={styles.arrow} aria-hidden="true" />
         <small>{intro ? 'de Ataque' : 'de daño'}</small>
         {!intro && attacker.damage > 0 && <span className={styles.counter}><span className={styles.arrowBack} aria-hidden="true" />{attacker.damage} de vuelta</span>}

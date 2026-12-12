@@ -674,7 +674,8 @@
 .combo {
   --combo-flame: #e6b85f;
   position: absolute;
-  top: -24px;
+  /* Encima del borde del parte, no sobre su cabecera: tapaba «A distancia · Alcance». */
+  bottom: calc(100% + 8px);
   right: 22px;
   z-index: 7;
   display: flex;
@@ -712,7 +713,7 @@
 .combo[data-level='3'] { --combo-flame: #ffd76a; }
 .combo[data-level='4'] { --combo-flame: #ffa84a; }
 .combo[data-level='5'] { --combo-flame: #ff724b; }
-@media (max-width: 760px) { .combo { top: -20px; right: 8px; min-height: 34px; } }
+@media (max-width: 760px) { .combo { bottom: calc(100% + 6px); right: 8px; min-height: 34px; } }
 
 @keyframes vignetteIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes finisherTitle {
@@ -808,7 +809,7 @@
 .fighter[data-role='attacker'] .contactSeal { inset-inline-start: auto; inset-inline-end: -16px; }
 .crossing [data-kind='strike'] path { stroke-width: 2.3; }
 
-.tagRarity { grid-column: 2; color: color-mix(in srgb, var(--accent) 52%, #f9e2ad); font: 700 8px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; }
+.tagRarity { color: color-mix(in srgb, var(--accent) 52%, #f9e2ad); font: 700 8px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; }
 .relicSeal { position: absolute; z-index: 2; top: 11%; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--accent); background: #151e22; box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 74%, transparent); }
 .monolith[data-hit] .relicSeal { animation: relicShock 420ms ease-out both; }
 @keyframes relicShock { 24% { transform: translateX(-50%) scale(1.16); box-shadow: 0 0 19px var(--accent); } }

@@ -197,8 +197,9 @@ function Fighter({ side, role, me, commanderIds, nexusHealth, nexusMaxHealth, ph
       <div className={styles.tag}>
         {faction && <span className={styles.tagSeal}><FactionBattleArt faction={faction} kind="seal" reducedMotion={reducedMotion} /></span>}
         <span className={styles.role}>{role === 'attacker' ? <><span className={styles.swords}>⚔</span> Ataca</> : 'Defiende'}</span>
-        <span className={styles.owner}>{owner === 'own' ? 'Tu bando' : 'Rival'}</span>
-        {card && rarity !== 'common' && <span className={styles.tagRarity}>{RARITY_LABELS[rarity]}</span>}
+        {/* La rareza va en la misma línea que el bando: en una tercera fila se salía de la placa. */}
+        <span className={styles.owner}>{owner === 'own' ? 'Tu bando' : 'Rival'}
+          {card && rarity !== 'common' && <span className={styles.tagRarity}> · {RARITY_LABELS[rarity]}</span>}</span>
       </div>
       <div className={styles.cardWrap}>
         <span className={styles.glow} />
