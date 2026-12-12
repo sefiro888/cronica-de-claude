@@ -30,6 +30,9 @@ llegado.
   - Pasan tsc, lint, vitest (1654) y la compilación.
   - Pasan las e2e del combate (combat-effects, duelos-y-poderes, parte-choque y
     battle-ui).
+- **Decisión del propietario (12 dic.).** La franja clara que cruza el centro
+  del tablero (la columna de luz del Nexo propio, `NexusCrown.tsx`) se queda
+  como está: no atenuarla ni quitarla.
 
 ## Peticiones con capturas del propietario (11 de diciembre de 2026, Claude) — VIGENTE
 
