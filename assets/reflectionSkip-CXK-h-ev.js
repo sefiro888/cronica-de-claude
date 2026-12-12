@@ -1,0 +1,1 @@
+var e=`board-cells`,t=`board-pieces`,n=`fallen-pieces`,r=[e,t,n];export{t as i,e as n,n as r,r as t};
