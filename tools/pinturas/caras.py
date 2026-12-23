@@ -1,0 +1,34 @@
+"""Cara de cada comandante a 256 px, para selectores y listas.
+
+Parte de la lámina completa (el cuadrado de la carta corta varias cabezas).
+Cada entrada es: centro x, centro y y ancho del recorte, en fracciones.
+Uso, desde la raíz: python tools/pinturas/caras.py
+"""
+import os
+
+from PIL import Image
+
+CARAS = {
+    'borran-yunque-vivo': (.50, .19, .48), 'sialu-lengua-de-hielo': (.52, .30, .6), 'marnak-raiz-profunda': (.5, .33, .6),
+    'veyra-espada-consagrada': (.56, .29, .52), 'oren-el-tercer-luto': (.5, .31, .55), 'zeph-sin-orilla': (.5, .30, .5),
+    'khaeris-la-balanza': (.46, .24, .72), 'hildr-la-que-elige': (.60, .22, .56), 'indrayani-la-rueda': (.52, .19, .62),
+    'xiwangmu-la-reina-madre': (.5, .21, .58), 'nemesis-la-que-mide': (.48, .19, .56), 'itzpapalotl-mariposa-obsidiana': (.47, .24, .72),
+    'vaelith-la-guardabestias': (.40, .17, .54), 'kessra-paciente-cero': (.5, .20, .58), 'nerith-voz-de-la-resaca': (.5, .22, .62),
+    'torvald-maestro-del-yunque': (.42, .21, .56), 'bromuro-el-afortunado': (.42, .33, .66), 'farnesio-duque-de-parma': (.36, .17, .5),
+    'vainamoinen-el-cantor-eterno': (.36, .23, .54), 'turia-la-madre-de-la-manada': (.74, .14, .52),
+    'ysolde-la-que-reune-pueblos': (.30, .20, .6), 'el-hombre-de-las-mil-marcas': (.74, .16, .52),
+    'kaela-corazon-caldera': (.5, .24, .5), 'oriel-custodio-septima-runa': (.5, .28, .48), 'verdania-guardiana-raices': (.47, .32, .46),
+    'asterin-protector-luz': (.5, .26, .5), 'malachar-reidor-sombra': (.5, .24, .46), 'nyxaris-heraldo-vacio': (.5, .32, .46),
+    'ghorak-el-que-cuenta-cascos': (.42, .17, .6), 'marek-el-sin-puerto': (.58, .17, .6), 'lumino-voz-de-la-red': (.40, .25, .7),
+    'brottor-guardian-del-umbral': (.40, .20, .56), 'sairon-explorador-del-horizonte': (.5, .16, .5), 'dhorak-rey-del-umbral-de-arena': (.52, .16, .62),
+}
+CARTAS = 'public/assets/cards'
+os.makedirs('public/assets/commanders', exist_ok=True)
+for nombre, (x, y, w) in CARAS.items():
+    lamina = f'{CARTAS}/art-full/{nombre}.webp'
+    im = Image.open(lamina if os.path.exists(lamina) else f'{CARTAS}/art/{nombre}.webp').convert('RGB')
+    lado = w * im.width
+    izq = min(max(0, x * im.width - lado / 2), im.width - lado)
+    alto = min(max(0, y * im.height - lado / 2), im.height - lado)
+    im.crop((int(izq), int(alto), int(izq + lado), int(alto + lado))).resize((256, 256), Image.LANCZOS).save(
+        f'public/assets/commanders/{nombre}-cara.webp', quality=84, method=6)

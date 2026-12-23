@@ -423,3 +423,11 @@ La presentación de apertura reutiliza este arte y el del resto de facciones:
 no contiene ilustraciones que no estén en el juego. Desde el 23 de diciembre las
 figuras se recortan de su lámina y se articulan (respiran, alzan el arma, baten
 las alas) con luz móvil sobre su relieve; no se redibuja a ningún personaje.
+
+### Portada y modos (23 de diciembre de 2026)
+
+La pintura manda: textos a la izquierda sobre una sombra suave, nunca una caja
+opaca encima de la ilustración. Cada modo tiene un color de luz y un emblema 3D
+(escaramuza brasa, torre cian, liga oro, academia ámbar, atlas celeste, colección
+violeta). Se mueve lo que se movería de verdad —agua, humo, fuego, nubes, magia—;
+las figuras y la arquitectura, no.

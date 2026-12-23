@@ -6,7 +6,7 @@ for (const [width, height] of [[1920,1080],[1366,768]]) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.setViewportSize({ width, height });
     await page.goto('/play');
-    await page.getByRole('button', { name: /Corsarios de la Niebla · prueba/ }).click();
+    await page.getByRole('button', { name: /Corsarios de la Niebla/ }).click();
     await page.getByRole('button', { name: /Entrar al tablero/ }).click();
     await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 30000 });
     await expect(page.getByText('Marek', { exact: true }).first()).toBeVisible();

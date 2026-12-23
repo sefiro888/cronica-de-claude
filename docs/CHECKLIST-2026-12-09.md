@@ -340,4 +340,4 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 265. ⚪ **Cartas por descubrir en sobres** (idea del propietario, 11 dic.): cada facción empieza con las cartas de su mazo y el resto, más 520 cartas nuevas (20 por facción, con ilustraciones que entregará el propietario), se descubren en sobres de facción ganados jugando. Propuesta en [CARTAS-POR-DESCUBRIR.md](CARTAS-POR-DESCUBRIR.md); falta que el propietario decida los puntos abiertos **23 dic.: respondido**: victoria, 2 sobres; derrota, 1; editor de mazos, sí; no se inventan más cartas y parte de las que ya hay se bloquea. Hay trabajo previo sin guardar en `cronicasss`; ver `CARTAS-POR-DESCUBRIR.md`.
 266. 🟢 Al descubrir una carta, fuera las rayas: 28 escenas propias, una por facción, que nacen del borde de la carta. Prueba `e2e/revelado-facciones.spec.ts`
 267. ⬜ Vídeo de apertura sin movimientos raros, profesional y sin coste
-268. ⬜ Portada y modos de juego, por dentro y por fuera, mucho más épicos
+268. 🟢 Portada y modos de juego, por dentro y por fuera, mucho más épicos

@@ -7,6 +7,7 @@ import { resolveScenario } from '../battle/scenarioForFaction'
 import { usePreferences } from '../store/preferences'
 import { SCENARIO_MOODS, SCENARIO_MOOD_LABELS, ScenarioMoodPreview, useScenarioMood, type ScenarioMood } from '../store/scenarioMood'
 import { WorldAtlas } from './WorldAtlas'
+import { ModeHero } from '../components/ModeHero'
 import { withBase } from '../utils/assets'
 import styles from './ScenarioAtlasPage.module.css'
 
@@ -35,11 +36,11 @@ export function ScenarioAtlasPage() {
     setMessage('')
   }
 
-  return <main className={styles.page}>
-    <header className={styles.header}>
-      <div><span className={styles.eyebrow}>Los mundos de Crónicas del Nexo</span><h1>Atlas de escenarios</h1><p>Diecinueve territorios, cada uno con su suelo, su luz y su historia.</p></div>
-      <Link to="/play" className={styles.back}>Volver a jugar</Link>
-    </header>
+  return <>
+    <ModeHero compact painting="territorios-salvajes-v1" focus={[0.5, 0.3]} emblem="atlas" light="#6fd6ff" eyebrow="Los mundos de Crónicas del Nexo" title="Atlas de escenarios">
+      <p>{SCENARIO_ATLAS.length} territorios, cada uno con su suelo, su luz y su historia. <Link to="/play" className={styles.playLink}>Volver a jugar</Link></p>
+    </ModeHero>
+    <div className={styles.page}>
     <section className={styles.worldMap} aria-label="Mapa ilustrado del Nexo">
       <WorldAtlas label="Territorios del atlas" markers={SCENARIO_ATLAS.map(({ id }) => ({ id }))}
         selected={selected} onSelect={selectScene} />
@@ -72,5 +73,6 @@ export function ScenarioAtlasPage() {
         <p role="status" className={styles.status}>{message}</p>
       </div>
     </section>
-  </main>
+    </div>
+  </>
 }

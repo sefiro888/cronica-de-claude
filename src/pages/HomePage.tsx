@@ -4,28 +4,27 @@ import { RELEASE_NOTES } from './home/releaseNotes'
 import { CARD_BY_ID, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS } from '../game'
 import { FactionSigil } from '../components/FactionSigil'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
+import { LivingPainting } from '../components/living/LivingPainting'
 import { evaluateAchievements } from '../store/achievements'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { FeatureMedallions, PlayerChronicle } from './home/HomeStats'
+import { ModeGates, type ModeGate } from './home/ModeGates'
 import { useOpening } from '../intro/openingStore'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useRecords } from '../store/records'
-import { totalPacks, useCollection } from '../store/collection'
-import { TOWER_FLOORS } from '../store/tower'
+import { isCardDiscovered, totalPacks, useCollection } from '../store/collection'
+import { TOWER_FLOORS, towerFloorCount, useTower } from '../store/tower'
+import { LESSONS } from '../game/tutorialLessons'
+import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
+import { completedLessons } from './battle/LessonPanel'
 import { isLeagueStamped } from '../league/battle'
 import { roundCount, standings } from '../league/league'
 import { useLeague } from '../store/league'
 import { withBase } from '../utils/assets'
 import { gameFacts, resumableMatch, summarizeForHome } from './home/homeSummary'
-import { WORLD_CHAPTERS, WORLD_CREATURES } from './home/worldAtlas'
+import { WORLD_CHAPTERS } from './home/worldAtlas'
 import styles from './HomePage.module.css'
-
-function SceneImage({ name, eager = false, className }: { name: string; eager?: boolean; className: string | undefined }) {
-  return <img className={className} src={withBase(`/assets/interface/${name}.webp`)}
-    srcSet={`${withBase(`/assets/interface/${name}-small.webp`)} 800w, ${withBase(`/assets/interface/${name}.webp`)} 1680w`}
-    sizes="(max-width: 720px) 1400px, 100vw" alt="" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />
-}
 
 export function HomePage() {
   const records = useRecords((state) => state.records)
@@ -63,12 +62,29 @@ export function HomePage() {
     if (season.phase === 'cup') return `Tu temporada con ${team}: se juega la Copa del Nexo`
     return `Tu temporada con ${team} ha terminado: ${season.champion === season.playerTeam ? '¡eres campeón!' : 'mira quién se llevó la copa'}`
   }, [season])
+  const owned = useCollection((state) => state.owned)
+  const towerRun = useTower((state) => state.run)
+  const [lessonsDone] = useState(() => completedLessons().length)
+  const discovered = useMemo(() => Object.keys(CARD_BY_ID).filter((id) => isCardDiscovered(id, owned)).length, [owned])
+  const seasonShort = useMemo(() => {
+    if (!season) return 'Empieza tu temporada'
+    if (season.phase === 'league') return `Jornada ${season.round + 1} de ${roundCount(season)}`
+    return season.phase === 'cup' ? 'Se juega la Copa' : 'Temporada terminada'
+  }, [season])
+  const modes: readonly ModeGate[] = [
+    { id: 'escaramuza', to: '/play', name: 'Escaramuza', tagline: 'Un duelo contra la IA, a tu manera.', status: daily.done ? 'Reto de hoy superado' : `Reto: ${daily.title}`, calling: !daily.done },
+    { id: 'torre', to: '/tower', name: 'Torre del Nexo', tagline: 'Sube sin curarte. Llega a la cima.', status: towerRun ? `Piso ${towerRun.floor} de ${towerFloorCount(towerRun)}` : `${TOWER_FLOORS} pisos te esperan`, calling: Boolean(towerRun) },
+    { id: 'liga', to: '/liga', name: 'Liga del Nexo', tagline: 'Una temporada, una copa.', status: seasonShort, calling: season !== undefined && season.phase !== 'finished' },
+    { id: 'aprender', to: '/aprender', name: 'Academia', tagline: 'Lecciones y partidas comentadas.', status: lessonsDone >= LESSONS.length ? 'Lecciones completas' : `${lessonsDone} de ${LESSONS.length} lecciones` },
+    { id: 'atlas', to: '/atlas', name: 'Atlas', tagline: 'Los campos de batalla del Nexo.', status: `${SCENARIO_OPTIONS.filter((option) => option.value !== 'auto').length} escenarios` },
+    { id: 'coleccion', to: '/album', name: 'Colección', tagline: 'Sobres, forja y álbum.', status: packs > 0 ? `${packs} ${packs === 1 ? 'sobre' : 'sobres'} por abrir` : `${discovered} cartas descubiertas`, calling: packs > 0 },
+  ]
 
   return (
     <div className={styles.page} style={{ '--home-accent': activeFaction.accentColor } as CSSProperties}>
       <section className={styles.hero} aria-labelledby="home-title">
-        <SceneImage name="nexo-convergencia-v1" eager className={styles.heroArt} />
-        <div className={styles.heroShade} style={{ background: `radial-gradient(ellipse at 50% 30%, color-mix(in srgb, ${activeFaction.accentColor} 18%, transparent), transparent 68%)` }} aria-hidden="true" />
+        <LivingPainting name="nexo-convergencia-v1" focus={[0.66, 0]} eager tint={activeFaction.accentColor} />
+        <div className={styles.heroShade} aria-hidden="true" />
         <WorldAtmosphere />
         <div className={styles.heroContent}>
           <span className={styles.eyebrow}><span aria-hidden="true">✦</span> Un mundo. {PLAYABLE_FACTIONS.length} destinos.</span>
@@ -83,8 +99,7 @@ export function HomePage() {
           </div>
           {resume && <p className={styles.resume}>Turno {resume.turn} contra {resume.rivalCommanderName} · tu Nexo {resume.myNexus} — el suyo {resume.rivalNexus}{resume.myTurn ? ' · te toca mover' : ' · mueve el rival'}</p>}
         </div>
-        <a className={styles.scrollHint} href="#territorios"><span aria-hidden="true">↓</span> Explora los territorios</a>
-        <div className={styles.heroCaption} aria-hidden="true"><span>EL NEXO</span>Todos los caminos se encuentran aquí.</div>
+        <ModeGates modes={modes} />
       </section>
 
       <FeatureMedallions facts={{ board: facts.board, cards: facts.cards, factions: PLAYABLE_FACTIONS.length, cardsPerDeck: facts.cardsPerDeck }} />
@@ -110,7 +125,7 @@ export function HomePage() {
         </header>
         {WORLD_CHAPTERS.map((chapter, index) => (
           <section key={chapter.id} id={`territorio-${chapter.id}`} className={styles.realm} style={{ '--realm-color': chapter.color } as CSSProperties} aria-labelledby={`chapter-${chapter.id}`}>
-            <SceneImage name={chapter.image} className={styles.realmArt} />
+            <LivingPainting name={chapter.image} focus={[0.5, 0.46]} tint={chapter.color} />
             <div className={styles.realmShade} aria-hidden="true" />
             <div className={styles.realmIntro}>
               <span className={styles.chapterNumber} aria-hidden="true">0{index + 1}</span>
@@ -120,11 +135,10 @@ export function HomePage() {
             <ul className={styles.factions} style={{ '--faction-count': chapter.factions.length } as CSSProperties}>
               {chapter.factions.map((id) => {
                 const faction = FACTION_BY_ID[id]
-                const creature = CARD_BY_ID[WORLD_CREATURES[id]]
                 const deck = STARTER_DECKS.find((candidate) => candidate.faction === id)
                 return <li key={id}>
                   <Link className={styles.faction} data-faction={id} to="/play" onClick={() => { if (deck) setSelectedDeck(deck.id) }} aria-label={`Elegir ${faction.name}`}>
-                    <img src={withBase(creature?.art.webp ?? '')} alt="" loading="lazy" decoding="async" />
+                    <img src={withBase(`/assets/territorios/${id}.webp`)} alt="" width="648" height="480" loading="lazy" decoding="async" />
                     <span className={styles.factionText}><FactionSigil faction={id} size="small" decorative /><strong>{faction.name}</strong><span className={styles.factionArrow} aria-hidden="true">↗</span><small>{faction.themes.join(' · ')}</small></span>
                   </Link>
                 </li>
@@ -135,13 +149,14 @@ export function HomePage() {
       </section>
 
       <section className={styles.towerCallout} aria-labelledby="tower-callout-title">
-        <SceneImage name="torre-asedio-v1" className={styles.towerArt} />
+        <LivingPainting name="torre-asedio-v1" focus={[0.65, 0.3]} storm={1} tint="#7fd8ff" />
         <div className={styles.calloutShade} aria-hidden="true" />
         <WorldAtmosphere tower />
         <div className={styles.calloutContent}><span className={styles.eyebrow}>El desafío de los conquistadores</span><h2 id="tower-callout-title">Una cima.<br />{TOWER_FLOORS} razones para caer.</h2><p>Tu Nexo conserva las heridas. Tus decisiones, las consecuencias. Asciende hasta enfrentarte a ti mismo.</p><Link className={styles.primary} to="/tower">Descubrir la Torre <span aria-hidden="true">↗</span></Link></div>
         <span className={styles.calloutSeal} aria-hidden="true">{TOWER_FLOORS}<span>LA ASCENSIÓN</span></span>
       </section>
       <section className={styles.leagueCallout} aria-labelledby="league-callout-title" data-testid="liga-portada">
+        <img className={styles.leagueCup} src={withBase('/assets/interface/modo-liga.webp')} alt="" width="720" height="720" loading="lazy" decoding="async" />
         <div className={styles.leagueSigils} aria-hidden="true">
           {PLAYABLE_FACTIONS.map((faction) => <FactionSigil key={faction.id} faction={faction.id} size="small" decorative />)}
         </div>

@@ -1,40 +1,33 @@
 .page { overflow: clip; background: #0b1117; }
-.hero { min-height: min(920px, calc(100svh - 88px)); position: relative; display: flex; align-items: center; isolation: isolate; }
-.heroArt, .realmArt, .towerArt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.heroArt { object-position: 66% top; }
-.heroShade { position: absolute; inset: 0; background: linear-gradient(90deg, #070e18ef 0%, #08101bd4 22%, #07101b6b 48%, transparent 76%), linear-gradient(0deg, #0b1117, transparent 22%, transparent 85%, #08101b28); }
-.heroContent { position: relative; z-index: 2; padding: 90px 0 125px; margin-left: clamp(28px, 7vw, 150px); width: min(620px, 49%); }
-.eyebrow { display: flex; gap: 12px; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: #e8c78f; }
+.hero { min-height: min(1240px, calc(100svh - 88px)); position: relative; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; }
+.heroShade { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 20%, color-mix(in srgb, var(--home-accent) 14%, transparent), transparent 60%), linear-gradient(90deg, #070e18d9 0%, #08101bb8 24%, #07101b4d 42%, transparent 60%), linear-gradient(0deg, #0b1117 2%, #0b1117c4 20%, transparent 46%, transparent 85%, #08101b28); }
+.heroContent { position: relative; z-index: 2; padding: clamp(20px, 5vh, 70px) 0 clamp(14px, 3vh, 40px); margin-left: clamp(24px, 4vw, 90px); width: min(760px, 52%); }
+.eyebrow { display: flex; gap: 12px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #e8c78f; }
 .eyebrow > span { font-size: 18px; }
-.title { margin: 30px 0 24px; font-family: var(--display); font-size: clamp(52px, 6.7vw, 112px); line-height: .93; letter-spacing: -.035em; font-weight: 400; color: #fcf2db; text-shadow: 0 3px 40px #0007; }
-.title span { display: block; margin-top: 14px; font-size: .46em; letter-spacing: .23em; color: #e8c78f; padding-left: .08em; }
-.lead { color: #ede4d1; font-family: var(--display); font-size: clamp(23px, 2.2vw, 34px); line-height: 1.35; margin: 30px 0 16px; }
-.heroDescription { color: #c0c3c3; font-size: 14px; line-height: 1.85; max-width: 400px; }
-.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 25px; min-height: 50px; padding: 16px 24px; font-size: 10px; text-transform: uppercase; letter-spacing: .15em; font-weight: 800; border: 1px solid #d8b477; transition: background .2s, transform .2s, box-shadow .2s; }
+.title { margin: clamp(10px, 2.2vh, 26px) 0; font-family: var(--display); font-size: clamp(46px, min(6.2vw, 11.5vh), 118px); line-height: .93; letter-spacing: -.035em; font-weight: 400; color: #fcf2db; text-shadow: 0 3px 40px #0007; }
+.title span { display: block; margin-top: 14px; font-size: .46em; letter-spacing: 0.06em; color: #e8c78f; padding-left: .08em; }
+.lead { color: #ede4d1; font-family: var(--display); font-size: clamp(20px, min(2vw, 3.6vh), 34px); line-height: 1.3; margin: clamp(10px, 2vh, 26px) 0 clamp(6px, 1.2vh, 14px); }
+.heroDescription { margin: 0; color: #d3d5d3; font-size: 15px; line-height: 1.7; max-width: 440px; text-shadow: 0 1px 8px #000; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: clamp(14px, 2.6vh, 32px); }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 16px 20px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 800; border: 1px solid #d8b477; transition: background .2s, transform .2s, box-shadow .2s; }
 .primary { color: #20180d; background: linear-gradient(115deg, #f0d8a8, #c9a065); box-shadow: 0 5px 35px #d4aa5430, inset 0 1px #fff1d4; }
 .primary:hover { background: #fae2b1; transform: translateY(-2px); box-shadow: 0 8px 35px #d4aa5445; }
 .primary > span { font-size: 17px; font-weight: 400; }
 .secondary { cursor: pointer; font-family: inherit; background: #0b142480; color: #eee1c8; border-color: #dec5975e; }
 .secondary:hover { background: #d1ae741c; border-color: #d8b477; transform: translateY(-2px); }
-.resume { font-size: 12px; line-height: 1.6; color: #ddc9a7; }
-.scrollHint { position: absolute; left: clamp(28px, 7vw, 150px); bottom: 37px; z-index: 2; display: flex; align-items: center; gap: 14px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #d4c8b1; }
-.scrollHint > span { width: 29px; height: 43px; display: grid; place-items: center; border: 1px solid #c9a06560; border-radius: 20px; font-size: 18px; }
-.heroCaption { position: absolute; bottom: 45px; right: 4%; z-index: 2; font-family: var(--display); color: #e4dccd; font-size: 14px; text-align: right; text-shadow: 0 2px 10px #000; }
-.heroCaption > span { display: block; color: #f0d8a8; font-size: 9px; letter-spacing: .35em; font-family: system-ui, sans-serif; margin-bottom: 8px; }
+.resume { font-size: 14.5px; line-height: 1.6; color: #ddc9a7; }
 .sectionHeader { padding: 78px max(28px, 7vw) 55px; display: flex; justify-content: space-between; align-items: end; gap: 24px; background: radial-gradient(ellipse at 50% 100%, #20303565, transparent 75%); }
 .sectionHeader h2 { font: 400 clamp(32px, 3.4vw, 52px)/1.1 var(--display); margin: 18px 0 0; letter-spacing: -.025em; }
-.sectionHeader p { color: #aab8bd; font-size: 12px; line-height: 1.8; margin: 0; }
+.sectionHeader p { color: #aab8bd; font-size: 14.5px; line-height: 1.8; margin: 0; }
 .atlas { scroll-margin-top: 85px; }
 .realm { position: relative; min-height: 660px; isolation: isolate; display: flex; flex-direction: column; justify-content: end; scroll-margin-top: 88px; border-bottom: 1px solid #c8b17d36; }
-.realmArt { object-position: center 46%; }
 .realmShade { position: absolute; inset: 0; background: linear-gradient(90deg, #081019ed, #08101972 42%, #08101905 75%), linear-gradient(0deg, #080e16f2 0%, #080e161a 58%, #080e1630 100%); }
 .realmIntro { position: relative; z-index: 2; max-width: 570px; padding: 64px max(28px, 7vw) 0; box-sizing: content-box; }
-.chapterNumber { display: block; margin-bottom: 22px; font: 400 17px var(--display); color: var(--realm-color); letter-spacing: .18em; }
+.chapterNumber { display: block; margin-bottom: 22px; font: 400 17px var(--display); color: var(--realm-color); letter-spacing: 0.06em; }
 .chapterNumber::after { content: ''; display: inline-block; vertical-align: middle; width: 72px; height: 1px; margin-left: 17px; background: linear-gradient(90deg, var(--realm-color), transparent); }
 .realmIntro .eyebrow { color: var(--realm-color); }
 .realmIntro h3 { font: 400 clamp(35px, 3.6vw, 56px)/1.08 var(--display); letter-spacing: -.025em; max-width: 430px; margin: 18px 0; text-wrap: balance; }
-.realmIntro p { max-width: 390px; color: #c0c9ca; font-size: 13px; line-height: 1.85; }
+.realmIntro p { max-width: 390px; color: #c0c9ca; font-size: 14.5px; line-height: 1.85; }
 .factions { list-style: none; padding: 35px max(28px, 7vw) 42px; margin: 0; display: grid; grid-template-columns: repeat(var(--faction-count), minmax(0, 1fr)); gap: 10px; position: relative; z-index: 2; }
 @media (min-width: 720px) {
   .realm:has(.factions > li:nth-child(7)) .factions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -51,16 +44,15 @@
 .faction:hover > img { transform: scale(1.055); }
 .factionText { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 9px; width: 100%; padding: 16px; }
 .factionText strong { font: 400 23px var(--display); color: #f1e9da; }
-.factionText small { grid-column: 1 / -1; font-size: 8px; line-height: 1.7; letter-spacing: .09em; color: #c6c3b9; text-transform: uppercase; margin-top: 7px; }
+.factionText small { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.7; letter-spacing: .09em; color: #c6c3b9; text-transform: uppercase; margin-top: 7px; }
 .factionArrow { color: var(--realm-color); font-size: 20px; }
 .towerCallout { min-height: 650px; position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; }
-.towerArt { object-position: 65% 48%; }
 .calloutShade { position: absolute; inset: 0; background: linear-gradient(90deg, #070f1af5 0%, #070f1ad9 22%, #070f1a65 48%, transparent 78%), linear-gradient(0deg, #0b1117, transparent 18%); }
 .calloutContent { position: relative; z-index: 2; padding: 80px max(28px, 7vw); max-width: 740px; }
 .calloutContent h2 { font: 400 clamp(36px, 4.3vw, 66px)/1.08 var(--display); letter-spacing: -.025em; margin: 24px 0; }
 .calloutContent p { font-size: 14px; line-height: 1.9; color: #bac4c9; max-width: 360px; margin: 0 0 30px; }
 .calloutSeal { position: absolute; right: 7%; bottom: 60px; font: 400 48px var(--display); color: #f3e1ba; text-align: center; text-shadow: 0 2px 20px #000; }
-.calloutSeal span { display: block; font: 9px system-ui, sans-serif; letter-spacing: .3em; margin-top: 10px; }
+.calloutSeal span { display: block; font: 13px system-ui, sans-serif; letter-spacing: 0.06em; margin-top: 10px; }
 .leagueCallout {
   position: relative; display: grid; justify-items: center; gap: 14px; padding: 70px 24px 74px; text-align: center; overflow: hidden;
   background: radial-gradient(ellipse at 50% 0%, #e9c78026, transparent 60%), linear-gradient(180deg, #0b1117, #121722 60%, #0d131b);
@@ -69,7 +61,8 @@
 .leagueCallout h2 { margin: 0; font: 400 clamp(32px, 3.6vw, 54px)/1.1 var(--display); letter-spacing: -.02em; }
 .leagueCallout p { margin: 0; max-width: 520px; color: #bac4c9; font-size: 14px; line-height: 1.8; }
 .leagueCallout .leagueStatus { color: #ffe7a8; font-weight: 600; }
-.leagueSigils { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin-bottom: 8px; }
+.leagueCup { width: clamp(190px, 17vw, 320px); height: auto; margin-bottom: -6px; filter: drop-shadow(0 26px 30px #000c) drop-shadow(0 0 60px #ffcf5e59); }
+.leagueSigils { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 620px; margin-bottom: 8px; }
 .leagueSigils > * { width: 30px; height: 30px; opacity: .85; filter: drop-shadow(0 0 6px #0009); animation: sigilRise 600ms ease-out both; }
 .leagueSigils > *:nth-child(odd) { animation-delay: 80ms; }
 @keyframes sigilRise { from { opacity: 0; transform: translateY(8px); } }
@@ -78,10 +71,9 @@
 .closing > span { color: #e1bf83; font-size: 28px; }
 .closing p { color: #e6ded0; font: 400 24px var(--display); }
 @media (min-width: 1900px) { .realm { min-height: 770px; } .faction { height: 260px; } .heroContent { width: 660px; } }
-@media (max-width: 1100px) {.factionText { padding: 12px; column-gap: 5px; } .factionText strong { font-size: 21px; } .factionText small { font-size: 7px; } .heroContent { margin-left: 5%; }}
+@media (max-width: 1100px) {.factionText { padding: 12px; column-gap: 5px; } .factionText strong { font-size: 21px; } .factionText small { font-size: 12px; } .heroContent { margin-left: 5%; }}
 @media (max-width: 720px) {
   .hero { min-height: 700px; min-height: min(790px, calc(100svh - 105px)); align-items: end; }
-  .heroArt { object-position: 64% top; }
   .heroShade { background: linear-gradient(0deg, #08111afc 0%, #08111ae8 26%, #08111a52 64%, #08111a08), linear-gradient(90deg, #07101b60, transparent); }
   .heroContent { margin: 0; width: 100%; padding: 150px 23px 95px; }
   .eyebrow { font-size: 8px; letter-spacing: .17em; gap: 9px; }
@@ -91,14 +83,10 @@
   .heroDescription { font-size: 12px; line-height: 1.7; max-width: 330px; }
   .buttons { margin-top: 23px; gap: 9px; }
   .primary, .secondary { padding: 14px 17px; font-size: 9px; gap: 14px; }
-  .scrollHint { left: 23px; bottom: 25px; font-size: 8px; }
-  .scrollHint > span { height: 32px; width: 24px; }
-  .heroCaption { display: none; }
   .sectionHeader { display: block; padding: 42px 23px 30px; }
   .sectionHeader h2 { font-size: 33px; margin: 13px 0 18px; }
   .sectionHeader p { font-size: 11px; }
   .realm { min-height: 0; }
-  .realmArt { object-position: 60% top; height: min(650px, 100%); }
   .realmShade { background: linear-gradient(0deg, #0c151ff7 15%, #0c151fce 50%, #0c151f30), linear-gradient(90deg, #081019a6, transparent); }
   .realmIntro { padding: 155px 23px 0; }
   .realmIntro h3 { font-size: 37px; max-width: 320px; }
@@ -114,7 +102,6 @@
   .factions > li:last-child:nth-child(odd) .faction { height: 155px; }
   .factions > li:last-child:nth-child(odd) img { object-position: center 35%; }
   .towerCallout { min-height: 720px; align-items: end; }
-  .towerArt { object-position: 63% top; }
   .calloutShade { background: linear-gradient(0deg, #0b1117, #0b1117ea 25%, #0b111722 78%); }
   .calloutContent { padding: 280px 23px 50px; }
   .calloutContent h2 { font-size: 39px; }

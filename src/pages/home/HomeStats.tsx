@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { StreakEmblem } from '../../components/ProfileBadges'
+import { usePreferences } from '../../store/preferences'
 import styles from './HomeStats.module.css'
 
-const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+/** Vale tanto la preferencia del sistema como la del propio juego. */
+const prefersReducedMotion = () => usePreferences.getState().reducedMotion
+  || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 
 /**
  * Cifra que sube desde cero cuando entra en pantalla. El valor final está

@@ -510,5 +510,5 @@ propietario:
   hace falta algo mucho más espectacular, y que cada facción tenga el suyo.
 - ⬜ A.5 El vídeo se mueve «raro»: rehacerlo sin doblar las figuras, a nivel
   profesional y sin ningún coste para el propietario.
-- ⬜ A.6 Portada y modos de juego: rehacer la pantalla de inicio donde se eligen
+- 🟢 A.6 HECHO (portada con pintura viva y puertas; Jugar, Torre, Liga, Aprender y Atlas rehechos): Portada y modos de juego: rehacer la pantalla de inicio donde se eligen
   los modos y repasar por dentro cada uno, pulidos y mucho más épicos.

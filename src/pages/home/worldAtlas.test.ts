@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CARD_BY_ID, PLAYABLE_FACTIONS } from '../../game'
 import { WORLD_CHAPTERS, WORLD_CREATURES } from './worldAtlas'
@@ -12,5 +13,9 @@ describe('atlas de la portada', () => {
 
   it('la representa con una criatura suya que existe', () => {
     for (const { id } of PLAYABLE_FACTIONS) expect(CARD_BY_ID[WORLD_CREATURES[id]]?.faction, id).toBe(id)
+  })
+
+  it('tiene su recorte para la portada', () => {
+    for (const { id } of PLAYABLE_FACTIONS) expect(existsSync(`public/assets/territorios/${id}.webp`), id).toBe(true)
   })
 })

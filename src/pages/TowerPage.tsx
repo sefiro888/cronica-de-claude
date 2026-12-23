@@ -1,7 +1,8 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, STARTER_DECKS } from '../game'
-import { FactionSigil } from '../components'
+import { FactionFaces } from '../components/FactionFaces'
+import { LivingPainting } from '../components/living/LivingPainting'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
 import { usePreferences } from '../store/preferences'
 import {
@@ -23,12 +24,20 @@ import {
   type TowerVariant,
 } from '../store/tower'
 import { withBase } from '../utils/assets'
+import { commanderFace } from '../utils/commanderArt'
+import { Ascent } from './tower/Ascent'
 import styles from './TowerPage.module.css'
 
 const BLESSING_ART: Readonly<Record<BlessingId, string>> = {
   mend: 'crecimiento-salvaje',
   surge: 'cometa-arcano',
   insight: 'juicio-divino',
+}
+
+const VARIANT_ART: Readonly<Record<TowerVariant, string>> = {
+  classic: '/assets/interface/torre-asedio-v1-small.webp',
+  paths: '/assets/interface/territorios-umbrales-v1-small.webp',
+  short: '/assets/interface/territorios-hierro-v1-small.webp',
 }
 
 export function TowerPage() {
@@ -80,14 +89,8 @@ export function TowerPage() {
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="tower-title">
-        <img
-          className={styles.towerArt}
-          src={withBase('/assets/interface/torre-asedio-v1.webp')}
-          srcSet={`${withBase('/assets/interface/torre-asedio-v1-small.webp')} 800w, ${withBase('/assets/interface/torre-asedio-v1.webp')} 1680w`}
-          sizes="(max-width: 720px) 1400px, 100vw"
-          alt="Una torre colosal entre tormentas y mundos de las facciones."
-          fetchPriority="high"
-        />
+        <LivingPainting name="torre-asedio-v1" focus={[0.62, 0.14]} eager storm={1} tint="#7fd8ff"
+          alt="Una torre colosal entre tormentas y mundos de las facciones." />
         <div className={styles.heroShade} aria-hidden="true" />
         <WorldAtmosphere tower />
         <header className={styles.header}>
@@ -124,32 +127,9 @@ export function TowerPage() {
               : 'La cima aún no lleva tu nombre'}
           </span>
         </header>
-        <ol className={styles.ascent} aria-hidden="true">
-          {Array.from({ length: count }, (_, index) => {
-            const floor = count - index
-            return (
-              <li
-                key={floor}
-                data-current={run?.floor === floor}
-                data-done={Boolean(run && floor < run.floor)}
-                style={{ '--route-x': `${Math.sin(index * 0.45) * 14}px` } as CSSProperties}
-              >
-                <span>{floor === count ? '✦' : floor.toString().padStart(2, '0')}</span>
-                {(floor === count || floor === 1 || run?.floor === floor) && (
-                  <small>
-                    {floor === count
-                      ? 'La cima · Duelo espejo'
-                      : run?.floor === floor
-                        ? 'Estás aquí'
-                        : 'El primer umbral'}
-                  </small>
-                )}
-              </li>
-            )
-          })}
-        </ol>
+        <Ascent count={count} current={run?.floor} floors={floors} />
         <div className={styles.expeditionDock}>
-          <img src={withBase(commander?.art.webp ?? '')} alt="" />
+          {commander && <img src={commanderFace(commander)} alt="" />}
           <div className={styles.dockIdentity}>
             <small>{run ? `Tu ascensión · piso ${run.floor} / ${count}` : 'Tu expedición'}</small>
             <strong>{commander?.name}</strong>
@@ -221,6 +201,8 @@ export function TowerPage() {
                 type="button"
                 aria-pressed={variant === id}
                 onClick={() => setSelectedVariant(id)}
+                data-variant={id}
+                style={{ backgroundImage: `linear-gradient(0deg, #0a111cf5 34%, #0a111c80), url(${withBase(VARIANT_ART[id])})` }}
               >
                 <small>{TOWER_VARIANTS[id].floors} PISOS</small>
                 <strong>{TOWER_VARIANTS[id].name}</strong>
@@ -246,35 +228,7 @@ export function TowerPage() {
               El último piso es un duelo contra tu propio comandante.
             </p>
           </header>
-          <div className={styles.deckPicker} aria-label="Facciones para la Torre">
-            {STARTER_DECKS.map((candidate) => {
-              const leader = COMMANDER_BY_ID[candidate.commanderId]
-              const selected = candidate.id === deck.id
-              return (
-                <button
-                  key={candidate.id}
-                  type="button"
-                  className={styles.deckOption}
-                  data-selected={selected}
-                  aria-pressed={selected}
-                  onClick={() => preferences.setSelectedDeck(candidate.id)}
-                >
-                  <img src={withBase(leader?.art.webp ?? '')} alt="" loading="lazy" />
-                  <span className={styles.deckShade} aria-hidden="true" />
-                  <span className={styles.deckSigil}>
-                    <FactionSigil faction={candidate.faction} size="small" decorative />
-                  </span>
-                  <span className={styles.deckText}>
-                    <strong>{candidate.name}</strong>
-                    <small>{leader?.name}</small>
-                  </span>
-                  <span className={styles.selectedMark} aria-hidden="true">
-                    {selected ? '✓' : '↗'}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+          <FactionFaces large selected={deck.id} verb="Subir con" label="Facciones para la Torre" onChoose={preferences.setSelectedDeck} />
           <div className={styles.rules}>
             <span>
               <b>01</b>
@@ -455,7 +409,7 @@ export function TowerPage() {
                 <span className={styles.floorNumber}>
                   {item.done ? '✓' : item.floor.toString().padStart(2, '0')}
                 </span>
-                {item.commander && <img src={withBase(item.commander.art.webp)} alt="" />}
+                {item.commander && <img src={commanderFace(item.commander)} alt="" loading="lazy" />}
                 <span className={styles.floorName}>
                   <small>
                     {item.current

@@ -547,14 +547,14 @@ export const COMMANDERS = [
     power: { name: 'Otra vez', description: 'Quema 5 Trofeos: tus unidades que han atacado este turno pueden atacar otra vez.', cost: { generic: 2, colored: { orcos: 1 } }, effects: [{ kind: 'passive', id: 'horde-spend-refresh-attacks', value: 5 }], effectId: 'fury-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
-    id: 'marek-el-sin-puerto', name: 'Marek', title: 'El Sin Puerto · prueba', faction: 'corsarios', nexusHealth: 35,
+    id: 'marek-el-sin-puerto', name: 'Marek', title: 'El Sin Puerto', faction: 'corsarios', nexusHealth: 35,
     rules: 'La primera vez cada turno que una de tus unidades entra en Niebla, gana +1 Ataque hasta el final del turno.', flavor: 'El hogar es la cubierta que elegimos defender.',
     art: { webp: '/assets/cards/art/marek-el-sin-puerto.webp', fallback: '/assets/cards/art/marek-el-sin-puerto.svg', alt: 'Marek ante el puerto oculto' },
     vfx: { impactEffect: 'water-impact' },
     power: { name: 'Marea de velos', description: 'Crea Niebla en hasta tres casillas y roba una carta.', cost: { generic: 2, colored: { corsarios: 1 } }, effects: [{ kind: 'passive', id: 'corsair-choose-mist', value: 3 }, { kind: 'draw', amount: 1 }], effectId: 'marea-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
-    id: 'lumino-voz-de-la-red', name: 'Lumino', title: 'Voz de la Red · prueba', faction: 'hongos', nexusHealth: 35,
+    id: 'lumino-voz-de-la-red', name: 'Lumino', title: 'Voz de la Red', faction: 'hongos', nexusHealth: 35,
     rules: 'La primera vez en cada uno de tus turnos que una unidad aliada entra conectada a otra pieza de Hongos, cura 1 a tu Nexo.',
     flavor: 'Un pueblo entero responde a cada llamada.',
     art: { webp: '/assets/cards/art/lumino-voz-de-la-red.webp', fallback: '/assets/cards/art/lumino-voz-de-la-red.svg', alt: 'Lumino, voz del micelio' },
@@ -562,7 +562,7 @@ export const COMMANDERS = [
     power: { name: 'Comunidad floreciente', description: 'Elige una unidad aliada; todas las unidades de su red ganan +1/+1 permanente.', cost: { generic: 2, colored: { hongos: 1 } }, effects: [{ kind: 'passive', id: 'mycelium-power-buff', value: 1 }], effectId: 'nature-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
-    id: 'brottor-guardian-del-umbral', name: 'Brottor', title: 'Guardián del Umbral · prueba', faction: 'enanos', nexusHealth: 35,
+    id: 'brottor-guardian-del-umbral', name: 'Brottor', title: 'Guardián del Umbral', faction: 'enanos', nexusHealth: 35,
     rules: 'La primera vez en cada uno de tus turnos que creas una puerta, cura 1 de Vida a tu Nexo.',
     flavor: 'Una puerta abierta también es una promesa.',
     art: { webp: '/assets/cards/art/brottor-guardian-del-umbral.webp', fallback: '/assets/cards/art/brottor-guardian-del-umbral.svg', alt: 'Brottor ante la fortaleza' },
@@ -570,7 +570,7 @@ export const COMMANDERS = [
     power: { name: 'Las puertas resisten', description: 'Crea hasta dos puertas cerradas en casillas vacías y tus unidades ganan escudo 1.', cost: { generic: 2, colored: { enanos: 1 } }, effects: [{ kind: 'passive', id: 'dwarf-spell-gates-optional', value: 2 }, { kind: 'shield-all-allies', amount: 1 }], effectId: 'forge-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
-    id: 'sairon-explorador-del-horizonte', name: 'Sairon', title: 'Explorador del Horizonte · prueba', faction: 'centauros', nexusHealth: 35,
+    id: 'sairon-explorador-del-horizonte', name: 'Sairon', title: 'Explorador del Horizonte', faction: 'centauros', nexusHealth: 35,
     rules: 'La primera vez en cada uno de tus turnos que mueves una unidad aliada, gana +1 Ataque hasta el final del turno.',
     flavor: 'Un horizonte compartido nunca está lejos.',
     art: { webp: '/assets/cards/art/sairon-explorador-del-horizonte.webp', fallback: '/assets/cards/art/sairon-explorador-del-horizonte.svg', alt: 'Sairon de las Grandes Llanuras' },
@@ -578,7 +578,7 @@ export const COMMANDERS = [
     power: { name: 'La llanura despierta', description: 'Tus unidades ganan +1 Ataque y +1 Movimiento hasta el final del turno. Roba 1 carta.', cost: { generic: 2, colored: { centauros: 1 } }, effects: [{ kind: 'passive', id: 'centaur-power-march' }, { kind: 'draw', amount: 1 }], effectId: 'nature-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
-    id: 'dhorak-rey-del-umbral-de-arena', name: 'Dhorak', title: 'Rey del Umbral de Arena · prueba', faction: 'minotauros', nexusHealth: 35,
+    id: 'dhorak-rey-del-umbral-de-arena', name: 'Dhorak', title: 'Rey del Umbral de Arena', faction: 'minotauros', nexusHealth: 35,
     rules: 'La primera vez en cada uno de tus turnos que una unidad aliada carga, gana escudo 1.',
     flavor: 'El honor se demuestra avanzando.',
     art: { webp: '/assets/cards/art/dhorak-rey-del-umbral-de-arena.webp', fallback: '/assets/cards/art/dhorak-rey-del-umbral-de-arena.svg', alt: 'Dhorak ante la arena del laberinto' },
@@ -1259,7 +1259,7 @@ const kalevalaDeck = DeckDefinitionSchema.parse({
 }) as DeckDefinition;
 
 const orcosDeck = DeckDefinitionSchema.parse({
-  id: 'horda-ceniza-prueba', name: 'La Horda de Ceniza · prueba', faction: 'orcos', commanderId: 'ghorak-el-que-cuenta-cascos',
+  id: 'horda-ceniza-prueba', name: 'La Horda de Ceniza', faction: 'orcos', commanderId: 'ghorak-el-que-cuenta-cascos',
   cards: [
     { cardId: 'fuente-orcos', count: 20 },
     ...cardsForFaction('orcos').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 })),
@@ -1267,31 +1267,31 @@ const orcosDeck = DeckDefinitionSchema.parse({
 }) as DeckDefinition;
 
 const corsariosDeck = DeckDefinitionSchema.parse({
-  id: 'corsarios-niebla-prueba', name: 'Corsarios de la Niebla · prueba', faction: 'corsarios', commanderId: 'marek-el-sin-puerto',
+  id: 'corsarios-niebla-prueba', name: 'Corsarios de la Niebla', faction: 'corsarios', commanderId: 'marek-el-sin-puerto',
   cards: [{ cardId: 'corsarios-fuente-de-bruma', count: 20 },
     ...cardsForFaction('corsarios').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const hongosDeck = DeckDefinitionSchema.parse({
-  id: 'hongos-red-prueba', name: 'Pueblo de los Hongos · prueba', faction: 'hongos', commanderId: 'lumino-voz-de-la-red',
+  id: 'hongos-red-prueba', name: 'Pueblo de los Hongos', faction: 'hongos', commanderId: 'lumino-voz-de-la-red',
   cards: [{ cardId: 'hongos-fuente-de-micelio', count: 20 },
     ...cardsForFaction('hongos').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const enanosDeck = DeckDefinitionSchema.parse({
-  id: 'enanos-puertas-prueba', name: 'Enanos de las Puertas · prueba', faction: 'enanos', commanderId: 'brottor-guardian-del-umbral',
+  id: 'enanos-puertas-prueba', name: 'Enanos de las Puertas', faction: 'enanos', commanderId: 'brottor-guardian-del-umbral',
   cards: [{ cardId: 'enanos-fuente-del-umbral', count: 20 },
     ...cardsForFaction('enanos').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const centaurosDeck = DeckDefinitionSchema.parse({
-  id: 'centauros-marcha-prueba', name: 'Centauros de las Llanuras · prueba', faction: 'centauros', commanderId: 'sairon-explorador-del-horizonte',
+  id: 'centauros-marcha-prueba', name: 'Centauros de las Llanuras', faction: 'centauros', commanderId: 'sairon-explorador-del-horizonte',
   cards: [{ cardId: 'centauros-fuente-del-horizonte', count: 20 },
     ...cardsForFaction('centauros').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const minotaurosDeck = DeckDefinitionSchema.parse({
-  id: 'minotauros-carga-prueba', name: 'Reyes Minotauro · prueba', faction: 'minotauros', commanderId: 'dhorak-rey-del-umbral-de-arena',
+  id: 'minotauros-carga-prueba', name: 'Reyes Minotauro', faction: 'minotauros', commanderId: 'dhorak-rey-del-umbral-de-arena',
   cards: [{ cardId: 'minotauros-fuente-del-laberinto', count: 20 },
     ...cardsForFaction('minotauros').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;

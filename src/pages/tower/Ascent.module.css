@@ -1,0 +1,35 @@
+/* El camino a la cima: medallones en zigzag unidos por un hilo de luz. */
+.ascent { --medal: clamp(30px, 5.1vh, 52px); position: absolute; z-index: 2; top: 3.5%; right: clamp(24px, 5vw, 110px); bottom: 170px; width: clamp(118px, 11vw, 190px); }
+.ascent:not([data-long]) { --medal: clamp(46px, 7.6vh, 78px); width: clamp(150px, 13vw, 230px); }
+.ascent svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ascent polyline { fill: none; stroke: #f3d9a3; stroke-width: 2; stroke-dasharray: 3 6; vector-effect: non-scaling-stroke; opacity: 0.6; }
+.ascent .walked { stroke: #8ff0c0; stroke-width: 3; stroke-dasharray: none; opacity: 1; filter: drop-shadow(0 0 6px #5fe0a0); }
+.ascent ol { margin: 0; padding: 0; list-style: none; }
+.ascent li {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--medal);
+  height: var(--medal);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #33445c, #0a111c 74%);
+  box-shadow: 0 0 0 2px #e4c27e, 0 0 0 4px #0a0f18cc, 0 6px 14px #000c;
+}
+.ascent img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: brightness(1.05); }
+.ascent b { position: relative; color: #ffeec8; font: 600 clamp(14px, 2vh, 20px)/1 var(--display); text-shadow: 0 1px 4px #000; }
+.ascent li:has(img) b { position: absolute; right: -5px; bottom: -4px; min-width: 21px; padding: 3px 4px; border-radius: 10px; background: #0a111c; box-shadow: 0 0 0 1.5px #e4c27e; font-size: 13px; text-align: center; }
+.ascent li[data-state='done'] { box-shadow: 0 0 0 2px #7fe0af, 0 0 0 4px #0a0f18cc; }
+.ascent li[data-state='done'] img { filter: grayscale(0.85) brightness(0.55); }
+.ascent li[data-state='done'] b { color: #b5f7d3; }
+.ascent li[data-state='current'] { z-index: 3; scale: 1.55; box-shadow: 0 0 0 2px #fff0c4, 0 0 26px 6px #ffc65ecc; animation: beat 2.2s ease-in-out infinite; }
+.ascent li[data-state='current'] img { filter: none; }
+.ascent li[data-summit] { z-index: 2; scale: 1.3; background: radial-gradient(circle at 36% 28%, #ffe9ae, #b97d22 58%, #4a2c08); box-shadow: 0 0 0 2px #fff0c4, 0 0 30px 4px #ffd36eb3; }
+.ascent li[data-summit]:not(:has(img)) b { color: #2b1703; text-shadow: none; }
+.ascent small { position: absolute; top: 50%; right: calc(100% + 12px); translate: 0 -50%; padding: 4px 10px; border-radius: 7px; background: #060a12c7; color: #ffe6b0; font: 500 13px/1.2 var(--display); white-space: nowrap; }
+.ascent[data-long] li[data-summit] small { right: calc(100% + 58px); }
+@keyframes beat { 50% { box-shadow: 0 0 0 2px #fff0c4, 0 0 40px 12px #ffc65ecc; } }
+@media (max-width: 720px) { .ascent { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ascent li { animation: none !important; } }

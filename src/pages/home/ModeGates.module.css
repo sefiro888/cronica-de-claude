@@ -1,0 +1,127 @@
+/* Las puertas crecen al señalarlas; las demás ceden sitio sin saltos. */
+.gates { position: relative; z-index: 3; padding: 0 clamp(20px, 3.4vw, 72px) clamp(20px, 3vh, 38px); }
+.gates ul { display: flex; gap: clamp(8px, 0.8vw, 16px); margin: 0; padding: 0; list-style: none; }
+.gates li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 480ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  animation: rise 760ms cubic-bezier(0.2, 0.8, 0.25, 1) calc(120ms + var(--order) * 70ms) both;
+}
+.gates li:has(.gate:hover), .gates li:has(.gate:focus-visible) { flex-grow: 1.42; }
+.gate {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  display: flex;
+  align-items: end;
+  height: clamp(236px, 34vh, 360px);
+  color: #f6ecd6;
+  border-radius: 18px 18px 10px 10px;
+  isolation: isolate;
+  outline: none;
+}
+/* Marco: filo dorado con una luz que sube desde la base. */
+.gate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #ffeab0b3, #b98b3f66 34%, #6d4f2433 70%, var(--light)) border-box;
+  border: 1.5px solid transparent;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  transition: filter 300ms;
+}
+.gate::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% -14px;
+  z-index: -3;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--light);
+  filter: blur(26px);
+  opacity: 0.22;
+  transition: opacity 320ms;
+}
+.scene {
+  position: absolute;
+  inset: 1px;
+  z-index: -2;
+  border-radius: inherit;
+  background-repeat: no-repeat;
+  filter: brightness(0.5) saturate(1.05);
+  transition: filter 420ms;
+}
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(0deg, #060a12f7 4%, #060a12c9 34%, #060a1233 66%, #060a1259),
+    radial-gradient(ellipse 80% 55% at 50% 42%, color-mix(in srgb, var(--light) 34%, transparent), transparent 75%);
+}
+.beam {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  z-index: -1;
+  width: 78%;
+  height: 92%;
+  translate: -50% 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--light) 70%, transparent), transparent 88%);
+  clip-path: polygon(36% 100%, 64% 100%, 100% 0, 0 0);
+  filter: blur(12px);
+  opacity: 0.24;
+  transition: opacity 420ms;
+}
+.emblem {
+  position: absolute;
+  left: 50%;
+  bottom: 31%;
+  width: auto;
+  height: 74%;
+  max-width: none;
+  translate: -50% 0;
+  transform: perspective(700px) rotateY(calc(var(--px) * 34deg)) rotateX(calc(var(--py) * -20deg));
+  filter: drop-shadow(0 16px 18px #000c) drop-shadow(0 0 20px color-mix(in srgb, var(--light) 45%, transparent));
+  transition: transform 260ms ease-out, scale 420ms cubic-bezier(0.2, 0.8, 0.25, 1), bottom 420ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  animation: float 6.5s ease-in-out calc(var(--order) * -1.3s) infinite;
+}
+.label { position: relative; display: grid; gap: 3px; width: 100%; padding: 14px 16px 15px; text-align: center; }
+.label strong { font: 400 clamp(21px, 1.6vw, 31px)/1.1 var(--display); text-shadow: 0 2px 14px #000; }
+.label small { color: #cfc7b6; font-size: clamp(12px, 0.78vw, 14.5px); line-height: 1.35; text-shadow: 0 1px 6px #000; }
+.label em {
+  justify-self: center;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 3px 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--light) 46%, transparent);
+  border-radius: 999px;
+  background: #060a12b8;
+  color: color-mix(in srgb, var(--light) 46%, #fff);
+  font-size: clamp(11.5px, 0.72vw, 13.5px);
+  font-style: normal;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gate:hover::before, .gate:focus-visible::before { filter: brightness(1.7) drop-shadow(0 0 10px var(--light)); }
+.gate:hover::after, .gate:focus-visible::after, .gate[data-calling]::after { opacity: 0.62; }
+.gate:hover .scene, .gate:focus-visible .scene { filter: brightness(0.92) saturate(1.15); }
+.gate:hover .beam, .gate:focus-visible .beam { opacity: 0.62; }
+.gate:hover .emblem, .gate:focus-visible .emblem { bottom: 34%; scale: 1.13; }
+.gate:focus-visible { box-shadow: 0 0 0 3px #a6e2ff; }
+.gate[data-calling] em { animation: call 2.4s ease-in-out infinite; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(46px); } }
+@keyframes float { 50% { translate: -50% -9px; } }
+@keyframes call { 50% { box-shadow: 0 0 16px var(--light); border-color: var(--light); } }
+
+@media (max-height: 800px) { .gate { height: clamp(210px, 32vh, 260px); } .label { padding: 10px 12px 12px; } .label small { display: none; } }
+@media (max-width: 1100px) { .gates ul { flex-wrap: wrap; } .gates li { flex-basis: 30%; } }
+@media (max-width: 720px) { .gates li { flex-basis: 44%; } .gate { height: 190px; } }
+@media (prefers-reduced-motion: reduce) { .gates li, .emblem, .gate[data-calling] em { animation: none; } .gates li, .emblem { transition: none; } }
+.gates[data-quiet] li, .gates[data-quiet] .emblem, .gates[data-quiet] em { animation: none; transition: none; }

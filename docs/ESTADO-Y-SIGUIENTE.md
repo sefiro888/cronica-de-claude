@@ -2,6 +2,33 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Portada y modos de juego, por fuera y por dentro (23 de diciembre de 2026, Claude) — VIGENTE
+
+- El propietario pidió «mejorar mucho la interfaz del comienzo, donde están los
+  modos de juego, y entrar en cada uno». Ahora:
+  - **Portada**: la pintura del Nexo se mueve (cascadas, mar, nubes, fuego, magia)
+    y debajo hay seis puertas con emblema 3D y su estado real: reto de hoy, piso de
+    la Torre, jornada de la Liga, lecciones, escenarios y sobres por abrir.
+  - **Jugar**: sala de duelo. Los dos comandantes a pantalla completa sobre el
+    escenario elegido, dificultad, escenario, carácter y reglas en el centro, y las
+    28 facciones para elegir por ti o por el rival. Todo cabe sin bajar.
+  - **Torre**: camino a la cima con la cara de cada rival; modalidades ilustradas.
+  - **Liga**: el partido de la jornada es un cara a cara.
+  - **Aprender y Atlas**: cabecera con pintura viva y emblema. En el mapa del Atlas
+    los rótulos ya no se pisan.
+- Los textos de estas páginas eran de 7 a 11 px: el mínimo sube a unos 12,5–13 px.
+- Código: `src/components/living` (pintura viva: imagen fija + mapa `-vida.png`, WebGL 2,
+  0,6–0,8 ms por fotograma; se para fuera de pantalla, con movimiento reducido o
+  calidad baja), `ModeHero`, `FactionFaces` (selector común de Jugar, Torre y Liga),
+  `src/pages/home/ModeGates`, `src/pages/play`, `src/pages/tower`, `src/utils/commanderArt.ts`.
+- Arte: nada nuevo pintado. Emblemas hechos en Blender (`tools/emblemas`); mapas de
+  movimiento, caras y recortes desde las láminas existentes (`tools/pinturas`).
+- Corregido de paso: «26 facciones»/«25 jornadas» en la Liga y «Diecinueve
+  territorios» en el Atlas (son 28 y 27; ahora salen del catálogo); el «· prueba» de
+  seis mazos y cinco comandantes que ya son facciones completas (los `id` no
+  cambian); y el texto «ARCHIVO: rufian…» impreso en la carta Rufián de Primera Línea.
+- Pruebas: `e2e/portada-modos.spec.ts` y `e2e/expansion-selection.spec.ts` (reescrita).
+
 ## Descubrir una carta: una escena por facción (23 de diciembre de 2026, Claude) — VIGENTE
 
 - Al propietario no le gustaban las rayas del fondo. Ahora hay 28 escenas

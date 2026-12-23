@@ -132,3 +132,13 @@ Use case: stylized-concept. Original fantasy game website full-bleed panorama la
 ```text
 Use case: stylized-concept. Original high fantasy game website panorama landscape16:9. Five magical factions in ONE continuous deeply layered mystical landscape. Right foreground enormous translucent azure crystalline golem among rune-carved monoliths and floating ice shards (Arcano); necromancer and shadow bat by violet funerary ruins left midground (Sombra); immense cosmic basilisk curled around a fractured stone gateway showing stars high right (Vacío); distant stitched plague titan with rusty iron and sickly green aura among lower ruins, no closeup gore (Plaga); luminous gold-winged garuda above Indian carved river steps and lotus lake center (Samsara). Bridges and moonlit water unite environments, creatures within landscape not pasted in. Deep indigo colored shadows, icy cyan and soft gold keylights, violet localized portals, suspended dust and blue mist, tactile stone and crystal. Main visual spectacle center-right70%, left third quieter detailed dark water for heading overlay, no black empty edges. Premium realistic painterly fantasy key art with clear silhouettes and monumental architecture, no text no UI no card frames.
 ```
+
+## Pinturas vivas y emblemas (23 de diciembre de 2026)
+
+Las seis panorámicas siguen siendo las mismas. Cada una tiene al lado un mapa de
+movimiento `<nombre>-vida.png` que hace `tools/pinturas/mapas.py`: arriba, velocidad
+del agua y las nubes (rojo y verde) y fuego (azul); abajo, profundidad, magia y niebla.
+Los trazos se escriben a mano en `ESCENAS`; las zonas con detalle fino quedan fuera
+para que las figuras no se deformen. Si se cambia una pintura, hay que rehacer su mapa.
+
+Los emblemas `modo-*.webp` salen de `tools/emblemas/emblemas.py` (Blender, 1000 px).

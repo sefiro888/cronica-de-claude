@@ -63,3 +63,10 @@ export function totalCost(generic: number, colored: Readonly<Record<string, numb
   for (const value of Object.values(colored)) total += value ?? 0
   return total
 }
+
+/** Nombre de una facción donde no cabe el completo: selectores y tablas. */
+const SHORT_FACTION_NAMES: Partial<Record<FactionId, string>> = {
+  corsarios: 'Corsarios', hongos: 'Hongos', enanos: 'Enanos', centauros: 'Centauros', minotauros: 'Minotauros',
+  colosos: 'Colosos', orcos: 'Ceniza', alba: 'Alba', grillete: 'Grillete',
+};
+export const shortFactionName = (faction: FactionId): string => SHORT_FACTION_NAMES[faction] ?? FACTION_LABELS[faction];

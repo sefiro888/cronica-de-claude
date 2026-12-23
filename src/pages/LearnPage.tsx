@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GlossaryPanel } from '../components'
+import { ModeHero } from '../components/ModeHero'
 import { PLAYABLE_FACTIONS, STARTER_DECKS, type FactionId } from '../game'
 import { LESSONS } from '../game/tutorialLessons'
 import { completedLessons } from './battle/LessonPanel'
@@ -18,12 +19,11 @@ export function LearnPage() {
   const [glossary, setGlossary] = useState(false)
   const done = completedLessons()
   return (
-    <div className={styles.page}>
-      <header className={styles.hero}>
-        <span className={styles.eyebrow}>Academia del Nexo</span>
-        <h1>Aprender</h1>
+    <>
+    <ModeHero painting="territorios-umbrales-v1" focus={[0.5, 0.3]} emblem="aprender" light="#ffb347" eyebrow="Academia del Nexo" title="Aprender">
         <p>Juega una lección corta, mira una partida entera comentada o ponte a prueba. Las reglas están siempre a mano en el <button type="button" className={styles.inline} onClick={() => setGlossary(true)}>glosario</button>.</p>
-      </header>
+    </ModeHero>
+    <div className={styles.page}>
       <section className={styles.panel} aria-labelledby="lecciones">
         <h2 id="lecciones">Tres partidas cortas</h2>
         <div className={styles.lessons}>
@@ -39,6 +39,7 @@ export function LearnPage() {
       <QuizPanel />
       {glossary && <GlossaryPanel onClose={() => setGlossary(false)} />}
     </div>
+    </>
   )
 }
 

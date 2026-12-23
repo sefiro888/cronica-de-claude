@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck, type FactionId } from '../game'
 import { FactionSigil } from '../components/FactionSigil'
+import { FactionFaces } from '../components/FactionFaces'
+import { ModeHero } from '../components/ModeHero'
+import { commanderPortrait } from '../utils/commanderArt'
 import {
   CUP_TEAMS, fixtureMargin, positionChange, roundCount, roundFixtures, seasonSummary, standings, teamCalendar, tieScore,
   type CupStage, type CupTie, type LeagueSeason,
@@ -139,7 +142,7 @@ function Bracket({ season }: { season: LeagueSeason }) {
   )
 }
 
-/** Mejora 2: tus 25 partidos de liga, con el de la jornada en curso marcado. */
+/** Mejora 2: tus partidos de liga, con el de la jornada en curso marcado. */
 function MyCalendar({ season }: { season: LeagueSeason }) {
   const fixtures = teamCalendar(season, season.playerTeam)
   return (
@@ -191,7 +194,7 @@ function LeagueRules({ open = false }: { open?: boolean }) {
     <details className={styles.rules} open={open} data-testid="reglas-liga">
       <summary>Cómo funciona la Liga</summary>
       <ul>
-        <li><strong>Liga:</strong> las 26 facciones juegan todas contra todas una vez, 25 jornadas. Tú juegas tu partido; los demás los juega la IA contra sí misma.</li>
+        <li><strong>Liga:</strong> las {STARTER_DECKS.length} facciones juegan todas contra todas una vez, {STARTER_DECKS.length - 1} jornadas. Tú juegas tu partido; los demás los juega la IA contra sí misma.</li>
         <li><strong>Puntos:</strong> victoria 3, derrota 0. No hay empates: si una partida se alarga sin final, gana quien conserva más Vida de Nexo.</li>
         <li><strong>Desempates:</strong> puntos; si empatan dos, quién ganó su partido; después la diferencia de Nexo (Vida quitada menos Vida perdida) y, por último, quién gana más rápido.</li>
         <li><strong>En casa o fuera:</strong> el local pone el escenario de su facción.</li>
@@ -243,25 +246,15 @@ export function LeaguePage() {
 
   if (!season) {
     return (
+      <>
+      <ModeHero painting="territorios-imperios-v1" focus={[0.5, 0.56]} emblem="liga" light="#ffcf5e" eyebrow="Modo de temporada" title="Liga del Nexo">
+        <p>Las {STARTER_DECKS.length} facciones, todos contra todos. Juegas tu partido de cada jornada y el resto se disputa entre la IA.
+          Al final, los {CUP_TEAMS} primeros se juegan la Copa del Nexo: cruces por sorteo, al mejor de 3.</p>
+      </ModeHero>
       <div className={styles.page}>
-        <header className={styles.hero}>
-          <span className={styles.eyebrow}>Modo de temporada</span>
-          <h1>Liga del Nexo</h1>
-          <p>Las 26 facciones, todos contra todos. Juegas tu partido de cada jornada y el resto se disputa entre la IA.
-            Al final, los 8 primeros se juegan la Copa del Nexo: cruces por sorteo, al mejor de 3.</p>
-        </header>
         <section className={styles.panel} aria-labelledby="elige">
           <h2 id="elige">Elige tu facción</h2>
-          <div className={styles.picker}>
-            {STARTER_DECKS.map((deck) => (
-              <button key={deck.id} type="button" className={styles.pick} data-selected={deck.id === choice || undefined}
-                style={{ '--team-color': FACTION_BY_ID[deck.faction].accentColor } as CSSProperties}
-                onClick={() => setChoice(deck.id)} aria-pressed={deck.id === choice}>
-                <FactionSigil faction={deck.faction} decorative size="medium" />
-                <span>{FACTION_BY_ID[deck.faction].name}</span>
-              </button>
-            ))}
-          </div>
+          <FactionFaces selected={choice} verb="Competir con" onChoose={setChoice} />
           {chosenDeck && leader && leaders.length > 1 && (
             <div className={styles.leaders} role="group" aria-label={`Comandante de ${FACTION_BY_ID[chosenDeck.faction].name}`}>
               <span>Al mando</span>
@@ -274,7 +267,7 @@ export function LeaguePage() {
               <small>{leader.rules}</small>
             </div>
           )}
-          <button type="button" className={styles.primary} data-testid="empezar-liga" onClick={() => start(choice)}>Empezar la temporada</button>
+          <button type="button" className={styles.primary} data-testid="empezar-liga" onClick={() => { start(choice); window.scrollTo(0, 0) }}>Empezar la temporada</button>
         </section>
         <LeagueRules open />
         {history.length > 0 && (
@@ -292,6 +285,7 @@ export function LeaguePage() {
           </section>
         )}
       </div>
+      </>
     )
   }
 
@@ -303,18 +297,15 @@ export function LeaguePage() {
   const halfPlayed = matchUp && savedMatch && !savedMatch.winner && leagueMatchIsPrepared(savedMatch, leagueMatchKey(season.id, matchUp)) ? savedMatch : undefined
 
   return (
-    <div className={styles.page}>
-      <header className={styles.hero}>
-        <span className={styles.eyebrow}>
-          {season.phase === 'league' ? `Jornada ${season.round + 1} de ${total}` : season.phase === 'cup' ? 'Copa del Nexo' : 'Temporada terminada'}
-        </span>
-        <h1>Liga del Nexo</h1>
+    <>
+    <ModeHero compact painting="territorios-imperios-v1" focus={[0.5, 0.56]} emblem="liga" light="#ffcf5e" title="Liga del Nexo"
+      eyebrow={season.phase === 'league' ? `Jornada ${season.round + 1} de ${total}` : season.phase === 'cup' ? 'Copa del Nexo' : 'Temporada terminada'}>
         <p>
           Juegas con <strong>{nameOf(season.playerTeam)}</strong> · {season.phase === 'league' ? `vas ${myPosition}.º` : `acabaste la liga ${myPosition}.º`}
           {season.phase !== 'league' && (myPosition <= CUP_TEAMS ? ' y entraste en la copa' : ', fuera de la copa')}
         </p>
-      </header>
-
+    </ModeHero>
+    <div className={styles.page}>
       {season.phase === 'finished' && season.champion && (
         <section className={styles.champion} data-testid="campeon-liga" style={{ '--team-color': FACTION_BY_ID[factionOf(season.champion)].accentColor } as CSSProperties}>
           <span className={styles.trophy} aria-hidden="true">🏆</span>
@@ -327,7 +318,12 @@ export function LeaguePage() {
       )}
 
       {matchUp && rival && (
-        <section className={styles.next} data-testid="tu-partido">
+        <section className={styles.next} data-testid="tu-partido" data-duel="true">
+          {[season.playerTeam, rival].map((team, index) => {
+            const entry = STARTER_DECKS.find((deck) => deck.id === team)
+            return entry && <img key={team} className={styles.fighter} data-side={index ? 'rival' : 'own'} alt=""
+              src={commanderPortrait(commanderForDeck(entry, index ? undefined : commanderByDeck[team]))} />
+          })}
           <small>{matchUp.label} · {matchUp.home === season.playerTeam ? 'en casa' : 'fuera'}</small>
           <div className={styles.versus}>
             <Team team={season.playerTeam} me={season.playerTeam} />
@@ -370,5 +366,6 @@ export function LeaguePage() {
         <button type="button" className={styles.abandon} onClick={() => setConfirmAbandon(true)}>Abandonar la temporada</button>
       )}
     </div>
+    </>
   )
 }
