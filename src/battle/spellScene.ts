@@ -66,4 +66,6 @@ export const SPELL_INSCRIPTIONS = {
   orcos: ['#b43e2a', '#ffc37c', 5, 0, 1],
   kalevala: ['#6fe7e6', '#ffe5ae', 9, 2, 19],
   colosos: ['#3f5a2e', '#ffd98a', 7, 2, 20],
+  alba: ['#f4c96b', '#fff0bf', 6, 1, 4],
+  grillete: ['#9c2630', '#c7ced6', 5, 0, 5],
 } as const satisfies Record<FactionId, readonly [string, string, number, number, number]>

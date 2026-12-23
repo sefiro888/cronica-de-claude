@@ -33,6 +33,8 @@ export const ENTRY_CRIES: Readonly<Record<FactionId, readonly string[]>> = {
   centauros: ['¡A galope, que tiemble el llano!', 'Flecha y casco, viento y furia.'],
   minotauros: ['El laberinto no tiene salida.', '¡Cuernos abajo!'],
   colosos: ['El suelo recuerda mis pasos.', 'Soy más antiguo que tus murallas.'],
+  alba: ['Por todos los pueblos bajo el mismo sol.', 'Mi juramento sigue en pie.'],
+  grillete: ['Las cadenas ya están rotas.', 'Cada pueblo tiene un precio.'],
 }
 
 /** Frase estable para un suceso: la misma invocación dice siempre lo mismo. */

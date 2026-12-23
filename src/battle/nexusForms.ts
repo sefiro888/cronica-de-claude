@@ -29,6 +29,8 @@ export const NEXUS_FORMS = {
   tercios: { name: 'Baluarte de las Picas', tint: '#ffd18e', metal: '#8e5451', outline: '-1,.66 -.66,.66 -.66,.34 -.39,.34 0,1 .39,.34 .66,.34 .66,.66 1,.66 1,-.28 .68,-.28 .72,-.86 -.72,-.86 -.68,-.28 -1,-.28' },
   kalevala: { name: 'Santuario del Sampo', tint: '#8bf3e0', metal: '#54796d', outline: '-.91,.76 -.4,.54 0,.94 .4,.54 .91,.76 .82,-.32 .4,-.66 0,-1 -.4,-.66 -.82,-.32' },
   colosos: { name: 'Huevo de Ámbar', tint: '#ffd98a', metal: '#3f5a2e', outline: '0,1 .42,.83 .73,.32 .76,-.21 .51,-.73 0,-1 -.51,-.73 -.76,-.21 -.73,.32 -.42,.83' },
+  alba: { name: 'Faro del Juramento', tint: '#f4c96b', metal: '#7c2638', outline: '0,1 .26,.45 .86,.35 .38,-.15 .54,-.82 0,-.48 -.54,-.82 -.38,-.15 -.86,.35 -.26,.45' },
+  grillete: { name: 'Grillete Roto', tint: '#c9414a', metal: '#292d33', outline: '0,.95 .68,.62 .95,.05 .65,-.62 .18,-.95 -.18,-.95 -.65,-.62 -.95,.05 -.68,.62', hole: .38 },
 } as const satisfies Record<FactionId, { readonly name: string; readonly tint: string; readonly metal: string; readonly outline: string; readonly hole?: number }>
 
 export type NexusForm = { readonly name: string; readonly tint: string; readonly metal: string; readonly outline: string; readonly hole?: number }

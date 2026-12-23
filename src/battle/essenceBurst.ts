@@ -13,8 +13,9 @@ export const BURST_STYLE: Readonly<Record<FactionId, BurstStyle>> = {
   arcane: 'shatter', fimbul: 'shatter', jade: 'shatter', kalevala: 'shatter',
   nature: 'spores', hongos: 'spores', plaga: 'spores',
   shadow: 'spiral', void: 'spiral', samsara: 'spiral',
-  order: 'radiant', olimpo: 'radiant', sol: 'radiant',
+  order: 'radiant', olimpo: 'radiant', sol: 'radiant', alba: 'radiant',
   duna: 'sand', tercios: 'sand', centauros: 'sand',
   marea: 'splash', corsarios: 'splash',
   enanos: 'rubble', minotauros: 'rubble', colosos: 'rubble', bestiario: 'rubble',
+  grillete: 'spiral',
 }

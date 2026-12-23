@@ -19,6 +19,15 @@ export const EMBLEMATIC_SPELLS = {
   chispazo: { faction: 'goblins', name: 'Mecha de Bromuro', path: 'p<.46?vec3((p-.46)*1.4,.2+abs(sin(p*41.))*.14,q*.18):vec3(cos(a)*r*p*(.6+spark*.7),.22+sin(p*PI)*r*(1.5-spark*.5),sin(a)*r*p*(.6+spark*.7))' },
   'descarga-cerrada': { faction: 'tercios', name: 'Salva del cuadro', path: 'vec3((fract(q*3.)-.5)*1.1+(1.-p)*.28,.37+sin(p*PI)*r*.65,(p-1.)*2.3+cos(a)*r*.18)' },
   'canto-de-la-helada': { faction: 'kalevala', name: 'Runas en el aire', path: 'vec3(cos(a+p*9.)*(.36+r*.45),.26+p*(1.+r),sin(a+p*9.)*(.36+r*.45)+sin(p*18.+q*8.)*.19)' },
+  'luz-del-amanecer': { faction: 'alba', name: 'Estandarte del alba', path: 'vec3(cos(a)*r*(1.-p*.4),3.1*(1.-p)+.25,sin(a)*r*(1.-p*.4))' },
+  'fuga-de-la-prision': { faction: 'grillete', name: 'Eslabones rotos', path: 'vec3(cos(a+p*12.)*r*(.4+p*1.1),.2+sin(p*PI)*1.1+q*.25,sin(a+p*12.)*r*(.4+p*1.1))' },
+  'altar-de-ceniza-y-hueso': { faction: 'orcos', name: 'Fuego del colmillo', path: 'vec3(cos(a)*r*(.5+p),.15+p*2.1*(1.-p*.4)+abs(sin(p*12.+q*5.))*.35,sin(a)*r*(.5+p))' },
+  'botin-que-cambia-de-muelle': { faction: 'corsarios', name: 'Estela del abordaje', path: 'vec3((p-.5)*2.4,0.22+sin(p*PI)*1.25+cos(a)*r*.25,sin(p*9.+a)*r*.65)' },
+  'fractura-de-la-red': { faction: 'hongos', name: 'Esporas del micelio', path: 'vec3(cos(a+p*5.)*r*(.4+p*1.3),.18+sin(p*PI)*q*1.4,sin(a+p*5.)*r*(.4+p*1.3))' },
+  'enanos-sellar-el-umbral': { faction: 'enanos', name: 'Runas del umbral', path: 'vec3(sign(cos(a))*(.4+r*.7),3.0*(1.-p)+.2,sign(sin(a))*(.4+r*.7))' },
+  'centauros-alarma-de-la-caravana': { faction: 'centauros', name: 'Galope de la estepa', path: 'vec3((p-.5)*2.6+cos(a)*r*.3,.14+abs(sin(p*PI*5.+q*4.))*.42,sin(a)*r*.75)' },
+  'minotauros-desafio-de-honor': { faction: 'minotauros', name: 'Embestida de bronce', path: 'vec3(cos(a)*r*(1.3-p*0.7),.22+sin(p*PI)*0.95,(p-.5)*2.5+sin(a)*r*.35)' },
+  'acecho-entre-cicadas': { faction: 'colosos', name: 'Polen primordial', path: 'vec3(cos(a+p*4.)*r*(1.1-p*.3),.2+p*(1.4+r*.6),sin(a+p*4.)*r*(1.1-p*.3))' },
 } as const satisfies Record<string, { readonly faction: FactionId; readonly name: string; readonly path: string }>
 
 export const emblematicSpell = (id?: string) => id && Object.hasOwn(EMBLEMATIC_SPELLS, id)

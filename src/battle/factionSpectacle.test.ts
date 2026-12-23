@@ -4,14 +4,14 @@ import { EMBLEMATIC_SPELLS, emblematicSpell } from './emblematicSpells'
 import { NEXUS_FORMS, nexusWear } from './nexusForms'
 
 describe('identidad de facción en batalla', () => {
-  it('asigna las escenas emblemáticas a dieciséis conjuros existentes de facciones distintas', () => {
+  it('asigna escenas emblemáticas a las veintiocho facciones', () => {
     const factions = new Set<string>(['jade', 'marea', 'fimbul'])
     for (const [id, design] of Object.entries(EMBLEMATIC_SPELLS)) {
       expect(CARD_BY_ID[id]).toMatchObject({ faction: design.faction, type: 'instant' })
       expect(factions.has(design.faction)).toBe(false)
       factions.add(design.faction)
     }
-    expect(factions).toEqual(new Set(FACTION_IDS.filter((faction) => !['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'].includes(faction))))
+    expect(factions).toEqual(new Set(FACTION_IDS))
     expect(emblematicSpell('constructor')).toBeUndefined()
   })
 

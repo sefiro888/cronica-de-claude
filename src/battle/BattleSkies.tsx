@@ -80,6 +80,8 @@ export const SCENARIO_WEATHER: Partial<Record<ScenarioId, WeatherLook>> = {
   'bastion-orcos': { color: '#8a7a6a', count: 220, size: 0.09, fall: 0.5, drift: 1, glow: false },
   'desguace-goblin': { color: '#d6e85a', count: 170, size: 0.07, fall: -1.6, drift: 0.5, glow: true },
   'baluarte-tercios': { color: '#cfc6b8', count: 200, size: 0.09, fall: 0.1, drift: 1.2, glow: false },
+  'ciudadela-alba': { color: '#ffe8a8', count: 120, size: 0.09, fall: -0.2, drift: 0.9, glow: true },
+  'carcel-grillete': { color: '#9ab0c4', count: 180, size: 0.07, fall: 0.35, drift: 1.4, glow: false },
 }
 
 /** Clima con el que se juega en un escenario: el suyo o, si no tiene, el de su losa. */

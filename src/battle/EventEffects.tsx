@@ -30,6 +30,24 @@ import type { CastImpact } from './castImpact'
 import { ARRIVAL_LANDING } from './arrivalMotion'
 import { ImpactDebris, materialOf } from './ImpactDebris'
 import { CommanderPulse, EssenceStream, ForcedPushWake, GuardDeflection, UniqueArrival, VictoryClimax } from './BattleAccents'
+import {
+  AreaWaveRing,
+  ArmorDome,
+  BarrierShatter,
+  ChallengeFrostSpark,
+  ContagionSpores,
+  CounterWarnFlash,
+  DeflectSpark,
+  DuelLink,
+  GraveSmoke,
+  HasteRing,
+  LethalSigilMark,
+  NexusRippleDome,
+  PierceBeam,
+  RareDrawSparkle,
+  SilenceCloseRings,
+  SpellFlashLight,
+} from './CombatVisualEffects'
 
 /** Color y textura de brillo por facción — a juego con `accentColor` en `factions.ts`. */
 const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonly glow: GlowTint }>> = {
@@ -59,6 +77,8 @@ const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonl
   orcos: { color: '#e2703a', glow: 'ember' },
   kalevala: { color: '#dfa448', glow: 'arcane' },
   colosos: { color: '#f0b45a', glow: 'nature' },
+  alba: { color: '#f4c96b', glow: 'gold' },
+  grillete: { color: '#c9414a', glow: 'shadow' },
 }
 
 /**
@@ -443,6 +463,7 @@ function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffects
             <RarityArrival at={[boardX(event.to.x), boardZ(event.to.y)]} rarity={card.rarity} tone={tone} durationMs={event.durationMs} landing={ARRIVAL_LANDING} />
           )}
           {card?.unique && !reducedMotion && <UniqueArrival at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />}
+          {card?.keywords.includes('impulse') && !reducedMotion && <HasteRing at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs * 0.7} />}
         </>
       ) : null
     case 'attack': {
@@ -455,18 +476,28 @@ function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffects
       // Cada tipo de criatura golpea a su manera (ver attackStyle.ts); el
       // arco con estela queda para los proyectiles mágicos.
       const style = { from, to, tone, durationMs: event.durationMs, weight: attackWeight(card?.attack) }
-      switch (attackKindFor(card, melee)) {
-        case 'slash': return <SlashStrike {...style} />
-        case 'claw': return <ClawStrike {...style} />
-        case 'crush': return <CrushStrike {...style} />
-        case 'spectral': return <SpectralStrike {...style} />
-        case 'arrow': return <ArrowVolley {...style} />
-        case 'shot': return <GunShot {...style} />
-        case 'bolt': return <LightningBolt {...style} />
-        case 'breath': return <DragonBreath {...style} />
-        case 'barbs': return <BarbVolley {...style} />
-        default: return <AttackTrail from={from} to={to} tone={tone} faction={event.faction} durationMs={event.durationMs} melee={melee} />
-      }
+      const enemyNexusPos = event.actorId ? NEXUS_POSITION[`${event.actorId === 'player' ? 'ai' : 'player'}-nexus`] : undefined
+      const pierceActive = Boolean(card?.keywords.includes('pierce') && enemyNexusPos && !event.targetId?.endsWith('-nexus'))
+      const strike = (() => {
+        switch (attackKindFor(card, melee)) {
+          case 'slash': return <SlashStrike {...style} />
+          case 'claw': return <ClawStrike {...style} />
+          case 'crush': return <CrushStrike {...style} />
+          case 'spectral': return <SpectralStrike {...style} />
+          case 'arrow': return <ArrowVolley {...style} />
+          case 'shot': return <GunShot {...style} />
+          case 'bolt': return <LightningBolt {...style} />
+          case 'breath': return <DragonBreath {...style} />
+          case 'barbs': return <BarbVolley {...style} />
+          default: return <AttackTrail from={from} to={to} tone={tone} faction={event.faction} durationMs={event.durationMs} melee={melee} />
+        }
+      })()
+      return <>
+        <DuelLink from={from} to={to} tone={tone} durationMs={event.durationMs} />
+        {strike}
+        {event.faction === 'fimbul' && <ChallengeFrostSpark at={to} durationMs={event.durationMs} />}
+        {pierceActive && enemyNexusPos && <PierceBeam from={to} nexus={enemyNexusPos} tone={tone} durationMs={event.durationMs} />}
+      </>
     }
     case 'spell': {
       if (reducedMotion) return null
@@ -511,7 +542,12 @@ function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffects
       }
       // El viaje anuncia el lanzamiento; el impacto pertenece al evento de
       // daño ya resuelto, evitando que la víctima estalle antes del proyectil.
-      return from && to ? <AttackTrail from={from} to={to} tone={tone} faction={event.faction} durationMs={event.durationMs} melee={false} spell /> : null
+      return <>
+        {to && <SpellFlashLight at={to} tone={tone} durationMs={event.durationMs} />}
+        {to && (impact?.pieces.length ?? 0) >= 2 && <AreaWaveRing at={to} tone={tone} durationMs={event.durationMs} />}
+        {to && event.effectId?.includes('silence') && <SilenceCloseRings at={to} durationMs={event.durationMs} />}
+        {from && to ? <AttackTrail from={from} to={to} tone={tone} faction={event.faction} durationMs={event.durationMs} melee={false} spell /> : null}
+      </>
     }
     case 'damage':
       return event.to ? (
@@ -521,6 +557,10 @@ function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffects
         {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="hit" durationMs={event.durationMs} />}
         {!reducedMotion && <HitSpill at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} amount={event.amount ?? 1} />}
         {!reducedMotion && CARD_BY_ID[event.targetCardId ?? '']?.keywords.includes('guard') && <GuardDeflection at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
+        {!reducedMotion && CARD_BY_ID[event.targetCardId ?? '']?.keywords.includes('guard') && <ArmorDome at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
+        {!reducedMotion && (event.amount ?? 0) === 0 && <DeflectSpark at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
+        {!reducedMotion && event.retaliation && <CounterWarnFlash at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
+        {!reducedMotion && (event.effectId?.includes('plaga') || event.effectId?.includes('infect')) && <ContagionSpores at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {/* Contraataque visible (V26): el defensor devuelve el golpe con un
             trazo corto de vuelta hacia el atacante. */}
         {!reducedMotion && event.retaliation && event.from && <AttackTrail
@@ -553,6 +593,7 @@ function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffects
       return event.to ? <>
         <ImpactBurst cell={[boardX(event.to.x), boardZ(event.to.y)]} tone="#a8ecff" timing={timing} />
         {!reducedMotion && <GuardDeflection at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} shielded />}
+        {!reducedMotion && (event.amount ?? 0) < 0 && <BarrierShatter at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
       </> : null
     case 'freeze':
       return event.to ? <FreezeBloom cell={event.to} timing={timing} /> : null
@@ -562,12 +603,20 @@ function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffects
         {!reducedMotion && <ImpactDebris at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.cardId} durationMs={event.durationMs} destruction />}
         {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={card?.faction ?? event.faction} mode="death" durationMs={event.durationMs} />}
         {!reducedMotion && <DeathFlourish at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.cardId} durationMs={event.durationMs} />}
+        {!reducedMotion && <GraveSmoke at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />}
+        {!reducedMotion && (card?.rarity === 'mythic' || card?.unique) && <LethalSigilMark at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />}
       </> : null
+    case 'draw': {
+      const deckPos = event.actorId ? NEXUS_POSITION[`${event.actorId}-nexus`] : undefined
+      if (reducedMotion || !deckPos || (card?.rarity !== 'rare' && card?.rarity !== 'mythic')) return null
+      return <RareDrawSparkle at={deckPos} rarity={card.rarity} durationMs={event.durationMs} />
+    }
     case 'nexus-damage': {
       const at = event.targetId ? NEXUS_POSITION[event.targetId] : undefined
       const source = event.from ? [boardX(event.from.x), boardZ(event.from.y)] as const : undefined
       return at ? <>
         <NexusShock at={at} tone={tone} timing={timing} />
+        {!reducedMotion && (event.amount ?? 0) > 0 && <NexusRippleDome at={at} tone={tone} durationMs={event.durationMs} />}
         {!reducedMotion && (event.amount ?? 0) < 0 && source && <EssenceStream from={source} to={at} durationMs={event.durationMs} />}
       </> : null
     }

@@ -307,6 +307,38 @@ function SampoLake({ quality, reducedMotion }: { quality: GraphicsQuality; reduc
   </>
 }
 
+function AlbaCitadel() {
+  return <>
+    <StonePlatform color="#e6dcc6" finish="limestone" />
+    {SIDES.map((side) => <group key={side} position={[side * 5.25, -.15, -1.1]}>
+      <Block position={[0, .7, 0]} size={[.9, 1.85, .9]} color="#ded4be" finish="limestone" />
+      <Block position={[0, 1.95, 0]} size={[.36, 1.5, .36]} color="#ebe2ce" finish="limestone" />
+      <Block position={[side * -.25, 1.85, .28]} size={[.08, 1.1, .35]} color="#f7f1df" />
+      <Band position={[0, 2.8, 0]} radius={.38} tube={.055} color="#d9aa4c" glow="#b88428" />
+    </group>)}
+    <Block position={[0, .4, -5.85]} size={[5.1, 1.15, .7]} color="#e2d7c0" finish="limestone" />
+    <Band position={[0, 1.45, -5.85]} radius={.68} tube={.06} color="#e2b95a" glow="#b58024" />
+  </>
+}
+
+function GrilletePrison() {
+  return <>
+    <StonePlatform color="#3a424e" finish="granite" />
+    {SIDES.map((side) => <group key={side} position={[side * 5.3, -.15, -.8]}>
+      <Block position={[0, .85, 0]} size={[.78, 2.2, .78]} color="#2f3640" finish="granite" />
+      {[-.22, 0, .22].map((z) => <Block key={z} position={[0, 2.25, z]} size={[.08, 1.3, .08]} color="#55606f" metalness={.74} />)}
+      <Block position={[0, 2.9, 0]} size={[.14, .12, .68]} color="#4a5360" metalness={.7} />
+      <Band position={[0, 1.4, 0]} radius={.48} tube={.06} color="#6b7788" />
+      <mesh position={[side * -.38, 1.9, .36]}>
+        <octahedronGeometry args={[.13, 0]} />
+        <meshStandardMaterial color="#87b2d9" emissive="#6ca3d9" emissiveIntensity={1.15} />
+      </mesh>
+    </group>)}
+    <Block position={[0, .55, -5.85]} size={[5.4, 1.4, .78]} color="#2a303a" finish="granite" />
+    {[-1.6, -.8, 0, .8, 1.6].map((x) => <Block key={x} position={[x, 1.55, -5.85]} size={[.09, 1.15, .09]} color="#535d6b" metalness={.74} />)}
+  </>
+}
+
 const STAGES = {
   'bastion-alba': { model: DawnBastion, key: '#ffdfaa', fill: '#a0b6d0', ambient: '#a9a59a', mote: '#e6c789' },
   'acropolis-olimpo': { model: OlympusAcropolis, key: '#ffe5be', fill: '#88b9d7', ambient: '#a2b9c9', mote: '#f4dca2' },
@@ -315,6 +347,8 @@ const STAGES = {
   'cripta-plaga': { model: PlagueCrypt, key: '#cedac1', fill: '#82b1a7', ambient: '#91a493', mote: '#b0c77d' },
   'desguace-goblin': { model: GoblinScrapyard, key: '#e8c3a3', fill: '#8ca0b4', ambient: '#a0988e', mote: '#d1e565' },
   'lago-kalevala': { model: SampoLake, key: '#bcd8e7', fill: '#92c6b9', ambient: '#a1b8c3', mote: '#8cd8c6' },
+  'ciudadela-alba': { model: AlbaCitadel, key: '#ffe6ba', fill: '#b8cbe0', ambient: '#c4b89f', mote: '#ffd77a' },
+  'carcel-grillete': { model: GrilletePrison, key: '#9db7d6', fill: '#4e637d', ambient: '#5c6978', mote: '#8ca7c4' },
 } satisfies Record<FactionStageId, { model: (props: { quality: GraphicsQuality; reducedMotion: boolean }) => React.JSX.Element; key: string; fill: string; ambient: string; mote: string }>
 
 export default function FactionStage({ scenario, quality, reducedMotion }: {

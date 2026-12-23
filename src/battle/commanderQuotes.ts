@@ -118,6 +118,16 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
     hurt: ['La manada resiste.', 'Aún nos quedan estaciones.'],
     win: ['La vida ha encontrado camino.', 'La manada verá otro amanecer.'],
   },
+  alba: {
+    power: ['¡Que todos los pueblos respondan al alba!', 'Nadie lucha solo bajo esta luz.'],
+    hurt: ['El escudo aguanta. No daremos un paso atrás.', 'Mientras quede un juramento, resistiremos.'],
+    win: ['El amanecer alcanza a todos.', 'La gesta queda escrita para siempre.'],
+  },
+  grillete: {
+    power: ['Nadie nos quiso. Ahora pagarán el precio.', 'Cadenas rotas, cuentas saldadas.'],
+    hurt: ['Una cicatriz más no cambia el trato.', 'Todo tiene un precio, incluso este golpe.'],
+    win: ['Hasta sus propios hombres nos abrieron la puerta.', 'Sin bandera, pero vencedores.'],
+  },
 }
 
 /** Elige una frase estable para un evento: el mismo id siempre da la misma. */

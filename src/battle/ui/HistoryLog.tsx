@@ -117,6 +117,22 @@ export const HistoryLog = memo(function HistoryLog({ chronicle, entries, turnBoa
                   {option.label}
                 </button>
               ))}
+              <button
+                type="button"
+                title="Descargar toda la crónica como archivo de texto"
+                onClick={() => {
+                  const text = lines.map((l) => `${l.turn > 0 ? `[T${l.turn}] ` : ''}${l.text}`).join('\n')
+                  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
+                  const url = URL.createObjectURL(blob)
+                  const a = document.createElement('a')
+                  a.href = url
+                  a.download = `cronica-nexo-${seed ?? 'partida'}.txt`
+                  a.click()
+                  URL.revokeObjectURL(url)
+                }}
+              >
+                ⬇ Exportar
+              </button>
             </div>
           )}
           <ol className={styles.list} ref={listRef} onKeyDown={onListKey} aria-label="Jugadas, de la más reciente a la más antigua">

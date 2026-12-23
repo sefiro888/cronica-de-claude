@@ -2031,3 +2031,68 @@ export const boardTileRoughness = (style: BoardTileStyle, variant: number): Canv
   texture.colorSpace = NoColorSpace;
   return texture;
 };
+
+/** Filo de tajo curvo con núcleo blanco y halo degradado para impactos/perforación. */
+export const slashArcTexture = (): CanvasTexture => {
+  const cached = cache.get('vfx-slash-arc');
+  if (cached) return cached;
+  const [canvas, ctx] = makeCanvas(256);
+  ctx.clearRect(0, 0, 256, 256);
+  const grad = ctx.createLinearGradient(0, 128, 256, 128);
+  grad.addColorStop(0, 'rgba(255,255,255,0)');
+  grad.addColorStop(0.28, 'rgba(255,255,255,0.85)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,1)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.shadowColor = '#ffffff';
+  ctx.shadowBlur = 18;
+  ctx.beginPath();
+  ctx.moveTo(16, 128);
+  ctx.quadraticCurveTo(128, 56, 240, 128);
+  ctx.quadraticCurveTo(128, 92, 16, 128);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  return finishTexture('vfx-slash-arc', canvas);
+};
+
+/** Sello rúnico detallado (doble aro, glifos y estrella) para bajas y hechizos. */
+export const runeSealTexture = (): CanvasTexture => {
+  const cached = cache.get('vfx-rune-seal');
+  if (cached) return cached;
+  const [canvas, ctx] = makeCanvas(256);
+  ctx.clearRect(0, 0, 256, 256);
+  ctx.translate(128, 128);
+  ctx.strokeStyle = '#ffffff';
+  ctx.shadowColor = '#ffffff';
+  ctx.shadowBlur = 10;
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, 108, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 86, 0, Math.PI * 2);
+  ctx.stroke();
+  for (let i = 0; i < 12; i += 1) {
+    const a = (i / 12) * Math.PI * 2;
+    ctx.save();
+    ctx.rotate(a);
+    ctx.beginPath();
+    ctx.moveTo(0, -90);
+    ctx.lineTo(0, -104);
+    ctx.moveTo(-4, -97);
+    ctx.lineTo(4, -97);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.lineWidth = 2.2;
+  for (let s = 0; s < 2; s += 1) {
+    ctx.save();
+    ctx.rotate((s * Math.PI) / 4);
+    ctx.strokeRect(-60, -60, 120, 120);
+    ctx.restore();
+  }
+  return finishTexture('vfx-rune-seal', canvas);
+};

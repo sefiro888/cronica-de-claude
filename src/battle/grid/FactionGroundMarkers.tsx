@@ -1,8 +1,24 @@
-import { memo, useMemo } from 'react'
-import { DoubleSide } from 'three'
+import { useFrame } from '@react-three/fiber'
+import { memo, useMemo, useRef } from 'react'
+import { DoubleSide, type Group } from 'three'
 import type { MatchState } from '../../game'
 import { myceliumLinks } from '../../game/mycelium'
 import { gridToWorldX, gridToWorldZ, TILE_SIZE } from './gridCoordinates'
+
+function MistVolumeLayer() {
+  const layer = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    if (layer.current) layer.current.rotation.y = clock.elapsedTime * 0.28
+  })
+  return (
+    <group ref={layer} position={[0, .06, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, .4]} raycast={() => null}>
+        <circleGeometry args={[TILE_SIZE * .44, 18]} />
+        <meshBasicMaterial color="#c4fff5" transparent opacity={.16} depthWrite={false} side={DoubleSide} />
+      </mesh>
+    </group>
+  )
+}
 
 /** Estas marcas no bloquean clics ni ocultan el suelo; el estado sigue siendo la autoridad. */
 export const FactionGroundMarkers = memo(function FactionGroundMarkers({ mist, spoils, gates, board }: {
@@ -30,6 +46,7 @@ export const FactionGroundMarkers = memo(function FactionGroundMarkers({ mist, s
         <ringGeometry args={[TILE_SIZE * .39, TILE_SIZE * .415, 32]} />
         <meshBasicMaterial color="#a7fff0" transparent opacity={.8} depthWrite={false} side={DoubleSide} toneMapped={false} />
       </mesh>
+      <MistVolumeLayer />
     </group>)}
     {spoils?.map((position) => <group key={`spoils-${position.x}-${position.y}`} position={[gridToWorldX(position.x), .1, gridToWorldZ(position.y)]}>
       <mesh rotation={[-Math.PI / 2, 0, Math.PI / 4]} raycast={() => null}>

@@ -45,6 +45,7 @@ import { EdgeMist } from './EdgeMist'
 import { CounterStack } from './CounterStack'
 import { AimLine } from './AimLine'
 import { EventEffects } from './EventEffects'
+import { TurnSweepLight } from './CombatVisualEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
 import {
   BOARD_WORLD_HALF,
@@ -227,6 +228,16 @@ interface Board3DProps {
   cursorCell?: Position
   /** Cola de animaciones aún por reproducir: sirve para saber qué piezas van a morir. */
   pendingEvents?: readonly AnimationEvent[]
+  /** F68: sensibilidad de giro y zoom. */
+  cameraSensitivity?: number
+  /** F69: invierte el sentido de giro horizontal de la cámara. */
+  invertCameraOrbit?: boolean
+  /** F66: cursor de casilla ampliado. */
+  largeBoardCursor?: boolean
+  /** F53: modo ahorro de batería (menos partículas y DPR contenido). */
+  batterySaver?: boolean
+  /** F19: coordenada [x, y] del tablero hacia donde centrar la cámara al pedirlo. */
+  focusPoint?: readonly [number, number]
 }
 
 /** Referencia estable para cuando no hay cola: evita re-renderizar por una lista nueva vacía. */
@@ -368,16 +379,17 @@ const ZONE_TINTS_BY_STYLE: Readonly<Record<BoardTileStyle, { readonly own: reado
  * los realces de "casilla válida" (que son fijos) sin llamar más la atención
  * que la propia jugada; con movimiento reducido se queda quieto.
  */
-const CursorMarker = memo(function CursorMarker({ position, elevation = 0, reducedMotion, hazard }: { position: Position; elevation?: number; reducedMotion: boolean; hazard?: MovementHazard }) {
+const CursorMarker = memo(function CursorMarker({ position, elevation = 0, reducedMotion, hazard, large }: { position: Position; elevation?: number; reducedMotion: boolean; hazard?: MovementHazard; large?: boolean }) {
   const color = hazard ? hazard.deaths > 0 ? '#ff554a' : '#ffbc4a' : '#ffe27a'
   const ring = useRef<Mesh>(null)
+  const sizeMul = large ? 1.32 : 1
   useFrame(({ clock }) => {
     if (!ring.current || reducedMotion) return
-    const pulse = 1 + Math.sin(clock.elapsedTime * 3.4) * 0.06
+    const pulse = (1 + Math.sin(clock.elapsedTime * 3.4) * 0.06) * sizeMul
     ring.current.scale.setScalar(pulse)
   })
   return (
-    <group position={[boardX(position.x), 0.16 + elevation, boardZ(position.y)]}>
+    <group position={[boardX(position.x), 0.16 + elevation, boardZ(position.y)]} scale={sizeMul}>
       <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[TILE_SIZE * 0.46, TILE_SIZE * 0.56, 4, 1, Math.PI / 4]} />
         <meshBasicMaterial color={color} transparent opacity={0.95} depthWrite={false} depthTest={false} side={DoubleSide} />
@@ -1053,7 +1065,10 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   const shielded = piece.statuses.reduce((total, status) => total + (status.kind === 'shielded' ? status.amount : 0), 0)
   const sigils = useMemo(() => activeSigils(piece, turn), [piece, turn])
   const spent = active && piece.attackedThisTurn
-  const glowColor = targetable ? '#ffd257' : mine ? '#f1c15f' : '#ff6b65'
+  const hasGesta = (piece.gestaCount ?? 0) > 0
+  const isLegendPiece = (piece.gestaCount ?? 0) >= 2
+  const isHunted = piece.huntedOnTurn !== undefined
+  const glowColor = targetable ? '#ffd257' : hasGesta ? '#ffe280' : mine ? '#f1c15f' : '#ff6b65'
   const artMaterial = useRef<MeshStandardMaterial>(null)
   // Luz propia del arte: sube de 0,6 a 0,72 para que la ilustración no se
   // apague en escenarios oscuros (Caldera, Puerta Profunda). La agotada sigue
@@ -1115,7 +1130,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       // se lean como pasos separados en vez de un deslizamiento continuo.
       const stepElevation = boardLayout === 'dwarven-gate'
         ? MathUtils.lerp(dwarvenCellElevation(from), dwarvenCellElevation(to), progress) : 0
-      node.position.y = MathUtils.damp(node.position.y, lift + stepElevation + Math.sin(progress * Math.PI) * HOP_HEIGHT, speed, delta)
+      node.position.y = MathUtils.damp(node.position.y, lift + stepElevation + Math.sin(progress * Math.PI) * (flyer ? HOP_HEIGHT * 1.75 : HOP_HEIGHT), speed, delta)
       if (progress >= 1) {
         path.index += 1
         path.segmentStart = performance.now()
@@ -1299,11 +1314,17 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
         <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
         <meshBasicMaterial map={contactShadowTexture()} transparent depthWrite={false} opacity={0.72} />
       </mesh>
-      <mesh ref={underglow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.106 + cellElevation, target.z]} scale={1.18} raycast={() => null}>
+      <mesh ref={underglow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.106 + cellElevation, target.z]} scale={isLegendPiece ? 1.28 : 1.18} raycast={() => null}>
         <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
-        <meshBasicMaterial map={glowTexture(mine ? 'gold' : 'ember')} color={glowColor} transparent opacity={0.42}
+        <meshBasicMaterial map={glowTexture(mine ? 'gold' : 'ember')} color={glowColor} transparent opacity={isLegendPiece ? 0.62 : 0.42}
           blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
+      {isHunted && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.112 + cellElevation, target.z]} raycast={() => null}>
+          <ringGeometry args={[0.42, 0.49, 24]} />
+          <meshBasicMaterial color="#ffb84d" transparent opacity={0.85} blending={AdditiveBlending} depthWrite={false} />
+        </mesh>
+      )}
     <group
       ref={group}
       position={[target.x, 0.15 + cellElevation, target.z]}
@@ -1469,7 +1490,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
         <div className={styles.cardStats} data-unique={card.unique || undefined}>
           {card.unique && <span className={styles.uniqueMark} role="img" aria-label="Carta única">◆</span>}
           {card.attack !== undefined && <span className={styles.attackStat} aria-label={`Ataque ${displayedAttack}`}><GameIcon name="attack" /> {displayedAttack}</span>}
-          <span className={damaged ? styles.damagedStat : styles.healthStat} aria-label={`Vida ${piece.currentHealth} de ${maxHealth}`} title={`Vida actual ${piece.currentHealth} / máxima ${maxHealth} · impresa ${card.health ?? card.resistance ?? 1}`}><GameIcon name={card.type === 'structure' ? 'shield' : 'health'} /> {piece.currentHealth}<small className={styles.maximumHealth}>/{maxHealth}</small></span>
+          <span className={damaged ? styles.damagedStat : styles.healthStat} data-critical={piece.currentHealth <= 2 || undefined} aria-label={`Vida ${piece.currentHealth} de ${maxHealth}`} title={`Vida actual ${piece.currentHealth} / máxima ${maxHealth} · impresa ${card.health ?? card.resistance ?? 1}`}><GameIcon name={card.type === 'structure' ? 'shield' : 'health'} /> {piece.currentHealth}<small className={styles.maximumHealth}>/{maxHealth}</small></span>
         </div>
         {/* Estados: solo aparecen cuando los hay, en su propia fila para que no
             empujen a las estadísticas. «Aturdida» faltaba desde que se añadió
@@ -2417,7 +2438,12 @@ function Scene(props: Board3DProps) {
         if (!preview || !attacker) return null
         const target = props.state.board.find((unit) => unit.instanceId === preview.targetId)
         const to = target ? [boardX(target.position.x), boardZ(target.position.y)] as const : NEXUS_WORLD[preview.targetId]
-        return to ? <AimLine from={[boardX(attacker.position.x), boardZ(attacker.position.y)]} to={to} reducedMotion={props.reducedMotion} /> : null
+        const aimTint = preview.target?.some((v) => v.tone === 'kill' || v.tone === 'nexus')
+          ? 'ember'
+          : preview.attacker?.some((v) => v.tone === 'counterKill' || v.tone === 'hurt' || v.tone === 'counter')
+            ? 'gold'
+            : 'nature'
+        return to ? <AimLine from={[boardX(attacker.position.x), boardZ(attacker.position.y)]} to={to} tint={aimTint} reducedMotion={props.reducedMotion} /> : null
       })()}
       {(() => {
         const mover = props.cellIntent === 'move' && props.cursorCell && props.selectedPieceId
@@ -2429,7 +2455,7 @@ function Scene(props: Board3DProps) {
       {rivalTrail.shown && !props.photoMode && rivalTrail.routes.map(([from, to], index) => (
         <AimLine key={`rival-${index}`} from={from} to={to} tint="arcane" opacity={0.5} reducedMotion={props.reducedMotion} />
       ))}
-      {props.cursorCell && <CursorMarker position={props.cursorCell} elevation={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation(props.cursorCell) : 0} reducedMotion={props.reducedMotion} hazard={props.movementHazards?.get(cellKey(props.cursorCell))} />}
+      {props.cursorCell && <CursorMarker position={props.cursorCell} elevation={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation(props.cursorCell) : 0} reducedMotion={props.reducedMotion} hazard={props.movementHazards?.get(cellKey(props.cursorCell))} large={props.largeBoardCursor} />}
       {/* En la Caldera, la costura es un río de lava que parte el tablero. */}
       {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle}
         player={COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction}
@@ -2552,6 +2578,12 @@ function Scene(props: Board3DProps) {
         /></Suspense>
       </group>
       <TurnTint mine={props.state.activePlayer === props.localPlayerId} />
+      {!props.reducedMotion && (
+        <TurnSweepLight
+          turnKey={props.state.turn * 2 + (props.state.activePlayer === props.localPlayerId ? 0 : 1)}
+          isPlayerTurn={props.state.activePlayer === props.localPlayerId}
+        />
+      )}
       {props.quality !== 'low' && <EdgeMist count={props.quality === 'high' ? 22 : 14} reducedMotion={props.reducedMotion} />}
       <FinalSnapshot active={terminal} won={props.state.winner === props.localPlayerId} delayMs={props.reducedMotion ? 200 : 1100} />
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
@@ -2576,6 +2608,7 @@ function Scene(props: Board3DProps) {
           mantener siempre el tablero legible durante la partida) y se
           permite desplazar la cámara, no solo orbitar. */}
       <CameraHotkeys disabled={Boolean(props.photoMode)} focus={(() => {
+        if (props.focusPoint) return [boardX(props.focusPoint[0]), boardZ(props.focusPoint[1])] as const
         const chosen = props.selectedPieceId ? props.state.board.find((unit) => unit.instanceId === props.selectedPieceId) : undefined
         return chosen ? [boardX(chosen.position.x), boardZ(chosen.position.y)] as const : undefined
       })()} />
@@ -2584,6 +2617,8 @@ function Scene(props: Board3DProps) {
         enabled={!props.dragging}
         enablePan={Boolean(props.photoMode)}
         enableZoom
+        rotateSpeed={(props.invertCameraOrbit ? -1 : 1) * (props.cameraSensitivity ?? 1)}
+        zoomSpeed={props.cameraSensitivity ?? 1}
         minPolarAngle={props.photoMode ? 0.08 : 0.72}
         maxPolarAngle={props.photoMode ? Math.PI - 0.08 : 1.03}
         minDistance={props.photoMode ? 3 : CAMERA_MIN_DISTANCE}
@@ -2651,14 +2686,26 @@ function PerfTelemetry({ scenario, quality }: { scenario: string; quality: strin
     if (current.seconds < 1) return
     const hud = document.getElementById('battle-perf-telemetry')
     visit.current.fps.push(current.frames / current.seconds)
-    if (hud) hud.textContent = `${Math.round(current.frames / current.seconds)} FPS · ${gl.info.render.calls} dibujos · ${gl.info.memory.textures} texturas · ${current.slow} pausas · DPR ${gl.getPixelRatio().toFixed(2)}`
+    const perfMem = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory
+    const memLabel = perfMem ? ` · ${Math.round(perfMem.usedJSHeapSize / (1024 * 1024))} MB JS` : ''
+    if (hud) hud.textContent = `${Math.round(current.frames / current.seconds)} FPS · ${gl.info.render.calls} dibujos · ${gl.info.memory.textures} tex · ${gl.info.memory.geometries} geom${memLabel} · ${current.slow} pausas · DPR ${gl.getPixelRatio().toFixed(2)}`
     sample.current = { frames: 0, seconds: 0, slow: 0 }
   })
   return null
 }
 
+const hasWebGL = (): boolean => {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(window.WebGLRenderingContext && (canvas.getContext('webgl2') || canvas.getContext('webgl')))
+  } catch {
+    return false
+  }
+}
+
 export function Board3D(props: Board3DProps) {
   const [resolutionFactor, setResolutionFactor] = useState(1)
+  const webglReady = useMemo(() => hasWebGL(), [])
   // Calidad automática (V100): la primera vez que se baja la resolución por
   // fotogramas lentos se avisa unos segundos, para que no parezca un fallo.
   const [lowResNotice, setLowResNotice] = useState<'shown' | 'done' | null>(null)
@@ -2667,7 +2714,17 @@ export function Board3D(props: Board3DProps) {
     const timer = window.setTimeout(() => setLowResNotice('done'), 4500)
     return () => window.clearTimeout(timer)
   }, [lowResNotice])
-  const baseDpr: [number, number] = props.quality === 'high' ? [1, 2] : props.quality === 'medium' ? [1, 1.5] : [0.75, 1]
+  if (!webglReady) {
+    return (
+      <div className={styles.viewport} data-testid="battle-board" style={{ display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center' }}>
+        <div style={{ maxWidth: 420, padding: 24, borderRadius: 16, background: 'rgba(12,15,24,0.92)', border: '1px solid rgba(239,202,119,0.4)' }}>
+          <h2 style={{ margin: '0 0 8px', color: 'var(--gold)' }}>WebGL no disponible</h2>
+          <p style={{ margin: 0, fontSize: 14, opacity: 0.85 }}>Tu navegador o tarjeta gráfica tiene la aceleración 3D desactivada. Activa la aceleración por hardware en el navegador para ver el tablero 3D.</p>
+        </div>
+      </div>
+    )
+  }
+  const baseDpr: [number, number] = props.batterySaver ? [0.75, 1] : props.quality === 'high' ? [1, 2] : props.quality === 'medium' ? [1, 1.5] : [0.75, 1]
   // La escena llena limita la GPU integrada. Reducir solo el lienzo conserva
   // nítidos los textos HTML y evita cambiar de decorado durante un combate.
   const scale = props.photoMode ? 1 : .75 + .25 * resolutionFactor
@@ -2684,7 +2741,7 @@ export function Board3D(props: Board3DProps) {
           inspector por software. React y OrbitControls invalidan los cambios. */}
       <Canvas style={{ position: 'absolute', left: 'calc(-1 * var(--scene-bleed, 0px))', width: 'calc(100% + 2 * var(--scene-bleed, 0px))' }}
         frameloop={props.reducedMotion || props.renderPaused ? 'demand' : 'always'}
-        shadows={props.quality === 'low' ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low', alpha: false }}>
+        shadows={props.quality === 'low' || props.batterySaver ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low' && !props.batterySaver, alpha: false }}>
         {!props.reducedMotion && !props.renderPaused && !props.photoMode && <PerformanceMonitor
           key={props.quality} factor={1} step={.25} ms={300} iterations={10}
           bounds={() => [26, 45]}
@@ -2692,7 +2749,7 @@ export function Board3D(props: Board3DProps) {
           onIncline={() => setResolutionFactor(1)}
         />}
         {props.showPerfTelemetry && <PerfTelemetry scenario={props.scenario} quality={props.quality} />}
-        <ParticleBudgetContext.Provider value={(props.effectsIntensity ?? 1) * (resolutionFactor ? 1 : PARTICLE_BUDGET_LOW)}>
+        <ParticleBudgetContext.Provider value={(props.effectsIntensity ?? 1) * (props.batterySaver ? 0.5 : 1) * (resolutionFactor ? 1 : PARTICLE_BUDGET_LOW)}>
           <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
         </ParticleBudgetContext.Provider>
       </Canvas>

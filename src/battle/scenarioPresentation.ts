@@ -33,4 +33,6 @@ export const SCENARIO_PRESENTATION: Readonly<Record<Exclude<ScenarioId, 'auto'>,
   'cripta-plaga': { name: 'Cripta de la Plaga', setting: 'Necrópolis inundada · Crepúsculo', accent: '#91ad76' },
   'desguace-goblin': { name: 'Desguace de los Goblins', setting: 'Barranco de chatarra · Anochecer', accent: '#c3bc65' },
   'lago-kalevala': { name: 'Lago del Sampo', setting: 'Santuario lacustre · Crepúsculo azul', accent: '#83cbd1' },
+  'ciudadela-alba': { name: 'Ciudadela del Alba', setting: 'Colina dorada · Amanecer', accent: '#f0cc74' },
+  'carcel-grillete': { name: 'Cárcel del Grillete', setting: 'Fortaleza de hierro · Medianoche', accent: '#8a9bae' },
 }

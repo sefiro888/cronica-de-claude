@@ -18,6 +18,7 @@ export const FACTION_ORNAMENT: Readonly<Record<FactionId, OrnamentKind>> = {
   bestiario: 'totem', plaga: 'runestone', marea: 'idol', forja: 'brazier', goblins: 'totem', tercios: 'banner',
   kalevala: 'runestone', orcos: 'totem', corsarios: 'banner', hongos: 'crystal', enanos: 'runestone',
   centauros: 'banner', minotauros: 'idol', colosos: 'crystal',
+  alba: 'banner', grillete: 'brazier',
 }
 
 const STONE = '#5d5750'

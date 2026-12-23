@@ -37,6 +37,8 @@ const HOME: Readonly<Record<FactionId, Exclude<ScenarioId, 'auto'>>> = {
   orcos: 'bastion-orcos',
   kalevala: 'lago-kalevala',
   colosos: 'valle-colosos',
+  alba: 'ciudadela-alba',
+  grillete: 'carcel-grillete',
 }
 
 /**

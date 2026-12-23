@@ -25,9 +25,9 @@ export const MAX_CRYSTALS = 12
 const RADIUS = 1.05
 const SPREAD = Math.PI * .78
 /** Duración del estallido al gastar y del rebote al recargar, en segundos. */
-export const BURST_SECONDS = 1
+export const BURST_SECONDS = 1.35
 const RECHARGE_SECONDS = .5
-export const SHARDS_PER_CRYSTAL = 10
+export const SHARDS_PER_CRYSTAL = 16
 
 export { BURST_STYLE, type BurstStyle } from './essenceBurst'
 
@@ -108,10 +108,13 @@ export const shardFlight = (shard: number, t: number, style: BurstStyle = 'shatt
   }
 }
 
-/** Escala del cristal que estalla: se hincha rápido y desaparece en el fogonazo. */
+/** Escala del cristal que estalla: concentración breve (0–80 ms), pico de
+ * ruptura (80–160 ms) y caída rápida en el fogonazo. */
 export const burstScale = (t: number): number => {
-  if (t < .12) return 1 + (t / .12) * 1.6
-  if (t < .3) return 2.6 * (1 - (t - .12) / .18)
+  if (t <= 0) return 1
+  if (t < .07) return 1 - (t / .07) * .3
+  if (t < .14) return .7 + ((t - .07) / .07) * 1.9
+  if (t < .32) return 2.6 * (1 - (t - .14) / .18)
   return 0
 }
 
@@ -151,7 +154,7 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
     const now = performance.now() / 1000
     shown.forEach((resource, index) => {
       const was = previous.current.get(resource.instanceId)
-      if (!reducedMotion && was === false && resource.exhausted) bursts.current.set(resource.instanceId, now)
+      if (!reducedMotion && was === false && resource.exhausted) bursts.current.set(resource.instanceId, -1)
       if (!reducedMotion && was === true && !resource.exhausted) recharges.current.set(resource.instanceId, now)
       previous.current.set(resource.instanceId, resource.exhausted)
       const accent = FACTION_BY_ID[resource.faction].accentColor
@@ -170,7 +173,9 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
       }
       const ring = rings.current
       if (ring) {
-        ring.setColorAt(index, color.set(accent).lerp(WHITE, .3))
+        color.set(accent).lerp(WHITE, .3)
+        ring.setColorAt(index, color)
+        ring.setColorAt(MAX_CRYSTALS + index, color)
         if (ring.instanceColor) ring.instanceColor.needsUpdate = true
       }
     })
@@ -189,7 +194,11 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
     shown.forEach((resource, index) => {
       const [x, z] = crystalSlot(index, shown.length, owner)
       const lit = !resource.exhausted
-      const burstAt = bursts.current.get(resource.instanceId)
+      let burstAt = bursts.current.get(resource.instanceId)
+      if (burstAt === -1) {
+        burstAt = now
+        bursts.current.set(resource.instanceId, now)
+      }
       const since = burstAt === undefined ? Infinity : now - burstAt
       if (burstAt !== undefined && since > BURST_SECONDS) bursts.current.delete(resource.instanceId)
       const rechargeAt = recharges.current.get(resource.instanceId)
@@ -228,6 +237,11 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
           position.set(x, .03, z)
           scale.set(size, size, size)
           ring.setMatrixAt(index, matrix.compose(position, FLAT, scale))
+          // Segunda onda desfasada 80 ms (Ruptura V2), usando la mitad superior
+          // del instancedMesh para no duplicar llamadas de dibujo.
+          const secondary = since > .08 ? ringScale(since - .08) * .68 : 0
+          scale.set(secondary, secondary, secondary)
+          ring.setMatrixAt(MAX_CRYSTALS + index, matrix.compose(position, FLAT, scale))
         }
         flying = Math.max(flying, index + 1)
         return
@@ -235,7 +249,10 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
       if (burst) for (let shard = 0; shard < SHARDS_PER_CRYSTAL; shard++) {
         burst.setMatrixAt(index * SHARDS_PER_CRYSTAL + shard, matrix.makeScale(0, 0, 0))
       }
-      if (ring) ring.setMatrixAt(index, matrix.makeScale(0, 0, 0))
+      if (ring) {
+        ring.setMatrixAt(index, matrix.makeScale(0, 0, 0))
+        ring.setMatrixAt(MAX_CRYSTALS + index, matrix.makeScale(0, 0, 0))
+      }
       // Rebote al recargar: sube del suelo y se pasa un poco de tamaño.
       const bounce = charging <= RECHARGE_SECONDS ? Math.sin((charging / RECHARGE_SECONDS) * Math.PI) * .45 : 0
       position.set(x, lit ? .32 + Math.sin(t * 1.4 + index) * .04 + bounce * .12 : .1, z)
@@ -251,7 +268,7 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
       burst.instanceMatrix.needsUpdate = true
     }
     if (ring) {
-      ring.count = flying
+      ring.count = flying > 0 ? MAX_CRYSTALS + flying : 0
       ring.instanceMatrix.needsUpdate = true
     }
   })
@@ -266,7 +283,7 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
       <tetrahedronGeometry args={[1, 0]} />
       <meshBasicMaterial toneMapped={false} transparent opacity={.95} blending={AdditiveBlending} depthWrite={false} />
     </instancedMesh>
-    <instancedMesh ref={rings} name={`ondas-esencia-${owner}`} args={[undefined, undefined, MAX_CRYSTALS]}
+    <instancedMesh ref={rings} name={`ondas-esencia-${owner}`} args={[undefined, undefined, MAX_CRYSTALS * 2]}
       frustumCulled={false} raycast={() => null}>
       <ringGeometry args={[.78, 1, 32]} />
       <meshBasicMaterial toneMapped={false} transparent opacity={.75} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />

@@ -29,6 +29,8 @@ export const TERRAIN_STYLE: Readonly<Record<Exclude<ScenarioId, 'auto'>, BoardTi
   'cripta-plaga': 'moss',
   'desguace-goblin': 'forge',
   'lago-kalevala': 'forest',
+  'ciudadela-alba': 'stone',
+  'carcel-grillete': 'basalt',
 }
 
 /** Losas con obstáculo escaneado propio. */

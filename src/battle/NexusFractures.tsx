@@ -1,4 +1,6 @@
-import { useMemo } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
+import type { ShaderMaterial } from 'three'
 
 const vertexShader = `
   varying vec2 vUv;
@@ -10,6 +12,7 @@ const vertexShader = `
 const fragmentShader = `
   varying vec2 vUv;
   uniform float uDamage;
+  uniform float uTime;
   void main() {
     float cell=floor(vUv.x*16.0);
     float seed=fract(sin(cell*12.9898+3.0)*43758.5453);
@@ -25,7 +28,8 @@ const fragmentShader = `
     float alpha=clamp(fissure+branches*0.45,0.0,1.0)*exposed*lengthMask;
     if(alpha<0.02) discard;
     float critical=smoothstep(0.48,0.95,uDamage);
-    vec3 color=mix(vec3(0.025,0.018,0.015),vec3(0.95,0.22,0.055),critical);
+    float pulse=1.0+critical*(0.35*sin(uTime*(3.5+uDamage*5.5)));
+    vec3 color=mix(vec3(0.025,0.018,0.015),vec3(0.95,0.22,0.055),critical)*pulse;
     gl_FragColor=vec4(color,alpha*0.95);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -38,14 +42,23 @@ const fragmentShader = `
  * sin ensanchar la silueta. La Vida solo controla el desgaste ya resuelto.
  */
 export function NexusFractures({ damage }: { damage: number }) {
-  const uniforms = useMemo(() => ({ uDamage: { value: Math.max(0, Math.min(1, damage)) } }), [damage])
+  const materials = useRef<(ShaderMaterial | null)[]>([])
+  const uniforms = useMemo(() => ({
+    uDamage: { value: Math.max(0, Math.min(1, damage)) },
+    uTime: { value: 0 },
+  }), [damage])
+  useFrame(({ clock }) => {
+    for (const mat of materials.current) {
+      if (mat?.uniforms.uTime) mat.uniforms.uTime.value = clock.elapsedTime
+    }
+  })
   if (damage <= 0) return null
   return <>{[
     { y: 0.04, top: 0.983, bottom: 1.203, height: 0.221 },
     { y: 0.26, top: 0.623, bottom: 0.823, height: 0.301 },
     { y: 0.46, top: 0.743, bottom: 0.603, height: 0.121 },
-  ].map((layer) => <mesh key={layer.y} position={[0, layer.y, 0]}>
+  ].map((layer, index) => <mesh key={layer.y} position={[0, layer.y, 0]}>
     <cylinderGeometry args={[layer.top, layer.bottom, layer.height, 8, 1, true]} />
-    <shaderMaterial uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent depthWrite={false} />
+    <shaderMaterial ref={(el) => { materials.current[index] = el }} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent depthWrite={false} />
   </mesh>)}</>
 }

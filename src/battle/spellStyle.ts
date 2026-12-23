@@ -18,7 +18,8 @@ export type SpellKind =
   | 'push'      // empujar: onda de choque
   | 'trail'     // el viaje de luz de siempre
 
-const FIRE: ReadonlySet<FactionId> = new Set(['fury', 'goblins', 'sol', 'samsara'])
+const FIRE: ReadonlySet<FactionId> = new Set(['fury', 'goblins', 'sol', 'samsara', 'orcos'])
+const FROST: ReadonlySet<FactionId> = new Set(['fimbul', 'kalevala', 'arcane'])
 
 const effectsOf = (sourceId: string, kind: 'spell' | 'structure' | 'power'): { readonly effects: readonly CardDefinition['effects'][number][]; readonly faction?: FactionId } => {
   if (kind === 'power') {
@@ -33,13 +34,15 @@ export const spellKindFor = (sourceId: string, kind: 'spell' | 'structure' | 'po
   const { effects, faction } = effectsOf(sourceId, kind)
   const kinds = new Set(effects.map((effect) => effect.kind as string))
   const has = (...names: string[]) => names.some((name) => kinds.has(name))
-  if (has('destroy-strongest-enemy', 'destroy-all-enemy-structures', 'sink', 'sink-low-health', 'choose-sinks')) return 'judgement'
-  if (has('damage-all-enemies', 'conditional-damage-all-enemies', 'damage-all-enemies-by-sun-count', 'splash-weakest-enemy', 'choose-line')) return 'storm'
-  if (has('freeze', 'slow-all-enemies', 'stun')) return 'frost'
-  if (has('damage', 'damage-enemy-nexus')) return faction && FIRE.has(faction) ? 'fireball' : 'bolt'
-  if (has('heal-nexus', 'heal-unit', 'return-fallen-allies', 'restore-structures')) return 'heal'
-  if (has('buff-all-allies-permanent', 'shield-all-allies', 'grant-keyword', 'buff-automata', 'grant-formation', 'grant-petardazo-all', 'refresh-move', 'refresh-attack', 'formation-march', 'boost-discharge')) return 'blessing'
-  if (has('push-target', 'push-all-enemies', 'tide')) return 'push'
+  if (has('destroy-strongest-enemy', 'destroy-all-enemy-structures', 'sink', 'sink-low-health', 'choose-sinks', 'grillete-soborno', 'grillete-rematar', 'grillete-fuga')) return 'judgement'
+  if (has('damage-all-enemies', 'conditional-damage-all-enemies', 'damage-all-enemies-by-sun-count', 'splash-weakest-enemy', 'choose-line', 'grillete-rumor-motin')) return 'storm'
+  if (has('freeze', 'slow-all-enemies', 'stun', 'silence-unit')) return 'frost'
+  if (has('damage', 'damage-target', 'damage-enemy-nexus', 'grillete-cuchillo', 'grillete-sin-honor', 'grillete-marca-presa', 'sacrifice-ally')) {
+    return faction && FIRE.has(faction) ? 'fireball' : faction && FROST.has(faction) ? 'frost' : 'bolt'
+  }
+  if (has('heal-nexus', 'heal-unit', 'return-fallen-allies', 'restore-structures', 'alba-rescate')) return 'heal'
+  if (has('buff-all-allies-permanent', 'buff-unit', 'buff-self', 'shield-all-allies', 'grant-keyword', 'buff-automata', 'grant-formation', 'grant-petardazo-all', 'refresh-move', 'refresh-attack', 'formation-march', 'boost-discharge', 'alba-gesta', 'alba-juramento', 'alba-rally', 'alba-estocada', 'alba-luz', 'alba-consejo', 'create-token', 'gain-mana')) return 'blessing'
+  if (has('push-target', 'push-all-enemies', 'tide', 'alba-relevo')) return 'push'
   if (has('draw', 'scry', 'discard')) return 'draw'
   return 'trail'
 }

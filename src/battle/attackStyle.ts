@@ -26,12 +26,12 @@ const lower = (value: string | undefined) => (value ?? '').toLocaleLowerCase('es
 
 const has = (subtype: string, words: readonly string[]) => words.some((word) => subtype.includes(word))
 
-const HEAVY = ['constructo', 'gigante', 'autómata', 'automata', 'treant', 'artefacto', 'gólem', 'golem', 'titán', 'titan']
-const BEAST = ['bestia', 'horror', 'ave', 'serpiente', 'lobo', 'jabalí', 'felino', 'insecto', 'enjambre']
-const GHOST = ['no muerto', 'undead', 'espíritu', 'espiritu', 'fantasma', 'zombi']
-const CASTER = ['hechicer', 'mago', 'místic', 'mistic', 'bruja', 'elemental', 'cantor', 'chamán', 'chaman', 'sacerdot', 'celestial']
-const GUNNER = ['arcabucer', 'mosquetero', 'artiller', 'zapador']
-const ARCHER = ['cazador', 'arquer', 'jinete', 'humanoid', 'soldado', 'guerrer', 'bandido', 'aldeano', 'héroe', 'heroe', 'infantería', 'oficial']
+const HEAVY = ['constructo', 'gigante', 'autómata', 'automata', 'treant', 'artefacto', 'gólem', 'golem', 'titán', 'titan', 'coloso', 'minotauro']
+const BEAST = ['bestia', 'horror', 'ave', 'serpiente', 'lobo', 'jabalí', 'felino', 'insecto', 'enjambre', 'hongo']
+const GHOST = ['no muerto', 'undead', 'espíritu', 'espiritu', 'fantasma', 'zombi', 'sombra', 'espectro']
+const CASTER = ['hechicer', 'mago', 'místic', 'mistic', 'bruja', 'elemental', 'cantor', 'chamán', 'chaman', 'sacerdot', 'celestial', 'oráculo', 'oraculo']
+const GUNNER = ['arcabucer', 'mosquetero', 'artiller', 'zapador', 'corsari', 'pirata', 'ingenier']
+const ARCHER = ['cazador', 'arquer', 'jinete', 'humanoid', 'soldado', 'guerrer', 'bandido', 'aldeano', 'héroe', 'heroe', 'infantería', 'oficial', 'palad', 'campe', 'caballer', 'proscrit', 'asesin', 'centauro']
 
 /** Facciones de pólvora: su ataque a distancia por defecto es un disparo. */
 const GUNPOWDER: ReadonlySet<FactionId> = new Set(['tercios', 'forja', 'goblins'])

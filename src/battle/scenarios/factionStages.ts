@@ -9,6 +9,8 @@ export const factionStageMusic = {
   'cripta-plaga': 'sanctuary',
   'desguace-goblin': 'foundry',
   'lago-kalevala': 'grove',
+  'ciudadela-alba': 'aether-citadel',
+  'carcel-grillete': 'sanctuary',
 } as const satisfies Partial<Record<ScenarioId, MusicTheme>>
 
 export type FactionStageId = keyof typeof factionStageMusic

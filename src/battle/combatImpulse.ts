@@ -58,11 +58,15 @@ export const combatPose = (kind: Impulse['kind'], progress: number, weight = 0.5
   // tiene que leer como «aquí muere», no un golpe más de la cadena.
   const hold = lethal ? 0.17 : 0.08 + 0.04 * heft
   let reach: number
-  if (t < 0.2) reach = -0.055 * smooth(t / 0.2)
-  else if (t < 0.46) reach = -0.055 + 0.555 * Math.pow((t - 0.2) / 0.26, 2)
+  let leanExtra = 0
+  if (t < 0.2) {
+    const prep = smooth(t / 0.2)
+    reach = -0.055 * prep
+    leanExtra = -0.11 * prep
+  } else if (t < 0.46) reach = -0.055 + 0.555 * Math.pow((t - 0.2) / 0.26, 2)
   else if (t < 0.46 + hold) reach = 0.5 + Math.sin((t - 0.46) / hold * Math.PI * 3) * 0.012 * (1 - (t - 0.46) / hold)
   else reach = 0.5 * (1 - smooth((t - 0.46 - hold) / (0.54 - hold)))
-  return { reach, lift: Math.max(0, reach) * 0.16, lean: reach * 0.18 }
+  return { reach, lift: Math.max(0, reach) * 0.16, lean: reach * 0.18 + leanExtra }
 }
 
 /** Dirección unitaria de un punto a otro; hacia el fondo si coinciden. */

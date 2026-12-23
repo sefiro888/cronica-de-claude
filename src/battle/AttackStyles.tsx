@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Line, LineBasicMaterial, QuadraticBezierCurve3, Vector3 } from 'three'
 import type { Group, Mesh, MeshBasicMaterial, PointLight, Sprite } from 'three'
-import { glowTexture } from './textures'
+import { glowTexture, slashArcTexture } from './textures'
 
 /**
  * Efectos propios de cada tipo de ataque (ver attackStyle.ts). Todos se
@@ -74,6 +74,7 @@ export function SlashStrike({ from, to, tone, durationMs, weight }: StyleProps) 
   const clock = useAttackClock(durationMs)
   const a = useRef<Mesh>(null)
   const b = useRef<Mesh>(null)
+  const c = useRef<Mesh>(null)
   const yaw = angleOf(from, to)
   const progress = useRef(0)
   useFrame(() => {
@@ -89,16 +90,21 @@ export function SlashStrike({ from, to, tone, durationMs, weight }: StyleProps) 
     }
     sweep(a.current, 0.36, 1)
     sweep(b.current, 0.5, -1)
+    if (weight >= 0.6) sweep(c.current, 0.62, 1.35)
   })
   return (
     <group position={[to[0], 0.78, to[1]]} rotation={[0, -yaw + Math.PI / 2, 0]}>
       <mesh ref={a} visible={false}>
-        <torusGeometry args={[0.42, 0.028, 3, 40, Math.PI * 0.9]} />
-        <meshBasicMaterial color="#fff6e0" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+        <planeGeometry args={[1.05, 0.56]} />
+        <meshBasicMaterial map={slashArcTexture()} color="#fff6e0" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
       </mesh>
       <mesh ref={b} visible={false}>
-        <torusGeometry args={[0.42, 0.028, 3, 40, Math.PI * 0.9]} />
-        <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+        <planeGeometry args={[1.05, 0.56]} />
+        <meshBasicMaterial map={slashArcTexture()} color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+      </mesh>
+      <mesh ref={c} visible={false}>
+        <planeGeometry args={[1.25, 0.66]} />
+        <meshBasicMaterial map={slashArcTexture()} color="#ffd97a" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
       </mesh>
       <ImpactSparks at={[0, 0]} tone={tone} count={8 + Math.round(weight * 8)} start={0.42} getProgress={() => progress.current} />
     </group>

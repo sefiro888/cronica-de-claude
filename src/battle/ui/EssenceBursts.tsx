@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { FACTION_BY_ID } from '../../game/factions'
 import type { ResourceState } from '../../game/types'
+import { withBase } from '../../utils/assets'
 import { BURST_STYLE, type BurstStyle } from '../essenceBurst'
 import styles from './EssenceBursts.module.css'
 
@@ -14,7 +15,7 @@ import styles from './EssenceBursts.module.css'
  * absoluta). Se detecta durante el render comparando con el estado anterior,
  * sin efectos, como el «−N» de EssenceSpend.
  */
-export const PIP_SHARDS = 14
+export const PIP_SHARDS = 26
 
 export interface PipShard {
   /** Punto medio y final del vuelo, en píxeles desde el centro de la gema. */
@@ -74,18 +75,50 @@ export function EssenceBursts({ resources, reducedMotion = false }: { resources:
   }
   return bursts.map((burst) => {
     const style = BURST_STYLE[burst.faction]
+    const artUrl = `url('${withBase(`/assets/essences/${burst.faction}.webp`)}')`
     return (
       <i key={burst.key} className={styles.burst} data-style={style} data-testid="estallido-esencia" aria-hidden="true"
         // Con posición absoluta, una línea final «auto» llegaría hasta el borde de
         // la rejilla: hay que cerrar la casilla con «span 1».
-        style={{ gridColumn: `${burst.index + 1} / span 1`, gridRow: '1 / span 1', '--burst-color': FACTION_BY_ID[burst.faction].accentColor } as CSSProperties}
+        style={{
+          gridColumn: `${burst.index + 1} / span 1`,
+          gridRow: '1 / span 1',
+          '--burst-color': FACTION_BY_ID[burst.faction].accentColor,
+          '--burst-art': artUrl,
+        } as CSSProperties}
         onAnimationEnd={(event) => { if (event.target === event.currentTarget) setBursts((current) => current.filter((entry) => entry.key !== burst.key)) }}>
         <b className={styles.flash} />
         <b className={styles.ring} />
+        <b className={styles.ring2} />
+        <svg className={styles.runeCircle} viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="1.4" strokeDasharray="6 4 2 4" />
+          <polygon points="50,8 86,72 14,72" fill="none" stroke="currentColor" strokeWidth="1.1" opacity="0.85" />
+          <polygon points="50,92 86,28 14,28" fill="none" stroke="currentColor" strokeWidth="1.1" opacity="0.85" />
+        </svg>
+        <span className={styles.crackLine} />
+        <span className={styles.crackLine2} />
+        <span className={styles.crackLine3} />
+        <span className={styles.q1} />
+        <span className={styles.q2} />
+        <span className={styles.q3} />
+        <span className={styles.q4} />
+        <span className={styles.q5} />
+        <span className={styles.q6} />
+        <span className={styles.q7} />
+        <span className={styles.q8} />
+        <span className={styles.q9} />
+        <span className={styles.q10} />
+        <span className={styles.q11} />
+        <span className={styles.q12} />
         {Array.from({ length: PIP_SHARDS }, (_, index) => {
           const shard = pipShard(style, index)
-          return <em key={index} style={{ '--mx': `${shard.mx}px`, '--my': `${shard.my}px`, '--x': `${shard.x}px`, '--y': `${shard.y}px`,
-            '--size': `${shard.size}px`, animationDelay: `${shard.delay}s`, animationDuration: `${shard.duration}s` } as CSSProperties} />
+          const bx = `${(index * 31) % 100}%`
+          const by = `${(index * 47) % 100}%`
+          return <em key={index} style={{
+            '--mx': `${shard.mx}px`, '--my': `${shard.my}px`, '--x': `${shard.x}px`, '--y': `${shard.y}px`,
+            '--size': `${shard.size}px`, '--bx': bx, '--by': by,
+            animationDelay: `${shard.delay}s`, animationDuration: `${shard.duration}s`,
+          } as CSSProperties} />
         })}
       </i>
     )

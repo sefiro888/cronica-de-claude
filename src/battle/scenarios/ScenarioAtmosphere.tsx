@@ -35,6 +35,8 @@ const ATMOSPHERE: Readonly<Record<Exclude<ScenarioId, 'auto'>, Atmosphere>> = {
   'cripta-plaga': { background: '#253633', fog: ['#4a5a48', 18, 55] },
   'desguace-goblin': { background: '#383940', fog: ['#555351', 18, 55] },
   'lago-kalevala': { background: '#344c67', fog: ['#58778e', 18, 55] },
+  'ciudadela-alba': { background: '#9e8f77', fog: ['#cdb796', 20, 58] },
+  'carcel-grillete': { background: '#1c2430', fog: ['#334154', 18, 52] },
 }
 
 /** Debe ser hijo directo de Scene, fuera del grupo que gira para el invitado.

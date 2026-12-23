@@ -98,7 +98,17 @@
 }
 .attackStat { color: #ffca94; }
 .healthStat { color: #b8f2c8; }
-.damagedStat { color: #ff8a80; border-color: rgba(255, 110, 100, 0.6) !important; }
+.damagedStat { color: #ffd180; border-color: rgba(255, 193, 94, 0.6) !important; }
+.healthStat[data-critical='true'],
+.damagedStat[data-critical='true'] {
+  color: #ff8a80;
+  border-color: rgba(255, 92, 82, 0.85) !important;
+  animation: criticalPulse 1.15s ease-in-out infinite;
+}
+@keyframes criticalPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 82, 72, 0); }
+  50% { box-shadow: 0 0 8px rgba(255, 82, 72, 0.55); }
+}
 .frozenStat { color: #a8ecff; border-color: rgba(140, 220, 255, 0.55) !important; }
 /* Aturdida: ámbar, para no confundirla con el azul de Congelada — son estados
    distintos (aturdida sí puede moverse) y se leen de un vistazo. */

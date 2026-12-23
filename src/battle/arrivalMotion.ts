@@ -13,6 +13,7 @@ const STYLES: Readonly<Record<FactionId, ArrivalStyle>> = {
   minotauros: 'weight',
   orcos: 'weight',
   goblins: 'weight', tercios: 'weight', kalevala: 'veil', colosos: 'weight',
+  alba: 'weight', grillete: 'veil',
 }
 
 /**

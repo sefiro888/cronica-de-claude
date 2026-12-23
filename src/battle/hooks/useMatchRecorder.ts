@@ -105,8 +105,18 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     )
     // Mejora 121: cada carta jugada desde la mano suma una partida (y una victoria si se ganó).
     useCardStats.getState().record(cardsPlayedBy(useMatchStore.getState().matchLog, me), match.winner === me)
-    // Cada victoria da un sobre para el álbum (ver store/collection.ts).
-    if (match.winner === me) useCollection.getState().grantPack()
+    // Victoria: 2 sobres (1 general + 1 de tu facción). Derrota: 1 sobre de tu facción.
+    const col = useCollection.getState()
+    const ownFaction = COMMANDER_BY_ID[match.players[me].commanderId]?.faction
+    if (match.winner === me) {
+      col.grantPack()
+      if (ownFaction) col.grantFactionPack(ownFaction)
+      else col.grantPack()
+    } else if (ownFaction) {
+      col.grantFactionPack(ownFaction)
+    } else {
+      col.grantPack()
+    }
     if (!isPvp) {
       // Diferido: evita anidar el setState dentro de un bloque condicional
       // del cuerpo síncrono del efecto (mismo patrón que otros canales
