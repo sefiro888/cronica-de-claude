@@ -9,9 +9,12 @@ import { cardWalk } from '../components/inspector/cardWalk'
 import { CardComparison } from '../components/CardComparison'
 import { ForgeDialog } from '../components/ForgeDialog'
 import { LockedCard } from '../components/LockedCard'
+import { ModeHero } from '../components/ModeHero'
 import { factionDiscoveryProgress, isCardDiscovered, useCollection } from '../store/collection'
 import { usePreferences } from '../store/preferences'
 import { FACTION_LABELS, KEYWORD_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../utils/cardLabels'
+import { withBase } from '../utils/assets'
+import { essenceArt } from '../utils/essences'
 import styles from './GalleryPage.module.css'
 
 type FilterValue<T extends string> = 'all' | T
@@ -142,11 +145,15 @@ export function GalleryPage() {
   }, [filtered])
 
   return (
+    <>
+    <ModeHero compact painting="territorios-umbrales-v1" focus={[0.5, 0.5]} emblem="coleccion" light="#9fb8ff" eyebrow={`Archivo del Nexo · ${setCount} conjuntos`} title="Galería de cartas">
+      <p>Cada criatura, hechizo y ruina de los 28 pueblos. Pulsa una carta para verla en su mundo.</p>
+    </ModeHero>
     <div className={styles.page}>
       {/* El rótulo se deriva de las cartas: decía «NEX-01 · Despertar» a mano y
           dejó de ser cierto en cuanto llegó la segunda oleada. */}
       <header className={styles.header}>
-        <div><small>Archivo del Nexo · {setCount} conjuntos</small><h1>Galería de cartas</h1></div>
+        <div className={styles.count}><strong>{filtered.length}</strong> de {CARDS.length} diseños</div>
         <div className={styles.headerActions}>
           <button
             type="button"
@@ -165,7 +172,6 @@ export function GalleryPage() {
             ⚖ {compareMode ? 'Salir de comparar' : 'Comparar'}
           </button>
           <button type="button" className={styles.headerButton} onClick={() => setGlossaryOpen(true)}>Glosario</button>
-          <div className={styles.count}><strong>{filtered.length}</strong> de {CARDS.length} diseños</div>
         </div>
       </header>
       <div className={styles.filters}>
@@ -179,7 +185,12 @@ export function GalleryPage() {
           <option value="all">Todas las cartas</option><option value="known">Descubiertas</option><option value="unknown">Por descubrir</option><option value="unplayed">Aún no jugadas</option>
         </select>
       </div>
-      <div className={styles.factionTabs}>{FACTION_TABS.map((value) => <button key={value} className={styles.factionTab} data-active={faction === value} onClick={() => setFaction(value)}>{value === 'all' ? 'Todas las facciones' : FACTION_LABELS[value]}</button>)}</div>
+      <div className={styles.factionTabs}>{FACTION_TABS.map((value) => 
+        <button key={value} type="button" className={styles.factionTab} data-active={faction === value} aria-pressed={faction === value} style={value === 'all' ? undefined : { '--accent': FACTION_BY_ID[value].accentColor } as CSSProperties} onClick={() => setFaction(value)}>
+          {value !== 'all' && <img src={withBase(essenceArt(value))} alt="" loading="lazy" decoding="async" draggable={false} />}
+          {value === 'all' ? 'Todas las facciones' : FACTION_LABELS[value]}
+        </button>
+      )}</div>
       <div className={styles.collectionBar} aria-label="Recuento por rareza">
         {RARITIES.map((value) => (
           <span key={value} className={styles.collectionStat} data-rarity={value}>
@@ -228,5 +239,6 @@ export function GalleryPage() {
       <CardInspector card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} navigation={cardWalk(knownCards, shownCard, setInspected)} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
+    </>
   )
 }
