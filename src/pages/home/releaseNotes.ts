@@ -13,6 +13,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     date: '23 de diciembre de 2026',
     title: 'El despertar del Nexo',
     items: [
+      'Vuelve el duelo contra un amigo: crea una sala en Multijugador, pásale el enlace y jugad cada uno desde su ordenador.',
       'Entrar en batalla es cruzar una puerta: el campo de tu facción se parte en dos y detrás te espera el duelo.',
       'Las cartas que devuelves en la mano inicial vuelan al mazo, y el mazo se baraja delante de ti.',
       'El tablero respira: sombras de nubes, bruma que se aparta al pasar, llamas vivas y cada criatura espera a su manera.',

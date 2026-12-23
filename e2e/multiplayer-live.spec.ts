@@ -44,7 +44,8 @@ test.describe('Sala real con presentación del invitado', () => {
         const { useNetworkStore } = await import(path)
         useNetworkStore.getState().room.send('resync', {})
       })
-      await guest.waitForFunction(() => JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? 'null')?.state?.match?.seed === 4451)
+      // Se reconoce por sus piezas: al invitado la semilla le llega disfrazada (mejora 136).
+      await guest.waitForFunction(() => JSON.stringify(JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? 'null')?.state?.match?.board ?? []).includes('"attacker"'))
       const accepted = await host.evaluate(async () => {
         const path = '/src/store/match.ts'
         const { useMatchStore } = await import(path) as { useMatchStore: typeof Store }
@@ -76,7 +77,7 @@ test.describe('Sala real con presentación del invitado', () => {
         return [...state.pendingAnimations, ...(state.currentEvent ? [state.currentEvent] : [])].some((event) => event.id.includes('-repetida-'))
       })
       await guest.reload()
-      await guest.waitForFunction(() => JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? 'null')?.state?.match?.seed === 4451)
+      await guest.waitForFunction(() => JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? 'null')?.state?.match?.turn === 4)
       await waitForGuest(async () => {
         const path = '/src/store/network.ts'
         const { useNetworkStore } = await import(path)
@@ -88,7 +89,7 @@ test.describe('Sala real con presentación del invitado', () => {
         const { useMatchStore } = await import(path) as { useMatchStore: typeof Store }
         useMatchStore.getState().startFromMatch(match)
       }, spellMatch)
-      await guest.waitForFunction(() => JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? 'null')?.state?.match?.seed === 4452)
+      await guest.waitForFunction(() => JSON.stringify(JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? 'null')?.state?.match?.board ?? []).includes('"target"'))
       await guest.evaluate(async () => {
         const path = '/src/store/network.ts'
         const { useNetworkStore } = await import(path)

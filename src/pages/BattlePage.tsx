@@ -74,6 +74,7 @@ import { describePendingActions, pendingTurnActions } from '../battle/ui/pending
 import { CardInspector, FactionSigil, formatManaCost } from '../components'
 import { GameIcon } from '../components/GameIcon'
 import { inspectionStatuses } from '../battle/inspectionStatuses'
+import { onlineDeck } from '../multiplayer/onlineDeck'
 import { useNetworkSync } from '../multiplayer/useNetworkSync'
 import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
 import { playSynthCue } from '../services/audio'
@@ -177,8 +178,8 @@ export function BattlePage() {
   const { sendIntent, link, peerLeft, requestRematch, rematchSelf, rematchPeer } = useNetworkSync(
     room,
     role,
-    preferences.selectedDeckId,
-    preferences.commanderByDeck[preferences.selectedDeckId],
+    onlineDeck(preferences.selectedDeckId).id,
+    preferences.commanderByDeck[onlineDeck(preferences.selectedDeckId).id],
   )
   // «?seed=N» reproduce una partida concreta; sin él cada escaramuza es distinta.
   /** «?tower=1»: esta partida es un piso de la Torre del Nexo. */
@@ -235,6 +236,7 @@ export function BattlePage() {
   const [introSeed, setIntroSeed] = useState<number>()
   // F31: el cara a cara espera a que se abra la puerta que viene del menú.
   const behindGate = useThreshold((state) => state.holding)
+  const sceneReady = useThreshold((state) => state.ready)
   useEffect(() => {
     // Avisa el escenario al terminar de prepararse; si no puede (sin WebGL), se abre igual.
     const timer = window.setTimeout(() => useThreshold.setState({ ready: true }), 4500)
@@ -471,7 +473,9 @@ export function BattlePage() {
     // En ritmo cinemático la IA respira entre jugadas: si encadena una carta
     // detrás de otra, la segunda tapa el resultado de la primera.
     delayMs: preferences.aiDelayMs * AI_GAP_SCALE[preferences.presentationPace],
-    blocked: queueBusy || scryOpen || Boolean(director.spotlight) || paused,
+    // Al retomar una partida en su turno, el rival movía mientras la escena aún
+    // se compilaba: la jugada y la carta robada pasaban sin que nadie las viera.
+    blocked: queueBusy || scryOpen || Boolean(director.spotlight) || paused || !sceneReady || behindGate,
   })
 
   useEffect(() => {

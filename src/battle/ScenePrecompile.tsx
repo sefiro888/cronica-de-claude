@@ -28,7 +28,8 @@ export function ScenePrecompile() {
         // Sin soporte, el render normal compilará cada material al usarlo.
       }
       // F31: el tirón de compilar queda detrás de la puerta; ahora ya puede abrirse.
-      useThreshold.setState({ ready: true })
+      // Dos fotogramas después: la gráfica termina de compilar al dibujar el primero.
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (!cancelled) useThreshold.setState({ ready: true }) }))
     }
     if (typeof window.requestIdleCallback === 'function') {
       const handle = window.requestIdleCallback(prepare, { timeout: 1500 })

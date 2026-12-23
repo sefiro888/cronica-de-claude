@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
+import { inviteLink, invitedTo } from '../multiplayer/invite'
+import { onlineDeck } from '../multiplayer/onlineDeck'
 import { createRoom, joinRoom, type Room, type RoomStatus } from '../multiplayer/room'
 import { saveTicket } from '../multiplayer/ticket'
 import { useMatchStore } from '../store/match'
@@ -16,15 +18,18 @@ type Mode = 'idle' | 'hosting' | 'joining'
 
 export function MultiplayerPage() {
   const navigate = useNavigate()
+  const invitation = invitedTo(useLocation().search)
   const preferences = usePreferences()
-  const scenario = resolveScenario(preferences.scenario, STARTER_DECKS.find((deck) => deck.id === preferences.selectedDeckId)?.faction)
+  const ownDeck = onlineDeck(preferences.selectedDeckId)
+  const ownCommander = commanderForDeck(ownDeck, preferences.commanderByDeck[ownDeck.id])
+  const scenario = resolveScenario(preferences.scenario, ownDeck.faction)
   const sharedScenario = useNetworkStore((state) => state.scenario)
   const [mode, setMode] = useState<Mode>('idle')
   const [room, setRoom] = useState<Room>()
   const [status, setStatus] = useState<RoomStatus>('waiting')
-  const [joinCode, setJoinCode] = useState('')
+  const [joinCode, setJoinCode] = useState(invitation ?? '')
   const [error, setError] = useState<string>()
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<'code' | 'link'>()
   const roomRef = useRef<Room>(undefined)
 
   useEffect(() => () => roomRef.current?.leave(), [])
@@ -102,12 +107,12 @@ export function MultiplayerPage() {
     navigate('/battle')
   }
 
-  const copyCode = async () => {
+  const copy = async (what: 'code' | 'link') => {
     if (!room) return
     try {
-      await navigator.clipboard.writeText(room.code)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
+      await navigator.clipboard.writeText(what === 'link' ? inviteLink(room.code) : room.code)
+      setCopied(what)
+      setTimeout(() => setCopied(undefined), 1500)
     } catch {
       setError('No se pudo copiar. Copia el código a mano.')
     }
@@ -118,17 +123,89 @@ export function MultiplayerPage() {
       <header className={styles.header}>
         <small>Multijugador · en pruebas</small>
         <h1>Juega contra un amigo</h1>
-        <p>Crea una sala y comparte el código, o entra con el código que te han pasado.</p>
+        <p>Crea una sala y pásale el enlace a tu amigo, o entra con el código que te han dado.</p>
       </header>
 
-      <section className={styles.deckPicker} aria-label="Elige tu mazo para esta escaramuza">
+      {invitation && mode === 'idle' && (
+        <section className={styles.invitation} aria-label="Invitación a una sala">
+          <div><strong>Te han invitado a la sala {invitation}</strong><span>Elige tu mazo aquí abajo y entra cuando quieras: tu rival te está esperando.</span></div>
+          <button className={styles.joinButton} onClick={handleJoin}>Entrar en la sala</button>
+        </section>
+      )}
+
+      {error && <p className={styles.error}>{error}</p>}
+
+      {mode !== 'idle' && room && (
+        <div className={styles.lobby}>
+          <div className={styles.codeDisplay}>
+            <small>Código de la sala</small>
+            <div className={styles.codeRow}>
+              <strong>{room.code}</strong>
+              {mode === 'hosting' && (
+                <button className={styles.copyButton} onClick={() => void copy('code')}>{copied === 'code' ? '¡Copiado!' : 'Copiar'}</button>
+              )}
+            </div>
+            {mode === 'hosting' && (
+              <button className={styles.inviteButton} onClick={() => void copy('link')}>{copied === 'link' ? '¡Enlace copiado! Pásaselo a tu amigo' : 'Copiar enlace de invitación'}</button>
+            )}
+          </div>
+          <div className={styles.status} data-connected={status === 'connected'} data-failed={status === 'error'}>
+            {status === 'connected'
+              ? '● Rival conectado'
+              : status === 'error'
+                ? '⚠ Sin conexión con el servidor de partidas'
+                : '○ Esperando al rival…'}
+          </div>
+          {/* Un fallo del servidor se parecía exactamente a «el otro aún no ha
+              entrado»: los dos jugadores esperaban indefinidamente sin saber
+              que el problema no era el rival. */}
+          {status === 'error' && (
+            <div className={styles.connectionError} role="alert">
+              <strong>No se ha podido conectar con el servidor de partidas.</strong>
+              <span>{room.getError()}</span>
+              {/* El servidor gratuito se pausa solo tras una semana sin uso: ver ESTADO. */}
+              <span>Comprueba tu conexión, sal de la sala y vuelve a intentarlo. Si sigue igual, el servidor puede estar en pausa; mientras tanto puedes jugar contra la IA con normalidad.</span>
+            </div>
+          )}
+          <p className={styles.note}>Juegas con <strong>{ownCommander.name}</strong> ({FACTION_BY_ID[ownDeck.faction].name}).</p>
+          {mode === 'joining' && <p className={styles.note}>Campo elegido por el anfitrión · {SCENARIO_ATLAS.find((scene) => scene.id === sharedScenario)?.name ?? 'Esperando selección…'}</p>}
+          {status === 'connected' && <button className={styles.enterButton} onClick={enterBattle}>Entrar a la batalla</button>}
+          <button className={styles.leaveButton} onClick={handleLeave}>Salir de la sala</button>
+        </div>
+      )}
+
+      {mode === 'idle' && (
+        <div className={styles.choices}>
+          <button className={styles.choice} onClick={handleCreate}>
+            <strong>Crear sala</strong>
+            <span>Te da un enlace para tu amigo. Juegas con {ownCommander.name} en {SCENARIO_ATLAS.find((scene) => scene.id === scenario)?.name}: puedes cambiarlos más abajo.</span>
+          </button>
+          <div className={styles.choice}>
+            <strong>Unirse a sala</strong>
+            <span>Escribe el código que te ha dado tu rival.</span>
+            <div className={styles.joinRow}>
+              <input
+                className={styles.codeInput}
+                value={joinCode}
+                onChange={(event) => setJoinCode(event.target.value.toUpperCase())}
+                placeholder="CÓDIGO"
+                maxLength={8}
+                aria-label="Código de sala"
+              />
+              <button className={styles.joinButton} onClick={handleJoin}>Unirse</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {mode === 'idle' && <section className={styles.deckPicker} aria-label="Elige tu mazo para esta escaramuza">
         <span className={styles.deckPickerLabel}>Tu mazo para esta partida</span>
         <div className={styles.deckOptions}>
           {STARTER_DECKS.map((deck) => {
             // El líder ELEGIDO, no el de la baraja: cada facción tiene dos y
             // es con el elegido con quien se juega también aquí.
             const commander = commanderForDeck(deck, preferences.commanderByDeck[deck.id])
-            const selected = deck.id === preferences.selectedDeckId
+            const selected = deck.id === ownDeck.id
             return (
               <button
                 key={deck.id}
@@ -137,7 +214,6 @@ export function MultiplayerPage() {
                 aria-pressed={selected}
                 onClick={() => preferences.setSelectedDeck(deck.id)}
                 title={deck.name}
-                disabled={mode !== 'idle'}
               >
                 {commander && <img src={withBase(commander.art.webp ?? commander.art.fallback)} alt="" loading="lazy" />}
                 <span className={styles.factionTitle}><FactionSigil faction={deck.faction} size="small" decorative />{FACTION_BY_ID[deck.faction].name}</span>
@@ -147,13 +223,12 @@ export function MultiplayerPage() {
             )
           })}
         </div>
-      </section>
+      </section>}
 
       {/* Elegir líder también aquí: en multijugador se juega con el comandante
           elegido, y sin este control habría que salir a «Jugar» para cambiarlo. */}
       {mode === 'idle' && (() => {
-        const deck = STARTER_DECKS.find((candidate) => candidate.id === preferences.selectedDeckId)
-        if (!deck) return null
+        const deck = ownDeck
         const leaders = COMMANDERS.filter((option) => option.faction === deck.faction)
         const chosen = commanderForDeck(deck, preferences.commanderByDeck[deck.id])
         return (
@@ -188,77 +263,7 @@ export function MultiplayerPage() {
           <img src={withBase(scene.panorama)} alt="" loading="lazy" /><strong>{scene.name}</strong><span>{scene.setting}</span>
         </button>)}</div>
       </section>}
-      {mode === 'joining' && <p className={styles.note}>Campo elegido por el anfitrión · {SCENARIO_ATLAS.find((scene) => scene.id === sharedScenario)?.name ?? 'Esperando selección…'}</p>}
 
-      {mode === 'idle' && (
-        <div className={styles.choices}>
-          <button className={styles.choice} onClick={handleCreate}>
-            <strong>Crear sala</strong>
-            <span>Genera un código nuevo y espera a que tu rival se una.</span>
-          </button>
-          <div className={styles.choice}>
-            <strong>Unirse a sala</strong>
-            <span>Introduce el código que te ha compartido tu rival.</span>
-            <div className={styles.joinRow}>
-              <input
-                className={styles.codeInput}
-                value={joinCode}
-                onChange={(event) => setJoinCode(event.target.value.toUpperCase())}
-                placeholder="CÓDIGO"
-                maxLength={8}
-                aria-label="Código de sala"
-              />
-              <button className={styles.joinButton} onClick={handleJoin}>Unirse</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {mode !== 'idle' && room && (
-        <div className={styles.lobby}>
-          <div className={styles.codeDisplay}>
-            <small>Código de la sala</small>
-            <div className={styles.codeRow}>
-              <strong>{room.code}</strong>
-              {mode === 'hosting' && (
-                <button className={styles.copyButton} onClick={copyCode}>{copied ? '¡Copiado!' : 'Copiar'}</button>
-              )}
-            </div>
-          </div>
-          <div className={styles.status} data-connected={status === 'connected'} data-failed={status === 'error'}>
-            {status === 'connected'
-              ? '● Rival conectado'
-              : status === 'error'
-                ? '⚠ Sin conexión con el servidor de partidas'
-                : '○ Esperando al rival…'}
-          </div>
-          {/* Un fallo del servidor se parecía exactamente a «el otro aún no ha
-              entrado»: los dos jugadores esperaban indefinidamente sin saber
-              que el problema no era el rival. */}
-          {status === 'error' && (
-            <div className={styles.connectionError} role="alert">
-              <strong>No se ha podido conectar con el servidor de partidas.</strong>
-              <span>{room.getError()}</span>
-              <span>
-                El multijugador usa un proyecto de Supabase en la nube. Si está pausado o
-                borrado —los proyectos gratuitos se pausan solos por inactividad— hay que crear
-                otro y apuntar el juego a él con <code>VITE_SUPABASE_URL</code> y{' '}
-                <code>VITE_SUPABASE_ANON_KEY</code>. Mientras tanto, las escaramuzas contra la IA
-                funcionan con normalidad.
-              </span>
-            </div>
-          )}
-          {status === 'connected' && (
-            <>
-              <p className={styles.note}>Jugarás con el mazo elegido arriba. Los dos bandos compartirán el escenario elegido por el anfitrión.</p>
-              <button className={styles.joinButton} onClick={enterBattle}>Entrar a la batalla</button>
-            </>
-          )}
-          <button className={styles.leaveButton} onClick={handleLeave}>Salir de la sala</button>
-        </div>
-      )}
-
-      {error && <p className={styles.error}>{error}</p>}
     </div>
   )
 }

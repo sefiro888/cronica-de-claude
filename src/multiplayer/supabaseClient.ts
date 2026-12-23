@@ -14,9 +14,10 @@ import { createClient } from '@supabase/supabase-js'
  * ese momento el multijugador no puede conectar y hay que apuntar a uno nuevo
  * sin tener que tocar el código.
  */
-// Proyecto independiente de cronicas-nube: no comparte salas con el juego original.
-const DEFAULT_URL = 'https://cawihzwnibqxrplkhpbm.supabase.co'
-const DEFAULT_ANON_KEY = 'sb_publishable_Kp0bGsixsk-w3UEX1rz3Tw__5e_rFCP'
+// Proyecto «cronica-de-claude» (creado el 23 dic. 2026, plan gratuito, París): el
+// anterior se borró por inactividad. No comparte salas con el juego original.
+const DEFAULT_URL = 'https://vzyhmdlxwszcrqsrchtr.supabase.co'
+const DEFAULT_ANON_KEY = 'sb_publishable_aINEW4WxEXZWHqqao5Wiog_N8Vs2-8y'
 
 export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? DEFAULT_URL
 export const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY ?? DEFAULT_ANON_KEY

@@ -2,6 +2,29 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Multijugador de vuelta con Supabase nuevo (23 de diciembre de 2026, Claude) — VIGENTE
+
+> El propietario lo pidió el 23 dic.: «vamos a conectarlo a supabase para que podamos jugar
+> con mi amigo». Deja de estar aparcado.
+
+- **Proyecto**: `cronica-de-claude` (`vzyhmdlxwszcrqsrchtr`), París, plan gratuito (0 al mes),
+  en la organización `cronicas-del-nexo` del propietario, creado con el conector de Supabase.
+  El proyecto pausado «proyecto nexo» es del juego original: no tocarlo.
+- Solo se usa Realtime (canales con presencia y difusión). **No hay tablas ni datos guardados.**
+  La clave de `supabaseClient.ts` es la pública, pensada para ir en la web.
+- **Aviso**: el plan gratuito pausa el proyecto tras una semana sin uso, y si se deja pausado
+  mucho tiempo se borra (así murió el anterior). Se reactiva desde el panel de Supabase.
+- **Invitación por enlace** (`invite.ts`): `/multiplayer?sala=CÓDIGO`. La sala, crear y unirse
+  están ahora arriba de la página; antes «Entrar a la batalla» quedaba debajo de los mazos.
+- **Corregido**: con un mazo propio elegido la partida en red no empezaba nunca
+  (`onlineDeck.ts` usa entonces la primera baraja del juego).
+- **Corregido**: al retomar una partida en el turno del rival, este movía antes de que la
+  escena estuviera lista y la carta robada no se veía volar.
+- **Pruebas** (`RUN_LIVE_PVP=1`): partida completa entre dos navegadores por el servidor real,
+  con reconexión y revancha. Las dos pruebas estaban anticuadas: comparaban cartas y semilla
+  que viajan ocultas desde la mejora 136.
+- **Limitaciones**: en red solo barajas del juego (ni mazos propios ni híbridos).
+
 ## Imagen y sonido: el tablero respira (23 de diciembre de 2026, Claude) — VIGENTE
 
 Fase 8 del plan completa. La fase 7 (`7d6a350`) está **publicada**; esta va detrás.
@@ -2187,7 +2210,7 @@ para que dé tiempo a leerlo todo.
   `ally`, `excludePieceId` y contadores por turno). Aún no se usan; Corsarios
   sigue pendiente en la mejora 41.
 
-## Supabase: proyecto del multijugador caído (9 de diciembre de 2026, Claude) — VIGENTE, aparcado
+## Supabase: proyecto del multijugador caído (9 de diciembre de 2026, Claude) — HISTÓRICA, resuelta el 23 dic.
 
 > Decisión del propietario (9 de diciembre de 2026): «supabase olvídalo hasta que yo te diga». No proponerlo ni retomarlo hasta que lo pida.
 

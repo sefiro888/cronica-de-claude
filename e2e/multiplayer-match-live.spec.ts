@@ -4,6 +4,7 @@ import type { MatchState, GameAction } from '../src/game'
 import type { useMatchStore as Store } from '../src/store/match'
 import type { chooseNextAiAction as Choose } from '../src/game/ai'
 import type { useNetworkStore as Network } from '../src/store/network'
+import type { guestMatchView as View } from '../src/multiplayer/useNetworkSync'
 
 test('una partida online completa conserva estado, efectos, reconexión y revancha', async ({ browser }, testInfo) => {
   test.skip(process.env.RUN_LIVE_PVP !== '1', 'Requiere Supabase real')
@@ -20,6 +21,17 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
       const { useMatchStore } = await import(path) as { useMatchStore: typeof Store }
       return useMatchStore.getState().match
     })
+    // Lo que el invitado debe tener: la partida del anfitrión con sus cartas tapadas
+    // (mejora 136). Los eventos se quitan porque cada lado los va consumiendo a su ritmo.
+    const settled = (match: MatchState | undefined) => match && { ...match, animations: [] }
+    const expected = async () => settled(await host.evaluate(async () => {
+      const storePath = '/src/store/match.ts'
+      const syncPath = '/src/multiplayer/useNetworkSync.ts'
+      const { useMatchStore } = await import(storePath) as { useMatchStore: typeof Store }
+      const { guestMatchView } = await import(syncPath) as { guestMatchView: typeof View }
+      return guestMatchView(useMatchStore.getState().match!)
+    }))
+    const received = async () => settled(await read(guest))
     await Promise.all([host, guest].map((page) => page.goto('/multiplayer')))
     await guest.getByTitle(STARTER_DECKS.find((deck) => deck.faction === 'goblins')!.name, { exact: true }).click()
     await host.getByRole('button', { name: /Fiordo de Fimbul/ }).click()
@@ -32,7 +44,7 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
     await Promise.all([host, guest].map((page) => expect(page.locator('canvas')).toBeVisible({ timeout: 45_000 })))
     await Promise.all([host, guest].map((page) => page.getByRole('button', { name: 'Conservar las diez' }).click()))
     await expect.poll(async () => (await read(guest))?.players.ai.mulliganTaken).toBe(true)
-    const originalSeed = (await read(host))!.seed
+    const originalSeed = (await read(guest))!.seed
     const seen = new Set<string>()
     let actions = 0
     let reconnected = false
@@ -63,7 +75,7 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
         throw error
       })
       const resolved = (await read(host))!
-      await expect.poll(() => read(guest), { timeout: 30_000 }).toEqual(resolved)
+      await expect.poll(received, { timeout: 30_000 }).toEqual(await expected())
       const eventTypes = await guest.evaluate(async () => {
         const path = '/src/store/match.ts'
         const { useMatchStore } = await import(path) as { useMatchStore: typeof Store }
@@ -83,7 +95,7 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
       if (!reconnected && resolved.turn >= 10) {
         await guest.reload()
         await expect(guest.locator('canvas')).toBeVisible({ timeout: 45_000 })
-        await expect.poll(() => read(guest), { timeout: 20_000 }).toEqual(resolved)
+        await expect.poll(received, { timeout: 20_000 }).toEqual(await expected())
         reconnected = true
       }
     }
