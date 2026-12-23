@@ -25,7 +25,8 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
 }
 
 test('el rival se elige sobre las mismas caras, al azar o en espejo', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, reducedMotion: true }, version: 7 })));
+  // Solo si no hay nada guardado: al recargar tiene que quedar lo elegido.
+  await page.addInitScript(() => localStorage.getItem('cronicas-nexo-preferences') ?? localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, reducedMotion: true }, version: 7 })));
   await page.goto('/play');
   const rival = page.getByRole('region', { name: 'Tu rival' });
   await expect(rival.getByRole('heading', { name: 'Rival al azar' })).toBeVisible();

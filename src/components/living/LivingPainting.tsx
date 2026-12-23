@@ -45,6 +45,7 @@ export function LivingPainting({ name, focus = [0.5, 0.5], className = '', eager
     let frame = 0
     let quality = 1
     let slow = 0
+    let stuck = 0
     let last = 0
     const start = performance.now()
     const goal = { x: 0, y: 0 }
@@ -58,7 +59,12 @@ export function LivingPainting({ name, focus = [0.5, 0.5], className = '', eager
     const tick = (now: number) => {
       frame = 0
       if (!visible || !renderer) return
-      slow = last && now - last > 26 && now - last < 200 ? slow + 1 : Math.max(0, slow - 0.5)
+      const gap = last ? now - last : 0
+      // Sin aceleración gráfica cada fotograma tarda décimas y arrastra a toda la
+      // página: mejor la pintura quieta. Más de dos segundos es una pestaña dormida.
+      stuck = gap > 110 && gap < 2000 ? stuck + 1 : 0
+      if (stuck > 5) { renderer.dispose(); renderer = null; setAlive(false); return }
+      slow = gap > 26 && gap < 2000 ? slow + 1 : Math.max(0, slow - 0.5)
       if (slow > 14 && quality > 0.45) { quality *= 0.78; slow = 0; resize() }
       last = now
       look.x += (goal.x - look.x) * 0.045
