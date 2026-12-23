@@ -100,6 +100,18 @@ const formatDuration = (seconds: number): string => {
   return resto === 0 ? `${minutos} min` : `${minutos}m ${resto}s`
 }
 
+/** Con el Nexo del vencido en pie solo se gana por el centro: hay que decirlo o el final no se entiende. */
+const outcomeLine = (match: MatchState, won: boolean): string => {
+  const loser = match.winner === 'player' ? 'ai' : 'player'
+  if (match.centerPoints && match.players[loser].nexusHealth > 0) {
+    return won ? 'El centro del campo es tuyo y con él, la partida.' : 'El rival domina el centro del campo y se lleva la partida.'
+  }
+  if (match.players[loser].fatigue && match.players[loser].deck.length === 0) {
+    return won ? 'Sin cartas que robar, el Nexo rival se apaga.' : 'Sin cartas que robar, tu Nexo se apaga. La fatiga no perdona.'
+  }
+  return won ? 'El Nexo rival se quiebra bajo tu voluntad.' : 'Tu Nexo se desvanece. La siguiente crónica aún puede cambiar.'
+}
+
 export function MatchResultDialog(props: MatchResultDialogProps) {
   const { streak } = useProfile()
   const rewards = useCollection((state) => state.recentRewards)
@@ -121,7 +133,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         <ResultHero match={props.match} me={props.me} won={won} reducedMotion={props.reducedMotion} />
         <small>La crónica ha concluido</small>
         <h2>{won ? 'Victoria' : 'Derrota'}</h2>
-        <p>{won ? 'El Nexo rival se quiebra bajo tu voluntad.' : 'Tu Nexo se desvanece. La siguiente crónica aún puede cambiar.'}</p>
+        <p>{outcomeLine(props.match, won)}</p>
         <div className={styles.resultStats}>
           <div><strong>{props.match.turn}</strong><span>Turnos</span></div>
           <div><strong>{formatDuration(props.elapsedSeconds)}</strong><span>Duración</span></div>

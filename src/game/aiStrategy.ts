@@ -7,6 +7,7 @@ import {
 } from './engine'
 import { formationAttackBonus } from './tercios'
 import { runoAttackBonus } from './kalevala'
+import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
 import { isBlocked } from './terrain'
 import type { AiMemory, BoardPiece, GameAction, MatchState, PlayerId, Position } from './types'
 
@@ -159,6 +160,24 @@ export const strategyMood = (personality: 'aggressive' | 'guarded' | 'opportunis
 }
 const CALM: StrategyMood = { siege: 1, besieged: 1, hunting: 1 }
 
+/** Lo que cuentan el centro y las alturas cuando esas reglas están en juego. */
+const optionalValue = (state: MatchState, me: PlayerId): number => {
+  let value = 0
+  const foe = opponent(me)
+  if (state.centerPoints) {
+    // Cada punto pesa más cuanto más cerca está de ganar la partida.
+    const pull = (points: number) => points * 3 + (points >= CENTER_GOAL - 1 ? 14 : 0)
+    value += pull(state.centerPoints[me]) - pull(state.centerPoints[foe])
+  }
+  for (const piece of state.board) {
+    if (CARD_BY_ID[piece.cardId]?.type !== 'unit') continue
+    const side = piece.owner === me ? 1 : -1
+    if (state.centerPoints && isCenter(piece.position)) value += side * 2.5
+    if (isHighGround(state, piece.position)) value += side * 1.2
+  }
+  return value
+}
+
 /** Cuánto vale la posición para `me`, que está jugando su turno. */
 export const strategicValue = (state: MatchState, me: PlayerId, memory?: AiMemory, mood: StrategyMood = CALM): number => {
   if (state.winner) return state.winner === me ? 100_000 : -100_000
@@ -188,6 +207,7 @@ export const strategicValue = (state: MatchState, me: PlayerId, memory?: AiMemor
   value -= Math.min(siege, own.nexusHealth) * STRATEGY.besieged * mood.besieged
   if (siege >= own.nexusHealth) value -= 60
   else if (siege && siege + reserve >= own.nexusHealth) value -= 12
+  if (state.rules?.length) value += optionalValue(state, me)
   return value
 }
 

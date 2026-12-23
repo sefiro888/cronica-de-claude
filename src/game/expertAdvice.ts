@@ -2,6 +2,7 @@ import { nexusRow } from './board'
 import { CARD_BY_ID } from './cards'
 import { COMMANDER_BY_ID } from './decks'
 import { applyAction, getValidAttacks, previewAttackPiece } from './engine'
+import { ASCENSIONS, hidePreparedReaction } from './optionalRules'
 import type { BoardPiece, GameAction, MatchState, PlayerId, Position } from './types'
 
 export interface ExpertAdvice {
@@ -51,7 +52,7 @@ const consequence = (before: MatchState, after: MatchState, me: PlayerId): strin
 export const expertAdvice = (match: MatchState, action: GameAction, me: PlayerId, cell: (position: Position) => string): ExpertAdvice => {
   const rival = opponentOf(me)
   const find = (id: string) => match.board.find(({ instanceId }) => instanceId === id)
-  const result = applyAction({ ...match, animations: [] }, action)
+  const result = applyAction({ ...hidePreparedReaction(match, me), animations: [] }, action)
   const after = result.ok ? result.state : match
   const gained = consequence(match, after, me)
   switch (action.type) {
@@ -107,6 +108,13 @@ export const expertAdvice = (match: MatchState, action: GameAction, me: PlayerId
       return { play: `Usa el poder de ${COMMANDER_BY_ID[match.players[me].commanderId]?.name ?? 'tu comandante'}`, reason: gained ?? 'solo se usa una vez y ahora es cuando más cambia la mesa' }
     case 'toggle-gate':
       return { play: 'Cambia el estado de una de tus Puertas', reason: 'te conviene más así para lo que viene' }
+    case 'ascend':
+      return { play: `Asciende a tu comandante: ${ASCENSIONS.find(({ id }) => id === action.ascension)?.name}`, reason: 'cuanto antes lo elijas, más turnos lo aprovechas' }
+    case 'build-terrain':
+      return { play: `Levanta una ${action.kind === 'cover' ? 'Cobertura' : 'barrera de ruinas'} en ${cell(action.position)}`, reason: 'te sobra Esencia y da resguardo a tu avanzadilla' }
+    case 'prepare-reaction':
+      return { play: `Prepara ${CARD_BY_ID[match.players[me].hand.find(({ instanceId }) => instanceId === action.cardInstanceId)?.cardId ?? '']?.name ?? 'un hechizo'} como reacción`,
+        reason: 'ahora no tiene un buen objetivo y así castiga el primer ataque rival', handId: action.cardInstanceId }
     case 'end-turn':
       return { play: 'Cede el turno', reason: match.players[me].hand.length ? 'ninguna jugada mejora lo que ya tienes: guarda las cartas' : 'no queda nada que mejore tu posición' }
     default:

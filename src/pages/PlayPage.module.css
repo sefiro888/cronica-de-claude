@@ -80,7 +80,7 @@
   border: 1px solid var(--line); background: rgba(255,255,255,.018);
 }
 .setupField { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.setupField label { color: var(--gold); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+.setupField label, .setupTitle { color: var(--gold); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
 .setupField select {
   padding: 9px 10px; width: 100%;
   border: 1px solid var(--line-bright); background: #12131a; color: var(--ivory);

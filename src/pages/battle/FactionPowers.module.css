@@ -6,6 +6,7 @@
 .power[data-tone='warn'] strong { color: #ffb08a; }
 .power svg { width: 17px; height: 17px; }
 .hordeMark { color: #f0a46d; font-size: 15px; text-shadow: 0 0 8px #e64e27; }
+.ruleMark { color: #cfd9ea; font-size: 11px; }
 .power small { color: #c8b9a0; font: 700 9px/1 system-ui, sans-serif; text-transform: uppercase; }
 .power strong { color: color-mix(in srgb, var(--seal) 66%, white); font-variant-numeric: tabular-nums; animation: reveal .38s ease-out both; }
 @keyframes reveal { from { opacity: .42; } to { opacity: 1; } }

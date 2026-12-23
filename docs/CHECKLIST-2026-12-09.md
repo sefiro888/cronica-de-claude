@@ -58,28 +58,28 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 44. 🟢 Revisar proporción de ilustración, símbolos y fuentes de todas las facciones — medidas las 814: 622 cuadradas y 179 verticales 2:3; las nuevas conviene pedirlas en 2:3 ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 45. 🟢 Lectura de poderes y contadores de ambos bandos donde falte — publicado: cada contador de facción se pulsa y explica qué es, qué hace ahora y qué falta; aviso grande al cruzar un umbral
 46. 🔴 Mazos híbridos de dos facciones
-47. 🔴 Mejoras de comandante a elegir durante la partida
+47. 🟢 Mejoras de comandante a elegir durante la partida — hecho: regla opcional en Ajustes, apagada de serie
 48. 🟢 Nexo con silueta propia por facción — ya existía (`nexusForms.ts`, corona 3D y relieve del duelo); el 11 dic. se añade su nombre al pasar el ratón
 49. 🔴 Carta legendaria por facción
 50. 🟢 Frases de entrada y muerte de cartas clave — epitafio al morir y frases de comandante ya existían; añadido el grito de entrada por facción (raras y míticas, `entryCries.ts`)
-51. 🔴 Ventaja leve en el escenario propio
+51. 🟢 Ventaja leve en el escenario propio — hecho: regla opcional en Ajustes, apagada de serie
 52. 🟢 Diálogos de rivalidad — 22 rivalidades originales (`rivalries.ts`); la crónica abre con el título y una frase de cada comandante
 53. 🔴 Comandante alternativo para las 26 facciones
-54. 🔴 Fuentes con efecto menor
+54. 🟢 Fuentes con efecto menor — hecho: regla opcional en Ajustes, apagada de serie
 55. 🔴 Fichas coleccionables con arte variante
 56. 🟢 Revisar el dosier de Enjambre — revisado el 11 dic.: faltan las ilustraciones, choques con «Metamorfosis», `plaga` y las esporas de Hongos; 23 dic.: **facción descartada por el propietario** por el propietario ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 
 ## Táctica y reglas
-57. 🔴 Iniciativa por velocidad
-58. 🔴 Zonas de control de la Guardia
-59. 🔴 Flanqueo
-60. 🔴 Altura con efecto en reglas
-61. 🔴 Cartas de terreno
-62. 🔴 Guardar una Esencia sobrante
-63. 🔴 Fatiga al vaciar el mazo
-64. 🔴 Cartas de reacción
-65. 🔴 Regla ambiental por partida
-66. 🔴 Victoria por controlar el centro
+57. 🟢 Iniciativa por velocidad — hecho: regla opcional en Ajustes, apagada de serie
+58. 🟢 Zonas de control de la Guardia — hecho: regla opcional en Ajustes, apagada de serie
+59. 🟢 Flanqueo — hecho: regla opcional en Ajustes, apagada de serie
+60. 🟢 Altura con efecto en reglas — hecho: regla opcional en Ajustes, apagada de serie
+61. 🟢 Cartas de terreno — hecho: regla opcional en Ajustes, apagada de serie
+62. 🟢 Guardar una Esencia sobrante — hecho: regla opcional en Ajustes, apagada de serie
+63. 🟢 Fatiga al vaciar el mazo — hecho: regla opcional en Ajustes, apagada de serie
+64. 🟢 Cartas de reacción — hecho: regla opcional en Ajustes, apagada de serie
+65. 🟢 Regla ambiental por partida — hecho: regla opcional en Ajustes, apagada de serie
+66. 🟢 Victoria por controlar el centro — hecho: regla opcional en Ajustes, apagada de serie
 
 ## Aprendizaje
 67. 🟢 Tutorial jugable en tres partidas
@@ -218,7 +218,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 174. 🟢 V24 · Sacudida proporcional al daño — ya existía
 175. 🟢 V25 · Grietas en la losa — ya existía (cráteres con 4+ de daño)
 176. 🟢 V26 · Contraataque visible — hecho: trazo de vuelta del defensor al atacante y rótulo «Contraataque» en la cifra
-177. 🟡 V27 · Esquiva o bloqueo — «Bloqueado» al absorber escudo; no hay esquiva en el motor
+177. ⚪ V27 · Esquiva o bloqueo — «Bloqueado» al absorber escudo; no hay esquiva en el motor
 178. 🟢 V28 · Veneno, fuego y hielo con estado visual — ya existía: escarcha, maldición y contagio se pintan sobre la carta; el motor no tiene veneno ni fuego como estados
 179. 🟢 V29 · Daño a distancia con trazo — hecho: arco de luz del atacante elegido al objetivo bajo el ratón (puede quedar en parte tras el cartel de previsión)
 180. 🟢 V30 · Ataque al Nexo épico — ya existía (acercamiento al Nexo golpeado y rotura con fragmentos)

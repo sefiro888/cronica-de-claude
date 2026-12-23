@@ -2,6 +2,25 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Reglas opcionales, Aprender y solo PC (23 de diciembre de 2026, Claude) — VIGENTE
+
+- **El juego es solo para PC.** Decisión del propietario: la versión móvil se
+  olvida para siempre (ver AGENTS.md). Las pruebas `e2e/*mobile*` ya no corren.
+- **Fase 4 terminada.** Página `/aprender`: una partida de ejemplo por facción,
+  cuestionario con título y marco, y «Cómo funciona» en la ficha de cada carta
+  (`src/learning`).
+- **Fase 5 terminada, con 6.2, 6.4 y 6.6.** Trece reglas opcionales, todas
+  apagadas de serie, en Ajustes → Reglas opcionales. Viajan dentro de la partida
+  (`MatchState.rules`); sin ellas la partida es idéntica a la de siempre y hay
+  una prueba que lo fija. La IA las usa y no mira la reacción preparada del
+  rival (`hidePreparedReaction`), igual que los consejos y el plan de turno.
+  No se aplican en Liga, Torre, lecciones ni partidas entre personas.
+- Pruebas: 30 del motor (`optionalRules.test.ts`), con la IA acabando partidas
+  con las trece a la vez, y `e2e/reglas.spec.ts`.
+- **Siguiente:** rehacer desde cero el vídeo de apertura. Al propietario el
+  actual le parece flojo: quiere las figuras de las cartas animadas y un tono
+  mucho más épico. Después, el resto de las fases 6 a 12.
+
 ## Fases 1, 2 y 3 del plan, y vídeo de apertura (23 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario encargó hacer el plan entero sin preguntar y, además, un vídeo

@@ -14,11 +14,14 @@ import {
   getBreakableObstacles,
   getValidDeploymentPositions,
   getValidMoves,
+  getWorksPositions,
+  reactionBlockReason,
   spellNeedsPiece,
   validSpellTargets,
   decisionOptions,
   stabilizeFormation,
 } from './engine';
+import { canAscend, hasRule, hidePreparedReaction, isCenter, WORKS_COST, type AscensionId } from './optionalRules';
 import { planManaPayment } from './mana';
 import { attackSinksDefender, runoAttackBonus } from './kalevala';
 import { sparkEffects } from './goblins';
@@ -1061,6 +1064,63 @@ export const chooseNextAiAction = (
   difficulty: AiDifficulty = 'normal',
   me: PlayerId = 'ai',
   budget: TacticalBudget = BATTLE_TACTICAL_BUDGET,
+): GameAction => {
+  if (!state.rules?.length || state.activePlayer !== me || state.phase === 'finished' || state.pendingSpark || state.pendingDecisions?.length) {
+    return chooseCoreAction(state, skipped, difficulty, me, budget);
+  }
+  // La reacción del jugador está boca abajo: la IA sabe que existe, no cuál es.
+  const seen = hidePreparedReaction(state, me);
+  return ascendAction(seen, me)
+    ?? withOptionalPlans(seen, chooseCoreAction(seen, skipped, difficulty, me, budget), skipped, difficulty, me);
+};
+
+const ascendAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
+  if (!canAscend(state, me)) return undefined;
+  const player = state.players[me];
+  const ascension: AscensionId = player.nexusHealth <= 14 ? 'bulwark' : player.commanderPowerUsed ? 'command' : 'banner';
+  return { type: 'ascend', playerId: me, ascension };
+};
+
+/**
+ * Lo que la IA añade a su turno normal cuando hay reglas opcionales: pelear el
+ * centro antes que avanzar sin más, y gastar la Esencia que iba a dejar sin
+ * usar en una reacción o en una Cobertura. En fácil no usa las dos últimas.
+ */
+const withOptionalPlans = (state: MatchState, action: GameAction, skipped: ReadonlySet<string>, difficulty: AiDifficulty, me: PlayerId): GameAction => {
+  if (action.type !== 'move' && action.type !== 'end-turn') return action;
+  const units = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit');
+  if (hasRule(state, 'center')) {
+    const holders = (owner: PlayerId) => state.board.filter((piece) => piece.owner === owner && isCenter(piece.position) && CARD_BY_ID[piece.cardId]?.type === 'unit').length;
+    // Con uno más que el rival basta: el resto del ejército sigue a lo suyo.
+    if (holders(me) <= holders(rivalOf(me))) {
+      const entry = units.filter((piece) => !isCenter(piece.position)).sort((a, b) => b.currentHealth - a.currentHealth || a.instanceId.localeCompare(b.instanceId))
+        .flatMap((piece) => getValidMoves(state, piece.instanceId).filter(isCenter).map((to) => ({ pieceId: piece.instanceId, to })))[0];
+      if (entry) return { type: 'move', playerId: me, ...entry };
+    } else if (action.type === 'move' && isCenter(units.find((piece) => piece.instanceId === action.pieceId)?.position ?? { x: -1, y: -1 }) && holders(me) - 1 <= holders(rivalOf(me))) {
+      return withOptionalPlans(state, { type: 'end-turn', playerId: me }, skipped, difficulty, me);
+    }
+  }
+  if (action.type !== 'end-turn' || difficulty === 'easy') return action;
+  const player = state.players[me];
+  const armed = player.hand.find((instance) => !skipped.has(instance.instanceId) && reactionBlockReason(state, me, instance) === undefined);
+  if (armed) return { type: 'prepare-reaction', playerId: me, cardInstanceId: armed.instanceId };
+  const ready = player.resources.filter((resource) => !resource.exhausted).length;
+  // Guardar una para el turno siguiente vale más que un parapeto de última hora.
+  if (ready >= WORKS_COST + (hasRule(state, 'saved-essence') ? 1 : 0)) {
+    const front = units.map((piece) => piece.position);
+    const cell = getWorksPositions(state, me).find((spot) => front.some((unit) => Math.abs(unit.x - spot.x) + Math.abs(unit.y - spot.y) === 1
+      && Math.abs(spot.y - nexusRow(rivalOf(me))) < Math.abs(unit.y - nexusRow(rivalOf(me)))));
+    if (cell) return { type: 'build-terrain', playerId: me, kind: 'cover', position: cell };
+  }
+  return action;
+};
+
+const chooseCoreAction = (
+  state: MatchState,
+  skipped: ReadonlySet<string>,
+  difficulty: AiDifficulty,
+  me: PlayerId,
+  budget: TacticalBudget,
 ): GameAction => {
   if (difficulty === 'hard' || difficulty === 'master') return chooseStrategicAction(state, skipped, difficulty, me, budget.maxMs !== undefined);
   const faction = seatFaction(state, me);

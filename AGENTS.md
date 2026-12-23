@@ -28,6 +28,14 @@ va en inglés como es costumbre.
 - No introduzcas arte, audio, marcas o textos de terceros sin licencia
   verificable.
 
+## Solo para PC
+
+Decisión del propietario (23 de diciembre de 2026): **el juego es solo para PC; la
+versión móvil se olvida para siempre.** No se diseña, prueba, corrige ni propone
+nada para móvil o pantallas táctiles. Se comprueba a 1920×1080 y 1366×768. El
+código móvil que ya existe se deja quieto, y sus pruebas (`e2e/*mobile*`) quedan
+fuera de la batería en `playwright.config.ts`.
+
 ## Marcos de facciones nuevas
 
 Por petición expresa del propietario, todas las facciones nuevas y futuras deben conservar una proporción de ilustración comparable a los marcos actuales, sin cabeceras sobredimensionadas ni espacio exterior sobrante. Leer la sección de proporción de marcos en `docs/art-direction.md` y `docs/GUIA-PROMPTS-ARTE.md`. Comparar cartas reales a igual tamaño y aplicar el mismo encuadre en interfaz y fichas 3D.

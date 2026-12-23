@@ -19,14 +19,14 @@ test('la partida de ejemplo se recorre y el cuestionario corrige', async ({ page
   for (let question = 1; question <= 10; question += 1) {
     await expect(page.getByText(`Pregunta ${question} de 10`)).toBeVisible()
     await page.getByRole('group', { name: 'Respuestas' }).getByRole('button').first().click()
-    await page.getByRole('button', { name: question === 10 ? 'Ver el resultado' : 'Siguiente' }).click()
+    await page.getByRole('button', { name: question === 10 ? 'Ver el resultado' : 'Siguiente', exact: true }).click()
   }
   await expect(page.getByText(/^\d+ de 10$/)).toBeVisible()
 })
 
 test('una carta se explica sola en el inspector', async ({ page }) => {
   await page.goto('/gallery')
-  await page.getByRole('article').first().click()
+  await page.locator('[data-card-id]').first().click()
   await page.getByRole('button', { name: /Cómo funciona/ }).click()
   const demo = page.getByRole('dialog').getByRole('region', { name: /^Cómo funciona/ })
   await expect(demo.getByRole('heading', { name: 'Antes' })).toBeVisible()

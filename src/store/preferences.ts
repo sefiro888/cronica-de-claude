@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { PresentationPace } from '../battle/presentation'
+import { isOptionalRule, OPTIONAL_RULE_IDS, type OptionalRuleId } from '../game/optionalRules'
 
 export type GraphicsQuality = 'low' | 'medium' | 'high'
 /**
@@ -52,6 +53,8 @@ export interface PreferencesState {
   aiLearns: boolean
   /** 2.6: la dificultad sube o baja un peldaño según tus últimas partidas. */
   dynamicDifficulty: boolean
+  /** Reglas opcionales de la escaramuza; vacío, el juego de siempre. */
+  optionalRules: readonly OptionalRuleId[]
   keyBindings: Readonly<Record<BindableAction, string>>
   selectedDeckId: string
   /**
@@ -145,6 +148,8 @@ export interface PreferencesState {
   setRivalPersonality: (personality: RivalPersonality) => void
   setAiLearns: (enabled: boolean) => void
   setDynamicDifficulty: (enabled: boolean) => void
+  setOptionalRule: (rule: OptionalRuleId, enabled: boolean) => void
+  clearOptionalRules: () => void
   /** Asigna una letra a una acción; devuelve false si la letra está reservada o ya en uso. */
   setKeyBinding: (action: BindableAction, key: string) => boolean
   resetKeyBindings: () => void
@@ -194,6 +199,7 @@ const defaults = {
   rivalPersonality: 'auto' as RivalPersonality,
   aiLearns: true,
   dynamicDifficulty: false,
+  optionalRules: [] as readonly OptionalRuleId[],
   keyBindings: DEFAULT_KEY_BINDINGS,
   selectedDeckId: 'furia-caldera',
   opponentDeckId: 'random',
@@ -241,6 +247,9 @@ export const usePreferences = create<PreferencesState>()(
       setRivalPersonality: (rivalPersonality) => set({ rivalPersonality }),
       setAiLearns: (aiLearns) => set({ aiLearns }),
       setDynamicDifficulty: (dynamicDifficulty) => set({ dynamicDifficulty }),
+      // Siempre en el orden del catálogo, para poder comparar dos listas sin más.
+      setOptionalRule: (rule, enabled) => set((state) => ({ optionalRules: OPTIONAL_RULE_IDS.filter((id) => id === rule ? enabled : state.optionalRules.includes(id)) })),
+      clearOptionalRules: () => set({ optionalRules: [] }),
       setKeyBinding: (action, key) => {
         const letter = key.toLowerCase()
         const current = usePreferences.getState().keyBindings
@@ -314,8 +323,11 @@ export const usePreferences = create<PreferencesState>()(
     }),
     {
       name: 'cronicas-nexo-preferences',
-      version: 8,
-      migrate: (persisted) => ({ ...defaults, ...(persisted as Partial<PreferencesState>) }),
+      version: 9,
+      migrate: (persisted) => {
+        const saved = { ...defaults, ...(persisted as Partial<PreferencesState>) }
+        return { ...saved, optionalRules: (saved.optionalRules ?? []).filter(isOptionalRule) }
+      },
     },
   ),
 )

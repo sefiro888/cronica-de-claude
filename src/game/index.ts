@@ -10,3 +10,4 @@ export * from './mana';
 export * from './engine';
 export * from './contributions';
 export * from './ai';
+export * from './optionalRules';

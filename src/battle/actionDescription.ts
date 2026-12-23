@@ -1,4 +1,4 @@
-import { CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type GameAction, type MatchState, type SpellTarget } from '../game'
+import { ASCENSIONS, CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type GameAction, type MatchState, type SpellTarget } from '../game'
 
 /** Nombre de la carta en una casilla, tal como estaba justo antes de aplicar la acción. */
 const pieceName = (state: MatchState, pieceId: string): string => {
@@ -86,6 +86,9 @@ export const actionDescription = (state: MatchState, action: GameAction, events:
     if (dealt > 0) return `¡${name}! Inflige ${dealt} de daño${target ? ` a ${target}` : ''}.`
     return target ? `¡${name}! Alcanza a ${target}.` : `¡${name}!`
   }
+  if (action.type === 'prepare-reaction') return action.playerId === 'player' ? 'Preparas una reacción.' : 'El rival deja una reacción preparada.'
+  if (action.type === 'build-terrain') return action.kind === 'cover' ? 'Se levanta una Cobertura en el campo.' : 'Se levantan unas Ruinas en el campo.'
+  if (action.type === 'ascend') return `${COMMANDER_BY_ID[player.commanderId]?.name ?? 'El comandante'} asciende: ${ASCENSIONS.find(({ id }) => id === action.ascension)?.name ?? 'mejora'}.`
   if (action.type === 'draw') return 'Se roba una carta.'
   // Fraseo neutro para el bando no-'player': en solitario es la IA, pero en
   // multijugador es un rival humano de verdad, así que no se le llama «IA».

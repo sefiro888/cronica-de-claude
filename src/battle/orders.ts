@@ -1,5 +1,5 @@
 import {
-  CARD_BY_ID, applyAction, getValidAttacks, previewAttackNexus, previewAttackPiece,
+  CARD_BY_ID, applyAction, getValidAttacks, hidePreparedReaction, previewAttackNexus, previewAttackPiece,
   type GameAction, type MatchState, type PlayerId,
 } from '../game'
 
@@ -54,7 +54,7 @@ export const nextSureAttack = (match: MatchState, me: PlayerId): AttackAction | 
 /** Todos los ataques sin duda seguidos, contando con lo que cambia cada uno. */
 export const sureAttacks = (match: MatchState, me: PlayerId): readonly AttackAction[] => {
   const actions: AttackAction[] = []
-  let state = match
+  let state = hidePreparedReaction(match, me)
   while (actions.length < 32) {
     const action = nextSureAttack(state, me)
     const result = action && applyAction({ ...state, animations: [] }, action)
@@ -71,7 +71,8 @@ export interface BattlePlan {
   readonly orders: readonly PlannedOrder[]
 }
 
-export const startPlan = (match: MatchState): BattlePlan => ({ base: match, state: match, orders: [] })
+/** Solo se planea en turno propio: quien planea es quien tiene el turno. */
+export const startPlan = (match: MatchState, me: PlayerId = match.activePlayer): BattlePlan => ({ base: match, state: hidePreparedReaction(match, me), orders: [] })
 
 const isPlannable = (action: GameAction): action is PlannedOrder =>
   action.type === 'move' || action.type === 'attack-piece' || action.type === 'attack-nexus' || action.type === 'break-obstacle'

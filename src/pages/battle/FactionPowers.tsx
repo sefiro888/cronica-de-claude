@@ -2,15 +2,16 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { FACTION_BY_ID, type FactionId, type MatchState, type PlayerId } from '../../game'
 import { FactionBattleArt } from './FactionBattleArt'
 import { factionReadouts, powerAlerts, type PowerReadout } from './factionPowerHints'
+import { ruleReadouts } from './ruleReadouts'
 import styles from './FactionPowers.module.css'
 
 const ALERT_MS = 3400
 
-const sealOf = (faction: PowerReadout['faction']) => faction === 'horda' ? '#e39562' : FACTION_BY_ID[faction].accentColor
+const sealOf = (faction: PowerReadout['faction']) => faction === 'horda' ? '#e39562' : faction === 'regla' ? '#b9c4d6' : FACTION_BY_ID[faction].accentColor
 
 function Seal({ faction }: { readonly faction: PowerReadout['faction'] }) {
-  return faction === 'horda'
-    ? <span aria-hidden="true" className={styles.hordeMark}>◆</span>
+  return faction === 'horda' || faction === 'regla'
+    ? <span aria-hidden="true" className={faction === 'regla' ? styles.ruleMark : styles.hordeMark}>◆</span>
     : <FactionBattleArt faction={faction} kind="seal" />
 }
 
@@ -22,7 +23,7 @@ export function FactionPowers({ match, me, ownFaction, rivalFaction, hold = fals
   readonly ownFaction?: FactionId
   readonly rivalFaction?: FactionId
 }) {
-  const readouts = useMemo(() => factionReadouts(match, me, ownFaction, rivalFaction), [match, me, ownFaction, rivalFaction])
+  const readouts = useMemo(() => [...factionReadouts(match, me, ownFaction, rivalFaction), ...ruleReadouts(match, me)], [match, me, ownFaction, rivalFaction])
   const [openKey, setOpenKey] = useState<string>()
   const [alert, setAlert] = useState<PowerReadout>()
   const stages = useRef<Map<string, string | undefined>>(new Map())

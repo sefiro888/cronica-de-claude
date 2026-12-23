@@ -11,6 +11,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   CARD_BY_ID,
   applyAction,
+  getWorksPositions,
+  reactionBlockReason,
   createMatch,
   canTakeMulligan,
   COMMANDER_BY_ID,
@@ -67,6 +69,7 @@ import { planOrder, startPlan, sureAttacks, undoOrder, type BattlePlan } from '.
 import { cardReach, reachVerdicts, turnForesight } from '../battle/foresight'
 import { TurnForesightNote } from './battle/TurnForesightNote'
 import { OrdersDock } from './battle/OrdersDock'
+import { RuleControls, type WorksKind } from './battle/RuleControls'
 import { ExpertNote } from './battle/ExpertNote'
 import { describePendingActions, pendingTurnActions } from '../battle/ui/pendingTurnActions'
 import { CardInspector, FactionSigil, formatManaCost } from '../components'
@@ -522,6 +525,8 @@ export function BattlePage() {
       && !('towerPreparation' in store.match)
       && !isLeagueStamped(store.match)
       && store.match.players.player.commanderId === commanderElegido
+      // Cambiar las reglas en Ajustes empieza otra partida, como cambiar de escenario.
+      && (store.match.rules ?? []).join() === preferences.optionalRules.join()
       && store.match.boardLayout === boardLayoutForScenario(resolveScenario(preferences.scenario, selectedDeck.faction))
       && (mirrored ? store.match.players.ai.commanderId === commanderElegido
         : !chosenOpponent || store.match.players.ai.commanderId === chosenOpponent.commanderId),
@@ -547,7 +552,7 @@ export function BattlePage() {
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, navigate, lesson])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, preferences.optionalRules, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, navigate, lesson])
 
   // Lección superada: se recuerda en este navegador para marcarla en «Jugar».
   useEffect(() => {
@@ -580,6 +585,8 @@ export function BattlePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- basta con reaccionar a los cambios del tablero y del campo
   }, [tipBoard, tipFinished, store.match?.mist, store.match?.spoils, store.match?.gates])
 
+  /** Obra de campo elegida (regla opcional), a la espera de casilla. */
+  const [worksKind, setWorksKind] = useState<WorksKind>()
   useEffect(() => {
     const cancel = (event: KeyboardEvent) => {
       if (import.meta.env.DEV && event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'd') {
@@ -591,6 +598,7 @@ export function BattlePage() {
         store.selectHand(undefined)
         store.selectPiece(undefined)
         store.inspect(undefined)
+        setWorksKind(undefined)
       }
       if (event.key.toLowerCase() === usePreferences.getState().keyBindings.inspect) {
         if (store.inspectedCardId) return
@@ -693,7 +701,14 @@ export function BattlePage() {
     }
     return { cells, targets: [...targets] }
   }, [overviewActive, match, ME, RIVAL])
-  const validCells = selectedCard ? deployCells : overviewActive ? overviewPlays.cells : moves
+  // Reglas opcionales: obra elegida a la espera de casilla. Coger una carta o
+  // una unidad la deja en suspenso, para no levantar un muro sin querer.
+  const works = worksKind && match && !selectedCard && !selectedPiece && match.activePlayer === ME ? worksKind : undefined
+  const worksCells = useMemo(() => works && match ? getWorksPositions(match, ME) : [], [works, match, ME])
+  const reactionCard = match && selectedCard && selectedInstance && match.activePlayer === ME
+    && reactionBlockReason(match, ME, selectedInstance) === undefined
+    ? { instanceId: selectedInstance.instanceId, name: selectedCard.name } : undefined
+  const validCells = works ? worksCells : selectedCard ? deployCells : overviewActive ? overviewPlays.cells : moves
   const movementHazards = useMemo<ReadonlyMap<string, MovementHazard>>(() => {
     const hazards = new Map<string, MovementHazard>()
     if (!match || !selectedPiece || selectedCard || match.activePlayer !== ME || match.winner) return hazards
@@ -1056,6 +1071,10 @@ export function BattlePage() {
     }
     if (selectedInstance && selectedCard && isBoardCard(selectedCard)) {
       if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, position, target: { kind: 'none' }, offering })) finishSelection()
+      return
+    }
+    if (works) {
+      if (doAction({ type: 'build-terrain', playerId: ME, kind: works, position })) setWorksKind(undefined)
       return
     }
     if (selectedPiece && breakableObstacles.some((cell) => cell.x === position.x && cell.y === position.y)) {
@@ -1654,7 +1673,7 @@ export function BattlePage() {
             breakableObstacles={breakableObstacles}
             movementHazards={movementHazards}
             focusedHazard={hoveredCell ?? boardCursor.cell}
-            cellIntent={selectedCard ? 'deploy' : 'move'}
+            cellIntent={selectedCard || works ? 'deploy' : 'move'}
             colorblindMode={preferences.colorblindMode}
             boardTextScale={preferences.boardTextScale}
             highContrast={preferences.highContrastPieces}
@@ -1991,6 +2010,10 @@ export function BattlePage() {
           <div className={styles.turnDock}>
             {turnDamageDealt > 0 && <p className={styles.turnDamageCounter}>⚔ Daño este turno: <strong>{turnDamageDealt}</strong></p>}
             {foresight && !plan && <TurnForesightNote foresight={foresight} />}
+            {match.rules?.length && turnState === 'ready' && !plan && !photoMode && !canTakeMulligan(match, ME) ? (
+              <RuleControls match={match} owner={ME} works={works} onWorks={(kind) => { finishSelection(); setWorksKind(kind) }} reactionCard={reactionCard}
+                onAction={(action) => { const ok = doAction(action); if (ok) finishSelection(); return ok }} />
+            ) : null}
             {turnState === 'ready' && !room && !photoMode && !canTakeMulligan(match, ME) && (
               <OrdersDock plan={plan} sureCount={sure.length} canPlan={readyPieceIds.size > 1}
                 onSure={runSureAttacks} onOpen={() => { finishSelection(); setTacticalHint(undefined); setPlan(startPlan(match)) }}

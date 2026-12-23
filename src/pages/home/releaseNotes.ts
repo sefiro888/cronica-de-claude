@@ -23,6 +23,8 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Rival espejo: juega contra tu propio mazo.',
       'En batalla: ataques claros de un toque, plan de turno para ensayar y ejecutar de golpe, y aviso de lo que saltará al ceder el turno.',
       'La bombilla te dice qué haría un experto y por qué.',
+      'Aprender: partidas de ejemplo de cada facción, un cuestionario con premio y «Cómo funciona» en la ficha de cada carta.',
+      'Trece reglas opcionales para la escaramuza: iniciativa, flanqueo, terreno elevado, reacciones, victoria por el centro y más. Están en Ajustes.',
       'Si cierras el juego a mitad de un ataque, al volver lo ves terminar.',
     ],
   },

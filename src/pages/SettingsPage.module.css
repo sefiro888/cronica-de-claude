@@ -83,3 +83,8 @@
 .memory > summary { cursor: pointer; font-weight: 600; }
 .memory p, .memory ul { margin: 8px 0; }
 .memory ul { padding-left: 20px; }
+.section[id] { scroll-margin-top: 100px; }
+.ruleGroup + .ruleGroup { margin-top: 26px; }
+.ruleGroup h3 { margin: 0; color: #e8cd85; font: 600 15px var(--display); }
+.ruleGroup .toggleRow { gap: 24px; }
+.ruleGroup .toggleRow span { max-width: 62ch; line-height: 1.45; }

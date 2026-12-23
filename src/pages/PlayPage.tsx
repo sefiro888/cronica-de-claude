@@ -3,7 +3,7 @@ import { rivalSummary } from './rivalSummary'
 import { SCENARIO_OPTIONS as SCENARIOS } from '../battle/scenarioCatalog'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
+import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, OPTIONAL_RULES, STARTER_DECKS, commanderForDeck } from '../game'
 import { adaptiveDifficulty } from '../store/adaptiveDifficulty'
 import { DIFFICULTY_OPTIONS, MIRROR_RIVAL, usePreferences, type AiDifficulty, type RivalPersonality, type ScenarioId } from '../store/preferences'
 import { useRecords } from '../store/records'
@@ -240,6 +240,12 @@ export function PlayPage() {
             ))}
           </select>
           <small>{SCENARIOS.find((option) => option.value === preferences.scenario)?.hint} <Link className={styles.atlasLink} to="/atlas">Elegir en el Atlas</Link></small>
+        </div>
+        <div className={styles.setupField} data-testid="reglas-activas">
+          <span className={styles.setupTitle}>Reglas opcionales</span>
+          <small>{preferences.optionalRules.length
+            ? OPTIONAL_RULES.filter(({ id }) => preferences.optionalRules.includes(id)).map(({ name }) => name).join(' · ')
+            : 'Ninguna: se juega con las reglas de siempre.'} <Link className={styles.atlasLink} to="/settings#reglas">{preferences.optionalRules.length ? 'Cambiar' : 'Elegir reglas'}</Link></small>
         </div>
       </section>
       <div className={styles.decks}>

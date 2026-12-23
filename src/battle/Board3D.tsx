@@ -13,7 +13,7 @@ import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type CSSPro
 import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
-import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID } from '../game'
+import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID, isCenter } from '../game'
 import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid, isMyceliumChasm, isNewFactionVoid, NEW_FACTION_ROUTE_ROWS } from '../game/terrain'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
 import { runoAttackBonus } from '../game/kalevala'
@@ -22,6 +22,7 @@ import { formationAttackBonus } from '../game/tercios'
 import type { MovementHazard } from '../game/movementHazard'
 import { MovementHazardMarker } from './grid/MovementHazardMarker'
 import { FactionGroundMarkers } from './grid/FactionGroundMarkers'
+import { FieldRuleMarks } from './grid/FieldRuleMarks'
 import type { GraphicsQuality, ScenarioId } from '../store/preferences'
 import { withBase } from '../utils/assets'
 import { GameIcon } from '../components/GameIcon'
@@ -279,6 +280,12 @@ const CARD_ART_DEFAULT = doubleCardArt(CARD_PLAIN_WIDTH)
  * despliega en la fila 7 y el rival en la 0, así que las filas 4-7 son «casa»
  * para 'player' y las 0-3 lo son para el invitado ('ai').
  */
+/** Quién manda en las casillas centrales; indefinido si están igualadas. */
+const centerHolder = (state: MatchState, me: PlayerId): 'own' | 'rival' | undefined => {
+  const lead = state.board.reduce((sum, piece) => sum + (isCenter(piece.position) ? piece.owner === me ? 1 : -1 : 0), 0)
+  return lead > 0 ? 'own' : lead < 0 ? 'rival' : undefined
+}
+
 const isOwnHalf = (y: number, localPlayerId: PlayerId): boolean =>
   localPlayerId === 'player' ? y >= BOARD_SIZE / 2 : y < BOARD_SIZE / 2
 
@@ -2407,6 +2414,7 @@ function Scene(props: Board3DProps) {
       })}
       </group>
       <FactionGroundMarkers mist={props.state.mist} spoils={props.state.spoils} gates={props.state.gates} board={props.state.board} />
+      <FieldRuleMarks rules={props.state.rules} highGround={props.state.highGround} holder={centerHolder(props.state, props.localPlayerId)} />
       {!props.photoMode && props.focusedHazard && props.movementHazards?.get(cellKey(props.focusedHazard))?.losses.map((loss) => {
         const piece = props.state.board.find((candidate) => candidate.instanceId === loss.pieceId)
         if (!piece) return null

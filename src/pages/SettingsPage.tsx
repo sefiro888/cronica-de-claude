@@ -5,6 +5,7 @@ import { playSynthCue, resumeAudio } from '../services/audio'
 import { useState } from 'react'
 import { DIFFICULTY_OPTIONS, usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId, type UiTextScale } from '../store/preferences'
 import styles from './SettingsPage.module.css'
+import { OptionalRulesSection } from './settings/OptionalRulesSection'
 import { PerfLogPanel } from './settings/PerfLogPanel'
 import { RivalMemory } from './settings/RivalMemory'
 import { Toggle } from './settings/Toggle'
@@ -178,6 +179,7 @@ export function SettingsPage() {
             <output>{PACE_LABELS[settings.presentationPace].hint}</output>
           </div>
         </section>
+        <OptionalRulesSection />
         <section className={styles.section}>
           <h2>Accesibilidad y ritmo</h2><p>Ajusta la presentación sin alterar las reglas.</p>
           <label className={styles.toggleRow}><span><strong>Aviso de Nexo en peligro</strong><small>Elige la intensidad del aviso cuando queda poca Vida.</small></span><select className={styles.select} value={settings.nexusWarning} onChange={(event) => settings.setNexusWarning(event.target.value as 'off' | 'subtle' | 'pulse')}><option value="off">Desactivado</option><option value="subtle">Sutil y fijo</option><option value="pulse">Pulso suave</option></select></label>

@@ -1,3 +1,4 @@
+import type { AmbientId, AscensionId, OptionalRuleId } from './optionalRules';
 export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete'] as const;
 export type FactionId = (typeof FACTION_IDS)[number];
 
@@ -493,6 +494,16 @@ export interface PlayerStats {
 
 export interface PlayerState {
   readonly id: PlayerId;
+  /** Regla opcional «Fatiga»: robos con el mazo vacío. */
+  readonly fatigue?: number;
+  /** Regla opcional «Esencia guardada»: la que se lleva al turno siguiente. */
+  readonly savedEssence?: { readonly cardId: string; readonly faction: FactionId };
+  /** Regla opcional «Cartas de reacción»: hechizo ya pagado, a la espera. */
+  readonly preparedReaction?: CardInstance;
+  /** Regla opcional «Obras de campo»: cuántas van y en qué turno fue la última. */
+  readonly worksBuilt?: number;
+  readonly worksTurn?: number;
+  readonly ascension?: AscensionId;
   readonly saironMoveTurn?: number;
   readonly dhorakChargeTurn?: number;
   readonly luminoNetworkTurn?: number;
@@ -650,6 +661,12 @@ export interface AiMemory {
 }
 
 export interface MatchState {
+  /** Reglas opcionales con las que se creó la partida; sin ellas, el juego de siempre. */
+  readonly rules?: readonly OptionalRuleId[];
+  readonly ambient?: AmbientId;
+  readonly highGround?: readonly Position[];
+  /** Dominio del centro: puntos de cada bando. */
+  readonly centerPoints?: Readonly<Record<PlayerId, number>>;
   /** Forma del campo: se conserva en guardados y en la partida compartida. */
   readonly boardLayout?: BoardLayoutId;
   /** Aportación acumulada de cada ejemplar de carta. Viaja con el estado en partidas online. */
@@ -754,6 +771,9 @@ export type GameAction =
       /** Unidad señalada, si el poder la pide. */
       readonly target?: SpellTarget;
     }
+  | { readonly type: 'prepare-reaction'; readonly playerId: PlayerId; readonly cardInstanceId: string }
+  | { readonly type: 'build-terrain'; readonly playerId: PlayerId; readonly kind: 'cover' | 'rubble'; readonly position: Position }
+  | { readonly type: 'ascend'; readonly playerId: PlayerId; readonly ascension: AscensionId }
   | { readonly type: 'end-turn'; readonly playerId: PlayerId };
 
 export interface ActionResult {

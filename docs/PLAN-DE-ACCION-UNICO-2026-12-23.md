@@ -285,32 +285,37 @@ Cada regla va en **Ajustes → Reglas opcionales**, con su prueba del motor, y
 la IA tiene que saber jugar con ella. Con todas apagadas, el juego queda
 exactamente como hoy.
 
-- ⬜ 5.1 (57) Iniciativa por velocidad.
-- ⬜ 5.2 (58) Zonas de control de la Guardia.
-- ⬜ 5.3 (59) Flanqueo.
-- ⬜ 5.4 (60) Altura con efecto en las reglas.
-- ⬜ 5.5 (61) Cartas de terreno.
-- ⬜ 5.6 (62) Guardar una Esencia sobrante.
-- ⬜ 5.7 (63) Fatiga al vaciar el mazo.
-- ⬜ 5.8 (64) Cartas de reacción.
-- ⬜ 5.9 (65) Regla ambiental distinta por partida.
-- ⬜ 5.10 (66) Victoria por controlar el centro.
-- ⬜ 5.11 (177) Esquiva, si llega con alguna de estas reglas. Si no, se
+- 🟢 5.1 (57) Iniciativa por velocidad.
+- 🟢 5.2 (58) Zonas de control de la Guardia.
+- 🟢 5.3 (59) Flanqueo.
+- 🟢 5.4 (60) Altura con efecto en las reglas.
+- 🟢 5.5 (61) Cartas de terreno.
+- 🟢 5.6 (62) Guardar una Esencia sobrante.
+- 🟢 5.7 (63) Fatiga al vaciar el mazo.
+- 🟢 5.8 (64) Cartas de reacción.
+- 🟢 5.9 (65) Regla ambiental distinta por partida.
+- 🟢 5.10 (66) Victoria por controlar el centro.
+- ⛔ 5.11 (177) Esquiva, si llega con alguna de estas reglas. Si no, se
   queda ⛔ explicando por qué.
 
 ---
 
+**Hecho el 23 de diciembre de 2026 (Claude).** Trece reglas en Ajustes → Reglas
+opcionales (`src/game/optionalRules.ts`), contando 6.2, 6.4 y 6.6. Solo en la
+escaramuza. 5.11 no se hace: ninguna regla hace fallar un ataque, así que una
+esquiva animada mentiría sobre lo que ha pasado.
+
 ## FASE 6 · Facciones y cartas
 
 - ⬜ 6.1 (46) Mazos híbridos de dos facciones, en el editor de la fase 1.
-- ⬜ 6.2 (47) Mejoras del comandante a elegir durante la partida.
+- 🟢 6.2 (47) Mejoras del comandante a elegir durante la partida.
 - ⬜ 6.3 (49) Una carta legendaria por facción, elegida entre las que ya
   existen: una mítica destacada, sin inventar cartas nuevas.
-- ⬜ 6.4 (51) Ventaja leve en el escenario propio. **Opcional**, como las
+- 🟢 6.4 (51) Ventaja leve en el escenario propio. **Opcional**, como las
   reglas de la fase 5.
 - ⬜ 6.5 (53) Comandante alternativo para las 26 facciones, solo con arte que
   ya exista. Si no hay arte, ⛔ y lista para el propietario.
-- ⬜ 6.6 (54) Fuentes con un efecto menor.
+- 🟢 6.6 (54) Fuentes con un efecto menor.
 - ⬜ 6.7 (55) Fichas coleccionables con arte variante, de las ilustraciones
   existentes.
 - ⬜ 6.8 (251) Tablero ilustrado de Goblins: decidir si se termina o se
@@ -414,7 +419,7 @@ exactamente como hoy.
   - capturas de referencia por escenario;
   - versión visible en Ajustes;
   - prueba de accesibilidad;
-  - prueba en un móvil lento simulado;
+  - ⛔ prueba en un móvil lento simulado: el juego es solo para PC (propietario, 23 dic.);
   - reproducir una partida desde su registro;
   - revisión de erratas;
   - página de licencias automática.
@@ -493,3 +498,10 @@ propietario:
 4. Contenido y progresión.
 5. Aspecto y sonido.
 6. Técnica y entrega.
+
+## AÑADIDO por el propietario el 23 de diciembre de 2026 (va antes que las fases 6 a 12)
+
+- ⛔ A.1 Versión móvil: olvidada para siempre. El juego es solo para PC.
+- ⬜ A.2 Rehacer desde cero el vídeo de presentación: figuras de las cartas
+  animadas y un tono mucho más épico; el actual le parece «cutre y triste».
+- ⬜ A.3 Obstáculos de los escenarios mucho mejor hechos (ruinas y coberturas).

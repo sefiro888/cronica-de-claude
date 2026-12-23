@@ -11,7 +11,8 @@ import { hordeThresholdCount } from '../../game/horda'
  */
 export interface PowerReadout {
   readonly key: string
-  readonly faction: FactionId | 'horda'
+  /** Dueña del sello; `horda` y `regla` no son facciones y llevan el suyo. */
+  readonly faction: FactionId | 'horda' | 'regla'
   readonly label: string
   readonly value: string
   readonly side?: string

@@ -7,6 +7,8 @@ const baseURL = `http://127.0.0.1:${port}`
 
 export default defineConfig({
   testDir: './e2e',
+  // El juego es solo para PC desde el 23 dic. 2026 (ver AGENTS.md).
+  testIgnore: '**/*mobile*',
   fullyParallel: false,
   retries: 0,
   /**

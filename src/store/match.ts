@@ -23,7 +23,7 @@ import { castImpact, type CastImpact } from '../battle/castImpact'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
 import { MIRROR_RIVAL, usePreferences } from './preferences'
 import { resolvePlayerDeck } from './decks'
-import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
+import { boardLayoutForScenario, factionForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
 import { actionSpot, tallyTurnDamage, type TurnDamage } from './turnTally'
@@ -416,6 +416,8 @@ export const useMatchStore = create<MatchStore>()(
     const match = createMatch(resolvePlayerDeck(playerDeck), aiDeck, matchSeed, {
       ...setup,
       ...(mirror && setup?.playerCommanderId ? { aiCommanderId: setup.playerCommanderId } : {}),
+      rules: usePreferences.getState().optionalRules,
+      homeFaction: factionForScenario(chosenScenario),
       boardLayout: setup?.boardLayout ?? boardLayoutForScenario(chosenScenario),
     })
     const cleaned = clearAnimationQueue(restoreThreeDimensionalBoard(match))
