@@ -26,6 +26,8 @@ for (const width of [1920, 1366, 390]) {
       }
     }
     await places.getByRole('button', { name: /Olimpo Acrópolis/ }).click()
+    // La cabecera ocupa la primera vista; al bajar, el mapa tiene que verse entero de una vez.
+    await places.evaluate((map) => map.scrollIntoView({ block: 'end' }))
     await expect(places).toBeInViewport({ ratio: 0.99 })
     await mkdir('tools/captures/atlas', { recursive: true })
     await page.screenshot({ path: `tools/captures/atlas/mapa-ilustrado-${width}.png` })
