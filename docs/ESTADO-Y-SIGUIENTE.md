@@ -2,6 +2,22 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Descubrir una carta: una escena por facción (23 de diciembre de 2026, Claude) — VIGENTE
+
+- Al propietario no le gustaban las rayas del fondo. Ahora hay 28 escenas
+  propias que nacen del borde de la carta: lava que se agrieta (Furia), rosetón de
+  vidriera (Orden), agujero negro (Vacío), dragón dorado (Jade), calendario de
+  piedra (Quinto Sol), engranajes (Forja), alas (Alba), cadenas que se rompen
+  (Grillete)… Cuanto más rara es la carta, más pantalla ocupa.
+- Código en `src/components/reveal`: `revealScenes.ts` (las escenas, en GLSL),
+  `revealRenderer.ts` (WebGL 2), `revealParticles.ts` (hojas, plumas y ascuas por
+  delante) y `RevealEffect.tsx`. Con movimiento reducido es una imagen quieta; sin
+  WebGL queda el fondo desenfocado. Si el equipo va justo baja la resolución de la
+  escena. Medido: 158–168 fotogramas por segundo en este equipo.
+- Las láminas antiguas (480 px) ahora crecen hasta el 62 % del alto.
+- Corregidas 55 citas de Alba y Grillete que salían con comillas dobles «« »».
+- Pruebas: `e2e/revelado-facciones.spec.ts` compila y pinta las 28.
+
 ## Obstáculos nuevos en los 28 escenarios (23 de diciembre de 2026, Claude) — VIGENTE
 
 - El propietario pidió obstáculos «mucho mejor dibujados o creados». Ahora hay

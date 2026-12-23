@@ -506,5 +506,9 @@ propietario:
   se mueven, luchan y salen de sus cartas; música nueva. 95 segundos.
 - 🟢 A.3 Obstáculos rehechos: 56 modelos propios, ruina y cobertura para cada
   uno de los 28 escenarios (ver OBSTACULOS-3D.md).
-- ⬜ A.4 Al descubrir una carta en un sobre, las rayas del fondo no le gustan:
+- 🟢 A.4 HECHO: 28 escenas, una por facción. Al descubrir una carta en un sobre, las rayas del fondo no le gustan:
   hace falta algo mucho más espectacular, y que cada facción tenga el suyo.
+- ⬜ A.5 El vídeo se mueve «raro»: rehacerlo sin doblar las figuras, a nivel
+  profesional y sin ningún coste para el propietario.
+- ⬜ A.6 Portada y modos de juego: rehacer la pantalla de inicio donde se eligen
+  los modos y repasar por dentro cada uno, pulidos y mucho más épicos.

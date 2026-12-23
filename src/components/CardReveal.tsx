@@ -5,18 +5,12 @@ import { withBase } from '../utils/assets'
 import { essenceArt } from '../utils/essences'
 import { FullArtwork } from './FullArtwork'
 import { GlossaryText } from './GlossaryText'
+import { RevealEffect } from './reveal/RevealEffect'
 import styles from './CardReveal.module.css'
 
-/** Brasas del revelado: fijas, para que el render sea determinista. */
-const SPARKS = Array.from({ length: 18 }, (_, index) => ({
-  x: `${(index * 37 + 11) % 100}%`,
-  delay: `${((index * 53) % 40) / 10}s`,
-  size: `${3 + ((index * 7) % 5)}px`,
-}))
-
 /**
- * Descubrimiento a pantalla completa: la ilustración entera, sin marco, con el
- * color y la Esencia de su facción. Se usa al abrir sobres y al forjar.
+ * Descubrimiento a pantalla completa: la ilustración entera, sin marco, con la
+ * escena propia de su facción naciendo de los bordes. Se usa al abrir sobres y al forjar.
  */
 export function CardReveal({ card, foil = false, remaining = 0, reducedMotion, onContinue, onSkip }: {
   card: CardDefinition
@@ -28,6 +22,7 @@ export function CardReveal({ card, foil = false, remaining = 0, reducedMotion, o
   onSkip?: () => void
 }) {
   const button = useRef<HTMLButtonElement>(null)
+  const art = useRef<HTMLDivElement>(null)
   useEffect(() => { button.current?.focus() }, [card.id])
   useEffect(() => {
     // En captura: Escape cierra esto, no el sobre ni la pantalla de detrás.
@@ -56,14 +51,13 @@ export function CardReveal({ card, foil = false, remaining = 0, reducedMotion, o
       style={{ '--accent': faction.accentColor } as CSSProperties}
     >
       <div className={styles.haze} style={{ backgroundImage: `url(${withBase(card.art.webp)})` }} aria-hidden="true" />
-      <div className={styles.rays} aria-hidden="true" />
-      <div className={styles.sparks} aria-hidden="true">
-        {SPARKS.map((spark, index) => <i key={index} style={{ '--x': spark.x, '--d': spark.delay, '--s': spark.size } as CSSProperties} />)}
-      </div>
+      <RevealEffect faction={card.faction} rarity={card.rarity} cardId={card.id} anchor={art} reducedMotion={reducedMotion} />
       <div className={styles.stage} key={card.id}>
         <div className={styles.art}>
-          <FullArtwork card={card} className={styles.image!} />
-          <span className={styles.flash} aria-hidden="true" />
+          <div className={styles.frame} ref={art}>
+            <FullArtwork card={card} className={styles.image!} />
+            <span className={styles.flash} aria-hidden="true" />
+          </div>
         </div>
         <div className={styles.text}>
           <p className={styles.eyebrow}><img src={withBase(essenceArt(card.faction))} alt="" />Has descubierto</p>
