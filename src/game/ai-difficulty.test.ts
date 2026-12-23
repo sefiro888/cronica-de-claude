@@ -105,17 +105,17 @@ describe('Niveles de IA', () => {
     expect(hard).toEqual({ type: 'attack-piece', playerId: 'ai', attackerId: 'elemental', defenderId: 'presa' });
   });
 
-  it('difícil no se acobarda: si el único ataque es malo, lo hace igual', () => {
-    // Regla aprendida midiendo (ver ai-strength-sim): una difícil que rechaza
-    // los malos intercambios PIERDE contra la normal. Quedarse quieta regala
-    // el tempo y la ficha «salvada» muere igual al turno siguiente.
+  it('difícil no regala la ficha: esquiva un cambio malo y sigue avanzando', () => {
+    // Con la IA anterior rechazar cambios malos salía perdiendo, porque la
+    // ficha «salvada» se quedaba quieta y moría igual. El planificador del 23
+    // de diciembre la aparta y sigue: gana el 70 % a la que atacaba siempre.
     const state = aiCombatState([
       makePiece('sabueso', 'sabueso-brasa', 'ai', { x: 3, y: 3 }),
       makePiece('oso', 'oso-forestal', 'player', { x: 3, y: 4 }),
     ]);
-    expect(chooseNextAiAction(state, new Set(), 'hard')).toEqual({
-      type: 'attack-piece', playerId: 'ai', attackerId: 'sabueso', defenderId: 'oso',
-    });
+    const action = chooseNextAiAction(state, new Set(), 'hard');
+    expect(action.type).toBe('move');
+    if (action.type === 'move') expect(Math.abs(action.to.x - 3) + Math.abs(action.to.y - 4)).toBeGreaterThan(1);
   });
 
   it('difícil antepone el golpe letal al Nexo a cualquier intercambio', () => {

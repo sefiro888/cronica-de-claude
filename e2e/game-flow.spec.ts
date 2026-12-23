@@ -32,7 +32,10 @@ test('recorre la galería y comienza una partida contra la IA', async ({ page })
 
   await page.getByRole('link', { name: 'Explorar cartas' }).click()
   await expect(page).toHaveURL(/\/gallery$/)
-  await expect(page.locator('[data-card-id]')).toHaveCount(CARDS.length, { timeout: 20_000 })
+  // Las cartas se pintan por tandas, pero el recuento anuncia la colección entera.
+  await expect(page.locator('[data-card-id]').first()).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText(new RegExp(`${CARDS.length}`)).first()).toBeVisible()
+  await page.getByRole('searchbox').first().fill('Sabueso de Brasa')
 
   await page.getByRole('button', { name: /Sabueso de Brasa\. Unidad/ }).click()
   await expect(page.getByRole('dialog', { name: 'Sabueso de Brasa' })).toBeVisible()

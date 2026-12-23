@@ -1,4 +1,4 @@
-import { explainAiAction } from '../game/aiExplain'
+import { explainAiAction, rivalTell } from '../game/aiExplain'
 import { commentaryFor } from '../game/commentary'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
@@ -21,7 +21,7 @@ import {
 } from '../game'
 import { castImpact, type CastImpact } from '../battle/castImpact'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
-import { usePreferences } from './preferences'
+import { MIRROR_RIVAL, usePreferences } from './preferences'
 import { resolvePlayerDeck } from './decks'
 import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { generateTerrain } from '../game/terrain'
@@ -480,9 +480,10 @@ export const useMatchStore = create<MatchStore>()(
     const opponents = STARTER_DECKS.filter((_, index) => index !== playerIndex)
     const opponentIndex = Math.floor(nextRandom(matchSeed).value * opponents.length)
     // Rival elegido a mano: manda sobre el sorteo. Si coincide con el mazo del
-    // jugador (o no existe) se ignora y se vuelve al sorteo de siempre, para
-    // que nunca se pueda acabar peleando contra el propio mazo.
-    const chosen = opponentDeckId
+    // jugador (o no existe) se ignora y se vuelve al sorteo de siempre: contra
+    // el propio mazo solo se juega pidiéndolo, con el rival espejo.
+    const mirror = opponentDeckId === MIRROR_RIVAL
+    const chosen = mirror ? playerDeck && resolvePlayerDeck(playerDeck) : opponentDeckId
       ? opponents.find((deck) => deck.id === opponentDeckId)
       : undefined
     const aiDeck = chosen ?? opponents[opponentIndex] ?? opponents[0]
@@ -490,6 +491,7 @@ export const useMatchStore = create<MatchStore>()(
     const chosenScenario = resolveScenario(usePreferences.getState().scenario, playerDeck.faction)
     const match = createMatch(resolvePlayerDeck(playerDeck), aiDeck, matchSeed, {
       ...setup,
+      ...(mirror && setup?.playerCommanderId ? { aiCommanderId: setup.playerCommanderId } : {}),
       boardLayout: setup?.boardLayout ?? boardLayoutForScenario(chosenScenario),
     })
     const cleaned = clearAnimationQueue(restoreThreeDimensionalBoard(match))
@@ -546,13 +548,15 @@ export const useMatchStore = create<MatchStore>()(
     const { match: cleaned, events } = drainAnimations(result.state)
     const description = actionDescription(match, action, events)
     const aiReason = explainAiAction(match, action, cleaned)
+    // En multijugador el otro bando es una persona: no se le atribuyen gestos.
+    const tell = get().mode === 'skirmish' && get().aiThinking ? rivalTell(match, action) : undefined
     // Mejora 71: el comentarista solo habla en los momentos clave.
     const comment = commentaryFor(match, cleaned)
     set((current) => ({
       match: cleaned,
       message: undefined,
       history: [...current.history.slice(-9), description],
-      chronicle: ((entries) => comment ? chronicled(entries, { turn: match.turn, text: `🎙 ${comment}` }) : entries)(
+      chronicle: ((entries) => comment ? chronicled(entries, { turn: match.turn, text: `🎙 ${comment}` }) : tell ? chronicled(entries, { turn: match.turn, by: 'ai', text: tell }) : entries)(
         chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: aiReason ? `${description} — por qué: ${aiReason}` : description, cardId: logEntry.card })),
       matchLog: [...current.matchLog, logEntry],
       turnBoards: recordTurnBoard(current.turnBoards, cleaned, match.turn),

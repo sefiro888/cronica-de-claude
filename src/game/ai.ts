@@ -1,4 +1,5 @@
 import { BATTLE_TACTICAL_BUDGET, planTacticalAction, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
+import { STRATEGY_BUDGET, actionGain, changesTheBattle, planStrategicAction, strategyMood } from './aiStrategy';
 import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
 import { givesCover, isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
@@ -53,12 +54,12 @@ const MAX_AI_ACTIONS = 64;
  * - `easy`: no remata el Nexo, pelea solo en el tablero y deja respirar.
  * - `normal`: ataca el Nexo en cuanto puede y golpea al objetivo más amenazante,
  *   pieza por pieza en un orden fijo. Es directa y previsible.
- * - `hard`: evalúa TODOS los pares atacante-objetivo posibles antes de mover
+ * - `hard`: planifica el turno entero con `aiStrategy.ts`. Su base evalúa TODOS los pares atacante-objetivo posibles antes de mover
  *   ficha y elige el mejor intercambio, midiendo qué muere de cada lado y el
  *   contragolpe que va a recibir. Solo golpea el Nexo cuando eso vale más que
  *   el mejor intercambio disponible (o cuando es letal).
- * - `master`: amplía la búsqueda táctica de `hard`, evita gastar golpes en
- *   unidades condenadas por veneno/quemadura y evalúa mejor las amenazas.
+ * - `master`: el mismo planificador con una búsqueda más ancha y profunda, y
+ *   además simula la respuesta del rival antes de decidirse.
  */
 export type AiDifficulty = 'easy' | 'normal' | 'hard' | 'master';
 
@@ -995,6 +996,64 @@ export const chooseBaselineAiAction = (
   return endTurn;
 };
 
+/**
+ * Farol (2.4): de vez en cuando, con la partida tranquila, la IA se guarda un
+ * despliegue que no corre prisa y deja su Esencia a la vista. En la crónica
+ * se lee igual que cuando de verdad tiene una respuesta en la mano, así que
+ * el jugador no puede saber cuál de las dos cosas es.
+ */
+const bluffs = (state: MatchState, action: GameAction, gain: number, me: PlayerId): boolean => {
+  if (action.type !== 'play-card' || !action.position || gain > 6 || state.turn < 6) return false;
+  const player = state.players[me];
+  const ready = player.resources.filter((resource) => !resource.exhausted).length;
+  if (ready < 3 || player.nexusHealth < 18 || player.hand.length < 3) return false;
+  if (state.board.filter((piece) => piece.owner === me).length <= state.board.filter((piece) => piece.owner !== me).length) return false;
+  return stableTieBreaker('farol', state.seed + state.turn * 7) % 6 === 0;
+};
+
+/** Una jugada de la IA base que empeora la mesa más que esto no se hace. */
+const FALLBACK_TOLERANCE = -2.5;
+
+/**
+ * Difícil y Maestro: manda el planificador estratégico, y la IA base solo
+ * propone lo que él no sabe valorar (Chispas, puertas, devorar, efectos que
+ * no se ven en la mesa). Sus propuestas pasan un filtro: ni jugadas que no
+ * cambian nada ni jugadas que empeoran claramente la posición.
+ */
+const chooseStrategicAction = (
+  state: MatchState, skipped: ReadonlySet<string>, level: 'hard' | 'master', me: PlayerId, timed: boolean,
+): GameAction => {
+  const endTurn: GameAction = { type: 'end-turn', playerId: me };
+  if (state.activePlayer !== me || state.phase === 'finished') return endTurn;
+  if (state.pendingSpark) return chooseSparkAction(state, me, true) ?? endTurn;
+  if (state.pendingDecisions?.length) return chooseBoardAction(state, me) ?? endTurn;
+  const resource = state.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');
+  if (resource && !state.players[me].resourcePlayedThisTurn && !skipped.has(resource.instanceId)) {
+    return { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId };
+  }
+  const power = choosePowerAction(state, me);
+  if (power) return power;
+  const memory = state.aiMemory;
+  const mood = strategyMood((me === 'ai' && state.aiPersonality) || aiPersonality(seatFaction(state, me)), memory);
+  const budget = STRATEGY_BUDGET[level];
+  const plan = planStrategicAction(state, me, skipped, timed ? budget : { ...budget, maxMs: undefined }, memory, mood);
+  if (plan.action && plan.gain > 0.01) {
+    // El farol se guarda esa carta, no renuncia al resto del turno.
+    return plan.action.type === 'play-card' && bluffs(state, plan.action, plan.gain, me)
+      ? chooseStrategicAction(state, new Set([...skipped, plan.action.cardInstanceId]), level, me, timed)
+      : plan.action;
+  }
+  const rejected = new Set(skipped);
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const proposal = chooseBaselineAiAction(state, rejected, level, me);
+    if (proposal.type === 'end-turn') return proposal;
+    if (actionGain(state, proposal, me, memory, mood) >= FALLBACK_TOLERANCE && changesTheBattle(state, proposal)) return proposal;
+    if (proposal.type !== 'play-card') return endTurn;
+    rejected.add(proposal.cardInstanceId);
+  }
+  return endTurn;
+};
+
 /** La simulación A/B usa esta misma entrada con un límite de nodos fijo. */
 export const chooseNextAiAction = (
   state: MatchState,
@@ -1003,18 +1062,13 @@ export const chooseNextAiAction = (
   me: PlayerId = 'ai',
   budget: TacticalBudget = BATTLE_TACTICAL_BUDGET,
 ): GameAction => {
+  if (difficulty === 'hard' || difficulty === 'master') return chooseStrategicAction(state, skipped, difficulty, me, budget.maxMs !== undefined);
   const faction = seatFaction(state, me);
   const specialist = faction === 'tercios' || faction === 'marea' || faction === 'duna' || faction === 'goblins';
-  // Mejora 27: en difícil, todas las facciones planifican secuencias de
-  // hasta tres acciones (mover, lanzar, atacar) en vez de elegir cada una
-  // por separado. Las cuatro especialistas ya lo hacían desde normal.
-  const general = (difficulty === 'hard' || difficulty === 'master') && !specialist && faction !== undefined;
-  const scoped = difficulty !== 'easy' && (specialist || general);
-  const effectiveBudget = difficulty === 'master'
-    ? { ...budget, maxSimulations: Math.round(budget.maxSimulations * 1.5), maxMs: Math.round((budget.maxMs ?? BATTLE_TACTICAL_BUDGET.maxMs ?? 24) * 1.4) }
-    : budget;
+  // En normal solo planifican las facciones cuyo plan no se entiende golpe a golpe.
+  const scoped = difficulty !== 'easy' && specialist;
   const started = performance.now();
-  const timeout = scoped ? effectiveBudget.maxMs : undefined;
+  const timeout = scoped ? budget.maxMs : undefined;
   const fallback = chooseBaselineAiAction(state, skipped, difficulty, me,
     timeout === undefined ? undefined : () => performance.now() - started >= timeout * .5);
   if (difficulty === 'easy' || state.winner || state.activePlayer !== me || state.pendingDecisions?.length) return fallback;
@@ -1031,8 +1085,8 @@ export const chooseNextAiAction = (
   if (card?.effects.some((effect) => effect.kind === 'spark')) return fallback;
   if (faction === 'duna' && (!card || (offeringOf(card) === undefined && !card.effects.some((effect) => effect.kind === 'judgement')))) return fallback;
   if (!state.board.length && faction !== 'duna') return fallback;
-  return planTacticalAction(state, me, faction, skipped, fallback, timeout === undefined ? effectiveBudget : {
-    ...effectiveBudget, maxMs: Math.max(0, timeout - (performance.now() - started)),
+  return planTacticalAction(state, me, faction, skipped, fallback, timeout === undefined ? budget : {
+    ...budget, maxMs: Math.max(0, timeout - (performance.now() - started)),
   });
 };
 

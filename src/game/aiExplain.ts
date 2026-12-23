@@ -1,6 +1,26 @@
 import { CARD_BY_ID } from './cards'
 import { nexusRow } from './board'
+import { COMMANDER_BY_ID } from './decks'
 import type { GameAction, MatchState } from './types'
+
+/**
+ * Lo que se ve al ceder el turno la IA con Esencia y cartas de sobra. No
+ * distingue si guarda una respuesta de verdad o si es un farol: eso le toca
+ * adivinarlo al jugador. Solo usa datos que ya están a la vista.
+ */
+export const rivalTell = (before: MatchState, action: GameAction): string | undefined => {
+  if (action.type !== 'end-turn' || action.playerId !== 'ai') return undefined
+  const rival = before.players.ai
+  const ready = rival.resources.filter((resource) => !resource.exhausted).length
+  if (ready < 3 || !rival.hand.length) return undefined
+  const name = COMMANDER_BY_ID[rival.commanderId]?.name ?? 'El rival'
+  const lines = [
+    `${name} deja ${ready} de Esencia sin usar y te sostiene la mirada.`,
+    `${name} roza una carta, lo piensa mejor y cede el turno con ${ready} de Esencia lista.`,
+    `${name} sonríe: guarda ${ready} de Esencia para lo que venga.`,
+  ]
+  return lines[(before.seed + before.turn) % lines.length]
+}
 
 /**
  * Mejora 31 · por qué jugó así la IA: una frase corta para la crónica,
@@ -9,6 +29,7 @@ import type { GameAction, MatchState } from './types'
  */
 export const explainAiAction = (before: MatchState, action: GameAction, after: MatchState): string | undefined => {
   if (action.playerId !== 'ai') return undefined
+  if (action.type === 'end-turn') return undefined
   const alive = (id: string) => after.board.some((piece) => piece.instanceId === id)
   if (action.type === 'attack-piece') {
     const defender = before.board.find((piece) => piece.instanceId === action.defenderId)

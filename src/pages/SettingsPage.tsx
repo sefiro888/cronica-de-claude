@@ -3,17 +3,11 @@ import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { useOpening } from '../intro/openingStore'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import { useState } from 'react'
-import { usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId, type UiTextScale } from '../store/preferences'
+import { DIFFICULTY_OPTIONS, usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId, type UiTextScale } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 import { PerfLogPanel } from './settings/PerfLogPanel'
-
-const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: string }[] = [
-  { value: 'easy', label: 'Fácil', hint: 'El rival pelea en el tablero pero no remata tu Nexo. Ideal para aprender.' },
-  { value: 'normal', label: 'Normal', hint: 'Ataca en cuanto tiene algo a tiro, ficha por ficha. Directo y previsible.' },
-  { value: 'hard', label: 'Difícil', hint: 'Estudia el tablero entero antes de mover y escoge el cambio que más le conviene.' },
-  { value: 'master', label: 'Maestro', hint: 'Evalúa amenazas futuras, protege piezas clave y prioriza remates letales.' },
-]
-
+import { RivalMemory } from './settings/RivalMemory'
+import { Toggle } from './settings/Toggle'
 
 const QUALITY_OPTIONS: readonly { value: GraphicsQuality; label: string; hint: string }[] = [
   { value: 'low', label: 'Bajo', hint: 'Sin sombras ni partículas; máxima fluidez.' },
@@ -106,7 +100,7 @@ export function SettingsPage() {
             </button>
             <output>Comprueba el nivel sin entrar en una partida.</output>
           </div>
-          <div className={styles.toggleRow}><span><strong>Silenciar todo</strong><small>Conserva tus niveles de mezcla.</small></span><button className={styles.toggle} data-on={settings.muted} onClick={() => settings.setMuted(!settings.muted)} aria-label="Silenciar todo" aria-pressed={settings.muted} /></div>
+          <Toggle label="Silenciar todo" hint="Conserva tus niveles de mezcla." pressed={settings.muted} onChange={settings.setMuted} />
         </section>
         <section className={styles.section}>
           <h2>Gráficos</h2><p>El campo de batalla se adapta a tu equipo sin perder legibilidad.</p>
@@ -152,8 +146,8 @@ export function SettingsPage() {
             </select>
             <output>{EFFECTS_OPTIONS.find((option) => option.value === settings.effectsIntensity)?.hint}</output>
           </div>
-          <div className={styles.toggleRow}><span><strong>Modo ahorro de batería</strong><small>Limita la tasa de refresco en 3D y reduce partículas para alargar la batería.</small></span><button className={styles.toggle} data-on={settings.batterySaver} onClick={() => settings.setBatterySaver(!settings.batterySaver)} aria-label="Modo ahorro de batería" aria-pressed={settings.batterySaver} /></div>
-          <div className={styles.toggleRow}><span><strong>Mostrar rendimiento</strong><small>FPS, llamadas de dibujo, memoria y texturas durante la batalla.</small></span><button className={styles.toggle} data-on={settings.showPerfTelemetry} onClick={() => settings.setShowPerfTelemetry(!settings.showPerfTelemetry)} aria-label="Mostrar rendimiento" aria-pressed={settings.showPerfTelemetry} /></div>
+          <Toggle label="Modo ahorro de batería" hint="Limita la tasa de refresco en 3D y reduce partículas para alargar la batería." pressed={settings.batterySaver} onChange={settings.setBatterySaver} />
+          <Toggle label="Mostrar rendimiento" hint="FPS, llamadas de dibujo, memoria y texturas durante la batalla." pressed={settings.showPerfTelemetry} onChange={settings.setShowPerfTelemetry} />
           {settings.showPerfTelemetry && <PerfLogPanel />}
           <div className={styles.control}>
             <label htmlFor="animationSpeed">Velocidad de animaciones</label>
@@ -187,20 +181,20 @@ export function SettingsPage() {
         <section className={styles.section}>
           <h2>Accesibilidad y ritmo</h2><p>Ajusta la presentación sin alterar las reglas.</p>
           <label className={styles.toggleRow}><span><strong>Aviso de Nexo en peligro</strong><small>Elige la intensidad del aviso cuando queda poca Vida.</small></span><select className={styles.select} value={settings.nexusWarning} onChange={(event) => settings.setNexusWarning(event.target.value as 'off' | 'subtle' | 'pulse')}><option value="off">Desactivado</option><option value="subtle">Sutil y fijo</option><option value="pulse">Pulso suave</option></select></label>
-          <div className={styles.toggleRow}><span><strong>Presentación al abrir</strong><small>El vídeo de apertura, una vez por visita. <button type="button" className={styles.inlineAction} onClick={() => useOpening.getState().play()}>Verla ahora</button></small></span><button className={styles.toggle} data-on={settings.openingCinematic} onClick={() => settings.setOpeningCinematic(!settings.openingCinematic)} aria-label="Presentación al abrir" aria-pressed={settings.openingCinematic} /></div>
-          <div className={styles.toggleRow}><span><strong>Reducir movimiento</strong><small>Acorta transiciones, golpes de cámara y partículas.</small></span><button className={styles.toggle} data-on={settings.reducedMotion} onClick={() => settings.setReducedMotion(!settings.reducedMotion)} aria-label="Reducir movimiento" aria-pressed={settings.reducedMotion} /></div>
-          <div className={styles.toggleRow}><span><strong>Reducir destellos</strong><small>Quita los fogonazos de pantalla de los golpes; el resto de efectos sigue igual.</small></span><button className={styles.toggle} data-on={settings.reduceFlashes} onClick={() => settings.setReduceFlashes(!settings.reduceFlashes)} aria-label="Reducir destellos" aria-pressed={settings.reduceFlashes} /></div>
-          <div className={styles.toggleRow}><span><strong>Modo cine en el turno rival</strong><small>Mientras juega el rival, los paneles y la mano se atenúan para ver el tablero entero; vuelven al empezar tu turno.</small></span><button className={styles.toggle} data-on={settings.cinemaRivalTurn} onClick={() => settings.setCinemaRivalTurn(!settings.cinemaRivalTurn)} aria-label="Modo cine en el turno rival" aria-pressed={settings.cinemaRivalTurn} /></div>
-          <div className={styles.toggleRow}><span><strong>Alto contraste en el tablero</strong><small>Nombres, Ataque, Vida y estados de las fichas sobre fondo negro con borde marcado, para leerlos sobre cualquier ilustración.</small></span><button className={styles.toggle} data-on={settings.highContrastPieces} onClick={() => settings.setHighContrastPieces(!settings.highContrastPieces)} aria-label="Alto contraste en el tablero" aria-pressed={settings.highContrastPieces} /></div>
-          <div className={styles.toggleRow}><span><strong>Mano ampliada</strong><small>Al pasar el ratón por una carta de tu mano, crece bastante más para leer su texto sin abrir la ficha.</small></span><button className={styles.toggle} data-on={settings.largeHand} onClick={() => settings.setLargeHand(!settings.largeHand)} aria-label="Mano ampliada" aria-pressed={settings.largeHand} /></div>
-          <div className={styles.toggleRow}><span><strong>Modo daltonismo</strong><small>Cambia el verde de "casilla de despliegue" por ámbar, para no confundirlo con el rojo de "casilla amenazada".</small></span><button className={styles.toggle} data-on={settings.colorblindMode} onClick={() => settings.setColorblindMode(!settings.colorblindMode)} aria-label="Modo daltonismo" aria-pressed={settings.colorblindMode} /></div>
-          <div className={styles.toggleRow}><span><strong>Avisar al ceder el turno</strong><small>Si te quedan unidades sin actuar, cartas jugables o la fuente de Esencia del turno sin jugar, la primera pulsación avisa y la segunda cede igualmente.</small></span><button className={styles.toggle} data-on={settings.confirmEndTurn} onClick={() => settings.setConfirmEndTurn(!settings.confirmEndTurn)} aria-label="Avisar al ceder el turno" aria-pressed={settings.confirmEndTurn} /></div>
-          <div className={styles.toggleRow}><span><strong>Lanzar hechizos de blanco único al vuelo</strong><small>Si un hechizo solo tiene un objetivo válido, lo aplica directamente sin pedir un segundo clic.</small></span><button className={styles.toggle} data-on={settings.autoSingleTarget} onClick={() => settings.setAutoSingleTarget(!settings.autoSingleTarget)} aria-label="Lanzar hechizos de blanco único al vuelo" aria-pressed={settings.autoSingleTarget} /></div>
-          <div className={styles.toggleRow}><span><strong>Subtítulos tácticos de sonido</strong><small>Muestra rótulos discretos en pantalla cuando suena un golpe, hechizo, baja o cambio de turno.</small></span><button className={styles.toggle} data-on={settings.soundCaptions} onClick={() => settings.setSoundCaptions(!settings.soundCaptions)} aria-label="Subtítulos tácticos de sonido" aria-pressed={settings.soundCaptions} /></div>
-          <div className={styles.toggleRow}><span><strong>Modo para zurdos</strong><small>Invierte la disposición de los paneles laterales durante la batalla.</small></span><button className={styles.toggle} data-on={settings.leftHanded} onClick={() => settings.setLeftHanded(!settings.leftHanded)} aria-label="Modo para zurdos" aria-pressed={settings.leftHanded} /></div>
-          <div className={styles.toggleRow}><span><strong>Cursor grande en el tablero</strong><small>Amplía el anillo de selección y la casilla señalada en el tablero 3D.</small></span><button className={styles.toggle} data-on={settings.largeBoardCursor} onClick={() => settings.setLargeBoardCursor(!settings.largeBoardCursor)} aria-label="Cursor grande en el tablero" aria-pressed={settings.largeBoardCursor} /></div>
-          <div className={styles.toggleRow}><span><strong>Alto contraste en toda la interfaz</strong><small>Refuerza bordes y textos en menús, mazos, galería y batalla.</small></span><button className={styles.toggle} data-on={settings.uiHighContrast} onClick={() => settings.setUiHighContrast(!settings.uiHighContrast)} aria-label="Alto contraste en toda la interfaz" aria-pressed={settings.uiHighContrast} /></div>
-          <div className={styles.toggleRow}><span><strong>Invertir giro de cámara</strong><small>Invierte la rotación horizontal al arrastrar la cámara en batalla.</small></span><button className={styles.toggle} data-on={settings.invertCameraOrbit} onClick={() => settings.setInvertCameraOrbit(!settings.invertCameraOrbit)} aria-label="Invertir giro de cámara" aria-pressed={settings.invertCameraOrbit} /></div>
+          <Toggle label="Presentación al abrir" hint={<>El vídeo de apertura, una vez por visita. <button type="button" className={styles.inlineAction} onClick={() => useOpening.getState().play()}>Verla ahora</button></>} pressed={settings.openingCinematic} onChange={settings.setOpeningCinematic} />
+          <Toggle label="Reducir movimiento" hint="Acorta transiciones, golpes de cámara y partículas." pressed={settings.reducedMotion} onChange={settings.setReducedMotion} />
+          <Toggle label="Reducir destellos" hint="Quita los fogonazos de pantalla de los golpes; el resto de efectos sigue igual." pressed={settings.reduceFlashes} onChange={settings.setReduceFlashes} />
+          <Toggle label="Modo cine en el turno rival" hint="Mientras juega el rival, los paneles y la mano se atenúan para ver el tablero entero; vuelven al empezar tu turno." pressed={settings.cinemaRivalTurn} onChange={settings.setCinemaRivalTurn} />
+          <Toggle label="Alto contraste en el tablero" hint="Nombres, Ataque, Vida y estados de las fichas sobre fondo negro con borde marcado, para leerlos sobre cualquier ilustración." pressed={settings.highContrastPieces} onChange={settings.setHighContrastPieces} />
+          <Toggle label="Mano ampliada" hint="Al pasar el ratón por una carta de tu mano, crece bastante más para leer su texto sin abrir la ficha." pressed={settings.largeHand} onChange={settings.setLargeHand} />
+          <Toggle label="Modo daltonismo" hint={'Cambia el verde de "casilla de despliegue" por ámbar, para no confundirlo con el rojo de "casilla amenazada".'} pressed={settings.colorblindMode} onChange={settings.setColorblindMode} />
+          <Toggle label="Avisar al ceder el turno" hint="Si te quedan unidades sin actuar, cartas jugables o la fuente de Esencia del turno sin jugar, la primera pulsación avisa y la segunda cede igualmente." pressed={settings.confirmEndTurn} onChange={settings.setConfirmEndTurn} />
+          <Toggle label="Lanzar hechizos de blanco único al vuelo" hint="Si un hechizo solo tiene un objetivo válido, lo aplica directamente sin pedir un segundo clic." pressed={settings.autoSingleTarget} onChange={settings.setAutoSingleTarget} />
+          <Toggle label="Subtítulos tácticos de sonido" hint="Muestra rótulos discretos en pantalla cuando suena un golpe, hechizo, baja o cambio de turno." pressed={settings.soundCaptions} onChange={settings.setSoundCaptions} />
+          <Toggle label="Modo para zurdos" hint="Invierte la disposición de los paneles laterales durante la batalla." pressed={settings.leftHanded} onChange={settings.setLeftHanded} />
+          <Toggle label="Cursor grande en el tablero" hint="Amplía el anillo de selección y la casilla señalada en el tablero 3D." pressed={settings.largeBoardCursor} onChange={settings.setLargeBoardCursor} />
+          <Toggle label="Alto contraste en toda la interfaz" hint="Refuerza bordes y textos en menús, mazos, galería y batalla." pressed={settings.uiHighContrast} onChange={settings.setUiHighContrast} />
+          <Toggle label="Invertir giro de cámara" hint="Invierte la rotación horizontal al arrastrar la cámara en batalla." pressed={settings.invertCameraOrbit} onChange={settings.setInvertCameraOrbit} />
           <div className={styles.control}>
             <label htmlFor="uiTextScale">Tamaño de texto de la interfaz</label>
             <select
@@ -270,6 +264,9 @@ export function SettingsPage() {
             </select>
             <output>{DIFFICULTY_OPTIONS.find((option) => option.value === settings.aiDifficulty)?.hint}</output>
           </div>
+          <Toggle label="Dificultad adaptable" hint="Sube un peldaño si ganas casi siempre y baja uno si no ganas nunca." pressed={settings.dynamicDifficulty} onChange={settings.setDynamicDifficulty} />
+          <Toggle label="El rival aprende de ti" hint="En Difícil y Maestro tiene en cuenta cómo atacas y qué cartas le han ganado. No sale de este equipo." pressed={settings.aiLearns} onChange={settings.setAiLearns} />
+          <RivalMemory />
           <div className={styles.control}>
             <label htmlFor="aiDelay">Pausa de la IA</label>
             <input id="aiDelay" type="range" min="150" max="1200" step="50" value={settings.aiDelayMs} onChange={(event) => settings.setAiDelay(Number(event.target.value))} />

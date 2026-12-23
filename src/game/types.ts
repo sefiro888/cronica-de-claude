@@ -641,6 +641,14 @@ export interface AnimationEvent {
 export type BoardLayoutId = 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads'
   | 'centaur-steppe' | 'minotaur-maze' | 'orc-bastion' | 'colossus-valley' | 'goblin-illustrated';
 
+/** Recuerdo local de la IA; nunca contiene cartas de la mano ni del mazo. */
+export interface AiMemory {
+  /** Veces que cada carta del jugador fue decisiva en una derrota de la IA. */
+  readonly feared?: Readonly<Record<string, number>>;
+  /** Parte de sus ataques que el jugador dirige al Nexo, de 0 a 1. */
+  readonly rush?: number;
+}
+
 export interface MatchState {
   /** Forma del campo: se conserva en guardados y en la partida compartida. */
   readonly boardLayout?: BoardLayoutId;
@@ -653,6 +661,8 @@ export interface MatchState {
   readonly mist?: readonly { readonly position: Position; readonly creator: PlayerId }[];
   /** Mejora 24: carácter elegido para la IA en «Jugar»; sin él, el de su facción. */
   readonly aiPersonality?: 'aggressive' | 'guarded' | 'opportunist';
+  /** Lo que la IA recuerda de partidas anteriores contra este jugador (solo en su equipo). */
+  readonly aiMemory?: AiMemory;
   /** Restos de unidades destruidas; no bloquean la casilla. */
   readonly spoils?: readonly Position[];
   readonly pendingDecisions?: readonly BoardDecision[];

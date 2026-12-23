@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { COMMANDER_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, type MatchState, type PlayerId } from '../../game'
+import { useAiMemory } from '../../store/aiMemory'
 import { cardsPlayedBy, useCardStats } from '../../store/cardStats'
 import { evaluateAchievements, type Achievement } from '../../store/achievements'
 import { useMatchStore } from '../../store/match'
@@ -114,6 +115,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     const startedDeck = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[me].commanderId]?.faction)
     // Mejora 121: cada carta jugada desde la mano suma una partida (y una victoria si se ganó).
     useCardStats.getState().record(cardsPlayedBy(useMatchStore.getState().matchLog, me), match.winner === me)
+    if (!isPvp) useAiMemory.getState().learn(match, useMatchStore.getState().matchLog, me)
     if (startedDeck) useDecks.getState().recordResult(startedDeck.id, match.winner === me)
     // Los sobres son siempre de la facción con la que se ha jugado (decisión del 23 dic.).
     const collection = useCollection.getState()

@@ -81,10 +81,11 @@ import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFa
 import { useNetworkStore } from '../store/network'
 import { rejoinRoom } from '../multiplayer/room'
 import { clearTicket, readTicket } from '../multiplayer/ticket'
-import { usePreferences } from '../store/preferences'
+import { MIRROR_RIVAL, usePreferences } from '../store/preferences'
 import { fixtureSeed, playerMatchUp, useLeague } from '../store/league'
 import { isLeagueStamped, leagueStandingNote, leagueMatchIsPrepared, leagueMatchKey, leagueStartOf, playerLeagueResult, prepareLeagueMatch } from '../league/battle'
 import { opponentForFloor, towerBattleSetup, prepareTowerMatch, towerCanEnter, towerMatchIsPrepared, useTower } from '../store/tower'
+import { adaptiveDifficulty } from '../store/adaptiveDifficulty'
 import { summarizeRecords, useRecords } from '../store/records'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { withBase } from '../utils/assets'
@@ -429,7 +430,8 @@ export function BattlePage() {
     // En multijugador el bando 'ai' del motor es un humano de verdad (el
     // invitado): este bot nunca debe jugar por él.
     enabled: !room && !rejoining,
-    difficulty: preferences.aiDifficulty,
+    difficulty: preferences.dynamicDifficulty ? adaptiveDifficulty(preferences.aiDifficulty, useRecords.getState().records) : preferences.aiDifficulty,
+    learns: preferences.aiLearns,
     personality: preferences.rivalPersonality,
     // En ritmo cinemático la IA respira entre jugadas: si encadena una carta
     // detrás de otra, la segunda tapa el resultado de la primera.
@@ -490,6 +492,7 @@ export function BattlePage() {
     // Además del mazo propio, cuenta el rival elegido: si se cambia de rival
     // en «Jugar» y la partida guardada era contra otro, hay que empezar una
     // nueva o el ajuste no tendría ningún efecto hasta terminar la anterior.
+    const mirrored = !towerRun && preferences.opponentDeckId === MIRROR_RIVAL
     const chosenOpponent = towerOpponentId
       ? STARTER_DECKS.find((deck) => deck.id === towerOpponentId)
       : preferences.opponentDeckId === 'random'
@@ -508,7 +511,8 @@ export function BattlePage() {
       && !isLeagueStamped(store.match)
       && store.match.players.player.commanderId === commanderElegido
       && store.match.boardLayout === boardLayoutForScenario(resolveScenario(preferences.scenario, selectedDeck.faction))
-      && (!chosenOpponent || store.match.players.ai.commanderId === chosenOpponent.commanderId),
+      && (mirrored ? store.match.players.ai.commanderId === commanderElegido
+        : !chosenOpponent || store.match.players.ai.commanderId === chosenOpponent.commanderId),
     )
     if (towerRun) {
       if (!store.match || !towerMatchIsPrepared(store.match, towerRun)) {
@@ -527,7 +531,7 @@ export function BattlePage() {
       useMatchStore.getState().startMatch(
         deckIdEnJuego,
         forcedSeed,
-        chosenOpponent?.id,
+        mirrored ? MIRROR_RIVAL : chosenOpponent?.id,
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
       )
     }

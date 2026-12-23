@@ -13,6 +13,16 @@ export type ScenarioId = 'auto' | 'aether-citadel' | 'sanctuary' | 'caldera' | '
   | 'llanura-centauros' | 'laberinto-minotauros' | 'bastion-orcos' | 'ciudadela-alba' | 'carcel-grillete'
 export type AiDifficulty = 'easy' | 'normal' | 'hard' | 'master'
 export type UiTextScale = 'normal' | 'large' | 'xlarge'
+/** Rival espejo (2.7): valor de `opponentDeckId` que pide jugar contra tu propio mazo. */
+export const MIRROR_RIVAL = 'espejo'
+
+export const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: string }[] = [
+  { value: 'easy', label: 'Fácil', hint: 'Pelea en el tablero, pero no remata tu Nexo. Ideal para aprender.' },
+  { value: 'normal', label: 'Normal', hint: 'Ataca en cuanto tiene algo a tiro. Directo y previsible.' },
+  { value: 'hard', label: 'Difícil', hint: 'Planea el turno entero, protege a los suyos y mide tus amenazas.' },
+  { value: 'master', label: 'Maestro', hint: 'Además imagina tu respuesta antes de decidirse. El rival más duro.' },
+]
+
 export type RivalPersonality = 'auto' | 'aggressive' | 'guarded' | 'opportunist'
 /** Mejora 77: atajos de la batalla que el jugador puede cambiar. */
 export type BindableAction = 'endTurn' | 'tuckHand' | 'overview' | 'inspect'
@@ -38,6 +48,10 @@ export interface PreferencesState {
   aiDifficulty: AiDifficulty
   /** Mejora 24: carácter del rival; `auto` usa el de su facción. */
   rivalPersonality: RivalPersonality
+  /** 2.5: la IA tiene en cuenta cómo sueles jugar (solo en Difícil y Maestro). */
+  aiLearns: boolean
+  /** 2.6: la dificultad sube o baja un peldaño según tus últimas partidas. */
+  dynamicDifficulty: boolean
   keyBindings: Readonly<Record<BindableAction, string>>
   selectedDeckId: string
   /**
@@ -129,6 +143,8 @@ export interface PreferencesState {
   setAiDelay: (delay: number) => void
   setAiDifficulty: (difficulty: AiDifficulty) => void
   setRivalPersonality: (personality: RivalPersonality) => void
+  setAiLearns: (enabled: boolean) => void
+  setDynamicDifficulty: (enabled: boolean) => void
   /** Asigna una letra a una acción; devuelve false si la letra está reservada o ya en uso. */
   setKeyBinding: (action: BindableAction, key: string) => boolean
   resetKeyBindings: () => void
@@ -176,6 +192,8 @@ const defaults = {
   aiDelayMs: 520,
   aiDifficulty: 'normal' as AiDifficulty,
   rivalPersonality: 'auto' as RivalPersonality,
+  aiLearns: true,
+  dynamicDifficulty: false,
   keyBindings: DEFAULT_KEY_BINDINGS,
   selectedDeckId: 'furia-caldera',
   opponentDeckId: 'random',
@@ -221,6 +239,8 @@ export const usePreferences = create<PreferencesState>()(
       setAiDelay: (aiDelayMs) => set({ aiDelayMs }),
       setAiDifficulty: (aiDifficulty) => set({ aiDifficulty }),
       setRivalPersonality: (rivalPersonality) => set({ rivalPersonality }),
+      setAiLearns: (aiLearns) => set({ aiLearns }),
+      setDynamicDifficulty: (dynamicDifficulty) => set({ dynamicDifficulty }),
       setKeyBinding: (action, key) => {
         const letter = key.toLowerCase()
         const current = usePreferences.getState().keyBindings

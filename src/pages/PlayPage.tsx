@@ -4,7 +4,8 @@ import { SCENARIO_OPTIONS as SCENARIOS } from '../battle/scenarioCatalog'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
-import { usePreferences, type AiDifficulty, type RivalPersonality, type ScenarioId } from '../store/preferences'
+import { adaptiveDifficulty } from '../store/adaptiveDifficulty'
+import { DIFFICULTY_OPTIONS, MIRROR_RIVAL, usePreferences, type AiDifficulty, type RivalPersonality, type ScenarioId } from '../store/preferences'
 import { useRecords } from '../store/records'
 import { factionRank, factionRankLine } from '../store/factionRank'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
@@ -80,13 +81,6 @@ const PERSONALITIES: readonly { value: RivalPersonality; label: string; hint: st
   { value: 'opportunist', label: 'Oportunista', hint: 'Se arrima a tus unidades más débiles para rematarlas.' },
 ]
 
-/** Opciones del rival: el sorteo de siempre, o cualquiera de las demás facciones. */
-const DIFFICULTIES: readonly { value: AiDifficulty; label: string; hint: string }[] = [
-  { value: 'easy', label: 'Fácil', hint: 'Pelea en el tablero pero no remata tu Nexo.' },
-  { value: 'normal', label: 'Normal', hint: 'Ataca en cuanto tiene algo a tiro.' },
-  { value: 'hard', label: 'Difícil', hint: 'Estudia el tablero entero antes de mover.' },
-]
-
 
 export function PlayPage() {
   const navigate = useNavigate()
@@ -115,7 +109,9 @@ export function PlayPage() {
     return () => window.clearTimeout(timer)
   }, [deck, preferences.scenario, commanderId, rival])
   const summary = useMemo(() => rival && rivalSummary(rival), [rival])
-  const rivalHint = rival
+  const rivalHint = preferences.opponentDeckId === MIRROR_RIVAL
+    ? 'Tus mismas cartas y tu mismo comandante, en manos de la IA. Solo cuenta jugar mejor.'
+    : rival
     ? DECK_DESCRIPTIONS[rival.faction] ?? ''
     // El número sale del catálogo: decía «las otras cinco» a mano y se quedó
     // viejo en cuanto entró la séptima facción.
@@ -185,6 +181,7 @@ export function PlayPage() {
             onChange={(event) => preferences.setOpponentDeck(event.target.value)}
           >
             <option value="random">Al azar</option>
+            <option value={MIRROR_RIVAL}>Espejo · tu propio mazo</option>
             {STARTER_DECKS.filter((candidate) => candidate.id !== deck?.id).map((candidate) => (
               <option key={candidate.id} value={candidate.id}>
                 {COMMANDER_BY_ID[candidate.commanderId]?.name} · {candidate.name}
@@ -207,11 +204,12 @@ export function PlayPage() {
             value={preferences.aiDifficulty}
             onChange={(event) => preferences.setAiDifficulty(event.target.value as AiDifficulty)}
           >
-            {DIFFICULTIES.map((option) => (
+            {DIFFICULTY_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
             ))}
           </select>
-          <small>{DIFFICULTIES.find((option) => option.value === preferences.aiDifficulty)?.hint}</small>
+          <small>{DIFFICULTY_OPTIONS.find((option) => option.value === preferences.aiDifficulty)?.hint}</small>
+          {preferences.dynamicDifficulty && <small data-testid="dificultad-adaptada">Adaptable: ahora jugaría en {DIFFICULTY_OPTIONS.find((option) => option.value === adaptiveDifficulty(preferences.aiDifficulty, records))?.label}.</small>}
         </div>
         <div className={styles.setupField}>
           <label htmlFor="personality">Carácter</label>
