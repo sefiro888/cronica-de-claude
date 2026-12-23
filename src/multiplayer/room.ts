@@ -1,4 +1,5 @@
 import type { RealtimeChannel } from '@supabase/supabase-js'
+import { holdUpdates } from '../services/liveUpdate'
 import { supabase } from './supabaseClient'
 
 export type RoomRole = 'host' | 'guest'
@@ -50,6 +51,8 @@ const SUBSCRIBE_TIMEOUT_MS = 12_000
 /** Crea la sala y el canal de tiempo real compartido, ya suscrito. */
 const connect = (code: string, role: RoomRole): Room => {
   const selfId = randomPeerId()
+  // Con la sala abierta la página no se recarga sola aunque salga una versión nueva.
+  const releaseUpdates = holdUpdates()
   let status: RoomStatus = 'waiting'
   let errorReason: string | undefined
   const statusListeners = new Set<(status: RoomStatus) => void>()
@@ -129,6 +132,7 @@ const connect = (code: string, role: RoomRole): Room => {
       return () => listeners.delete(listener)
     },
     leave: () => {
+      releaseUpdates()
       clearTimeout(timeout)
       setStatus('closed')
       statusListeners.clear()

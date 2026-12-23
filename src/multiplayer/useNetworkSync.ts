@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { createMatch, mulliganOpeningHand, reorderTopCards, STARTER_DECKS, type GameAction, type MatchState } from '../game'
+import { COMMANDER_BY_ID, createMatch, mulliganOpeningHand, reorderTopCards, STARTER_DECKS, type GameAction, type MatchState } from '../game'
 import { deriveSeed } from '../game/random'
 import { useMatchStore } from '../store/match'
 import { useNetworkStore } from '../store/network'
@@ -106,6 +106,13 @@ export const guestMatchView = (match: MatchState): MatchState => {
     } },
   }
 }
+
+/** El campo que comparten los dos, ya resuelto. Tras recargar, el anfitrión solo
+ * conserva «según tu facción», y cada lado lo entendía con la suya. */
+const sharedScene = (match: MatchState) => resolveScenario(
+  useNetworkStore.getState().scenario ?? usePreferences.getState().scenario,
+  COMMANDER_BY_ID[match.players.player.commanderId]?.faction,
+)
 
 export const useNetworkSync = (
   room: Room | undefined,
@@ -237,7 +244,7 @@ export const useNetworkSync = (
       if (role !== 'host') return
       const store = useMatchStore.getState()
       room.send('deck', presentacion)
-      if (store.match) room.send('state', { match: guestMatchView(store.match), presentation: presentationFor(store), scenario: useNetworkStore.getState().scenario ?? usePreferences.getState().scenario })
+      if (store.match) room.send('state', { match: guestMatchView(store.match), presentation: presentationFor(store), scenario: sharedScene(store.match) })
     })
 
     // Si el anfitrión rechaza la jugada del invitado (turno equivocado, ya
@@ -317,7 +324,7 @@ export const useNetworkSync = (
             // dispatch ya extrajo los eventos del motor para la presentación local.
             // Transportamos únicamente los nuevos para que el invitado los presente también.
             const events = state.pendingAnimations.filter((event) => !previousIds.has(event.id))
-            room.send('state', { match: guestMatchView({ ...state.match, animations: events }), presentation: presentationFor(state), message: state.history[state.history.length - 1], scenario: useNetworkStore.getState().scenario ?? usePreferences.getState().scenario })
+            room.send('state', { match: guestMatchView({ ...state.match, animations: events }), presentation: presentationFor(state), message: state.history[state.history.length - 1], scenario: sharedScene(state.match) })
           }
         })
       : undefined

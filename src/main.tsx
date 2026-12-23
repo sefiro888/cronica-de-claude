@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
+import { watchUpdates } from './services/liveUpdate'
 import '@fontsource/cinzel/latin-500.css'
 import '@fontsource/cinzel/latin-700.css'
 import '@fontsource/cinzel/latin-900.css'
@@ -21,14 +22,7 @@ import './styles/global.css'
  * recarga automáticamente en cuanto el navegador confirma el cambio de
  * controlador, así el usuario nunca llega a pisar esa ventana rota.
  */
-if ('serviceWorker' in navigator) {
-  let reloading = false
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloading) return
-    reloading = true
-    window.location.reload()
-  })
-}
+if ('serviceWorker' in navigator) watchUpdates(navigator.serviceWorker, () => window.location.reload())
 
 const root = document.getElementById('root')
 

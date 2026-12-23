@@ -2,6 +2,7 @@ import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMatch, STARTER_DECKS, type AnimationEvent } from '../game'
 import { useMatchStore } from '../store/match'
+import { usePreferences } from '../store/preferences'
 import { useNetworkStore } from '../store/network'
 import type { Room, RoomRole, RoomStatus } from './room'
 import { OFFLINE_INTENT_MESSAGE, useNetworkSync } from './useNetworkSync'
@@ -119,6 +120,15 @@ describe('presentación de partidas en red', () => {
     expect(packet.match.players.player.hand.every((card: { cardId: string }) => card.cardId === 'hidden-card')).toBe(true)
     expect(packet.match.players.player.deck.every((card: { cardId: string }) => card.cardId === 'hidden-card')).toBe(true)
     expect(packet.match.players.ai.deck).toEqual(initial.players.ai.deck)
+  })
+
+  it('tras recargar, el anfitrión manda el campo ya resuelto y no «según tu facción»', () => {
+    usePreferences.setState({ scenario: 'auto' })
+    useMatchStore.getState().startFromMatch(match())
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('resync', {})
+    expect(send.mock.calls.filter(([event]) => event === 'state').at(-1)![1].scenario).toBe('caldera')
   })
 
   it('el invitado conserva ataque, muerte y repetición y evita eventos duplicados', () => {

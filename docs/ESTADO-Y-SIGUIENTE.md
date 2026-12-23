@@ -23,6 +23,12 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas** (`RUN_LIVE_PVP=1`): partida completa entre dos navegadores por el servidor real,
   con reconexión y revancha. Las dos pruebas estaban anticuadas: comparaban cartas y semilla
   que viajan ocultas desde la mejora 136.
+- **Publicado y comprobado** en la web real (`98a6152`): dos navegadores por el enlace, en la
+  misma partida. Actions en verde.
+- **Corregido después, pendiente de publicar**: la primera visita recargaba la página al
+  instalarse el juego y se perdía la sala recién creada (`services/liveUpdate.ts`: ni en la
+  primera visita ni con sala abierta); y tras esa recarga cada uno veía su propio escenario.
+  No se publica mientras el propietario esté jugando: una versión nueva recarga la página.
 - **Limitaciones**: en red solo barajas del juego (ni mazos propios ni híbridos).
 
 ## Imagen y sonido: el tablero respira (23 de diciembre de 2026, Claude) — VIGENTE
