@@ -4,13 +4,13 @@ import { cardFrameFor } from '../presentation/cardFrames'
 import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTexture'
 import { Html, OrbitControls, PerformanceMonitor, useCursor, useTexture } from '@react-three/drei'
 import { BudgetSparkles } from './BudgetSparkles'
-import { ScenePrecompile } from './ScenePrecompile'
+import { FirstFrame, ScenePrecompile } from './ScenePrecompile'
 import { breatheCellLights, cellLightMaterial } from './cellLight'
 import { TERRAIN_STYLE } from './terrain/obstacleModels'
 import { PARTICLE_BUDGET_LOW, ParticleBudgetContext } from './particleBudget'
 import { summarizePerf, usePerfLog } from '../store/perfLog'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
-import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
@@ -23,9 +23,12 @@ import { formationAttackBonus } from '../game/tercios'
 import type { MovementHazard } from '../game/movementHazard'
 import { MovementHazardMarker } from './grid/MovementHazardMarker'
 import { FactionGroundMarkers } from './grid/FactionGroundMarkers'
+import { ScorchedGround } from './ground/ScorchedGround'
 import { FieldRuleMarks } from './grid/FieldRuleMarks'
 import type { GraphicsQuality, ScenarioId } from '../store/preferences'
 import { withBase } from '../utils/assets'
+import { useThreshold } from '../layout/thresholdStore'
+import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { GameIcon } from '../components/GameIcon'
 import { boardSlabGeometry } from './grid/boardSlabGeometry'
 import { BoardRim } from './grid/BoardRim'
@@ -44,6 +47,8 @@ import { NexusMend } from './NexusMend'
 import { FinalSnapshot } from './FinalSnapshot'
 import { RoutePreview } from './RoutePreview'
 import { EdgeMist } from './EdgeMist'
+import { BoardUnavailable } from './BoardUnavailable'
+import { ContextWatch } from './ContextWatch'
 import { FactionTrail } from './FactionTrail'
 import { FieldAir } from './FieldAir'
 import { STILL, idleKindOf, idlePose } from './idlePose'
@@ -248,6 +253,8 @@ interface Board3DProps {
 /** Referencia estable para cuando no hay cola: evita re-renderizar por una lista nueva vacía. */
 const EMPTY_EVENTS: readonly AnimationEvent[] = []
 
+/** Todos los tableros menos el de los enanos son planos. */
+const flatElevation = () => 0
 const boardX = gridToWorldX
 const boardZ = gridToWorldZ
 
@@ -565,22 +572,6 @@ function LavaTileMaterial({ map, variant, material }: { map: Texture; variant: n
 }
 
 /**
- * Monta lo decorativo un momento después que el tablero. Con todo lo nuevo
- * (clima, coronas, marco, estandartes...) el primer fotograma tardaba tanto
- * en dibujarse que las fichas aparecían segundos tarde en equipos lentos.
- * Así se juega igual de pronto que antes y la decoración entra después.
- */
-const DECOR_DELAY_MS = 1200
-function useDeferredDecor(): boolean {
-  const [ready, setReady] = useState(false)
-  useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), DECOR_DELAY_MS)
-    return () => window.clearTimeout(timer)
-  }, [])
-  return ready
-}
-
-/**
  * Mejora 9 · lectura al alejar la cámara. Las etiquetas usan `distanceFactor`,
  * así que su tamaño efectivo es 8.6 / (2·tan(22°)·distancia): ×0,96 en el
  * encuadre de partida, pero ×0,66 al alejarse del todo, y el nombre bajaba a
@@ -659,10 +650,10 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
     ? own ? '#dce0d0' : '#becdc3'
     : ZONE_TINTS_BY_STYLE[terrainStyle][zone][(position.x * 7 + position.y * 13) % 3]!
   const hazardColor = hazard ? hazard.deaths > 0 ? '#ff5c52' : '#ffc04d' : undefined
-  const color = hazardColor ?? (valid ? mixColor(tint, validColor, 0.3) : scorched ? '#c96a4a' : hovered && !occupied ? '#ffe9c0' : tint)
+  const color = hazardColor ?? (valid ? mixColor(tint, validColor, 0.3) : scorched ? '#5a3226' : hovered && !occupied ? '#ffe9c0' : tint)
   const emissive = hazard ? (hazard.deaths > 0 ? '#a91e19' : '#8a4e0a') : valid
     ? validEmissive
-    : scorched ? '#7a2c12'
+    : scorched ? '#5c1c08'
     : hovered && !occupied ? '#4a3c22'
     : threatened ? '#5e1414'
     : deployRow ? '#4a3410'
@@ -721,77 +712,9 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
         </mesh>
       </>}
       <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} scenario={scenario} />
-      {scorched && <ScorchMarks position={position} reducedMotion={reducedMotion} />}
+      {scorched && <ScorchedGround position={position} surfaceY={height / 2} reducedMotion={reducedMotion} />}
       {marked && <PlanMarker surfaceY={height / 2 + .02} />}
     </mesh>
-  )
-})
-
-/**
- * Terreno dibujado sobre la casilla: bloques de escombro para las ruinas y una
- * empalizada baja para la cobertura. Va como hijo de la losa, así que hereda su
- * posición y se mueve con ella.
- *
- * Las formas se derivan de la posición (no del azar) para que el mismo mapa se
- * vea siempre igual sin guardar nada extra en el estado.
- */
-/**
- * Casilla abrasada: brasas subiendo y un rescoldo que respira en el suelo.
- *
- * Hasta ahora «abrasada» era solo un cambio de color de la losa. Es un efecto
- * que PERSISTE varios turnos y que cambia cómo se juega esa casilla, así que
- * merece leerse como fuego de verdad y no como una losa pintada de naranja —
- * sobre todo ahora que el resaltado sigue la textura y tiñe menos.
- *
- * Va como hijo de la losa, igual que el terreno, así que hereda su posición.
- */
-const ScorchMarks = memo(function ScorchMarks({ position, reducedMotion }: { position: Position; reducedMotion: boolean }) {
-  const embers = useRef<Group>(null)
-  const glow = useRef<Mesh>(null)
-  const texture = useMemo(() => glowTexture('ember'), [])
-  // El desfase por casilla evita que todas las brasas del tablero suban a la vez.
-  const offset = useMemo(() => ((position.x * 7 + position.y * 13) % 10) / 10, [position.x, position.y])
-  const seeds = useMemo(
-    () => Array.from({ length: 5 }, (_, index) => ({
-      x: Math.cos(index * 2.1 + offset * 6) * 0.22,
-      z: Math.sin(index * 1.6 + offset * 6) * 0.22,
-      speed: 0.5 + (index % 3) * 0.22,
-      phase: (index / 5 + offset) % 1,
-    })),
-    [offset],
-  )
-  useFrame(({ clock }) => {
-    if (reducedMotion) return
-    const t = clock.elapsedTime
-    embers.current?.children.forEach((child, index) => {
-      const seed = seeds[index]!
-      // Ciclo propio por brasa: sube, se apaga y vuelve a nacer abajo.
-      const life = (t * seed.speed + seed.phase) % 1
-      child.position.set(seed.x * (1 + life * 0.6), 0.06 + life * 0.5, seed.z * (1 + life * 0.6))
-      child.scale.setScalar(Math.max(0.001, Math.sin(life * Math.PI) * 0.13))
-    })
-    if (glow.current) {
-      const material = glow.current.material as MeshBasicMaterial
-      material.opacity = 0.24 + Math.sin(t * 1.8 + offset * 6) * 0.1
-    }
-  })
-  return (
-    <group position={[0, 0.06, 0]}>
-      {/* Rescoldo a ras: la mancha caliente sobre la piedra. */}
-      <mesh ref={glow} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
-        <circleGeometry args={[0.36, 20]} />
-        <meshBasicMaterial map={texture} color="#ff7a2e" transparent opacity={0.24} blending={AdditiveBlending} depthWrite={false} />
-      </mesh>
-      {!reducedMotion && (
-        <group ref={embers}>
-          {seeds.map((_, index) => (
-            <sprite key={index}>
-              <spriteMaterial map={texture} color="#ffb14d" transparent blending={AdditiveBlending} depthWrite={false} />
-            </sprite>
-          ))}
-        </group>
-      )}
-    </group>
   )
 })
 
@@ -1604,7 +1527,6 @@ function Nexus({
   /** Unidades vivas de este bando, para el recuento junto al Nexo. */
   units?: number
 }) {
-  const decorReady = useDeferredDecor()
   const [hovered, setHovered] = useState(false)
   useCursor(hovered && targetable)
   const [justHit, setJustHit] = useState(false)
@@ -1767,7 +1689,7 @@ function Nexus({
       </group>
       </group>
       <NexusMend health={health} reducedMotion={reducedMotion} />
-      {decorReady && !collapse?.settled && <NexusCrown color={form?.tint ?? color} form={form} damage={damage} hitAt={hitAt} collapsing={Boolean(collapse)} reducedMotion={reducedMotion} />}
+      {!collapse?.settled && <NexusCrown color={form?.tint ?? color} form={form} damage={damage} hitAt={hitAt} collapsing={Boolean(collapse)} reducedMotion={reducedMotion} />}
       {collapse && <NexusRupture key={collapse.id} durationMs={collapse.durationMs} tone={color}
         stoneColors={[stone.base, stone.shaft, stone.crown]} reducedMotion={reducedMotion || Boolean(collapse.settled)} />}
       {/* Volumen invisible: conserva el clic/hover en 3D sin gastar una textura. */}
@@ -2166,8 +2088,7 @@ function LoadingStage() {
   )
 }
 
-function Scene(props: Board3DProps) {
-  const decorReady = useDeferredDecor()
+function Scene(props: Board3DProps & { onBuilt: () => void }) {
   // Mejora 109: el evento de victoria dura menos de un segundo; la escena la
   // recuerda para que el emblema del ganador se quede sobre el Nexo caído.
   const [victory, setVictory] = useState<AnimationEvent>()
@@ -2381,18 +2302,20 @@ function Scene(props: Board3DProps) {
         ) : (
           <SanctuaryScenario quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} />
         )}
-        <ScenePrecompile key={props.scenario} />
+        <ScenePrecompile key={props.scenario} onBuilt={props.onBuilt} />
       </Suspense>
       </group>
-      {/* Clima, luz de tensión, criaturas lejanas y cicatrices: dentro del
+      {/* Todo entra desde el principio: lo que llegaba más tarde cambiaba las
+          luces y obligaba a compilar otra vez el campo entero, ya a la vista.
+          Clima, luz de tensión, criaturas lejanas y cicatrices: dentro del
           proveedor de clima porque leen su tensión. */}
-      {decorReady && <BattleSkies style={terrainStyle} scenario={props.scenario} quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} turn={props.state.turn} />}
+      <BattleSkies style={terrainStyle} scenario={props.scenario} quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} turn={props.state.turn} />
       </BattleClimateProvider>
       <group name="battle-view" rotation={[0, props.localPlayerId === 'ai' ? Math.PI : 0, 0]}>
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
-      {decorReady && props.quality !== 'low' && <FieldAir key={props.scenario} scenario={props.scenario} board={props.state.board} reducedMotion={props.reducedMotion} />}
-      {decorReady && !props.photoMode && <PrepareCombatEffects cardIds={matchSpellIds} />}
+      {props.quality !== 'low' && <FieldAir key={props.scenario} scenario={props.scenario} board={props.state.board} reducedMotion={props.reducedMotion} />}
+      {!props.photoMode && <PrepareCombatEffects cardIds={matchSpellIds} />}
       {/* Nombrado para que el reflejo del agua lo omita (ver ReflectiveWater). */}
       <group name={REFLECTION_SKIP_CELLS}>
       {CELL_POSITIONS.map((position) => {
@@ -2436,7 +2359,8 @@ function Scene(props: Board3DProps) {
         )
       })}
       </group>
-      <FactionGroundMarkers mist={props.state.mist} spoils={props.state.spoils} gates={props.state.gates} board={props.state.board} />
+      <FactionGroundMarkers mist={props.state.mist} spoils={props.state.spoils} gates={props.state.gates} sunken={props.state.sunkenUnits} board={props.state.board}
+        localPlayerId={props.localPlayerId} reducedMotion={props.reducedMotion} elevationOf={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : flatElevation} />
       <FieldRuleMarks rules={props.state.rules} highGround={props.state.highGround} holder={centerHolder(props.state, props.localPlayerId)} />
       {!props.photoMode && props.focusedHazard && props.movementHazards?.get(cellKey(props.focusedHazard))?.losses.map((loss) => {
         const piece = props.state.board.find((candidate) => candidate.instanceId === loss.pieceId)
@@ -2493,13 +2417,13 @@ function Scene(props: Board3DProps) {
       {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle}
         player={COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction}
         rival={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction} reducedMotion={props.reducedMotion} />}
-      {decorReady && <FactionFrame
+      <FactionFrame
         factions={{
           player: COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction,
           ai: COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction,
         }}
         reducedMotion={props.reducedMotion}
-      />}
+      />
       <BoardAtmosphere terrainStyle={terrainStyle} quality={props.quality} reducedMotion={props.reducedMotion} />
       {/* Y encima, lo que se mueve con dirección: la brasa sube, la nieve cae
           de lado, la hoja baja dando tumbos. `BoardAtmosphere` solo titila en
@@ -2728,6 +2652,28 @@ function PerfTelemetry({ scenario, quality }: { scenario: string; quality: strin
   return null
 }
 
+/**
+ * Ahorro de batería (F53): el lienzo dibuja a petición y aquí se le pide
+ * treinta veces por segundo, la mitad de trabajo para la gráfica.
+ */
+function ThirtyFrames() {
+  const invalidate = useThree((state) => state.invalidate)
+  useEffect(() => {
+    let handle = 0
+    let due = 0
+    const tick = (now: number) => {
+      handle = requestAnimationFrame(tick)
+      // Medio fotograma de margen: a 60 Hz, 33,3 exactos caerían a veinte.
+      if (now < due - 8) return
+      due = now + 1000 / 30
+      invalidate()
+    }
+    handle = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(handle)
+  }, [invalidate])
+  return null
+}
+
 const hasWebGL = (): boolean => {
   try {
     const canvas = document.createElement('canvas')
@@ -2740,6 +2686,18 @@ const hasWebGL = (): boolean => {
 export function Board3D(props: Board3DProps) {
   const [resolutionFactor, setResolutionFactor] = useState(1)
   const webglReady = useMemo(() => hasWebGL(), [])
+  const [contextLost, setContextLost] = useState(false)
+  const loseContext = useCallback(() => setContextLost(true), [])
+  // Nada se dibuja hasta tener el escenario entero y compilado (ScenePrecompile).
+  const [built, setBuilt] = useState(false)
+  const [shown, setShown] = useState(false)
+  const markBuilt = useCallback(() => setBuilt(true), [])
+  const markShown = useCallback(() => { setShown(true); useThreshold.setState({ ready: true }) }, [])
+  useEffect(() => {
+    // Un escenario que no termina de llegar no puede dejar la batalla a oscuras.
+    const limit = window.setTimeout(markBuilt, 9000)
+    return () => window.clearTimeout(limit)
+  }, [markBuilt])
   // Calidad automática (V100): la primera vez que se baja la resolución por
   // fotogramas lentos se avisa unos segundos, para que no parezca un fallo.
   const [lowResNotice, setLowResNotice] = useState<'shown' | 'done' | null>(null)
@@ -2748,16 +2706,7 @@ export function Board3D(props: Board3DProps) {
     const timer = window.setTimeout(() => setLowResNotice('done'), 4500)
     return () => window.clearTimeout(timer)
   }, [lowResNotice])
-  if (!webglReady) {
-    return (
-      <div className={styles.viewport} data-testid="battle-board" style={{ display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center' }}>
-        <div style={{ maxWidth: 420, padding: 24, borderRadius: 16, background: 'rgba(12,15,24,0.92)', border: '1px solid rgba(239,202,119,0.4)' }}>
-          <h2 style={{ margin: '0 0 8px', color: 'var(--gold)' }}>WebGL no disponible</h2>
-          <p style={{ margin: 0, fontSize: 14, opacity: 0.85 }}>Tu navegador o tarjeta gráfica tiene la aceleración 3D desactivada. Activa la aceleración por hardware en el navegador para ver el tablero 3D.</p>
-        </div>
-      </div>
-    )
-  }
+  if (!webglReady || contextLost) return <BoardUnavailable scenario={props.scenario} lost={contextLost} />
   const baseDpr: [number, number] = props.batterySaver ? [0.75, 1] : props.quality === 'high' ? [1, 2] : props.quality === 'medium' ? [1, 1.5] : [0.75, 1]
   // La escena llena limita la GPU integrada. Reducir solo el lienzo conserva
   // nítidos los textos HTML y evita cambiar de decorado durante un combate.
@@ -2774,9 +2723,12 @@ export function Board3D(props: Board3DProps) {
           tampoco se ve. Dibujar sin pausa bloqueaba incluso el foco del
           inspector por software. React y OrbitControls invalidan los cambios. */}
       <Canvas style={{ position: 'absolute', left: 'calc(-1 * var(--scene-bleed, 0px))', width: 'calc(100% + 2 * var(--scene-bleed, 0px))' }}
-        frameloop={props.reducedMotion || props.renderPaused ? 'demand' : 'always'}
+        frameloop={!built ? 'never' : props.reducedMotion || props.renderPaused || props.batterySaver ? 'demand' : 'always'}
         shadows={props.quality === 'low' || props.batterySaver ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low' && !props.batterySaver, alpha: false }}>
-        {!props.reducedMotion && !props.renderPaused && !props.photoMode && <PerformanceMonitor
+        <ContextWatch onLost={loseContext} />
+        {built && <FirstFrame onShown={markShown} />}
+        {props.batterySaver && !props.reducedMotion && !props.renderPaused && <ThirtyFrames />}
+        {!props.reducedMotion && !props.renderPaused && !props.photoMode && !props.batterySaver && <PerformanceMonitor
           key={props.quality} factor={1} step={.25} ms={300} iterations={10}
           bounds={() => [26, 45]}
           onDecline={() => { setResolutionFactor(0); setLowResNotice((current) => current ?? 'shown') }}
@@ -2784,9 +2736,10 @@ export function Board3D(props: Board3DProps) {
         />}
         {props.showPerfTelemetry && <PerfTelemetry scenario={props.scenario} quality={props.quality} />}
         <ParticleBudgetContext.Provider value={(props.effectsIntensity ?? 1) * (props.batterySaver ? 0.5 : 1) * (resolutionFactor ? 1 : PARTICLE_BUDGET_LOW)}>
-          <CardFaceTextureProvider><Scene {...props} /></CardFaceTextureProvider>
+          <CardFaceTextureProvider><Scene {...props} onBuilt={markBuilt} /></CardFaceTextureProvider>
         </ParticleBudgetContext.Provider>
       </Canvas>
+      <div className={styles.building} data-gone={shown || undefined} aria-hidden="true" style={{ backgroundImage: `url(${withBase((SCENARIO_ENVIRONMENTS[props.scenario as keyof typeof SCENARIO_ENVIRONMENTS] ?? SCENARIO_ENVIRONMENTS['aether-citadel']).panorama)})` }} />
       {!props.photoMode && !props.reduceFlashes && <ImpactFlash event={props.activeEvent} reducedMotion={props.reducedMotion} />}
       {lowResNotice === 'shown' && !props.photoMode && <output className={styles.lowResNotice} role="status">Resolución reducida para mantener la fluidez</output>}
       {!props.photoMode && <KillStreak event={props.activeEvent} reducedMotion={props.reducedMotion} />}

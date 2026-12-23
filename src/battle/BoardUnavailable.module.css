@@ -1,0 +1,13 @@
+/* Tapa la batalla entera: sin tablero, los paneles y la mano solo estorbarían. */
+.field { position: fixed; z-index: 9000; inset: 0; display: grid; padding: 32px 24px; place-items: center; overflow: auto; background: #06080e center / cover; }
+.field section { max-width: 520px; padding: 26px 30px; border-top: 2px solid #cfe8ff; background: #0a0f18e0; color: #e9e4d6; text-align: left; }
+.field h2 { margin: 0 0 10px; font: 700 clamp(20px, 2.2vw, 27px)/1.2 var(--epic); text-wrap: balance; }
+.field p { margin: 0 0 18px; line-height: 1.55; }
+.field ol { display: grid; gap: 14px; margin: 0; padding-left: 1.3em; }
+.field li::marker { color: #a9cdea; font-weight: 700; }
+.field li strong { display: block; }
+.field li span { color: #b9c2cc; font-size: .92em; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px; }
+.actions a { color: #cfe8ff; }
+.field button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: linear-gradient(180deg, #ffe7c4, #dba868); color: #21160a; font: 600 15px var(--display); cursor: pointer; }
+.field button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

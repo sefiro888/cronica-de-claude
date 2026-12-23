@@ -1,69 +1,44 @@
-import { useFrame } from '@react-three/fiber'
-import { memo, useMemo, useRef } from 'react'
-import { DoubleSide, type Group } from 'three'
-import type { MatchState } from '../../game'
+import { memo, useMemo } from 'react'
+import type { MatchState, PlayerId, Position } from '../../game'
 import { myceliumLinks } from '../../game/mycelium'
-import { gridToWorldX, gridToWorldZ, TILE_SIZE } from './gridCoordinates'
+import { CorsairMist } from '../ground/CorsairMist'
+import { DwarvenDoor } from '../ground/DwarvenDoor'
+import { MyceliumThreads } from '../ground/MyceliumThreads'
+import { SunkenPool } from '../ground/SunkenPool'
+import { DEVOUR_MS, SpoilsPile } from '../ground/SpoilsPile'
+import { useDeparted } from '../ground/useDeparted'
 
-function MistVolumeLayer() {
-  const layer = useRef<Group>(null)
-  useFrame(({ clock }) => {
-    if (layer.current) layer.current.rotation.y = clock.elapsedTime * 0.28
-  })
-  return (
-    <group ref={layer} position={[0, .06, 0]}>
-      <mesh rotation={[-Math.PI / 2, 0, .4]} raycast={() => null}>
-        <circleGeometry args={[TILE_SIZE * .44, 18]} />
-        <meshBasicMaterial color="#c4fff5" transparent opacity={.16} depthWrite={false} side={DoubleSide} />
-      </mesh>
-    </group>
-  )
-}
+type Mist = NonNullable<MatchState['mist']>[number]
+const cellKey = ({ x, y }: Position) => `${x}-${y}`
+const mistKey = ({ position }: Mist) => cellKey(position)
 
-/** Estas marcas no bloquean clics ni ocultan el suelo; el estado sigue siendo la autoridad. */
-export const FactionGroundMarkers = memo(function FactionGroundMarkers({ mist, spoils, gates, board }: {
+/**
+ * Lo que las facciones dejan en el suelo. Nada de esto bloquea clics ni tapa
+ * la casilla, y el estado sigue siendo la autoridad: aquí solo se dibuja lo
+ * que hay y se despide lo que acaba de irse.
+ */
+export const FactionGroundMarkers = memo(function FactionGroundMarkers({ mist, spoils, gates, sunken, board, localPlayerId, reducedMotion, elevationOf }: {
   mist: MatchState['mist']
   spoils: MatchState['spoils']
   gates: MatchState['gates']
+  sunken: MatchState['sunkenUnits']
   board: MatchState['board']
+  localPlayerId: PlayerId
+  reducedMotion: boolean
+  /** Altura de la casilla: en la Puerta Profunda hay terrazas. */
+  elevationOf: (position: Position) => number
 }) {
   const links = useMemo(() => myceliumLinks(board), [board])
+  const occupied = useMemo(() => new Set(board.map((piece) => cellKey(piece.position))), [board])
+  const devoured = useDeparted(spoils, cellKey, DEVOUR_MS)
+  const lifting = useDeparted(mist, mistKey, 950)
   return <group name="faction-ground-markers">
-    {links.map(({ from, to }) => {
-      const x1 = gridToWorldX(from.position.x), z1 = gridToWorldZ(from.position.y)
-      const x2 = gridToWorldX(to.position.x), z2 = gridToWorldZ(to.position.y)
-      return <mesh key={`mycelium-${from.instanceId}-${to.instanceId}`} position={[(x1 + x2) / 2, .105, (z1 + z2) / 2]} raycast={() => null}>
-        <boxGeometry args={[Math.abs(x2 - x1) + .07, .018, Math.abs(z2 - z1) + .07]} />
-        <meshBasicMaterial color="#e5c36c" transparent opacity={.82} depthWrite={false} toneMapped={false} />
-      </mesh>
-    })}
-    {mist?.map(({ position }) => <group key={`mist-${position.x}-${position.y}`} position={[gridToWorldX(position.x), .095, gridToWorldZ(position.y)]}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
-        <circleGeometry args={[TILE_SIZE * .38, 24]} />
-        <meshBasicMaterial color="#a1f2e2" transparent opacity={.2} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .002, 0]} raycast={() => null}>
-        <ringGeometry args={[TILE_SIZE * .39, TILE_SIZE * .415, 32]} />
-        <meshBasicMaterial color="#a7fff0" transparent opacity={.8} depthWrite={false} side={DoubleSide} toneMapped={false} />
-      </mesh>
-      <MistVolumeLayer />
-    </group>)}
-    {spoils?.map((position) => <group key={`spoils-${position.x}-${position.y}`} position={[gridToWorldX(position.x), .1, gridToWorldZ(position.y)]}>
-      <mesh rotation={[-Math.PI / 2, 0, Math.PI / 4]} raycast={() => null}>
-        <ringGeometry args={[TILE_SIZE * .25, TILE_SIZE * .3, 4]} />
-        <meshBasicMaterial color="#eeb869" transparent opacity={.9} depthWrite={false} side={DoubleSide} toneMapped={false} />
-      </mesh>
-      <mesh position={[0, .025, 0]} raycast={() => null}>
-        <octahedronGeometry args={[.09]} />
-        <meshStandardMaterial color="#a93e25" emissive="#702312" emissiveIntensity={.55} roughness={.7} />
-      </mesh>
-    </group>)}
-    {gates?.map((gate) => <group key={gate.id} position={[gridToWorldX(gate.position.x), .07, gridToWorldZ(gate.position.y)]}>
-      {[-.34, .34].map((x) => <mesh key={x} position={[x, .25, 0]} raycast={() => null}>
-        <boxGeometry args={[.12, .5, .14]} /><meshStandardMaterial color="#77634e" roughness={.78} metalness={.28} />
-      </mesh>)}
-      <mesh position={[0, .5, 0]} raycast={() => null}><boxGeometry args={[.8, .1, .16]} /><meshStandardMaterial color="#ab844d" roughness={.65} metalness={.5} /></mesh>
-      {!gate.open && <mesh position={[0, .25, 0]} raycast={() => null}><boxGeometry args={[.57, .42, .08]} /><meshStandardMaterial color="#49352a" roughness={.8} metalness={.2} /></mesh>}
-    </group>)}
+    <MyceliumThreads links={links} elevationOf={elevationOf} reducedMotion={reducedMotion} />
+    {mist?.map(({ position }) => <group key={`mist-${cellKey(position)}`} position={[0, elevationOf(position), 0]}><CorsairMist position={position} reducedMotion={reducedMotion} /></group>)}
+    {lifting.map(({ id, item }) => <group key={`lift-${id}`} position={[0, elevationOf(item.position), 0]}><CorsairMist position={item.position} leaving reducedMotion={reducedMotion} /></group>)}
+    {sunken?.map((unit) => <group key={`sunken-${unit.instanceId}`} position={[0, elevationOf(unit.origin), 0]}><SunkenPool position={unit.origin} own={unit.owner === localPlayerId} reducedMotion={reducedMotion} /></group>)}
+    {spoils?.map((position) => <group key={`spoils-${cellKey(position)}`} position={[0, elevationOf(position), 0]}><SpoilsPile position={position} occupied={occupied.has(cellKey(position))} reducedMotion={reducedMotion} /></group>)}
+    {devoured.map(({ id, item }) => <group key={`devoured-${id}`} position={[0, elevationOf(item), 0]}><SpoilsPile position={item} occupied={false} devoured reducedMotion={reducedMotion} /></group>)}
+    {gates?.map((gate) => <group key={gate.id} position={[0, elevationOf(gate.position), 0]}><DwarvenDoor gate={gate} own={gate.owner === localPlayerId} reducedMotion={reducedMotion} /></group>)}
   </group>
 })

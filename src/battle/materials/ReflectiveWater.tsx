@@ -8,7 +8,7 @@ import { useScenarioLight } from '../../store/scenarioMood'
 import { iceField } from './iceField'
 import { frozenIceFragmentShader } from './frozenIceShader'
 import { seaFragmentShader, seaVertexShader } from './seaShader'
-import { REFLECTION_SKIP } from './reflectionSkip'
+import { REFLECTING_WATER, REFLECTION_SKIP } from './reflectionSkip'
 
 let ripples: DataTexture | undefined
 function rippleField() {
@@ -204,7 +204,7 @@ export function ReflectiveWater({ quality, reducedMotion, level = -0.72, radius 
     }
   })
   const surfaceGeometry = geometry ?? seaGeometry
-  return <mesh ref={water} position={[0, level, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+  return <mesh ref={water} name={target ? REFLECTING_WATER : undefined} position={[0, level, 0]} rotation={[-Math.PI / 2, 0, 0]}>
     {surfaceGeometry ? <primitive object={surfaceGeometry} attach="geometry" /> : <circleGeometry args={[radius, quality === 'low' ? 48 : 80]} />}
     <primitive ref={surface} object={material} attach="material" />
   </mesh>

@@ -63,3 +63,15 @@ El script limita las piezas principales a unas 12 000 caras triangulares y las m
 | Valle de Colosos | estrato rocoso y concha marina mineralizada |
 
 Todos los estilos de suelo tienen ya una composición 3D basada en escaneos. Corsarios, enanos, orcos, goblins, hongos, centauros, minotauros y Colosos tienen además una versión propia que se selecciona por escenario y también aparece durante el derrumbe. Faltan variantes más reconocibles para las otras facciones que comparten un mismo suelo; los GLB actuales son la base inicial, no la revisión final de todos los obstáculos.
+
+## Lo que dejan las facciones (23 de diciembre)
+
+- `tools/obstaculos/marcas.py`: tres montones de despojos de la Horda, la puerta enana (marco y
+  dos hojas sueltas) y el brote de micelio. Mismo taller y mismo horno:
+  `blender -b --python tools/obstaculos/marcas.py -- <salida> <fotos> <ids|todas>` y después
+  `node tools/obstaculos/ligero.mjs <salida> <ids>`.
+- En el juego: `src/battle/ground/` (`SpoilsPile`, `DwarvenDoor`, `MyceliumThreads`, `CorsairMist`,
+  `ScorchedGround`, `SunkenPool`), reunidos por `grid/FactionGroundMarkers.tsx`.
+- A la distancia de juego una casilla son unos 55 píxeles: pocas piezas, grandes y con silueta.
+- Con una ficha encima, el montón se guarda y queda el rescoldo a sus pies.
+- La puerta reconoce sus hojas por dónde están en el modelo (prueba en `groundModels.test.ts`).

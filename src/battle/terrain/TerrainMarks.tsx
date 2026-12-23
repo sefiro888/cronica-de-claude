@@ -1,4 +1,4 @@
-import { Component, memo, Suspense, useMemo, useRef, type ReactNode } from 'react'
+import { memo, Suspense, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { Mesh, type Group, type MeshStandardMaterial } from 'three'
@@ -17,6 +17,7 @@ import {
   type BoardTileStyle,
 } from '../textures'
 import { TILE_SIZE } from '../grid/gridCoordinates'
+import { ModelBoundary } from './ModelBoundary'
 import { OBSTACLE_LIFT, obstacleModelPath, type ObstacleKind } from './obstacleModels'
 import { withKtx2 } from '../ktx2'
 import type { Position } from '../../game/types'
@@ -146,13 +147,6 @@ function PlainCover({ style }: { style: BoardTileStyle }) {
       <meshStandardMaterial map={barrierProfiles[style].texture()} color={look.cover} roughness={look.rough} metalness={look.metal} />
     </mesh>
   ))}</>
-}
-
-/** Si un modelo no se puede descargar, se queda la silueta y la partida sigue. */
-class ModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
-  override state = { failed: false }
-  static getDerivedStateFromError() { return { failed: true } }
-  override render() { return this.state.failed ? this.props.fallback : this.props.children }
 }
 
 /** La jerarquía se clona porque el derrumbe mueve cada trozo; geometría y

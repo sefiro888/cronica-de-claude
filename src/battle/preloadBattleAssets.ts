@@ -5,6 +5,7 @@ import { withBase } from '../utils/assets'
 import { resolveScenario } from './scenarioForFaction'
 import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { isFactionStage } from './scenarios/factionStages'
+import { groundModelsFor } from './ground/groundModels'
 import { obstacleModelPath } from './terrain/obstacleModels'
 
 const stageImports: Partial<Record<Exclude<ScenarioId, 'auto'>, () => Promise<unknown>>> = {
@@ -31,6 +32,22 @@ const stageImports: Partial<Record<Exclude<ScenarioId, 'auto'>, () => Promise<un
 
 const warmedImages = new Set<string>()
 
+const warmImage = (path: string | undefined): void => {
+  if (!path || warmedImages.has(path)) return
+  warmedImages.add(path)
+  const image = new Image()
+  image.decoding = 'async'
+  image.src = withBase(path)
+}
+
+/** Retratos y primeras cartas de los próximos rivales de la Torre (F57), mientras se juega el piso de ahora. */
+export function preloadOpponents(decks: readonly DeckDefinition[]): void {
+  for (const deck of decks) {
+    warmImage(COMMANDER_BY_ID[deck.commanderId]?.art.webp)
+    for (const { cardId } of deck.cards.filter((entry) => CARD_BY_ID[entry.cardId]?.type !== 'mana').slice(0, 6)) warmImage(CARD_BY_ID[cardId]?.art.webp)
+  }
+}
+
 /** Anticipa solo los recursos de la partida elegida, sin descargar el catálogo entero. */
 export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, commanderId: string, opponent?: DeckDefinition): void {
   const stage = resolveScenario(scenario, deck.faction)
@@ -50,6 +67,8 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
         useTexture.preload(withBase(environment.floor))
       }
       for (const kind of ['ruina', 'cobertura'] as const) useGLTF.preload(withBase(obstacleModelPath(stage, kind)), false, false, withKtx2)
+      // Y lo que cada facción deja en el suelo: despojos, puertas y setas.
+      for (const faction of new Set([deck.faction, opponent?.faction])) for (const model of faction ? groundModelsFor(faction) : []) useGLTF.preload(withBase(model), false, false, withKtx2)
     }).catch(() => {
       // Suspense repetirá la carga si se abandona la pantalla demasiado pronto.
     })
@@ -65,13 +84,7 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
       art.push(...selected.cards.filter(({ cardId }) => CARD_BY_ID[cardId]?.type !== 'mana').slice(0, 5)
         .map(({ cardId }) => CARD_BY_ID[cardId]?.art.webp))
     }
-    for (const path of art) {
-      if (!path || warmedImages.has(path)) continue
-      warmedImages.add(path)
-      const image = new Image()
-      image.decoding = 'async'
-      image.src = withBase(path)
-    }
+    art.forEach(warmImage)
   }
   // La selección debe responder de inmediato; se calientan imágenes en tiempo ocioso.
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(warm, { timeout: 1500 })
