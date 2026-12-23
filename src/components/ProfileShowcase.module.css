@@ -15,3 +15,13 @@
 .frames button[data-active] { border-color: #ffd76a; background: rgba(255, 215, 106, 0.1); }
 .frames button:disabled { opacity: 0.4; cursor: help; filter: grayscale(0.8); }
 @media (max-width: 760px) { .profile { grid-template-columns: 1fr; } }
+.collector { border-top: 1px solid rgba(233, 196, 106, 0.2); padding-top: 12px; }
+.collector summary { color: #f2e8cf; font: 700 14px var(--display); cursor: pointer; }
+.collector p { margin: 8px 0 12px; color: #b9ae93; font-size: 13px; }
+.collector ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.collector li { display: flex; align-items: center; gap: 10px; }
+.collector li:not([data-unlocked]) { opacity: 0.55; }
+.collector button { padding: 4px 8px; border: 1px solid transparent; border-radius: 10px; background: none; color: #f2e8cf; font: 600 13px var(--display); text-align: left; cursor: pointer; }
+.collector button:disabled { cursor: help; }
+.collector button[data-active] { border-color: #ffd76a; background: rgba(255, 215, 106, 0.1); }
+.collector small { display: block; color: #b9ae93; font: 500 12px var(--body, inherit); }

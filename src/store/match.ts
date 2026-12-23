@@ -21,7 +21,7 @@ import {
 import { castImpact, type CastImpact } from '../battle/castImpact'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
 import { usePreferences } from './preferences'
-import { resolvePlayerDeck } from './collection'
+import { resolvePlayerDeck } from './decks'
 import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'

@@ -170,6 +170,8 @@
 /* En móvil el resumen va justo de alto: la vitrina se queda en una línea y
    las recompensas usan textos cortos para caber en una sola fila, de modo
    que los botones de abajo sigan a la vista sin desplazar. */
+.rewardList { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: -14px 0 18px; padding: 0; list-style: none; color: #cdbf9d; font-size: 12px; }
+.rewardList b { color: #ffd98a; }
 .shortText { display: none; }
 @media (max-width: 760px) {
   .bestShowcase { gap: 10px; margin: 6px 0 2px; padding: 6px 10px; }

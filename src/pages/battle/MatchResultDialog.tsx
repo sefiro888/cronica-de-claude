@@ -10,6 +10,8 @@ import type { RecordSummary } from '../../store/records'
 import { HealthChart } from './HealthChart'
 import { withBase } from '../../utils/assets'
 import { Link } from 'react-router-dom'
+import { FACTION_LABELS } from '../../utils/cardLabels'
+import { useCollection } from '../../store/collection'
 import { useProfile } from '../../components/useProfile'
 import { StreakEmblem } from '../../components/ProfileBadges'
 import styles from '../BattlePage.module.css'
@@ -100,6 +102,9 @@ const formatDuration = (seconds: number): string => {
 
 export function MatchResultDialog(props: MatchResultDialogProps) {
   const { streak } = useProfile()
+  const rewards = useCollection((state) => state.recentRewards)
+  const packTotal = rewards.reduce((sum, reward) => sum + reward.amount, 0)
+  const rewardFaction = rewards[0]?.faction
   const won = props.match.winner === props.me
   const mvp = matchMvp(props.match)
   const advice = won ? undefined : defeatAdvice(props.match, props.me, props.healthHistory)
@@ -150,13 +155,17 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             </div>
           )
         })()}
-        {/* Recompensas de la victoria: el sobre ganado y la racha. */}
         {/* Recompensas y repetición en una sola fila: apiladas hacían la
             pantalla final muy alta, y el recuento de debajo (con margen
             negativo para pegarse a la gráfica) se montaba sobre el botón. */}
-        {((won && !props.isPvp) || props.onReplay) && (
+        {(packTotal > 0 || props.onReplay) && (
           <div className={heroStyles.rewardRow}>
-            {won && !props.isPvp && <Link to="/album" className={heroStyles.packReward}>🎁 +1 sobre<span className={heroStyles.longText}> · ábrelo en el álbum</span></Link>}
+            {packTotal > 0 && rewardFaction && (
+              <Link to={`/album?abrir=${rewardFaction}`} className={heroStyles.packReward} data-testid="sobres-ganados"
+                title={rewards.map((reward) => `+${reward.amount} · ${reward.reason}`).join('\n')}>
+                🎁 +{packTotal} {packTotal === 1 ? 'sobre' : 'sobres'} de {FACTION_LABELS[rewardFaction]}<span className={heroStyles.longText}> · ábrelos ahora</span>
+              </Link>
+            )}
             {won && !props.isPvp && <StreakEmblem streak={streak} />}
             {props.onReplay && (
               <button type="button" className={heroStyles.replayDecisive} onClick={props.onReplay}>
@@ -164,6 +173,11 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
               </button>
             )}
           </div>
+        )}
+        {rewards.length > 1 && (
+          <ul className={heroStyles.rewardList} aria-label="De dónde salen tus sobres">
+            {rewards.map((reward, index) => <li key={index}><b>+{reward.amount}</b> {reward.reason}</li>)}
+          </ul>
         )}
         {props.tally.played > 1 && (
           <p className={styles.resultTally}>

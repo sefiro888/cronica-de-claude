@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { COMMANDER_BY_ID, STARTER_DECKS, type MatchState, type PlayerId } from '../../game'
+import { COMMANDER_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, type MatchState, type PlayerId } from '../../game'
 import { cardsPlayedBy, useCardStats } from '../../store/cardStats'
 import { evaluateAchievements, type Achievement } from '../../store/achievements'
 import { useMatchStore } from '../../store/match'
-import { useCollection } from '../../store/collection'
+import { PACKS_PER_LOSS, PACKS_PER_WIN, useCollection } from '../../store/collection'
+import { evaluateDailyChallenge } from '../../store/dailyChallenge'
+import { useDecks } from '../../store/decks'
 import { useRecords, type MatchRecord } from '../../store/records'
 
 interface RecordOutcome {
@@ -87,6 +89,12 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
   /** Semilla de la última desconexión del rival ya anotada como victoria propia. */
   const peerLeftRecordedSeed = useRef<number | undefined>(undefined)
 
+  // Los premios que se cuentan al final son solo los de esta partida.
+  const inPlay = Boolean(match && !match.winner)
+  useEffect(() => {
+    if (inPlay) useCollection.getState().clearRecentRewards()
+  }, [inPlay])
+
   // ── Historial: anota la partida una sola vez, al terminar de reproducirse ──
   useEffect(() => {
     if (!match?.winner || queueBusy) return
@@ -103,28 +111,25 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
         bestPlay: useMatchStore.getState().bestPlay,
       }),
     )
+    const startedDeck = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[me].commanderId]?.faction)
     // Mejora 121: cada carta jugada desde la mano suma una partida (y una victoria si se ganó).
     useCardStats.getState().record(cardsPlayedBy(useMatchStore.getState().matchLog, me), match.winner === me)
-    // Victoria: 2 sobres (1 general + 1 de tu facción). Derrota: 1 sobre de tu facción.
-    const col = useCollection.getState()
-    const ownFaction = COMMANDER_BY_ID[match.players[me].commanderId]?.faction
-    if (match.winner === me) {
-      col.grantPack()
-      if (ownFaction) col.grantFactionPack(ownFaction)
-      else col.grantPack()
-    } else if (ownFaction) {
-      col.grantFactionPack(ownFaction)
-    } else {
-      col.grantPack()
-    }
+    if (startedDeck) useDecks.getState().recordResult(startedDeck.id, match.winner === me)
+    // Los sobres son siempre de la facción con la que se ha jugado (decisión del 23 dic.).
+    const collection = useCollection.getState()
+    const faction = COMMANDER_BY_ID[match.players[me].commanderId]?.faction ?? PLAYABLE_FACTIONS[0]!.id
+    const won = match.winner === me
+    collection.grantFactionPack(faction, won ? PACKS_PER_WIN : PACKS_PER_LOSS, won ? 'Victoria' : 'Por luchar hasta el final')
+    const daily = evaluateDailyChallenge(useRecords.getState().records)
+    if (daily.done) collection.claimFactionPack(`reto:${daily.id}`, faction, 1, `Reto de hoy: ${daily.title}`)
     if (!isPvp) {
       // Diferido: evita anidar el setState dentro de un bloque condicional
       // del cuerpo síncrono del efecto (mismo patrón que otros canales
       // laterales de esta pantalla).
       window.setTimeout(() => {
-        setAchievements(
-          evaluateAchievements(useRecords.getState().records).filter((a) => a.unlocked && !unlockedBefore.has(a.id)),
-        )
+        const unlockedNow = evaluateAchievements(useRecords.getState().records).filter((a) => a.unlocked && !unlockedBefore.has(a.id))
+        for (const achievement of unlockedNow) collection.claimFactionPack(`logro:${achievement.id}`, faction, 1, `Logro: ${achievement.name}`)
+        setAchievements(unlockedNow)
       }, 0)
     }
   }, [match, queueBusy, elapsedSeconds, fallbackDeckId, isPvp, me, rival])

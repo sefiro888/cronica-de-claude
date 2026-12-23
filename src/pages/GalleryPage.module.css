@@ -64,3 +64,12 @@
   .factionTab { min-height: 42px; padding-top: 0; padding-bottom: 0; }
   .select, .search { min-height: 44px; }
 }
+
+/* ── Descubrimiento, comparador y tandas ── */
+.discovery { display: flex; align-items: center; gap: 16px; margin-top: 14px; color: #e9dfc8; font: 600 15px var(--display); }
+.discovery i { flex: 1; max-width: 420px; height: 8px; overflow: hidden; border-radius: 4px; background: #ffffff17; }
+.discovery b { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.lockedCard { max-width: 17.5rem; }
+.compare { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #0c0f18; }
+.compare > header { display: flex; justify-content: space-between; align-items: center; min-height: 38px; color: var(--gold-bright); }
+.more { display: grid; place-items: center; padding: 34px 0; }

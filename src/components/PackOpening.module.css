@@ -124,6 +124,18 @@
 .packTop {
   clip-path: inset(0 0 84%);
 }
+/* El sobre de facción lleva su Esencia grabada en el centro. */
+.packSeal {
+  mix-blend-mode: screen;
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 56%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 18px var(--pack-accent)) drop-shadow(0 4px 8px #000a);
+}
+.overlay[data-faction] .pack { filter: drop-shadow(0 25px 22px #000b) drop-shadow(0 0 34px var(--pack-accent)); }
+.overlay[data-faction] .ambience::after { background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--pack-accent) 34%, transparent), transparent 58%); }
 .packBody strong,
 .packBody small {
   position: absolute;

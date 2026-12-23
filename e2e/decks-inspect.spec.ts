@@ -6,6 +6,9 @@ import { expect, test } from '@playwright/test'
  * catálogo sin metértela antes en la lista.
  */
 test('en Mazos, pulsar una carta muestra su información y solo el + la añade', async ({ page }) => {
+  await page.addInitScript((cardId) => {
+    localStorage.setItem('cronicas-nexo-coleccion', JSON.stringify({ state: { packs: 0, opened: 0, owned: { [cardId]: { count: 1, foils: 0 } } }, version: 1 }))
+  }, 'avispon-del-horno-abierto')
   await page.goto('/decks')
 
   const catalogo = page.locator('[class*="poolCard"]').first()

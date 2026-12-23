@@ -1,4 +1,13 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+/** Las cartas nuevas se enseñan en grande una a una; esto pasa todas las que haya. */
+const closeReveals = async (page: Page) => {
+  const reveal = page.getByTestId('revelado-carta')
+  while (await reveal.isVisible()) {
+    await reveal.getByRole('button', { name: /^(Saltar|Continuar)/ }).last().click()
+    await page.waitForTimeout(120)
+  }
+}
 
 for (const viewport of [
   { width: 1920, height: 1080 },
@@ -43,7 +52,11 @@ for (const viewport of [
     expect((await stored()).packs).toBe(1)
     expect((await stored()).opened).toBe(1)
     await page.getByRole('button', { name: 'Carta 1 boca abajo' }).click()
+    await page.waitForTimeout(700)
+    await closeReveals(page)
     await page.getByRole('button', { name: 'Voltear todas' }).click()
+    await page.waitForTimeout(1200)
+    await closeReveals(page)
     await expect(page.getByRole('status')).toContainText('5 cartas guardadas')
     await expect(page.getByRole('button', { name: 'Al álbum', exact: true })).toBeVisible()
     const state = await stored()

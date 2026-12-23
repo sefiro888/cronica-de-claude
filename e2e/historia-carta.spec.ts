@@ -7,6 +7,11 @@ test('la Galería muestra la historia de una mítica según tus partidas', async
       state: { stats: { 'dragon-caldera': { played: 3, won: 2 }, 'archivo-viviente': { played: 1, won: 0 } } },
       version: 1,
     }))
+    // Una carta por descubrir no enseña su ficha: estas dos ya están en el álbum.
+    localStorage.setItem('cronicas-nexo-coleccion', JSON.stringify({
+      state: { packs: 0, opened: 0, owned: { 'dragon-caldera': { count: 1, foils: 0 }, 'archivo-viviente': { count: 1, foils: 0 }, 'heraldo-de-la-ruina': { count: 1, foils: 0 } } },
+      version: 1,
+    }))
   })
   await page.goto('/gallery?carta=dragon-caldera')
   const story = page.getByTestId('historia-carta')

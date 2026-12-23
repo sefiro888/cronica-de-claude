@@ -4,8 +4,11 @@ import { Card } from './Card'
 import { CardInspector } from './CardInspector'
 import { RARITY_LABELS } from './RarityGem'
 import { FACTION_LABELS } from './FactionSigil'
-import { CARD_BY_ID, type FactionId } from '../game'
-import { useCollection, type PackCard } from '../store/collection'
+import { CARD_BY_ID, FACTION_BY_ID, type FactionId } from '../game'
+import { withBase } from '../utils/assets'
+import { essenceArtLarge } from '../utils/essences'
+import { CardReveal } from './CardReveal'
+import { DUPLICATE_SHARDS, useCollection, type PackCard } from '../store/collection'
 import { usePreferences } from '../store/preferences'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import styles from './PackOpening.module.css'
@@ -24,6 +27,8 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
   const [flipped, setFlipped] = useState<ReadonlySet<number>>(new Set())
   const [revealingAll, setRevealingAll] = useState(false)
   const [inspected, setInspected] = useState<number | null>(null)
+  /** Cartas nuevas pendientes de enseñar a pantalla completa. */
+  const [revealQueue, setRevealQueue] = useState<readonly number[]>([])
   const dialog = useRef<HTMLDivElement>(null)
   const pending = useRef<number[]>([])
   // Un doble clic nunca debe consumir otro sobre ni repetir un sonido.
@@ -40,6 +45,17 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
       buttons?.item(index).focus()
     })
   }, [inspected])
+  const showing = revealQueue[0]
+  /** Al terminar el revelado, el foco vuelve a la carta que se acaba de ver. */
+  const advanceReveal = (skip: boolean) => {
+    const last = revealQueue[skip ? revealQueue.length - 1 : 0]
+    setRevealQueue(skip ? [] : revealQueue.slice(1))
+    if (skip || revealQueue.length <= 1) {
+      window.requestAnimationFrame(() => {
+        if (last !== undefined) dialog.current?.querySelectorAll<HTMLButtonElement>('[data-card-flip]').item(last).focus()
+      })
+    }
+  }
 
   useEffect(() => {
     const previous = document.activeElement
@@ -74,7 +90,8 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
     setStage('tearing')
     later(() => setStage('cards'), reducedMotion ? 0 : 1100)
   }
-  const flip = (index: number) => {
+  /** `solo`: se ha pulsado esa carta, así que si es nueva se enseña en grande al terminar el giro. */
+  const flip = (index: number, solo = false) => {
     if (revealed.current.has(index)) return
     revealed.current.add(index)
     setFlipped(new Set(revealed.current))
@@ -83,21 +100,32 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
     playSynthCue(
       card?.rarity === 'mythic' ? 'victory' : card?.rarity === 'rare' ? 'spotlight' : 'reveal',
     )
+    if (solo && cards[index]!.isNew) later(() => setRevealQueue([index]), reducedMotion ? 0 : 620)
   }
   const flipAll = () => {
     if (revealingAll) return
     setRevealingAll(true)
+    // Al voltear todas de golpe solo se paran las que merecen el momento:
+    // nuevas y raras o míticas.
+    const highlights = cards.flatMap((entry, index) => {
+      const rarity = CARD_BY_ID[entry.cardId]?.rarity
+      return !revealed.current.has(index) && entry.isNew && (rarity === 'rare' || rarity === 'mythic') ? [index] : []
+    })
     cards.forEach((_, index) => later(() => flip(index), reducedMotion ? 0 : index * 300))
+    if (highlights.length > 0) later(() => setRevealQueue(highlights), reducedMotion ? 0 : cards.length * 300 + 500)
   }
   const allFlipped = cards.length > 0 && flipped.size === cards.length
   const newCount = cards.filter((entry) => entry.isNew).length
+  const shardCount = cards.reduce((sum, entry) => sum + (entry.isNew ? 0 : DUPLICATE_SHARDS[CARD_BY_ID[entry.cardId]?.rarity ?? 'common']), 0)
   const foilCount = cards.filter((entry) => entry.foil).length
 
   return (
     <>
       <div
         ref={dialog}
-        inert={inspected !== null || undefined}
+        inert={inspected !== null || showing !== undefined || undefined}
+        style={{ '--pack-accent': faction ? FACTION_BY_ID[faction].accentColor : '#4aaffe' } as CSSProperties}
+        data-faction={faction}
         className={styles.overlay}
         role="dialog"
         aria-modal="true"
@@ -163,7 +191,8 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
             >
               <span className={styles.packTop} aria-hidden="true" />
               <span className={styles.packBody} aria-hidden="true">
-                <strong>Sobre del Nexo</strong>
+                {faction && <img className={styles.packSeal} src={withBase(essenceArtLarge(faction))} alt="" />}
+                <strong>{faction ? FACTION_LABELS[faction] : 'Sobre del Nexo'}</strong>
                 <small>5 cartas · una historia que continúa</small>
               </span>
               <span className={styles.burst} aria-hidden="true" />
@@ -173,7 +202,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
         {stage === 'sealed' && (
           <div className={styles.instructions}>
             <p>✧ Pulsa el sobre para romper el sello ✧</p>
-            <small>5 cartas para tu colección · al menos una rara o mítica</small>
+            <small>{faction ? `5 cartas de ${FACTION_LABELS[faction]} · al menos una por descubrir mientras quede alguna` : '5 cartas para tu colección · al menos una rara o mítica'}</small>
           </div>
         )}
         {stage === 'cards' && (
@@ -196,7 +225,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
                       type="button"
                       className={styles.flipButton}
                       data-card-flip
-                      onClick={() => (isFlipped ? setInspected(index) : flip(index))}
+                      onClick={() => (isFlipped ? setInspected(index) : flip(index, true))}
                       aria-label={
                         isFlipped
                           ? `Examinar ${card.name}, ${RARITY_LABELS[card.rarity]}${entry.foil ? ', dorada' : ''}`
@@ -235,7 +264,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
             <footer className={styles.actions}>
               <p role="status" aria-live="polite">
                 {allFlipped
-                  ? `${newCount} ${newCount === 1 ? 'nueva' : 'nuevas'} · ${foilCount} ${foilCount === 1 ? 'dorada' : 'doradas'} · 5 cartas guardadas en tu álbum`
+                  ? `${newCount} ${newCount === 1 ? 'nueva' : 'nuevas'} · ${foilCount} ${foilCount === 1 ? 'dorada' : 'doradas'}${shardCount > 0 ? ` · +${shardCount} Esquirlas por repetidas` : ''} · 5 cartas guardadas en tu álbum`
                   : `${flipped.size} de 5 cartas reveladas`}
               </p>
               <div>
@@ -270,6 +299,16 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
           </>
         )}
       </div>
+      {showing !== undefined && cards[showing] && (
+        <CardReveal
+          card={CARD_BY_ID[cards[showing].cardId]!}
+          foil={cards[showing].foil}
+          remaining={revealQueue.length - 1}
+          reducedMotion={reducedMotion}
+          onContinue={() => advanceReveal(false)}
+          onSkip={() => advanceReveal(true)}
+        />
+      )}
       {inspected !== null && (
         <CardInspector card={CARD_BY_ID[cards[inspected]!.cardId]!} onClose={closeInspection} />
       )}

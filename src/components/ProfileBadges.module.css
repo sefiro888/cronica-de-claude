@@ -39,6 +39,8 @@
 .framed[data-frame='real'] { --c1: #6a1b9a; --c2: #ffd76a; }
 .framed[data-frame='real'] .ring { animation: frameSpin 4s linear infinite; box-shadow: 0 0 calc(var(--size) * 0.3) rgba(255, 215, 106, 0.7); }
 .framed[data-frame='real']::after { content: '♛'; position: absolute; z-index: 2; top: calc(var(--size) * -0.22); color: #ffd76a; font-size: calc(var(--size) * 0.3); text-shadow: 0 0 10px #ffb347; }
+/* Marco de coleccionista: el color de la facción completa, con muescas de álbum. */
+.framed[data-frame='coleccionista'] .ring { background: repeating-conic-gradient(from var(--spin, 0deg), var(--collector) 0deg 20deg, #fff3cf 20deg 24deg, #2a2010 24deg 30deg); box-shadow: 0 0 calc(var(--size) * 0.3) var(--collector); animation: frameSpin 14s linear infinite; }
 @property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes frameSpin { to { --spin: 360deg; } }
 @keyframes flameFlicker { 50% { filter: brightness(1.25); } }

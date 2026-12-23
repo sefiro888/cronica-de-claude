@@ -10,7 +10,7 @@ import { FeatureMedallions, PlayerChronicle } from './home/HomeStats'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useRecords } from '../store/records'
-import { useCollection } from '../store/collection'
+import { totalPacks, useCollection } from '../store/collection'
 import { TOWER_FLOORS } from '../store/tower'
 import { isLeagueStamped } from '../league/battle'
 import { roundCount, standings } from '../league/league'
@@ -28,7 +28,7 @@ function SceneImage({ name, eager = false, className }: { name: string; eager?: 
 
 export function HomePage() {
   const records = useRecords((state) => state.records)
-  const packs = useCollection((state) => state.packs)
+  const packs = useCollection(totalPacks)
   const match = useMatchStore((state) => state.match)
   // Una partida de la Torre o de la Liga se reanuda en su modo: en «/battle» a
   // secas se tomaría por escaramuza y empezaría otra.

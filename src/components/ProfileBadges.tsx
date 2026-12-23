@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { streakLevel } from '../store/profile'
+import { FACTION_BY_ID, FACTION_IDS } from '../game'
+import { collectorId, streakLevel } from '../store/profile'
 import styles from './ProfileBadges.module.css'
 
 /**
@@ -7,8 +8,13 @@ import styles from './ProfileBadges.module.css'
  * Cada marco tiene su animación propia; con movimiento reducido queda quieto.
  */
 export function FramedPortrait({ src, frameId, size = 72, children }: { src?: string; frameId: string; size?: number; children?: ReactNode }) {
+  const collector = FACTION_IDS.find((faction) => collectorId(faction) === frameId)
   return (
-    <span className={styles.framed} data-frame={frameId} style={{ '--size': `${size}px` } as CSSProperties}>
+    <span
+      className={styles.framed}
+      data-frame={collector ? 'coleccionista' : frameId}
+      style={{ '--size': `${size}px`, ...(collector ? { '--collector': FACTION_BY_ID[collector].accentColor } : {}) } as CSSProperties}
+    >
       <span className={styles.ring} aria-hidden="true" />
       {src && <img src={src} alt="" />}
       {children}

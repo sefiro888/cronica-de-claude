@@ -1,15 +1,18 @@
-.page { max-width: 1280px; margin: 0 auto; padding: 58px 32px 100px; }
+.page { max-width: 1560px; margin: 0 auto; padding: 58px 32px 100px; }
 .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 30px; }
 .headerLead { max-width: 520px; margin: 8px 0 0; color: #b9b2a2; font-size: 14px; line-height: 1.5; }
 .header small { color: var(--gold); font-weight: 800; letter-spacing: .3em; text-transform: uppercase; }
 .header h1 { margin: 9px 0 0; font-family: var(--display); font-size: 44px; font-weight: 500; }
 .headerWallet { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .walletPill { display: grid; gap: 2px; padding: 8px 14px; border: 1px solid rgba(215, 180, 103, .28); border-radius: 10px; background: rgba(15, 18, 28, .85); }
-.walletPill small { font-size: 9px; letter-spacing: .12em; color: #9c9586; }
+.walletPill small { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #b9ae93; }
 .walletPill strong { font-family: var(--display); font-size: 18px; color: var(--gold-bright); }
 .packBtn { padding: 11px 18px; border: 1px solid #f0cf7b; border-radius: 10px; background: linear-gradient(180deg, #ebd07f, #aa792f); color: #160f05; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(215, 180, 103, .28); }
 .packBtn:hover { filter: brightness(1.08); }
-.deckStripWrap { margin-top: 20px; padding-bottom: 6px; overflow-x: auto; scrollbar-color: rgba(215, 180, 103, .35) transparent; scrollbar-width: thin; }
+.stripTools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 22px; color: #b9ae93; font-size: 13px; }
+.stripTools label { display: inline-flex; align-items: center; gap: 10px; }
+.stripTools select { min-height: 38px; padding: 0 10px; border: 1px solid #ffffff2b; border-radius: 8px; background: #10131d; color: var(--ivory); }
+.deckStripWrap { margin-top: 12px; padding-bottom: 6px; overflow-x: auto; scrollbar-color: rgba(215, 180, 103, .35) transparent; scrollbar-width: thin; }
 .deckGallery { display: flex; gap: 8px; width: max-content; min-width: 100%; }
 .deckBanner {
   position: relative;
@@ -54,123 +57,11 @@
 .deckBanner[data-active="true"] { border: 2px solid var(--accent); box-shadow: 0 0 0 1px #000, 0 0 26px color-mix(in srgb, var(--accent) 65%, transparent), 0 12px 30px rgba(0, 0, 0, .55); transform: translateY(-3px); }
 .deckBanner[data-active="true"] img { filter: saturate(1.1) brightness(.95); }
 .deckBanner:focus-visible { outline: 2px solid #fff1b8; outline-offset: 3px; }
-.summaryBanner {
-  position: relative;
-  height: 150px;
-  margin: -28px -28px 18px;
-  overflow: hidden;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  background: color-mix(in srgb, var(--accent) 20%, #0d1018);
-}
-.summaryBanner img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; mask-image: linear-gradient(0deg, transparent, #000 45%); }
-.summaryBanner .factionMark { position: absolute; left: 24px; bottom: -6px; background: #12151f; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); }
-.curve { margin: 4px 0 18px; }
-.curve > small { display: block; margin-bottom: 8px; color: #918e86; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-.curveBars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 92px; }
-.curveBar { position: relative; display: grid; grid-template-rows: 1fr auto; justify-items: center; height: 100%; }
-.curveBar i { align-self: end; width: 100%; min-height: 3px; border-radius: 4px 4px 0 0; background: linear-gradient(0deg, #a87a2a, #ffd76a); box-shadow: 0 0 10px rgba(255, 215, 106, .35); }
-.curveBar b { position: absolute; top: -2px; color: #f2e8cf; font-size: 10px; }
-.curveBar em { margin-top: 4px; color: #918e86; font-size: 10px; font-style: normal; }
-.layout { scroll-margin-top: 96px; margin-top: 30px; display: grid; grid-template-columns: 340px 1fr; gap: 22px; }
-.summary, .editor { border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); }
-.summary { padding: 28px; align-self: start; position: sticky; top: 104px; }
-.factionMark { width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid var(--line-bright); color: var(--gold-bright); font-size: 27px; transform: rotate(45deg); background: rgba(215,180,103,.07); }
-.factionMark span { transform: rotate(-45deg); }
-.summary h2 { margin: 25px 0 4px; font-family: var(--display); font-size: 30px; font-weight: 500; }
-.commander { color: var(--gold); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-.commanderStory { margin: 8px 0 4px; color: #cfc6b2; font-size: 13px; line-height: 1.5; }
-.commanderStory summary { cursor: pointer; color: var(--gold); font-size: 12px; font-weight: 700; }
-.commanderStory summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.commanderStory p { margin: 6px 0 0; font-style: italic; }
-.commanderRule { margin: 21px 0; padding: 14px; border-left: 2px solid var(--gold); color: #a9a59c; font-size: 12px; line-height: 1.55; background: rgba(255,255,255,.022); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.08); }
 .stat { padding: 14px 7px; text-align: center; border-right: 1px solid rgba(255,255,255,.08); }
 .stat:last-child { border-right: 0; }
 .stat strong { display: block; font-family: var(--display); font-size: 21px; color: var(--gold-bright); }
 .stat span { color: #79766f; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
-.valid { margin-top: 18px; padding: 11px 12px; border: 1px solid rgba(83,196,130,.3); color: var(--success); background: rgba(53,142,89,.08); font-size: 12px; }
-.invalid { margin-top: 18px; padding: 11px 12px; border: 1px solid rgba(255,101,90,.3); color: var(--danger); background: rgba(163,52,47,.08); font-size: 12px; }
-.issues { margin: 9px 0 0; padding-left: 18px; color: #c5918d; font-size: 11px; line-height: 1.5; }
-.saveRow { display: flex; gap: 8px; margin-top: 18px; }
-.save, .reset { flex: 1; padding: 10px; cursor: pointer; }
-.save { color: #160f05; border: 1px solid #e6c673; background: linear-gradient(#e3c373,#aa792f); font-weight: 800; }
-.reset { border: 1px solid rgba(255,255,255,.13); color: #aaa69e; background: transparent; }
-.saved { display: block; margin-top: 9px; color: var(--success); font-size: 10px; }
-.shareBlock { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); }
-.shareRow { display: flex; gap: 8px; }
-.shareButton { flex: 1; padding: 9px; border: 1px solid rgba(255,255,255,.13); color: #aaa69e; background: transparent; cursor: pointer; font-size: 10px; letter-spacing: .04em; }
-.shareButton:hover { border-color: var(--gold); color: var(--gold-bright); }
-.shareButton:disabled { opacity: .45; cursor: not-allowed; }
-.shareButton:disabled:hover { border-color: rgba(255,255,255,.13); color: #aaa69e; }
-.shareCode { margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(215,180,103,.28); background: rgba(215,180,103,.05); }
-.shareCode code { display: block; overflow-wrap: anywhere; color: #d9d2c3; font-size: 10.5px; line-height: 1.5; font-family: ui-monospace, 'Courier New', monospace; }
-.shareCode span { display: block; margin-top: 6px; color: var(--success); font-size: 10px; }
-.importBlock { margin-top: 10px; }
-.importInput { width: 100%; padding: 9px 10px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.02); color: #d9d2c3; font-size: 10.5px; font-family: ui-monospace, 'Courier New', monospace; resize: vertical; }
-.importError { margin: 8px 0 0; color: var(--danger); font-size: 10.5px; }
-.editorTabsBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
-.editorTabs { display: flex; gap: 8px; }
-.editorTabs button { padding: 8px 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.02); color: #aaa69e; font-size: 12px; font-weight: 700; cursor: pointer; }
-.editorTabs button[data-active='true'] { border-color: var(--gold); background: rgba(215,180,103,.14); color: var(--gold-bright); }
-.searchInput { padding: 8px 12px; min-width: 190px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: rgba(8, 10, 16, .8); color: var(--ivory); font-size: 12px; }
-.filterPills { display: flex; flex-wrap: wrap; gap: 6px; }
-.filterPills button { padding: 5px 11px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: transparent; color: #9c978d; font-size: 11px; cursor: pointer; }
-.filterPills button[data-active='true'] { border-color: rgba(215,180,103,.6); background: rgba(215,180,103,.12); color: var(--gold-bright); }
-.editorHeader { padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
-.editorHeader h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 21px; }
-.editorHeader span { color: #817e77; font-size: 11px; }
-.emptyFilter { margin: 0; padding: 26px 20px; text-align: center; color: #8c877c; font-size: 13px; }
-.list { display: grid; }
-.entry { min-height: 76px; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 15px; padding: 10px 18px; border-bottom: 1px solid rgba(255,255,255,.065); }
-.entry:last-child { border-bottom: 0; }
-.entry:hover { background: rgba(255,255,255,.02); }
-.art { width: 52px; height: 56px; object-fit: cover; border: 1px solid rgba(255,255,255,.14); background: #11131a; }
-.entry h4 { margin: 0 0 4px; font-family: var(--display); font-size: 16px; font-weight: 500; }
-.entry p { margin: 0; color: #7e7b74; font-size: 10px; text-transform: uppercase; letter-spacing: .09em; }
-.cost { color: #aaa69f; font-size: 11px; min-width: 85px; text-align: right; }
-/* Versión corta del coste, solo para móvil (ver .entry en el bloque de 560px). */
-.costShort { display: none; }
-.counter { display: grid; grid-template-columns: 28px 30px 28px; align-items: center; border: 1px solid rgba(255,255,255,.12); }
-.counter button { height: 28px; border: 0; background: rgba(255,255,255,.035); cursor: pointer; }
-.counter button:hover { background: rgba(215,180,103,.12); }
-.counter span { text-align: center; font-family: var(--display); color: var(--gold-bright); }
-
-/* Catálogo de la facción: cartas disponibles para añadir al mazo. */
-.pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 14px 18px; }
-/* La tarjeta ya no es un botón: dentro conviven «ver ficha» (toda la fila) y
-   «añadir» (el +), y un botón no puede contener a otro. */
-.poolCard { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid rgba(215,180,103,.24); border-radius: 10px; background: rgba(255,255,255,.022); transition: border-color .15s ease, background .15s ease; }
-.poolCard:hover { border-color: var(--line-bright); background: rgba(215,180,103,.07); }
-.poolCard[data-locked='true'] { border-color: rgba(255,255,255,.07); background: rgba(8,10,16,.55); opacity: .78; }
-.poolCard[data-locked='true'] .art { filter: grayscale(.8) brightness(.7); }
-.lockedTag { display: inline-block; margin-top: 3px; color: #b79c6b; font-size: 10px; letter-spacing: .04em; }
-.craftMark { padding: 7px 11px; border: 1px solid rgba(215,180,103,.45); border-radius: 8px; background: rgba(215,180,103,.1); color: var(--gold-bright); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.craftMark:disabled { opacity: .42; border-color: rgba(255,255,255,.12); color: #8b867d; background: transparent; cursor: not-allowed; }
-.poolInfo {
-  display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px;
-  min-width: 0; min-height: 44px; padding: 0; text-align: left; cursor: pointer;
-  border: 0; background: none; color: inherit; font: inherit;
-}
-.poolInfo:focus-visible, .entryInfo:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
-.poolCard .art { width: 44px; height: 48px; }
-.poolCard h4 { margin: 0 0 3px; font-family: var(--display); font-size: 14px; font-weight: 500; }
-.poolCard p { margin: 0; color: #7e7b74; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
-.addMark {
-  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  border: 1px solid var(--line-bright); border-radius: 50%; background: none;
-  color: var(--gold-bright); font-family: var(--display); font-size: 20px; line-height: 1; cursor: pointer;
-}
-.addMark:hover { background: rgba(215,180,103,.2); border-color: var(--gold-bright); }
-.addMark:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-.poolCard:hover .addMark { background: rgba(215,180,103,.14); }
-
-/* Ficha de una carta ya incluida: el arte y el nombre abren su información. */
-.entryInfo {
-  display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 15px;
-  min-width: 0; min-height: 44px; padding: 0; text-align: left; cursor: pointer;
-  border: 0; background: none; color: inherit; font: inherit;
-}
-
 .chronicleWrap { margin-top: 30px; }
 .chronicleTabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .chronicleTabs button { padding: 8px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.02); color: #9c978d; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -231,43 +122,9 @@
   .header { flex-wrap: wrap; gap: 12px; }
   .header h1 { font-size: 34px; }
   .deckGallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-  .summaryBanner { height: 120px; }
-  .layout { grid-template-columns: 1fr; }
-  .layout > * { min-width: 0; }
-  .summary { position: static; padding: 20px 16px; }
-  .summary h2 { font-size: 24px; overflow-wrap: anywhere; }
 }
-@media (max-width: 560px) {
-  /* Dos columnas: la ficha (arte + nombre) y el contador. El arte y el nombre
-     ya viven dentro de .entryInfo, así que la fila no necesita una columna
-     propia para el arte. */
-  .entry { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; padding: 10px 12px; }
-  .entryInfo { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
-  .entry .art { width: 44px; height: 48px; }
-  /* «Coste 3» no cabe a la derecha de cada fila, pero el coste es justo lo que
-     se mira para montar un mazo: se cambia por una chapa con el número. */
-  .cost { display: none; }
-  .costShort {
-    display: grid; place-items: center; width: 26px; height: 26px; align-self: center;
-    border: 1px solid var(--line-bright); border-radius: 50%;
-    color: var(--gold-bright); font-family: var(--display); font-size: 13px; font-weight: 700;
-  }
-  .pool { grid-template-columns: 1fr; padding: 12px; }
-  .poolInfo { grid-template-columns: 44px minmax(0, 1fr) auto; }
-  .poolInfo > div { min-width: 0; }
-}
-
-/* ── Objetivos táctiles en móvil ──
-   Medido en un móvil de 390 px: los botones −/+ de ajustar copias salían a
-   28×28 px, muy por debajo de lo que un pulgar acierta con comodidad, y son
-   justo los que más se pulsan de toda la pantalla (cincuenta cartas por
-   mazo). Aquí crecen a 40 px sin cambiar nada en escritorio. */
 @media (max-width: 760px) {
-  .counter { grid-template-columns: 40px 38px 40px; }
-  .counter button { height: 40px; font-size: 16px; }
-  .shareButton, .historyRepeat, .historyClear, .save, .reset { min-height: 44px; }
-  .importInput { min-height: 44px; }
-  .poolCard, .addMark { min-height: 40px; }
+  .historyRepeat, .historyClear { min-height: 44px; }
 }
 
 /* Mejora 122 · jugadas memorables. */

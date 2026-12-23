@@ -6,6 +6,7 @@ import {
   type LeagueResult, type LeagueSeason,
 } from '../league/league'
 import { simulateLeagueMatch } from '../league/simulate'
+import { useCollection } from './collection'
 
 /**
  * Temporada de la Liga contra la IA guardada en el navegador: se puede dejar
@@ -104,6 +105,26 @@ const historyEntry = (season: LeagueSeason): LeagueHistoryEntry => {
   return { id: season.id, playerTeam: season.playerTeam, champion: season.champion, position: last.indexOf(season.playerTeam) + 1, finishedAt: Date.now() }
 }
 
+export const PACKS_PER_LEAGUE_WIN = 1
+export const PACKS_PER_CHAMPION = 5
+
+/**
+ * Sobres de la Liga, aparte de los de la partida: uno por jornada ganada y
+ * cinco por levantar la copa. La clave lleva la temporada y la jornada, así
+ * que recargar la pantalla final no los da dos veces.
+ */
+const rewardLeagueResult = (before: LeagueSeason, after: LeagueSeason, result: LeagueResult): void => {
+  const faction = STARTER_DECKS.find((deck) => deck.id === before.playerTeam)?.faction
+  if (!faction) return
+  const collection = useCollection.getState()
+  if (before.phase === 'league' && result.winner === before.playerTeam) {
+    collection.claimFactionPack(`liga:${before.id}:jornada-${before.round + 1}`, faction, PACKS_PER_LEAGUE_WIN, `Jornada ${before.round + 1} de la Liga`)
+  }
+  if (after.phase === 'finished' && after.champion === before.playerTeam) {
+    collection.claimFactionPack(`liga:${before.id}:campeon`, faction, PACKS_PER_CHAMPION, '¡Campeón de la Copa del Nexo!')
+  }
+}
+
 export const useLeague = create<LeagueStore>()(
   persist(
     (set, get) => ({
@@ -137,6 +158,7 @@ export const useLeague = create<LeagueStore>()(
         const tie = playerTie(season)
         const next = fixture ? recordLeagueResult(season, fixture, result) : tie ? recordCupResult(season, tie.id, result) : season
         set({ season: next })
+        if (next !== season) rewardLeagueResult(season, next, result)
         if (next.phase === 'finished' && season.phase !== 'finished') set((current) => ({ history: [historyEntry(next), ...current.history].slice(0, 20) }))
       },
     }),

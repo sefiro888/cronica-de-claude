@@ -1,3 +1,5 @@
+import { FACTION_IDS, type FactionId } from '../game'
+import { FACTION_LABELS } from '../utils/cardLabels'
 import type { Achievement } from './achievements'
 
 /**
@@ -5,19 +7,38 @@ import type { Achievement } from './achievements'
  * que ya existían (ver achievements.ts); el jugador elige cuál lucir y se ve
  * junto a su comandante en la partida, en la presentación cara a cara y en
  * el álbum. «Aspirante» y el marco de bronce están siempre disponibles.
+ *
+ * Los de coleccionista se ganan de otra forma: descubriendo todas las cartas
+ * de una facción. Solo visten el retrato y el perfil, nunca una carta.
  */
 export interface ProfileTitle {
   readonly id: string
   readonly label: string
   /** Logro que lo desbloquea; sin él, siempre disponible. */
   readonly achievementId?: string
+  /** Facción que hay que completar para tenerlo. */
+  readonly factionId?: FactionId
 }
 
 export interface ProfileFrame {
   readonly id: string
   readonly label: string
   readonly achievementId?: string
+  readonly factionId?: FactionId
 }
+
+const COLLECTOR_TITLE_LABELS: Readonly<Record<FactionId, string>> = {
+  fury: 'Voz de la Caldera', arcane: 'Memoria del Cristal', nature: 'Raíz del Bosque', order: 'Guarda del Alba Blanca',
+  shadow: 'Confidente de la Sombra', void: 'Quien Miró al Vacío', duna: 'Balanza de Arena', fimbul: 'Aliento del Invierno',
+  samsara: 'Rueda sin Fin', jade: 'Sello de Jade', olimpo: 'Mirada del Olimpo', sol: 'Hora del Quinto Sol',
+  bestiario: 'Alma de la Manada', plaga: 'Paciente Cero', marea: 'Dueña Calma de la Marea', forja: 'Chispa de la Forja',
+  goblins: 'Mecha Corta', tercios: 'Última Pica en Pie', kalevala: 'Verso del Kalevala', orcos: 'Tambor de la Horda',
+  corsarios: 'Farol en la Niebla', hongos: 'Hilo del Micelio', enanos: 'Llave de las Puertas', centauros: 'Viento de la Llanura',
+  minotauros: 'Quien Conoce el Laberinto', colosos: 'Paso de Coloso', alba: 'Promesa del Alba', grillete: 'Cadena Rota',
+}
+
+/** Id común del título y el marco de coleccionista de una facción. */
+export const collectorId = (faction: FactionId): string => `coleccion-${faction}`
 
 export const PROFILE_TITLES: readonly ProfileTitle[] = [
   { id: 'aspirante', label: 'Aspirante' },
@@ -35,6 +56,9 @@ export const PROFILE_TITLES: readonly ProfileTitle[] = [
   { id: 'maestro', label: 'Maestro del Nexo', achievementId: 'maestro' },
 ]
 
+export const COLLECTOR_TITLES: readonly ProfileTitle[] = FACTION_IDS.map((factionId) => ({ id: collectorId(factionId), label: COLLECTOR_TITLE_LABELS[factionId], factionId }))
+export const COLLECTOR_FRAMES: readonly ProfileFrame[] = FACTION_IDS.map((factionId) => ({ id: collectorId(factionId), label: `Colección de ${FACTION_LABELS[factionId]}`, factionId }))
+
 export const PROFILE_FRAMES: readonly ProfileFrame[] = [
   { id: 'bronce', label: 'Bronce' },
   { id: 'plata', label: 'Plata', achievementId: 'veterano' },
@@ -47,18 +71,22 @@ export const PROFILE_FRAMES: readonly ProfileFrame[] = [
   { id: 'real', label: 'Real', achievementId: 'maestro' },
 ]
 
-const isUnlocked = (achievementId: string | undefined, achievements: readonly Achievement[]) =>
-  !achievementId || achievements.some((achievement) => achievement.id === achievementId && achievement.unlocked)
+const NO_FACTIONS: ReadonlySet<FactionId> = new Set()
 
-export const unlockedTitles = (achievements: readonly Achievement[]) => PROFILE_TITLES.filter((title) => isUnlocked(title.achievementId, achievements))
-export const unlockedFrames = (achievements: readonly Achievement[]) => PROFILE_FRAMES.filter((frame) => isUnlocked(frame.achievementId, achievements))
+const isUnlocked = (entry: ProfileTitle | ProfileFrame, achievements: readonly Achievement[], completed: ReadonlySet<FactionId>) =>
+  entry.factionId
+    ? completed.has(entry.factionId)
+    : !entry.achievementId || achievements.some((achievement) => achievement.id === entry.achievementId && achievement.unlocked)
+
+export const unlockedTitles = (achievements: readonly Achievement[], completed = NO_FACTIONS) => [...PROFILE_TITLES, ...COLLECTOR_TITLES].filter((title) => isUnlocked(title, achievements, completed))
+export const unlockedFrames = (achievements: readonly Achievement[], completed = NO_FACTIONS) => [...PROFILE_FRAMES, ...COLLECTOR_FRAMES].filter((frame) => isUnlocked(frame, achievements, completed))
 
 /** El título elegido si sigue desbloqueado; si no, el primero disponible. */
-export const activeTitle = (titleId: string | undefined, achievements: readonly Achievement[]): ProfileTitle =>
-  unlockedTitles(achievements).find((title) => title.id === titleId) ?? PROFILE_TITLES[0]!
+export const activeTitle = (titleId: string | undefined, achievements: readonly Achievement[], completed = NO_FACTIONS): ProfileTitle =>
+  unlockedTitles(achievements, completed).find((title) => title.id === titleId) ?? PROFILE_TITLES[0]!
 
-export const activeFrame = (frameId: string | undefined, achievements: readonly Achievement[]): ProfileFrame =>
-  unlockedFrames(achievements).find((frame) => frame.id === frameId) ?? PROFILE_FRAMES[0]!
+export const activeFrame = (frameId: string | undefined, achievements: readonly Achievement[], completed = NO_FACTIONS): ProfileFrame =>
+  unlockedFrames(achievements, completed).find((frame) => frame.id === frameId) ?? PROFILE_FRAMES[0]!
 
 export const achievementName = (achievementId: string | undefined, achievements: readonly Achievement[]) =>
   achievements.find((achievement) => achievement.id === achievementId)?.name

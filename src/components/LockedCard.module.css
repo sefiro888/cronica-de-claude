@@ -1,0 +1,22 @@
+.locked {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, #1a1d27);
+  border-radius: 12px;
+  background: #080a11;
+  color: #efe3c6;
+  font: inherit;
+}
+button.locked { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+button.locked:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #000a, 0 0 22px color-mix(in srgb, var(--accent) 35%, transparent); }
+button.locked:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 4px; }
+/* La ilustración se queda en contraluz: se adivina la forma, no qué es. */
+.shape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(2.4) brightness(0.3) blur(2px); }
+.veil { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 26%, transparent), #05070dc4 72%); mix-blend-mode: normal; }
+.essence { mix-blend-mode: screen; position: absolute; left: 50%; top: 42%; width: 62%; translate: -50% -50%; opacity: 0.2; }
+.mark { position: absolute; left: 0; right: 0; top: 42%; translate: 0 -50%; text-align: center; font: 700 clamp(38px, 5vw, 76px) var(--display); color: color-mix(in srgb, var(--accent) 45%, #fff); text-shadow: 0 0 26px var(--accent), 0 3px 8px #000; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 22px 8px 12px; background: linear-gradient(transparent, #04060be6 55%); font: 600 13px var(--display); }

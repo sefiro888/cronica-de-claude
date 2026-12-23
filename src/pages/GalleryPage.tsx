@@ -1,10 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { cardStoryState } from '../game/cardStories'
 import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, GlossaryPanel } from '../components'
 import { cardStatLine, useCardStats } from '../store/cardStats'
-import { CARDS, CARD_TYPES, FACTION_IDS, RARITIES, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
+import { CARDS, CARD_TYPES, FACTION_BY_ID, FACTION_IDS, RARITIES, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
 import { RarityGem } from '../components/RarityGem'
+import { CardComparison } from '../components/CardComparison'
+import { ForgeDialog } from '../components/ForgeDialog'
+import { LockedCard } from '../components/LockedCard'
+import { factionDiscoveryProgress, isCardDiscovered, useCollection } from '../store/collection'
 import { usePreferences } from '../store/preferences'
 import { FACTION_LABELS, KEYWORD_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../utils/cardLabels'
 import styles from './GalleryPage.module.css'
@@ -31,6 +35,9 @@ const RARITY_ORDER: Readonly<Record<Rarity, number>> = { common: 0, uncommon: 1,
 
 const FACTION_TABS: readonly FilterValue<FactionId>[] = ['all', ...FACTION_IDS]
 
+/** Cartas que se pintan de cada tanda: montar las 1387 de golpe congelaba la página. */
+const BATCH = 60
+
 export function GalleryPage() {
   const [query, setQuery] = useState('')
   const [faction, setFaction] = useState<FilterValue<FactionId>>('all')
@@ -40,6 +47,8 @@ export function GalleryPage() {
   const [keyword, setKeyword] = useState('all')
   const [sort, setSort] = useState<SortId>('collection')
   const [onlyFavorites, setOnlyFavorites] = useState(false)
+  const [discoveryFilter, setDiscoveryFilter] = useState<'all' | 'known' | 'unknown' | 'unplayed'>('all')
+  const owned = useCollection((state) => state.owned)
   const [compareMode, setCompareMode] = useState(false)
   const [compareIds, setCompareIds] = useState<readonly string[]>([])
   const favoriteCards = usePreferences((state) => state.favoriteCards)
@@ -86,10 +95,16 @@ export function GalleryPage() {
       if (cost === '5+' && value < 5) return false
       if (keyword !== 'all' && !card.keywords.includes(keyword as never)) return false
       if (onlyFavorites && !favoriteCards.includes(card.id)) return false
+      const known = isCardDiscovered(card.id, owned)
+      if (discoveryFilter === 'known' && !known) return false
+      if (discoveryFilter === 'unknown' && known) return false
+      if (discoveryFilter === 'unplayed' && (!known || card.type === 'mana' || cardStats[card.id]?.played)) return false
+      // Buscar por nombre o texto no debe destripar una carta por descubrir.
+      if (normalized && !known) return false
       if (normalized && !`${card.name} ${card.subtype ?? ''} ${card.rules} ${card.flavor}`.toLocaleLowerCase('es').includes(normalized)) return false
       return true
     })
-  }, [cost, faction, keyword, query, rarity, type, onlyFavorites, favoriteCards])
+  }, [cost, faction, keyword, query, rarity, type, onlyFavorites, favoriteCards, owned, discoveryFilter, cardStats])
 
   const ordered = useMemo(() => {
     const list = [...filtered]
@@ -102,6 +117,19 @@ export function GalleryPage() {
       default: return list
     }
   }, [filtered, sort])
+
+  // La tanda visible vuelve a empezar al cambiar de filtro u orden.
+  const [batch, setBatch] = useState<{ readonly list: readonly CardDefinition[]; readonly count: number }>({ list: ordered, count: BATCH })
+  const shown = batch.list === ordered ? batch.count : BATCH
+  const showMore = useCallback(() => setBatch((current) => ({ list: ordered, count: (current.list === ordered ? current.count : BATCH) + BATCH })), [ordered])
+  const sentinel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const target = sentinel.current
+    if (!target || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) showMore() }, { rootMargin: '900px' })
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [showMore, shown])
 
   // Recuento por rareza sobre las cartas visibles: da a la galería aire de álbum.
   const rarityCounts = useMemo(() => {
@@ -144,6 +172,9 @@ export function GalleryPage() {
         <select className={styles.select} value={cost} onChange={(event) => setCost(event.target.value)} aria-label="Filtrar por coste"><option value="all">Cualquier coste</option><option value="0-2">Coste 0–2</option><option value="3-4">Coste 3–4</option><option value="5+">Coste 5+</option></select>
         <select className={styles.select} value={keyword} onChange={(event) => setKeyword(event.target.value)} aria-label="Filtrar por palabra clave"><option value="all">Toda palabra clave</option>{keywords.map((value) => <option key={value} value={value}>{KEYWORD_LABELS[value]}</option>)}</select>
         <select className={styles.select} value={sort} onChange={(event) => setSort(event.target.value as SortId)} aria-label="Ordenar las cartas">{SORTS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
+        <select className={styles.select} value={discoveryFilter} onChange={(event) => setDiscoveryFilter(event.target.value as typeof discoveryFilter)} aria-label="Filtrar por descubrimiento">
+          <option value="all">Todas las cartas</option><option value="known">Descubiertas</option><option value="unknown">Por descubrir</option><option value="unplayed">Aún no jugadas</option>
+        </select>
       </div>
       <div className={styles.factionTabs}>{FACTION_TABS.map((value) => <button key={value} className={styles.factionTab} data-active={faction === value} onClick={() => setFaction(value)}>{value === 'all' ? 'Todas las facciones' : FACTION_LABELS[value]}</button>)}</div>
       <div className={styles.collectionBar} aria-label="Recuento por rareza">
@@ -155,38 +186,30 @@ export function GalleryPage() {
           </span>
         ))}
       </div>
-      {compareMode && (
-        <section style={{ margin: '12px 0', padding: 14, borderRadius: 14, background: 'rgba(12,15,24,0.92)', border: '1px solid rgba(239,202,119,0.38)' }} aria-label="Comparador de cartas">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ color: 'var(--gold)', fontSize: 13 }}>⚖ Comparador lado a lado ({compareIds.length}/2) — pulsa hasta 2 cartas</strong>
-            {compareIds.length > 0 && <button type="button" className={styles.headerButton} onClick={() => setCompareIds([])}>Limpiar</button>}
+      {faction !== 'all' && (() => {
+        const discovery = factionDiscoveryProgress(faction, owned)
+        return (
+          <div className={styles.discovery} style={{ '--accent': FACTION_BY_ID[faction].accentColor } as CSSProperties}>
+            <span>{FACTION_LABELS[faction]} · {discovery.have} de {discovery.total}</span>
+            <i><b style={{ width: `${(discovery.have / Math.max(1, discovery.total)) * 100}%` }} /></i>
           </div>
-          {compareIds.length > 0 && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
-              {compareIds.map((id) => {
-                const c = CARDS.find((entry) => entry.id === id)
-                if (!c) return null
-                return (
-                  <div key={id} style={{ display: 'flex', gap: 12, padding: 10, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                    <Card card={c} size="gallery" />
-                    <div style={{ fontSize: 12, display: 'grid', gap: 4, alignContent: 'start' }}>
-                      <strong style={{ color: 'var(--gold)' }}>{c.name}</strong>
-                      <span>Coste: {totalCost(c.cost.generic, c.cost.colored)} · {RARITY_LABELS[c.rarity]}</span>
-                      {c.type === 'unit' && <span>ATQ {c.attack ?? 0} / VID {c.health ?? 0}</span>}
-                      <p style={{ margin: 0, color: 'var(--muted)' }}>{c.rules}</p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
+        )
+      })()}
+      {compareMode && (
+        <section className={styles.compare} aria-label="Comparador de cartas">
+          <header>
+            <strong>{compareIds.length === 0 ? 'Elige dos cartas para compararlas' : compareIds.length === 1 ? 'Elige otra carta' : 'Cara a cara'}</strong>
+            {compareIds.length > 0 && <button type="button" className={styles.headerButton} onClick={() => setCompareIds([])}>Limpiar</button>}
+          </header>
+          {compareIds.length > 0 && <CardComparison ids={compareIds} />}
         </section>
       )}
-      <section className={styles.grid} aria-live="polite">{ordered.map((card) => (
+      <section className={styles.grid} aria-live="polite">{ordered.slice(0, shown).map((card) => isCardDiscovered(card.id, owned) ? (
         <Card
           key={card.id}
           card={card}
           size="gallery"
+          selected={compareMode && compareIds.includes(card.id)}
           onSelect={(c) => {
             if (compareMode) {
               setCompareIds((prev) => prev.includes(c.id) ? prev.filter((id) => id !== c.id) : prev.length < 2 ? [...prev, c.id] : [prev[1]!, c.id])
@@ -196,8 +219,10 @@ export function GalleryPage() {
           }}
           onInspect={setInspected}
         />
-      ))}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
-      <CardInspector card={shownCard ?? null} onClose={closeInspector} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
+      ) : <LockedCard key={card.id} card={card} className={styles.lockedCard!} onSelect={() => setInspected(card)} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
+      {shown < ordered.length && <div ref={sentinel} className={styles.more}><button type="button" className={styles.headerButton} onClick={showMore}>Ver más cartas</button></div>}
+      {shownCard && !isCardDiscovered(shownCard.id, owned) && <ForgeDialog card={shownCard} onClose={closeInspector} />}
+      <CardInspector card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
   )
