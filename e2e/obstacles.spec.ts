@@ -47,7 +47,7 @@ for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'a
         let scanned = false
         obstacle.traverse((object) => {
           const mesh = object as Mesh
-          if (mesh.isMesh && mesh.geometry?.attributes.position?.count > 2000) scanned = true
+          if (mesh.isMesh && mesh.name.startsWith('trozo-')) scanned = true
         })
         return scanned
       })
@@ -124,11 +124,9 @@ for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'a
   })
 }
 
-for (const [scenario, scan] of [
-  ['puerto-corsarios', 'corsair'], ['puerta-profunda', 'dwarf'],
-  ['bastion-orcos', 'orc'], ['desguace-goblin', 'goblin'],
-  ['caverna-micelio', 'mycelium'], ['llanura-centauros', 'centaur'],
-  ['laberinto-minotauros', 'minotaur'], ['valle-colosos', 'colossos-fossil'],
+for (const scenario of [
+  'puerto-corsarios', 'puerta-profunda', 'bastion-orcos', 'desguace-goblin',
+  'caverna-micelio', 'llanura-centauros', 'laberinto-minotauros', 'valle-colosos',
 ] as const) {
   test(`muestra el obstáculo propio de ${scenario}`, async ({ page }) => {
     const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 713)
@@ -150,18 +148,18 @@ for (const [scenario, scan] of [
     await page.goto('/battle')
     await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25_000 })
     const url = await world
-    await expect.poll(() => page.evaluate(async ({ url, scan }) => {
+    await expect.poll(() => page.evaluate(async ({ url, scenario }) => {
       const { _roots } = await import(url) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState(): RootState } }> }
       const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="battle-board"] canvas')!
-      return Boolean(_roots.get(canvas)?.store.getState().scene.getObjectByName(`scanned-obstacle-${scan}`))
-    }, { url, scan }), { timeout: 25_000 }).toBe(true)
+      return Boolean(_roots.get(canvas)?.store.getState().scene.getObjectByName(`obstaculo-${scenario}-ruina`))
+    }, { url, scenario }), { timeout: 25_000 }).toBe(true)
     await page.screenshot({ path: `tools/captures/obstaculos/${scenario}-1366.png` })
   })
 }
 
-for (const [scenario, layout, scan] of [
-  ['puerto-corsarios', 'corsair-harbor', 'corsair'],
-  ['caldera', 'standard', 'basalt'],
+for (const [scenario, layout] of [
+  ['puerto-corsarios', 'corsair-harbor'],
+  ['caldera', 'standard'],
 ] as const) {
 test(`una partida nueva de ${scenario} genera y dibuja obstáculos`, async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 })
@@ -186,10 +184,10 @@ test(`una partida nueva de ${scenario} genera y dibuja obstáculos`, async ({ pa
     }
   })).toEqual({ layout, rubble: layout === 'standard' ? 4 : 2, cover: layout === 'standard' ? 4 : 2 })
   const url = await world
-  await expect.poll(() => page.evaluate(async ({ moduleUrl, scan }) => {
+  await expect.poll(() => page.evaluate(async ({ moduleUrl, scenario }) => {
     const { _roots } = await import(moduleUrl) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState(): RootState } }> }
     const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="battle-board"] canvas')!
-    return Boolean(_roots.get(canvas)?.store.getState().scene.getObjectByName(`scanned-obstacle-${scan}`))
-  }, { moduleUrl: url, scan }), { timeout: 25_000 }).toBe(true)
+    return Boolean(_roots.get(canvas)?.store.getState().scene.getObjectByName(`obstaculo-${scenario}-ruina`))
+  }, { moduleUrl: url, scenario }), { timeout: 25_000 }).toBe(true)
 })
 }

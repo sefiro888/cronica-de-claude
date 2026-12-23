@@ -14,6 +14,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     title: 'El despertar del Nexo',
     items: [
       'Presentación en vídeo al abrir el juego, con los héroes de las cartas en movimiento. Puedes saltarla y volver a verla desde Ajustes.',
+      'Obstáculos nuevos en los 28 escenarios: cada uno tiene su ruina y su parapeto, y las ruinas se derrumban pieza a pieza.',
       'Dos facciones nuevas: Campeones del Alba y Proscritos del Grillete, con mazo, comandante, escenario y marco propios.',
       'Más de quinientas cartas por descubrir en sobres de facción: 2 sobres al ganar y 1 al perder.',
       'Las cartas repetidas dan Esquirlas, y con ellas forjas la carta que quieras.',

@@ -6,7 +6,7 @@ import type { RootState } from '@react-three/fiber'
 import { STARTER_DECKS, createMatch, type MatchState } from '../src/game'
 import { boardLayoutForScenario } from '../src/battle/scenarioForFaction'
 import { fiberModuleUrl } from './helpers/cameraSnapshot'
-import { TERRAIN_STYLE } from '../src/battle/terrain/obstacleScans'
+import { TERRAIN_STYLE } from '../src/battle/terrain/obstacleModels'
 for (const scenario of Object.keys(TERRAIN_STYLE)) test(`llamadas de dibujo en ${scenario}`, async ({ page }) => {
   test.skip(!process.env.RUN_DRAWCALLS, 'Medición dirigida')
     test.setTimeout(90_000)
@@ -32,7 +32,7 @@ for (const scenario of Object.keys(TERRAIN_STYLE)) test(`llamadas de dibujo en $
       const mesh = o as unknown as { isMesh?: boolean; geometry?: { index?: { count: number }; attributes: { position: { count: number } } } }
       if (!mesh.isMesh || !mesh.geometry) return
       let p = o.parent; let inScan = false
-      while (p) { if (p.name.startsWith('obstaculo') || p.name.includes('scan')) { inScan = true; break } p = p.parent }
+      while (p) { if (p.name.startsWith('obstaculo') ) { inScan = true; break } p = p.parent }
       if (inScan) { scans += 1; scanTris += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3 }
     })
     const groups: Record<string, number> = {}
@@ -54,7 +54,7 @@ for (const scenario of Object.keys(TERRAIN_STYLE)) test(`llamadas de dibujo en $
       if (!visible) return
       const chain: string[] = []; let p = o.parent
       while (p) { if (p.name) chain.push(p.name); p = p.parent }
-      const key = chain.includes('scenario-stage') ? 'decorado' : chain.includes('board-cells') ? (chain.some((n) => n.startsWith('obstaculo') || n.includes('scan')) ? 'obstaculos' : 'casillas') : 'resto'
+      const key = chain.includes('scenario-stage') ? 'decorado' : chain.includes('board-cells') ? (chain.some((n) => n.startsWith('obstaculo') ) ? 'obstaculos' : 'casillas') : 'resto'
       const tris = (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3
       const cur = casters[key] ?? [0, 0]; casters[key] = [cur[0] + 1, cur[1] + Math.round(tris)]
     })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TERRAIN_STYLE } from './terrain/obstacleScans'
+import { TERRAIN_STYLE } from './terrain/obstacleModels'
 import { daylightAt, weatherFor } from './BattleSkies'
 
 describe('clima por escenario (mejora 105)', () => {

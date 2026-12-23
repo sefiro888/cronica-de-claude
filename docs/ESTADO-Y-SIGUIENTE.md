@@ -2,6 +2,19 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Obstáculos nuevos en los 28 escenarios (23 de diciembre de 2026, Claude) — VIGENTE
+
+- El propietario pidió obstáculos «mucho mejor dibujados o creados». Ahora hay
+  56 modelos propios hechos en Blender: una ruina y un parapeto por escenario
+  (obsidiana con lava en la Caldera, león y tejado en Jade, yelmo caído en la
+  Acrópolis, cañón y gaviones en los Tercios, cráneo de saurio en Colosos…).
+- Al derribar una ruina se deshace trozo a trozo. Si un modelo no llega a
+  descargarse, se ve una silueta sencilla y la partida sigue.
+- Sustituyen a los escaneados (guardados en `assets-source/obstaculos-escaneados`),
+  a las coberturas de figuras geométricas y al remate de facción de las ruinas.
+- Cómo se generan: [OBSTACULOS-3D.md](OBSTACULOS-3D.md). Vistos los 28 dentro del
+  juego a 1366 × 768 y varios a 1920 × 1080.
+
 ## Vídeo de apertura nuevo (23 de diciembre de 2026, Claude) — VIGENTE
 
 - El propietario encontraba el anterior «cutre y triste». Rehecho desde cero:
@@ -14,7 +27,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - Para volver a generarlo: `tools/local/presentacion-2` (fuera de Git). Escenas en
   `main.js`, motor en `motor.js`, música en `musica.py`, recortes en `recorta.py`;
   `node render.mjs 0 2844 1 final 5` tarda un minuto y se une con `ffmpeg`.
-- Siguiente: obstáculos de los escenarios (A.3) y revelado de cartas (A.4).
+- Publicado.
 
 ## Reglas opcionales, Aprender y solo PC (23 de diciembre de 2026, Claude) — VIGENTE
 

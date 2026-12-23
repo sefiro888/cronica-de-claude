@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { STARTER_DECKS, createMatch, type MatchState } from '../src/game'
-import { TERRAIN_STYLE } from '../src/battle/terrain/obstacleScans'
+import { TERRAIN_STYLE } from '../src/battle/terrain/obstacleModels'
 import { boardLayoutForScenario } from '../src/battle/scenarioForFaction'
 import type { ScenarioId } from '../src/store/preferences'
 

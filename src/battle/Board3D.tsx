@@ -5,7 +5,7 @@ import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTextur
 import { Html, OrbitControls, PerformanceMonitor, useCursor, useTexture } from '@react-three/drei'
 import { BudgetSparkles } from './BudgetSparkles'
 import { ScenePrecompile } from './ScenePrecompile'
-import { TERRAIN_STYLE } from './terrain/obstacleScans'
+import { TERRAIN_STYLE } from './terrain/obstacleModels'
 import { PARTICLE_BUDGET_LOW, ParticleBudgetContext } from './particleBudget'
 import { summarizePerf, usePerfLog } from '../store/perfLog'
 import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
@@ -710,7 +710,7 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
           <meshBasicMaterial color={hovered ? '#fff3c3' : '#ffae43'} toneMapped={false} />
         </mesh>
       </>}
-      <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} colossos={colossos} scenario={scenario} />
+      <TerrainMarks accent={ruinAccent} rubble={rubble} cover={cover} position={position} terrainStyle={terrainStyle} scenario={scenario} />
       {scorched && <ScorchMarks position={position} reducedMotion={reducedMotion} />}
       {marked && <PlanMarker surfaceY={height / 2 + .02} />}
     </mesh>
@@ -2564,7 +2564,7 @@ function Scene(props: Board3DProps) {
         reducedMotion={props.reducedMotion}
         terminal={terminal}
       />
-      {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} colossos={props.scenario === 'valle-colosos'} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
+      {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
       <ArenaReaction event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <BackdropCrumble event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <WetPuddles scenario={props.scenario} state={props.state} event={props.activeEvent} reducedMotion={props.reducedMotion} />

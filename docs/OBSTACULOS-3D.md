@@ -1,4 +1,28 @@
-# Obstáculos 3D escaneados
+# Obstáculos 3D del tablero
+
+## Vigente desde el 23 de diciembre de 2026: 56 modelos propios
+
+Cada uno de los 28 escenarios tiene una **ruina** (bloquea el paso, se puede
+derribar) y una **cobertura** (parapeto) modeladas por código, sin piezas de
+terceros. Están en `public/assets/obstacles/<escenario>-ruina.glb` y
+`<escenario>-cobertura.glb`; `src/battle/terrain/obstacleModels.ts` los enlaza.
+
+- `tools/obstaculos/taller.py`: piezas (sillares, columnas, cristales, huesos,
+  cadenas, engranajes, setas…), materiales y horneado.
+- `tools/obstaculos/disenos.py`: los 28 diseños, dos funciones por escenario.
+- `tools/obstaculos/generar.py`: `blender -b --python tools/obstaculos/generar.py
+  -- <salida> <fotos> <escenario,…|todos> [ruina|cobertura]`. Unos 8 s por pieza
+  con CUDA. OptiX se queda colgado compilando en esta máquina: no usarlo.
+- `node tools/obstaculos/ligero.mjs <salida>`: comprime y los deja en `public`.
+
+Reglas: de 4 a 10 trozos sueltos por modelo (el derrumbe los mueve por
+separado), ninguno con escala propia, menos de 16.000 triángulos y 1,6 MB. Lo
+comprueba `obstacleAssets.test.ts`. `OBSTACLE_LIFT` aclara los modelos en los
+tableros oscuros para que se distingan de la losa.
+
+Los modelos anteriores siguen en `assets-source/obstaculos-escaneados`.
+
+## Histórico: obstáculos escaneados
 
 La primera tanda sustituye las ruinas geométricas de piedra, basalto, musgo, arena, arenisca, costa y bosque por objetos 3D formados a partir de escaneos reales. Colosos usa una composición propia de roca sedimentaria y ámbar. El obstáculo ocupa la misma casilla y conserva las reglas de bloqueo, ataque para derribarlo y dispersión de fragmentos. La cámara puede girar alrededor del modelo.
 

@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { AdditiveBlending, DoubleSide, MathUtils, type Group, type Material, type Mesh } from 'three'
 import { FACTION_BY_ID } from '../game/factions'
 import type { FactionId } from '../game/types'
-import { FACTION_ORNAMENT } from './terrain/FactionRuinOrnament'
+import { FACTION_ORNAMENT } from './terrain/factionOrnament'
 
 /**
  * Mejora 191 · escena de poder por facción. Al usar el poder del comandante,

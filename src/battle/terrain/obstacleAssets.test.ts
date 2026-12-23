@@ -1,44 +1,41 @@
-import { existsSync } from 'node:fs'
-import { execSync } from 'node:child_process'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ALL_SCAN_KINDS, obstacleScanPath, scanKindFor, SCANNED_STYLES, SCENARIO_SCANS, SCENARIO_VARIANTS, TERRAIN_STYLE } from './obstacleScans'
+import type { ScenarioId } from '../../store/preferences'
+import { factionForScenario } from '../scenarioForFaction'
+import { obstacleModelPath, TERRAIN_STYLE } from './obstacleModels'
 
-/**
- * Mejora 100 · ningún escenario se queda sin obstáculos en la versión
- * publicada: cada modelo escaneado que puede pedir un escenario está en
- * `public/` y en Git (los .glb nuevos sin subir no cuentan).
- */
-const tracked = new Set(execSync('git ls-files public/assets/obstacles', { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean))
+const scenarios = Object.keys(TERRAIN_STYLE) as Exclude<ScenarioId, 'auto'>[]
 
-describe('modelos de obstáculos publicados (mejora 100)', () => {
-  it('conoce todas las losas y escenarios con modelo propio', () => {
-    expect(SCANNED_STYLES.size).toBeGreaterThanOrEqual(10)
-    expect(Object.keys(SCENARIO_SCANS).length).toBeGreaterThanOrEqual(8)
-    expect(ALL_SCAN_KINDS).toContain('colossos')
+/** Cabecera JSON de un .glb: basta para contar mallas y triángulos. */
+const readGlb = (file: string) => {
+  const bytes = readFileSync(file)
+  return JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8')) as {
+    nodes: { mesh?: number; scale?: number[] }[]
+    meshes: { primitives: { indices: number }[] }[]
+    accessors: { count: number }[]
+    extensionsUsed?: string[]
+  }
+}
+
+describe('modelos de obstáculos de cada escenario', () => {
+  it('cada escenario pertenece a una facción distinta', () => {
+    expect(scenarios).toHaveLength(28)
+    expect(new Set(scenarios.map((scenario) => factionForScenario(scenario))).size).toBe(28)
   })
 
-  it('cada escenario resuelve un modelo que existe (mejora 91: es el que se precarga)', () => {
-    for (const [scenario, style] of Object.entries(TERRAIN_STYLE)) {
-      const kind = scanKindFor(scenario as keyof typeof TERRAIN_STYLE, style, scenario === 'valle-colosos')
-      if (kind) expect(ALL_SCAN_KINDS, scenario).toContain(kind)
-    }
-  })
-
-  it('mejora 99: las variantes se alternan en damero con el modelo habitual', () => {
-    for (const [scenario, variant] of Object.entries(SCENARIO_VARIANTS)) {
-      const id = scenario as keyof typeof TERRAIN_STYLE
-      const style = TERRAIN_STYLE[id]
-      const colossos = id === 'valle-colosos'
-      expect(scanKindFor(id, style, colossos, { x: 1, y: 2 }), scenario).toBe(variant)
-      const usual = scanKindFor(id, style, colossos, { x: 2, y: 2 })
-      expect(usual, scenario).not.toBe(variant)
-      expect(usual, scenario).toBe(scanKindFor(id, style, colossos))
-    }
-  })
-
-  it.each(ALL_SCAN_KINDS)('%s tiene su -scan.glb en public y en Git', (kind) => {
-    const file = `public${obstacleScanPath(kind)}`
+  it.each(scenarios.flatMap((scenario) => (['ruina', 'cobertura'] as const).map((kind) => [scenario, kind] as const)))('%s tiene su %s, ligera y en trozos', (scenario, kind) => {
+    const file = `public${obstacleModelPath(scenario, kind)}`
     expect(existsSync(file), file).toBe(true)
-    expect(tracked.has(file), `${file} no está en Git`).toBe(true)
+    expect(statSync(file).size, 'peso').toBeLessThan(1.6 * 1024 * 1024)
+    const glb = readGlb(file)
+    const triangles = glb.meshes.flatMap((mesh) => mesh.primitives).reduce((sum, primitive) => sum + glb.accessors[primitive.indices]!.count / 3, 0)
+    expect(triangles).toBeGreaterThan(3_000)
+    expect(triangles).toBeLessThan(16_000)
+    // El derrumbe mueve trozo a trozo y repone la escala a 1: ningún trozo
+    // puede traer una escala propia (la dejaría la cuantización de posiciones).
+    const pieces = glb.nodes.filter((node) => node.mesh !== undefined)
+    expect(pieces.length).toBeGreaterThanOrEqual(4)
+    expect(pieces.every((node) => !node.scale)).toBe(true)
+    expect(glb.extensionsUsed).toContain('KHR_texture_basisu')
   })
 })

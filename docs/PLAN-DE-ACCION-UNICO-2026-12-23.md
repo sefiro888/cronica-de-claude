@@ -504,6 +504,7 @@ propietario:
 - ⛔ A.1 Versión móvil: olvidada para siempre. El juego es solo para PC.
 - 🟢 A.2 Vídeo de presentación rehecho desde cero: las figuras de las cartas
   se mueven, luchan y salen de sus cartas; música nueva. 95 segundos.
-- ⬜ A.3 Obstáculos de los escenarios mucho mejor hechos (ruinas y coberturas).
+- 🟢 A.3 Obstáculos rehechos: 56 modelos propios, ruina y cobertura para cada
+  uno de los 28 escenarios (ver OBSTACULOS-3D.md).
 - ⬜ A.4 Al descubrir una carta en un sobre, las rayas del fondo no le gustan:
   hace falta algo mucho más espectacular, y que cada facción tenga el suyo.
