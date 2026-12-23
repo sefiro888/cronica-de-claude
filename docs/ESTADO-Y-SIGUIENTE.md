@@ -2,6 +2,35 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Fases 1, 2 y 3 del plan, y vídeo de apertura (23 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario encargó hacer el plan entero sin preguntar y, además, un vídeo
+de presentación al abrir el juego. Hecho en este tramo:
+
+- **Fase 1.** Las 524 cartas nuevas con habilidades reales y pruebas, sobres de
+  facción, Esquirlas y forja, siluetas, álbum por estanterías, taller de mazos,
+  premios por retos, logros y Liga, y las facciones Alba y Grillete completas.
+- **Presentación en vídeo** (`src/intro`, 84,5 s, montada con el arte, los
+  medallones y la música del juego). Sale la primera vez, se salta con
+  cualquier tecla y se puede volver a ver desde Ajustes. Los generadores están
+  en `tools/local/presentacion`, fuera de Git.
+- **Fase 2.** `src/game/aiStrategy.ts`: Difícil y Maestro planean el turno,
+  protegen lo valioso, farolean y aprenden de cómo juegas (memoria local).
+  Maestro gana el 78,6 % de las partidas contra el Maestro anterior.
+- **Fase 3.** Ataques claros de un toque, plan de turno (`src/battle/orders.ts`),
+  previsión de lo que saltará y de a quién toca una carta
+  (`src/battle/foresight.ts`), reanudar la animación a medias.
+- **Fase 4, a medias.** Consejo del experto con motivo
+  (`src/game/expertAdvice.ts`), glosario visto y tabla de contrarios.
+
+Decisiones tomadas sin preguntar, por si el propietario quiere cambiarlas: el
+sobre «general» es ahora de la facción jugada; abandonar no da sobre; «el rival
+aprende» viene encendido y la dificultad adaptable, apagada.
+
+Fallos encontrados de paso y corregidos: Alba y Grillete no salían en la portada
+y su suelo propio no se usaba; las cartas vistas del rival se contaban dos
+veces; Maestro no se podía elegir en Jugar.
+
 ## Plan de acción único (23 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario pide reunir todo lo pendiente en un solo plan para que otra

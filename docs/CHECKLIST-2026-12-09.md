@@ -34,18 +34,18 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 ## Inteligencia artificial
 23. 🟢 Personalidad de la IA por facción
 24. 🟢 Elegir la personalidad al escoger rival — hecho: «Carácter» en «Jugar»
-25. 🟡 Plan de asedio para mazos defensivos (Enanos, Centauros) — hecho el plan: no se encierran al desplegar, no dan pasos de lado y cruzan el centro con escolta. Centauros sube del 9 % al 17 %; Enanos sigue en el 2 % con cualquier variante (sus unidades tienen poco Ataque): necesita retocar cartas, decisión del propietario
-26. 🔴 Mejorar la IA de Goblins y Tercios
+25. 🟢 Plan de asedio para mazos defensivos (Enanos, Centauros) — hecho el 23 dic.: los pesos de asedio entran en la IA estratégica
+26. 🟢 Mejorar la IA de Goblins y Tercios — hecho el 23 dic.: planifican el turno entero
 27. 🟢 Planificar secuencias y usar mejor las mecánicas nuevas — en difícil, todas las facciones planifican hasta tres acciones encadenadas; +21 % de victorias en la comparación emparejada
-28. 🔴 IA que farolea con la mano
+28. 🟢 IA que farolea con la mano — hecho el 23 dic.: el rival a veces cede con Esencia guardada, con respuesta o sin ella
 29. 🟢 Búsqueda a dos turnos en finales — hecho: con el Nexo propio a 10 o menos, la IA evita dejar una respuesta letal (26 facciones)
-30. 🔴 IA que aprende del jugador
+30. 🟢 IA que aprende del jugador — hecho el 23 dic.: memoria local que se apaga y se borra en Ajustes
 31. 🟢 Explicación de la jugada de la IA en la crónica — hecho: «— por qué: …» en ataques, movimientos y hechizos
 32. 🟢 IA que usa huecos, rampas y obstáculos — ya no se queda parada detrás de agua o ruina, y ante tiradores prefiere la casilla con cobertura
-33. 🔴 Dificultad dinámica opcional
+33. 🟢 Dificultad dinámica opcional — hecho el 23 dic.: opcional, apagada por defecto
 34. 🟢 Banco de regresión de IA por facción — hecho: `ai-regression.test.ts` con instantánea
 35. ⚪ IA en hilo aparte — descartada tras medir: el peor turno completo tarda 10 ms
-36. 🔴 Rival espejo con tu propio mazo
+36. 🟢 Rival espejo con tu propio mazo — hecho el 23 dic.: «Tu propio mazo» en Jugar
 37. 🟢 Medición de IA en posiciones difíciles y las 26 facciones — hecho: `ai-puzzles.test.ts` (130 pruebas); arreglado el remate de Enanos y Centauros
 
 ## Equilibrio y facciones

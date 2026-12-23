@@ -410,3 +410,14 @@ ni velocidad por reloj multiplicado (provocaba saltos de fase al curar). En
 movimiento reducido se conserva el estado ambiental, pero no la oscilación.
 El calendario solar lleva cantos de relieve real y pigmentación de incisión
 discreta; el cuenco tiene labio, pared y fondo interiores, sin disco negro.
+
+### Campeones del Alba y Proscritos del Grillete (23 de diciembre de 2026)
+
+Los dos bandos se distinguen por la luz antes que por la figura. Alba: contraluz
+de amanecer, ocres y marfil, y una **cinta blanca y oro** atada a cada héroe,
+venga del pueblo que venga. Grillete: luna verdosa, lluvia y hierro frío, y un
+**grillete roto** en el tobillo o la muñeca. Personajes inventados, sin
+parecidos con figuras de otras obras. Cada card.id conserva su SVG y su WebP.
+
+La presentación de apertura reutiliza este arte y el del resto de facciones:
+no contiene ilustraciones que no estén en el juego.

@@ -10,6 +10,23 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    date: '23 de diciembre de 2026',
+    title: 'El despertar del Nexo',
+    items: [
+      'Presentación en vídeo al abrir el juego. Puedes saltarla y volver a verla desde Ajustes.',
+      'Dos facciones nuevas: Campeones del Alba y Proscritos del Grillete, con mazo, comandante, escenario y marco propios.',
+      'Más de quinientas cartas por descubrir en sobres de facción: 2 sobres al ganar y 1 al perder.',
+      'Las cartas repetidas dan Esquirlas, y con ellas forjas la carta que quieras.',
+      'Editor de mazos: crea, duplica, prueba y exporta tus propios mazos con las cartas descubiertas.',
+      'Álbum por estanterías, con siluetas para lo que falta y un título y un marco al completar cada facción.',
+      'La IA difícil y Maestro planea turnos enteros, protege lo valioso y aprende de cómo juegas. Se puede apagar y borrar en Ajustes.',
+      'Rival espejo: juega contra tu propio mazo.',
+      'En batalla: ataques claros de un toque, plan de turno para ensayar y ejecutar de golpe, y aviso de lo que saltará al ceder el turno.',
+      'La bombilla te dice qué haría un experto y por qué.',
+      'Si cierras el juego a mitad de un ataque, al volver lo ves terminar.',
+    ],
+  },
+  {
     date: '11 de diciembre de 2026',
     title: 'La Liga del Nexo',
     items: [

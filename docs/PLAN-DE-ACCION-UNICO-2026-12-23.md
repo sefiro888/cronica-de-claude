@@ -87,7 +87,7 @@ con 1846 cambios y contiene:
 
 **Se rescata, no se rehace.**
 
-- 🟡 1.1 **Trabajo de `cronicasss`: YA ESTÁ TRAÍDO A ESTE PROYECTO (23 dic.).**
+- 🟢 1.1 **Trabajo de `cronicasss`: YA ESTÁ TRAÍDO A ESTE PROYECTO (23 dic.).**
   Se copió tal cual, **sin commit**, a la copia de trabajo de este
   repositorio:
   - 85 archivos modificados;
@@ -95,6 +95,7 @@ con 1846 cambios y contiene:
     `art-full`, `public/assets/essences/`, escenarios y suelos de Alba y
     Grillete, `src/game/newPoolCards.ts`, `newPoolData.json`,
     `albaGrillete*.ts` y `src/battle/CombatVisualEffects.tsx`.
+  - _commits por bloque, árbol limpio_
 
   Ya no hace falta volver a esa carpeta; el trabajo se sigue **aquí**.
   Comprobado al traerlo: `tsc` y `npm run lint` sin errores. Lo demás, sin comprobar.
@@ -127,7 +128,7 @@ con 1846 cambios y contiene:
 
   **No subas nada desde `cronicasss`** (su remoto es `cronicas-nube`). Esa
   carpeta queda como copia de seguridad hasta que todo esté subido aquí.
-- ⬜ 1.2 **Las 524 cartas nuevas.**
+- 🟢 1.2 **Las 524 cartas nuevas.**
   - Comprueba con las pruebas de comportamiento carta a carta que cada una
     hace lo que dice y cuesta lo que marca.
   - Los catálogos del escritorio avisan de que reglas y costes eran
@@ -138,38 +139,49 @@ con 1846 cambios y contiene:
     **Corsarios solo tiene 8 imágenes para 26 cartas**: las que no tengan arte
     llevan una imagen provisional y se apuntan en una lista para el
     propietario.
-- ⬜ 1.3 **Cartas bloqueadas.**
+  - _hecho el 23 dic.; 524 cartas en los datos, habilidades propias, pruebas y arte_
+- 🟢 1.3 **Cartas bloqueadas.**
   - Cada facción empieza con las cartas de su mazo inicial.
   - **El resto de cartas de la facción, las de antes y las nuevas, queda
     bloqueado** hasta que salga en un sobre.
   - Lo que el jugador ya tenga en el Álbum cuenta como descubierto: nadie
     pierde nada.
-- ⬜ 1.4 **Sobres al terminar la partida.**
+  - _hecho el 23 dic._
+- 🟢 1.4 **Sobres al terminar la partida.**
   - **Victoria: 2 sobres. Derrota: 1 sobre**, siempre, sin mínimo de turnos.
   - Son de la facción con la que se ha jugado.
   - `cronicasss` ya da 1 general + 1 de facción al ganar y 1 de facción al
     perder. Decide si el «general» pasa a ser de facción y apúntalo.
-- ⬜ 1.5 **Sobres de facción**: 5 cartas, de menos a más rara, con al menos
+  - _hecho el 23 dic.; 2 sobres al ganar y 1 al perder. El «general» pasa a ser de facción. Abandonar no da sobre_
+- 🟢 1.5 **Sobres de facción**: 5 cartas, de menos a más rara, con al menos
   una sin descubrir mientras quede alguna.
-- ⬜ 1.6 **Siluetas con «?»** en la Galería y el Álbum para las bloqueadas,
+  - _hecho el 23 dic._
+- 🟢 1.6 **Siluetas con «?»** en la Galería y el Álbum para las bloqueadas,
   con su rareza y número, y una barra de progreso por facción: «Forja · 12 de
   31».
-- ⬜ 1.7 **Esquirlas de Nexo** por cartas repetidas y forja de la carta que
+  - _hecho el 23 dic._
+- 🟢 1.7 **Esquirlas de Nexo** por cartas repetidas y forja de la carta que
   elijas. Ya están en `cronicasss`; se mantienen.
-- ⬜ 1.8 **Revelado a pantalla completa** al descubrir una carta.
-- ⬜ 1.9 **Editor de mazos** con las cartas descubiertas, respetando
+  - _hecho el 23 dic._
+- 🟢 1.8 **Revelado a pantalla completa** al descubrir una carta.
+  - _hecho el 23 dic._
+- 🟢 1.9 **Editor de mazos** con las cartas descubiertas, respetando
   `validateDeck`. La IA sigue con sus mazos fijos.
-- ⬜ 1.10 Completar una facción da **un título y un marco de coleccionista**,
+  - _hecho el 23 dic._
+- 🟢 1.10 Completar una facción da **un título y un marco de coleccionista**,
   solo en el retrato o el perfil, nunca en las cartas del tablero.
-- ⬜ 1.11 **Más formas de ganar sobres**:
+  - _hecho el 23 dic._
+- 🟢 1.11 **Más formas de ganar sobres**:
   - reto del día;
   - logros de primera vez;
   - Liga: jornada ganada, 1 sobre; campeón de copa, 5 sobres.
-- ⬜ 1.12 **Campeones del Alba y Proscritos del Grillete**, rescatados de
+  - _hecho el 23 dic.; cada premio se cobra una sola vez_
+- 🟢 1.12 **Campeones del Alba y Proscritos del Grillete**, rescatados de
   `cronicasss`.
   - Comprueba que siguen la regla de personajes inventados.
   - Comprueba que tienen escenario, comandante, mazo y que entran en la Liga.
-- ⬜ 1.13 **Mazos** (F71–F80):
+  - _hecho el 23 dic.; mazo, comandante, escenario, suelo, medallón, marco y Liga; personajes inventados_
+- 🟢 1.13 **Mazos** (F71–F80):
   - probar un mazo contra la IA con un clic;
   - favoritos y orden;
   - notas por mazo;
@@ -180,21 +192,29 @@ con 1846 cambios y contiene:
   - mazo aleatorio válido;
   - cartas favoritas;
   - exportar el mazo como imagen.
+  - _hecho el 23 dic._
 
 ---
 
 ## FASE 2 · Inteligencia artificial
 
-- ⬜ 2.1 **IA más agresiva con el Nexo rival.** El análisis del 11 de
+- 🟢 2.1 **IA más agresiva con el Nexo rival.** El análisis del 11 de
   diciembre ([ANALISIS-PARTIDAS-2026-12-11.md](ANALISIS-PARTIDAS-2026-12-11.md))
   vio que casi no lo ataca. Debe atacarlo cuando le compense de verdad.
-- ⬜ 2.2 (25) Terminar el plan de asedio de Enanos y Centauros.
-- ⬜ 2.3 (26) Mejorar la IA de Goblins y Tercios.
-- ⬜ 2.4 (28) La IA farolea con la mano.
-- ⬜ 2.5 (30) La IA aprende del jugador. Datos locales, sin enviar nada.
-- ⬜ 2.6 (33) Dificultad dinámica **opcional**, desactivada por defecto.
-- ⬜ 2.7 (36) Rival espejo con tu propio mazo.
-- ⬜ 2.8 (F1–F10) Mejoras de la IA:
+  - _hecho el 23 dic.; «IA estratégica» (`src/game/aiStrategy.ts`)_
+- 🟢 2.2 (25) Terminar el plan de asedio de Enanos y Centauros.
+  - _hecho el 23 dic.; pesos de asedio por facción_
+- 🟢 2.3 (26) Mejorar la IA de Goblins y Tercios.
+  - _hecho el 23 dic.; planifican el turno entero. Pierden a menudo por mazo, no por IA: el equilibrio sigue aparcado_
+- 🟢 2.4 (28) La IA farolea con la mano.
+  - _hecho el 23 dic.; el gesto del rival no dice si es farol_
+- 🟢 2.5 (30) La IA aprende del jugador. Datos locales, sin enviar nada.
+  - _hecho el 23 dic.; solo en el navegador, se apaga y se borra en Ajustes_
+- 🟢 2.6 (33) Dificultad dinámica **opcional**, desactivada por defecto.
+  - _hecho el 23 dic.; apagada por defecto_
+- 🟢 2.7 (36) Rival espejo con tu propio mazo.
+  - _hecho el 23 dic._
+- 🟢 2.8 (F1–F10) Mejoras de la IA:
   - no rematar a quien ya va a morir;
   - guardar una carta de respuesta;
   - proteger a su unidad más valiosa;
@@ -205,6 +225,7 @@ con 1846 cambios y contiene:
   - nivel «Maestro»;
   - prever tu Esencia del turno siguiente;
   - retirar a sus unidades heridas.
+  - _hecho el 23 dic.; Maestro gana el 78,6 % contra el Maestro anterior y Difícil el 70,5 %_
 - Comprobar con el banco de regresión de la IA (`ai-regression`) y con
   partidas simuladas. **No se cambian cartas para igualar porcentajes.**
 
@@ -212,30 +233,46 @@ con 1846 cambios y contiene:
 
 ## FASE 3 · Comodidad al jugar (F11–F23)
 
-- ⬜ 3.1 (F11) Botón para hacer de una vez los ataques que no tienen duda.
-- ⬜ 3.2 (F12) Pausa real contra la IA.
-- ⬜ 3.3 (F13) Reanudar en la animación donde se cerró el navegador.
-- ⬜ 3.4 (F14) Turnos que lleva cada unidad en mesa.
-- ⬜ 3.5 (F15) Cartas del rival ya vistas en la partida.
-- ⬜ 3.6 (F16) Resaltar las unidades afectadas al leer una carta.
-- ⬜ 3.7 (F17) Cola de órdenes que se ejecuta con un botón.
-- ⬜ 3.8 (F18) Recordatorio de los efectos del inicio del turno.
-- ⬜ 3.9 (F19) Centrar la cámara en la última acción del rival.
-- ⬜ 3.10 (F20) Tecla Tab para pasar a la siguiente unidad que puede actuar.
-- ⬜ 3.11 (F21) Objetivo automático cuando un hechizo solo tiene un blanco.
-- ⬜ 3.12 (F22) Daño total hecho este turno.
-- ⬜ 3.13 (F23) Exportar la crónica como texto.
+- 🟢 3.1 (F11) Botón para hacer de una vez los ataques que no tienen duda.
+  - _hecho el 23 dic.; «N ataques claros»_
+- 🟢 3.2 (F12) Pausa real contra la IA.
+  - _hecho el 23 dic.; tecla P_
+- 🟢 3.3 (F13) Reanudar en la animación donde se cerró el navegador.
+  - _hecho el 23 dic._
+- 🟢 3.4 (F14) Turnos que lleva cada unidad en mesa.
+  - _hecho el 23 dic.; «T3 en mesa» en la ficha_
+- 🟢 3.5 (F15) Cartas del rival ya vistas en la partida.
+  - _hecho el 23 dic._
+- 🟢 3.6 (F16) Resaltar las unidades afectadas al leer una carta.
+  - _hecho el 23 dic.; se ensaya la jugada en el motor_
+- 🟢 3.7 (F17) Cola de órdenes que se ejecuta con un botón.
+  - _hecho el 23 dic.; «Planear», con ensayo sobre la mesa_
+- 🟢 3.8 (F18) Recordatorio de los efectos del inicio del turno.
+  - _hecho el 23 dic.; «Al ceder» y «Tu próximo turno»_
+- 🟢 3.9 (F19) Centrar la cámara en la última acción del rival.
+  - _hecho el 23 dic._
+- 🟢 3.10 (F20) Tecla Tab para pasar a la siguiente unidad que puede actuar.
+  - _hecho el 23 dic._
+- 🟢 3.11 (F21) Objetivo automático cuando un hechizo solo tiene un blanco.
+  - _hecho el 23 dic.; opción en Ajustes_
+- 🟢 3.12 (F22) Daño total hecho este turno.
+  - _hecho el 23 dic._
+- 🟢 3.13 (F23) Exportar la crónica como texto.
+  - _hecho el 23 dic._
 
 ---
 
 ## FASE 4 · Aprendizaje (F24–F29)
 
-- ⬜ 4.1 (F24) Pistas opcionales: «¿qué haría un experto?».
+- 🟢 4.1 (F24) Pistas opcionales: «¿qué haría un experto?».
+  - _hecho el 23 dic.; la bombilla nombra la jugada y el porqué_
 - ⬜ 4.2 (F25) Una partida de ejemplo grabada por facción.
 - ⬜ 4.3 (F26) Cuestionario de palabras clave con recompensa cosmética.
-- ⬜ 4.4 (F27) En el glosario, marcar los términos ya vistos.
+- 🟢 4.4 (F27) En el glosario, marcar los términos ya vistos.
+  - _hecho el 23 dic._
 - ⬜ 4.5 (F28) «Explícame esta carta» en un minitablero.
-- ⬜ 4.6 (F29) Tabla de combinaciones y contrarios entre palabras clave.
+- 🟢 4.6 (F29) Tabla de combinaciones y contrarios entre palabras clave.
+  - _hecho el 23 dic._
 
 ---
 
