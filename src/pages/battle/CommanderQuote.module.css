@@ -53,7 +53,9 @@
 @keyframes portraitTalk { from { transform: scale(1); } to { transform: scale(1.06) rotate(-2deg); } }
 @media (prefers-reduced-motion: reduce) { .quote, .quote img { animation: none; } }
 @media (max-width: 760px) { .quote { max-width: 86%; } .quote img { width: 44px; height: 44px; } }
-.quote[data-duel][data-side] { inset: 38px 0 auto; width: max-content; margin-inline: auto; max-width: min(390px, 44%); }
+/* En el duelo va a un lado, no en el centro: allí está el Nexo rival, que es quien suele recibir. */
+.quote[data-duel][data-side] { inset: 6px 8px auto auto; width: max-content; max-width: min(330px, 33%); }
+.quote[data-duel][data-side='own'] { inset: 6px auto auto 104px; }
 .quote[data-duel] img { width: 32px; height: 32px; }
 .quote[data-duel] .bubble { padding: 4px 8px; border-radius: 5px; }
 .quote[data-duel] .bubble span { font-size: 12px; }

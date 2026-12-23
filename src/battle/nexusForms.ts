@@ -35,4 +35,7 @@ export const NEXUS_FORMS = {
 
 export type NexusForm = { readonly name: string; readonly tint: string; readonly metal: string; readonly outline: string; readonly hole?: number }
 
+/** Por debajo de esta fracción de Vida, el Nexo entra en fase de peligro. */
+export const NEXUS_DANGER_RATIO = 0.25
+
 export const nexusWear = (integrity: number) => integrity > .75 ? 0 : integrity > .5 ? 1 : integrity > .25 ? 2 : 3

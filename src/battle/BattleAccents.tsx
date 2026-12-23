@@ -15,38 +15,6 @@ function useProgress(durationMs: number) {
   return progress
 }
 
-export function VictoryClimax({ at, tone, durationMs }: { at: readonly [number, number]; tone: string; durationMs: number }) {
-  const progress = useProgress(durationMs)
-  const rings = useRef<Group>(null)
-  const crown = useRef<Mesh>(null)
-  useFrame(() => {
-    const p = progress.current
-    rings.current?.children.forEach((child, index) => {
-      const local = MathUtils.clamp((p - index * 0.13) / (0.87 - index * 0.13), 0, 1)
-      child.visible = local > 0 && local < 1
-      child.scale.setScalar(0.35 + local * (index ? 5 : 6.5))
-      ;((child as Mesh).material as MeshBasicMaterial).opacity = (1 - local) * (index ? 0.65 : 0.85)
-    })
-    if (crown.current) {
-      const flare = Math.sin(Math.PI * MathUtils.clamp((p - 0.1) / 0.8, 0, 1))
-      crown.current.scale.set(0.5 + flare * 1.8, 0.4 + flare * 2.2, 0.5 + flare * 1.8)
-      ;(crown.current.material as MeshBasicMaterial).opacity = flare * 0.4
-    }
-  })
-  return <group position={[at[0], 0.18, at[1]]}>
-    <group ref={rings} rotation={[-Math.PI / 2, 0, 0]}>
-      {[0, 1].map((index) => <mesh key={index}>
-        <ringGeometry args={[0.38, 0.48, 36]} />
-        <meshBasicMaterial color={index ? tone : '#fff1be'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-      </mesh>)}
-    </group>
-    <mesh ref={crown} position={[0, 0.42, 0]}>
-      <sphereGeometry args={[0.6, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
-      <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-    </mesh>
-  </group>
-}
-
 export function GuardDeflection({ at, durationMs, shielded = false }: { at: readonly [number, number]; durationMs: number; shielded?: boolean }) {
   const progress = useProgress(durationMs)
   const dome = useRef<Mesh>(null)

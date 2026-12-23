@@ -413,9 +413,9 @@
   100% { opacity: 0; }
 }
 /* Destello de aviso al golpear un Nexo: una viñeta que se enciende y se
-   apaga rápido, sobre TODO el escenario — el destello 3D del Nexo
-   (`NexusShock`) ya existe pero es pequeño y fácil de perder si la cámara
-   no está mirando justo ahí. El propio Nexo pega más fuerte que el rival,
+   apaga rápido, sobre TODO el escenario — el escudo del
+   Nexo ya se enciende, pero es fácil de perder si la cámara no está
+   mirando justo ahí. El propio Nexo pega más fuerte que el rival,
    a propósito: es la señal de "te están haciendo daño a ti". */
 .nexusFlash {
   position: absolute;
@@ -1336,6 +1336,8 @@
 .factionHint, .hybrisNotice { margin: 6px 0; padding: 5px 8px; border-inline-start: 2px solid #d8ad58; background: #171810; color: #f6dfac; font-size: 12px; line-height: 1.35; }
 .liveEffect { position: absolute; z-index: 42; top: 13%; left: 50%; transform: translateX(-50%); width: min(420px, 52%); pointer-events: none; }
 .liveEffect[data-duel] { top: 7%; width: min(320px, 36%); }
+/* Golpe al Nexo sin duelo (hechizos, poderes): a media altura, para que se vea lo que le pasa. */
+.liveEffect[data-nexus] { top: 44%; }
 @media (max-width: 760px) {
   .liveEffect, .liveEffect[data-duel] { top: auto; bottom: 16%; width: min(325px, 72vw); }
 }
@@ -1402,6 +1404,13 @@
 .battle[data-cinema] .handContext:hover,
 .battle[data-cinema] [data-testid="hand-scroll-rail"]:hover { opacity: 1; }
 .leftPanel, .rightPanel, .handLedger, .handContext { transition: opacity .4s ease; }
+
+/* La caída del Nexo se mira: todo lo demás se aparta los segundos que dura. */
+.topbar, .handBar { transition: opacity .35s ease, transform .5s cubic-bezier(.3, 0, .2, 1), height .32s ease; }
+.battle[data-nexus-fall] .leftPanel,
+.battle[data-nexus-fall] .rightPanel,
+.battle[data-nexus-fall] .topbar { opacity: 0; pointer-events: none; }
+.battle[data-nexus-fall] .handBar { opacity: 0; transform: translateY(60%); pointer-events: none; }
 
 /* Mejora 75 · consejo concreto tras una derrota. */
 .defeatAdvice {

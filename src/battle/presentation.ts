@@ -383,9 +383,9 @@ export const clashExchange = (exchange: CombatExchange, pending?: readonly Anima
 const landed = (exchange: CombatExchange, event: AnimationEvent): CombatExchange =>
   exchange.awaitingHit && event.targetId === exchange.defender.id ? { ...exchange, awaitingHit: false } : exchange
 
-/** Eventos que cierran el duelo: empieza otra cosa distinta. */
+/** Eventos que cierran el duelo: empieza otra cosa distinta. La caída del Nexo también: el parte la tapaba entera. */
 export const endsExchange = (event: AnimationEvent): boolean =>
-  event.type === 'attack' || event.type === 'turn' || event.type === 'summon' || Boolean(event.cast) || event.type === 'move'
+  event.type === 'attack' || event.type === 'turn' || event.type === 'summon' || Boolean(event.cast) || event.type === 'move' || event.type === 'victory'
 
 const keywordsOf = (side: CombatSide): readonly Keyword[] => {
   const card = side.cardId ? CARD_BY_ID[side.cardId] : undefined

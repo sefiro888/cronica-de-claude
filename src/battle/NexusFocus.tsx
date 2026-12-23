@@ -5,6 +5,7 @@ import type { Camera } from 'three'
 import type { OrbitControls } from 'three-stdlib'
 import type { AnimationEvent, PlayerId } from '../game'
 import { CAMERA_TARGET, nexusWorldZ } from './grid/gridCoordinates'
+import { NEXUS_CHARGE, NEXUS_FALL } from './nexus/nexusTimeline'
 
 interface FocusRun {
   readonly id: string
@@ -23,6 +24,17 @@ interface FocusRun {
 
 /** Eje vertical para la órbita final. */
 const UP = new Vector3(0, 1, 0)
+
+/** Parte de la caída en la que el Nexo revienta: la cámara tiene que haber llegado. */
+const BURST = NEXUS_CHARGE / NEXUS_FALL
+
+/** Temblor de la explosión: seco al estallar y apagado antes de medio segundo. */
+const quake = (camera: Camera, seconds: number, size: number) => {
+  if (seconds < 0 || seconds > 0.9) return
+  const strength = Math.exp(-seconds * 5.5) * 0.13 * size
+  camera.position.x += Math.sin(seconds * 71) * strength
+  camera.position.y += Math.sin(seconds * 57 + 1.1) * strength
+}
 
 const ease = (value: number) => {
   const t = Math.max(0, Math.min(1, value))
@@ -62,9 +74,9 @@ export function NexusFocus({ event, localPlayerId, reducedMotion, photoMode }: {
     const viewport = `${size.width}x${size.height}`
     const player = request?.targetId === 'player-nexus' ? 'player' : request?.targetId === 'ai-nexus' ? 'ai' : undefined
     if (request && player && run.current?.id !== request.id) {
-      const focus = new Vector3(0, 0.45, nexusWorldZ(player) * (localPlayerId === 'ai' ? -1 : 1))
+      const focus = new Vector3(0, 0.85, nexusWorldZ(player) * (localPlayerId === 'ai' ? -1 : 1))
       const direction = camera.position.clone().sub(orbit.target).normalize()
-      const distance = Math.max(4.8, Math.min(5.4, camera.position.distanceTo(orbit.target) * 0.45))
+      const distance = Math.max(5.4, Math.min(6.2, camera.position.distanceTo(orbit.target) * 0.5))
       run.current = {
         id: request.id, startedAt: now, durationMs: Math.max(1, request.durationMs),
         originalPosition: run.current?.originalPosition.clone() ?? camera.position.clone(),
@@ -106,13 +118,14 @@ export function NexusFocus({ event, localPlayerId, reducedMotion, photoMode }: {
       }
     } else {
       const progress = (now - current.startedAt) / current.durationMs
-      const amount = ease(progress / 0.65)
+      const amount = ease(progress / (BURST * 1.1))
       camera.position.lerpVectors(current.from, current.destination, amount)
       orbit.target.lerpVectors(current.fromTarget, current.focus, amount)
       // Golpe final cinematográfico (V67): ya cerca, la cámara rodea el
       // Nexo caído despacio (hasta ~0,4 rad) en vez de quedarse quieta.
-      const orbitAngle = Math.max(0, Math.min(1, (progress - 0.6) / 0.4)) * 0.4
+      const orbitAngle = ease((progress - BURST) / (1 - BURST)) * 0.4
       if (orbitAngle > 0) camera.position.sub(current.focus).applyAxisAngle(UP, orbitAngle).add(current.focus)
+      quake(camera, (progress - BURST) * NEXUS_FALL, 1)
     }
     camera.lookAt(orbit.target)
     camera.updateMatrixWorld()

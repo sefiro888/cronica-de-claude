@@ -66,7 +66,7 @@ export default defineConfig({
             // El campo entero (F55): sin obstáculos, suelos ni sonidos, una
             // partida sin conexión se jugaba sobre un tablero a medio hacer.
             // El vídeo de apertura no entra: pesa cien megas y se pide a trozos.
-            urlPattern: /\/assets\/(?:scenarios|terrain|obstacles|basis|interface|commanders|territorios|essences|factions|icons|audio)\/.*\.(webp|svg|png|jpg|glb|ktx2|wasm|js|ogg|mp3|json)$/,
+            urlPattern: /\/assets\/(?:scenarios|terrain|obstacles|nexus|basis|interface|commanders|territorios|essences|factions|icons|audio)\/.*\.(webp|svg|png|jpg|glb|ktx2|wasm|js|ogg|mp3|json)$/,
             handler: 'CacheFirst',
             options: { cacheName: 'game-field', expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 90 } },
           },

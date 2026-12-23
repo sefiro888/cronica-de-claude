@@ -12,6 +12,8 @@ export const OBSTACLE_CONTACT = .43
 /** La contabilidad pasa rápido; golpes e invocaciones conservan su recorrido. */
 const EVENT_PACE: Readonly<Partial<Record<AnimationEvent['type'], number>>> = {
   draw: 0.6, resource: 0.6, 'mana-flow': 0.5, reveal: 0.85, turn: 0.9,
+  // La caída del Nexo es el final de la partida: 2,7 s para tragarse la luz, reventar y asentarse.
+  victory: 3,
 }
 
 /**

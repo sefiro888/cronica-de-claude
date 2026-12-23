@@ -5,7 +5,6 @@ import { AdditiveBlending, DoubleSide, MathUtils } from 'three'
 import type { Group, Mesh, MeshBasicMaterial, PointLight, Sprite } from 'three'
 import type { AnimationEvent, FactionId, Position } from '../game'
 import { CARD_BY_ID, COMMANDER_BY_ID } from '../game'
-import { FACTION_BY_ID } from '../game/factions'
 import {
   gridToWorldX as boardX,
   gridToWorldZ as boardZ,
@@ -29,7 +28,7 @@ import { spellChoreography } from './spellScene'
 import type { CastImpact } from './castImpact'
 import { ARRIVAL_LANDING } from './arrivalMotion'
 import { ImpactDebris, materialOf } from './ImpactDebris'
-import { CommanderPulse, EssenceStream, ForcedPushWake, GuardDeflection, UniqueArrival, VictoryClimax } from './BattleAccents'
+import { CommanderPulse, EssenceStream, ForcedPushWake, GuardDeflection, UniqueArrival } from './BattleAccents'
 import {
   AreaWaveRing,
   ArmorDome,
@@ -42,7 +41,6 @@ import {
   GraveSmoke,
   HasteRing,
   LethalSigilMark,
-  NexusRippleDome,
   PierceBeam,
   RareDrawSparkle,
   SilenceCloseRings,
@@ -391,39 +389,11 @@ function DestroyEmbers({ cell, tone, timing, cardId }: { cell: Position; tone: s
   )
 }
 
-/** Onda expansiva sobre un Nexo herido. */
-function NexusShock({ at, tone, timing }: { at: readonly [number, number]; tone: string; timing: TimedProps }) {
-  const progress = useProgress(timing)
-  const ring = useRef<Mesh>(null)
-  const light = useRef<PointLight>(null)
-  useFrame(() => {
-    const value = progress.current
-    const fade = 1 - value
-    if (ring.current) {
-      ring.current.scale.setScalar(0.3 + value * 3)
-      ;(ring.current.material as MeshBasicMaterial).opacity = fade
-    }
-    if (light.current) light.current.intensity = fade * 34
-  })
-  if (timing.reducedMotion) return null
-  return (
-    <group position={[at[0], 0.45, at[1]]}>
-      <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.5, 0.66, 42]} />
-        <meshBasicMaterial color={tone} transparent opacity={1} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <EffectGlow ref={light} color={tone} intensity={34} distance={7} decay={2} />
-    </group>
-  )
-}
-
 interface EventEffectsProps {
   readonly event: AnimationEvent
   readonly reducedMotion: boolean
   /** A quién afectó la carta lanzada (ver castImpact): da los objetivos de los hechizos de área. */
   readonly impact?: CastImpact
-  /** Facción de quien gana la partida, para su escena de victoria (mejora 109). */
-  readonly winnerFaction?: FactionId
 }
 
 /**
@@ -442,7 +412,7 @@ const powerFor = (amount?: number): number => Math.max(0, Math.min(1, ((amount ?
 const RARITY_POWER: Readonly<Record<string, number>> = { common: 0, uncommon: 0.15, rare: 0.4, mythic: 0.75 }
 const rarityPower = (cardId?: string): number => RARITY_POWER[cardId ? CARD_BY_ID[cardId]?.rarity ?? 'common' : 'common'] ?? 0
 
-function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffectsProps) {
+function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
   const timing: TimedProps = { durationMs: event.durationMs, reducedMotion }
   const tone = toneOf(event.effectId, event.faction ?? (event.cast?.kind === 'power' ? COMMANDER_BY_ID[event.cast.sourceId]?.faction : undefined))
   const card = event.cardId ? CARD_BY_ID[event.cardId] : undefined
@@ -615,19 +585,9 @@ function EventBody({ event, reducedMotion, impact, winnerFaction }: EventEffects
       const at = event.targetId ? NEXUS_POSITION[event.targetId] : undefined
       const source = event.from ? [boardX(event.from.x), boardZ(event.from.y)] as const : undefined
       return at ? <>
-        <NexusShock at={at} tone={tone} timing={timing} />
-        {!reducedMotion && (event.amount ?? 0) > 0 && <NexusRippleDome at={at} tone={tone} durationMs={event.durationMs} />}
+        {/* El golpe lo cuenta el propio Nexo (`battle/nexus`): escudo, grietas y chispas salen de donde entra. */}
         {!reducedMotion && (event.amount ?? 0) < 0 && source && <EssenceStream from={source} to={at} durationMs={event.durationMs} />}
       </> : null
-    }
-    case 'victory': {
-      const at = event.targetId ? NEXUS_POSITION[event.targetId] : undefined
-      // Mejora 109: la victoria lleva el color y el emblema de quien gana; el
-      // motor marca casi todas como «shadow-victory», así que el tono de su
-      // efecto no servía.
-      if (reducedMotion || !at) return null
-      // El emblema del ganador lo mantiene Board3D más allá del evento.
-      return <VictoryClimax at={at} tone={winnerFaction ? FACTION_BY_ID[winnerFaction].accentColor : tone} durationMs={event.durationMs} />
     }
     default:
       return null

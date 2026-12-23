@@ -13,7 +13,7 @@ import { Canvas, type ThreeElements, type ThreeEvent, useFrame, useThree } from 
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PointLight, Texture } from 'three'
+import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, Texture } from 'three'
 import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID, isCenter } from '../game'
 import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid, isMyceliumChasm, isNewFactionVoid, NEW_FACTION_ROUTE_ROWS } from '../game/terrain'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
@@ -32,8 +32,6 @@ import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { GameIcon } from '../components/GameIcon'
 import { boardSlabGeometry } from './grid/boardSlabGeometry'
 import { BoardRim } from './grid/BoardRim'
-import { stoneMaps } from './materials/stoneMaterial'
-import { forgedMetalMaps } from './materials/forgedMetal'
 import { DamageNumbers } from './DamageNumbers'
 import { ImpactMarks } from './ImpactMarks'
 import { Epitaphs } from './Epitaphs'
@@ -43,7 +41,6 @@ import { RecentHits } from './RecentHits'
 import { CameraHotkeys } from './CameraHotkeys'
 import { TurnTint } from './TurnTint'
 import { KillStreak } from './KillStreak'
-import { NexusMend } from './NexusMend'
 import { FinalSnapshot } from './FinalSnapshot'
 import { RoutePreview } from './RoutePreview'
 import { EdgeMist } from './EdgeMist'
@@ -65,6 +62,7 @@ import {
   CAMERA_POSITION,
   CAMERA_TARGET,
   BOARD_WORLD_SIZE,
+  gridToWorld,
   gridToWorldX,
   gridToWorldZ,
   nexusWorldZ,
@@ -79,10 +77,9 @@ import { ArenaReaction } from './ArenaReaction'
 import { BackdropCrumble } from './BackdropCrumble'
 import { WetPuddles } from './WetPuddles'
 import { EssenceCrystals } from './EssenceCrystals'
-import { PowerEmblem } from './PowerEmblem'
 import { StatusSigils, activeSigils } from './StatusSigils'
 import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_FALLEN, REFLECTION_SKIP_PIECES } from './materials/reflectionSkip'
-import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, masonryTexture, type BoardTileStyle } from './textures'
+import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
 import { BoardDrift } from './BoardDrift'
 import { TerrainMarks } from './terrain/TerrainMarks'
@@ -92,9 +89,9 @@ import { CardSheen } from './CardSheen'
 import { LIVING_ART_CACHE_KEY, LIVING_ART_TIME, livingArtCompiler, livingArtRect } from './livingArt'
 import { CARD_FACE_HEIGHT, CARD_FACE_WIDTH, CARD_PLAIN_WIDTH, CARD_SCALE, CARD_STAND_RISE, CARD_STAND_TILT } from './cardStandee'
 import { RitualSeal } from './RitualSeal'
-import { NexusFractures } from './NexusFractures'
-import { NEXUS_FORMS, nexusWear } from './nexusForms'
-import { NexusCrown } from './NexusCrown'
+import { Nexus } from './nexus/Nexus'
+import { WinnerSigil } from './nexus/WinnerSigil'
+import { NEXUS_CHARGE, NEXUS_FALL } from './nexus/nexusTimeline'
 import { BattleSkies } from './BattleSkies'
 import type { PreviewVerdict } from './ui/battleHints'
 import { ThreatArrows, type ThreatFocus } from './ThreatOverlay'
@@ -105,7 +102,6 @@ import { MaterialEnvironment } from './MaterialEnvironment'
 import { ARRIVAL_LANDING, arrivalMotion } from './arrivalMotion'
 import { FACTION_BY_ID } from '../game/factions'
 import { scenarioMaterialForFloor } from './scenarioEnvironments'
-import { NexusRupture } from './NexusRupture'
 import { useVisualTimers } from './useVisualTimers'
 import { battleStrain, BattleClimateProvider } from './scenarios/BattleClimate'
 import { ScenarioAtmosphere } from './scenarios/ScenarioAtmosphere'
@@ -717,30 +713,6 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
     </mesh>
   )
 })
-
-/**
- * Piedra del pedestal del Nexo, por escena. Era el ÚLTIMO elemento genérico
- * del tablero: el mismo granito azulado en las seis, mientras el suelo, los
- * obstáculos, la costura y la atmósfera ya eran propios de cada sitio. Un
- * Nexo tallado en piedra azul oscura en mitad de una cueva de lava o de un
- * claro del bosque se lee como traído de fuera.
- */
-const NEXUS_STONE: Readonly<Record<BoardTileStyle, { readonly base: string; readonly shaft: string; readonly crown: string }>> = {
-  stone: { base: '#78818a', shaft: '#8c949a', crown: '#a0a4a3' },
-  basalt: { base: '#505563', shaft: '#646a77', crown: '#7c808a' },
-  // La piedra fría del Santuario conserva tono propio bajo el cristal ámbar.
-  moss: { base: '#586c72', shaft: '#708080', crown: '#8b9690' },
-  sand: { base: '#9b825b', shaft: '#b89c70', crown: '#d2b589' },
-  ice: { base: '#576a73', shaft: '#6b7d84', crown: '#8c9da1' },
-  forest: { base: '#646755', shaft: '#858573', crown: '#aaa28b' },
-  tide: { base: '#53666b', shaft: '#728487', crown: '#92a2a0' },
-  // El mapa ya aporta el bronce: multiplicarlo por gris oscuro duplicaba
-  // el tinte y borraba las caras del pedestal, sobre todo al deteriorarse.
-  forge: { base: '#b7b09c', shaft: '#c7c0ad', crown: '#d5cbb5' },
-  glaze: { base: '#91978a', shaft: '#aeb8a8', crown: '#c2c9b6' },
-  sandstone: { base: '#8e837e', shaft: '#b5a194', crown: '#c9b2a0' },
-}
-
 
 /**
  * Atmósfera a ras del tablero: lo que hace que el suelo esté VIVO y no sea
@@ -1477,263 +1449,6 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   )
 })
 
-/**
- * Nexo: antes era ~20 mallas por bando rotando/pulsando cada fotograma sin
- * parar (icosaedro + núcleo + 3 anillos + 4 esquirlas orbitando, x2 Nexos),
- * lo que costaba fotogramas todo el partido para un adorno de fondo. Ahora
- * es un pedestal estático (sin useFrame) con el retrato del comandante como
- * superposición HTML —no como textura WebGL: cargar dos texturas más de
- * comandante saturaba el renderizado por software en equipos modestos—.
- * El destello al recibir daño es una clase CSS puntual, no una animación
- * continua en el hilo de render de Three.js.
- */
-function Nexus({
-  playerId,
-  elevation = 0,
-  mine,
-  health,
-  maxHealth,
-  targetable,
-  onClick,
-  onHover,
-  previewLines,
-  commanderArt,
-  faction,
-  activeEvent,
-  terrainStyle,
-  reducedMotion,
-  terminal,
-  alert,
-  units = 0,
-}: {
-  playerId: PlayerId
-  elevation?: number
-  /** Si este Nexo es el de quien mira la pantalla (no siempre coincide con el bando 'player' del motor: en multijugador el invitado es 'ai'). */
-  mine: boolean
-  health: number
-  maxHealth: number
-  targetable: boolean
-  onClick: () => void
-  onHover?: (playerId?: PlayerId) => void
-  previewLines?: readonly PreviewVerdict[]
-  commanderArt: string
-  faction?: FactionId
-  activeEvent?: AnimationEvent
-  /** Piedra del sitio: el pedestal se talla en el material de la escena. */
-  terrainStyle: BoardTileStyle
-  reducedMotion: boolean
-  terminal: boolean
-  alert?: 'lethal' | 'danger'
-  /** Unidades vivas de este bando, para el recuento junto al Nexo. */
-  units?: number
-}) {
-  const [hovered, setHovered] = useState(false)
-  useCursor(hovered && targetable)
-  const [justHit, setJustHit] = useState(false)
-  const [collapse, setCollapse] = useState<{ id: string; durationMs: number; settled?: boolean }>()
-  const schedule = useVisualTimers()
-  const lastEvent = useRef<AnimationEvent | undefined>(undefined)
-  /**
-   * Golpe recibido: hasta ahora el Nexo solo cambiaba un dato en su etiqueta
-   * HTML y en 3D no pasaba absolutamente nada — la parte más importante de la
-   * partida (quitarle Vida al rival) era la menos vistosa. Ahora encaja el
-   * golpe: se hunde, tiembla, sus cristales se encienden y sale una onda por
-   * la base.
-   */
-  const structure = useRef<Group>(null)
-  const shock = useRef<Mesh>(null)
-  const crystals = useRef<Group>(null)
-  const hitAt = useRef(-10)
-  const hitDuration = useRef(620)
-  const nexusLight = useRef<PointLight>(null)
-  const portraitLabel = useRef<HTMLDivElement>(null)
-  const portraitWorld = useMemo(() => new Vector3(), [])
-  useEffect(() => {
-    if (
-      activeEvent &&
-      activeEvent.id !== lastEvent.current?.id &&
-      activeEvent.targetId === `${playerId}-nexus` &&
-      (activeEvent.type === 'nexus-damage' || activeEvent.type === 'victory')
-    ) {
-      lastEvent.current = activeEvent
-      hitAt.current = performance.now()
-      hitDuration.current = Math.min(620, Math.max(1, activeEvent.durationMs))
-      schedule(() => {
-        setJustHit(true)
-        if (activeEvent.type === 'victory' && health <= 0) {
-          setCollapse({ id: activeEvent.id, durationMs: activeEvent.durationMs })
-        }
-      }, 0)
-      schedule(() => {
-        if (lastEvent.current?.id === activeEvent.id) setJustHit(false)
-      }, Math.min(380, Math.max(40, activeEvent.durationMs)))
-    }
-    return undefined
-  }, [activeEvent, playerId, health, schedule])
-  useEffect(() => {
-    if (health > 0 && collapse) {
-      schedule(() => { setCollapse(undefined); setJustHit(false) }, 0)
-      lastEvent.current = undefined
-      hitAt.current = -10
-    } else if (terminal && health <= 0 && !collapse) {
-      // Fatiga y partidas restauradas pueden llegar sin un evento de victoria.
-      // El resultado ya está resuelto: conservar la ruina, sin inventar daño.
-      schedule(() => setCollapse({ id: `settled-${playerId}`, durationMs: 1, settled: true }), 0)
-    }
-  }, [health, collapse, terminal, playerId, schedule])
-  const z = nexusWorldZ(playerId)
-  const stone = NEXUS_STONE[terrainStyle]
-  const nexusMetal = terrainStyle === 'forge' ? forgedMetalMaps('bronze') : undefined
-  const stoneMap = terrainStyle === 'stone' || terrainStyle === 'moss' || terrainStyle === 'forest' || terrainStyle === 'glaze' ? stoneMaps('limestone').map : terrainStyle === 'basalt' ? stoneMaps('basalt').map : terrainStyle === 'sand' || terrainStyle === 'sandstone' ? stoneMaps('sandstone').map : terrainStyle === 'ice' || terrainStyle === 'tide' ? stoneMaps('granite').map : nexusMetal?.map ?? masonryTexture()
-  const color = mine ? '#f2a24a' : '#58c9ff'
-  const ringEmissive = mine ? '#9a7326' : '#3f7fb0'
-  const integrity = MathUtils.clamp(health / Math.max(1, maxHealth), 0, 1)
-  const damage = 1 - integrity
-  const form = faction ? NEXUS_FORMS[faction] : undefined
-  /**
-   * Nexo agonizando: con 10 de Vida o menos late como un corazón. Los
-   * cristales se encienden en rojo a cada latido, la luz vira a alarma y el
-   * pedestal da un respingo. El latido se acelera cuanto menos le queda, para
-   * que el final de la partida se sienta inminente sin leer ninguna cifra.
-   */
-  const agony = !collapse && health > 0 && health <= 10 ? 1 - (health - 1) / 10 : 0
-  const crystalTint = useMemo(() => new Color(color), [color])
-  const alarm = useMemo(() => new Color('#ff2a1f'), [])
-  const beatColor = useMemo(() => new Color(), [])
-  useFrame(({ camera, clock }) => {
-    const since = performance.now() - hitAt.current
-    const rate = 0.9 + agony * 1.1
-    const phase = (clock.elapsedTime * rate) % 1
-    // Doble latido (lub-dub) que se apaga rápido.
-    const beat = agony > 0 && !reducedMotion
-      ? Math.exp(-phase * 14) + Math.exp(-Math.max(0, phase - 0.22) * 16) * (phase > 0.22 ? 0.6 : 0)
-      : 0
-    // Html reinicia su estilo al conectar el portal y solo recalcula escala
-    // cuando cambia la proyección. Con cámara quieta quedaba a tamaño CSS
-    // hasta el primer movimiento: restaurar la escala que omite ese reinicio.
-    const wrapper = portraitLabel.current?.parentElement
-    if (wrapper && !wrapper.style.transform.includes('scale(') && camera instanceof ThreePerspectiveCamera) {
-      portraitWorld.set(0, 0.66, 0)
-      structure.current?.parent?.localToWorld(portraitWorld)
-      wrapper.style.transform += ` scale(${6.5 / (2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.distanceTo(portraitWorld))})`
-    }
-    const progress = Math.min(1, since / hitDuration.current)
-    const golpe = !reducedMotion && progress < 1 ? 1 - progress : 0
-    const node = structure.current
-    if (node) {
-      node.visible = !collapse
-      // Se hunde de golpe y vuelve, con una vibración que se apaga.
-      node.position.y = -0.16 * golpe * golpe - beat * 0.012 * agony
-      node.rotation.z = Math.sin(since * 0.06) * 0.05 * golpe + beat * 0.008 * agony
-      node.position.x = Math.sin(since * 0.09) * 0.06 * golpe
-    }
-    if (crystals.current) {
-      for (const [index, shard] of crystals.current.children.entries()) {
-        const material = (shard as Mesh).material as MeshStandardMaterial
-        material.emissiveIntensity = 0.25 + integrity * 0.6 + golpe * 3.2 + beat * 2.2 * agony
-        if (agony > 0) material.emissive.copy(beatColor.copy(crystalTint).lerp(alarm, Math.min(1, 0.35 * agony + beat * 0.65)))
-        else if (!material.emissive.equals(crystalTint)) material.emissive.copy(crystalTint)
-        shard.rotation.z = 0.16 + Math.sin(index * 2.4) * damage * 0.25
-        shard.position.y = 0.56 - (index % 3) * damage * 0.04
-      }
-    }
-    if (shock.current) {
-      // Onda que sale de la base y se desvanece.
-      const material = shock.current.material as MeshBasicMaterial
-      material.opacity = golpe * 0.55
-      shock.current.scale.setScalar(0.6 + (1 - golpe) * 2.4)
-      shock.current.visible = !collapse && golpe > 0.01
-    }
-    // La intensidad 5 teñía las piedras renovadas de un oro plano. La energía queda en los cristales; la piedra sigue recibiendo sol.
-    if (nexusLight.current) {
-      nexusLight.current.color.copy(agony > 0 ? beatColor.copy(crystalTint).lerp(alarm, 0.4 + beat * 0.6) : crystalTint)
-    }
-    if (nexusLight.current) nexusLight.current.intensity = beat * 2.4 * agony + (collapse ? 0
-      : terrainStyle === 'stone' || terrainStyle === 'basalt' || terrainStyle === 'moss' || terrainStyle === 'sand' || terrainStyle === 'ice' || terrainStyle === 'forest' || terrainStyle === 'tide' || terrainStyle === 'forge' || terrainStyle === 'glaze' || terrainStyle === 'sandstone' ? 0.65 + integrity * 0.35 + golpe * 1.4 : 3.5 + integrity * 1.5)
-  })
-
-  return (
-    <group position={[0, elevation, z]}>
-      {/* Onda expansiva del impacto, a ras de suelo. */}
-      <mesh ref={shock} position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
-        <ringGeometry args={[0.7, 0.95, 40]} />
-        <meshBasicMaterial color={mine ? '#ff9a5a' : '#8fdcff'} transparent opacity={0} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <group ref={structure}>
-      {/* El bronce rugoso del Gremio quedaba casi negro con intensidad1.
-          Recibe el mismo entorno2,2 que el hierro; no añadir emisión plana. */}
-      <mesh position={[0, 0.04, 0]} receiveShadow castShadow>
-        <cylinderGeometry args={[0.98, 1.2, 0.22, 8]} />
-        <meshStandardMaterial map={stoneMap} bumpMap={nexusMetal?.bumpMap ?? stoneMap} roughnessMap={nexusMetal?.roughnessMap} bumpScale={nexusMetal ? 0.012 : 0.035} color={stone.base} roughness={0.9} metalness={nexusMetal ? 0.55 : 0.04} envMapIntensity={nexusMetal ? 2.2 : 1} emissive="#0a0e18" emissiveIntensity={nexusMetal ? 0 : 0.15} />
-      </mesh>
-      <mesh position={[0, 0.26, 0]} castShadow>
-        <cylinderGeometry args={[0.62, 0.82, 0.3, 8]} />
-        <meshStandardMaterial map={stoneMap} bumpMap={nexusMetal?.bumpMap ?? stoneMap} roughnessMap={nexusMetal?.roughnessMap} bumpScale={nexusMetal ? 0.012 : 0.035} color={stone.shaft} roughness={0.82} metalness={nexusMetal ? 0.55 : 0.04} envMapIntensity={nexusMetal ? 2.2 : 1} emissive="#0c1120" emissiveIntensity={nexusMetal ? 0 : 0.15} />
-      </mesh>
-      <mesh position={[0, 0.46, 0]} castShadow>
-        <cylinderGeometry args={[0.74, 0.6, 0.12, 8]} />
-        <meshStandardMaterial map={stoneMap} roughnessMap={nexusMetal?.roughnessMap} color={stone.crown} roughness={0.7} metalness={nexusMetal ? 0.6 : 0.04} envMapIntensity={nexusMetal ? 2.2 : 1} emissive={ringEmissive} emissiveIntensity={nexusMetal ? 0.08 : 0.15 + integrity * 0.2} />
-      </mesh>
-      <NexusFractures damage={damage} />
-      {/* Corona de esquirlas de cristal alrededor del borde del pedestal. */}
-      <group ref={crystals}>
-      {[...Array(8).keys()].map((index) => {
-        const angle = (index / 8) * Math.PI * 2
-        return (
-          <mesh key={index} position={[Math.cos(angle) * 0.66, 0.56, Math.sin(angle) * 0.66]} rotation={[0, -angle, 0.16]}>
-            <coneGeometry args={[0.07, 0.24, 4]} />
-            <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.85} roughness={0.3} metalness={0.04} />
-          </mesh>
-        )
-      })}
-      </group>
-      </group>
-      <NexusMend health={health} reducedMotion={reducedMotion} />
-      {!collapse?.settled && <NexusCrown color={form?.tint ?? color} form={form} damage={damage} hitAt={hitAt} collapsing={Boolean(collapse)} reducedMotion={reducedMotion} />}
-      {collapse && <NexusRupture key={collapse.id} durationMs={collapse.durationMs} tone={color}
-        stoneColors={[stone.base, stone.shaft, stone.crown]} reducedMotion={reducedMotion || Boolean(collapse.settled)} />}
-      {/* Volumen invisible: conserva el clic/hover en 3D sin gastar una textura. */}
-      <mesh
-        position={[0, 0.66, 0]}
-        visible={false}
-        onClick={(event: ThreeEvent<MouseEvent>) => { event.stopPropagation(); onClick() }}
-        onPointerEnter={() => { setHovered(true); onHover?.(playerId) }}
-        onPointerLeave={() => { setHovered(false); onHover?.(undefined) }}
-      >
-        <boxGeometry args={[0.9, 0.5, 1.1]} />
-      </mesh>
-      <Html ref={portraitLabel} center position={[0, 0.66, 0]} distanceFactor={6.5} zIndexRange={[14, 0]} className={styles.nexusCard}>
-        <div data-nexus-form={faction} title={form?.name} data-wear={nexusWear(integrity)} data-targetable={targetable || undefined} data-hit={justHit || undefined} data-integrity={damage > 0.65 ? 'critical' : damage > 0.2 ? 'wounded' : undefined}
-          data-collapsed={collapse ? true : undefined} data-reduced-motion={reducedMotion || collapse?.settled || undefined}
-          style={collapse ? { '--rupture-duration': `${collapse.durationMs}ms` } as CSSProperties : undefined}>
-          <img src={withBase(commanderArt)} alt="" />
-          {damage > .2 && <svg className={styles.nexusPortraitFractures} viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M54 2 46 25 55 41 47 57" />
-            {damage > .45 && <path d="M46 25 28 34 16 53M55 41 72 45 87 63" />}
-            {damage > .7 && <path d="M47 57 39 73 51 98M47 57 64 76 60 94M28 34 14 22" />}
-          </svg>}
-        </div>
-      </Html>
-      <Html center position={[0, 1.28, 0]} distanceFactor={7} zIndexRange={[14, 0]} className={styles.nexusLabel}>
-        <div data-targetable={targetable || undefined} data-fallen={collapse ? true : undefined} data-alert={!collapse && alert ? alert : undefined}>
-          {/* Texto principal en su propio elemento: el recuento y los avisos van
-              aparte y no cambian lo que se lee (ni lo que buscan las pruebas). */}
-          <span>{mine ? 'TU NEXO' : 'NEXO RIVAL'} · {collapse ? 'CAÍDO' : health}</span>
-          {!collapse && <span className={styles.nexusUnits} title={`${units} ${units === 1 ? 'unidad' : 'unidades'} en el tablero`}> · ⚔{units}</span>}
-          {!collapse && alert === 'lethal' && <span className={styles.nexusAlertTag}>¡Puedes rematarlo!</span>}
-          {!collapse && alert === 'danger' && <span className={styles.nexusAlertTag}>¡En peligro!</span>}
-        </div>
-      </Html>
-      {previewLines && previewLines.length > 0 && (
-        <Html center position={[0, 1.7, 0]} distanceFactor={7} zIndexRange={[15, 0]} className={styles.attackPreview}>
-          <VerdictBadges verdicts={previewLines} />
-        </Html>
-      )}
-      <pointLight ref={nexusLight} position={[0, 1.1, 0]} color={color} intensity={5} distance={4} decay={2} />
-    </group>
-  )
-}
-
 /** Sacudida sutil de cámara en los golpes al Nexo. Respeta el movimiento reducido. */
 /**
  * CAMERA_FOV/CAMERA_POSITION se afinaron mirando una pantalla ancha (desktop):
@@ -2091,8 +1806,16 @@ function LoadingStage() {
 function Scene(props: Board3DProps & { onBuilt: () => void }) {
   // Mejora 109: el evento de victoria dura menos de un segundo; la escena la
   // recuerda para que el emblema del ganador se quede sobre el Nexo caído.
+  // Sale tras el estallido: antes taparía cómo el Nexo se traga la luz.
   const [victory, setVictory] = useState<AnimationEvent>()
-  if (props.activeEvent?.type === 'victory' && victory?.id !== props.activeEvent.id) setVictory(props.activeEvent)
+  const schedule = useVisualTimers()
+  const { activeEvent } = props
+  useEffect(() => {
+    if (activeEvent?.type === 'victory') schedule(() => setVictory(activeEvent), activeEvent.durationMs * NEXUS_CHARGE / NEXUS_FALL)
+  }, [activeEvent, schedule])
+  // Quién golpea al Nexo y desde dónde: de ahí entra el impacto en el escudo.
+  const striker = activeEvent?.type === 'nexus-damage' ? props.state.board.find((piece) => piece.instanceId === activeEvent.actorId)?.position : undefined
+  const strikerAt = useMemo(() => striker && gridToWorld(striker), [striker])
   const winnerFaction = props.state.winner ? COMMANDER_BY_ID[props.state.players[props.state.winner].commanderId]?.faction : undefined
   const victoryAt = victory?.targetId ? NEXUS_WORLD[victory.targetId] : undefined
   // Conjuntos O(1) precalculados una vez por cambio de estado: evitan el
@@ -2481,8 +2204,10 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
         targetable={props.validTargets.includes('player-nexus')}
         onClick={() => props.onNexus('player')}
         onHover={props.onHoverNexus}
-        previewLines={props.attackPreview?.targetId === 'player-nexus' ? props.attackPreview.target : undefined}
-        faction={COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction}
+        preview={props.attackPreview?.targetId === 'player-nexus' && props.attackPreview.target?.length ? <VerdictBadges verdicts={props.attackPreview.target} /> : undefined}
+        faction={COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction ?? 'arcane'}
+        attackerAt={strikerAt}
+        reduceFlashes={Boolean(props.reduceFlashes)}
         alert={props.nexusAlert?.player}
         units={props.state.board.filter((unit) => unit.owner === 'player' && CARD_BY_ID[unit.cardId]?.type === 'unit').length}
         commanderArt={COMMANDER_BY_ID[props.state.players.player.commanderId]?.art.webp ?? '/assets/cards/art/fuente-furia.webp'}
@@ -2501,8 +2226,10 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
         targetable={props.validTargets.includes('ai-nexus')}
         onClick={() => props.onNexus('ai')}
         onHover={props.onHoverNexus}
-        previewLines={props.attackPreview?.targetId === 'ai-nexus' ? props.attackPreview.target : undefined}
-        faction={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction}
+        preview={props.attackPreview?.targetId === 'ai-nexus' && props.attackPreview.target?.length ? <VerdictBadges verdicts={props.attackPreview.target} /> : undefined}
+        faction={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction ?? 'arcane'}
+        attackerAt={strikerAt}
+        reduceFlashes={Boolean(props.reduceFlashes)}
         alert={props.nexusAlert?.ai}
         units={props.state.board.filter((unit) => unit.owner === 'ai' && CARD_BY_ID[unit.cardId]?.type === 'unit').length}
         commanderArt={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.art.webp ?? '/assets/cards/art/fuente-arcana.webp'}
@@ -2516,11 +2243,11 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <BackdropCrumble event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <WetPuddles scenario={props.scenario} state={props.state} event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {victory && victoryAt && winnerFaction && props.state.phase === 'finished' && !props.reducedMotion && (
-        <PowerEmblem key={victory.id} at={victoryAt} faction={winnerFaction} durationMs={4200} size={1.3} column={false} base={.45} rise={.3} name="emblema-victoria" />
+        <WinnerSigil key={victory.id} at={victoryAt} faction={winnerFaction} durationMs={5200} />
       )}
       <EssenceCrystals owner="player" resources={props.state.players.player.resources} reducedMotion={props.reducedMotion} />
       <EssenceCrystals owner="ai" resources={props.state.players.ai.resources} reducedMotion={props.reducedMotion} />
-      {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} winnerFaction={winnerFaction} /></group>}
+      {props.activeEvent && <group name="battle-event-effects"><EventEffects key={props.activeEvent.id} event={props.activeEvent} reducedMotion={props.reducedMotion} impact={props.castImpact} /></group>}
       <group name={REFLECTION_SKIP_FALLEN}>
         {/* Las bajas usan la textura de su carta. Si llegan antes de que acabe
             de cargar (un ataque nada más abrir la batalla), sin este límite

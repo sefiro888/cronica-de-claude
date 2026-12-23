@@ -105,7 +105,7 @@ import { TYPE_LABELS } from '../utils/cardLabels'
 import { BattlePlate } from './battle/BattlePlate'
 import { BattleDeckDock } from './battle/BattleDeckDock'
 import { CastSpotlight } from './battle/CastSpotlight'
-import { NEXUS_DANGER_RATIO } from '../battle/NexusCrown'
+import { NEXUS_DANGER_RATIO } from '../battle/nexusForms'
 import { CombatDuel } from './battle/CombatDuel'
 import { ClashForecast } from './battle/ClashForecast'
 import { DevPanel } from './battle/DevPanel'
@@ -1549,6 +1549,7 @@ export function BattlePage() {
 
   return (
     <div className={styles.battle} data-motion={preferences.reducedMotion ? 'reduced' : 'full'}
+      data-nexus-fall={currentEvent?.type === 'victory' && !preferences.reducedMotion || undefined}
       data-cinema={(preferences.cinemaRivalTurn && match.activePlayer !== ME && !match.winner) || undefined}
       data-hand-collapsed={handTucked || player.hand.length === 0 || undefined}
       data-left-handed={preferences.leftHanded || undefined}
@@ -1906,8 +1907,9 @@ export function BattlePage() {
               combo={director.combo?.key === director.exchange.key ? director.combo.count : undefined}
             />
           )}
-          {resolvedImpact && !photoMode && !director.spotlight && (
-            <div className={styles.liveEffect} data-duel={Boolean(director.exchange) || undefined} role="status" aria-live="polite">
+          {/* Si el duelo ya cuenta el golpe al Nexo, la placa sobra: salía justo encima del Nexo golpeado. */}
+          {resolvedImpact && !photoMode && !director.spotlight && !(currentEvent?.type === 'nexus-damage' && director.exchange) && (
+            <div className={styles.liveEffect} data-duel={Boolean(director.exchange) || undefined} data-nexus={currentEvent?.type === 'nexus-damage' || undefined} role="status" aria-live="polite">
               {resolvedPlates.slice(0, 2).map((effect) => (
                 <BattlePlate key={`${currentEvent?.id}-${effect.id}`} label={effect.label ?? effect.text}
                   detail={[effect.source, effect.target === effect.source ? undefined : effect.target,
@@ -2120,7 +2122,7 @@ export function BattlePage() {
             </button>
           </div>
         </aside>
-        {!photoMode && !director.exchange && <BattleDeckDock
+        {!photoMode && !director.exchange && currentEvent?.type !== 'victory' && <BattleDeckDock
           count={player.deck.length}
           faction={commander?.faction ?? 'fury'}
           scenario={scenario}

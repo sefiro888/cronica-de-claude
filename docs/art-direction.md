@@ -226,11 +226,12 @@ Director y render usan la misma duración al cambiar velocidad.
 
 ### Integridad del Nexo
 
-Las fisuras siguen los tres cuerpos del pedestal. Son oscuras al principio y
-dejan ver energía cálida al aproximarse al colapso; el color del dueño permanece
-en sus cristales y en la identidad del comandante. Los cristales pierden energía
-y alineación con el desgaste. La curación repara la representación usando la
-Vida máxima del comandante, sin guardar un segundo estado visual de salud.
+Cada facción tiene su monumento, tallado en la piedra del escenario y con el
+metal y la luz de su pueblo. Está partido de antemano: con el daño se abren las
+juntas y sale la luz de dentro, y al perder Vida caen trozos a los lados, nunca
+sobre las casillas. La curación los devuelve a su sitio usando la Vida máxima
+del comandante, sin guardar un segundo estado visual de salud. La corona no se
+tapa con chapas ni avisos, y su caída se mira sin interfaz encima.
 
 - Silueta vertical original con esquinas biseladas, borde exterior de piedra oscura y filete interior de metal envejecido.
 - Banda de nombre horizontal y estable. La facción se expresa en el filete, el cristal de coste y una filigrana secundaria; nunca mediante un baño de color que reduzca la legibilidad del arte.

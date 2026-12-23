@@ -6,6 +6,7 @@ import { resolveScenario } from './scenarioForFaction'
 import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { isFactionStage } from './scenarios/factionStages'
 import { groundModelsFor } from './ground/groundModels'
+import { nexusModelPath } from './nexus/nexusPaths'
 import { obstacleModelPath } from './terrain/obstacleModels'
 
 const stageImports: Partial<Record<Exclude<ScenarioId, 'auto'>, () => Promise<unknown>>> = {
@@ -67,8 +68,12 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
         useTexture.preload(withBase(environment.floor))
       }
       for (const kind of ['ruina', 'cobertura'] as const) useGLTF.preload(withBase(obstacleModelPath(stage, kind)), false, false, withKtx2)
-      // Y lo que cada facción deja en el suelo: despojos, puertas y setas.
-      for (const faction of new Set([deck.faction, opponent?.faction])) for (const model of faction ? groundModelsFor(faction) : []) useGLTF.preload(withBase(model), false, false, withKtx2)
+      // Y lo propio de cada facción: su Nexo y lo que deja en el suelo (despojos, puertas y setas).
+      for (const faction of new Set([deck.faction, opponent?.faction])) {
+        if (!faction) continue
+        useGLTF.preload(withBase(nexusModelPath(faction)), false, false)
+        for (const model of groundModelsFor(faction)) useGLTF.preload(withBase(model), false, false, withKtx2)
+      }
     }).catch(() => {
       // Suspense repetirá la carga si se abandona la pantalla demasiado pronto.
     })

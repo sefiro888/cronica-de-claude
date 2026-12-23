@@ -2,6 +2,28 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Nexo nuevo: atacado, dañado y destruido (24 de diciembre de 2026, Claude) — VIGENTE
+
+> Pedido del propietario: «cuando el nexo está siendo atacado hay que cambiarlo, y su
+> destrucción y todo lo que tiene que ver».
+
+- **28 monumentos** en `public/assets/nexus/<facción>.glb` (14 MB en total), generados por
+  `tools/nexo/generar.py` con el contorno de `src/battle/nexusForms.ts`. Siete familias:
+  garra, columna, cristal, raíz, ola, alero y bloque. Para rehacerlos:
+  `blender -b --python tools/nexo/generar.py -- public/assets/nexus todas` (20 s).
+- Cada modelo es **una sola malla ya partida** en 75–91 trozos; una tabla dice dónde está cada
+  uno, cuándo cede y dónde cae, y los mueve el sombreador (`src/battle/nexus/nexusMaterial.ts`).
+  Pasa de unas 25 llamadas de dibujo por Nexo a 4 en reposo y de 4 luces a 2.
+- **En vida**: runas del zócalo que se apagan de izquierda a derecha con la Vida; grietas por las
+  que sale luz; trozos que caen a los lados y vuelven a su sitio al curarse; latido con 10 o menos.
+- **Golpe**: escudo de panal que se enciende donde entra el golpe, onda en el suelo, esquirlas.
+- **Caída** (`nexusTimeline.ts`, 2,7 s): traga luz, revienta, haz, onda por el tablero y cráter.
+  Durante la caída se apartan paneles, mano y parte de duelo (`data-nexus-fall`), que la tapaban.
+- La chapa con la Vida ya no tapa la corona: la del rival va encima y la propia al pie.
+- Retirados `NexusCrown`, `NexusRupture`, `NexusFractures` y `nexusRubble` (están en Git). La
+  columna de luz del Nexo propio se conserva igual.
+- **Publicado**: no. Solo en local, con los cuatro commits anteriores, mientras el propietario juega.
+
 ## Multijugador de vuelta con Supabase nuevo (23 de diciembre de 2026, Claude) — VIGENTE
 
 > El propietario lo pidió el 23 dic.: «vamos a conectarlo a supabase para que podamos jugar

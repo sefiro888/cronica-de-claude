@@ -207,7 +207,8 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     const next = state.pendingAnimations[0]
     // Tras el golpe, el parte se queda un momento antes de que la jugada
     // siguiente lo cierre: daño, Vida restante, bajas y efectos se leen enteros.
-    const readMs = duelReadDuration(preferences.presentationPace, preferences.animationSpeed)
+    // El golpe que derriba un Nexo se lee en un suspiro: lo que se quiere ver es la caída.
+    const readMs = Math.min(duelReadDuration(preferences.presentationPace, preferences.animationSpeed), next?.type === 'victory' ? 1000 : Infinity)
     if (exchange?.phase === 'clash' && next && endsExchange(next) && readMs > 0 && !preferences.reducedMotion
       && !readRef.current.has(exchange.key)) {
       const key = exchange.key

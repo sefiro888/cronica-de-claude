@@ -11,6 +11,7 @@ import { periodicEffect, protectionEffect } from './resolvedEffects'
 interface FloatingNumber {
   readonly id: string
   readonly x: number
+  readonly y: number
   readonly z: number
   readonly value: number
   readonly color: 'damage' | 'heal' | 'shield'
@@ -45,6 +46,8 @@ const FLOAT_MS = 1200
 /** A1,0 el número atravesaba la chapa; a1,7 el golpe grande aún la rozaba
  * 5,6px a1366. A2,0 conserva margen sin desplazar nombres ni estadísticas. */
 const SPAWN_HEIGHT = 2.0
+/** Sobre un Nexo sale más abajo: a la altura de las fichas, el del rival nacía fuera de la pantalla. */
+const NEXUS_SPAWN_HEIGHT = 0.95
 
 let nextId = 0
 
@@ -79,7 +82,7 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
     // El golpe al Nexo no lleva `to` (no es una casilla del tablero): se
     // ubica por el propio id del Nexo, que ya coincide con las claves de
     // NEXUS_WORLD (`player-nexus`/`ai-nexus`). Antes este evento no tenía
-    // NINGÚN número flotante — solo el destello 3D del Nexo (`NexusShock`),
+    // NINGÚN número flotante — solo el destello 3D del Nexo,
     // que pasaba fácilmente desapercibido.
     const position = event.type === 'nexus-damage'
       ? (event.targetId ? NEXUS_WORLD[event.targetId] : undefined)
@@ -89,6 +92,7 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
     const entry: FloatingNumber = {
       id: `num-${nextId++}`,
       x: position[0],
+      y: event.type === 'nexus-damage' ? NEXUS_SPAWN_HEIGHT : SPAWN_HEIGHT,
       z: position[1],
       value,
       color: protection === 'vitality' ? 'heal' : protection ? 'shield' : 'damage',
@@ -104,7 +108,7 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
   return (
     <group>
       {numbers.map((num) => (
-        <Html key={num.id} center position={[num.x, SPAWN_HEIGHT, num.z]} distanceFactor={8} zIndexRange={[16, 0]}>
+        <Html key={num.id} center position={[num.x, num.y, num.z]} distanceFactor={8} zIndexRange={[16, 0]}>
           <div className={styles.number} data-color={num.color} data-kind={num.kind} data-critical={num.critical || undefined} data-reduced-motion={reducedMotion || undefined} style={{ '--num-scale': num.scale, '--num-drift': `${numberDrift(num.id)}px` } as CSSProperties}>
             {num.critical && <span className={styles.critLabel}>¡Crítico!</span>}
             {num.caption && <span className={styles.effectCaption}>{num.caption}</span>}

@@ -1,0 +1,52 @@
+/* Chapa del Nexo: medallón del comandante y Vida, al pie del monumento. */
+.plaque { display: flex; align-items: center; justify-content: center; gap: 0; width: max-content; pointer-events: none; }
+.nexusCard { position: relative; z-index: 1; width: 40px; margin-right: -12px; }
+.nexusCard > div {
+  position: relative; overflow: hidden; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--nexus-tint) 70%, #1a1512);
+  box-shadow: 0 0 0 2px #0a0d15, 0 0 12px color-mix(in srgb, var(--nexus-tint) 55%, transparent);
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.nexusCard img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; }
+.nexusCard [data-integrity='wounded'] { border-color: #a27a56; }
+.nexusCard [data-integrity='critical'] { border-color: #e0563c; box-shadow: 0 0 0 2px #0a0d15, inset 0 0 12px #460e06, 0 0 14px #ff3a2199; }
+.nexusCard [data-integrity='critical'] img { filter: saturate(.7) contrast(1.12) brightness(.85); }
+.nexusCard [data-targetable] { border-color: #ffd257; box-shadow: 0 0 0 2px #0a0d15, 0 0 16px #ffd2579e; }
+.nexusCard [data-hit] { border-color: #ff6b58; box-shadow: 0 0 0 2px #0a0d15, 0 0 22px #ff6b58e6; animation: plaqueHit .34s ease-out; }
+.nexusCard [data-collapsed] { animation: portraitFall var(--rupture-duration, 2700ms) ease-in forwards; }
+.nexusCard [data-collapsed][data-reduced-motion] { animation: none; opacity: 0; }
+
+.nexusLabel {
+  padding: 4px 12px 4px 18px; border-radius: 0 9px 9px 0; text-align: center; white-space: nowrap;
+  color: #f6ecd8; font: 700 10.5px var(--display); text-shadow: 0 1px 4px #000;
+  background: linear-gradient(90deg, #0a0d15eb, #0a0d15d6 70%, #0a0d15a8);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--nexus-tint) 75%, transparent);
+  transition: background .2s ease;
+}
+.nexusLabel[data-targetable] { color: #ffd257; animation: nexusPulse 1.1s ease-in-out infinite; }
+.nexusLabel[data-hit] { background: #5c1510e6; }
+/* Con la cámara encima, la chapa a su tamaño normal ocupaba media pantalla. */
+.nexusLabel[data-fallen] { padding: 3px 9px 3px 17px; border-radius: 9px; color: #d8ccb6; font-size: 7.5px; letter-spacing: .06em; }
+.nexusUnits { color: #cfc4ad; font-weight: 600; }
+.nexusAlertTag {
+  display: block; margin-top: 3px; padding: 1px 6px; border-radius: 3px;
+  font: 800 9px var(--display); letter-spacing: .08em; text-transform: uppercase;
+}
+.nexusLabel[data-alert='lethal'] .nexusAlertTag { color: #1a1206; background: #ffd257; box-shadow: 0 0 12px #ffd25799; animation: nexusPulse .9s ease-in-out infinite; }
+.nexusLabel[data-alert='danger'] .nexusAlertTag { color: #fff; background: #c0261c; box-shadow: 0 0 14px #ff2a1fa0; animation: nexusPulse .7s ease-in-out infinite; }
+:global([data-contrast]) .nexusLabel { color: #fff; background: #000; text-shadow: none; }
+
+.preview { width: auto; pointer-events: none; text-align: center; white-space: nowrap; color: #ffd9a0; font: 800 12px var(--display); letter-spacing: .02em; text-shadow: 0 2px 4px #000, 0 0 6px #000; }
+
+@keyframes nexusPulse { 50% { text-shadow: 0 2px 6px #000, 0 0 14px rgba(255, 210, 87, .85); } }
+@keyframes plaqueHit { 0% { transform: scale(1.22) rotate(-7deg); } 45% { transform: scale(.94) rotate(4deg); } 100% { transform: none; } }
+@keyframes portraitFall {
+  0% { opacity: 1; transform: none; filter: brightness(1); }
+  28% { opacity: 1; transform: scale(.86); filter: brightness(2.6) saturate(.2); }
+  34% { opacity: 0; transform: scale(1.9); filter: brightness(5); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexusLabel, .nexusCard [data-hit], .nexusAlertTag { animation: none !important; }
+  .nexusCard [data-collapsed] { animation: none; opacity: 0; }
+}

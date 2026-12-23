@@ -14,6 +14,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     title: 'El despertar del Nexo',
     items: [
       'Mano nueva: si te quedas sin cartas en la mano, robas otras diez al momento, sea tu turno o el del rival. La regla vale igual para los dos.',
+      'El Nexo de cada pueblo es ahora un monumento propio, con sus garras, columnas, cristales, olas o pagodas. Al recibir un golpe, su escudo se enciende justo donde le dan; pierde piedras de verdad según baja su Vida y, al caer, se traga la luz, revienta y deja un cráter.',
       'Los despojos de los orcos son por fin restos de batalla: escudo partido y hacha, yelmo con su espada clavada o un estandarte roto sobre calaveras. Al devorarlos, desaparecen en un remolino.',
       'Cada pueblo deja su huella en el tablero: puertas enanas de bronce que se abren de verdad, niebla corsaria que se arremolina, raíces y setas en la red de los hongos, tierra agrietada donde Furia abrasa y una poza donde duerme cada unidad hundida por el canto.',
       'Vuelve el duelo contra un amigo: crea una sala en Multijugador, pásale el enlace y jugad cada uno desde su ordenador.',

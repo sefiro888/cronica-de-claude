@@ -250,29 +250,6 @@ export function TurnSweepLight({ turnKey, isPlayerTurn }: { readonly turnKey: nu
   )
 }
 
-/** B43 · Cúpula ondulante cuando un Nexo recibe un golpe no letal. */
-export function NexusRippleDome({ at, tone, durationMs }: {
-  readonly at: readonly [number, number]
-  readonly tone: string
-  readonly durationMs: number
-}) {
-  const clock = useEffectClock(durationMs)
-  const dome = useRef<Mesh>(null)
-  useFrame(() => {
-    const t = clock()
-    if (!dome.current) return
-    dome.current.visible = t < 1
-    dome.current.scale.setScalar(0.85 + Math.sin(Math.PI * t) * 0.45)
-    ;(dome.current.material as MeshBasicMaterial).opacity = (1 - t) * 0.65
-  })
-  return (
-    <mesh ref={dome} position={[at[0], 0.5, at[1]]}>
-      <sphereGeometry args={[0.92, 18, 12]} />
-      <meshBasicMaterial color={tone} wireframe transparent opacity={0.65} blending={AdditiveBlending} depthWrite={false} />
-    </mesh>
-  )
-}
-
 /** B20 · Esporas verdes que suben y giran al aplicar Contagio / Plaga. */
 export function ContagionSpores({ at, durationMs }: { readonly at: readonly [number, number]; readonly durationMs: number }) {
   const clock = useEffectClock(durationMs)
