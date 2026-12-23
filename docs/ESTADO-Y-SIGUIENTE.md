@@ -2,6 +2,20 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Vídeo de apertura nuevo (23 de diciembre de 2026, Claude) — VIGENTE
+
+- El propietario encontraba el anterior «cutre y triste». Rehecho desde cero:
+  15 figuras recortadas de sus láminas y 11 láminas enteras, articuladas con
+  huesos y telas, luz sobre el relieve, fuego, niebla, cascotes, cámara lenta en
+  el duelo de Kaela contra el Arcángel, cartas de las que sale su criatura y
+  final con todos los héroes. Música original sintetizada (sin muestras ajenas).
+- Archivos: `public/assets/intro/cronica-1080.mp4` (49 MB) y `cronica-ligera.mp4`
+  (24 MB, 720p). Cambian de nombre para que ningún navegador enseñe el viejo.
+- Para volver a generarlo: `tools/local/presentacion-2` (fuera de Git). Escenas en
+  `main.js`, motor en `motor.js`, música en `musica.py`, recortes en `recorta.py`;
+  `node render.mjs 0 2844 1 final 5` tarda un minuto y se une con `ffmpeg`.
+- Siguiente: obstáculos de los escenarios (A.3) y revelado de cartas (A.4).
+
 ## Reglas opcionales, Aprender y solo PC (23 de diciembre de 2026, Claude) — VIGENTE
 
 - **El juego es solo para PC.** Decisión del propietario: la versión móvil se

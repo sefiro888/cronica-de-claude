@@ -502,6 +502,8 @@ propietario:
 ## AÑADIDO por el propietario el 23 de diciembre de 2026 (va antes que las fases 6 a 12)
 
 - ⛔ A.1 Versión móvil: olvidada para siempre. El juego es solo para PC.
-- ⬜ A.2 Rehacer desde cero el vídeo de presentación: figuras de las cartas
-  animadas y un tono mucho más épico; el actual le parece «cutre y triste».
+- 🟢 A.2 Vídeo de presentación rehecho desde cero: las figuras de las cartas
+  se mueven, luchan y salen de sus cartas; música nueva. 95 segundos.
 - ⬜ A.3 Obstáculos de los escenarios mucho mejor hechos (ruinas y coberturas).
+- ⬜ A.4 Al descubrir una carta en un sobre, las rayas del fondo no le gustan:
+  hace falta algo mucho más espectacular, y que cada facción tenga el suyo.

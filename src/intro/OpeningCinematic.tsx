@@ -9,7 +9,7 @@ import { useOpening } from './openingStore'
 const filmFor = (): string => {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
   const wide = window.innerWidth * window.devicePixelRatio >= 1400
-  return withBase(`/assets/intro/presentacion-${wide && !connection?.saveData ? '1080' : 'ligera'}.mp4`)
+  return withBase(`/assets/intro/cronica-${wide && !connection?.saveData ? '1080' : 'ligera'}.mp4`)
 }
 
 const CONTROLS_MS = 2600

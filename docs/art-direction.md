@@ -420,4 +420,6 @@ venga del pueblo que venga. Grillete: luna verdosa, lluvia y hierro frío, y un
 parecidos con figuras de otras obras. Cada card.id conserva su SVG y su WebP.
 
 La presentación de apertura reutiliza este arte y el del resto de facciones:
-no contiene ilustraciones que no estén en el juego.
+no contiene ilustraciones que no estén en el juego. Desde el 23 de diciembre las
+figuras se recortan de su lámina y se articulan (respiran, alzan el arma, baten
+las alas) con luz móvil sobre su relieve; no se redibuja a ningún personaje.

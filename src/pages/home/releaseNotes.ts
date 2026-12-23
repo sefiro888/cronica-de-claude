@@ -13,7 +13,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     date: '23 de diciembre de 2026',
     title: 'El despertar del Nexo',
     items: [
-      'Presentación en vídeo al abrir el juego. Puedes saltarla y volver a verla desde Ajustes.',
+      'Presentación en vídeo al abrir el juego, con los héroes de las cartas en movimiento. Puedes saltarla y volver a verla desde Ajustes.',
       'Dos facciones nuevas: Campeones del Alba y Proscritos del Grillete, con mazo, comandante, escenario y marco propios.',
       'Más de quinientas cartas por descubrir en sobres de facción: 2 sobres al ganar y 1 al perder.',
       'Las cartas repetidas dan Esquirlas, y con ellas forjas la carta que quieras.',
