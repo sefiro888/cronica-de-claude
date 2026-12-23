@@ -1,5 +1,6 @@
 import { PACE_LABELS, PRESENTATION_PACES, type PresentationPace } from '../battle/presentation'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
+import { useOpening } from '../intro/openingStore'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import { useState } from 'react'
 import { usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId, type UiTextScale } from '../store/preferences'
@@ -58,7 +59,7 @@ export function SettingsPage() {
   const [keyNotice, setKeyNotice] = useState<string>()
   const downloadDiagnostics = () => {
     const payload = {
-      version: '0.1.0-local',
+      version: __APP_VERSION__,
       timestamp: new Date().toISOString(),
       userAgent: navigator.userAgent,
       viewport: { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio },
@@ -186,6 +187,7 @@ export function SettingsPage() {
         <section className={styles.section}>
           <h2>Accesibilidad y ritmo</h2><p>Ajusta la presentación sin alterar las reglas.</p>
           <label className={styles.toggleRow}><span><strong>Aviso de Nexo en peligro</strong><small>Elige la intensidad del aviso cuando queda poca Vida.</small></span><select className={styles.select} value={settings.nexusWarning} onChange={(event) => settings.setNexusWarning(event.target.value as 'off' | 'subtle' | 'pulse')}><option value="off">Desactivado</option><option value="subtle">Sutil y fijo</option><option value="pulse">Pulso suave</option></select></label>
+          <div className={styles.toggleRow}><span><strong>Presentación al abrir</strong><small>El vídeo de apertura, una vez por visita. <button type="button" className={styles.inlineAction} onClick={() => useOpening.getState().play()}>Verla ahora</button></small></span><button className={styles.toggle} data-on={settings.openingCinematic} onClick={() => settings.setOpeningCinematic(!settings.openingCinematic)} aria-label="Presentación al abrir" aria-pressed={settings.openingCinematic} /></div>
           <div className={styles.toggleRow}><span><strong>Reducir movimiento</strong><small>Acorta transiciones, golpes de cámara y partículas.</small></span><button className={styles.toggle} data-on={settings.reducedMotion} onClick={() => settings.setReducedMotion(!settings.reducedMotion)} aria-label="Reducir movimiento" aria-pressed={settings.reducedMotion} /></div>
           <div className={styles.toggleRow}><span><strong>Reducir destellos</strong><small>Quita los fogonazos de pantalla de los golpes; el resto de efectos sigue igual.</small></span><button className={styles.toggle} data-on={settings.reduceFlashes} onClick={() => settings.setReduceFlashes(!settings.reduceFlashes)} aria-label="Reducir destellos" aria-pressed={settings.reduceFlashes} /></div>
           <div className={styles.toggleRow}><span><strong>Modo cine en el turno rival</strong><small>Mientras juega el rival, los paneles y la mano se atenúan para ver el tablero entero; vuelven al empezar tu turno.</small></span><button className={styles.toggle} data-on={settings.cinemaRivalTurn} onClick={() => settings.setCinemaRivalTurn(!settings.cinemaRivalTurn)} aria-label="Modo cine en el turno rival" aria-pressed={settings.cinemaRivalTurn} /></div>
@@ -277,7 +279,7 @@ export function SettingsPage() {
             <button className={styles.reset} onClick={settings.reset}>Restaurar valores</button>
             <button type="button" className={styles.select} onClick={downloadDiagnostics}>Descargar informe local</button>
           </div>
-          <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · v0.1.0 (Local)</p>
+          <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · {__APP_VERSION__}</p>
         </section>
       </div>
     </div>

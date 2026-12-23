@@ -15,6 +15,7 @@ import {
   type GameAction,
   type MatchSetup,
   type MatchState,
+  type PlayerId,
   type Position,
   type SpellTarget,
 } from '../game'
@@ -25,6 +26,7 @@ import { resolvePlayerDeck } from './decks'
 import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
+import { actionSpot, tallyTurnDamage, type TurnDamage } from './turnTally'
 import { rivalryOpening } from '../game/rivalries'
 
 /**
@@ -152,6 +154,10 @@ interface MatchStore {
   healthHistory: readonly HealthSnapshot[]
   /** El golpe más dañino de la partida hasta ahora, para el resumen final. */
   bestPlay?: BestPlay
+  /** Daño hecho por quien tiene el turno (F22). */
+  turnDamage?: TurnDamage
+  /** Última casilla en la que actuó cada bando, para llevar allí la cámara (F19). */
+  lastSpots: Readonly<Partial<Record<PlayerId, Position>>>
   aiThinking: boolean
   startedAtMs: number
   elapsedSeconds: number
@@ -307,6 +313,8 @@ const initialState = {
   matchLog: [] as readonly MatchLogEntry[],
   healthHistory: [] as readonly HealthSnapshot[],
   bestPlay: undefined as BestPlay | undefined,
+  turnDamage: undefined as TurnDamage | undefined,
+  lastSpots: {} as Readonly<Partial<Record<PlayerId, Position>>>,
   aiThinking: false,
   startedAtMs: 0,
   elapsedSeconds: 0,
@@ -391,6 +399,14 @@ const updateBestPlay = (
     if (!best || actualAmount > best.amount) best = { turn: before.turn, amount: actualAmount, cardId, by }
   }
   return best
+}
+
+const turnFacts = (current: Pick<MatchStore, 'turnDamage' | 'lastSpots'>, before: MatchState, after: MatchState, events: readonly AnimationEvent[]) => {
+  const spot = actionSpot(events)
+  return {
+    turnDamage: tallyTurnDamage(current.turnDamage, before, after, events),
+    lastSpots: spot ? { ...current.lastSpots, [before.activePlayer]: spot } : current.lastSpots,
+  }
 }
 
 /** Extrae la cola de eventos del estado del motor y la deja limpia para el siguiente paso. */
@@ -548,6 +564,7 @@ export const useMatchStore = create<MatchStore>()(
         bestPlayEvents: best !== current.bestPlay ? replayable(events) ?? current.bestPlayEvents : current.bestPlayEvents,
       }))(updateBestPlay(current.bestPlay, match, cleaned, action, events)),
       pendingAnimations: [...current.pendingAnimations, ...events],
+      ...turnFacts(current, match, cleaned, events),
       castImpacts: withCastImpact(current.castImpacts, match, cleaned, events),
       lastPlay: replayable(events) ?? current.lastPlay,
       elapsedSeconds: cleaned.winner ? Math.max(1, Math.round((Date.now() - current.startedAtMs) / 1000)) : current.elapsedSeconds,
@@ -569,6 +586,7 @@ export const useMatchStore = create<MatchStore>()(
       // pasan por `dispatch`, así que se registran aparte como entradas 'info'.
       matchLog: message ? [...current.matchLog, { turn: cleaned.turn, type: 'info' as const, ok: true, note: message }] : current.matchLog,
       pendingAnimations: [...current.pendingAnimations, ...events],
+      ...(current.match ? turnFacts(current, current.match, cleaned, events) : {}),
       lastPlay: replayable(events) ?? current.lastPlay,
       elapsedSeconds: cleaned.winner ? Math.max(1, Math.round((Date.now() - current.startedAtMs) / 1000)) : current.elapsedSeconds,
     }))

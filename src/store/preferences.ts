@@ -90,6 +90,8 @@ export interface PreferencesState {
    * segunda pulsación; quien juega rápido y sabe lo que hace puede apagarlo.
    */
   confirmEndTurn: boolean
+  /** Presentación en vídeo al abrir el juego por la portada, una vez por visita. */
+  openingCinematic: boolean
   /** F63: tamaño de texto global en toda la interfaz. */
   uiTextScale: UiTextScale
   /** F67: alto contraste en toda la interfaz. */
@@ -144,6 +146,7 @@ export interface PreferencesState {
   setLargeHand: (largeHand: boolean) => void
   setEffectsIntensity: (intensity: EffectsIntensity) => void
   setConfirmEndTurn: (enabled: boolean) => void
+  setOpeningCinematic: (enabled: boolean) => void
   setUiTextScale: (scale: UiTextScale) => void
   setUiHighContrast: (enabled: boolean) => void
   setLeftHanded: (enabled: boolean) => void
@@ -188,6 +191,7 @@ const defaults = {
   largeHand: false,
   effectsIntensity: 1 as EffectsIntensity,
   confirmEndTurn: true,
+  openingCinematic: true,
   uiTextScale: 'normal' as UiTextScale,
   uiHighContrast: false,
   leftHanded: false,
@@ -241,6 +245,7 @@ export const usePreferences = create<PreferencesState>()(
       setLargeHand: (largeHand) => set({ largeHand }),
       setEffectsIntensity: (effectsIntensity) => set({ effectsIntensity }),
       setConfirmEndTurn: (confirmEndTurn) => set({ confirmEndTurn }),
+      setOpeningCinematic: (openingCinematic) => set({ openingCinematic }),
       setUiTextScale: (uiTextScale) => set({ uiTextScale }),
       setUiHighContrast: (uiHighContrast) => set({ uiHighContrast }),
       setLeftHanded: (leftHanded) => set({ leftHanded }),
@@ -282,7 +287,10 @@ export const usePreferences = create<PreferencesState>()(
             ? state
             : { firstWinFactions: [...state.firstWinFactions, factionId] }
         )),
-      reset: () => set(defaults),
+      // «Restaurar valores» devuelve los ajustes, no borra lo que el jugador ha
+      // ido guardando: favoritas, notas, palabras aprendidas y conquistas.
+      reset: () => set(({ seenKeywords, favoriteCards, favoriteDecks, deckNotes, firstWinFactions }) =>
+        ({ ...defaults, seenKeywords, favoriteCards, favoriteDecks, deckNotes, firstWinFactions })),
     }),
     {
       name: 'cronicas-nexo-preferences',

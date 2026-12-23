@@ -37,3 +37,6 @@ assets-source/tevy/
 public/assets/obstacles/colossus-fossil.glb
 tools/blender/generate_obstacles.py
 tools/blender/preview_obstacle_source.py
+
+# Generadores del vídeo de apertura y de los modelos de Blender: se guardan solo en este equipo.
+tools/local/

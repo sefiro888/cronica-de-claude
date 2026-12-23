@@ -7,6 +7,7 @@ import { WorldAtmosphere } from '../components/WorldAtmosphere'
 import { evaluateAchievements } from '../store/achievements'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { FeatureMedallions, PlayerChronicle } from './home/HomeStats'
+import { useOpening } from '../intro/openingStore'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useRecords } from '../store/records'
@@ -77,6 +78,7 @@ export function HomePage() {
             {resume && <Link className={styles.primary} to={resumePath}>Continuar partida <span aria-hidden="true">↗</span></Link>}
             <Link className={resume ? styles.secondary : styles.primary} to="/play">{resume ? 'Nueva escaramuza' : 'Iniciar partida'} <span aria-hidden="true">↗</span></Link>
             <Link className={styles.secondary} to="/gallery">Explorar cartas</Link>
+            <button type="button" className={styles.secondary} onClick={() => useOpening.getState().play()}>Ver la presentación <span aria-hidden="true">▶</span></button>
           </div>
           {resume && <p className={styles.resume}>Turno {resume.turn} contra {resume.rivalCommanderName} · tu Nexo {resume.myNexus} — el suyo {resume.rivalNexus}{resume.myTurn ? ' · te toca mover' : ' · mueve el rival'}</p>}
         </div>

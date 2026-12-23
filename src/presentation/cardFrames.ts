@@ -64,7 +64,18 @@ const compactFrame = (frame: CardFrame): CardFrame => {
   };
 };
 
+// Alba y Grillete se modelaron en Blender con el mismo molde: solo cambian los metales.
+const MODELLED: Omit<CardFrame, 'id' | 'asset'> = {
+  art: { x: .072, y: .141, width: .856, height: .413 },
+  window: [[4.4, .8], [95.6, .8], [96, 4.6], [99.3, 5.8], [99.3, 94.2], [96, 95.4], [95.6, 99.2],
+    [4.4, 99.2], [4, 95.4], [.7, 94.2], [.7, 5.8], [4, 4.6]],
+  title: [57, 8.7, 72], cost: [12, 8.7], ribbon: [50, 59.5, 74],
+  rules: [12, 65.8, 76, 17], attack: [12.5, 91], health: [87.5, 91],
+}
+
 const FRAMES: Partial<Record<FactionId, CardFrame>> = {
+  alba: { id: 'alba', asset: '/assets/cards/frames/alba-v1.webp', ...MODELLED },
+  grillete: { id: 'grillete', asset: '/assets/cards/frames/grillete-v1.webp', ...MODELLED },
   colosos: {
     id: 'colosos', asset: '/assets/cards/frames/colosos-ambar.webp',
     art: { x: .055, y: .15, width: .89, height: .44 },

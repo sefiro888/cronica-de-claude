@@ -1,0 +1,26 @@
+.overlay { position: fixed; inset: 0; z-index: 9000; background: #000; color: #fcf2db; opacity: 1; transition: opacity .7s ease; }
+.overlay[data-leaving] { opacity: 0; pointer-events: none; }
+.overlay[data-stage='film']:not([data-controls]) { cursor: none; }
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gate { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden auto; background: #05070c; animation: surge 1.2s ease both; }
+.backdrop { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: drift 26s ease-in-out infinite alternate; transform-origin: 58% 30%; }
+.shade { position: fixed; inset: 0; background: radial-gradient(ellipse 62% 58% at 50% 50%, #04070ccc, #04070c70 62%, #04070ce0), linear-gradient(#04070c99, transparent 30%, transparent 70%, #04070cdd); }
+.titleBlock { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 22px; text-align: center; }
+.name { margin: 0 0 20px; padding-top: .16em; font: 700 clamp(44px, 9vw, 148px)/1.05 Cinzel, serif; letter-spacing: .05em; text-transform: uppercase; background: linear-gradient(#fffbe9 12%, #ffdc86 40%, #b5792a 56%, #f1bd5a 66%, #8a5216); background-clip: text; color: transparent; filter: drop-shadow(0 6px 22px #000c); }
+.name span { display: block; font-size: .56em; letter-spacing: .2em; padding-left: .2em; }
+.enter { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-width: 260px; min-height: 60px; padding: 14px 36px; border: 1px solid #f0d8a8; background: linear-gradient(115deg, #f7e2b4, #c9a065); color: #20180d; font: 700 18px/1 Cinzel, serif; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 44px #d4aa5455, inset 0 1px #fff6e0; transition: transform .2s, box-shadow .2s; }
+.enter:hover { transform: translateY(-2px); box-shadow: 0 10px 56px #d4aa5488, inset 0 1px #fff6e0; }
+.skipGate { min-height: 44px; padding: 10px 18px; border: 0; background: none; color: #f3e8d2; font-size: 17px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #d8b47780; cursor: pointer; }
+.skipGate:hover { color: #fff; text-decoration-color: currentColor; }
+.note { max-width: 38ch; margin: 6px 0 0; color: #e4ddce; font-size: 16px; line-height: 1.55; text-shadow: 0 1px 8px #000; }
+.remember { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; color: #e4ddce; font-size: 15px; cursor: pointer; text-shadow: 0 1px 8px #000; }
+.remember input { width: 18px; height: 18px; accent-color: #d8b477; }
+.skip { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); min-height: 44px; padding: 10px 20px; border: 1px solid #dec5978a; background: #04070cb8; color: #fcf2db; font-size: 15px; cursor: pointer; opacity: 0; transition: opacity .35s, background .2s; }
+.overlay[data-controls] .skip, .skip:focus-visible { opacity: 1; }
+.skip:hover { background: #2a2114e0; }
+.enter:focus-visible, .skipGate:focus-visible, .skip:focus-visible, .remember input:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.loading { position: absolute; left: 24px; bottom: 34px; color: #d6d0c3; font-size: 14px; }
+@keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.14) translate(-1%, 1%); } }
+@keyframes surge { from { opacity: 0; } }
+@media (hover: none) { .skip { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .gate { animation: none; } .overlay { transition-duration: .01s; } }

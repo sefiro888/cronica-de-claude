@@ -4,6 +4,7 @@ import { ChunkErrorBoundary, clearChunkReloadFlag } from './ChunkErrorBoundary'
 import { FACTION_BY_ID, STARTER_DECKS } from './game'
 import { FactionSigil } from './components'
 import { AppShell } from './layout/AppShell'
+import { OpeningCinematic } from './intro/OpeningCinematic'
 import { HomePage } from './pages/HomePage'
 import { usePreferences } from './store/preferences'
 
@@ -42,6 +43,7 @@ export function App() {
 
   return (
     <ChunkErrorBoundary>
+      <OpeningCinematic />
       <Suspense fallback={<FactionLoadingFallback />}>
         <Routes>
           <Route element={<AppShell />}>

@@ -1182,7 +1182,9 @@ export function BattlePage() {
         setPlaysOverview((current) => !current)
         return
       }
-      if (key === 'Tab' && !event.shiftKey && match?.activePlayer === ME && readyPieceIds.size > 0 && player?.mulliganTaken) {
+      // Solo con el foco en el tablero o en ninguna parte: si está en un botón,
+      // Tab sigue recorriendo la interfaz y nadie queda atrapado.
+      if (key === 'tab' && !event.shiftKey && (document.activeElement === document.body || document.activeElement?.closest('[data-testid="battle-board"]')) && match?.activePlayer === ME && readyPieceIds.size > 0 && player?.mulliganTaken) {
         const ids = Array.from(readyPieceIds)
         const current = store.selectedPieceId
         const nextId = ids[(current ? ids.indexOf(current) + 1 : 0) % ids.length]
@@ -1346,12 +1348,7 @@ export function BattlePage() {
   for (const entry of store.chronicle) if (entry.by === 'ai' && entry.cardId) addSeen(entry.cardId)
   const rivalSeenCards = [...rivalSeenMap.values()]
 
-  let turnDamageDealt = 0
-  for (const entry of store.chronicle) {
-    if (entry.turn !== match.turn || entry.by !== 'player') continue
-    const dmgMatch = entry.text.match(/(\d+)\s+de daño/)
-    if (dmgMatch) turnDamageDealt += Number(dmgMatch[1])
-  }
+  const turnDamageDealt = store.turnDamage?.turn === match.turn && store.turnDamage.by === ME ? store.turnDamage.amount : 0
 
   const upcomingTriggers: string[] = []
   const infectedCount = match.board.filter((u) => u.statuses.some((s) => s.kind === 'infected')).length
@@ -1368,9 +1365,8 @@ export function BattlePage() {
       return getValidAttacks(match, unit.instanceId).canAttackNexus
     })
 
-  const enemyUnitsOnBoard = match.board.filter((u) => u.owner === RIVAL)
-  const lastRivalUnit = enemyUnitsOnBoard[enemyUnitsOnBoard.length - 1]
-  const lastRivalPos = lastRivalUnit ? ([lastRivalUnit.position.x, lastRivalUnit.position.y] as const) : undefined
+  const rivalSpot = store.lastSpots[RIVAL]
+  const lastRivalPos = rivalSpot ? ([rivalSpot.x, rivalSpot.y] as const) : undefined
 
   const commanderMood = displayedNexusHealth[ME] <= 8
     ? { id: 'danger', label: 'En apuros' }
@@ -1565,8 +1561,8 @@ export function BattlePage() {
           className={styles.glossaryButton}
           type="button"
           onClick={() => { setFocusPoint(lastRivalPos); window.setTimeout(() => setFocusPoint(undefined), 1500) }}
-          aria-label="Centrar cámara en la última unidad rival"
-          title="Centrar cámara en la última unidad rival"
+          aria-label="Centrar la cámara en la última acción del rival"
+          title="Centrar la cámara en la última acción del rival"
         >
           ⌖
         </button>

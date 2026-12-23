@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { usePreferences } from '../store/preferences'
 import { CARD_GLOSSARY } from './GlossaryText'
+import { KEYWORD_MATCHUPS } from './keywordMatchups'
 import styles from './GlossaryPanel.module.css'
 import { GlossaryAnimation, hasGlossaryAnimation } from './GlossaryAnimation'
 
@@ -14,13 +15,6 @@ export interface GlossaryPanelProps {
  * momento. Este panel lista los mismos términos sin depender de qué carta
  * tengas a la vista. Compartido entre la partida (BattlePage) y la Galería.
  */
-const KEYWORD_MATCHUPS: readonly { combo: string; detail: string }[] = [
-  { combo: 'Perforar ▸ Guardia / Armadura', detail: 'El daño sobrante tras derribar a un defensor con Guardia alcanza al Nexo.' },
-  { combo: 'A distancia / Vuelo ▸ Terrestres', detail: 'Golpean sin recibir contraataque cuerpo a cuerpo salvo contra otro tirador o volador.' },
-  { combo: 'Silencio ▸ Último aliento / Auras', detail: 'Anula habilidades pasivas y efectos al morir antes de rematar la pieza.' },
-  { combo: 'Veneno / Quemadura ▸ Regeneración', detail: 'Los contadores de daño al inicio de turno desgastan piezas con mucha Vida o curación.' },
-]
-
 export function GlossaryPanel({ onClose }: GlossaryPanelProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const seenKeywords = usePreferences((s) => s.seenKeywords)

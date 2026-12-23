@@ -15,7 +15,7 @@
 .primary { color: #20180d; background: linear-gradient(115deg, #f0d8a8, #c9a065); box-shadow: 0 5px 35px #d4aa5430, inset 0 1px #fff1d4; }
 .primary:hover { background: #fae2b1; transform: translateY(-2px); box-shadow: 0 8px 35px #d4aa5445; }
 .primary > span { font-size: 17px; font-weight: 400; }
-.secondary { background: #0b142480; color: #eee1c8; border-color: #dec5975e; }
+.secondary { cursor: pointer; font-family: inherit; background: #0b142480; color: #eee1c8; border-color: #dec5975e; }
 .secondary:hover { background: #d1ae741c; border-color: #d8b477; transform: translateY(-2px); }
 .resume { font-size: 12px; line-height: 1.6; color: #ddc9a7; }
 .scrollHint { position: absolute; left: clamp(28px, 7vw, 150px); bottom: 37px; z-index: 2; display: flex; align-items: center; gap: 14px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #d4c8b1; }
