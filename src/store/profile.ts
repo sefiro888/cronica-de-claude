@@ -1,6 +1,7 @@
 import { FACTION_IDS, type FactionId } from '../game'
 import { FACTION_LABELS } from '../utils/cardLabels'
 import type { Achievement } from './achievements'
+import { SEASONS, seasonRewardId, type SeasonKind } from '../progress/seasons'
 
 /**
  * Títulos y marcos de perfil. Cada uno se desbloquea con uno de los logros
@@ -18,6 +19,8 @@ export interface ProfileTitle {
   readonly achievementId?: string
   /** Facción que hay que completar para tenerlo. */
   readonly factionId?: FactionId
+  /** Marca de la colección que lo desbloquea: los premios de temporada. */
+  readonly mark?: string
 }
 
 export interface ProfileFrame {
@@ -25,6 +28,7 @@ export interface ProfileFrame {
   readonly label: string
   readonly achievementId?: string
   readonly factionId?: FactionId
+  readonly mark?: string
 }
 
 const COLLECTOR_TITLE_LABELS: Readonly<Record<FactionId, string>> = {
@@ -73,22 +77,29 @@ export const PROFILE_FRAMES: readonly ProfileFrame[] = [
   { id: 'pergamino', label: 'Pergamino', achievementId: 'erudito' },
 ]
 
+const SEASON_KINDS = Object.keys(SEASONS) as readonly SeasonKind[]
+export const SEASON_TITLES: readonly ProfileTitle[] = SEASON_KINDS.map((season) => ({ id: `temporada-${season}`, label: SEASONS[season].title, mark: seasonRewardId(season, 'titulo') }))
+export const SEASON_FRAMES: readonly ProfileFrame[] = SEASON_KINDS.map((season) => ({ id: `temporada-${season}`, label: SEASONS[season].name, mark: seasonRewardId(season, 'marco') }))
+
 const NO_FACTIONS: ReadonlySet<FactionId> = new Set()
+const NO_MARKS: readonly string[] = []
 
-const isUnlocked = (entry: ProfileTitle | ProfileFrame, achievements: readonly Achievement[], completed: ReadonlySet<FactionId>) =>
-  entry.factionId
-    ? completed.has(entry.factionId)
-    : !entry.achievementId || achievements.some((achievement) => achievement.id === entry.achievementId && achievement.unlocked)
+const isUnlocked = (entry: ProfileTitle | ProfileFrame, achievements: readonly Achievement[], completed: ReadonlySet<FactionId>, claimed: readonly string[]) =>
+  entry.mark ? claimed.includes(entry.mark)
+    : entry.factionId ? completed.has(entry.factionId)
+      : !entry.achievementId || achievements.some((achievement) => achievement.id === entry.achievementId && achievement.unlocked)
 
-export const unlockedTitles = (achievements: readonly Achievement[], completed = NO_FACTIONS) => [...PROFILE_TITLES, ...COLLECTOR_TITLES].filter((title) => isUnlocked(title, achievements, completed))
-export const unlockedFrames = (achievements: readonly Achievement[], completed = NO_FACTIONS) => [...PROFILE_FRAMES, ...COLLECTOR_FRAMES].filter((frame) => isUnlocked(frame, achievements, completed))
+export const unlockedTitles = (achievements: readonly Achievement[], completed = NO_FACTIONS, claimed = NO_MARKS) =>
+  [...PROFILE_TITLES, ...SEASON_TITLES, ...COLLECTOR_TITLES].filter((title) => isUnlocked(title, achievements, completed, claimed))
+export const unlockedFrames = (achievements: readonly Achievement[], completed = NO_FACTIONS, claimed = NO_MARKS) =>
+  [...PROFILE_FRAMES, ...SEASON_FRAMES, ...COLLECTOR_FRAMES].filter((frame) => isUnlocked(frame, achievements, completed, claimed))
 
 /** El título elegido si sigue desbloqueado; si no, el primero disponible. */
-export const activeTitle = (titleId: string | undefined, achievements: readonly Achievement[], completed = NO_FACTIONS): ProfileTitle =>
-  unlockedTitles(achievements, completed).find((title) => title.id === titleId) ?? PROFILE_TITLES[0]!
+export const activeTitle = (titleId: string | undefined, achievements: readonly Achievement[], completed = NO_FACTIONS, claimed = NO_MARKS): ProfileTitle =>
+  unlockedTitles(achievements, completed, claimed).find((title) => title.id === titleId) ?? PROFILE_TITLES[0]!
 
-export const activeFrame = (frameId: string | undefined, achievements: readonly Achievement[], completed = NO_FACTIONS): ProfileFrame =>
-  unlockedFrames(achievements, completed).find((frame) => frame.id === frameId) ?? PROFILE_FRAMES[0]!
+export const activeFrame = (frameId: string | undefined, achievements: readonly Achievement[], completed = NO_FACTIONS, claimed = NO_MARKS): ProfileFrame =>
+  unlockedFrames(achievements, completed, claimed).find((frame) => frame.id === frameId) ?? PROFILE_FRAMES[0]!
 
 export const achievementName = (achievementId: string | undefined, achievements: readonly Achievement[]) =>
   achievements.find((achievement) => achievement.id === achievementId)?.name

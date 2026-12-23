@@ -17,6 +17,7 @@ import { commanderFace } from '../../utils/commanderArt'
 import { decodeDeckCode, encodeDeckCode } from '../../utils/deckCode'
 import { deckImage, downloadBlob } from '../../utils/deckImage'
 import { DeckVersions } from './DeckVersions'
+import { ThemeDeckOffer } from './ThemeDeckOffer'
 import styles from './DeckEditor.module.css'
 
 type TypeFilter = 'all' | 'mana' | 'unit' | 'spell'
@@ -230,6 +231,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
             </label>
           )}
         </div>
+        <ThemeDeckOffer deck={selected} />
 
         <div className={styles.ally} data-active={ally ? true : undefined} style={{ '--ally': ally ? FACTION_BY_ID[ally].accentColor : undefined } as CSSProperties}>
           <label>

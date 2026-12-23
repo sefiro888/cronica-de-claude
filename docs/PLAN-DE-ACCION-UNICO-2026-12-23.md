@@ -332,23 +332,20 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 7 · Progresión y extras
 
-- ⬜ 7.1 (110) Mapa del mundo del Nexo.
-- ⬜ 7.2 (112) Dorsos de carta por temporada.
-- ⬜ 7.3 (113) Voz del narrador: texto en pantalla. Voz grabada solo si hay
-  audio libre adecuado.
-- ⬜ 7.4 (115) Misiones diarias, locales.
-- ⬜ 7.5 (118) Taller de cartas, si no coincide con la forja con Esquirlas de
-  la fase 1. Si coincide, se unen.
-- ⬜ 7.6 (119) Mazos temáticos desbloqueables.
-- ⬜ 7.7 (120) Temporadas cosméticas.
-- ⬜ 7.8 (123) Títulos con historia.
-- ⬜ 7.9 (F81–F86):
-  - desafíos dentro de la partida;
-  - medallas por escenario;
-  - marco del retrato del comandante según el rango, nunca en las cartas;
-  - resumen semanal local;
-  - registro de la primera victoria por facción;
-  - frases de comandante que se desbloquean.
+- 🟢 7.1 (110) Mapa del mundo del Nexo: es el Atlas, con caminos de luz desde el
+  Nexo hasta cada pueblo con el que has ganado y la medalla de cada escenario.
+- 🟢 7.2 (112) Cuatro dorsos, uno por estación (escarcha, brote, brasa y hoja). Se ven
+  en tu mazo durante la batalla y en la ficha de carta.
+- 🟢 7.3 (113) Narrador en texto: una frase al empezar y en los giros. Se apaga en
+  Ajustes. Voz grabada: no hay audio libre adecuado; queda solo el texto.
+- 🟢 7.4 (115) Tres misiones diarias, locales y sin castigo; dan Esquirlas y huellas.
+- 🟢 7.5 (118) Unido a la forja con Esquirlas de la fase 1: es el mismo taller.
+- 🟢 7.6 (119) 28 mazos temáticos, uno por facción, al llegar a Campeón con ella.
+- 🟢 7.7 (120) Temporadas cosméticas por estación, con título, marco y dorso.
+- 🟢 7.8 (123) Cada título cuenta su historia en el perfil del Álbum.
+- 🟢 7.9 (F81–F86): desafío por escaramuza, medallas de bronce, plata y oro, laurel de
+  rango en el retrato (nunca en las cartas), resumen de la semana, primera victoria por
+  facción y tres frases por comandante que se abren al ganar con él.
 
 ---
 

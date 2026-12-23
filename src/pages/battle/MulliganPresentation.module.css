@@ -31,8 +31,8 @@ section.prepared > .hint { margin-top: 10px !important; padding: 8px 12px; borde
   section.prepared h2 { font-size: 26px; margin-block: 6px; }
   section.prepared > .instruction { font-size: 11.5px; }
   section.prepared > .hint { margin-top: 8px !important; font-size: 11px; padding-block: 6px; }
-  .prepared .cards { margin-block: 14px; }
-  .prepared .card img { height: 88px; }
+  .prepared .cards { margin-block: 10px 12px; gap: 9px 12px; }
+  .prepared .card img { height: 74px; }
 }
 @media (max-width: 760px) {
   section.prepared { width: calc(100% - 24px); max-height: calc(100dvh - 20px); padding: 16px; }
@@ -47,3 +47,7 @@ section.prepared > .hint { margin-top: 10px !important; padding: 8px 12px; borde
   .prepared .card span { font-size: 8px; }
   .prepared .confirm { min-height: 42px; width: min(280px, 100%); }
 }
+
+.feat { justify-self: center; margin: 0 0 10px; color: #d5dbe4; font-size: 15px; line-height: 1.45; text-align: center; }
+.feat strong { color: #ffb27a; font: 700 15.5px var(--epic); }
+.feat em { margin-left: 6px; color: #ffe1a0; font: 700 14px var(--epic); white-space: nowrap; }

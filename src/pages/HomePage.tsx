@@ -8,6 +8,8 @@ import { LivingPainting } from '../components/living/LivingPainting'
 import { evaluateAchievements } from '../store/achievements'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { FeatureMedallions, PlayerChronicle } from './home/HomeStats'
+import { ProgressBoard } from './home/ProgressBoard'
+import { useProgress } from '../progress/store'
 import { ModeGates, type ModeGate } from './home/ModeGates'
 import { useOpening } from '../intro/openingStore'
 import { useMatchStore } from '../store/match'
@@ -38,14 +40,8 @@ export function HomePage() {
       : '/battle'
   const selectedDeckId = usePreferences((state) => state.selectedDeckId)
   const setSelectedDeck = usePreferences((state) => state.setSelectedDeck)
-  const firstWinFactions = usePreferences((state) => state.firstWinFactions)
+  const conquered = useProgress((state) => Object.keys(state.conquests).length)
   const [nowMs] = useState(() => Date.now())
-  const weeklySummary = useMemo(() => {
-    const weekAgo = nowMs - 7 * 24 * 60 * 60 * 1000
-    const recent = records.filter((r) => r.finishedAt >= weekAgo)
-    const wins = recent.filter((r) => r.won).length
-    return { total: recent.length, wins, rate: recent.length > 0 ? Math.round((wins / recent.length) * 100) : 0 }
-  }, [records, nowMs])
   const activeFaction = FACTION_BY_ID[STARTER_DECKS.find((deck) => deck.id === selectedDeckId)?.faction ?? 'fury']
   const resume = useMemo(() => resumableMatch(match), [match])
   const me = useMemo(() => summarizeForHome(records), [records])
@@ -76,7 +72,7 @@ export function HomePage() {
     { id: 'torre', to: '/tower', name: 'Torre del Nexo', tagline: 'Sube sin curarte. Llega a la cima.', status: towerRun ? `Piso ${towerRun.floor} de ${towerFloorCount(towerRun)}` : `${TOWER_FLOORS} pisos te esperan`, calling: Boolean(towerRun) },
     { id: 'liga', to: '/liga', name: 'Liga del Nexo', tagline: 'Una temporada, una copa.', status: seasonShort, calling: season !== undefined && season.phase !== 'finished' },
     { id: 'aprender', to: '/aprender', name: 'Academia', tagline: 'Lecciones y partidas comentadas.', status: lessonsDone >= LESSONS.length ? 'Lecciones completas' : `${lessonsDone} de ${LESSONS.length} lecciones` },
-    { id: 'atlas', to: '/atlas', name: 'Atlas', tagline: 'Los campos de batalla del Nexo.', status: `${SCENARIO_OPTIONS.filter((option) => option.value !== 'auto').length} escenarios` },
+    { id: 'atlas', to: '/atlas', name: 'Atlas', tagline: 'Los campos de batalla del Nexo.', status: conquered > 0 ? `${conquered} de ${PLAYABLE_FACTIONS.length} pueblos te han visto ganar` : `${SCENARIO_OPTIONS.filter((option) => option.value !== 'auto').length} escenarios` },
     { id: 'coleccion', to: '/album', name: 'Colección', tagline: 'Sobres, forja y álbum.', status: packs > 0 ? `${packs} ${packs === 1 ? 'sobre' : 'sobres'} por abrir` : `${discovered} cartas descubiertas`, calling: packs > 0 },
   ]
 
@@ -109,12 +105,9 @@ export function HomePage() {
           <PlayerChronicle progress={{
             played: me.played, won: me.won, winRate: me.winRate, streak: me.streak,
             unlocked, achievements: achievements.length, lastDeckName: me.lastDeckName,
-            daily, packs,
+            packs,
           }} />
-          <div style={{ maxWidth: 1120, margin: '0 auto 18px', padding: '10px 16px', borderRadius: 12, background: 'rgba(14,18,28,0.84)', border: '1px solid rgba(239,202,119,0.26)', display: 'flex', flexWrap: 'wrap', gap: 18, justifyContent: 'center', fontSize: 13 }}>
-            <span>📅 <strong>Últimos 7 días:</strong> {weeklySummary.total} partidas · {weeklySummary.wins} victorias ({weeklySummary.rate}%)</span>
-            <span>🏆 <strong>Facciones conquistadas:</strong> {firstWinFactions.length} / {PLAYABLE_FACTIONS.length}</span>
-          </div>
+          <ProgressBoard records={records} daily={daily} now={nowMs} />
         </>
       )}
 

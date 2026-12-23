@@ -28,6 +28,7 @@ import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
 import { actionSpot, tallyTurnDamage, type TurnDamage } from './turnTally'
 import { rivalryOpening } from '../game/rivalries'
+import { NO_FALLEN, countFallen, type FallenCount } from '../progress/fallen'
 
 /**
  * Entrada compacta del registro de partida (para el botón "Descargar
@@ -154,6 +155,8 @@ interface MatchStore {
   healthHistory: readonly HealthSnapshot[]
   /** El golpe más dañino de la partida hasta ahora, para el resumen final. */
   bestPlay?: BestPlay
+  /** Unidades perdidas por cada bando, para los desafíos y las misiones. */
+  fallen: FallenCount
   /** Daño hecho por quien tiene el turno (F22). */
   turnDamage?: TurnDamage
   /** Última casilla en la que actuó cada bando, para llevar allí la cámara (F19). */
@@ -221,6 +224,7 @@ const initialState = {
   matchLog: [] as readonly MatchLogEntry[],
   healthHistory: [] as readonly HealthSnapshot[],
   bestPlay: undefined as BestPlay | undefined,
+  fallen: NO_FALLEN,
   turnDamage: undefined as TurnDamage | undefined,
   lastSpots: {} as Readonly<Partial<Record<PlayerId, Position>>>,
   aiThinking: false,
@@ -309,10 +313,11 @@ const updateBestPlay = (
   return best
 }
 
-const turnFacts = (current: Pick<MatchStore, 'turnDamage' | 'lastSpots'>, before: MatchState, after: MatchState, events: readonly AnimationEvent[]) => {
+const turnFacts = (current: Pick<MatchStore, 'turnDamage' | 'lastSpots' | 'fallen'>, before: MatchState, after: MatchState, events: readonly AnimationEvent[]) => {
   const spot = actionSpot(events)
   return {
     turnDamage: tallyTurnDamage(current.turnDamage, before, after, events),
+    fallen: countFallen(current.fallen, before, after),
     lastSpots: spot ? { ...current.lastSpots, [before.activePlayer]: spot } : current.lastSpots,
   }
 }
@@ -578,6 +583,7 @@ export const useMatchStore = create<MatchStore>()(
         matchLog: state.matchLog,
         healthHistory: state.healthHistory,
         bestPlay: state.bestPlay,
+        fallen: state.fallen,
         startedAtMs: state.startedAtMs,
         elapsedSeconds: state.elapsedSeconds,
       }),

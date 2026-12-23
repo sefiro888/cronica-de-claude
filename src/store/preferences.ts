@@ -42,6 +42,8 @@ export interface PreferencesState {
   reducedMotion: boolean
   /** Quita los destellos de pantalla de los golpes sin apagar el resto de efectos (V97). */
   reduceFlashes: boolean
+  /** Narrador en texto al empezar y en los giros de la partida (mejora 113). */
+  narrator: boolean
   /** Modo cine (V99): la interfaz se atenúa sola mientras juega el rival. */
   cinemaRivalTurn: boolean
   nexusWarning: 'off' | 'subtle' | 'pulse'
@@ -141,6 +143,7 @@ export interface PreferencesState {
   setMuted: (muted: boolean) => void
   setReducedMotion: (reduced: boolean) => void
   setReduceFlashes: (reduce: boolean) => void
+  setNarrator: (on: boolean) => void
   setCinemaRivalTurn: (cinema: boolean) => void
   setNexusWarning: (value: 'off' | 'subtle' | 'pulse') => void
   setAiDelay: (delay: number) => void
@@ -192,6 +195,7 @@ const defaults = {
   muted: false,
   reducedMotion: false,
   reduceFlashes: false,
+  narrator: true,
   cinemaRivalTurn: false,
   nexusWarning: 'subtle' as const,
   aiDelayMs: 520,
@@ -240,6 +244,7 @@ export const usePreferences = create<PreferencesState>()(
       setMuted: (muted) => set({ muted }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
       setReduceFlashes: (reduceFlashes) => set({ reduceFlashes }),
+      setNarrator: (narrator) => set({ narrator }),
       setCinemaRivalTurn: (cinemaRivalTurn) => set({ cinemaRivalTurn }),
       setNexusWarning: (nexusWarning) => set({ nexusWarning }),
       setAiDelay: (aiDelayMs) => set({ aiDelayMs }),

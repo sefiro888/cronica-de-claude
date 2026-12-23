@@ -1,0 +1,8 @@
+.laurel { --leaf-light: #e8aa70; --leaf-dark: #7a4420; position: absolute; z-index: 3; inset: -9%; width: 118%; height: 118%; overflow: visible; pointer-events: none; filter: drop-shadow(0 1px 1px #000c); }
+.laurel path { fill: var(--leaf-light); stroke: var(--leaf-dark); stroke-width: .9; }
+.laurel path.stem { fill: none; stroke: var(--leaf-dark); stroke-width: 1.6; }
+.laurel[data-level='2'] { --leaf-light: #dfe7f0; --leaf-dark: #5d6977; }
+.laurel[data-level='3'] { --leaf-light: #ffdc84; --leaf-dark: #8a5a14; }
+.laurel[data-level='4'] { --leaf-light: #fff0bd; --leaf-dark: #b07418; filter: drop-shadow(0 0 4px #ffc85aa0); }
+.laurel[data-level='5'] { --leaf-light: #e4f6ff; --leaf-dark: #3f86c4; filter: drop-shadow(0 0 6px #7cc8ff); }
+.laurel path.gem { fill: #bfe6ff; stroke: #fff; }

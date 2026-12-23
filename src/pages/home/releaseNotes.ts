@@ -13,6 +13,11 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     date: '23 de diciembre de 2026',
     title: 'El despertar del Nexo',
     items: [
+      'Misiones de cada día, temporadas con título, marco y dorso de cartas, y un desafío opcional en cada partida.',
+      'Medallas en cada escenario, caminos de luz en el Atlas hacia los pueblos con los que has ganado y tu rango en forma de laurel junto al comandante.',
+      'Un mazo temático por facción al llegar a Campeón con ella, con todas sus cartas.',
+      'Un narrador pone voz escrita al comienzo de la batalla y a sus grandes giros. Se apaga en Ajustes.',
+      'La batalla cabe entera en ventanas pequeñas: «Finalizar turno» siempre a la vista.',
       'Portada nueva: la gran pintura del Nexo cobra vida y los seis modos de juego te esperan tras su propia puerta, con lo que tienes a medias en cada uno.',
       'Ver una carta de cerca es otra cosa: aparece sobre su peana en el mundo de su facción, con su dorso, sus cifras en medallones y las reglas en pergamino. Pasa de una a otra con las flechas.',
       'Corregido el coste impreso en las cartas: en 22 facciones se veía menos del que de verdad se paga.',

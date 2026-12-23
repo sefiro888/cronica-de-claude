@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { AiDifficulty } from './preferences'
 
 /** Resultado de una escaramuza terminada, tal y como se guarda en el historial local. */
 export interface MatchRecord {
@@ -23,6 +24,14 @@ export interface MatchRecord {
    */
   readonly mode?: 'ai' | 'pvp'
   /** Mejora 122: tu golpe más fuerte de la partida, si fue el mayor de los dos bandos. */
+  /** Fase 7: escenario, dificultad y balance de la partida, para misiones, desafíos y medallas. Ausentes en registros antiguos. */
+  readonly scenario?: string
+  readonly difficulty?: AiDifficulty
+  readonly nexusLeft?: number
+  readonly cardsPlayed?: number
+  /** Unidades propias caídas y unidades rivales derrotadas. */
+  readonly losses?: number
+  readonly kills?: number
   readonly highlight?: { readonly cardId?: string; readonly amount: number; readonly turn: number }
 }
 

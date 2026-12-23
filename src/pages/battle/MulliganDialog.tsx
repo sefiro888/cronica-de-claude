@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react'
 import { CARD_BY_ID, type CardInstance, type CommanderDefinition } from '../../game'
 import type { ScenarioId } from '../../store/preferences'
+import type { Feat } from '../../progress/feats'
 import { withBase } from '../../utils/assets'
 import { CommanderDuel } from './CommanderDuel'
 import styles from '../BattlePage.module.css'
@@ -16,6 +17,8 @@ interface MulliganDialogProps {
   rivalCommander?: CommanderDefinition
   scenario: Exclude<ScenarioId, 'auto'>
   reducedMotion: boolean
+  /** Desafío opcional de esta partida. */
+  feat?: Feat
 }
 
 /**
@@ -24,7 +27,7 @@ interface MulliganDialogProps {
  * La pista de fuentes es el consejo más útil del juego para quien empieza:
  * casi todas las manos malas lo son por tener demasiadas o muy pocas.
  */
-export function MulliganDialog({ hand, selectedIds, onToggle, onConfirm, ownCommander, rivalCommander, scenario, reducedMotion }: MulliganDialogProps) {
+export function MulliganDialog({ hand, selectedIds, onToggle, onConfirm, ownCommander, rivalCommander, scenario, reducedMotion, feat }: MulliganDialogProps) {
   const titleId = useId()
   const dialog = useRef<HTMLElement>(null)
   const firstCard = useRef<HTMLButtonElement>(null)
@@ -70,6 +73,7 @@ export function MulliganDialog({ hand, selectedIds, onToggle, onConfirm, ownComm
               ? ' Con menos de tres te costará pagar tus jugadas.'
               : ' Muchas fuentes: considera buscar unidades o hechizos.'}
         </p>
+        {feat && <p className={presentation.feat} data-testid="desafio-mulligan"><strong>Desafío: {feat.title}</strong> {feat.description} <em>{feat.shards} Esquirlas</em></p>}
         <div className={`${styles.mulliganCards} ${presentation.cards}`}>
           {hand.map((instance, index) => {
             const card = CARD_BY_ID[instance.cardId]

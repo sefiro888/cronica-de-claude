@@ -5,6 +5,9 @@ import { withBase } from '../../utils/assets'
 import { essenceArtLarge } from '../../utils/essences'
 import { FullArtwork } from '../FullArtwork'
 import { RarityGem } from '../RarityGem'
+import { CARD_BACKS, activeBack } from '../../progress/cardBacks'
+import { useProgress } from '../../progress/store'
+import { useCollection } from '../../store/collection'
 import styles from './CardShowcase.module.css'
 
 /** Marco de orfebrería con la ilustración entera (o el reverso) en su hueco. */
@@ -54,7 +57,9 @@ export function CardShowcase({ card, mount, flipped, children }: {
     return () => window.removeEventListener('pointermove', lean)
   }, [quiet])
 
-  const back = <img className={styles.backArt} src={withBase('/assets/interface/dorso-nexo-v1.webp')} alt={flipped ? 'Reverso de las cartas de Crónicas del Nexo' : ''} draggable={false} />
+  const chosen = useProgress((state) => state.backId)
+  const claimed = useCollection((state) => state.claimed)
+  const back = <img className={styles.backArt} src={withBase((activeBack(chosen, claimed) ?? CARD_BACKS[0]!).image)} alt={flipped ? 'Reverso de las cartas de Crónicas del Nexo' : ''} draggable={false} />
   return (
     <div className={styles.showcase} data-mount={mount} data-square={square || undefined} data-rarity={card.rarity} data-quiet={quiet || undefined} ref={holder}>
       <span className={styles.aura} aria-hidden="true" />

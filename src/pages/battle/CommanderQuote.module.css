@@ -10,6 +10,7 @@
 }
 .quote[data-side='own'] { bottom: 18px; left: 18px; }
 .quote[data-side='rival'] { top: 56px; right: 18px; flex-direction: row-reverse; text-align: right; }
+.portrait { position: relative; flex: none; display: grid; }
 .quote img {
   flex: none;
   width: 64px;

@@ -2,6 +2,34 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Progresión y extras, y la batalla en la ventana del propietario (23 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 7 del plan completa. Todo lo anterior (hasta la presentación definitiva, `09cafec`)
+está **publicado** desde el 23 de diciembre.
+
+- **Fallo grave corregido**: la batalla exigía 1180 px de ancho. En la ventana real del
+  propietario (unos 975 px) el panel derecho, con **«Finalizar turno»**, quedaba fuera de
+  la pantalla y la mano inicial salía cortada. Entre 761 y 1179 px los paneles se
+  estrechan y todo cabe. Prueba: `e2e/ventana-portatil.spec.ts`.
+- **Progreso** en `src/progress/` (clave local `cronicas-nexo-progreso`): misiones del día,
+  temporadas por estación, desafío por escaramuza, medallas por escenario, primera
+  victoria, semana, victorias de siempre por facción y comandante. `settle()` se llama al
+  anotar cada partida. No hay castigo por faltar ni nada que comprar.
+- **El rango de facción ya no puede bajar**: salía del historial, que solo guarda
+  cincuenta partidas. Ahora sale de `factionWins`.
+- **Mazos temáticos** (`themeDecks.ts`): 28, con nombre y lema; la lista se calcula por
+  tema y curva, siempre igual. Se recogen en Mazos al ser Campeón (10 victorias) y
+  descubren las cartas que falten.
+- **Narrador** (`narrator.ts`, `Narrator.tsx`): frase del lugar al empezar y una por giro
+  (mitad del Nexo, último aliento, empate, partida larga). Espera a que no haya
+  animaciones. Interruptor en Ajustes.
+- **Laurel de rango** (`RankLaurel.tsx`) alrededor del retrato en batalla, frase y
+  perfil. Nunca en una carta ni en el tablero.
+- Decisiones tomadas sin el propietario: el reto diario sigue dando el sobre y las
+  misiones dan Esquirlas; las temporadas repiten premios cada año para que nadie los
+  pierda; si un desafío no sale, no se dice nada; el mapa del mundo es el Atlas y no una
+  página más.
+
 ## La presentación definitiva, con los vídeos del propietario (23 de diciembre de 2026, Claude) — VIGENTE
 
 - La versión de «marionetas» **fue rechazada** («movimientos extraños, nada reales»).

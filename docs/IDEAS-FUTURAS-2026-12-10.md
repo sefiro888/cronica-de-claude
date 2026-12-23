@@ -121,12 +121,12 @@ Numeración F1–F100 para no chocar con la de la checklist.
 
 ## Progresión
 
-- ⚪ F81 · Desafíos opcionales dentro de una partida normal, como «gana sin perder unidades».
-- ⚪ F82 · Medallas por dominar cada escenario.
-- ⚪ F83 · Marco en el retrato del comandante según tu rango (solo el retrato, nunca las cartas).
-- ⚪ F84 · Resumen semanal local: partidas, victorias y carta estrella.
-- ⚪ F85 · Registro de tu primera victoria con cada facción.
-- ⚪ F86 · Frases de comandante que se desbloquean al ganar con él.
+- 🟢 F81 (hecha el 23 dic.) · Desafíos opcionales dentro de una partida normal, como «gana sin perder unidades».
+- 🟢 F82 (hecha el 23 dic.) · Medallas por dominar cada escenario.
+- 🟢 F83 (hecha el 23 dic.) · Marco en el retrato del comandante según tu rango (solo el retrato, nunca las cartas).
+- 🟢 F84 (hecha el 23 dic.) · Resumen semanal local: partidas, victorias y carta estrella.
+- 🟢 F85 (hecha el 23 dic.) · Registro de tu primera victoria con cada facción.
+- 🟢 F86 (hecha el 23 dic.) · Frases de comandante que se desbloquean al ganar con él.
 
 ## Multijugador
 

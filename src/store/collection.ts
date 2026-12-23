@@ -92,6 +92,7 @@ interface CollectionState {
   craftArtVariant: (cardId: string) => boolean
   /** Alterna entre la lámina original y la alternativa ya conseguida. */
   showArtVariant: (cardId: string, shown: boolean) => void
+  grantShards: (amount: number) => void
   setTitle: (titleId?: string) => void
   setFrame: (frameId?: string) => void
 }
@@ -284,6 +285,7 @@ export const useCollection = create<CollectionState>()(
       },
       showArtVariant: (cardId, shown) => set((current) => (cardId in current.artVariants
         ? { artVariants: { ...current.artVariants, [cardId]: shown } } : current)),
+      grantShards: (amount) => set((current) => ({ shards: current.shards + amount })),
       setTitle: (titleId) => set({ titleId }),
       setFrame: (frameId) => set({ frameId }),
     }),

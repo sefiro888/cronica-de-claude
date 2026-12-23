@@ -118,6 +118,11 @@ import { FinishingBlow } from './battle/FinishingBlow'
 import { useProfile } from '../components/useProfile'
 import { resolvePlayerDeck } from '../store/decks'
 import { StreakEmblem } from '../components/ProfileBadges'
+import { RankLaurel } from '../components/RankLaurel'
+import { featFor } from '../progress/feats'
+import { useProgress } from '../progress/store'
+import { rankFromWins } from '../store/factionRank'
+import { Narrator } from './battle/Narrator'
 import { ScryDialog } from './battle/ScryDialog'
 import { SparkDialog } from './battle/SparkDialog'
 import { TacticalDialog } from './battle/TacticalDialog'
@@ -432,6 +437,7 @@ export function BattlePage() {
     useLeague.getState().recordPlayerResult(playerLeagueResult(matchUp, season.playerTeam, leagueStartOf(match), match))
   }, [isLeagueMatch, match])
 
+  const difficulty = preferences.dynamicDifficulty ? adaptiveDifficulty(preferences.aiDifficulty, useRecords.getState().records) : preferences.aiDifficulty
   const recorder = useMatchRecorder({
     me: ME,
     rival: RIVAL,
@@ -439,13 +445,15 @@ export function BattlePage() {
     isPvp: Boolean(room),
     peerLeft,
     queueBusy,
+    scenario,
+    difficulty,
   })
 
   const ai = useAiTurn({
     // En multijugador el bando 'ai' del motor es un humano de verdad (el
     // invitado): este bot nunca debe jugar por él.
     enabled: !room && !rejoining,
-    difficulty: preferences.dynamicDifficulty ? adaptiveDifficulty(preferences.aiDifficulty, useRecords.getState().records) : preferences.aiDifficulty,
+    difficulty,
     learns: preferences.aiLearns,
     personality: preferences.rivalPersonality,
     // En ritmo cinemático la IA respira entre jugadas: si encadena una carta
@@ -769,6 +777,10 @@ export function BattlePage() {
   const storedRecords = useRecords((state) => state.records)
   const tally = useMemo(() => summarizeRecords(storedRecords), [storedRecords])
   const daily = useMemo(() => evaluateDailyChallenge(storedRecords), [storedRecords])
+  // F81: un desafío por escaramuza. Fuera de ellas (red, lecciones) no tendría premio.
+  const feat = match && !room && !lesson ? featFor(match.seed) : undefined
+  const factionWins = useProgress((state) => (commander ? state.factionWins[commander.faction] ?? 0 : 0))
+  const rank = rankFromWins(factionWins)
   // Antes esto reimplementaba a mano las reglas de objetivo (enemigo, propio,
   // solo unidades...) y se desincronizó del motor en dos cartas reales:
   // Maldición Sombra resaltaba también las fichas propias, y Juicio Divino
@@ -1797,6 +1809,9 @@ export function BattlePage() {
             </div>
           )}
           {!photoMode && <><RecentPlays plays={director.recentPlays} me={ME} onInspect={inspectCard} /><EffectChronicle effects={store.resolvedEffects} /></>}
+          {preferences.narrator && !lesson && !photoMode && (
+            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
+          )}
           {/* El comandante habla: poder, golpe fuerte a su Nexo o victoria. */}
           {director.quote && !photoMode && COMMANDER_BY_ID[match.players[director.quote.owner].commanderId] && (
             <CommanderQuote
@@ -1805,6 +1820,7 @@ export function BattlePage() {
               text={director.quote.text}
               duel={Boolean(director.exchange)}
               mine={director.quote.owner === ME}
+              rank={director.quote.owner === ME ? rank.name : undefined}
             />
           )}
           {/* Respuesta: sello lateral con el tipo de reacción. */}
@@ -1863,6 +1879,7 @@ export function BattlePage() {
             <div className={`${styles.commander} ${styles.ownCommander}`}>
               <div className={styles.portraitFrame} data-profile-frame={profile.frame.id} data-mood={commanderMood.id}>
                 <img className={styles.portrait} src={commander ? withBase(commander.art.webp) : undefined} alt="" />
+                <RankLaurel name={rank.name} />
                 {commander && <FactionSigil faction={commander.faction} size="large" decorative className={styles.commanderSigil} />}
               </div>
               <div className={styles.commanderIdentity}>
@@ -1951,6 +1968,13 @@ export function BattlePage() {
                 <strong>{daily.title}</strong>
               </div>
             </div>
+            {feat && <div className={styles.dailyBattleNote} data-testid="desafio-partida">
+              <span className={styles.dailyBattleBadge}>✦</span>
+              <div>
+                <small>Desafío de esta partida</small>
+                <strong>{feat.description}</strong>
+              </div>
+            </div>}
           </section>
         </aside>
         {/* `data-context-empty` es para el CSS de móvil: sin nada seleccionado,
@@ -2299,6 +2323,7 @@ export function BattlePage() {
           rivalCommander={rivalCommander}
           scenario={scenario}
           reducedMotion={preferences.reducedMotion}
+          feat={feat}
           hand={player.hand}
           selectedIds={mulliganIds}
           onToggle={(instanceId) => setMulliganIds((current) =>

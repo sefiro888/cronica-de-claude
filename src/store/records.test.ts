@@ -78,11 +78,11 @@ describe('historial de partidas', () => {
     const entries: MatchRecord[] = [
       { ...record({ opponentDeckName: 'Fractura del Vacío', won: true }), id: 'a' },
       { ...record({ opponentDeckName: 'Fractura del Vacío', won: false }), id: 'b' },
-      { ...record({ opponentDeckName: 'Reidores de la Sombra', won: true }), id: 'c' },
+      { ...record({ opponentDeckName: 'Reidor de la Sombra', won: true }), id: 'c' },
     ]
     expect(summarizeByOpponent(entries)).toEqual([
       { opponentDeckName: 'Fractura del Vacío', played: 2, won: 1 },
-      { opponentDeckName: 'Reidores de la Sombra', played: 1, won: 1 },
+      { opponentDeckName: 'Reidor de la Sombra', played: 1, won: 1 },
     ])
   })
 })

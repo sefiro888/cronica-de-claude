@@ -1,0 +1,11 @@
+.record { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 16px; align-items: center; margin: 18px 0; padding: 14px 0; border-block: 1px solid #8096a12a; }
+.record strong { color: #fff0ca; font: 700 18px var(--epic); }
+.record p { margin: 5px 0 0; color: #c3ccd3; font-size: 14.5px; line-height: 1.5; }
+/* Medalla dibujada con CSS: canto, campo y relieve en estrella. */
+.medal { --a: #4a5460; --b: #2a323c; --c: #6d7884; position: relative; display: grid; place-items: center; width: 62px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 210deg, var(--b), var(--c), var(--a), var(--b), var(--a), var(--c), var(--b)); box-shadow: 0 6px 16px #000a; }
+.medal::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--c), var(--a) 46%, var(--b)); box-shadow: inset 0 2px 5px #0009, 0 1px 0 #ffffff40; }
+.medal i { position: relative; width: 28px; aspect-ratio: 1; background: linear-gradient(140deg, #fff9, var(--c) 45%, var(--b)); clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%); }
+.medal[data-medal='ninguna'] { opacity: .7; }
+.medal[data-medal='bronce'] { --a: #a8662f; --b: #5b3113; --c: #e8aa70; }
+.medal[data-medal='plata'] { --a: #9aa7b6; --b: #4d5866; --c: #f2f7ff; }
+.medal[data-medal='oro'] { --a: #dca13a; --b: #7a4c10; --c: #fff0ac; box-shadow: 0 6px 16px #000a, 0 0 26px #ffc85a80; }

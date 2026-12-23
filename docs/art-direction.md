@@ -440,3 +440,10 @@ La ficha de carta usa piezas propias modeladas en Blender (`tools/interfaz`): ma
 cálido con obsidiana y una gema por esquina que toma el color de la facción. El oro
 enmarca **la ilustración en la ficha**, nunca las cartas del tablero. Las reglas van
 en tinta oscura sobre pergamino; el resto, claro sobre obsidiana.
+
+### Dorsos de temporada y laurel de rango (23 de diciembre de 2026)
+
+Los cuatro dorsos salen del dorso del Nexo (`tools/dorsos/estaciones.py`): cada material
+se tiñe por separado y la escarcha, el polen, las ascuas o las hojas entran siempre desde
+los bordes, sin tapar la gema. El rango se cuenta con un laurel alrededor del **retrato**
+del comandante: un par de hojas por escalón, de bronce a luz del Nexo.

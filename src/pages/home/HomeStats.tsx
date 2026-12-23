@@ -104,7 +104,6 @@ export interface PlayerProgress {
   readonly unlocked: number
   readonly achievements: number
   readonly lastDeckName?: string
-  readonly daily: { readonly title: string; readonly description: string; readonly done: boolean }
   readonly packs: number
 }
 
@@ -112,13 +111,19 @@ const signed = (n: number) => (n === 0 ? '—' : `${n > 0 ? '+' : ''}${n}`)
 
 /** «Tu crónica»: el progreso del jugador como un panel de trofeos. */
 export function PlayerChronicle({ progress }: { progress: PlayerProgress }) {
-  const { played, won, winRate, streak, unlocked, achievements, lastDeckName, daily, packs } = progress
+  const { played, won, winRate, streak, unlocked, achievements, lastDeckName, packs } = progress
   const ring = 2 * Math.PI * 42
   return (
     <section className={styles.chronicle} aria-label="Tu progreso">
       <header className={styles.chronicleHead}>
         <span className={styles.eyebrow}>Tu crónica</span>
-        {lastDeckName && <p className={styles.lastDeck}>Última partida con <strong>{lastDeckName}</strong></p>}
+        <div className={styles.rewards}>
+          {lastDeckName && <p className={styles.lastDeck}>Última partida con <strong>{lastDeckName}</strong></p>}
+          <StreakEmblem streak={Math.max(0, streak)} />
+          <Link className={styles.packLink} to="/album" data-ready={packs > 0 || undefined}>
+            {packs > 0 ? `${packs} ${packs === 1 ? 'sobre por abrir' : 'sobres por abrir'}` : 'Álbum de colección'}
+          </Link>
+        </div>
       </header>
       <div className={styles.trophies}>
         <Medallion glyph="swords" label="Escaramuzas"><CountUp value={played} /></Medallion>
@@ -139,20 +144,6 @@ export function PlayerChronicle({ progress }: { progress: PlayerProgress }) {
           <span className={styles.bar} aria-hidden="true"><span style={{ width: `${achievements ? (unlocked / achievements) * 100 : 0}%` }} /></span>
         </Medallion>
       </div>
-      <aside className={styles.daily} data-done={daily.done}>
-        <span className={styles.dailySeal}><Glyph name="seal" /></span>
-        <div className={styles.dailyText}>
-          <small>Reto de hoy{daily.done ? ' · completado' : ''}</small>
-          <strong>{daily.title}</strong>
-          <span>{daily.description}</span>
-        </div>
-        <div className={styles.rewards}>
-          <StreakEmblem streak={Math.max(0, streak)} />
-          <Link className={styles.packLink} to="/album" data-ready={packs > 0 || undefined}>
-            ✦ {packs > 0 ? `${packs} ${packs === 1 ? 'sobre por abrir' : 'sobres por abrir'}` : 'Álbum de colección'}
-          </Link>
-        </div>
-      </aside>
     </section>
   )
 }

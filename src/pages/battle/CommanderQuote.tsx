@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { FACTION_BY_ID, type CommanderDefinition } from '../../game'
+import { RankLaurel } from '../../components/RankLaurel'
 import { withBase } from '../../utils/assets'
 import styles from './CommanderQuote.module.css'
 
@@ -8,7 +9,7 @@ import styles from './CommanderQuote.module.css'
  * propio abajo a la izquierda, el rival arriba a la derecha). Entra con un
  * pequeño rebote y se va solo; no tapa el centro del tablero.
  */
-export function CommanderQuote({ commander, text, mine, duel }: { commander: CommanderDefinition; text: string; mine: boolean; duel?: boolean }) {
+export function CommanderQuote({ commander, text, mine, duel, rank }: { commander: CommanderDefinition; text: string; mine: boolean; duel?: boolean; rank?: string }) {
   return (
     <div
       className={styles.quote}
@@ -18,7 +19,7 @@ export function CommanderQuote({ commander, text, mine, duel }: { commander: Com
       role="status"
       aria-live="polite"
     >
-      <img src={withBase(commander.art.webp)} alt="" />
+      <span className={styles.portrait}><img src={withBase(commander.art.webp)} alt="" />{rank && <RankLaurel name={rank} />}</span>
       <p className={styles.bubble}>
         <strong>{commander.name}</strong>
         <span>«{text}»</span>

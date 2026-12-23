@@ -141,3 +141,8 @@
 .diary li[data-won] { border-left-color: rgba(216, 178, 94, .85); }
 .diary small { color: rgba(217, 209, 191, .6); font-size: .74rem; }
 .diary p { margin: 2px 0 0; color: #ddd4c1; font-size: .86rem; line-height: 1.45; font-style: italic; }
+.voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 28px; margin: 18px 0 22px; padding: 0 20px; list-style: none; }
+.voices li { display: grid; align-content: start; gap: 5px; padding-top: 12px; border-top: 1px solid #ffffff24; color: #a9b3bd; font-size: 15px; }
+.voices li[data-unlocked] { border-color: #e9c46a99; }
+.voices q { color: #fff4dc; font: italic 400 17.5px/1.45 Georgia, serif; quotes: '«' '»'; }
+.voices small { color: #b5c1cc; font-size: 13.5px; }

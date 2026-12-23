@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { SCENARIO_ATLAS, type SceneId } from '../battle/scenarioEnvironments'
 import { FACTION_LABELS, FactionSigil } from '../components/FactionSigil'
+import type { Medal } from '../progress/medals'
 import { withBase } from '../utils/assets'
 import styles from './WorldAtlas.module.css'
 
@@ -39,17 +40,43 @@ export const ATLAS_MARKERS: Readonly<Record<SceneId, readonly [number, number]>>
 
 const SCENES = new Map(SCENARIO_ATLAS.map((scene) => [scene.id, scene]))
 
-export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSelect, children }: {
+/** El Nexo, en el centro de la ilustración: de él salen los caminos. */
+const NEXUS: readonly [number, number] = [50, 46]
+/** El alto de la lámina en unidades de su ancho (1881 × 836). */
+const RATIO = 836 / 1881 * 100
+
+/** Mejora 110 · caminos de luz desde el Nexo hasta cada pueblo con el que ya se ha ganado. */
+function Roads({ to }: { to: readonly SceneId[] }) {
+  return <svg className={styles.roads} viewBox={`0 0 100 ${RATIO}`} preserveAspectRatio="none" aria-hidden="true">
+    {to.map((id, index) => {
+      const [x, y] = ATLAS_MARKERS[id]
+      const from = [NEXUS[0], NEXUS[1] * RATIO / 100] as const
+      const end = [x, y * RATIO / 100] as const
+      // Curva suave, alternando el lado para que dos caminos vecinos no se pisen.
+      const bend = (index % 2 ? 1 : -1) * 0.14
+      const middle = [(from[0] + end[0]) / 2 - (end[1] - from[1]) * bend, (from[1] + end[1]) / 2 + (end[0] - from[0]) * bend]
+      const d = `M${from[0]} ${from[1]} Q${middle[0]!.toFixed(2)} ${middle[1]!.toFixed(2)} ${end[0]} ${end[1].toFixed(2)}`
+      return <g key={id} style={{ '--scene-accent': SCENES.get(id)!.accent } as CSSProperties}>
+        <path className={styles.road} d={d} /><path className={styles.pulse} d={d} pathLength={100} style={{ animationDelay: `${-index * 0.7}s` }} />
+      </g>
+    })}
+  </svg>
+}
+
+export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSelect, roads = [], children }: {
   label: string
-  markers: readonly { readonly id: T; readonly state?: string; readonly statusLabel?: string }[]
+  markers: readonly { readonly id: T; readonly state?: string; readonly statusLabel?: string; readonly medal?: Medal }[]
+  /** Territorios unidos al Nexo por un camino de luz. */
+  roads?: readonly SceneId[]
   selected: T
   onSelect: (id: T) => void
   children?: ReactNode
 }) {
   return <nav className={styles.map} aria-label={label}>
     <img className={styles.mapArt} src={withBase('/assets/scenarios/atlas-del-nexo.webp')} width={1881} height={836} alt="" />
+    {roads.length > 0 && <Roads to={roads} />}
     {children}
-    {markers.map(({ id, state, statusLabel }) => {
+    {markers.map(({ id, state, statusLabel, medal }) => {
       const entry = SCENES.get(id)!
       const [x, y] = ATLAS_MARKERS[id]
       const name = `${FACTION_LABELS[entry.faction]} ${entry.name}`
@@ -58,6 +85,7 @@ export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSele
         data-state={state} onClick={() => onSelect(id)}
         style={{ '--map-x': `${x}%`, '--map-y': `${y}%`, '--scene-accent': entry.accent } as CSSProperties}>
         <span className={styles.medallion}><FactionSigil faction={entry.faction} decorative /></span>
+        {medal && <span className={styles.medal} data-medal={medal} aria-hidden="true" />}
         {state === 'cleared' && <span className={styles.seal} aria-hidden="true">✓</span>}
         <span className={styles.markerName}>{entry.name}</span>
       </button>

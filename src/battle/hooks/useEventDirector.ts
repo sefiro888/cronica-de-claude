@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type PlayerId } from '../../game'
+import { unlockedVoices } from '../../progress/commanderVoices'
+import { useProgress } from '../../progress/store'
 import { HURT_QUOTE_DAMAGE, quoteFor, type QuoteMoment } from '../commanderQuotes'
 import { attackKindFor } from '../attackStyle'
 import { REPLAY_MARK } from '../../store/match'
@@ -299,7 +301,9 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
       const speak = (owner: PlayerId, moment: QuoteMoment) => {
         const commanderId = state.match?.players[owner].commanderId
         const faction = commanderId ? COMMANDER_BY_ID[commanderId]?.faction : undefined
-        if (faction) setQuote({ key: currentEvent.id, owner, text: quoteFor(faction, moment, currentEvent.id) })
+        if (!commanderId || !faction) return
+        const voices = unlockedVoices(commanderId, useProgress.getState().commanderWins[commanderId] ?? 0, moment)
+        setQuote({ key: currentEvent.id, owner, text: quoteFor(faction, moment, currentEvent.id, voices) })
       }
       if (currentEvent.cast?.kind === 'power' && (currentEvent.actorId === 'player' || currentEvent.actorId === 'ai')) speak(currentEvent.actorId, 'power')
       else if (currentEvent.type === 'nexus-damage' && (currentEvent.amount ?? 0) >= HURT_QUOTE_DAMAGE && currentEvent.targetId?.endsWith('-nexus') && !currentEvent.id.includes(REPLAY_MARK)) {

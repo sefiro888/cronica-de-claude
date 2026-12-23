@@ -1598,3 +1598,28 @@
   font-weight: 700;
   cursor: pointer;
 }
+.portraitFrame[data-profile-frame='temporada-invierno'] { --pf1: #2c5a86; --pf2: #a9dcff; }
+.portraitFrame[data-profile-frame='temporada-primavera'] { --pf1: #3b6b34; --pf2: #a8e08a; }
+.portraitFrame[data-profile-frame='temporada-verano'] { --pf1: #96301a; --pf2: #ff9d5c; }
+.portraitFrame[data-profile-frame='temporada-otono'] { --pf1: #6b3a1c; --pf2: #e0a458; }
+
+/* Ventana de portátil con la escala de Windows al 150 % (unos 975 px): la
+   batalla exigía 1180 y el panel derecho, con «Finalizar turno», quedaba fuera
+   de la pantalla. Paneles más estrechos y el tablero se queda con el resto. */
+@media (min-width: 761px) and (max-width: 1179px) {
+  .battle { min-width: 0; }
+  .boardFrame { --scene-bleed: 172px; inset-inline: 172px; }
+  .leftPanel, .rightPanel { width: 160px; }
+  .leftPanel { left: 8px; }
+  .rightPanel { right: 8px; }
+  .panelSection, .leftPanel .panelSection { padding: 11px 12px; }
+  .topbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.9fr); padding-inline: 10px; gap: 8px; }
+  .exitLong { display: none; }
+  .exitShort { display: inline; }
+  .headerRight, .battleTools { gap: 4px; }
+  .battleTools { padding-left: 5px; }
+  .handBar { grid-template-columns: 196px minmax(0, 1fr); gap: 8px; padding: 0 10px; }
+  .handContext { display: none; }
+  .handLedger .essencePill { padding: 8px 10px; gap: 4px 9px; }
+  .essenceSigil { width: 44px; height: 44px; }
+}

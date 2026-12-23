@@ -90,3 +90,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ring, .flame i, .streak { animation: none !important; }
 }
+
+/* ── Marcos de temporada: cuatro gemas en cruz sobre un aro del color de la estación ── */
+.framed[data-frame='temporada'] { --c1: color-mix(in srgb, var(--c2) 34%, #0a0f1a); }
+.framed[data-frame='temporada'] .ring { background: repeating-conic-gradient(from calc(var(--spin, 0deg) - 9deg), #fffdf4 0deg 5deg, var(--c2) 5deg 18deg, var(--c1) 18deg 27deg, var(--c2) 27deg 32deg, var(--c1) 32deg 76deg, var(--c2) 76deg 81deg, var(--c1) 81deg 90deg); box-shadow: 0 0 calc(var(--size) * 0.26) color-mix(in srgb, var(--c2) 70%, transparent); animation: frameSpin 24s linear infinite; }

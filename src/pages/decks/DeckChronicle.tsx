@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { CARD_BY_ID } from '../../game'
+import { CARD_BY_ID, COMMANDER_BY_ID } from '../../game'
+import { COMMANDER_VOICES, VOICE_STEPS } from '../../progress/commanderVoices'
+import { useProgress } from '../../progress/store'
 import { usePreferences } from '../../store/preferences'
 import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeByOpponent, summarizeRecords, useRecords } from '../../store/records'
 import { useCollection } from '../../store/collection'
@@ -84,10 +86,21 @@ const relativeDay = (timestamp: number): string => {
 function CommanderDiary({ commanderName }: { commanderName?: string }) {
   const records = useRecords((state) => state.records)
   const entries = useMemo(() => commanderName ? diaryEntries(records, commanderName) : [], [records, commanderName])
-  if (!commanderName || entries.length === 0) return <EmptyTab title="Diario" text="El diario se escribe solo: aparecerá cuando termines una partida con este comandante." />
+  const commander = Object.values(COMMANDER_BY_ID).find((entry) => entry.name === commanderName)
+  const wins = useProgress((state) => (commander ? state.commanderWins[commander.id] ?? 0 : 0))
+  const voices = commander && COMMANDER_VOICES[commander.id]
+  if (!commanderName) return <EmptyTab title="Diario" text="Elige un mazo para ver el diario de su comandante." />
   return (
     <section className={styles.history} data-testid="commander-diary">
       <header className={styles.historyHeader}><h3>Diario de {commanderName}</h3></header>
+      {voices && (
+        <ul className={styles.voices} aria-label={`Frases de ${commanderName}`}>
+          {VOICE_STEPS.map((step, index) => wins >= step.wins
+            ? <li key={step.moment} data-unlocked><q>{voices[index]}</q><small>La dirá {step.when}</small></li>
+            : <li key={step.moment}><span>Una frase por descubrir</span><small>{step.wins - wins === 1 ? 'Gana 1 partida más' : `Gana ${step.wins - wins} partidas más`} con {commanderName}</small></li>)}
+        </ul>
+      )}
+      {entries.length === 0 && <p className={styles.historyEmpty}>El diario se escribe solo: aparecerá cuando termines una partida con este comandante.</p>}
       <ol className={styles.diary}>
         {entries.map((entry) => (
           <li key={entry.id} data-won={entry.won || undefined}>

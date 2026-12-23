@@ -12,6 +12,7 @@ import { withBase } from '../../utils/assets'
 import { Link } from 'react-router-dom'
 import { FACTION_LABELS } from '../../utils/cardLabels'
 import { useCollection } from '../../store/collection'
+import { useProgress } from '../../progress/store'
 import { useProfile } from '../../components/useProfile'
 import { StreakEmblem } from '../../components/ProfileBadges'
 import styles from '../BattlePage.module.css'
@@ -115,6 +116,7 @@ const outcomeLine = (match: MatchState, won: boolean): string => {
 export function MatchResultDialog(props: MatchResultDialogProps) {
   const { streak } = useProfile()
   const rewards = useCollection((state) => state.recentRewards)
+  const progress = useProgress((state) => state.recent)
   const packTotal = rewards.reduce((sum, reward) => sum + reward.amount, 0)
   const rewardFaction = rewards[0]?.faction
   const won = props.match.winner === props.me
@@ -189,6 +191,11 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         {rewards.length > 1 && (
           <ul className={heroStyles.rewardList} aria-label="De dónde salen tus sobres">
             {rewards.map((reward, index) => <li key={index}><b>+{reward.amount}</b> {reward.reason}</li>)}
+          </ul>
+        )}
+        {progress.length > 0 && (
+          <ul className={heroStyles.progress} aria-label="Lo que has conseguido" data-testid="progreso-partida">
+            {progress.map((note, index) => <li key={index} data-kind={note.kind}><strong>{note.title}</strong><span>{note.detail}</span></li>)}
           </ul>
         )}
         {props.tally.played > 1 && (

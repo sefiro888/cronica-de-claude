@@ -131,22 +131,22 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 107. 🟢 Música adaptativa — ya existía: capa de tensión (`setBattleTension`) que crece con los turnos y la Vida del Nexo más tocado
 108. 🟡 Tema musical por facción — hecho con síntesis: cada facción tiene su modo, registro y timbre sobre el ambiente del escenario; falta música grabada (no hay CC0 adecuada)
 109. 🟢 Animación de victoria por facción — anillos con el color del ganador y su emblema flotando sobre el Nexo derribado unos 4 s
-110. 🔴 Mapa del mundo del Nexo
+110. 🟢 Mapa del mundo del Nexo — el Atlas, con caminos de luz y medallas (23 dic.)
 111. 🟢 Historia desbloqueable por carta — 91 historias (todas las míticas) en la Galería, se abren tras 3 partidas con la carta (`cardStories.ts`); el resto muestra tu registro
-112. 🔴 Dorsos de carta por temporada
-113. 🔴 Voz del narrador
+112. 🟢 Dorsos de carta por temporada — cuatro dorsos por estación (23 dic.)
+113. 🟢 Voz del narrador — en texto, con interruptor en Ajustes (23 dic.)
 
 ## Progresión
 114. 🟢 Rango por facción — hecho: de Recluta a Leyenda según victorias, visible en Jugar
-115. 🔴 Misiones diarias libres
+115. 🟢 Misiones diarias libres — tres al día, locales (23 dic.)
 116. 🟢 Diario del comandante — hecho: «Diario de …» en Mazos con sus últimas 8 partidas
 117. 🟢 Logros ocultos — hecho: 5 (Revancha, Noctámbulo, Reloj de arena, Remontada, Asedio paciente)
-118. 🔴 Taller de cartas
-119. 🔴 Mazos temáticos desbloqueables
-120. 🔴 Temporadas cosméticas
+118. 🟢 Taller de cartas — unido a la forja con Esquirlas (23 dic.)
+119. 🟢 Mazos temáticos desbloqueables — 28, uno por facción, al ser Campeón (23 dic.)
+120. 🟢 Temporadas cosméticas — por estación del año (23 dic.)
 121. 🟢 Estadísticas por carta — hecho: «Tus partidas» en el inspector de la Galería
 122. 🟢 Galería de jugadas memorables — hecho: panel en Mazos con tus 6 golpes más fuertes
-123. 🔴 Títulos con historia
+123. 🟢 Títulos con historia — en el perfil del Álbum (23 dic.)
 
 ## Modos de juego
 

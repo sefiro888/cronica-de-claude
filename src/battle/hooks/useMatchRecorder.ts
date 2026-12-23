@@ -7,12 +7,19 @@ import { useMatchStore } from '../../store/match'
 import { PACKS_PER_LOSS, PACKS_PER_WIN, useCollection } from '../../store/collection'
 import { evaluateDailyChallenge } from '../../store/dailyChallenge'
 import { useDecks } from '../../store/decks'
+import type { AiDifficulty } from '../../store/preferences'
+import type { FallenCount } from '../../progress/fallen'
+import { useProgress } from '../../progress/store'
 import { useRecords, type MatchRecord } from '../../store/records'
 
 interface RecordOutcome {
   readonly won: boolean
   readonly seconds: number
   readonly mode: 'ai' | 'pvp'
+  readonly scenario?: string
+  readonly difficulty?: AiDifficulty
+  /** Unidades perdidas por cada bando. */
+  readonly fallen?: FallenCount
   readonly bestPlay?: { readonly cardId?: string; readonly amount: number; readonly turn: number; readonly by: PlayerId }
 }
 
@@ -46,6 +53,11 @@ export const buildMatchRecord = (
     damageDealt: playerState.stats.damageDealt,
     seed: match.seed,
     mode: outcome.mode,
+    nexusLeft: Math.max(0, playerState.nexusHealth),
+    cardsPlayed: playerState.stats.cardsPlayed,
+    ...(outcome.scenario ? { scenario: outcome.scenario } : {}),
+    ...(outcome.difficulty ? { difficulty: outcome.difficulty } : {}),
+    ...(outcome.fallen ? { losses: outcome.fallen[me], kills: outcome.fallen[rival] } : {}),
     ...(outcome.bestPlay && outcome.bestPlay.by === me
       ? { highlight: { cardId: outcome.bestPlay.cardId, amount: outcome.bestPlay.amount, turn: outcome.bestPlay.turn } }
       : {}),
@@ -59,6 +71,9 @@ export interface MatchRecorderOptions {
   fallbackDeckId: string
   /** True en partidas PvP: cambia el modo del registro y desactiva los logros. */
   isPvp: boolean
+  scenario?: string
+  /** Dificultad con la que juega la IA en esta partida. */
+  difficulty?: AiDifficulty
   /** El rival cerró la pestaña sin abandonar: cuenta como victoria propia. */
   peerLeft: boolean
   /** Hay animaciones pendientes: se espera a que acaben antes de anotar nada. */
@@ -80,7 +95,7 @@ export interface MatchRecorder {
  * aparte: los logros y el coach de campaña siguen pensados solo para la IA.
  */
 export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder => {
-  const { me, rival, fallbackDeckId, isPvp, peerLeft, queueBusy } = options
+  const { me, rival, fallbackDeckId, isPvp, peerLeft, queueBusy, scenario, difficulty } = options
   const match = useMatchStore((state) => state.match)
   const elapsedSeconds = useMatchStore((state) => state.elapsedSeconds)
   const startedAtMs = useMatchStore((state) => state.startedAtMs)
@@ -93,7 +108,9 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
   // Los premios que se cuentan al final son solo los de esta partida.
   const inPlay = Boolean(match && !match.winner)
   useEffect(() => {
-    if (inPlay) useCollection.getState().clearRecentRewards()
+    if (!inPlay) return
+    useCollection.getState().clearRecentRewards()
+    useProgress.getState().clearRecent()
   }, [inPlay])
 
   // ── Historial: anota la partida una sola vez, al terminar de reproducirse ──
@@ -110,6 +127,9 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
         seconds: elapsedSeconds,
         mode: isPvp ? 'pvp' : 'ai',
         bestPlay: useMatchStore.getState().bestPlay,
+        fallen: useMatchStore.getState().fallen,
+        scenario,
+        ...(isPvp ? {} : { difficulty }),
       }),
     )
     const startedDeck = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[me].commanderId]?.faction)
@@ -124,6 +144,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     collection.grantFactionPack(faction, won ? PACKS_PER_WIN : PACKS_PER_LOSS, won ? 'Victoria' : 'Por luchar hasta el final')
     const daily = evaluateDailyChallenge(useRecords.getState().records)
     if (daily.done) collection.claimFactionPack(`reto:${daily.id}`, faction, 1, `Reto de hoy: ${daily.title}`)
+    useProgress.getState().settle()
     if (!isPvp) {
       // Diferido: evita anidar el setState dentro de un bloque condicional
       // del cuerpo síncrono del efecto (mismo patrón que otros canales
@@ -134,7 +155,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
         setAchievements(unlockedNow)
       }, 0)
     }
-  }, [match, queueBusy, elapsedSeconds, fallbackDeckId, isPvp, me, rival])
+  }, [match, queueBusy, elapsedSeconds, fallbackDeckId, isPvp, me, rival, scenario, difficulty])
 
   // Si el rival se desconecta a mitad de partida (cierra la pestaña sin
   // pulsar «Abandonar»), el motor nunca llega a poner un ganador: sin este

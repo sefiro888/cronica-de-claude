@@ -3,6 +3,9 @@ import { CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '
 import { FactionSigil } from '../../components/FactionSigil'
 import { SCENARIO_ENVIRONMENTS, type SceneId } from '../../battle/scenarioEnvironments'
 import { withBase } from '../../utils/assets'
+import { activeBack } from '../../progress/cardBacks'
+import { useProgress } from '../../progress/store'
+import { useCollection } from '../../store/collection'
 import styles from './BattleDeckDock.module.css'
 
 interface BattleDeckDockProps {
@@ -18,6 +21,9 @@ export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }
   const stackRef = useRef<HTMLDivElement>(null)
   const [flight, setFlight] = useState<{ eventId: string; x: number; y: number }>()
   const sourceArt = useMemo(() => Object.values(CARD_BY_ID).find((card) => card.faction === faction && card.type === 'mana')?.art.webp, [faction])
+  const backId = useProgress((state) => state.backId)
+  const claimed = useCollection((state) => state.claimed)
+  const back = activeBack(backId, claimed)
   const environment = SCENARIO_ENVIRONMENTS[scenario]
   const eventId = draw?.eventId
   const targetId = draw?.targetId
@@ -39,8 +45,10 @@ export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }
     <div ref={stackRef} className={styles.stack} data-empty={count === 0 || undefined} aria-hidden="true">
       <span className={styles.layer} /><span className={styles.layer} /><span className={styles.layer} />
       <span className={styles.back}>
-        {sourceArt && <img className={styles.backArt} src={withBase(sourceArt)} alt="" />}
-        <span className={styles.ornament}><FactionSigil faction={faction} decorative size="medium" /></span>
+        {back ? <img className={styles.chosenBack} src={withBase(back.image)} alt="" /> : <>
+          {sourceArt && <img className={styles.backArt} src={withBase(sourceArt)} alt="" />}
+          <span className={styles.ornament}><FactionSigil faction={faction} decorative size="medium" /></span>
+        </>}
       </span>
     </div>
     <span className={styles.readout}><strong>{count}</strong><small>Mazo</small></span>
@@ -49,8 +57,10 @@ export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }
         '--flight-x': `${flight?.eventId === draw.eventId ? flight.x : 190}px`,
         '--flight-y': `${flight?.eventId === draw.eventId ? flight.y : 112}px` } as CSSProperties} aria-hidden="true">
       <span className={styles.flightBack}>
-        {sourceArt && <img className={styles.backArt} src={withBase(sourceArt)} alt="" />}
-        <span className={styles.flightSigil}><FactionSigil faction={faction} decorative size="medium" /></span>
+        {back ? <img className={styles.chosenBack} src={withBase(back.image)} alt="" /> : <>
+          {sourceArt && <img className={styles.backArt} src={withBase(sourceArt)} alt="" />}
+          <span className={styles.flightSigil}><FactionSigil faction={faction} decorative size="medium" /></span>
+        </>}
       </span>
       <span className={styles.flightFront}><img src={withBase(draw.card.art.webp)} alt="" /><i>{draw.card.name}</i></span>
     </span>}

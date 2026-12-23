@@ -17,7 +17,8 @@ import { FACTION_LESSONS, LESSONS } from '../game/tutorialLessons'
 import { adaptiveDifficulty } from '../store/adaptiveDifficulty'
 import { DIFFICULTY_OPTIONS, MIRROR_RIVAL, usePreferences, type RivalPersonality, type ScenarioId } from '../store/preferences'
 import { useRecords } from '../store/records'
-import { factionRank, factionRankLine } from '../store/factionRank'
+import { useProgress } from '../progress/store'
+import { factionRankLine, rankFromWins } from '../store/factionRank'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { withBase } from '../utils/assets'
 import stage from './play/DuelStage.module.css'
@@ -36,11 +37,12 @@ export function PlayPage() {
   const records = useRecords((state) => state.records)
   const daily = useMemo(() => evaluateDailyChallenge(records), [records])
   const deck = useMemo(() => STARTER_DECKS.find((candidate) => candidate.id === preferences.selectedDeckId) ?? STARTER_DECKS[0]!, [preferences.selectedDeckId])
+  const wins = useProgress((state) => state.factionWins[deck.faction] ?? 0)
   // Mejora 114: rango con la facción elegida, según tus victorias contra la IA.
   const rankLine = useMemo(() => factionRankLine(
     FACTION_BY_ID[deck.faction].name,
-    factionRank(records, new Set(STARTER_DECKS.filter((candidate) => candidate.faction === deck.faction).map((candidate) => candidate.id))),
-  ), [records, deck])
+    rankFromWins(wins),
+  ), [wins, deck])
   const commander = commanderForDeck(deck, preferences.commanderByDeck[deck.id])
   const leaders = COMMANDERS.filter((option) => option.faction === deck.faction)
   const mirror = preferences.opponentDeckId === MIRROR_RIVAL

@@ -1,0 +1,9 @@
+.narrator { position: absolute; z-index: 44; top: 13%; left: 50%; display: grid; justify-items: center; gap: 6px; width: min(620px, 74%); margin: 0; padding: 18px 60px 22px; translate: -50% 0; text-align: center; pointer-events: none; background: radial-gradient(closest-side, #05080ff0, #05080fb8 55%, transparent); animation: narratorLife 5600ms cubic-bezier(.2, .7, .3, 1) both; }
+.narrator small { color: #e8d3a2; font: 700 14px var(--epic); }
+.narrator span { color: #fff8ea; font: italic 400 clamp(17px, 1.55vw, 23px)/1.42 Georgia, serif; text-shadow: 0 2px 10px #000, 0 0 2px #000; text-wrap: balance; }
+@keyframes narratorLife {
+  0% { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+  12%, 84% { opacity: 1; filter: none; transform: none; }
+  100% { opacity: 0; filter: blur(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .narrator { animation: none; } }

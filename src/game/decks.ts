@@ -55,7 +55,7 @@ export const COMMANDERS = [
     faction: 'nature',
     nexusHealth: 35,
     rules: 'Siempre que una unidad aliada entra en juego, gana +1 Vida.',
-    flavor: 'El bosque antigua que recuerda tiempos antes de las montañas.',
+    flavor: 'El bosque antiguo recuerda los tiempos anteriores a las montañas.',
     art: {
       webp: '/assets/cards/art/verdania-guardiana-raices.webp',
       fallback: '/assets/cards/art/verdania-guardiana-raices.svg',
@@ -95,7 +95,7 @@ export const COMMANDERS = [
   CommanderDefinitionSchema.parse({
     id: 'malachar-reidor-sombra',
     name: 'Malachar',
-    title: 'Reidores de la Sombra',
+    title: 'Reidor de la Sombra',
     faction: 'shadow',
     nexusHealth: 35,
     rules: 'Tus unidades drenan 1 Vida adicional cuando atacan.',
@@ -767,7 +767,7 @@ const orderDeck = DeckDefinitionSchema.parse({
 
 const shadowDeck = DeckDefinitionSchema.parse({
   id: 'reidores-sombra',
-  name: 'Reidores de la Sombra',
+  name: 'Reidor de la Sombra',
   faction: 'shadow',
   commanderId: 'malachar-reidor-sombra',
   cards: [

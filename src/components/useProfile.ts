@@ -29,8 +29,8 @@ export const useProfile = (): {
     const deck = STARTER_DECKS.find((candidate) => candidate.id === deckId)
     return {
       commander: deck ? commanderForDeck(deck, commanderByDeck[deck.id]) : undefined,
-      title: activeTitle(titleId, achievements, completed),
-      frame: activeFrame(frameId, achievements, completed),
+      title: activeTitle(titleId, achievements, completed, claimed),
+      frame: activeFrame(frameId, achievements, completed, claimed),
       streak: Math.max(0, currentStreak(records)),
       achievements,
       completed,

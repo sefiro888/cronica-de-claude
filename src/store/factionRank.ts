@@ -20,8 +20,11 @@ export interface FactionRank {
   readonly next?: { readonly name: string; readonly missing: number }
 }
 
-export const factionRank = (records: readonly MatchRecord[], deckIds: ReadonlySet<string>): FactionRank => {
-  const wins = records.filter((record) => record.won && record.mode !== 'pvp' && deckIds.has(record.deckId)).length
+export const factionRank = (records: readonly MatchRecord[], deckIds: ReadonlySet<string>): FactionRank =>
+  rankFromWins(records.filter((record) => record.won && record.mode !== 'pvp' && deckIds.has(record.deckId)).length)
+
+/** A partir de las victorias de siempre: el historial solo guarda cincuenta partidas y el rango no debe bajar. */
+export const rankFromWins = (wins: number): FactionRank => {
   const index = FACTION_RANKS.reduce((best, rank, i) => (wins >= rank.wins ? i : best), 0)
   const upcoming = FACTION_RANKS[index + 1]
   return {
