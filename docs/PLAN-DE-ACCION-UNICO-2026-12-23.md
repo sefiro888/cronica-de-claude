@@ -307,10 +307,11 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 6 · Facciones y cartas
 
-- ⬜ 6.1 (46) Mazos híbridos de dos facciones, en el editor de la fase 1.
+- 🟢 6.1 (46) Mazos híbridos: un pueblo aliado, hasta 12 cartas de acción y 10
+  fuentes suyas. Manda la facción del comandante.
 - 🟢 6.2 (47) Mejoras del comandante a elegir durante la partida.
-- ⬜ 6.3 (49) Una carta legendaria por facción, elegida entre las que ya
-  existen: una mítica destacada, sin inventar cartas nuevas.
+- 🟢 6.3 (49) Una Leyenda por facción, elegida entre las míticas que ya
+  existían (`src/game/legends.ts`), con su sala en el Álbum. Es solo un honor.
 - 🟢 6.4 (51) Ventaja leve en el escenario propio. **Opcional**, como las
   reglas de la fase 5.
 - ⬜ 6.5 (53) Comandante alternativo para las 26 facciones, solo con arte que
@@ -432,8 +433,8 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 12 · Final
 
-- ⬜ 12.1 (150) Instalador de escritorio. Steam no: necesita la cuenta del
-  propietario, así que se deja preparado y anotado.
+- ⛔ 12.1 (150) Instalador de escritorio: **aparcado por el propietario** hasta
+  que el juego esté definitivo (23 dic.). No proponerlo antes.
 - ⬜ 12.2 (F100) Traducción al inglés **como opción**. El español sigue siendo
   el idioma principal y el de todo el trabajo.
 

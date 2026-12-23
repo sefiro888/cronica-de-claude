@@ -62,3 +62,34 @@ test('en Multijugador se elige comandante y el botón Unirse cabe en móvil', as
   const caja = (await boton.boundingBox())!
   expect(caja.x + caja.width).toBeLessThanOrEqual(375)
 })
+
+test('un mazo híbrido se arma con un pueblo aliado y se juega con sus cartas', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.goto('/decks')
+  const editor = page.locator('#editor-mazo')
+  await editor.getByLabel('Pueblo aliado').selectOption({ label: 'Marea' })
+  await expect(editor.getByRole('heading', { name: /Cartas de Marea/ })).toBeVisible()
+  // Se hace sitio: dos fuentes y dos cartas de acción propias salen, y entran las del aliado.
+  const counters = editor.locator('article')
+  await counters.nth(0).getByRole('button', { name: /^Quitar/ }).click({ clickCount: 2 })
+  const own = counters.filter({ hasText: 'Unidad' })
+  await own.nth(0).getByRole('button', { name: /^Quitar/ }).click()
+  await own.nth(1).getByRole('button', { name: /^Quitar/ }).click()
+  const add = editor.getByRole('button', { name: /^Añadir .* al mazo$/ })
+  await add.first().click()
+  await expect(editor.getByText('1 de 10')).toBeVisible()
+  await editor.getByRole('button', { name: 'Unidades' }).click()
+  await add.first().click()
+  await add.first().click()
+  await expect(editor.getByText('2 de 12')).toBeVisible()
+  await editor.getByRole('button', { name: 'Todas' }).first().click()
+  await editor.locator('article[data-ally]').filter({ hasText: 'Fuente' }).first().getByRole('button', { name: /^Añadir/ }).click()
+  await expect(editor.getByText('Mazo válido para jugar')).toBeVisible()
+  await editor.getByRole('button', { name: 'Probar este mazo' }).click()
+  await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 40_000 })
+  const allies = await page.evaluate(() => {
+    const { state } = JSON.parse(localStorage.getItem('cronicas-nexo-match') ?? '{"state":{}}') as { state: { match?: { players: { player: { deck: { cardId: string }[]; hand: { cardId: string }[] } } } } }
+    return state.match ? [...state.match.players.player.deck, ...state.match.players.player.hand].length : 0
+  })
+  expect(allies).toBeGreaterThan(40)
+})

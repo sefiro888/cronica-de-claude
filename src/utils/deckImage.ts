@@ -1,4 +1,4 @@
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type DeckDefinition } from '../game'
+import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, allyFactionOf, type DeckDefinition } from '../game'
 import { FACTION_LABELS, totalCost } from './cardLabels'
 import { withBase } from './assets'
 import { essenceArt } from './essences'
@@ -62,7 +62,8 @@ export const deckImage = async (deck: DeckDefinition, listName: string): Promise
   ctx.fillText(listName, 190, 104, 620)
   ctx.fillStyle = '#d9cba9'
   ctx.font = font(24)
-  ctx.fillText(`${FACTION_LABELS[deck.faction]} · ${commander?.name ?? ''}`, 192, 146, 620)
+  const ally = allyFactionOf(deck)
+  ctx.fillText(`${FACTION_LABELS[deck.faction]}${ally ? ` con ${FACTION_LABELS[ally]}` : ''} · ${commander?.name ?? ''}`, 192, 146, 620)
 
   entries.forEach(({ card, count, cost }, index) => {
     const x = index < rows ? 36 : WIDTH / 2 + 12

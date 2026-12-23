@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, STARTER_DECKS, cardsForFaction, type CardDefinition, type DeckDefinition, type DeckEntry } from '../../game'
+import { ALLY_ACTION_LIMIT, ALLY_MANA_LIMIT, CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, allyFactionOf, cardsForFaction, type CardDefinition, type DeckDefinition, type DeckEntry, type FactionId } from '../../game'
 import { CardInspector } from '../../components'
 import { cardWalk } from '../../components/inspector/cardWalk'
 import { CardComparison } from '../../components/CardComparison'
@@ -61,6 +61,9 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
   const [inspected, setInspected] = useState<string>()
   const [forging, setForging] = useState<CardDefinition>()
   const [comparing, setComparing] = useState<readonly string[]>()
+  // El aliado se deduce de las cartas; esto solo recuerda el elegido mientras aún no hay ninguna suya dentro.
+  const [chosenAlly, setChosenAlly] = useState<FactionId>()
+  const [browsing, setBrowsing] = useState<'own' | 'ally'>('own')
 
   const owned = useCollection((state) => state.owned)
   const shards = useCollection((state) => state.shards)
@@ -77,7 +80,15 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
   const validation = useMemo(() => validatePlayerDeck(draft, owned), [draft, owned])
   const changes = useMemo(() => describeDeckChange(savedCards, entries), [savedCards, entries])
   const listName = list?.name ?? selected.name
-  const discovery = factionDiscoveryProgress(selected.faction, owned)
+  const ally = allyFactionOf(draft) ?? chosenAlly
+  const allyCount = (mana: boolean) => entries.reduce((sum, entry) => {
+    const card = CARD_BY_ID[entry.cardId]
+    return card && card.faction === ally && (card.type === 'mana') === mana ? sum + entry.count : sum
+  }, 0)
+  const allyAction = allyCount(false)
+  const allyMana = allyCount(true)
+  const shelf: FactionId = ally && browsing === 'ally' ? ally : selected.faction
+  const discovery = factionDiscoveryProgress(shelf, owned)
 
   // Cartas de acción (no fuentes) por coste total, de 0 a 6+.
   const curve = useMemo(() => {
@@ -101,7 +112,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
 
   // Lo que aún no está en el mazo. Las bloqueadas van detrás y no se buscan por texto: serían un spoiler.
   const inDeck = new Set(entries.map((entry) => entry.cardId))
-  const catalogue = cardsForFaction(selected.faction)
+  const catalogue = cardsForFaction(shelf)
     .filter((card) => !inDeck.has(card.id) && matchesType(card, typeFilter))
     .map((card) => ({ card, known: isCardDiscovered(card.id, owned) }))
     .filter(({ card, known }) =>
@@ -121,6 +132,16 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
     if (current === 0) edit([...entries, { cardId: card.id, count }])
     // Al bajar a 0 la carta sale del mazo y vuelve al catálogo.
     else edit(entries.map((entry) => (entry.cardId === card.id ? { ...entry, count } : entry)).filter((entry) => entry.count > 0))
+  }
+  /** Cambiar de aliado devuelve al catálogo las cartas del anterior: un mazo lleva uno solo. */
+  const chooseAlly = (next: FactionId | undefined) => {
+    const kept = entries.filter((entry) => CARD_BY_ID[entry.cardId]?.faction === selected.faction)
+    const removed = entries.reduce((sum, entry) => sum + entry.count, 0) - kept.reduce((sum, entry) => sum + entry.count, 0)
+    if (removed > 0) edit(kept)
+    setChosenAlly(next)
+    setBrowsing(next ? 'ally' : 'own')
+    setPanel(next ? 'catalog' : 'deck')
+    setNotice(removed > 0 ? `${removed === 1 ? 'Ha salido 1 carta' : `Han salido ${removed} cartas`} del aliado anterior.` : undefined)
   }
   /** Pulsar una carta la abre; con el comparador encendido, la pone cara a cara. */
   const pick = (cardId: string) => {
@@ -173,6 +194,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
         <div className={styles.banner}>
           {commander && <img src={withBase(commander.art.webp)} alt="" />}
           <div className={styles.seal}><FactionSigil faction={selected.faction} size="large" decorative /></div>
+          {ally && <div className={styles.allySeal} style={{ '--ally': FACTION_BY_ID[ally].accentColor } as CSSProperties}><FactionSigil faction={ally} size="small" decorative /></div>}
         </div>
         <div className={styles.titleRow}>
           <h2>{selected.name}</h2>
@@ -193,6 +215,26 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
               Nombre
               <input value={list.name} maxLength={32} onChange={(event) => renameList(list.id, event.target.value)} />
             </label>
+          )}
+        </div>
+
+        <div className={styles.ally} data-active={ally ? true : undefined} style={{ '--ally': ally ? FACTION_BY_ID[ally].accentColor : undefined } as CSSProperties}>
+          <label>
+            Pueblo aliado
+            <select value={ally ?? ''} onChange={(event) => chooseAlly((event.target.value || undefined) as FactionId | undefined)}>
+              <option value="">Sin aliado</option>
+              {PLAYABLE_FACTIONS.filter((faction) => faction.id !== selected.faction).map((faction) => <option key={faction.id} value={faction.id}>{FACTION_LABELS[faction.id]}</option>)}
+            </select>
+          </label>
+          {ally && (
+            <>
+              <dl>
+                <div data-over={allyAction > ALLY_ACTION_LIMIT || undefined}><dt>Cartas suyas</dt><dd>{allyAction} de {ALLY_ACTION_LIMIT}</dd></div>
+                <div data-over={allyMana > ALLY_MANA_LIMIT || undefined}><dt>Fuentes suyas</dt><dd>{allyMana} de {ALLY_MANA_LIMIT}</dd></div>
+              </dl>
+              {/* Es un consejo, no una regla: con pocas fuentes del aliado sus cartas se quedan en la mano. */}
+              {allyAction > 0 && allyMana * 2 < allyAction && <p>Sus cartas piden Esencia de {FACTION_LABELS[ally]}: lleva al menos {Math.min(ALLY_MANA_LIMIT, Math.ceil(allyAction / 2))} fuentes suyas para poder jugarlas.</p>}
+            </>
           )}
         </div>
 
@@ -283,7 +325,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
           <div className={styles.deckColumn}>
             <h3>Tu mazo <span>{validation.totalCards} de 50</span></h3>
             {deckRows.map(({ card, count }) => (
-              <article className={styles.entry} key={card.id} data-picked={comparing?.includes(card.id) || undefined}>
+              <article className={styles.entry} key={card.id} data-picked={comparing?.includes(card.id) || undefined} style={card.faction === selected.faction ? undefined : { '--accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties} data-ally={card.faction === selected.faction ? undefined : true}>
                 <button type="button" className={styles.entryInfo} onClick={() => pick(card.id)} aria-label={`Ver la ficha de ${card.name}`}>
                   <span className={styles.costGem}>{card.type === 'mana' ? '◆' : costOf(card)}</span>
                   <img src={withBase(card.art.webp)} alt="" loading="lazy" decoding="async" />
@@ -299,7 +341,16 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
             {deckRows.length === 0 && <p className={styles.none}>Ninguna carta de tu mazo coincide con el filtro.</p>}
           </div>
           <div className={styles.catalogColumn}>
-            <h3>Cartas de {FACTION_LABELS[selected.faction]} <span>{discovery.have} de {discovery.total} descubiertas</span></h3>
+            <h3>Cartas de {FACTION_LABELS[shelf]} <span>{discovery.have} de {discovery.total} descubiertas</span></h3>
+            {ally && (
+              <div className={styles.shelves} role="group" aria-label="De qué pueblo añadir cartas">
+                {([['own', selected.faction], ['ally', ally]] as const).map(([id, faction]) => (
+                  <button key={id} type="button" aria-pressed={browsing === id} style={{ '--ally': FACTION_BY_ID[faction].accentColor } as CSSProperties} onClick={() => setBrowsing(id)}>
+                    <FactionSigil faction={faction} size="small" decorative />{FACTION_LABELS[faction]}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className={styles.pills} role="group" aria-label="Filtrar catálogo">
               {CATALOG_FILTERS.map((filter) => <button key={filter.id} type="button" aria-pressed={catalogFilter === filter.id} onClick={() => setCatalogFilter(filter.id)}>{filter.label}</button>)}
             </div>

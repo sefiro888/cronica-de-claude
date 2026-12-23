@@ -3,7 +3,7 @@ import { cardStoryState } from '../game/cardStories'
 import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, GlossaryPanel } from '../components'
 import { cardStatLine, useCardStats } from '../store/cardStats'
-import { CARDS, CARD_TYPES, FACTION_BY_ID, FACTION_IDS, RARITIES, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
+import { CARDS, CARD_TYPES, FACTION_BY_ID, FACTION_IDS, RARITIES, legendEpithet, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
 import { RarityGem } from '../components/RarityGem'
 import { cardWalk } from '../components/inspector/cardWalk'
 import { CardComparison } from '../components/CardComparison'
@@ -46,7 +46,7 @@ export function GalleryPage() {
   const [query, setQuery] = useState('')
   const [faction, setFaction] = useState<FilterValue<FactionId>>('all')
   const [type, setType] = useState<FilterValue<CardType>>('all')
-  const [rarity, setRarity] = useState<FilterValue<Rarity>>('all')
+  const [rarity, setRarity] = useState<FilterValue<Rarity> | 'legend'>('all')
   const [cost, setCost] = useState('all')
   const [keyword, setKeyword] = useState('all')
   const [sort, setSort] = useState<SortId>('collection')
@@ -92,7 +92,7 @@ export function GalleryPage() {
     return CARDS.filter((card) => {
       if (faction !== 'all' && card.faction !== faction) return false
       if (type !== 'all' && card.type !== type) return false
-      if (rarity !== 'all' && card.rarity !== rarity) return false
+      if (rarity === 'legend' ? !legendEpithet(card) : rarity !== 'all' && card.rarity !== rarity) return false
       const value = totalCost(card.cost.generic, card.cost.colored)
       if (cost === '0-2' && value > 2) return false
       if (cost === '3-4' && (value < 3 || value > 4)) return false
@@ -177,7 +177,7 @@ export function GalleryPage() {
       <div className={styles.filters}>
         <input className={styles.search} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por nombre, regla o historia…" aria-label="Buscar cartas" />
         <select className={styles.select} value={type} onChange={(event) => setType(event.target.value as FilterValue<CardType>)} aria-label="Filtrar por tipo"><option value="all">Todos los tipos</option>{CARD_TYPES.map((value) => <option key={value} value={value}>{TYPE_LABELS[value]}</option>)}</select>
-        <select className={styles.select} value={rarity} onChange={(event) => setRarity(event.target.value as FilterValue<Rarity>)} aria-label="Filtrar por rareza"><option value="all">Toda rareza</option>{RARITIES.map((value) => <option key={value} value={value}>{RARITY_LABELS[value]}</option>)}</select>
+        <select className={styles.select} value={rarity} onChange={(event) => setRarity(event.target.value as typeof rarity)} aria-label="Filtrar por rareza"><option value="all">Toda rareza</option>{RARITIES.map((value) => <option key={value} value={value}>{RARITY_LABELS[value]}</option>)}<option value="legend">Leyendas de cada pueblo</option></select>
         <select className={styles.select} value={cost} onChange={(event) => setCost(event.target.value)} aria-label="Filtrar por coste"><option value="all">Cualquier coste</option><option value="0-2">Coste 0–2</option><option value="3-4">Coste 3–4</option><option value="5+">Coste 5+</option></select>
         <select className={styles.select} value={keyword} onChange={(event) => setKeyword(event.target.value)} aria-label="Filtrar por palabra clave"><option value="all">Toda palabra clave</option>{keywords.map((value) => <option key={value} value={value}>{KEYWORD_LABELS[value]}</option>)}</select>
         <select className={styles.select} value={sort} onChange={(event) => setSort(event.target.value as SortId)} aria-label="Ordenar las cartas">{SORTS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>

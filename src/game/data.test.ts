@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CARDS, CARD_BY_ID, MANDATORY_CARD_IDS, cardsForFaction } from './cards';
 import { COMMANDERS, STARTER_DECKS, expandDeck } from './decks';
-import { validateDeck } from './deck-validation';
+import { allyFactionOf, validateDeck } from './deck-validation';
+import { createMatch } from './engine';
 import { FACTIONS, PLAYABLE_FACTIONS } from './factions';
 import { CardDefinitionSchema, CommanderDefinitionSchema, DeckDefinitionSchema } from './schemas';
 import type { DeckDefinition } from './types';
@@ -169,6 +170,7 @@ describe('mazos iniciales', () => {
         { cardId: 'sabueso-brasa', count: 6 },
         { cardId: 'dragon-caldera', count: 2 },
         { cardId: 'centinela-cristal', count: 1 },
+        { cardId: 'fuente-orden', count: 1 },
         { cardId: 'no-existe', count: 1 },
       ],
     };
@@ -179,5 +181,31 @@ describe('mazos iniciales', () => {
       'wrong-faction', 'unknown-card', 'wrong-commander-faction',
     ]));
     expect(result.issues.every((issue) => issue.message.length > 5)).toBe(true);
+  });
+
+  it('un mazo híbrido admite un solo pueblo aliado, con tope de cartas y de fuentes', () => {
+    const base = STARTER_DECKS.find((deck) => deck.faction === 'fury')!;
+    const allies = STARTER_DECKS.find((deck) => deck.faction === 'marea')!.cards;
+    const action = allies.filter((entry) => CARD_BY_ID[entry.cardId]!.type !== 'mana' && !CARD_BY_ID[entry.cardId]!.unique).map((entry) => entry.cardId);
+    const source = allies.find((entry) => CARD_BY_ID[entry.cardId]!.type === 'mana')!.cardId;
+    /** Cambia `count` cartas de acción y `mana` fuentes del mazo inicial por las del aliado. */
+    const hybrid = (count: number, mana: number): DeckDefinition => {
+      let dropAction = count;
+      let dropMana = mana;
+      const cards = base.cards.flatMap((entry) => {
+        const isMana = CARD_BY_ID[entry.cardId]!.type === 'mana';
+        const taken = Math.min(entry.count, isMana ? dropMana : dropAction);
+        if (isMana) dropMana -= taken; else dropAction -= taken;
+        return entry.count > taken ? [{ ...entry, count: entry.count - taken }] : [];
+      });
+      return { ...base, cards: [...cards, ...(mana ? [{ cardId: source, count: mana }] : []), ...action.slice(0, count).map((cardId) => ({ cardId, count: 1 }))] };
+    };
+    expect(allyFactionOf(base)).toBeUndefined();
+    expect(allyFactionOf(hybrid(12, 10))).toBe('marea');
+    expect(validateDeck(hybrid(12, 10)).issues).toEqual([]);
+    expect(validateDeck(hybrid(13, 10)).issues.map((issue) => issue.code)).toEqual(['too-many-allies']);
+    expect(validateDeck(hybrid(12, 11)).issues.map((issue) => issue.code)).toEqual(['too-many-allies']);
+    const match = createMatch(hybrid(12, 10), base, 7);
+    expect([...match.players.player.deck, ...match.players.player.hand]).toHaveLength(50);
   });
 });

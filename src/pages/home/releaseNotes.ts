@@ -24,6 +24,8 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Dos facciones nuevas: Campeones del Alba y Proscritos del Grillete, con mazo, comandante, escenario y marco propios.',
       'Más de quinientas cartas por descubrir en sobres de facción: 2 sobres al ganar y 1 al perder.',
       'Las cartas repetidas dan Esquirlas, y con ellas forjas la carta que quieras.',
+      'Mazos híbridos: suma a tu pueblo un aliado, con hasta doce cartas y diez fuentes suyas.',
+      'La Sala de las Leyendas, en el Álbum: la carta más grande de cada pueblo, con su sobrenombre.',
       'Editor de mazos: crea, duplica, prueba y exporta tus propios mazos con las cartas descubiertas.',
       'Álbum por estanterías, con siluetas para lo que falta y un título y un marco al completar cada facción.',
       'La IA difícil y Maestro planea turnos enteros, protege lo valioso y aprende de cómo juegas. Se puede apagar y borrar en Ajustes.',

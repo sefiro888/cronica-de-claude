@@ -1,0 +1,51 @@
+.hall { position: relative; margin: 0 0 30px; padding: 26px 0 8px; }
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 22px; margin-bottom: 18px; }
+.header > div:first-child { flex: 1 1 340px; }
+.header h2 { margin: 0; color: #fff0cc; font: 700 clamp(26px, 3vw, 36px)/1.1 var(--display); text-shadow: 0 2px 14px #000; }
+.header p { margin: 6px 0 0; color: #cfc4a8; text-wrap: pretty; }
+.header .tally { margin: 0; color: #d9cba6; font: 600 15px var(--display); }
+.tally strong { color: #ffd98a; font-size: 26px; font-variant-numeric: tabular-nums; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 44px; height: 44px; border: 1px solid #e9c46a73; border-radius: 50%; background: #0b0e18d9; color: #ffe3a0; font: 700 26px/1 var(--display); cursor: pointer; transition: border-color .2s, transform .2s; }
+.arrows button:hover:not(:disabled) { border-color: #ffe3a0; transform: scale(1.06); }
+.arrows button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+.arrows button:disabled { opacity: .32; cursor: default; }
+
+/* El borde se desvanece solo por donde queda sala que recorrer. */
+.rail {
+  --from: 46px; --to: 46px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(196px, 21.5%, 244px); gap: 18px;
+  margin: 0; padding: 6px 4px 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding: 0 48px;
+  list-style: none; scrollbar-width: thin; scrollbar-color: #e9c46a66 transparent;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--from), #000 calc(100% - var(--to)), transparent);
+}
+.rail[data-start] { --from: 0px; }
+.rail[data-end] { --to: 0px; }
+.rail > li { scroll-snap-align: start; }
+
+.niche { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: #f6ead0; font: inherit; text-align: center; cursor: pointer; }
+/* Hornacina de arco apuntado: la piedra es el degradado exterior; la figura, el hueco. */
+.arch {
+  position: relative; display: block; aspect-ratio: 2 / 3; padding: 5px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 70%, #fff4d2), color-mix(in srgb, var(--accent) 30%, #14100a) 42%, #0a0a10 78%, color-mix(in srgb, var(--accent) 55%, #2a2014));
+  clip-path: polygon(0 100%, 0 26%, 3% 19.5%, 9% 13.5%, 18% 8.2%, 30% 4%, 41% 1.4%, 50% 0, 59% 1.4%, 70% 4%, 82% 8.2%, 91% 13.5%, 97% 19.5%, 100% 26%, 100% 100%);
+}
+.figure { display: block; width: 100%; height: 100%; object-fit: cover; clip-path: inherit; transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .4s; filter: grayscale(1) contrast(1.9) brightness(.5) blur(2px); }
+.niche[data-found] .figure { filter: none; }
+.light { position: absolute; inset: 5px; background: linear-gradient(180deg, transparent 48%, #05060c 96%), radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 62%); clip-path: inherit; }
+.niche[data-found] .light { background: linear-gradient(180deg, transparent 52%, #05060cf2 95%); }
+.niche:hover .figure { transform: scale(1.06); }
+.niche:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 4px; border-radius: 8px; }
+.niche::before { content: ''; position: absolute; inset: 12% -4% 24%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 60%, transparent), transparent); opacity: 0; transition: opacity .35s; }
+.niche[data-found]:hover::before, .niche:focus-visible::before { opacity: .8; }
+
+/* Dentro del arco: la esencia va sobre negro y necesita fondo opaco para fundirse. */
+.essence { position: absolute; left: 50%; bottom: 10px; width: 58px; height: 58px; object-fit: contain; translate: -50% 0; mix-blend-mode: screen; }
+.niche:not([data-found]) .essence { opacity: .5; }
+.plaque { position: relative; display: grid; align-content: start; gap: 2px; min-height: 92px; margin-top: 10px; padding: 0 4px; }
+.plaque small { color: color-mix(in srgb, var(--accent) 60%, #fff); font: 600 13px var(--display); }
+.plaque strong { font: 700 17px/1.18 var(--display); text-wrap: balance; }
+.plaque em { color: #c9bea2; font-size: 14px; line-height: 1.3; text-wrap: balance; }
+.niche:not([data-found]) .plaque strong { color: #b9af98; }
+
+@media (prefers-reduced-motion: reduce) { .figure, .arrows button, .niche::before { transition: none; } .niche:hover .figure { transform: none; } }

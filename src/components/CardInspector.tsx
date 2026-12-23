@@ -13,6 +13,7 @@ import { RarityGem, RARITY_LABELS } from './RarityGem';
 import { KEYWORD_LABELS, totalCost } from '../utils/cardLabels';
 import { withBase } from '../utils/assets';
 import { FACTION_BY_ID } from '../game/factions';
+import { legendEpithet } from '../game/legends';
 import { FullArtwork } from './FullArtwork';
 import type { CardStoryState } from '../game/cardStories';
 import { usePreferences } from '../store/preferences';
@@ -161,6 +162,7 @@ export function CardInspector({
 
   if (!visible || card === null) return null;
 
+  const epithet = legendEpithet(card);
   const typeLabel = card.subtype
     ? `${CARD_TYPE_LABELS[card.type]} — ${card.subtype}`
     : CARD_TYPE_LABELS[card.type];
@@ -262,6 +264,7 @@ export function CardInspector({
                     <span>{RARITY_LABELS[card.rarity]}</span>
                     {card.unique && <span className={styles.uniqueTag}>✦ Única</span>}
                   </p>
+                  {epithet && <p className={styles.legendTag}><strong>Leyenda de su pueblo</strong> {epithet}</p>}
                 </div>
               </header>
 

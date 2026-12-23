@@ -2,7 +2,35 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Ficha de carta rehecha, y el coste que se imprimía mal (23 de diciembre de 2026, Claude) — VIGENTE
+## EN CURSO: presentación en vídeo con los clips del propietario (23 de diciembre de 2026, Claude) — VIGENTE
+
+- La versión de «marionetas» (la que hay publicada) **fue rechazada**: «movimientos
+  extraños, nada reales». El propietario hizo **nueve vídeos con Gemini** y pidió que
+  salgan **todos**, con prioridad sobre lo demás, más las ilustraciones de cartas en
+  movimiento que le gustaron. Sin coste alguno: nada de servicios de pago.
+- Los originales están en `tools/local/gemini/` (ignorado por Git). Guion de 96 s en
+  `tools/intro/montaje.mjs` (`PLANOS`, `GOLPES`, `ROTULOS`, `NEGROS`), banda sonora en
+  `partitura.py` + `orquesta.py`, clips a 1080p/30 en `clips.py`, vídeo final con
+  `codifica.py`. Los planos 3D (sala, umbrales, losa, remolino, título) son `planos.py`.
+- **Falta**: acabar el rodaje 3D, montar, codificar y meterlo en el juego con nombre de
+  archivo nuevo (`OpeningCinematic.tsx`), borrar los dos MP4 viejos y publicar.
+- Para otro día, cuando el propietario tenga cupo: `6-barco.mp4` y `7-carga.mp4`
+  (imágenes y prompts guardados en la misma carpeta). Irían en lugar de la lámina del
+  corsario (28,8 s) y al empezar la batalla (72 s).
+
+## Mazos híbridos y la Leyenda de cada pueblo (23 de diciembre de 2026, Claude) — VIGENTE
+
+- **Híbridos (46)**: en el editor se elige un pueblo aliado. Límites en
+  `deck-validation.ts`: 12 cartas de acción y 10 fuentes suyas; la facción del mazo es
+  siempre la del comandante. El sello del mazo compartido enseña los dos emblemas.
+- **Leyendas (49)**: `src/game/legends.ts` señala una mítica existente por pueblo, con
+  su sobrenombre. Sala propia en el Álbum, filtro en la Galería y distintivo en la
+  ficha. No cambia reglas ni probabilidades.
+- El **instalador** (150) queda aparcado por decisión del propietario hasta que el
+  juego esté definitivo.
+- Pruebas: tipos, estilo y 1.900 unitarias en verde; e2e de mazos.
+
+## Ficha de carta rehecha, y el coste que se imprimía mal (23 de diciembre de 2026, Claude) — VIGENTE, PUBLICADO (`2e5f561`)
 
 - El propietario mandó tres capturas de la ficha ampliada: «mejorar muchísimo más,
   que sea más atractiva, fantasía». Además estaba rota: su ventana mide unos

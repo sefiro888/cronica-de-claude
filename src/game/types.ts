@@ -836,6 +836,7 @@ export interface DeckValidationIssue {
     | 'wrong-mana-count'
     | 'unknown-card'
     | 'wrong-faction'
+    | 'too-many-allies'
     | 'too-many-copies'
     | 'too-many-unique'
     | 'unknown-commander'

@@ -57,10 +57,10 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 43. 🟢 Revisar parecidos de arte (Hongos, Enanos, Corsarios, Minotauros) — 124 ilustraciones revisadas el 11 dic.: arquetipos genéricos, ningún personaje reconocible ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 44. 🟢 Revisar proporción de ilustración, símbolos y fuentes de todas las facciones — medidas las 814: 622 cuadradas y 179 verticales 2:3; las nuevas conviene pedirlas en 2:3 ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 45. 🟢 Lectura de poderes y contadores de ambos bandos donde falte — publicado: cada contador de facción se pulsa y explica qué es, qué hace ahora y qué falta; aviso grande al cruzar un umbral
-46. 🔴 Mazos híbridos de dos facciones
+46. 🟢 Mazos híbridos de dos facciones — editor de mazos: un pueblo aliado, máx. 12 cartas de acción y 10 fuentes
 47. 🟢 Mejoras de comandante a elegir durante la partida — hecho: regla opcional en Ajustes, apagada de serie
 48. 🟢 Nexo con silueta propia por facción — ya existía (`nexusForms.ts`, corona 3D y relieve del duelo); el 11 dic. se añade su nombre al pasar el ratón
-49. 🔴 Carta legendaria por facción
+49. 🟢 Carta legendaria por facción — una mítica destacada por pueblo, con sala propia en el Álbum; sin efecto en reglas
 50. 🟢 Frases de entrada y muerte de cartas clave — epitafio al morir y frases de comandante ya existían; añadido el grito de entrada por facción (raras y míticas, `entryCries.ts`)
 51. 🟢 Ventaja leve en el escenario propio — hecho: regla opcional en Ajustes, apagada de serie
 52. 🟢 Diálogos de rivalidad — 22 rivalidades originales (`rivalries.ts`); la crónica abre con el título y una frase de cada comandante
@@ -182,7 +182,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 147. 🟢 Telemetría local opcional — hecho: con «Mostrar rendimiento», resumen de FPS por batalla en Ajustes (descargable, solo en local)
 148. 🟢 Pruebas de propiedad del motor — agitador de acciones al azar (legales e ilegales) con comprobación tras cada acción, determinismo y las 26 facciones (`engine-properties.test.ts`)
 149. 🔴 Hoja de ruta pública
-150. 🔴 Instalador o Steam al terminar el juego
+150. ⛔ Instalador o Steam al terminar el juego — aparcado por el propietario hasta que el juego esté definitivo
 
 ## Ideas visuales y de tablero (V1–V100, aprobadas el 9 de diciembre)
 

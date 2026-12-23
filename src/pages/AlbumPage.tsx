@@ -12,6 +12,7 @@ import { FACTION_BY_ID, FACTION_IDS, RARITIES, STARTER_DECKS, type CardDefinitio
 import { COLLECTIBLE_CARDS, collectionProgress, factionDiscoveryProgress, isCardDiscovered, totalPacks, useCollection } from '../store/collection'
 import { useCardStats } from '../store/cardStats'
 import { usePreferences } from '../store/preferences'
+import { LegendHall } from './album/LegendHall'
 import styles from './AlbumPage.module.css'
 
 const CARDS_PER_PAGE = 48
@@ -137,6 +138,8 @@ export function AlbumPage() {
             })}
           </ul>
         </section>
+
+        <LegendHall owned={owned} onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
 
         <ProfileShowcase />
 
