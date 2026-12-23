@@ -8,7 +8,7 @@ import { withBase } from '../../utils/assets'
 import styles from './FreshHand.module.css'
 
 /**
- * Quien se queda sin cartas roba diez de golpe. Se anuncia junto a su lado de
+ * Quien se queda sin cartas que usar roba diez de golpe. Se anuncia junto a su lado de
  * la mesa con el abanico que se está repartiendo: cada carta que sale del mazo
  * se va de aquí, así que se ve de un vistazo cuántas quedan por llegar.
  */
@@ -38,7 +38,7 @@ export function FreshHand({ mine, total, left, faction, reducedMotion }: {
     </span>
     <span className={styles.copy}>
       <strong>Mano nueva</strong>
-      <small>{mine ? `Te has quedado sin cartas: robas ${total}` : `El rival se queda sin cartas y roba ${total}`}</small>
+      <small>{mine ? `Te has quedado sin cartas que usar: robas ${total}` : `El rival se queda sin cartas que usar y roba ${total}`}</small>
     </span>
   </div>
 }

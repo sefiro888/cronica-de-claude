@@ -166,9 +166,10 @@ describe('Mejora 41 · Enanos según su dosier', () => {
     const target = { kind: 'piece', pieceId: 'aliada' } as const;
     const lone = cast(table('enanos-juramento-del-portero', board), target);
     expect([find(lone, 'aliada').permanentAttackBonus, find(lone, 'aliada').permanentHealthBonus]).toEqual([1, 2]);
-    // Sin robo de la carta, la mano se vacía y entran las diez de la regla.
-    expect(lone.players.player.hand).toHaveLength(10);
-    expect(cast(table('enanos-juramento-del-portero', board, { gates: [gate('g', 3, 6)] }), target).players.player.hand).toHaveLength(1);
+    // Se cuentan los robos y no la mano: al vaciarse entran las diez de la regla.
+    const draws = (state: MatchState) => state.animations.filter((event) => event.effectId === 'draw-card').length;
+    expect(draws(lone)).toBe(0);
+    expect(draws(cast(table('enanos-juramento-del-portero', board, { gates: [gate('g', 3, 6)] }), target))).toBe(1);
   });
 
   it('La Puerta Resiste repara 3 a una estructura aliada y cura 3 al Nexo', () => {

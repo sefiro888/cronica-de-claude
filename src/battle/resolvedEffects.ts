@@ -107,7 +107,7 @@ const eventResult = (event: AnimationEvent): PlateResult | undefined => {
   }
 }
 
-const refillResult = (amount: number): PlateResult => ({ label: 'Mano nueva', keyword: 'robo', metric: `+${amount}`, text: `Sin cartas en la mano: roba ${amount}` })
+const refillResult = (amount: number): PlateResult => ({ label: 'Mano nueva', keyword: 'robo', metric: `+${amount}`, text: `Sin cartas que usar: roba ${amount}` })
 
 export const resolvedEffectsFor = (before: MatchState, after: MatchState, events: readonly AnimationEvent[]): readonly ResolvedEffect[] => {
   let caster: AnimationEvent | undefined

@@ -108,13 +108,25 @@ describe('invariantes del estado de partida', () => {
        * originales en vez de que el total no cambie — un total fijo daba falso
        * positivo con esa carta.
        */
-      const originales = new Set(todasLasCartas(state))
+      const contar = (de: MatchState) => {
+        const total = new Map<string, number>()
+        const players = Object.values(de.players)
+        const cartas = [
+          ...players.flatMap((player) => [...player.hand, ...player.deck, ...player.discard, ...player.resources]),
+          // Las hundidas de Kalevala esperan aparte hasta que vuelven a flote.
+          ...de.board, ...(de.sunkenUnits ?? []),
+        ]
+        for (const { cardId } of cartas) total.set(cardId, (total.get(cardId) ?? 0) + 1)
+        return total
+      }
+      // Se cuentan por carta y no por identificador: la que vuelve de la muerte estrena uno.
+      const originales = contar(state)
       for (let half = 0; half < MAX_HALF_TURNS && !state.winner; half += 1) {
         const before = state
         state = runAiTurn(state, state.activePlayer)
         checkInvariants(state, `semilla ${seed} · medio turno ${half}`)
-        const presentes = new Set(todasLasCartas(state))
-        const perdidas = [...originales].filter((id) => !presentes.has(id))
+        const presentes = contar(state)
+        const perdidas = [...originales].flatMap(([cardId, count]) => (presentes.get(cardId) ?? 0) < count ? [cardId] : [])
         expect(perdidas, `semilla ${seed} · medio turno ${half}: cartas desaparecidas de la partida`).toEqual([])
         if (state === before) break
       }

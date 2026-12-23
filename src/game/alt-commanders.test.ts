@@ -233,7 +233,8 @@ describe('Síalu, Lengua de Hielo (Arcano)', () => {
   const conPrision = (): MatchState => {
     let state = matchWith('secretos-arcano', 'sialu-lengua-de-hielo');
     state = withPlayer(state, 'player', {
-      hand: [handCard('prision-glacial', 'prision1'), handCard('prision-glacial', 'prision2')],
+      // Con otra carta en la mano no entra en juego la mano nueva.
+      hand: [handCard('prision-glacial', 'prision1'), handCard('prision-glacial', 'prision2'), handCard('sabueso-brasa', 'reserva')],
       resources: resources('arcane', 8),
     });
     return {

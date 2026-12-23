@@ -21,7 +21,7 @@ const TERMS = CARD_GLOSSARY.map((entry) => ({
   entry, pattern: new RegExp(`(?<!\\p{L})(${entry.terms.join('|')})(?!\\p{L})`, 'iu'),
 })).filter(({ entry }) => !['nexo', 'esencia', 'adyacencia', 'robar'].includes(entry.id))
 
-const SAMPLE_NEXUS = 20
+const SAMPLE_NEXUS = 14
 
 const cardOf = (state: MatchState, action: GameAction, me: PlayerId) => {
   if (action.type !== 'play-card' && action.type !== 'play-resource') return undefined
@@ -84,7 +84,7 @@ export function* sampleMatch(faction: FactionId, seed = SAMPLE_SEEDS[faction][0]
   const mine = STARTER_DECKS.find((deck) => deck.faction === faction)
   const theirs = STARTER_DECKS.find((deck) => deck.faction === rivalFaction)
   if (!mine || !theirs) return
-  // Nexos a 20 en vez de 35: la misma partida, pero que se ve entera en un par de minutos.
+  // Nexos a 14 en vez de 35: la misma partida, pero que se ve entera en un par de minutos.
   let state = createMatch(mine, theirs, seed, { playerNexusHealth: SAMPLE_NEXUS, aiNexusHealth: SAMPLE_NEXUS })
   const taught = new Set<string>()
   let skipped = new Set<string>()

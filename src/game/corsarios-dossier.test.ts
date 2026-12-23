@@ -50,6 +50,9 @@ const deployCell = (state: MatchState, nextTo?: Position): Position => {
 const cast = (state: MatchState, target?: SpellTarget) =>
   act(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'probada', ...(target ? { target } : {}) });
 
+/** Robos de una carta; la mano nueva lleva otra marca y no cuenta. */
+const draws = (state: MatchState) => state.animations.filter((event) => event.effectId === 'draw-card').length;
+
 const choose = (state: MatchState, pick: { pieceId?: string; to?: Position }) => {
   const decision = state.pendingDecisions?.[0];
   expect(decision, 'hay una elección pendiente').toBeDefined();
@@ -87,11 +90,9 @@ describe('Mejora 41 · Corsarios según su dosier', () => {
     const cell = deployCell(dry);
     const plain = deployAt(dry, cell);
     expect(scries(plain)).toBeGreaterThan(scries(dry));
-    const draws = (state: MatchState) => state.animations.filter((event) => event.effectId === 'draw-card').length;
     expect(draws(plain)).toBe(draws(dry));
     const wet = deployAt({ ...dry, mist: mistAt(cell) }, cell);
     expect(draws(wet)).toBe(draws(dry) + 1);
-    expect(wet.players.player.hand).toHaveLength(1);
   });
 
   it('Contramaestre del Puerto Oculto: Saqueo da +1 de Ataque a otra aliada', () => {
@@ -147,7 +148,7 @@ describe('Mejora 41 · Corsarios según su dosier', () => {
   it('Cazador de Recompensas roba 1 la primera vez que destruye una unidad', () => {
     const state = table([], [piece('cazador', 'corsarios-cazador-de-recompensas', 'player', 3, 5), piece('presa', BRAWLER, 'ai', 3, 4, { currentHealth: 1 })]);
     const after = attack(state, 'cazador', 'presa');
-    expect(after.players.player.hand).toHaveLength(1);
+    expect(draws(after)).toBe(draws(state) + 1);
     expect(find(after, 'cazador').killDrawUsedTurn).toBe(after.turn);
   });
 
@@ -172,7 +173,7 @@ describe('Mejora 41 · Corsarios según su dosier', () => {
     const state = table(['corsarios-rumbo-desconocido'], []);
     const after = cast(state);
     expect(scries(after)).toBeGreaterThan(scries(state));
-    expect(after.players.player.hand).toHaveLength(1);
+    expect(draws(after)).toBe(draws(state) + 1);
   });
 
   it('Emboscada del Faro hace 3 de daño, o 4 si el objetivo está en Niebla', () => {

@@ -133,9 +133,11 @@ describe('Mejora 41 · Hongos según su dosier', () => {
 
   it('Ecos de la Comunidad roba 1, y 2 con una red de tres piezas', () => {
     const small = cast(table('hongos-ecos-de-la-comunidad', [piece('a', NODE, 'player', 3, 6), piece('b', NODE, 'player', 4, 6)]));
-    expect(small.players.player.hand).toHaveLength(1);
+    // Se cuentan los robos y no la mano: al vaciarse entran las diez de la regla.
+    const draws = (state: MatchState) => state.animations.filter((event) => event.effectId === 'draw-card').length;
+    expect(draws(small)).toBe(1);
     const large = cast(table('hongos-ecos-de-la-comunidad', [piece('a', NODE, 'player', 3, 6), piece('b', NODE, 'player', 4, 6), piece('c', NODE, 'player', 5, 6)]));
-    expect(large.players.player.hand).toHaveLength(2);
+    expect(draws(large)).toBe(2);
   });
 
   it('Floración del Valle cura 2 a todas tus unidades y repara 2 a tus estructuras', () => {

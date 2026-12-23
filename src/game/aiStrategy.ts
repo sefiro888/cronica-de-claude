@@ -4,6 +4,7 @@ import { canPayOffering, offeringOf } from './duna'
 import {
   applyAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves,
   spellNeedsPiece, validSpellTargets,
+  usableCards,
 } from './engine'
 import { withUnseenRefill } from './unseenDraws'
 import { formationAttackBonus } from './tercios'
@@ -418,11 +419,11 @@ export const actionGain = (state: MatchState, action: GameAction, me: PlayerId, 
 }
 
 /**
- * Con una sola carta en la mano, jugarla trae diez nuevas: guardarla «para un
+ * Con una sola carta que usar, jugarla trae diez nuevas: guardarla «para un
  * blanco mejor» deja de tener sentido. Devuelve la mejor forma de gastarla.
  */
 export const emptyHandPlay = (state: MatchState, me: PlayerId, skipped: ReadonlySet<string>): GameAction | undefined => {
-  if (state.players[me].hand.length !== 1) return undefined
+  if (usableCards(state.players[me].hand) !== 1) return undefined
   let best: { action: GameAction; gain: number } | undefined
   for (const action of strategicCandidates(state, me, skipped)) {
     if (action.type !== 'play-card') continue

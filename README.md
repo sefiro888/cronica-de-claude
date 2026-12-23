@@ -110,8 +110,13 @@ Cuando hay que robar y el mazo está vacío, se baraja el cementerio para formar
 un nuevo mazo y se roba lo que corresponda. No se recuperan piezas ni fuentes
 en juego. Si tampoco queda cementerio, no se roba ni se aplica daño de fatiga.
 
-**Mano nueva:** quien se queda sin cartas en la mano roba **10** en el acto, en
-su turno o en el del rival. Vale para los dos bandos.
+**Mano nueva:** quien se queda sin cartas que usar (la mano vacía o solo con
+fuentes) roba **10** en el acto, en su turno o en el del rival. Las fuentes que
+le sobraban van al cementerio. Vale para los dos bandos.
+
+**Reparto sin rachas:** el mazo se baraja repartiendo fuentes y cartas baratas,
+medias y caras por todo su largo (`src/game/deckOrder.ts`). El orden sigue siendo
+imprevisible, pero en cada diez cartas vienen unas cuatro fuentes y de todo un poco.
 
 1. En el mulligan, conserva la mano o marca las cartas que quieras cambiar.
 2. Pulsa una fuente de Esencia para colocarla: como regla general, una por turno.

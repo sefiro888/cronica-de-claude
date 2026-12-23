@@ -2,6 +2,27 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Reparto sin rachas y mano llena de fuentes (24 de diciembre de 2026, Claude) — VIGENTE
+
+> Pedido del propietario: «la mayoría de las partidas o mi amigo o yo nos quedamos sin
+> cartas para usar, y el otro tiene un montón, o no nos salen; tienes que equilibrar las
+> cartas que salen».
+
+- **Medido** con partidas IA contra IA de las 28 barajas. Turnos sin nada que jugar: 22 % en la
+  web publicada (`98a6152`), 12 % con la mano nueva y el reparto, **2,5 %** con todo. Jugadores
+  con tres turnos secos seguidos: 33 % → 0,6 % (392 partidas). Asientos parejos (187-184).
+- **Reparto** (`src/game/deckOrder.ts`, `balancedShuffle`): fuentes por facción y cartas de
+  acción por tramos de coste se reparten a intervalos regulares por todo el mazo, con azar
+  dentro de cada intervalo. Se usa en la mano inicial, el cambio de mano, los robos y el
+  cementerio rebarajado. Igual para los dos bandos.
+- **Mano nueva**: ahora también salta cuando en la mano solo quedan fuentes (solo se juega una
+  por turno y se atascaban). Las sobrantes van al cementerio y entran diez. Se probó a
+  guardarlas y la mano llegaba a 20 cartas.
+- Las partidas duran más: de 49 a 63 medios turnos de media entre IA.
+- Partidas de ejemplo de Aprender vueltas a elegir (Nexos a 14). La prueba de invariantes cuenta
+  ahora por carta: las resucitadas estrenan identificador y las hundidas esperan aparte.
+- **Publicado**: no.
+
 ## Nexo nuevo: atacado, dañado y destruido (24 de diciembre de 2026, Claude) — VIGENTE
 
 > Pedido del propietario: «cuando el nexo está siendo atacado hay que cambiarlo, y su

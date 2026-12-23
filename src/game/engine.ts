@@ -31,7 +31,8 @@ import { payMana, planManaPayment, restoreMana } from './mana';
 import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
 import { ELEMENTS } from './types';
 import type { ManaCost } from './types';
-import { deriveSeed, nextRandom, shuffleSeeded } from './random';
+import { balancedShuffle } from './deckOrder';
+import { deriveSeed, nextRandom } from './random';
 import { validateDeck } from './deck-validation';
 import {
   ambientFor, ASCENSIONS, canAscend, CENTER_CELLS, CENTER_GOAL, GIFT_AFTER, giftOf, hasRule, highGroundFor, HOME_GROUND_BONUS, isHighGround,
@@ -142,7 +143,7 @@ const createPlayer = (
   commanderOverride?: string,
 ): PlayerState => {
   const commander = commanderForDeck(deck, commanderOverride);
-  const shuffled = shuffleSeeded(instantiateDeck(deck, id), seed);
+  const shuffled = balancedShuffle(instantiateDeck(deck, id), seed);
   return {
     id,
     commanderId: commander.id,
@@ -268,7 +269,7 @@ const drawInternal = (state: MatchState, playerId: PlayerId, refill = false): Ma
   const player = current.deck.length === 0 && current.discard.length > 0
     ? {
       ...current,
-      deck: shuffleSeeded(current.discard, deriveSeed(state.seed, state.nextId * 2 + (playerId === 'ai' ? 1 : 0))),
+      deck: balancedShuffle(current.discard, deriveSeed(state.seed, state.nextId * 2 + (playerId === 'ai' ? 1 : 0))),
       discard: [],
     }
     : current;
@@ -286,9 +287,17 @@ const drawInternal = (state: MatchState, playerId: PlayerId, refill = false): Ma
   });
 };
 
+/** Cartas de la mano que no son fuentes: las que de verdad se pueden usar. */
+export const usableCards = (hand: readonly CardInstance[]): number =>
+  hand.filter((card) => CARD_BY_ID[card.cardId]?.type !== 'mana').length;
+
+/** Una mano solo de fuentes cuenta como vacía: se juega una por turno y se quedaban atascadas sin nada más que hacer. */
+const ranOutOfCards = (before: readonly CardInstance[], after: readonly CardInstance[]): boolean =>
+  (before.length > 0 && after.length === 0) || (usableCards(before) > 0 && usableCards(after) === 0);
+
 /**
- * Quien se queda sin cartas en la mano roba diez en el acto, en su turno o en
- * el del rival. Solo al vaciarse: un tablero preparado con la mano vacía (las
+ * Quien se queda sin cartas que usar roba diez en el acto, en su turno o en el
+ * del rival, y las fuentes que le sobren van al cementerio. Solo al vaciarse: un tablero preparado con la mano vacía (las
  * lecciones, por ejemplo) no reparte nada. Se roba lo que haya; si el mazo se
  * acaba a medias, el cementerio se baraja como siempre, y con la fatiga
  * activa la mano nueva se detiene ahí en vez de herir a su dueño.
@@ -296,7 +305,11 @@ const drawInternal = (state: MatchState, playerId: PlayerId, refill = false): Ma
 const refillEmptyHands = (before: MatchState, after: MatchState): MatchState => {
   let next = after;
   for (const playerId of [after.activePlayer, opponentOf(after.activePlayer)]) {
-    if (next.phase === 'finished' || !before.players[playerId].hand.length || next.players[playerId].hand.length) continue;
+    const player = next.players[playerId];
+    if (next.phase === 'finished' || !ranOutOfCards(before.players[playerId].hand, player.hand)) continue;
+    if (!player.deck.length && (!player.discard.length || hasRule(next, 'fatigue'))) continue;
+    // Las fuentes que sobran se van con la mano vieja: guardarlas la hacía crecer hasta veinte cartas.
+    if (player.hand.length) next = withPlayer(next, playerId, { ...player, hand: [], discard: [...player.discard, ...player.hand] });
     for (let drawn = 0; drawn < REFILL_HAND_SIZE; drawn += 1) {
       const { deck, discard } = next.players[playerId];
       if (!deck.length && (!discard.length || hasRule(next, 'fatigue'))) break;
@@ -5418,7 +5431,7 @@ export const mulliganOpeningHand = (
   }
   const kept = player.hand.filter((card) => !selected.has(card.instanceId));
   const returned = player.hand.filter((card) => selected.has(card.instanceId));
-  const shuffled = shuffleSeeded(
+  const shuffled = balancedShuffle(
     [...player.deck, ...returned],
     deriveSeed(state.seed, playerId === 'player' ? 31 + returned.length : 61 + returned.length),
   );

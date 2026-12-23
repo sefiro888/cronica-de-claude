@@ -13,7 +13,8 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     date: '23 de diciembre de 2026',
     title: 'El despertar del Nexo',
     items: [
-      'Mano nueva: si te quedas sin cartas en la mano, robas otras diez al momento, sea tu turno o el del rival. La regla vale igual para los dos.',
+      'Reparto sin rachas: fuentes y cartas baratas, medias y caras salen mezcladas durante toda la partida. Se acabó quedarse sin fuentes, o con la mano llena de ellas y nada que jugar.',
+      'Mano nueva: si te quedas sin cartas que usar, o solo con fuentes, robas otras diez al momento, sea tu turno o el del rival. La regla vale igual para los dos.',
       'El Nexo de cada pueblo es ahora un monumento propio, con sus garras, columnas, cristales, olas o pagodas. Al recibir un golpe, su escudo se enciende justo donde le dan; pierde piedras de verdad según baja su Vida y, al caer, se traga la luz, revienta y deja un cráter.',
       'Los despojos de los orcos son por fin restos de batalla: escudo partido y hacha, yelmo con su espada clavada o un estandarte roto sobre calaveras. Al devorarlos, desaparecen en un remolino.',
       'Cada pueblo deja su huella en el tablero: puertas enanas de bronce que se abren de verdad, niebla corsaria que se arremolina, raíces y setas en la red de los hongos, tierra agrietada donde Furia abrasa y una poza donde duerme cada unidad hundida por el canto.',

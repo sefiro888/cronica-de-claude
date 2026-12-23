@@ -44,7 +44,7 @@ const consequence = (before: MatchState, after: MatchState, me: PlayerId): strin
   if (damage > 0) parts.push(`baja el Nexo rival a ${after.players[rival].nexusHealth}`)
   if (healed > 0) parts.push(`te cura ${healed} de Vida`)
   const refilled = after.animations.filter((event) => event.effectId === REFILL_EFFECT && event.actorId === me).length
-  if (refilled) parts.push(`te deja sin mano y robas ${refilled} cartas nuevas`)
+  if (refilled) parts.push(`te deja sin cartas que usar y robas ${refilled} cartas nuevas`)
   const drawn = after.players[me].hand.length - before.players[me].hand.length + 1
   if (!parts.length && drawn > 0 && after.players[me].deck.length < before.players[me].deck.length) parts.push(`te da ${drawn === 1 ? 'otra carta' : `${drawn} cartas`}`)
   return parts.length ? parts.join(', ') : undefined

@@ -42,6 +42,9 @@ const withPlayer = (
   },
 });
 
+/** El mazo con una carta de acción conocida encima. */
+const withNextDraw = (state: MatchState): readonly CardInstance[] => [handCard('sabueso-brasa', 'robada'), ...state.players.player.deck.slice(1)];
+
 const makePiece = (
   instanceId: string,
   cardId: string,
@@ -335,6 +338,8 @@ describe('Duelista del Prisma — roba una carta y descarta una al entrar', () =
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       hand: [handCard('duelista-prisma', 'duelista'), handCard('fuente-arcana', 'filler')],
+      // La que se roba es de acción: con solo fuentes en la mano entraría la mano nueva.
+      deck: withNextDraw(state),
       resources: resources('arcane', 3),
     });
     const result = applyAction(state, {
@@ -380,6 +385,7 @@ describe('Destello Rúnico — daño y robo', () => {
       board: [makePiece('victima', 'gigante-magma', 'ai', { x: 2, y: 2 })],
     };
     state = withPlayer(state, 'player', {
+      deck: withNextDraw(state),
       hand: [handCard('destello-runico', 'destello')], resources: resources('arcane', 2),
     });
     const before = state.players.player.hand.length;
@@ -418,6 +424,7 @@ describe('Savia Restauradora — cura el Nexo y roba una carta', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       nexusHealth: 15,
+      deck: withNextDraw(state),
       hand: [handCard('savia-restauradora', 'savia')], resources: resources('nature', 3),
     });
     const before = state.players.player.hand.length;
@@ -433,6 +440,7 @@ describe('Savia Restauradora — cura el Nexo y roba una carta', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       nexusHealth: 33,
+      deck: withNextDraw(state),
       hand: [handCard('savia-restauradora', 'savia')], resources: resources('nature', 3),
     });
     const result = applyAction(state, {
@@ -547,6 +555,8 @@ describe('Sacerdote de la Carroña — roba y descarta al entrar', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       hand: [handCard('sacerdote-carrona', 'sacerdote'), handCard('fuente-sombra', 'filler')],
+      // La que se roba es de acción: con solo fuentes en la mano entraría la mano nueva.
+      deck: withNextDraw(state),
       resources: resources('shadow', 3),
     });
     const result = applyAction(state, {
@@ -763,6 +773,7 @@ describe('Niebla Espejada y Oriel — observación del mazo', () => {
   it('Niebla Espejada emite el evento de escrutinio y roba una carta', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
+      deck: withNextDraw(state),
       hand: [handCard('niebla-espejada')],
       resources: resources('arcane', 3),
     });

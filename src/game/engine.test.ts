@@ -753,6 +753,8 @@ describe('efectos de cartas principales', () => {
     };
     state = withPlayer(state, 'player', {
       hand: [handCard('lluvia-ceniza', 'ash'), handCard('fuente-furia', 'discard-me')],
+      // La que se roba es de acción: con solo fuentes en la mano entraría la mano nueva.
+      deck: [handCard('sabueso-brasa', 'robada'), ...state.players.player.deck.slice(1)],
       resources: resources('fury', 3),
     });
     const deckBefore = state.players.player.deck.length;
