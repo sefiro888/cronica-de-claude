@@ -3,13 +3,24 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { CARDS } from '../game';
-import { Card } from './Card';
+import { totalCost } from '../utils/cardLabels';
+import { Card, formatManaCost } from './Card';
 
 const source = CARDS.find((card) => card.id === 'sabueso-brasa')!;
 
 afterEach(cleanup);
 
 describe('Card', () => {
+  it('imprime el coste completo y una sola pareja de comillas en todas las cartas', () => {
+    // La lista de facciones del coste se quedó en seis: 1126 cartas imprimían de menos.
+    const wrong = CARDS.filter((card) => {
+      const printed = (formatManaCost(card.cost).match(/\d+/g) ?? []).reduce((sum, amount) => sum + Number(amount), 0);
+      return printed !== totalCost(card.cost.generic, card.cost.colored);
+    });
+    expect(wrong.map((card) => card.id)).toEqual([]);
+    expect(CARDS.filter((card) => /^«|»$|propuesta/i.test(card.flavor) || /propuesta/i.test(card.name)).map((card) => card.id)).toEqual([]);
+  });
+
   it('supports selection and all inspection shortcuts', async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();

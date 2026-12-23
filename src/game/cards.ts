@@ -1,4 +1,5 @@
 import { ALBA_GRILLETE_CARDS } from './albaGrilleteCards';
+import { bareQuote } from './cardText';
 import { NEW_POOL_CARDS } from './newPoolCards';
 import { FACTION_BY_ID } from './factions';
 import { CardDefinitionSchema } from './schemas';
@@ -85,6 +86,7 @@ const ARTIST_CREDITS: Readonly<Record<string, string>> = Object.freeze({
 const defineCard = (seed: CardSeed): CardDefinition => {
   const definition: CardDefinition = {
     ...seed,
+    flavor: bareQuote(seed.flavor),
     color: FACTION_BY_ID[seed.faction].color,
     art: {
       webp: `/assets/cards/art/${seed.id}.webp`,
@@ -463,7 +465,7 @@ const natureCards: readonly CardDefinition[] = [
     vfx: { impactEffect: 'vine-growth' },
   }),
   defineCard({
-    id: 'centauro-cazador', name: 'Centauro Cazador', faction: 'nature', type: 'unit', subtype: 'Humanoid',
+    id: 'centauro-cazador', name: 'Centauro Cazador', faction: 'nature', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('nature', 1, 2), attack: 3, health: 2, range: 2, movement: 2,
     rules: 'Perforar. Cuando ataca, todas las unidades aliadas adyacentes ganan +1 Ataque.',
     flavor: 'Corredor veloz de los prados dorados.',
@@ -472,7 +474,7 @@ const natureCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'hooves-thunder', attackEffect: 'swift-charge' },
   }),
   defineCard({
-    id: 'elfo-ancestral', name: 'Elfo Ancestral', faction: 'nature', type: 'unit', subtype: 'Humanoid',
+    id: 'elfo-ancestral', name: 'Elfo Ancestral', faction: 'nature', type: 'unit', subtype: 'Humanoide',
     rarity: 'rare', cost: factionCost('nature', 2, 3), attack: 4, health: 3, range: 2, movement: 2,
     rules: 'Roba una carta cuando entra en juego. Tus instantes cuestan 1 genérico menos.',
     flavor: 'Antigua memoria viviente del primer bosque.',
@@ -481,7 +483,7 @@ const natureCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'ancient-whisper', persistentEffect: 'elder-wisdom' },
   }),
   defineCard({
-    id: 'guardian-robledal', name: 'Guardián del Robledal', faction: 'nature', type: 'unit', subtype: 'Treant',
+    id: 'guardian-robledal', name: 'Guardián del Robledal', faction: 'nature', type: 'unit', subtype: 'Árbol viviente',
     rarity: 'uncommon', cost: factionCost('nature', 2, 2), attack: 2, health: 5, range: 1, movement: 1,
     rules: 'Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.',
     flavor: 'Lleva tanto tiempo en pie que el bosque creció a su alrededor.',
@@ -572,7 +574,7 @@ const orderCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'winged-gallop', attackEffect: 'aerial-strike' },
   }),
   defineCard({
-    id: 'paladin-glorioso', name: 'Paladín Glorioso', faction: 'order', type: 'unit', subtype: 'Humanoid',
+    id: 'paladin-glorioso', name: 'Paladín Glorioso', faction: 'order', type: 'unit', subtype: 'Humanoide',
     rarity: 'rare', cost: factionCost('order', 2, 3), attack: 4, health: 3, range: 1, movement: 1, resistance: 3,
     rules: 'Guardia. Las unidades aliadas adyacentes no pueden ser congeladas.',
     flavor: 'Campeón de la fe que nunca retrocede.',
@@ -581,7 +583,7 @@ const orderCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'divine-oath', persistentEffect: 'holy-protection' },
   }),
   defineCard({
-    id: 'clerigo-luz', name: 'Clérigo de Luz', faction: 'order', type: 'unit', subtype: 'Humanoid',
+    id: 'clerigo-luz', name: 'Clérigo de Luz', faction: 'order', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('order', 1, 1), attack: 1, health: 3, range: 2, movement: 1,
     rules: 'Las unidades aliadas al entrar en juego ganan +1 Vida.',
     flavor: 'Su presencia sana las heridas más profundas.',
@@ -691,7 +693,7 @@ const shadowCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'ghostly-wail', attackEffect: 'spectral-touch' },
   }),
   defineCard({
-    id: 'esqueleto-guerrero', name: 'Esqueleto Guerrero', faction: 'shadow', type: 'unit', subtype: 'Undead',
+    id: 'esqueleto-guerrero', name: 'Esqueleto Guerrero', faction: 'shadow', type: 'unit', subtype: 'No muerto',
     rarity: 'common', cost: factionCost('shadow', 1, 1), attack: 2, health: 2, range: 1, movement: 1,
     rules: 'Cuando muere, si te quedan 2 de Esencia de Sombra sin usar, las gasta y resucita en su casilla con toda su Vida.',
     flavor: 'Soldado que no conoce el verdadero reposo.',
@@ -700,7 +702,7 @@ const shadowCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'bone-rattle', deathEffect: 'bone-scatter' },
   }),
   defineCard({
-    id: 'nigromante-oscuro', name: 'Nigromante Oscuro', faction: 'shadow', type: 'unit', subtype: 'Humanoid',
+    id: 'nigromante-oscuro', name: 'Nigromante Oscuro', faction: 'shadow', type: 'unit', subtype: 'Humanoide',
     rarity: 'rare', cost: factionCost('shadow', 2, 2), attack: 3, health: 2, range: 2, movement: 1,
     rules: 'Cuando una unidad aliada muere, roba una carta. Tus hechizos drenan Vida.',
     flavor: 'Maestro que reescribe el destino de los muertos.',
@@ -718,7 +720,7 @@ const shadowCards: readonly CardDefinition[] = [
     vfx: { impactEffect: 'curse-mark', persistentEffect: 'drain-aura' },
   }),
   defineCard({
-    id: 'vampiro-siniestro', name: 'Vampiro Siniestro', faction: 'shadow', type: 'unit', subtype: 'Humanoid',
+    id: 'vampiro-siniestro', name: 'Vampiro Siniestro', faction: 'shadow', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('shadow', 2, 1), attack: 3, health: 2, range: 1, movement: 2,
     rules: 'Vínculo vital: el daño que reparte cura tu Nexo en la misma cantidad.',
     flavor: 'Inmortal que se alimenta de desesperación.',
@@ -736,7 +738,7 @@ const shadowCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'nightmare-rise', persistentEffect: 'dread-aura' },
   }),
   defineCard({
-    id: 'sabueso-tumba', name: 'Sabueso de la Tumba', faction: 'shadow', type: 'unit', subtype: 'Undead',
+    id: 'sabueso-tumba', name: 'Sabueso de la Tumba', faction: 'shadow', type: 'unit', subtype: 'No muerto',
     rarity: 'common', cost: factionCost('shadow', 1, 1), attack: 3, health: 1, range: 1, movement: 2,
     rules: 'Impulso y Golpe Veloz: puede moverse y atacar el turno en que entra en juego.',
     flavor: 'Ya no caza para comer. Caza porque no sabe parar.',
@@ -745,7 +747,7 @@ const shadowCards: readonly CardDefinition[] = [
     vfx: { summonEffect: 'grave-howl', attackEffect: 'bone-lunge' },
   }),
   defineCard({
-    id: 'sacerdote-carrona', name: 'Sacerdote de la Carroña', faction: 'shadow', type: 'unit', subtype: 'Humanoid',
+    id: 'sacerdote-carrona', name: 'Sacerdote de la Carroña', faction: 'shadow', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('shadow', 1, 2), attack: 2, health: 3, range: 1, movement: 1,
     rules: 'Al entrar en juego, descartas una carta y robas una carta.',
     flavor: 'Cambia lo que ya no sirve por lo que aún puede doler.',
@@ -784,7 +786,7 @@ const shadowCards: readonly CardDefinition[] = [
     vfx: { impactEffect: 'spectral-reap' },
   }),
   defineCard({
-    id: 'senor-osario', name: 'Señor del Osario', faction: 'shadow', type: 'unit', subtype: 'Undead',
+    id: 'senor-osario', name: 'Señor del Osario', faction: 'shadow', type: 'unit', subtype: 'No muerto',
     rarity: 'mythic', cost: factionCost('shadow', 3, 3), attack: 5, health: 4, range: 1, movement: 1,
     rules: 'Vínculo vital. Al entrar en juego, inflige 2 de daño a todas las unidades enemigas adyacentes.',
     flavor: 'Su trono creció solo, hueso a hueso, mientras él esperaba sentado.',
@@ -906,7 +908,7 @@ const voidCards: readonly CardDefinition[] = [
     vfx: { impactEffect: 'dimensional-collapse' },
   }),
   defineCard({
-    id: 'tejedor-entropia', name: 'Tejedor de Entropía', faction: 'void', type: 'unit', subtype: 'Humanoid',
+    id: 'tejedor-entropia', name: 'Tejedor de Entropía', faction: 'void', type: 'unit', subtype: 'Humanoide',
     rarity: 'rare', cost: factionCost('void', 2, 2), attack: 2, health: 4, range: 2, movement: 1,
     rules: 'Tus hechizos cuestan 1 genérico menos.',
     flavor: 'Teje con hilos de lo que todavía no ha pasado.',
@@ -1024,7 +1026,7 @@ const secondWaveCards: readonly CardDefinition[] = [
 
   // --- Naturaleza ---
   defineCard({
-    id: 'ancestro-del-bosque', name: 'Ancestro del Bosque', faction: 'nature', type: 'unit', subtype: 'Treant',
+    id: 'ancestro-del-bosque', name: 'Ancestro del Bosque', faction: 'nature', type: 'unit', subtype: 'Árbol viviente',
     rarity: 'mythic', cost: factionCost('nature', 2, 4), attack: 6, health: 9, range: 1, movement: 1,
     rules: 'Guardia. Al entrar en juego, cura 4 a tu Nexo.',
     flavor: 'Lleva tanto tiempo de pie que el bosque creció a su alrededor por respeto.',

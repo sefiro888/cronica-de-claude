@@ -1,3 +1,4 @@
+import { bareQuote } from './cardText';
 import rawPool from './newPoolData.json' with { type: 'json' };
 import { FACTION_BY_ID } from './factions';
 import { CardDefinitionSchema } from './schemas';
@@ -12,6 +13,7 @@ export const NEW_POOL_CARDS: readonly CardDefinition[] = Object.freeze(
     const faction = entry.faction as FactionId;
     return CardDefinitionSchema.parse({
       ...entry,
+      flavor: bareQuote(entry.flavor),
       faction,
       color: FACTION_BY_ID[faction].color,
       set: `NEX-EXP · ${FACTION_BY_ID[faction].name}`,

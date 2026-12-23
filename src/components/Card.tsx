@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 
-import type { CardDefinition, CardType, FactionId, ManaCost } from '../game/types';
+import { FACTION_IDS, type CardDefinition, type CardType, type ManaCost } from '../game/types';
 import { withBase } from '../utils/assets';
 import { FactionSigil, FACTION_LABELS } from './FactionSigil';
 import { GlossaryText } from './GlossaryText';
@@ -83,15 +83,6 @@ const TILT_SIZES: ReadonlySet<CardSize> = new Set<CardSize>(['gallery', 'inspect
 const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-const FACTION_ORDER: readonly FactionId[] = [
-  'fury',
-  'arcane',
-  'nature',
-  'order',
-  'shadow',
-  'void',
-];
-
 const resolveStatus = (status: CardStatus): ResolvedStatus => {
   if (typeof status === 'string') {
     return STATUS_PRESETS[status];
@@ -135,7 +126,7 @@ function CardArtwork({ card, eager }: { readonly card: CardDefinition; readonly 
 
 export function formatManaCost(cost: ManaCost): string {
   const parts: string[] = [];
-  for (const faction of FACTION_ORDER) {
+  for (const faction of FACTION_IDS) {
     const amount = cost.colored[faction];
     if (amount) parts.push(`${amount} ${FACTION_LABELS[faction]}`);
   }
@@ -144,7 +135,7 @@ export function formatManaCost(cost: ManaCost): string {
 }
 
 function ManaCostBadge({ cost, baseCost, affordable, framed }: { readonly cost: ManaCost; readonly baseCost?: ManaCost; readonly affordable?: boolean; readonly framed?: boolean }) {
-  const colored = FACTION_ORDER.flatMap((faction) => {
+  const colored = FACTION_IDS.flatMap((faction) => {
     const amount = cost.colored[faction];
     return amount ? [{ faction, amount }] : [];
   });

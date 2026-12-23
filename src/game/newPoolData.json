@@ -8163,7 +8163,7 @@
   },
   {
     "id": "escarabajo-de-la-costra-verde",
-    "name": "Escarabajo de la Costra Verde — propuesta pendiente",
+    "name": "Escarabajo de la Costra Verde",
     "faction": "plaga",
     "type": "unit",
     "subtype": "Insecto",
@@ -8180,7 +8180,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.",
-    "flavor": "La costra se mueve antes de que alguien comprenda que tiene patas.» (propuesta)",
+    "flavor": "La costra se mueve antes de que alguien comprenda que tiene patas.",
     "unique": false,
     "effects": [
       {
@@ -8277,7 +8277,7 @@
   },
   {
     "id": "marca-del-ultimo-contagio",
-    "name": "Marca del Último Contagio — propuesta pendiente",
+    "name": "Marca del Último Contagio",
     "faction": "plaga",
     "type": "instant",
     "subtype": "Contagio",
@@ -8290,7 +8290,7 @@
     },
     "keywords": [],
     "rules": "Infecta a todas las unidades enemigas. Todas las unidades enemigas Infectadas pierden 1 de Vida.",
-    "flavor": "La última señal aparece cuando ya no queda nadie para interpretarla.» (propuesta)",
+    "flavor": "La última señal aparece cuando ya no queda nadie para interpretarla.",
     "unique": false,
     "effects": [
       {
@@ -9909,7 +9909,7 @@
   },
   {
     "id": "chispazo-por-la-puerta-de-atras",
-    "name": "Chispazo por la Puerta de Atrás — propuesta pendiente",
+    "name": "Chispazo por la Puerta de Atrás",
     "faction": "goblins",
     "type": "instant",
     "subtype": "Chispazo",
@@ -9922,7 +9922,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño al Nexo enemigo.",
-    "flavor": "Si la puerta principal aguanta, siempre queda la instalación eléctrica.» (propuesta)",
+    "flavor": "Si la puerta principal aguanta, siempre queda la instalación eléctrica.",
     "unique": false,
     "effects": [
       {
@@ -9964,7 +9964,7 @@
   },
   {
     "id": "jabali-cohete-desbocado",
-    "name": "Jabalí Cohete Desbocado — propuesta pendiente",
+    "name": "Jabalí Cohete Desbocado",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Bestia",
@@ -9983,7 +9983,7 @@
       "impulse"
     ],
     "rules": "Impulso. Petardazo: al ser destruida, inflige 1 de daño a todas las unidades adyacentes, incluidas las aliadas.",
-    "flavor": "El cohete sabe adónde va. El jabalí tiene otra opinión.» (propuesta)",
+    "flavor": "El cohete sabe adónde va. El jabalí tiene otra opinión.",
     "unique": false,
     "effects": [
       {
@@ -10370,7 +10370,7 @@
   },
   {
     "id": "alonso-el-gastador-del-vado",
-    "name": "Alonso, el Gastador del Vado — propuesta pendiente",
+    "name": "Alonso, el Gastador del Vado",
     "faction": "tercios",
     "type": "unit",
     "subtype": "Soldado",
@@ -10389,7 +10389,7 @@
       "pierce"
     ],
     "rules": "Perforar. Inflige 1 de daño adicional a las estructuras.",
-    "flavor": "El vado no estaba en el mapa. Lo puso él.» (propuesta)",
+    "flavor": "El vado no estaba en el mapa. Lo puso él.",
     "unique": false,
     "effects": [
       {
@@ -10814,7 +10814,7 @@
   },
   {
     "id": "pasillo-de-picas",
-    "name": "Pasillo de Picas — propuesta pendiente",
+    "name": "Pasillo de Picas",
     "faction": "tercios",
     "type": "instant",
     "subtype": "Orden",
@@ -10827,7 +10827,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a todas las unidades enemigas de una misma fila o columna.",
-    "flavor": "Entre dos filas hay un camino que solo ellos conocen.» (propuesta)",
+    "flavor": "Entre dos filas hay un camino que solo ellos conocen.",
     "unique": false,
     "effects": [
       {

@@ -661,7 +661,7 @@
 .card[data-frame] .textBox {
   position: absolute; top: var(--frame-rules-y); left: var(--frame-rules-x); width: var(--frame-rules-width);
   height: var(--frame-rules-height); padding: 0;
-  border: 0; border-radius: 0; background: none; box-shadow: none; color: #2c1b0e; --glossary-ink: #21160e; --glossary-ink-weight: 68%;
+  border: 0; border-radius: 0; background: none; box-shadow: none; color: #2c1b0e; --glossary-ink: #21160e; --glossary-ink-weight: 76%;
 }
 .card[data-frame] .rules {
   display: block; overflow: visible; font-size: var(--frame-rule-size); line-height: 1.28; font-weight: 600;
