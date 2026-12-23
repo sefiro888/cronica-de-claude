@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, FACTION_LABELS, RARITY_LABELS } from '../components'
+import { cardWalk } from '../components/inspector/cardWalk'
 import { ForgeDialog } from '../components/ForgeDialog'
 import { LockedCard } from '../components/LockedCard'
 import { PackOpening } from '../components/PackOpening'
@@ -186,7 +187,11 @@ export function AlbumPage() {
           <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Siguiente →</button>
         </nav>
       </div>
-      <CardInspector card={inspected ?? null} onClose={() => setInspected(undefined)} />
+      <CardInspector
+        card={inspected ?? null}
+        onClose={() => setInspected(undefined)}
+        navigation={cardWalk(filtered.filter((card) => isCardDiscovered(card.id, owned)), inspected, setInspected)}
+      />
       {locked && <ForgeDialog card={locked} onClose={() => setLocked(undefined)} />}
       {opening && (
         <PackOpening

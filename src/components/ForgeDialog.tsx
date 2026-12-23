@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import type { CardDefinition } from '../game'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { FACTION_BY_ID, type CardDefinition } from '../game'
 import { CRAFT_COST, useCollection } from '../store/collection'
 import { usePreferences } from '../store/preferences'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import { FACTION_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../utils/cardLabels'
 import { CardReveal } from './CardReveal'
+import { InspectorWorld } from './inspector/InspectorWorld'
 import { LockedCard } from './LockedCard'
 import styles from './ForgeDialog.module.css'
 
@@ -31,7 +32,8 @@ export function ForgeDialog({ card, onClose }: { card: CardDefinition; onClose: 
   }, [onClose])
   if (forged) return <CardReveal card={card} reducedMotion={reducedMotion} onContinue={onClose} />
   return (
-    <div className={styles.backdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+    <div className={styles.backdrop} style={{ '--inspection-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <InspectorWorld card={card} />
       <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="forja-titulo">
         <LockedCard card={card} className={styles.card!} />
         <div className={styles.text}>

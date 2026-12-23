@@ -30,6 +30,22 @@ describe('CardInspector', () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
+  it('recorre la lista con las flechas sin mover el foco del cierre', async () => {
+    const user = userEvent.setup();
+    const onNext = vi.fn();
+    const { rerender } = render(<CardInspector card={source} navigation={{ index: 0, total: 3, onNext }} onClose={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Carta anterior' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Carta siguiente' }));
+    fireEvent.keyDown(document, { key: 'ArrowRight' });
+    fireEvent.keyDown(document, { key: 'ArrowLeft' });
+    expect(onNext).toHaveBeenCalledTimes(2);
+
+    const other = CARDS.find((card) => card.id === 'dragon-caldera')!;
+    rerender(<CardInspector card={other} navigation={{ index: 1, total: 3, onNext }} onClose={vi.fn()} />);
+    expect(screen.getByRole('dialog', { name: other.name })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Carta siguiente' })).toHaveFocus();
+  });
+
   it('does not mount when closed', () => {
     render(<CardInspector card={source} open={false} onClose={vi.fn()} />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

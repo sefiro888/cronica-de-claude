@@ -1,11 +1,21 @@
-.backdrop { position: fixed; inset: 0; z-index: 320; display: grid; place-items: center; overflow-y: auto; padding: 24px; background: #03050bd9; backdrop-filter: blur(8px); }
-.dialog { display: grid; grid-template-columns: 240px minmax(0, 400px); gap: 32px; align-items: center; padding: 32px; border: 1px solid #d7b46766; border-radius: 16px; background: linear-gradient(155deg, #171b28, #0a0c14); box-shadow: 0 40px 90px #000c; color: #f2e8cf; }
-.text h2 { margin: 0 0 10px; font: 700 30px var(--display); }
-.text p { margin: 0 0 12px; color: #c9bea2; line-height: 1.5; }
-.shards b { color: #ffd98a; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.actions button { min-height: 46px; padding: 0 20px; border: 1px solid #ffffff3d; border-radius: 8px; background: transparent; color: #f2e8cf; font: 700 14px var(--display); cursor: pointer; }
-.actions .forge { border-color: #f0cf7b; background: linear-gradient(180deg, #ebd07f, #aa792f); color: #160f05; }
+/* La misma sala que la ficha ampliada, con la carta todavía a oscuras. */
+.backdrop { position: fixed; inset: 0; z-index: 320; display: grid; place-items: center; overflow-y: auto; padding: 24px; background: #03050b; }
+.dialog {
+  position: relative; display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 440px); gap: clamp(28px, 4vw, 52px); align-items: center; padding: clamp(28px, 4vh, 46px) clamp(28px, 3.6vw, 52px); color: #f2e8cf;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--inspection-accent) 16%, #0b0d15ed), #080910f2 52%); box-shadow: 0 40px 90px #000c, 0 0 7rem color-mix(in srgb, var(--inspection-accent) 26%, transparent), inset 0 0 4rem #0009; animation: arrive 460ms cubic-bezier(.2,.8,.2,1) both;
+}
+.dialog::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid transparent; border-image: url('/assets/interface/panel-v1.webp') 120 / 4.4rem / 1.35rem; }
+.card { box-shadow: 0 0 0 1px #000, 0 0 2.6rem color-mix(in srgb, var(--inspection-accent) 45%, transparent); }
+.text h2 { margin: 0 0 6px; padding-bottom: 46px; font: 700 clamp(28px, 3.2vw, 42px)/1.1 var(--epic); color: #f6dc9a; background: url('/assets/interface/separador-v1.webp') center bottom / 100% auto no-repeat; }
+.text p { margin: 0 0 12px; color: #d3c9b0; line-height: 1.55; }
+.shards b { color: #ffd98a; font: 700 1.2em/1 var(--epic); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.actions button { min-height: 50px; padding: 0 22px; border: 1px solid #d7b46780; border-radius: 4px; background: #0a0c14cc; color: #f2e8cf; font: 700 15px var(--epic); cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.actions button:hover:not(:disabled) { border-color: #ffe3a0; background: #1c1710; }
+.actions .forge { border-color: #f0cf7b; background: linear-gradient(180deg, #f3dc92, #b07f33); color: #160f05; }
+.actions .forge:hover:not(:disabled) { background: linear-gradient(180deg, #ffeeb4, #c8933f); }
 .actions .forge:disabled { border-color: #ffffff2e; background: #ffffff0d; color: #b9ae93; cursor: not-allowed; }
 .actions button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+@keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .dialog { animation: none; } }
 @media (max-width: 720px) { .dialog { grid-template-columns: 1fr; justify-items: center; padding: 22px; } .card { max-width: 170px; } }

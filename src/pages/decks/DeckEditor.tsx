@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, STARTER_DECKS, cardsForFaction, type CardDefinition, type DeckDefinition, type DeckEntry } from '../../game'
 import { CardInspector } from '../../components'
+import { cardWalk } from '../../components/inspector/cardWalk'
 import { CardComparison } from '../../components/CardComparison'
 import { FactionSigil } from '../../components/FactionSigil'
 import { ForgeDialog } from '../../components/ForgeDialog'
@@ -327,7 +328,11 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
           </div>
         </div>
       </section>
-      <CardInspector card={(inspected && CARD_BY_ID[inspected]) || null} onClose={() => setInspected(undefined)} />
+      <CardInspector
+        card={(inspected && CARD_BY_ID[inspected]) || null}
+        onClose={() => setInspected(undefined)}
+        navigation={cardWalk([...deckRows, ...catalogue.filter((row) => row.known)].map((row) => row.card), inspected ? CARD_BY_ID[inspected] : undefined, (card) => setInspected(card.id))}
+      />
       {forging && <ForgeDialog card={forging} onClose={() => setForging(undefined)} />}
     </div>
   )

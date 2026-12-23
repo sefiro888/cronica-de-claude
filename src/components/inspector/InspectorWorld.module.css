@@ -1,0 +1,41 @@
+.world { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: #05060b; }
+.vista {
+  position: absolute; inset: -4%; background-size: cover; background-position: center 42%;
+  filter: brightness(.98) saturate(1.15) blur(1px); animation: arrive 1.4s cubic-bezier(.2,.7,.2,1) both, sway 34s ease-in-out 1.4s infinite alternate;
+}
+/* El color de la ilustración tiñe el aire: cada carta trae su propia luz. */
+.haze { position: absolute; inset: -12%; background-size: cover; background-position: center 35%; filter: blur(4.5rem) saturate(1.5) brightness(.95); opacity: .42; mix-blend-mode: soft-light; }
+.floor {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 46% 62% at 31% 46%, color-mix(in srgb, var(--inspection-accent) 34%, transparent), transparent 72%),
+    linear-gradient(90deg, #04050a66 0%, transparent 20%, transparent 40%, #04050a8c 66%, #04050ac7 100%),
+    radial-gradient(ellipse at 42% 42%, transparent 42%, #04050acc 108%),
+    linear-gradient(0deg, #04050ae6 0%, #04050a59 18%, transparent 38%);
+}
+.air { position: absolute; inset: 0; }
+.air i { position: absolute; left: var(--x); top: var(--y); width: calc(4px * var(--size)); height: calc(4px * var(--size)); border-radius: 50%; background: var(--mote, #ffe2a3); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--mote, #e6b358) 60%, transparent); opacity: 0; animation: float var(--time) var(--delay) linear infinite; }
+.air[data-family='embers'] { --mote: #ffab4d; }
+.air[data-family='embers'] i { animation-name: ember; }
+.air[data-family='snow'] { --mote: #eaf6ff; }
+.air[data-family='snow'] i { animation-name: snow; box-shadow: none; filter: blur(.5px); }
+.air[data-family='leaves'] { --mote: color-mix(in srgb, var(--inspection-accent) 70%, #fff); }
+.air[data-family='leaves'] i { width: calc(9px * var(--size)); height: calc(5px * var(--size)); border-radius: 100% 0; box-shadow: none; animation-name: leaf; }
+.air[data-family='dust'] { --mote: #f1cd8c; }
+.air[data-family='dust'] i { width: calc(3px * var(--size)); height: calc(3px * var(--size)); animation-name: dust; }
+.air[data-family='spores'] { --mote: color-mix(in srgb, var(--inspection-accent) 60%, #d9ffb0); }
+.air[data-family='spray'] { --mote: #c9f3ff; }
+.air[data-family='spray'] i { animation-name: ember; }
+.air[data-family='motes'] { --mote: color-mix(in srgb, var(--inspection-accent) 55%, #fff); }
+
+@keyframes arrive { from { transform: scale(1.12); opacity: 0; } }
+@keyframes sway { from { transform: translateX(-1.1%) scale(1.01); } to { transform: translateX(1.1%) scale(1.035); } }
+@keyframes float { 0%, 100% { opacity: 0; transform: translate(0, 24px); } 40% { opacity: .75; } 80% { opacity: .15; transform: translate(26px, -60px); } }
+@keyframes ember { 0% { opacity: 0; transform: translate(0, 40px); } 18% { opacity: .95; } 55% { transform: translate(18px, -90px); opacity: .7; } 100% { opacity: 0; transform: translate(-14px, -210px) scale(.4); } }
+@keyframes snow { 0% { opacity: 0; transform: translate(-30px, -120px); } 15%, 80% { opacity: .85; } 100% { opacity: 0; transform: translate(70px, 190px); } }
+@keyframes leaf { 0% { opacity: 0; transform: translate(-60px, -110px) rotate(0) rotateX(20deg); } 15%, 80% { opacity: .85; } 100% { opacity: 0; transform: translate(130px, 170px) rotate(560deg) rotateX(220deg); } }
+@keyframes dust { 0% { opacity: 0; transform: translate(-120px, 10px); } 25%, 70% { opacity: .7; } 100% { opacity: 0; transform: translate(190px, -30px); } }
+
+.world[data-quiet] .vista { animation: none; }
+.world[data-quiet] .air { display: none; }
+@media (prefers-reduced-motion: reduce) { .vista { animation: none; } .air { display: none; } }

@@ -5,6 +5,7 @@ import { Card, CardInspector, GlossaryPanel } from '../components'
 import { cardStatLine, useCardStats } from '../store/cardStats'
 import { CARDS, CARD_TYPES, FACTION_BY_ID, FACTION_IDS, RARITIES, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
 import { RarityGem } from '../components/RarityGem'
+import { cardWalk } from '../components/inspector/cardWalk'
 import { CardComparison } from '../components/CardComparison'
 import { ForgeDialog } from '../components/ForgeDialog'
 import { LockedCard } from '../components/LockedCard'
@@ -118,6 +119,8 @@ export function GalleryPage() {
     }
   }, [filtered, sort])
 
+  const knownCards = useMemo(() => ordered.filter((card) => isCardDiscovered(card.id, owned)), [ordered, owned])
+
   // La tanda visible vuelve a empezar al cambiar de filtro u orden.
   const [batch, setBatch] = useState<{ readonly list: readonly CardDefinition[]; readonly count: number }>({ list: ordered, count: BATCH })
   const shown = batch.list === ordered ? batch.count : BATCH
@@ -222,7 +225,7 @@ export function GalleryPage() {
       ) : <LockedCard key={card.id} card={card} className={styles.lockedCard!} onSelect={() => setInspected(card)} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
       {shown < ordered.length && <div ref={sentinel} className={styles.more}><button type="button" className={styles.headerButton} onClick={showMore}>Ver más cartas</button></div>}
       {shownCard && !isCardDiscovered(shownCard.id, owned) && <ForgeDialog card={shownCard} onClose={closeInspector} />}
-      <CardInspector card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
+      <CardInspector card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} navigation={cardWalk(knownCards, shownCard, setInspected)} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
   )

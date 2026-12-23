@@ -1,0 +1,60 @@
+/* El tamaño sale de la caja que la contiene: el objeto siempre cabe entero. */
+.showcase {
+  --ratio: calc(272 / 414);
+  --tall: min(97cqh, calc(98cqw / var(--ratio)));
+  position: relative; width: calc(var(--tall) * var(--ratio)); height: var(--tall); margin-bottom: calc(var(--tall) * .035); perspective: 1500px;
+}
+.showcase[data-square] { --ratio: calc(272 / 314); --tall: min(88cqh, calc(98cqw / var(--ratio))); margin-bottom: calc(var(--tall) * .1); }
+.showcase[data-mount='card'] { --ratio: calc(1024 / 1536); --tall: min(91cqh, calc(92cqw / var(--ratio))); margin-bottom: calc(var(--tall) * .075); }
+
+/* Adorno que se sale de la caja: nunca debe quedarse con un clic. */
+.aura, .rays, .dais { pointer-events: none; }
+.aura { position: absolute; inset: 2% -14%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--inspection-accent) 62%, transparent), transparent); filter: blur(1.6rem); opacity: .6; animation: breathe 5.5s ease-in-out infinite; }
+/* Raras y míticas se anuncian con rayos: más densos cuanto más valiosa. */
+.rays { display: none; position: absolute; left: 50%; top: 46%; width: 190%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; mix-blend-mode: screen; animation: spin 70s linear infinite; mask: radial-gradient(closest-side, #000 25%, transparent 92%); }
+.showcase[data-rarity='rare'] .rays { display: block; opacity: .30; background: repeating-conic-gradient(from 0deg, #f3cf7a 0 2.2deg, transparent 5deg 24deg); filter: blur(5px); }
+.showcase[data-rarity='mythic'] .rays { display: block; opacity: .55; background: repeating-conic-gradient(from 0deg, #ffd98a 0 2deg, transparent 5deg 13deg, color-mix(in srgb, var(--inspection-accent) 80%, #fff) 15deg 17deg, transparent 21deg 30deg); filter: blur(5px); }
+.dais { position: absolute; left: 50%; bottom: calc(var(--tall) * -.115); width: 128%; max-width: 100cqw; translate: -50% 0; filter: drop-shadow(0 0 1.1rem color-mix(in srgb, var(--inspection-accent) 70%, transparent)); }
+.showcase[data-mount='card'] .dais { width: 150%; bottom: calc(var(--tall) * -.13); }
+
+.lean { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--lean-x, 0) * 9deg)) rotateX(calc(var(--lean-y, 0) * -6deg)); transition: transform 260ms cubic-bezier(.2,.7,.3,1); }
+.enter { position: absolute; inset: 0; transform-style: preserve-3d; animation: enter 760ms cubic-bezier(.16,.86,.28,1) both; }
+.turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 720ms cubic-bezier(.5,.05,.2,1); }
+.turn[data-flipped] { transform: rotateY(180deg); }
+.front, .back { position: absolute; inset: 0; backface-visibility: hidden; }
+.front[aria-hidden] { pointer-events: none; }
+.back { transform: rotateY(180deg); pointer-events: none; }
+.front > article { width: 100%; }
+.showcase[data-mount='card'] .front { filter: drop-shadow(0 1.4rem 1.6rem #000b); }
+
+.framed { position: absolute; inset: 0; filter: drop-shadow(0 1.2rem 1.6rem #000c); }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+.opening { position: absolute; left: 13%; top: 16.2%; width: 74%; height: 72.9%; overflow: hidden; background: #07080d; box-shadow: inset 0 0 0 1px #000; }
+.opening::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; box-shadow: inset 0 0 1.1rem .2rem #000a; }
+.showcase[data-square] .opening { top: 21.4%; height: 64.2%; }
+.showcase[data-square] .crest { top: 14.02%; }
+.showcase[data-square] .seal { top: 91.4%; }
+/* Las cuatro gemas de las esquinas toman el color de la facción. */
+.gems { --gem: radial-gradient(circle closest-side, var(--inspection-accent) 72%, transparent 100%) no-repeat; --s: 5.6% 3.7%; --t: 12.6%; --b: 92.9%; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color; background: var(--gem) 7.1% var(--t) / var(--s), var(--gem) 92.9% var(--t) / var(--s), var(--gem) 7.1% var(--b) / var(--s), var(--gem) 92.9% var(--b) / var(--s); }
+.showcase[data-square] .gems { --s: 5.6% 4.85%; --t: 16.9%; --b: 90.5%; }
+.bleed { position: absolute; z-index: 0; inset: -14%; background: center / cover; filter: blur(1.5rem) brightness(.62) saturate(1.2); }
+.art { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+.crest { position: absolute; left: 50%; top: 10.63%; width: 13.4%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; object-fit: cover; filter: drop-shadow(0 0 .5rem color-mix(in srgb, var(--inspection-accent) 85%, transparent)); }
+.seal { position: absolute; left: 50%; top: 93.5%; display: grid; width: 7.2%; aspect-ratio: 1; translate: -50% -50%; place-items: center; }
+.seal > * { width: 100%; height: 100%; }
+.seal svg { width: 100%; height: 100%; }
+.backArt { display: block; width: 100%; height: 100%; object-fit: cover; }
+.showcase[data-mount='card'] .backArt { border-radius: 4.5% / 3%; box-shadow: 0 1.4rem 2rem #000b, 0 0 0 2px #1a130a; }
+
+/* Destello: una franja de luz que recorre la pieza según se inclina. */
+.glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: linear-gradient(115deg, transparent 30%, #fff9 46%, #fff0c8 50%, #fff9 54%, transparent 70%) calc(50% + var(--lean-x, 0) * 45%) 50% / 260% 100% no-repeat; opacity: .55; }
+.showcase[data-mount='art'] .glare { left: 13%; top: 16.2%; right: 13%; bottom: 10.9%; }
+.showcase[data-square] .glare { top: 21.4%; bottom: 14.4%; }
+.showcase[data-mount='card'] .glare { border-radius: 4.5% / 3%; opacity: .32; }
+
+@keyframes enter { from { transform: translateY(-5%) rotateY(-184deg) scale(.86); } 70% { transform: translateY(0) rotateY(7deg) scale(1.01); } }
+@keyframes breathe { 50% { opacity: .86; transform: scale(1.05); } }
+@keyframes spin { to { rotate: 360deg; } }
+.showcase[data-quiet] .enter, .showcase[data-quiet] .aura, .showcase[data-quiet] .rays { animation: none; }
+.showcase[data-quiet] .turn, .showcase[data-quiet] .lean { transition: none; }
+@media (prefers-reduced-motion: reduce) { .enter, .aura, .rays { animation: none; } .turn, .lean { transition: none; } }

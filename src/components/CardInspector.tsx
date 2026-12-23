@@ -5,9 +5,12 @@ import type { CardDefinition, ManaCost } from '../game/types';
 import { Card, CARD_TYPE_LABELS, formatManaCost } from './Card';
 import type { CardStatus, CardStatValues } from './Card';
 import { FactionSigil, FACTION_LABELS } from './FactionSigil';
-import { GlossaryText } from './GlossaryText';
+import { CARD_GLOSSARY, GlossaryText } from './GlossaryText';
+import { CardShowcase } from './inspector/CardShowcase';
+import { InspectorWorld } from './inspector/InspectorWorld';
+import { KeywordGlyph, keywordIdentity, keywordStyle } from './keywordIdentity';
 import { RarityGem, RARITY_LABELS } from './RarityGem';
-import { KEYWORD_LABELS } from '../utils/cardLabels';
+import { KEYWORD_LABELS, totalCost } from '../utils/cardLabels';
 import { withBase } from '../utils/assets';
 import { FACTION_BY_ID } from '../game/factions';
 import { FullArtwork } from './FullArtwork';
@@ -32,9 +35,10 @@ export interface CardInspectorProps {
   readonly playable?: boolean;
   readonly statusEffects?: readonly CardStatus[];
   readonly className?: string;
+  /** Recorrido de la lista de la que viene la carta, si viene de una. */
+  readonly navigation?: CardInspectorNavigation;
   readonly onClose: () => void;
 }
-
 
 const focusableSelector = [
   'button:not([disabled])',
@@ -45,6 +49,37 @@ const focusableSelector = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
+/** Trazos de la botonera: propios y monocromos, como los de GameIcon. */
+const TOOL_ICONS = {
+  art: 'M3 4h18v16H3ZM3 16l5-5 4 4 3-3 6 6M15.5 8.5a1.5 1.5 0 1 0 .01 0Z',
+  card: 'M6 2h12v20H6ZM8.5 5h7v7h-7ZM8.5 15h7M8.5 18h5',
+  demo: 'M7 4v16l13-8Z',
+  clean: 'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6',
+  back: 'M5 9a8 8 0 0 1 14-1M19 3v5h-5M19 15a8 8 0 0 1-14 1M5 21v-5h5',
+  favorite: 'm12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7Z',
+  save: 'M12 3v12M7 10l5 5 5-5M4 19h16',
+  previous: 'M15 4 7 12l8 8',
+  next: 'm9 4 8 8-8 8',
+  close: 'M5 5l14 14M19 5 5 19',
+} as const;
+
+function ToolIcon({ name, filled = false }: { readonly name: keyof typeof TOOL_ICONS; readonly filled?: boolean }) {
+  return (
+    <span className={styles.toolIcon} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d={TOOL_ICONS[name]} /></svg>
+    </span>
+  );
+}
+
+function Medallion({ label, value, tone, detail }: { readonly label: string; readonly value: string | number; readonly tone: string; readonly detail?: string }) {
+  return (
+    <li className={styles.medallion} data-tone={tone} title={detail}>
+      <strong>{value}</strong>
+      <span>{label}</span>
+    </li>
+  );
+}
+
 function MetaItem({ label, value }: { readonly label: string; readonly value: string | number }) {
   return (
     <div className={styles.metaItem}>
@@ -52,6 +87,14 @@ function MetaItem({ label, value }: { readonly label: string; readonly value: st
       <dd>{value}</dd>
     </div>
   );
+}
+
+/** Una carta dentro de una lista: permite pasar a la anterior y a la siguiente. */
+export interface CardInspectorNavigation {
+  readonly index: number;
+  readonly total: number;
+  readonly onPrevious?: () => void;
+  readonly onNext?: () => void;
 }
 
 export function CardInspector({
@@ -66,6 +109,7 @@ export function CardInspector({
   playRecord,
   story,
   className,
+  navigation,
   onClose,
 }: CardInspectorProps) {
   const visible = (open ?? isOpen ?? true) && card !== null;
@@ -74,6 +118,10 @@ export function CardInspector({
   const titleId = useId();
   const descriptionId = useId();
   const [view, setView] = useState<'art' | 'card' | 'clean' | 'back' | 'demo'>('art');
+  // Lo último que se vio de frente: ahí se vuelve al apagar «Dorso» o «Solo arte».
+  const [mount, setMount] = useState<'art' | 'card'>('art');
+  const [ratio, setRatio] = useState(2 / 3);
+  const { onPrevious, onNext } = navigation ?? {};
   const favoriteCards = usePreferences((s) => s.favoriteCards);
   const toggleFavoriteCard = usePreferences((s) => s.toggleFavoriteCard);
   const isFavorite = card ? favoriteCards.includes(card.id) : false;
@@ -84,22 +132,32 @@ export function CardInspector({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const focusFrame = window.requestAnimationFrame(() => closeRef.current?.focus());
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
+  }, [visible]);
 
+  useEffect(() => {
+    if (!visible) return;
     const handleDocumentKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey || (event.target instanceof HTMLElement && event.target.matches('input, select, textarea'))) return;
+      const step = event.key === 'ArrowLeft' ? onPrevious : event.key === 'ArrowRight' ? onNext : undefined;
+      if (step) {
+        event.preventDefault();
+        step();
       }
     };
     document.addEventListener('keydown', handleDocumentKeyDown);
 
-    return () => {
-      window.cancelAnimationFrame(focusFrame);
-      document.removeEventListener('keydown', handleDocumentKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previouslyFocused?.focus();
-    };
-  }, [onClose, visible]);
+    return () => document.removeEventListener('keydown', handleDocumentKeyDown);
+  }, [onClose, onPrevious, onNext, visible]);
 
   if (!visible || card === null) return null;
 
@@ -125,152 +183,145 @@ export function CardInspector({
     }
   };
 
-  const closeFromBackdrop = (event: MouseEvent<HTMLDivElement>) => {
+  // Fuera de la pieza, del panel y de los botones, un clic en el escenario cierra.
+  const closeFromBackdrop = (event: MouseEvent<HTMLElement>) => {
     if (event.target === event.currentTarget) onClose();
   };
+  const show = (next: typeof view) => {
+    if (next === 'art' || next === 'card') setMount(next);
+    setView(next);
+  };
+  const toggle = (next: 'clean' | 'back' | 'demo') => show(view === next ? mount : next);
+  const effectiveCost = cost ?? card.cost;
+  const identities = card.keywords.map((keyword) => {
+    const label = KEYWORD_LABELS[keyword];
+    const entry = CARD_GLOSSARY.find((candidate) => candidate.terms.includes(label));
+    return { keyword, label, definition: entry?.definition, identity: keywordIdentity(entry?.id ?? keyword), style: keywordStyle(entry?.id ?? keyword) };
+  });
 
   return (
-    <div className={styles.backdrop} onMouseDown={closeFromBackdrop}
-      style={{ '--inspection-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties}>
-      <div
-        className={styles.artHaze}
-        data-faction={card.faction}
-        style={{ backgroundImage: `url(${withBase(card.art.webp)})` }}
-        aria-hidden="true"
-      />
+    <div className={styles.backdrop} style={{ '--inspection-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties}>
+      <InspectorWorld key={card.faction} card={card} />
       <div
         className={[styles.dialog, className].filter(Boolean).join(' ')}
         data-clean={view === 'clean' || undefined}
+        data-rarity={card.rarity}
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         onKeyDown={trapFocus}
+        onMouseDown={closeFromBackdrop}
       >
-        <span className={styles.ambientGlow} data-faction={card.faction} aria-hidden="true" />
-        <button className={styles.close} ref={closeRef} type="button" onClick={onClose} aria-label="Cerrar inspección">
-          <span aria-hidden="true">×</span>
-        </button>
-
-        <div className={styles.cardStage}>
-          <div className={styles.viewControls} role="group" aria-label="Vista de la carta">
-            <button type="button" aria-pressed={view === 'art'} onClick={() => setView('art')}>Ilustración</button>
-            <button type="button" aria-pressed={view === 'card'} onClick={() => setView('card')}>Carta completa</button>
-            {card.type !== 'mana' && <button type="button" aria-pressed={view === 'demo'} onClick={() => setView(view === 'demo' ? 'art' : 'demo')}>▶ Cómo funciona</button>}
-            <button type="button" aria-pressed={view === 'clean'} onClick={() => setView(view === 'clean' ? 'art' : 'clean')}>Solo arte</button>
-            <button type="button" aria-pressed={view === 'back'} onClick={() => setView(view === 'back' ? 'art' : 'back')}>↻ Dorso</button>
-            <button type="button" aria-pressed={isFavorite} onClick={() => toggleFavoriteCard(card.id)} title={isFavorite ? 'Quitar de favoritas' : 'Marcar como favorita'}>
-              {isFavorite ? '★ Favorita' : '☆ Favorita'}
-            </button>
-            <a
-              href={withBase(card.art.webp)}
-              download={`${card.id}.webp`}
-              style={{ textDecoration: 'none', color: 'inherit', padding: '5px 10px', borderRadius: 8, border: '1px solid rgba(239,202,119,0.28)', fontSize: 12 }}
-              title="Descargar ilustración"
-            >
-              ⬇ Fondo
-            </a>
-          </div>
-          <div className={styles.exhibit} data-view={view}>
-            {view === 'card' ? (
-              <Card card={card} size="inspect" playable={playable} statusEffects={statusEffects} combatStats={combatStats} cost={cost} />
-            ) : view === 'demo' ? (
-              <Suspense fallback={<p>Preparando la mesa…</p>}><CardDemo card={card} /></Suspense>
-            ) : view === 'back' ? (
-              <div
-                style={{
-                  width: 280,
-                  height: 392,
-                  borderRadius: 18,
-                  padding: 24,
-                  display: 'grid',
-                  placeItems: 'center',
-                  textAlign: 'center',
-                  background: `radial-gradient(circle at 50% 35%, ${FACTION_BY_ID[card.faction].accentColor}33, rgba(10,12,20,0.96) 72%)`,
-                  border: `2px solid ${FACTION_BY_ID[card.faction].accentColor}`,
-                  boxShadow: '0 22px 48px rgba(0,0,0,0.65)',
-                }}
-              >
-                <div style={{ display: 'grid', gap: 12, placeItems: 'center' }}>
-                  <FactionSigil faction={card.faction} size="large" decorative />
-                  <strong style={{ fontFamily: 'var(--epic)', color: 'var(--gold)', letterSpacing: '0.1em' }}>{FACTION_LABELS[card.faction]}</strong>
-                  <small style={{ color: 'var(--muted)', fontStyle: 'italic' }}>{FACTION_BY_ID[card.faction].description}</small>
-                  <span style={{ fontSize: 11, opacity: 0.7 }}>Crónicas del Nexo</span>
-                </div>
-              </div>
-            ) : (
-              <FullArtwork key={card.id} card={card} className={styles.fullArtwork} />
-            )}
-          </div>
-          <p className={styles.shortcutHint}>Pulsa <kbd>Esc</kbd> para cerrar</p>
+        <div className={styles.corner}>
+          {navigation && (
+            <div className={styles.navigation}>
+              <button type="button" onClick={onPrevious} disabled={!onPrevious} aria-label="Carta anterior" title="Carta anterior (←)"><ToolIcon name="previous" /></button>
+              <span aria-live="polite"><b>{navigation.index + 1}</b> de {navigation.total}</span>
+              <button type="button" onClick={onNext} disabled={!onNext} aria-label="Carta siguiente" title="Carta siguiente (→)"><ToolIcon name="next" /></button>
+            </div>
+          )}
+          <button className={styles.close} ref={closeRef} type="button" onClick={onClose} aria-label="Cerrar inspección" title="Cerrar (Esc)"><ToolIcon name="close" /></button>
         </div>
 
-        {view !== 'clean' && (
+        <div className={styles.viewControls} role="group" aria-label="Vista de la carta">
+          <button type="button" aria-pressed={view === 'art'} onClick={() => show('art')}><ToolIcon name="art" />Ilustración</button>
+          <button type="button" aria-pressed={view === 'card'} onClick={() => show('card')}><ToolIcon name="card" />Carta completa</button>
+          {card.type !== 'mana' && <button type="button" aria-pressed={view === 'demo'} onClick={() => toggle('demo')}><ToolIcon name="demo" filled />Cómo funciona</button>}
+          <button type="button" aria-pressed={view === 'clean'} onClick={() => toggle('clean')}><ToolIcon name="clean" />Solo arte</button>
+          <button type="button" aria-pressed={view === 'back'} onClick={() => toggle('back')}><ToolIcon name="back" />Dorso</button>
+          <button type="button" aria-pressed={isFavorite} data-gold={isFavorite || undefined} onClick={() => toggleFavoriteCard(card.id)} title={isFavorite ? 'Quitar de favoritas' : 'Marcar como favorita'}>
+            <ToolIcon name="favorite" filled={isFavorite} />Favorita
+          </button>
+          <a href={withBase(card.art.webp)} download={`${card.id}.webp`} title="Descargar ilustración"><ToolIcon name="save" />Guardar</a>
+        </div>
+
+        <div className={styles.exhibit} data-view={view} style={{ '--art-ratio': ratio } as CSSProperties} onMouseDown={closeFromBackdrop}>
+          {view === 'demo' ? (
+            <div className={styles.demo}><Suspense fallback={<p>Preparando la mesa…</p>}><CardDemo card={card} /></Suspense></div>
+          ) : view === 'clean' ? (
+            <FullArtwork key={card.id} card={card} className={styles.fullArtwork!} onRatio={setRatio} />
+          ) : (
+            <CardShowcase card={card} mount={view === 'back' ? 'card' : mount} flipped={view === 'back'}>
+              {(mount === 'card' || view === 'back') && <Card card={card} size="inspect" playable={playable} statusEffects={statusEffects} combatStats={combatStats} cost={cost} />}
+            </CardShowcase>
+          )}
+        </div>
+
+        {view === 'clean' ? <h2 className={styles.srDescription} id={titleId}>{card.name}</h2> : (
           <section className={styles.details}>
-          <header className={styles.heading}>
-            <div className={styles.identity}>
-              <FactionSigil faction={card.faction} size="large" />
-              <div>
-                <p className={styles.eyebrow}>{FACTION_LABELS[card.faction]} · {typeLabel}</p>
-                <h2 id={titleId}>{card.name}</h2>
+            <div className={styles.scroll} key={card.id}>
+              <header className={styles.heading}>
+                <FactionSigil faction={card.faction} size="large" className={styles.sigil!} />
+                <div>
+                  <p className={styles.eyebrow}>{FACTION_LABELS[card.faction]} · {typeLabel}</p>
+                  <h2 id={titleId}>{card.name}</h2>
+                  <p className={styles.rarity} data-rarity={card.rarity}>
+                    <RarityGem rarity={card.rarity} compact decorative />
+                    <span>{RARITY_LABELS[card.rarity]}</span>
+                    {card.unique && <span className={styles.uniqueTag}>✦ Única</span>}
+                  </p>
+                </div>
+              </header>
+
+              <p className={styles.srDescription} id={descriptionId}>
+                Vista detallada de {card.name}. Los términos subrayados incluyen una definición contextual.
+              </p>
+
+              <ul className={styles.medallions} aria-label="Características">
+                <Medallion label="Coste" tone="coste" value={totalCost(effectiveCost.generic, effectiveCost.colored)} detail={formatManaCost(effectiveCost)} />
+                {card.attack !== undefined && <Medallion label="Ataque" tone="ataque" value={combatStats?.attack ?? card.attack} />}
+                {card.health !== undefined && <Medallion label="Vida" tone="vida" value={combatStats?.maxHealth !== undefined ? `${combatStats.health ?? card.health}/${combatStats.maxHealth}` : combatStats?.health ?? card.health} />}
+                {card.resistance !== undefined && <Medallion label="Resistencia" tone="escudo" value={combatStats?.resistance ?? card.resistance} />}
+                {card.range !== undefined && <Medallion label="Alcance" tone="alcance" value={card.range} />}
+                {card.movement !== undefined && <Medallion label="Movimiento" tone="paso" value={card.movement} />}
+              </ul>
+
+              <div className={styles.rulesPanel}>
+                <h3>Texto de reglas</h3>
+                <p><GlossaryText text={card.rules} /></p>
               </div>
+
+              {identities.length > 0 && (
+                <ul className={styles.tags} aria-label="Palabras clave">
+                  {identities.map(({ keyword, label, definition, identity, style }) => (
+                    <li key={keyword} style={style}>
+                      <KeywordGlyph glyph={identity.glyph} />
+                      <p><strong>{label}</strong>{definition && <span>{definition}</span>}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {statusEffects.length > 0 && (
+                <p className={styles.stateNote}>
+                  Esta copia tiene {statusEffects.length} {statusEffects.length === 1 ? 'estado activo' : 'estados activos'}.
+                  {view === 'art' ? ' Abre «Carta completa» para consultarlos.' : ' Se muestran sobre la carta.'}
+                </p>
+              )}
+
+              <blockquote className={styles.flavor}>«{card.flavor}»</blockquote>
+
+              {story && (
+                <section className={styles.story} data-testid="historia-carta" data-status={story.status}>
+                  <h3>Historia</h3>
+                  {story.status === 'unlocked'
+                    ? <p>{story.text}</p>
+                    : <p className={styles.storyLocked}>Juégala {story.remaining} {story.remaining === 1 ? 'partida más' : 'partidas más'} para desbloquear su historia.</p>}
+                </section>
+              )}
+
+              <dl className={styles.metadata}>
+                <MetaItem label="Coste exacto" value={formatManaCost(effectiveCost)} />
+                {cost && <MetaItem label="Coste impreso" value={formatManaCost(card.cost)} />}
+                {costExplanation && <MetaItem label="Modificadores de coste" value={costExplanation} />}
+                {playRecord && <MetaItem label="Tus partidas" value={playRecord} />}
+                <MetaItem label="Colección" value={`${card.set} · ${String(card.collectorNumber).padStart(3, '0')}`} />
+                <MetaItem label="Artista" value={card.artist} />
+              </dl>
             </div>
-            <div className={styles.rarity}>
-              <RarityGem rarity={card.rarity} />
-              <span>{RARITY_LABELS[card.rarity]}</span>
-            </div>
-          </header>
-
-          <p className={styles.srDescription} id={descriptionId}>
-            Vista detallada de {card.name}. Los términos subrayados incluyen una definición contextual.
-          </p>
-
-          <div className={styles.rulesPanel}>
-            <span className={styles.sectionLabel}>Texto de reglas</span>
-            <p><GlossaryText text={card.rules} /></p>
-          </div>
-
-          <blockquote className={styles.flavor}>«{card.flavor}»</blockquote>
-
-          {story && (
-            <section className={styles.story} data-testid="historia-carta" data-status={story.status}>
-              <span className={styles.sectionLabel}>Historia</span>
-              {story.status === 'unlocked'
-                ? <p>{story.text}</p>
-                : <p className={styles.storyLocked}>Juégala {story.remaining} {story.remaining === 1 ? 'partida más' : 'partidas más'} para desbloquear su historia.</p>}
-            </section>
-          )}
-
-          <dl className={styles.metadata}>
-            <MetaItem label="Coste" value={formatManaCost(cost ?? card.cost)} />
-            {cost && <MetaItem label="Coste impreso" value={formatManaCost(card.cost)} />}
-            {costExplanation && <MetaItem label="Modificadores de coste" value={costExplanation} />}
-            {playRecord && <MetaItem label="Tus partidas" value={playRecord} />}
-            {card.attack !== undefined && <MetaItem label="Ataque" value={combatStats?.attack ?? card.attack} />}
-            {card.health !== undefined && <MetaItem label="Vida" value={combatStats?.health ?? card.health} />}
-            {combatStats?.maxHealth !== undefined && <MetaItem label="Vida máxima actual" value={combatStats.maxHealth} />}
-            {card.resistance !== undefined && <MetaItem label="Resistencia" value={combatStats?.resistance ?? card.resistance} />}
-            {card.range !== undefined && <MetaItem label="Alcance" value={card.range} />}
-            {card.movement !== undefined && <MetaItem label="Movimiento" value={card.movement} />}
-            <MetaItem label="Colección" value={`${card.set} · ${String(card.collectorNumber).padStart(3, '0')}`} />
-            <MetaItem label="Artista" value={card.artist} />
-          </dl>
-
-          {(card.unique || card.keywords.length > 0) && (
-            <div className={styles.tags} aria-label="Palabras clave">
-              {card.unique && <span className={styles.uniqueTag}>✦ Única</span>}
-              {card.keywords.map((keyword) => <span key={keyword}>{KEYWORD_LABELS[keyword]}</span>)}
-            </div>
-          )}
-
-          {statusEffects.length > 0 && (
-            <p className={styles.stateNote}>
-              Esta copia tiene {statusEffects.length} {statusEffects.length === 1 ? 'estado activo' : 'estados activos'}.
-              {view === 'art' ? ' Abre «Carta completa» para consultarlos.' : ' Se muestran sobre la carta.'}
-            </p>
-          )}
-        </section>
+          </section>
         )}
       </div>
     </div>
