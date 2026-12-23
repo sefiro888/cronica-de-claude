@@ -9,6 +9,8 @@ import { CARD_GLOSSARY, GlossaryText } from './GlossaryText';
 import { ArtVariantPanel } from './inspector/ArtVariantPanel';
 import { CardShowcase } from './inspector/CardShowcase';
 import { InspectorWorld } from './inspector/InspectorWorld';
+import { GlossaryAnimation, hasGlossaryAnimation } from './GlossaryAnimation';
+import { saveWallpaper } from '../utils/wallpaper';
 import { KeywordGlyph, keywordIdentity, keywordStyle } from './keywordIdentity';
 import { RarityGem, RARITY_LABELS } from './RarityGem';
 import { KEYWORD_LABELS, totalCost } from '../utils/cardLabels';
@@ -63,6 +65,7 @@ const TOOL_ICONS = {
   back: 'M5 9a8 8 0 0 1 14-1M19 3v5h-5M19 15a8 8 0 0 1-14 1M5 21v-5h5',
   favorite: 'm12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7Z',
   save: 'M12 3v12M7 10l5 5 5-5M4 19h16',
+  wallpaper: 'M3 4h18v12H3ZM9 20h6M12 16v4M3 13l5-4 4 3 3-2 6 4',
   previous: 'M15 4 7 12l8 8',
   next: 'm9 4 8 8-8 8',
   close: 'M5 5l14 14M19 5 5 19',
@@ -127,6 +130,7 @@ export function CardInspector({
   // Lo último que se vio de frente: ahí se vuelve al apagar «Dorso» o «Solo arte».
   const [mount, setMount] = useState<'art' | 'card'>('art');
   const [ratio, setRatio] = useState(2 / 3);
+  const [saving, setSaving] = useState<'busy' | 'failed'>();
   const { onPrevious, onNext } = navigation ?? {};
   const favoriteCards = usePreferences((s) => s.favoriteCards);
   const toggleFavoriteCard = usePreferences((s) => s.toggleFavoriteCard);
@@ -202,10 +206,14 @@ export function CardInspector({
   };
   const toggle = (next: 'clean' | 'back' | 'demo') => show(view === next ? mount : next);
   const effectiveCost = cost ?? card.cost;
+  const wallpaper = async () => {
+    setSaving('busy');
+    setSaving(await saveWallpaper(card).catch(() => false) ? undefined : 'failed');
+  };
   const identities = card.keywords.map((keyword) => {
     const label = KEYWORD_LABELS[keyword];
     const entry = CARD_GLOSSARY.find((candidate) => candidate.terms.includes(label));
-    return { keyword, label, definition: entry?.definition, identity: keywordIdentity(entry?.id ?? keyword), style: keywordStyle(entry?.id ?? keyword) };
+    return { keyword, label, term: entry?.id, definition: entry?.definition, identity: keywordIdentity(entry?.id ?? keyword), style: keywordStyle(entry?.id ?? keyword) };
   });
 
   return (
@@ -244,6 +252,9 @@ export function CardInspector({
             <ToolIcon name="favorite" filled={isFavorite} />Favorita
           </button>
           <a href={withBase(card.art.webp)} download={`${card.id}.webp`} title="Descargar ilustración"><ToolIcon name="save" />Guardar</a>
+          <button type="button" disabled={saving === 'busy'} onClick={wallpaper} title="Fondo de escritorio de 2560 × 1440 con esta ilustración" data-testid="fondo-escritorio">
+            <ToolIcon name="wallpaper" /><span aria-live="polite">{saving === 'busy' ? 'Pintando…' : saving === 'failed' ? 'No se pudo' : 'Fondo'}</span>
+          </button>
         </div>
 
         <div className={styles.exhibit} data-view={view} style={{ '--art-ratio': ratio } as CSSProperties} onMouseDown={closeFromBackdrop}>
@@ -295,10 +306,12 @@ export function CardInspector({
 
               {identities.length > 0 && (
                 <ul className={styles.tags} aria-label="Palabras clave">
-                  {identities.map(({ keyword, label, definition, identity, style }) => (
-                    <li key={keyword} style={style}>
+                  {identities.map(({ keyword, label, term, definition, identity, style }) => (
+                    <li key={keyword} style={style} data-animated={(term && hasGlossaryAnimation(term)) || undefined}>
                       <KeywordGlyph glyph={identity.glyph} />
                       <p><strong>{label}</strong>{definition && <span>{definition}</span>}</p>
+                      {/* F37: la palabra clave en acción, para quien aún no la conoce. */}
+                      {term && <GlossaryAnimation id={term} />}
                     </li>
                   ))}
                 </ul>

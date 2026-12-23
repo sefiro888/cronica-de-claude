@@ -1,5 +1,6 @@
 import { useThree } from '@react-three/fiber'
 import { useEffect } from 'react'
+import { useThreshold } from '../layout/thresholdStore'
 
 /**
  * Mejora 85 · precompilar toda la escena. Lo que está en el encuadre se
@@ -26,6 +27,8 @@ export function ScenePrecompile() {
       } catch {
         // Sin soporte, el render normal compilará cada material al usarlo.
       }
+      // F31: el tirón de compilar queda detrás de la puerta; ahora ya puede abrirse.
+      useThreshold.setState({ ready: true })
     }
     if (typeof window.requestIdleCallback === 'function') {
       const handle = window.requestIdleCallback(prepare, { timeout: 1500 })

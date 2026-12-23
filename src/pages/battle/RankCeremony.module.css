@@ -1,0 +1,15 @@
+.stage { position: absolute; z-index: 6; inset: 0; display: grid; align-content: center; justify-items: center; gap: 4px; overflow: hidden; pointer-events: none; border-radius: inherit; background: radial-gradient(ellipse 80% 75% at 50% 44%, color-mix(in srgb, var(--accent) 30%, #07090f), #05070c 72%); animation: stageLife 3400ms ease both; }
+.burst { position: absolute; left: 50%; top: 42%; width: 900px; aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 34%, transparent) 0 5deg, transparent 5deg 15deg); mask: radial-gradient(circle, #000 10%, transparent 62%); animation: burstTurn 9s linear infinite, burstIn 900ms 250ms ease-out both; }
+.crest { position: relative; display: grid; place-items: center; width: 190px; height: 190px; margin-bottom: 14px; animation: crestIn 800ms cubic-bezier(.2, 1.4, .4, 1) both; }
+.crest > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.crest > :last-child { --sigil-size: 92px; scale: 1.7; filter: drop-shadow(0 0 22px var(--accent)); }
+.stage small { color: #efe5cf; font: 600 17px var(--display); animation: lineIn 500ms 620ms both; }
+.stage strong { color: #fff8e6; font: 800 clamp(42px, 6vw, 66px)/1 var(--epic); text-shadow: 0 0 36px var(--accent), 0 3px 14px #000; animation: rankIn 700ms 760ms cubic-bezier(.2, .8, .2, 1) both; }
+.people { margin-top: 6px; color: color-mix(in srgb, var(--accent) 55%, #fff); font: 600 20px var(--epic); animation: lineIn 500ms 1050ms both; }
+@keyframes stageLife { 0% { opacity: 0; } 7%, 86% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes burstTurn { to { rotate: 1turn; } }
+@keyframes burstIn { from { opacity: 0; scale: .3; } }
+@keyframes crestIn { from { opacity: 0; transform: scale(.4); } }
+@keyframes rankIn { from { opacity: 0; letter-spacing: .3em; filter: blur(9px); } }
+@keyframes lineIn { from { opacity: 0; transform: translateY(10px); } }
+@media (max-height: 820px) { .crest { width: 150px; height: 150px; } .crest > :last-child { --sigil-size: 74px; scale: 1.4; } }

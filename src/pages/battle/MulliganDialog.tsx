@@ -85,6 +85,7 @@ export function MulliganDialog({ hand, selectedIds, onToggle, onConfirm, ownComm
                 ref={index === 0 ? firstCard : undefined}
                 className={`${styles.mulliganCard} ${presentation.card}`}
                 data-selected={selected}
+                data-mulligan-card={instance.instanceId}
                 aria-pressed={selected}
                 onClick={() => onToggle(instance.instanceId)}
               >

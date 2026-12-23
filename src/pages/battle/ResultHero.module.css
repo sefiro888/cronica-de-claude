@@ -204,6 +204,7 @@
 .progress li[data-kind='desafio'] { --tone: #ff9d5c; }
 .progress li[data-kind='medalla'] { --tone: #ffe08a; }
 .progress li[data-kind='conquista'] { --tone: #7fdba4; }
+.progress li[data-kind='rango'] { --tone: #fff0bd; }
 .progress li[data-kind='temporada'] { --tone: #a9dcff; }
 @keyframes progressIn { from { opacity: 0; transform: translateX(-14px); } }
 @media (prefers-reduced-motion: reduce) { .progress li { animation: none; } }

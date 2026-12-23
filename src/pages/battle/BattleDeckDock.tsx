@@ -1,10 +1,12 @@
-import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '../../game'
 import { FactionSigil } from '../../components/FactionSigil'
 import { SCENARIO_ENVIRONMENTS, type SceneId } from '../../battle/scenarioEnvironments'
 import { withBase } from '../../utils/assets'
 import { activeBack } from '../../progress/cardBacks'
 import { useProgress } from '../../progress/store'
+import { playSynthCue } from '../../services/audio'
+import { usePreferences } from '../../store/preferences'
 import { useCollection } from '../../store/collection'
 import styles from './BattleDeckDock.module.css'
 
@@ -14,10 +16,12 @@ interface BattleDeckDockProps {
   readonly scenario: SceneId
   readonly draw?: { readonly eventId: string; readonly targetId: string; readonly card: CardDefinition; readonly durationMs: number }
   readonly reducedMotion?: boolean
+  /** F41: se baraja una vez por partida, cuando ya están de vuelta las cartas de la mano inicial. */
+  readonly shuffle?: { readonly key: number; readonly delayMs: number } | undefined
 }
 
 /** El mazo es una presencia física al lado de la mesa; solo enseña la carta tras robarla. */
-export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }: BattleDeckDockProps) {
+export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion, shuffle }: BattleDeckDockProps) {
   const stackRef = useRef<HTMLDivElement>(null)
   const [flight, setFlight] = useState<{ eventId: string; x: number; y: number }>()
   const sourceArt = useMemo(() => Object.values(CARD_BY_ID).find((card) => card.faction === faction && card.type === 'mana')?.art.webp, [faction])
@@ -26,6 +30,18 @@ export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }
   const back = activeBack(backId, claimed)
   const environment = SCENARIO_ENVIRONMENTS[scenario]
   const eventId = draw?.eventId
+  const shuffleKey = shuffle?.key
+  const shuffleDelay = shuffle?.delayMs ?? 0
+  const [shuffling, setShuffling] = useState<number>()
+  useEffect(() => {
+    if (shuffleKey === undefined || reducedMotion) return undefined
+    const start = window.setTimeout(() => {
+      setShuffling(shuffleKey)
+      if (!usePreferences.getState().muted) playSynthCue('shuffle')
+    }, shuffleDelay)
+    const stop = window.setTimeout(() => setShuffling(undefined), shuffleDelay + 1150)
+    return () => { window.clearTimeout(start); window.clearTimeout(stop) }
+  }, [reducedMotion, shuffleDelay, shuffleKey])
   const targetId = draw?.targetId
   useLayoutEffect(() => {
     if (!eventId || !targetId) return
@@ -42,7 +58,7 @@ export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }
     style={{ '--deck-floor': `url("${withBase(environment.floor)}")`, '--deck-accent': FACTION_BY_ID[faction].accentColor } as CSSProperties}
     role="img" aria-label={`Tu mazo boca abajo: ${count} ${count === 1 ? 'carta' : 'cartas'}`}>
     <span className={styles.pedestal} aria-hidden="true" />
-    <div ref={stackRef} className={styles.stack} data-empty={count === 0 || undefined} aria-hidden="true">
+    <div ref={stackRef} className={styles.stack} data-empty={count === 0 || undefined} data-shuffling={shuffling !== undefined || undefined} aria-hidden="true">
       <span className={styles.layer} /><span className={styles.layer} /><span className={styles.layer} />
       <span className={styles.back}>
         {back ? <img className={styles.chosenBack} src={withBase(back.image)} alt="" /> : <>
@@ -50,6 +66,8 @@ export function BattleDeckDock({ count, faction, scenario, draw, reducedMotion }
           <span className={styles.ornament}><FactionSigil faction={faction} decorative size="medium" /></span>
         </>}
       </span>
+      {shuffling !== undefined && Array.from({ length: 10 }, (_, index) => <span key={index} className={styles.riffle} data-half={index % 2 === 0 ? 'left' : 'right'}
+        style={{ '--turn': index } as CSSProperties}>{back && <img className={styles.chosenBack} src={withBase(back.image)} alt="" />}</span>)}
     </div>
     <span className={styles.readout}><strong>{count}</strong><small>Mazo</small></span>
     {draw && !reducedMotion && <span key={draw.eventId} className={styles.flight} data-testid="deck-drawn-card"

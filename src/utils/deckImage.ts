@@ -3,7 +3,7 @@ import { FACTION_LABELS, totalCost } from './cardLabels'
 import { withBase } from './assets'
 import { essenceArt } from './essences'
 
-const loadImage = (url: string): Promise<HTMLImageElement | undefined> => new Promise((resolve) => {
+export const loadImage = (url: string): Promise<HTMLImageElement | undefined> => new Promise((resolve) => {
   const image = new Image()
   image.onload = () => resolve(image)
   image.onerror = () => resolve(undefined)

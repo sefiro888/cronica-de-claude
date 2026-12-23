@@ -4,6 +4,7 @@ import { unlockedVoices } from '../../progress/commanderVoices'
 import { useProgress } from '../../progress/store'
 import { HURT_QUOTE_DAMAGE, quoteFor, type QuoteMoment } from '../commanderQuotes'
 import { attackKindFor } from '../attackStyle'
+import { idleKindOf } from '../idlePose'
 import { REPLAY_MARK } from '../../store/match'
 import { duckMusic, playSynthCue, type SoundCue } from '../../services/audio'
 import { useMatchStore } from '../../store/match'
@@ -53,6 +54,14 @@ const cueForEvent = (event: AnimationEvent, me: PlayerId, board?: readonly { rea
     case 'victory': return event.actorId === me ? 'victory' : 'defeat'
     default: return undefined
   }
+}
+
+const TRAIT_CUES: Readonly<Record<string, SoundCue>> = { pierce: 'trait-pierce', lifelink: 'trait-lifelink', stun: 'trait-stun', shield: 'trait-shield' }
+
+/** F45 · la voz de la palabra clave que acaba de actuar en el duelo. */
+const traitCue = (exchange: CombatExchange, heard: readonly string[]): SoundCue => {
+  const fresh = [...exchange.attacker.triggered, ...exchange.defender.triggered].find((trait) => !heard.includes(trait))
+  return TRAIT_CUES[fresh ?? ''] ?? 'trait'
 }
 
 /**
@@ -277,6 +286,12 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
       const column = currentEvent.to?.x ?? currentEvent.from?.x
       const pan = column === undefined ? 0 : ((column - 3.5) / 3.5) * 0.6 * (me === 'ai' ? -1 : 1)
       playSynthCue(cue, currentEvent.type === 'turn' || currentEvent.type === 'victory' ? undefined : faction, pan)
+      // Al entrar habla cualquiera; al atacar solo ruge quien tiene garganta para ello.
+      if ((currentEvent.type === 'summon' || currentEvent.type === 'attack') && currentEvent.cardId) {
+        const kind = idleKindOf(currentEvent.cardId, CARD_BY_ID[currentEvent.cardId]?.keywords.includes('flying') ?? false)
+        const roars = kind === 'beast' || kind === 'giant' || kind === 'flyer'
+        if (kind !== 'still' && (currentEvent.type === 'summon' || roars)) playSynthCue(`cry-${kind}`, undefined, pan)
+      }
     }
     // Los canales laterales actualizan estado de React fuera del cuerpo del
     // efecto para no encadenar renders síncronos.
@@ -424,13 +439,14 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
 
   // Cada habilidad que se enciende en el duelo suena una vez: el brillo
   // dorado se ve, pero entre el golpe y el daño se perdía sin un aviso sonoro.
-  const triggeredRef = useRef({ key: '', count: 0 })
+  const triggeredRef = useRef<{ key: string; count: number; traits: readonly string[] }>({ key: '', count: 0, traits: [] })
   useEffect(() => {
     if (!exchange) return
-    const count = exchange.attacker.triggered.length + exchange.defender.triggered.length
+    const triggered = [...exchange.attacker.triggered, ...exchange.defender.triggered]
+    const count = triggered.length
     const seen = triggeredRef.current
-    if (seen.key === exchange.key && count > seen.count && !preferences.muted) playSynthCue('trait')
-    triggeredRef.current = { key: exchange.key, count }
+    if (seen.key === exchange.key && count > seen.count && !preferences.muted) playSynthCue(traitCue(exchange, seen.traits))
+    triggeredRef.current = { key: exchange.key, count, traits: triggered }
   }, [exchange, preferences.muted])
 
   // El rótulo de combate se apaga poco después de vaciarse la cola: dejarlo

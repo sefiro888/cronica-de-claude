@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import { NEW_FACTION_ROUTE_ROWS, type NewFactionRoute } from '../../game/terrain'
 import type { GraphicsQuality } from '../../store/preferences'
 import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
+import { LiveFlame } from './architecture/LiveFlame'
 import { DistantVista } from './architecture/DistantVista'
 import { ScenarioAmbientLight, ScenarioDirectionalLight, ScenarioHemisphereLight } from './ScenarioLights'
 import { useSupportMaps } from './supportMaps'
@@ -16,7 +17,7 @@ const LOOK = {
 
 type StageProps = { readonly layout: NewFactionRoute; readonly quality: GraphicsQuality; readonly reducedMotion: boolean }
 
-function BorderDetail({ layout, x, z }: { layout: NewFactionRoute; x: number; z: number }) {
+function BorderDetail({ layout, x, z, reducedMotion }: { layout: NewFactionRoute; x: number; z: number; reducedMotion: boolean }) {
   if (layout === 'centaur-steppe') return <group position={[x, -.12, z]} raycast={() => null}>
     {[0, 1, 2, 3].map((index) => <mesh key={index} position={[(index - 1.5) * .16, .23 + index * .035, (index % 2) * .13]} rotation={[0, index * .7, .14]}>
       <coneGeometry args={[.085, .46 + index * .07, 5]} />
@@ -28,13 +29,14 @@ function BorderDetail({ layout, x, z }: { layout: NewFactionRoute; x: number; z:
     <mesh position={[0, .5, 0]} castShadow><cylinderGeometry args={[.23, .32, 1.05, 10]} /><meshStandardMaterial color="#746357" roughness={.91} /></mesh>
     <mesh position={[0, 1.03, 0]} castShadow><cylinderGeometry args={[.38, .36, .14, 10]} /><meshStandardMaterial color="#ab8359" metalness={.25} roughness={.68} /></mesh>
     <mesh position={[0, 1.16, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[.22, .045, 7, 16, Math.PI]} /><meshStandardMaterial color="#c8a478" metalness={.35} roughness={.6} /></mesh>
+    <LiveFlame position={[0, 1.1, 0]} size={.4} intensity={.7} distance={2.8} reducedMotion={reducedMotion} />
   </group>
   if (layout === 'orc-bastion') return <group position={[x, -.18, z]} raycast={() => null}>
     {[-.24, 0, .24].map((offset, index) => <mesh key={offset} position={[offset, .5, 0]} rotation={[0, 0, (index - 1) * .13]} castShadow>
       <coneGeometry args={[.14, 1.25, 5]} /><meshStandardMaterial color="#372c28" roughness={.93} />
     </mesh>)}
     <mesh position={[0, .48, .08]}><boxGeometry args={[.86, .12, .15]} /><meshStandardMaterial color="#67443d" roughness={.85} /></mesh>
-    <pointLight position={[0, .75, 0]} color="#d86837" intensity={.35} distance={2.5} decay={2} />
+    <LiveFlame position={[0, .54, .1]} size={.44} tip="#ff5a1c" light="#e8743c" intensity={.6} distance={2.8} reducedMotion={reducedMotion} />
   </group>
   return <group position={[x, -.18, z]} raycast={() => null}>
     <mesh position={[0, .18, 0]} castShadow><dodecahedronGeometry args={[.44, 0]} /><meshStandardMaterial color="#817b63" roughness={.93} /></mesh>
@@ -71,8 +73,8 @@ export function NewFactionRoutes({ layout, quality, reducedMotion }: StageProps)
       </group>)}
       <mesh position={[0, -.9, 0]} receiveShadow><boxGeometry args={[7.5, .05, 7.5]} /><meshStandardMaterial color={look.deep} roughness={.98} /></mesh>
     </group>
-    <BorderDetail layout={layout} x={-5.1} z={-3.1} /><BorderDetail layout={layout} x={5.1} z={-3.1} />
-    <BorderDetail layout={layout} x={-5.1} z={3.1} /><BorderDetail layout={layout} x={5.1} z={3.1} />
+    <BorderDetail layout={layout} x={-5.1} z={-3.1} reducedMotion={reducedMotion} /><BorderDetail layout={layout} x={5.1} z={-3.1} reducedMotion={reducedMotion} />
+    <BorderDetail layout={layout} x={-5.1} z={3.1} reducedMotion={reducedMotion} /><BorderDetail layout={layout} x={5.1} z={3.1} reducedMotion={reducedMotion} />
     {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 19 : 9} position={[0, .18, 0]}
       scale={[9, 1.5, 8]} size={1} speed={reducedMotion ? 0 : .1} opacity={.12} color={look.mote} />}
   </>

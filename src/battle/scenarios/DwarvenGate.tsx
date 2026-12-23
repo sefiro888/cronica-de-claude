@@ -3,6 +3,7 @@ import type { GraphicsQuality } from '../../store/preferences'
 import { DWARVEN_GATE_ROWS, dwarvenCellElevation } from '../../game/terrain'
 import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
+import { LiveFlame } from './architecture/LiveFlame'
 import { DistantVista } from './architecture/DistantVista'
 import { ScenarioAmbientLight, ScenarioDirectionalLight, ScenarioHemisphereLight } from './ScenarioLights'
 
@@ -17,15 +18,15 @@ const platforms = DWARVEN_GATE_ROWS.flatMap((row, y) => [...row.matchAll(/#+/g)]
     width: part[0].length * CELL_SIZE, elevation: dwarvenCellElevation({ x, y }), y }
 }))
 
-function Beacon({ x, z }: { x: number; z: number }) {
+function Beacon({ x, z, reducedMotion }: { x: number; z: number; reducedMotion?: boolean }) {
   return <group position={[x, -.2, z]} raycast={() => null}>
     <mesh castShadow position={[0, .36, 0]}><cylinderGeometry args={[.28, .37, .72, 8]} />
       <meshStandardMaterial color="#34302c" roughness={.84} metalness={.16} /></mesh>
     <mesh position={[0, .74, 0]}><cylinderGeometry args={[.21, .27, .08, 8]} />
       <meshStandardMaterial color="#9d6e3f" roughness={.48} metalness={.62} /></mesh>
-    <mesh position={[0, .86, 0]}><coneGeometry args={[.14, .32, 8]} />
-      <meshBasicMaterial color="#ffb15b" toneMapped={false} /></mesh>
-    <pointLight position={[0, .86, 0]} color="#ffad63" intensity={.75} distance={3.2} decay={2} />
+    <mesh position={[0, .79, 0]}><cylinderGeometry args={[.17, .2, .05, 8]} />
+      <meshBasicMaterial color="#ff8a35" toneMapped={false} /></mesh>
+    <LiveFlame position={[0, .78, 0]} size={.42} intensity={1} distance={3.4} reducedMotion={reducedMotion} />
   </group>
 }
 
@@ -76,8 +77,8 @@ export function DwarvenGate({ quality, reducedMotion }: { quality: GraphicsQuali
         <meshStandardMaterial color="#181614" emissive="#3c2619" emissiveIntensity={.08} roughness={.97} />
       </mesh>
     </group>
-    <Beacon x={-4.85} z={-3.1} /><Beacon x={4.85} z={-3.1} />
-    <Beacon x={-4.85} z={3.1} /><Beacon x={4.85} z={3.1} />
+    <Beacon x={-4.85} z={-3.1} reducedMotion={reducedMotion} /><Beacon x={4.85} z={-3.1} reducedMotion={reducedMotion} />
+    <Beacon x={-4.85} z={3.1} reducedMotion={reducedMotion} /><Beacon x={4.85} z={3.1} reducedMotion={reducedMotion} />
     <AtmosphericPlumes vents={STEAM} quality={quality} reducedMotion={reducedMotion} />
     {quality !== 'low' && <BudgetSparkles count={quality === 'high' ? 24 : 12} position={[0, .6, 0]}
       scale={[9, 1.5, 8]} size={1} speed={reducedMotion ? 0 : .18} opacity={.16} color="#edbe7e" />}

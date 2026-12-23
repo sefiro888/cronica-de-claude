@@ -2,7 +2,42 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Progresión y extras, y la batalla en la ventana del propietario (23 de diciembre de 2026, Claude) — VIGENTE
+## Imagen y sonido: el tablero respira (23 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 8 del plan completa. La fase 7 (`7d6a350`) está **publicada**; esta va detrás.
+
+- **Puerta del menú a la batalla** (`src/layout/Threshold.tsx`, `thresholdStore.ts`): el
+  campo de tu facción partido por una grieta de luz. `ScenePrecompile` avisa cuando los
+  materiales están compilados y entonces se abre: el tirón de carga queda detrás. El cara
+  a cara no empieza hasta que se abre. No sale al recargar ni con movimiento reducido, y
+  si nadie avisa se abre sola. `LoadingArt` sustituye a «Abriendo la crónica…».
+- **El tablero respira**: `FieldAir.tsx` (sombras de nubes en 15 campos, bruma en 11 que
+  se aparta de las unidades), `LiveFlame.tsx` (llamas vivas), `idlePose.ts` (nueve formas
+  de esperar según la criatura), `FactionTrail.tsx` (motas de la facción al elegir).
+- **Casillas con luz** (`cellLight.ts`): la losa ya no se pinta entera de azul o verde; la
+  luz corre por el canto y se ve el suelo. Punto = mover, punta = desplegar.
+- **Estandartes** (`FactionBanner.tsx`): paño que ondea con la Esencia de cada bando, en
+  lugar del rombo liso.
+- **Caldera**: columnas de basalto con su textura y resplandor de lava desde abajo
+  (`lavaUnderlight.ts`). **Humo con volutas** (`smokeTexture.ts`) en los once campos que lo
+  usan. Ojo: liberar una geometría compartida a mitad de carga hacía desaparecer las
+  columnas en una de cada dos entradas; por eso `basaltPrism()` se guarda para la sesión.
+- **Mano inicial**: las cartas devueltas vuelan al mazo (`CardsHome.tsx`) y el mazo se
+  baraja. Se quitaron tres avisos que decían lo mismo a la vez; los consejos ya no salen
+  en el recuadro rojo de los errores.
+- **Subir de rango** (`RankCeremony.tsx`): nota `rango` en `settle()` y ceremonia encima
+  del resumen, 3,4 s y sin estorbar los botones.
+- **Retrato del comandante**: se raja y late en rojo con 8 de Vida o menos; brilla al ir
+  cuatro por delante. **Ficha**: palabras clave animadas y botón «Fondo» (2560 × 1440,
+  `utils/wallpaper.ts`). **Menús**: detrás, la tierra de tu última facción.
+- **Sonido**: voces de criatura propias (`tools/audio/criaturas.py` → `audio/criaturas`),
+  un sonido por palabra clave, campana al superar un piso de la Torre, fundido de música.
+  Sin la grabación una criatura calla: no hay rugido sintetizado de repuesto.
+- **Fallo corregido**: un `selectedDeckId` guardado que ya no existe empezaba partidas sin
+  fin y dejaba la pantalla en blanco. Ahora vuelve al primer mazo.
+- Pruebas nuevas: `idlePose`, `lastFaction`, `wallpaper`, voces y rango; e2e `umbral.spec.ts`.
+
+## Progresión y extras, y la batalla en la ventana del propietario (23 de diciembre de 2026, Claude) — VIGENTE, PUBLICADO
 
 Fase 7 del plan completa. Todo lo anterior (hasta la presentación definitiva, `09cafec`)
 está **publicado** desde el 23 de diciembre.

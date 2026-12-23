@@ -3,6 +3,7 @@ import { memo, useRef } from 'react'
 import { AdditiveBlending, DoubleSide } from 'three'
 import type { Group, Mesh, MeshBasicMaterial } from 'three'
 import { FACTION_BY_ID, type FactionId, type PlayerId } from '../game'
+import { FactionBanner } from './FactionBanner'
 import { BOARD_WORLD_HALF, nexusWorldZ } from './grid/gridCoordinates'
 
 /**
@@ -18,15 +19,10 @@ const HALF = BOARD_WORLD_HALF + 0.12
 function Half({ faction, sign, reducedMotion }: { faction: FactionId; sign: number; reducedMotion: boolean }) {
   const color = FACTION_BY_ID[faction].accentColor
   const glow = useRef<Group>(null)
-  const banners = useRef<Group>(null)
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
     glow.current?.children.forEach((child) => {
       ;((child as Mesh).material as MeshBasicMaterial).opacity = reducedMotion ? 0.6 : 0.5 + Math.sin(t * 1.4) * 0.15
-    })
-    banners.current?.children.forEach((pole, index) => {
-      const cloth = pole.children[1]
-      if (cloth) cloth.rotation.y = reducedMotion ? 0 : Math.sin(t * 1.8 + index * 1.3) * 0.25
     })
   })
   const depth = HALF
@@ -45,20 +41,11 @@ function Half({ faction, sign, reducedMotion }: { faction: FactionId; sign: numb
           <meshBasicMaterial color={color} transparent opacity={0.55} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
         </mesh>
       </group>
-      {/* Estandartes en las esquinas del fondo: asta y paño del color de la facción. */}
-      <group ref={banners}>
+      {/* Estandartes en las esquinas del fondo: asta y paño con su Esencia. */}
+      <group>
         {[-1, 1].map((side) => (
-          <group key={side} position={[side * (HALF + 0.18), 0, sign * (depth - 0.1)]}>
-            <mesh position={[0, 0.85, 0]}>
-              <cylinderGeometry args={[0.025, 0.035, 1.7, 8]} />
-              <meshStandardMaterial color="#3a2c1c" roughness={0.6} metalness={0.4} />
-            </mesh>
-            <group position={[0, 1.45, 0]}>
-              <mesh position={[side * -0.2, -0.25, 0]}>
-                <planeGeometry args={[0.38, 0.62]} />
-                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} roughness={0.8} side={DoubleSide} />
-              </mesh>
-            </group>
+          <group key={side} position={[side * (HALF + 0.2), 0, sign * (depth - 0.1)]}>
+            <FactionBanner faction={faction} seed={side + sign * 3} reducedMotion={reducedMotion} />
           </group>
         ))}
       </group>

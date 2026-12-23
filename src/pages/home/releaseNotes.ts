@@ -13,6 +13,13 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     date: '23 de diciembre de 2026',
     title: 'El despertar del Nexo',
     items: [
+      'Entrar en batalla es cruzar una puerta: el campo de tu facción se parte en dos y detrás te espera el duelo.',
+      'Las cartas que devuelves en la mano inicial vuelan al mazo, y el mazo se baraja delante de ti.',
+      'El tablero respira: sombras de nubes, bruma que se aparta al pasar, llamas vivas y cada criatura espera a su manera.',
+      'Las casillas a las que puedes ir se iluminan por el canto y dejan ver el suelo; los estandartes del campo llevan la Esencia de cada bando.',
+      'Cada clase de criatura tiene su voz al entrar, y cada palabra clave suena a lo que hace.',
+      'El retrato de tu comandante se raja cuando tu Nexo peligra y brilla cuando dominas. Subir de rango tiene su propia ceremonia.',
+      'Fondos de escritorio de 2560 × 1440 con cualquier ilustración, desde la ficha de la carta.',
       'Misiones de cada día, temporadas con título, marco y dorso de cartas, y un desafío opcional en cada partida.',
       'Medallas en cada escenario, caminos de luz en el Atlas hacia los pueblos con los que has ganado y tu rango en forma de laurel junto al comandante.',
       'Un mazo temático por facción al llegar a Campeón con ella, con todas sus cartas.',

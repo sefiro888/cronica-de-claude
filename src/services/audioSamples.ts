@@ -20,6 +20,8 @@ export interface SampleLayer {
   readonly at?: number
 }
 
+/** Voces de criatura propias (tools/audio/criaturas.py). */
+const cry = (name: string): readonly string[] => [0, 1, 2].map((variant) => `criaturas/${name}_${variant}.ogg`)
 /** Las cinco variantes `_000…_004` de un golpe de Impact Sounds. */
 const impact = (name: string): readonly string[] => Array.from({ length: 5 }, (_, index) => `impacts/${name}_${String(index).padStart(3, '0')}.ogg`)
 const numbered = (folder: string, name: string, from: number, to: number, pad = 0): readonly string[] =>
@@ -42,6 +44,21 @@ export const SAMPLE_CUES: Partial<Record<SoundCue, readonly SampleLayer[]>> = {
   shield: [{ files: impact('impactMetal_medium'), gain: 0.75 }],
   freeze: [{ files: impact('impactGlass_medium'), gain: 0.75 }],
   thunder: [{ files: impact('impactMining'), gain: 0.9, rate: 0.75 }],
+  // F45: palabras clave que actúan en un golpe.
+  'trait-pierce': [{ files: ['rpg/knifeSlice.ogg', 'rpg/knifeSlice2.ogg'], gain: 0.7, rate: 0.72 }, { files: impact('impactPlate_light'), gain: 0.4, rate: 0.8, at: 0.09 }],
+  'trait-shield': [{ files: impact('impactMetal_medium'), gain: 0.55, rate: 0.72 }, { files: impact('impactGlass_medium'), gain: 0.35, rate: 0.7, at: 0.05 }],
+  // F46: suenan al posarse la carta, por debajo del golpe de la losa.
+  'cry-beast': [{ files: cry('bestia'), gain: 0.42, at: 0.3 }],
+  'cry-giant': [{ files: cry('gigante'), gain: 0.5, at: 0.3 }],
+  'cry-flyer': [{ files: cry('ave'), gain: 0.3, at: 0.15 }],
+  'cry-spirit': [{ files: cry('espiritu'), gain: 0.34, at: 0.15 }],
+  'cry-plant': [{ files: cry('planta'), gain: 0.34, at: 0.25 }],
+  'cry-goblin': [{ files: cry('duende'), gain: 0.34, at: 0.3 }],
+  'cry-soldier': [{ files: cry('tropa'), gain: 0.32, at: 0.3 }, { files: impact('impactPlate_light'), gain: 0.3, at: 0.34 }],
+  'cry-machine': [{ files: impact('impactMetal_heavy'), gain: 0.4, rate: 0.62, at: 0.26 }, { files: impact('impactMetal_light'), gain: 0.3, rate: 0.8, at: 0.4 },
+    { files: impact('impactMetal_light'), gain: 0.24, rate: 1.1, at: 0.52 }],
+  shuffle: [0, 0.1, 0.19, 0.27, 0.42].map((at, index) => ({ files: numbered('rpg', 'bookFlip', 1, 3), gain: 0.42 + index * 0.05, rate: 1.35 - index * 0.08, at })),
+  gate: [{ files: impact('impactMining'), gain: 0.5, rate: 0.5 }],
   // Cartas y Esencia (RPG Audio): papel al robar, monedas al bajar una fuente,
   // libro que se abre al revelar.
   draw: [{ files: numbered('rpg', 'bookFlip', 1, 3), gain: 0.7 }],

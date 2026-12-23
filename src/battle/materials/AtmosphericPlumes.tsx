@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react'
 import type { Group, Sprite, SpriteMaterial } from 'three'
 import type { GraphicsQuality } from '../../store/preferences'
 import { useBattleStrain } from '../scenarios/BattleClimate'
-import { cloudTexture } from '../textures'
+import { smokeTexture } from './smokeTexture'
 import { usePageVisibility } from '../usePageVisibility'
 
 export interface PlumeVent {
@@ -53,7 +53,7 @@ export function AtmosphericPlumes({ vents, quality, reducedMotion }: {
     const width = vent.spread * (0.35 + phase * 0.9)
     return <sprite key={index} position={[vent.position[0], vent.position[1] + phase * vent.height, vent.position[2]]}
       scale={[width, width * (1.1 + phase * 0.4), 1]}>
-      <spriteMaterial map={cloudTexture()} color={vent.color} transparent depthWrite={false}
+      <spriteMaterial map={smokeTexture((index % 3) as 0 | 1 | 2)} color={vent.color} transparent depthWrite={false}
         opacity={Math.pow(Math.sin(phase * Math.PI), 0.8) * vent.density * density / Math.pow(layers, 0.4)} />
     </sprite>
   })}</group>

@@ -55,32 +55,32 @@ Numeración F1–F100 para no chocar con la de la checklist.
 
 ## Visual
 
-- ⚪ F30 · Retratos de comandante que cambian de expresión según vaya la partida.
-- ⚪ F31 · Transición animada del menú a la batalla.
-- ⚪ F32 · Sombras de nubes recorriendo el tablero en los exteriores.
-- ⚪ F33 · Hierba o niebla baja que se aparta al moverse una unidad.
-- ⚪ F34 · Antorchas que parpadean en los escenarios interiores.
-- ⚪ F35 · Animación de reposo distinta por tipo de unidad: voladora, bestia o constructo.
-- ⚪ F36 · Rastro del color de la facción al seleccionar una unidad.
-- ⚪ F37 · Iconos de palabra clave animados en la ficha de la carta.
-- ⚪ F38 · El fondo del menú principal cambia según tu última facción jugada.
-- ⚪ F39 · Pantalla de carga con arte y una frase de la facción, en lugar de «Abriendo la crónica…».
-- ⚪ F40 · Girar la carta en 3D en la Galería para ver el dorso.
-- ⚪ F41 · Animación de barajar al empezar la partida.
-- ⚪ F42 · En el mulligan, las cartas devueltas vuelan al mazo.
-- ⚪ F43 · Animación al subir de rango con una facción.
-- ⚪ F44 · Ilustraciones descargables como fondo de pantalla.
+- 🟢 F30 (hecha el 23 dic.) · Retratos de comandante que cambian de expresión según vaya la partida.
+- 🟢 F31 (hecha el 23 dic.) · Transición animada del menú a la batalla.
+- 🟢 F32 (hecha el 23 dic.) · Sombras de nubes recorriendo el tablero en los exteriores.
+- 🟢 F33 (hecha el 23 dic.) · Hierba o niebla baja que se aparta al moverse una unidad.
+- 🟢 F34 (hecha el 23 dic.) · Antorchas que parpadean en los escenarios interiores.
+- 🟢 F35 (hecha el 23 dic.) · Animación de reposo distinta por tipo de unidad: voladora, bestia o constructo.
+- 🟢 F36 (hecha el 23 dic.) · Rastro del color de la facción al seleccionar una unidad.
+- 🟢 F37 (hecha el 23 dic.) · Iconos de palabra clave animados en la ficha de la carta.
+- 🟢 F38 (hecha el 23 dic.) · El fondo del menú principal cambia según tu última facción jugada.
+- 🟢 F39 (hecha el 23 dic.) · Pantalla de carga con arte y una frase de la facción, en lugar de «Abriendo la crónica…».
+- 🟢 F40 (hecha el 23 dic.) · Girar la carta en 3D en la Galería para ver el dorso.
+- 🟢 F41 (hecha el 23 dic.) · Animación de barajar al empezar la partida.
+- 🟢 F42 (hecha el 23 dic.) · En el mulligan, las cartas devueltas vuelan al mazo.
+- 🟢 F43 (hecha el 23 dic.) · Animación al subir de rango con una facción.
+- 🟢 F44 (hecha el 23 dic.) · Ilustraciones descargables como fondo de pantalla.
 
 ## Audio
 
-- ⚪ F45 · Sonido propio para cada palabra clave al activarse.
-- ⚪ F46 · Rugido o grito corto por tipo de criatura al atacar.
-- ⚪ F47 · Sonido al pasar el ratón por las cartas de la mano.
-- ⚪ F48 · Fundido suave de la música al entrar y salir de la batalla.
-- ⚪ F49 · Aviso sonoro cuando la IA termina su turno.
-- ⚪ F50 · Sonido y destello al superar un piso de la Torre.
-- ⚪ F51 · Sonido al desbloquear un logro.
-- ⚪ F52 · Sonido de robo distinto según la rareza de la carta.
+- 🟢 F45 (hecha el 23 dic.) · Sonido propio para cada palabra clave al activarse.
+- 🟢 F46 (hecha el 23 dic.) · Rugido o grito corto por tipo de criatura al atacar.
+- 🟢 F47 (hecha el 23 dic.) · Sonido al pasar el ratón por las cartas de la mano.
+- 🟢 F48 (hecha el 23 dic.) · Fundido suave de la música al entrar y salir de la batalla.
+- 🟢 F49 (hecha el 23 dic.) · Aviso sonoro cuando la IA termina su turno.
+- 🟢 F50 (hecha el 23 dic.) · Sonido y destello al superar un piso de la Torre.
+- 🟢 F51 (hecha el 23 dic.) · Sonido al desbloquear un logro.
+- 🟢 F52 (hecha el 23 dic.) · Sonido de robo distinto según la rareza de la carta.
 
 ## Rendimiento y técnica
 

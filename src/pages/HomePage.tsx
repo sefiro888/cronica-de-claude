@@ -15,6 +15,7 @@ import { useOpening } from '../intro/openingStore'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useRecords } from '../store/records'
+import { useLastFaction } from '../store/lastFaction'
 import { isCardDiscovered, totalPacks, useCollection } from '../store/collection'
 import { TOWER_FLOORS, towerFloorCount, useTower } from '../store/tower'
 import { LESSONS } from '../game/tutorialLessons'
@@ -38,11 +39,10 @@ export function HomePage() {
   const resumePath = match && 'towerPreparation' in match ? '/battle?tower=1'
     : isLeagueStamped(match) ? '/battle?liga=1'
       : '/battle'
-  const selectedDeckId = usePreferences((state) => state.selectedDeckId)
   const setSelectedDeck = usePreferences((state) => state.setSelectedDeck)
   const conquered = useProgress((state) => Object.keys(state.conquests).length)
   const [nowMs] = useState(() => Date.now())
-  const activeFaction = FACTION_BY_ID[STARTER_DECKS.find((deck) => deck.id === selectedDeckId)?.faction ?? 'fury']
+  const activeFaction = FACTION_BY_ID[useLastFaction()]
   const resume = useMemo(() => resumableMatch(match), [match])
   const me = useMemo(() => summarizeForHome(records), [records])
   const daily = useMemo(() => evaluateDailyChallenge(records), [records])

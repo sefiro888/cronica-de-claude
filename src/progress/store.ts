@@ -4,6 +4,7 @@ import { COMMANDER_BY_ID, FACTION_BY_ID, STARTER_DECKS, type FactionId } from '.
 import { SCENARIO_ATLAS, type SceneId } from '../battle/scenarioEnvironments'
 import { useCollection } from '../store/collection'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
+import { rankFromWins } from '../store/factionRank'
 import { usePreferences } from '../store/preferences'
 import { useRecords, type MatchRecord } from '../store/records'
 import { featFor } from './feats'
@@ -20,7 +21,9 @@ export interface Conquest {
 }
 
 export interface ProgressNote {
-  readonly kind: 'mision' | 'desafio' | 'medalla' | 'conquista' | 'temporada'
+  readonly kind: 'mision' | 'desafio' | 'medalla' | 'conquista' | 'temporada' | 'rango'
+  /** Solo en las notas de rango: con qué pueblo se ha subido. */
+  readonly faction?: FactionId
   readonly title: string
   readonly detail: string
 }
@@ -139,6 +142,10 @@ export const useProgress = create<ProgressState>()(persist((set, get) => ({
         }
         const faction = factionOfDeck(last.deckId)
         if (faction && !state.conquests[faction]) notes.push({ kind: 'conquista', title: 'Primera victoria', detail: `Con ${FACTION_BY_ID[faction].name}` })
+        if (faction) {
+          const rank = rankFromWins(tally.factionWins[faction] ?? 0).name
+          if (rank !== rankFromWins(state.factionWins[faction] ?? 0).name) notes.unshift({ kind: 'rango', title: rank, detail: `Tu nuevo rango con ${FACTION_BY_ID[faction].name}`, faction })
+        }
       }
     }
 

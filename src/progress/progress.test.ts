@@ -93,6 +93,15 @@ describe('registro del progreso', () => {
     expect(useProgress.getState().factionWins).toEqual({ fury: 1 })
     expect(useCollection.getState().shards - shards).toBeLessThanOrEqual(30)
   })
+  it('F43: la nota de rango sale solo la partida en que se sube, y la primera', () => {
+    useProgress.setState({ factionWins: { fury: 5 }, conquests: { fury: {} } })
+    useRecords.setState({ records: [record()] })
+    useProgress.getState().settle(NOW)
+    expect(useProgress.getState().recent[0]).toMatchObject({ kind: 'rango', title: 'Veterano', faction: 'fury' })
+    useRecords.setState({ records: [record({ id: 'p2' }), record()] })
+    useProgress.getState().settle(NOW)
+    expect(useProgress.getState().recent.some((note) => note.kind === 'rango')).toBe(false)
+  })
   it('entrega cada premio de temporada una sola vez', () => {
     useProgress.setState({ footprints: { 'invierno-2026': 7 } })
     useRecords.setState({ records: [record()] })

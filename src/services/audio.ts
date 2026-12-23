@@ -44,6 +44,24 @@ export type SoundCue =
   | 'attack-shot'
   | 'attack-bolt'
   | 'attack-breath'
+  // F45: cada palabra clave que actúa suena a lo que hace.
+  | 'trait-pierce'
+  | 'trait-lifelink'
+  | 'trait-stun'
+  | 'trait-shield'
+  // F46: la voz de cada clase de criatura al entrar (tools/audio/criaturas.py).
+  | 'cry-beast'
+  | 'cry-giant'
+  | 'cry-flyer'
+  | 'cry-spirit'
+  | 'cry-plant'
+  | 'cry-goblin'
+  | 'cry-soldier'
+  | 'cry-machine'
+  | 'shuffle'
+  | 'gate'
+  | 'rank-up'
+  | 'tower-floor'
 
 /**
  * Una voz es una capa de la señal: un oscilador (o una ráfaga de ruido) con su
@@ -337,6 +355,65 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'sine', freq: 880, at: 0.02, duration: 0.24, gain: 0.22 },
         { wave: 'sine', freq: 1318.5, at: 0.09, duration: 0.34, gain: 0.24 },
       ]
+    case 'trait-pierce':
+      return [
+        { wave: 'noise', freq: 1200, toFreq: 5200, at: 0, duration: 0.2, gain: 0.3, q: 2.2 },
+        { wave: 'triangle', freq: 440, toFreq: 1320, at: 0.02, duration: 0.2, gain: 0.2, attack: 0.004 },
+      ]
+    case 'trait-lifelink':
+      // Dos latidos y un suspiro que sube: la vida vuelve a casa.
+      return [
+        { wave: 'sine', freq: 74, toFreq: 46, at: 0, duration: 0.18, gain: 0.7, attack: 0.008 },
+        { wave: 'sine', freq: 68, toFreq: 42, at: 0.2, duration: 0.22, gain: 0.55, attack: 0.008 },
+        { wave: 'sine', freq: 523.25, toFreq: 659.25, at: 0.24, duration: 0.5, gain: 0.16, attack: 0.09 },
+        { wave: 'sine', freq: 783.99, at: 0.36, duration: 0.5, gain: 0.11, attack: 0.09 },
+      ]
+    case 'trait-stun':
+      // Campanillas que no se ponen de acuerdo en el tono: la cabeza da vueltas.
+      return [0, 1, 2, 3].map((index) => ({
+        wave: 'triangle' as const, freq: index % 2 === 0 ? 1318.5 : 1244.5, at: index * 0.09, duration: 0.3, gain: 0.17 - index * 0.03, attack: 0.003,
+      }))
+    case 'trait-shield':
+      return [
+        { wave: 'sine', freq: 392, toFreq: 370, at: 0, duration: 0.42, gain: 0.24, attack: 0.003 },
+        { wave: 'sine', freq: 1046.5, at: 0.01, duration: 0.3, gain: 0.12, attack: 0.003 },
+      ]
+    // Sin su grabación una criatura calla: un oscilador no sabe rugir.
+    case 'cry-beast':
+    case 'cry-giant':
+    case 'cry-flyer':
+    case 'cry-spirit':
+    case 'cry-plant':
+    case 'cry-goblin':
+    case 'cry-soldier':
+    case 'cry-machine':
+      return []
+    case 'shuffle':
+      return [0, 1, 2, 3, 4].map((index) => ({ wave: 'noise' as const, freq: 3600 - index * 240, toFreq: 1700, at: index * 0.09, duration: 0.09, gain: 0.3, q: 1.4 }))
+    case 'gate':
+      // La losa cede y entra el aire del campo.
+      return [
+        { wave: 'sine', freq: 82, toFreq: 41, at: 0, duration: 0.6, gain: 0.6, attack: 0.02 },
+        { wave: 'noise', freq: 260, toFreq: 2600, at: 0.05, duration: 0.8, gain: 0.26, attack: 0.18, q: 0.7 },
+        { wave: 'sine', freq: 587.33, toFreq: 880, at: 0.12, duration: 0.7, gain: 0.1, attack: 0.16 },
+      ]
+    case 'rank-up':
+      return [
+        ...[0, 4, 7, 12, 16].map((semitones, index) => ({
+          wave: 'triangle' as const, freq: step(349.23, semitones), at: index * 0.085, duration: 0.3, gain: 0.22, attack: 0.008,
+        })),
+        ...[0, 7, 12, 16].map((semitones) => ({ wave: 'sine' as const, freq: step(349.23, semitones), at: 0.46, duration: 1, gain: 0.14, attack: 0.04 })),
+        { wave: 'sine', freq: step(349.23, -12), at: 0.46, duration: 1, gain: 0.24, attack: 0.02 },
+      ]
+    case 'tower-floor':
+      // Una campana de torre: los parciales de una campana no son armónicos.
+      return [
+        { wave: 'sine', freq: 146.83, at: 0, duration: 1.45, gain: 0.4, attack: 0.004 },
+        { wave: 'sine', freq: 293.66, at: 0, duration: 1.3, gain: 0.26, attack: 0.004 },
+        { wave: 'sine', freq: 352.4, at: 0, duration: 1.05, gain: 0.2, attack: 0.004 },
+        { wave: 'sine', freq: 440, at: 0, duration: 0.8, gain: 0.13, attack: 0.004 },
+        { wave: 'sine', freq: 587.33, at: 0, duration: 0.6, gain: 0.13, attack: 0.004 },
+      ]
     case 'ui':
     default:
       return [{ wave: 'sine', freq: 640, toFreq: 820, at: 0, duration: 0.07, gain: 0.22 }]
@@ -538,6 +615,13 @@ export const SOUND_CAPTION_LABELS: Partial<Record<SoundCue, string>> = {
   victory: 'Victoria',
   defeat: 'Derrota',
   achievement: 'Logro desbloqueado',
+  'trait-pierce': 'Perforar atraviesa',
+  'trait-lifelink': 'Vínculo vital cura',
+  'trait-stun': 'Unidad aturdida',
+  'trait-shield': 'El escudo aguanta',
+  shuffle: 'Se baraja el mazo',
+  'rank-up': 'Nuevo rango',
+  'tower-floor': 'Piso superado',
 }
 
 type CaptionListener = (label: string) => void
@@ -1472,7 +1556,8 @@ export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId, scenar
   bus.connect(active.music)
   const now = context.currentTime
   bus.gain.setValueAtTime(0.0001, now)
-  bus.gain.exponentialRampToValueAtTime(1, now + 2)
+  // F48: al entrar crece despacio y al salir se aleja; dos músicas se cruzan sin corte.
+  bus.gain.exponentialRampToValueAtTime(1, now + 2.6)
 
   const handle: AmbienceHandle = {
     theme,
@@ -1558,7 +1643,7 @@ export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId, scenar
   schedulePhrase(active, handle, profile)
 }
 
-/** Apaga el ambiente con un fundido corto y libera sus nodos. */
+/** Apaga el ambiente con un fundido y libera sus nodos. */
 export const stopAmbientMusic = (): void => {
   const handle = ambience
   if (!handle) return
@@ -1588,8 +1673,8 @@ export const stopAmbientMusic = (): void => {
     const now = context.currentTime
     handle.bus.gain.cancelScheduledValues(now)
     handle.bus.gain.setValueAtTime(Math.max(0.0001, handle.bus.gain.value), now)
-    handle.bus.gain.exponentialRampToValueAtTime(0.0001, now + 0.4)
-    window.setTimeout(stopAll, 450)
+    handle.bus.gain.exponentialRampToValueAtTime(0.0001, now + 1.5)
+    window.setTimeout(stopAll, 1550)
   } catch {
     stopAll()
   }

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { installFakeAudio } from '../test/fakeAudioContext'
-import { __resetAudioForTests, playSynthCue } from './audio'
+import { __resetAudioForTests, playSynthCue, voicesForCue } from './audio'
 import { SAMPLE_CUES, __loadSampleForTests, __resetSamplesForTests, sampleFiles } from './audioSamples'
 
 afterEach(() => {
@@ -15,7 +15,7 @@ describe('golpes grabados (Kenney, CC0)', () => {
     const missing = sampleFiles().filter((file) => !existsSync(join(process.cwd(), 'public/assets/audio', file)))
     expect(missing).toEqual([])
     for (const folder of new Set(sampleFiles().map((file) => file.split('/')[0]))) {
-      expect(existsSync(join(process.cwd(), 'public/assets/audio', folder!, 'LICENSE-Kenney-CC0.txt')), folder).toBe(true)
+      expect(existsSync(join(process.cwd(), 'public/assets/audio', folder!, folder === 'criaturas' ? 'PROCEDENCIA.txt' : 'LICENSE-Kenney-CC0.txt')), folder).toBe(true)
     }
   })
 
@@ -25,6 +25,19 @@ describe('golpes grabados (Kenney, CC0)', () => {
     }
     // Las señales sin grabación adecuada siguen sintetizadas.
     expect(SAMPLE_CUES.summon).toBeUndefined()
+  })
+
+  it('F46: una criatura sin su voz cargada calla; con ella, suena sin sintetizador debajo', () => {
+    const spy = installFakeAudio()
+    for (const kind of ['beast', 'giant', 'flyer', 'spirit', 'plant', 'goblin', 'soldier', 'machine'] as const) {
+      expect(voicesForCue(`cry-${kind}`), kind).toEqual([])
+      expect(SAMPLE_CUES[`cry-${kind}`]?.length, kind).toBeGreaterThan(0)
+    }
+    playSynthCue('cry-beast')
+    const silent = spy.bufferSources
+    __loadSampleForTests(SAMPLE_CUES['cry-beast']![0]!.files[1]!, {} as AudioBuffer)
+    playSynthCue('cry-beast')
+    expect(spy.bufferSources).toBe(silent + 1)
   })
 
   it('con la fanfarria grabada no suena la sintetizada debajo', () => {

@@ -1,12 +1,10 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ChunkErrorBoundary, clearChunkReloadFlag } from './ChunkErrorBoundary'
-import { FACTION_BY_ID, STARTER_DECKS } from './game'
-import { FactionSigil } from './components'
 import { AppShell } from './layout/AppShell'
+import { LoadingArt, Threshold } from './layout/Threshold'
 import { OpeningCinematic } from './intro/OpeningCinematic'
 import { HomePage } from './pages/HomePage'
-import { usePreferences } from './store/preferences'
 
 const BattlePage = lazy(() => import('./pages/BattlePage').then((module) => ({ default: module.BattlePage })))
 const DecksPage = lazy(() => import('./pages/DecksPage').then((module) => ({ default: module.DecksPage })))
@@ -21,21 +19,6 @@ const LearnPage = lazy(() => import('./pages/LearnPage').then((module) => ({ def
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
 const ScenarioAtlasPage = lazy(() => import('./pages/ScenarioAtlasPage').then((module) => ({ default: module.ScenarioAtlasPage })))
 
-function FactionLoadingFallback() {
-  const selectedDeckId = usePreferences((s) => s.selectedDeckId)
-  const deck = STARTER_DECKS.find((d) => d.id === selectedDeckId) ?? STARTER_DECKS[0]!
-  const faction = FACTION_BY_ID[deck.faction]
-  return (
-    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center', color: 'var(--ivory)' }}>
-      <div style={{ display: 'grid', gap: 12, placeItems: 'center', maxWidth: 420 }}>
-        <FactionSigil faction={faction.id} size="large" decorative />
-        <strong style={{ fontFamily: 'var(--epic)', color: 'var(--gold)', letterSpacing: '0.08em', fontSize: 18 }}>{faction.name}</strong>
-        <p style={{ margin: 0, fontSize: 13, opacity: 0.78, fontStyle: 'italic' }}>{faction.description}</p>
-      </div>
-    </div>
-  )
-}
-
 export function App() {
   // Un montaje sin errores confirma que los fragmentos de esta sesión
   // cargan bien: libera el aviso de recarga por si hiciera falta otra
@@ -45,7 +28,8 @@ export function App() {
   return (
     <ChunkErrorBoundary>
       <OpeningCinematic />
-      <Suspense fallback={<FactionLoadingFallback />}>
+      <Threshold />
+      <Suspense fallback={<LoadingArt />}>
         <Routes>
           <Route element={<AppShell />}>
             <Route index element={<HomePage />} />

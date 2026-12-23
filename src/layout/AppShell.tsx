@@ -1,6 +1,9 @@
-import { Fragment, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { PLAYABLE_FACTIONS } from '../game'
+import { FACTION_BY_ID, PLAYABLE_FACTIONS } from '../game'
+import { SCENARIO_ENVIRONMENTS } from '../battle/scenarioEnvironments'
+import { resolveScenario } from '../battle/scenarioForFaction'
+import { useLastFaction } from '../store/lastFaction'
 import { usePreferences } from '../store/preferences'
 import { playSynthCue, subscribeSoundCaptions } from '../services/audio'
 import { useAudioMix, useSoundtrack } from '../services/useAudioMix'
@@ -95,6 +98,7 @@ export function AppShell() {
    * capa de menús en vez de en cada botón, así ninguno se queda mudo.
    */
   const hovered = useRef<Element | null>(null)
+  const lastFaction = useLastFaction()
   const menuClick = (event: MouseEvent) => {
     const option = (event.target as Element).closest('a, button, [role="button"]')
     if (option && !option.closest('[data-silent-click]')) playSynthCue('ui-select')
@@ -123,8 +127,10 @@ export function AppShell() {
         <Outlet />
       ) : (
         <div className={styles.shell} data-immersive={location.pathname === '/' || location.pathname === '/tower'}
+          style={{ '--pueblo': FACTION_BY_ID[lastFaction].accentColor } as CSSProperties}
           onClickCapture={menuClick} onPointerOver={menuHover}>
-          <img className={styles.worldBackdrop} src={withBase('/assets/interface/nexo-convergencia-v1-small.webp')} alt="" aria-hidden="true" />
+          {/* F38: detrás de los menús, la tierra del último pueblo que has llevado. */}
+          <img className={styles.worldBackdrop} src={withBase(SCENARIO_ENVIRONMENTS[resolveScenario('auto', lastFaction)].panorama)} alt="" aria-hidden="true" />
           <header className={styles.header}>
             <NavLink to="/" className={styles.brand} aria-label="Crónicas del Nexo, inicio">
               <span className={styles.brandMark} aria-hidden="true"><span className={styles.brandRing} /><span className={styles.brandStar}>✦</span></span>

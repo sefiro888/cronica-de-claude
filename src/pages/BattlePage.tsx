@@ -57,7 +57,6 @@ import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
 import { downloadMatchLog } from '../battle/matchLog'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
-import { SCENARIO_PRESENTATION } from '../battle/scenarioPresentation'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
 import { GuidedTutorial } from '../battle/ui/GuidedTutorial'
 import { LESSON_BY_ID, LESSON_LOADED_KEY, isLessonMatch, type LessonId } from '../game/tutorialLessons'
@@ -121,6 +120,8 @@ import { StreakEmblem } from '../components/ProfileBadges'
 import { RankLaurel } from '../components/RankLaurel'
 import { featFor } from '../progress/feats'
 import { useProgress } from '../progress/store'
+import { CardsHome, cardsLeavingHand, homeDuration, type CardHome } from './battle/CardsHome'
+import { useThreshold } from '../layout/thresholdStore'
 import { rankFromWins } from '../store/factionRank'
 import { Narrator } from './battle/Narrator'
 import { ScryDialog } from './battle/ScryDialog'
@@ -232,6 +233,17 @@ export function BattlePage() {
   /** Aviso breve tras cambiar el ritmo desde la propia partida. */
   // Semilla de la partida cuya presentación ya se vio (o se saltó).
   const [introSeed, setIntroSeed] = useState<number>()
+  // F31: el cara a cara espera a que se abra la puerta que viene del menú.
+  const behindGate = useThreshold((state) => state.holding)
+  useEffect(() => {
+    // Avisa el escenario al terminar de prepararse; si no puede (sin WebGL), se abre igual.
+    const timer = window.setTimeout(() => useThreshold.setState({ ready: true }), 4500)
+    return () => { window.clearTimeout(timer); useThreshold.setState({ ready: false }) }
+  }, [])
+  // F42 y F41: las cartas devueltas vuelan al mazo y el mazo se baraja al recibirlas.
+  const [homeward, setHomeward] = useState<readonly CardHome[]>([])
+  const [shuffle, setShuffle] = useState<{ key: number; delayMs: number }>()
+  const landHomeward = useCallback(() => setHomeward([]), [])
   const finishIntro = useCallback(() => setIntroSeed(useMatchStore.getState().match?.seed), [])
   const [paceHint, setPaceHint] = useState<string>()
   const [paused, setPaused] = useState(false)
@@ -549,6 +561,12 @@ export function BattlePage() {
         })
         useMatchStore.getState().startFromMatch(prepareTowerMatch(prepared, towerRun))
       }
+      return
+    }
+    // Un mazo guardado que ya no existe no puede coincidir nunca: empezaría una
+    // partida tras otra hasta dejar la pantalla en blanco. Se vuelve al primero.
+    if (!selectedDeck) {
+      usePreferences.getState().setSelectedDeck(STARTER_DECKS[0]!.id)
       return
     }
     // Una lección que quedó guardada no debe continuar como escaramuza normal.
@@ -951,6 +969,7 @@ export function BattlePage() {
   const undoLastMove = useCallback(() => {
     if (!undoState || room) return
     useMatchStore.getState().replaceMatch(undoState.snapshot, 'Deshaces tu último movimiento.')
+    useMatchStore.getState().setMessage(undefined)
     setUndoState(undefined)
   }, [undoState, room])
   const finishSelection = useCallback(() => {
@@ -1350,7 +1369,14 @@ export function BattlePage() {
       store.setMessage(result.error?.message ?? 'No se pudo completar el mulligan.')
       return
     }
+    if (!preferences.reducedMotion) {
+      const leaving = cardsLeavingHand(mulliganIds)
+      setHomeward(leaving)
+      setShuffle({ key: match.seed, delayMs: homeDuration(leaving.length) })
+    }
     store.replaceMatch(result.state, mulliganIds.length > 0 ? `Cambias ${mulliganIds.length} cartas de la mano inicial.` : 'Conservas tu mano inicial.')
+    // Ya lo cuenta el aviso central: el recuadro rojo se queda para los errores.
+    store.setMessage(undefined)
     setMulliganIds([])
   }
 
@@ -1364,6 +1390,7 @@ export function BattlePage() {
     const result = reorderTopCards(match, ME, director.scryOrder)
     if (result.ok) {
       store.replaceMatch(result.state, 'Ordenas la parte superior de tu mazo.')
+      store.setMessage(undefined)
     }
     director.setScryAmount(0)
     director.setScryOrder([])
@@ -1810,7 +1837,7 @@ export function BattlePage() {
           )}
           {!photoMode && <><RecentPlays plays={director.recentPlays} me={ME} onInspect={inspectCard} /><EffectChronicle effects={store.resolvedEffects} /></>}
           {preferences.narrator && !lesson && !photoMode && (
-            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
+            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || Boolean(director.eventBanner) || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
           )}
           {/* El comandante habla: poder, golpe fuerte a su Nexo o victoria. */}
           {director.quote && !photoMode && COMMANDER_BY_ID[match.players[director.quote.owner].commanderId] && (
@@ -2015,12 +2042,6 @@ export function BattlePage() {
           {/* En móvil se oculta: el aviso central de eventos ya anuncia cada
               acción, así que este registro es redundante ahí y solo le quita
               sitio al tablero. En PC se conserva, plegado por defecto. */}
-          {!photoMode && match.turn === 1 && !canTakeMulligan(match, ME) && !preferences.reducedMotion && (
-            <div className={styles.matchIntroBanner} aria-hidden="true">
-              <small>{SCENARIO_PRESENTATION[scenario]?.name ?? 'Batalla en el Nexo'}</small>
-              <strong>{commander?.name ?? 'Comandante'} <em>vs</em> {rivalCommander?.name ?? 'Rival'}</strong>
-            </div>
-          )}
           <div className={styles.historyLogWrap}>
             {!photoMode && store.history.length > 0 && (
               <ul className={styles.recentActionsStrip} aria-label="Últimas acciones">
@@ -2077,6 +2098,7 @@ export function BattlePage() {
           faction={commander?.faction ?? 'fury'}
           scenario={scenario}
           reducedMotion={preferences.reducedMotion}
+          shuffle={shuffle?.key === match.seed ? shuffle : undefined}
           draw={visualEvent?.type === 'draw' && visualEvent.actorId === ME ? (() => {
             const drawn = player.hand.find((card) => card.instanceId === visualEvent.targetId)
             const definition = drawn && CARD_BY_ID[drawn.cardId]
@@ -2190,7 +2212,7 @@ export function BattlePage() {
         />
       )}
 
-      {store.message && <button className={styles.message} onClick={() => store.setMessage(undefined)}>{store.message}</button>}
+      {store.message && <button className={styles.message} data-tone={store.message.startsWith(TIP_PREFIX) ? 'tip' : undefined} onClick={() => store.setMessage(undefined)}>{store.message}</button>}
       {tacticalHint?.for === match && (
         <ExpertNote advice={tacticalHint.advice} portrait={commander && withBase(commander.art.webp)} onClose={() => setTacticalHint(undefined)} />
       )}
@@ -2333,6 +2355,8 @@ export function BattlePage() {
         />
       )}
 
+      {homeward.length > 0 && <CardsHome cards={homeward} faction={commander?.faction ?? 'fury'} onDone={landHomeward} />}
+
       {finishing && COMMANDER_BY_ID[match.players[ME].commanderId] && (
         <FinishingBlow
           commander={COMMANDER_BY_ID[match.players[ME].commanderId]!}
@@ -2341,7 +2365,7 @@ export function BattlePage() {
         />
       )}
       {/* Cara a cara al empezar: una vez por partida, antes del mulligan. */}
-      {match.turn <= 1 && introSeed !== match.seed && !photoMode && COMMANDER_BY_ID[match.players[ME].commanderId] && COMMANDER_BY_ID[match.players[ME === 'player' ? 'ai' : 'player'].commanderId] && (
+      {match.turn <= 1 && introSeed !== match.seed && !behindGate && !photoMode && COMMANDER_BY_ID[match.players[ME].commanderId] && COMMANDER_BY_ID[match.players[ME === 'player' ? 'ai' : 'player'].commanderId] && (
         <BattleIntro
           own={COMMANDER_BY_ID[match.players[ME].commanderId]!}
           ownTitle={profile.title.label}

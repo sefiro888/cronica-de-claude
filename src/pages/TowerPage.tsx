@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, STARTER_DECKS } from '../game'
 import { FactionFaces } from '../components/FactionFaces'
 import { LivingPainting } from '../components/living/LivingPainting'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
+import { playSynthCue } from '../services/audio'
 import { usePreferences } from '../store/preferences'
 import {
   BLESSINGS,
@@ -40,6 +41,9 @@ const VARIANT_ART: Readonly<Record<TowerVariant, string>> = {
   short: '/assets/interface/territorios-hierro-v1-small.webp',
 }
 
+/** Último piso celebrado: volver a la página no debe tocar la campana otra vez. */
+let rungFloor: string | undefined
+
 export function TowerPage() {
   const navigate = useNavigate()
   const preferences = usePreferences()
@@ -52,6 +56,13 @@ export function TowerPage() {
   const chooseRoute = useTower((state) => state.chooseRoute)
   const chooseEncounter = useTower((state) => state.chooseEncounter)
   const abandon = useTower((state) => state.abandon)
+  // F50: la campana de la Torre suena una vez por piso conquistado.
+  const conqueredFloor = run?.awaitingBlessing ? `${run.seed}:${run.floor}` : undefined
+  useEffect(() => {
+    if (!conqueredFloor || rungFloor === conqueredFloor) return
+    rungFloor = conqueredFloor
+    if (!usePreferences.getState().muted) playSynthCue('tower-floor')
+  }, [conqueredFloor])
   const [selectedVariant, setSelectedVariant] = useState<TowerVariant>('classic')
   const variant = run ? towerVariant(run) : selectedVariant
   const count = run ? towerFloorCount(run) : TOWER_VARIANTS[variant].floors
@@ -93,6 +104,7 @@ export function TowerPage() {
           alt="Una torre colosal entre tormentas y mundos de las facciones." />
         <div className={styles.heroShade} aria-hidden="true" />
         <WorldAtmosphere tower />
+        {conqueredFloor && <span key={conqueredFloor} className={styles.rung} aria-hidden="true" />}
         <header className={styles.header}>
           <span className={styles.eyebrow}>El desafío de los conquistadores</span>
           <div className={styles.titleOrnament} aria-hidden="true">

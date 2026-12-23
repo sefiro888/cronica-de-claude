@@ -1,0 +1,40 @@
+/* Puerta entre el menú y la batalla: el campo entero, partido por una grieta de
+   luz con la misma diagonal que el cara a cara que viene detrás. */
+.gate { position: fixed; z-index: 120; inset: 0; overflow: hidden; pointer-events: none; }
+.leaf { position: absolute; inset: 0; background: #05060a; }
+.leaf[data-side='left'] { clip-path: polygon(0 0, 57.05% 0, 42.05% 100%, 0 100%); animation: leafLeft 340ms cubic-bezier(.3, .9, .3, 1) both; }
+.leaf[data-side='right'] { clip-path: polygon(57% 0, 100% 0, 100% 100%, 42% 100%); animation: leafRight 340ms cubic-bezier(.3, .9, .3, 1) both; }
+.leaf img { width: 100%; height: 100%; object-fit: cover; animation: leafDrift 9s linear both; }
+.leaf::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 60% at 50% 50%, #04060cd0, #04060c66 60%, #04060ca8), linear-gradient(0deg, #04060c, transparent 34%); }
+.seam { position: absolute; inset: 0; filter: drop-shadow(0 0 7px var(--accent)) drop-shadow(0 0 26px var(--accent)); animation: seamGrow 900ms 200ms cubic-bezier(.2, .8, .2, 1) both; }
+/* Recortada con la misma diagonal que las hojas: así la luz cae justo en la junta en cualquier ventana. */
+.seam::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, var(--accent) 16%, #fff 50%, var(--accent) 84%, transparent); clip-path: polygon(56.88% 0, 57.12% 0, 42.12% 100%, 41.88% 100%); }
+/* La luz se aparta del nombre: el sello hace de cerradura. */
+.gate:not([data-open]) .seam { mask: radial-gradient(ellipse 46% 25% at 50% 50%, transparent 62%, #000); }
+.words { position: absolute; inset: 0; z-index: 2; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 0 8vw; text-align: center; animation: wordsIn 620ms 180ms cubic-bezier(.2, .8, .2, 1) both; }
+.words > :first-child { scale: 2.1; margin-bottom: 40px; filter: drop-shadow(0 0 16px var(--accent)); }
+.words strong { color: #fff6e2; font: 800 clamp(30px, 4.6vw, 68px)/1.08 var(--epic); text-shadow: 0 0 34px color-mix(in srgb, var(--accent) 70%, transparent), 0 3px 14px #000; text-wrap: balance; }
+.words small { color: #e3dccb; font: 600 clamp(14px, 1.3vw, 18px) var(--display); text-shadow: 0 2px 8px #000; }
+.words q { margin-top: 14px; color: #fff3d8; font: italic 400 clamp(19px, 2vw, 29px)/1.4 Georgia, serif; quotes: '«' '»'; text-shadow: 0 2px 12px #000; }
+
+.gate[data-open] .leaf[data-side='left'] { animation: leaveLeft 900ms cubic-bezier(.6, 0, .25, 1) both; }
+.gate[data-open] .leaf[data-side='right'] { animation: leaveRight 900ms cubic-bezier(.6, 0, .25, 1) both; }
+.gate[data-open] .words { animation: wordsOut 260ms ease-in both; }
+.gate[data-open] .seam { animation: seamBurst 620ms ease-out both; }
+
+@keyframes leafLeft { from { transform: translateX(-60%); } }
+@keyframes leafRight { from { transform: translateX(60%); } }
+@keyframes leafDrift { from { transform: scale(1.09); } to { transform: scale(1); } }
+@keyframes leaveLeft { to { transform: translateX(-62%); } }
+@keyframes leaveRight { to { transform: translateX(62%); } }
+@keyframes seamGrow { from { opacity: 0; scale: 1 0; } }
+@keyframes seamBurst { 30% { opacity: 1; filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 60px var(--accent)); } to { opacity: 0; } }
+@keyframes wordsIn { from { opacity: 0; filter: blur(8px); transform: translateY(12px); } }
+@keyframes wordsOut { to { opacity: 0; filter: blur(8px); transform: scale(1.06); } }
+
+/* Una página que llega enseguida no debe dar un fogonazo: el arte entra tarde. */
+.loading { position: relative; display: grid; min-height: 100vh; overflow: hidden; background: #05060a; }
+.loading > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; animation: loadingIn 500ms 220ms ease both; }
+.loading .words { animation: wordsIn 500ms 260ms ease both; }
+@keyframes loadingIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gate *, .loading * { animation: none !important; } }

@@ -17,6 +17,7 @@ const CUES: readonly SoundCue[] = [
   'draw', 'resource', 'summon', 'spell', 'move', 'attack', 'impact',
   'destroy', 'freeze', 'shield', 'reveal', 'spotlight', 'land', 'trait', 'turn', 'victory', 'defeat', 'ui', 'ui-select', 'ui-hover',
   'attack-slash', 'attack-claw', 'attack-crush', 'attack-spectral', 'attack-arrow', 'attack-shot', 'attack-bolt', 'attack-breath',
+  'trait-pierce', 'trait-lifelink', 'trait-stun', 'trait-shield', 'shuffle', 'gate', 'rank-up', 'tower-floor',
 ]
 
 afterEach(() => {

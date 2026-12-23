@@ -1,9 +1,9 @@
 .shell { min-height: 100vh; position: relative; isolation: isolate; overflow-x: clip; background: #0b121ccc; }
-.worldBackdrop { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; z-index: -1; pointer-events: none; filter: saturate(.7); }
+.worldBackdrop { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26; z-index: -1; pointer-events: none; filter: saturate(.8); }
 .shell[data-immersive='true'] > .worldBackdrop { display: none; }
 .header { height: 88px; display: grid; grid-template-columns: minmax(240px, 1fr) auto minmax(90px, .5fr); gap: 22px; align-items: center; padding: 0 clamp(20px, 3vw, 70px); position: sticky; top: 0; z-index: 100;
   background:
-    radial-gradient(ellipse 38% 140% at 50% 120%, #e9bd5824, transparent 70%),
+    radial-gradient(ellipse 38% 140% at 50% 120%, color-mix(in srgb, var(--pueblo, #e9bd58) 20%, transparent), transparent 70%),
     radial-gradient(ellipse 22% 120% at 8% 50%, #6fb6ff14, transparent 70%),
     repeating-linear-gradient(115deg, #ffffff03 0 1px, transparent 1px 14px),
     linear-gradient(180deg, #0d1622fa, #070c15fa 70%, #0a111bfa);
@@ -12,7 +12,7 @@
 .header::before { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
   background: linear-gradient(90deg, transparent 0%, #8a6a3080 12%, #f2d38acc 50%, #8a6a3080 88%, transparent 100%),
     linear-gradient(90deg, transparent 40%, #fff6d8 50%, transparent 60%) no-repeat;
-  background-size: 100% 100%, 30% 100%; background-position: 0 0, -40% 0; box-shadow: 0 0 18px #e9bd5866; animation: edgeSweep 7s linear infinite; }
+  background-size: 100% 100%, 30% 100%; background-position: 0 0, -40% 0; box-shadow: 0 0 18px color-mix(in srgb, var(--pueblo, #e9bd58) 55%, transparent); animation: edgeSweep 7s linear infinite; }
 .header::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg); pointer-events: none; background: linear-gradient(135deg, #fff3cc, #d7a54a); box-shadow: 0 0 14px #f0c060, 0 0 0 3px #070c15, 0 0 0 4px #e9c46a99; }
 @keyframes edgeSweep { from { background-position: 0 0, -40% 0; } to { background-position: 0 0, 140% 0; } }
 

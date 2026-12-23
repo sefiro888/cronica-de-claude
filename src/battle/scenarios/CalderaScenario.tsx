@@ -2,17 +2,22 @@ import { ScenarioAmbientLight, ScenarioHemisphereLight, ScenarioDirectionalLight
 import { BudgetSparkles } from '../BudgetSparkles'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { BackSide, Color, CylinderGeometry, Matrix4, Quaternion, Vector3 } from 'three'
-import type { InstancedMesh, PointLight } from 'three'
+import { useTexture } from '@react-three/drei'
+import { BackSide, Color, CylinderGeometry, Matrix4, Quaternion, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three'
+import type { BufferGeometry, InstancedMesh, PointLight, Texture } from 'three'
 import type { AnimationEvent } from '../../game'
 import type { GraphicsQuality } from '../../store/preferences'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
 import { LavaSurface } from '../materials/LavaSurface'
+import { lavaUnderlight } from '../materials/lavaUnderlight'
 import { stoneMaps } from '../materials/stoneMaterial'
+import { withBase } from '../../utils/assets'
 import { forgeIronTexture } from '../textures'
 import { DistantVista } from './architecture/DistantVista'
 import { greatAnvilGeometry } from './architecture/greatAnvilGeometry'
 import { volcanicMesaGeometry } from './architecture/volcanicGeometry'
+
+const repeatRock = (texture: Texture) => { texture.wrapS = texture.wrapT = RepeatWrapping; texture.colorSpace = SRGBColorSpace }
 
 interface CalderaScenarioProps {
   quality: GraphicsQuality
@@ -21,35 +26,44 @@ interface CalderaScenarioProps {
 }
 
 const VENTS: readonly PlumeVent[] = [
-  { position: [-7.4, -2.35, -2.2], height: 4.4, spread: 3.4, density: 0.36, color: '#9a9392', seed: 1 },
-  { position: [7.8, -2.35, -5.8], height: 5.2, spread: 4.2, density: 0.4, color: '#85898e', seed: 3 },
-  { position: [-2.4, -2.35, -12], height: 4.8, spread: 5.6, density: 0.42, color: '#747e89', seed: 7 },
-  { position: [4.5, -2.35, 8.2], height: 2.2, spread: 2.7, density: 0.2, color: '#a08c7e', seed: 5 },
+  { position: [-9.6, -2.35, -2.2], height: 4.6, spread: 3.6, density: 0.34, color: '#7d6a62', seed: 1 },
+  { position: [10.2, -2.35, -5.8], height: 5.2, spread: 4.4, density: 0.36, color: '#6f6462', seed: 3 },
+  { position: [-2.4, -2.35, -12], height: 4.8, spread: 5.6, density: 0.4, color: '#6b6a72', seed: 7 },
+  { position: [4.5, -2.35, 8.2], height: 2.2, spread: 2.7, density: 0.18, color: '#8d7263', seed: 5 },
 ]
+
+let prismShape: BufferGeometry | undefined
+
+/** Una sola columna para toda la sesión: se comparte entre partidas y no se
+ * libera, porque soltarla a mitad de una carga la hacía desaparecer. */
+function basaltPrism(): BufferGeometry {
+  if (prismShape) return prismShape
+  const geometry = new CylinderGeometry(0.94, 1, 1, 6, 21).toNonIndexed()
+  const vertices = geometry.getAttribute('position')
+  const uv = geometry.getAttribute('uv')
+  for (let index = 0; index < vertices.count; index += 1) {
+    const x = vertices.getX(index)
+    const y = vertices.getY(index)
+    const z = vertices.getZ(index)
+    const angle = Math.atan2(z, x)
+    const tier = Math.round((y + 0.5) * 7)
+    const joint = Math.round((y + 0.5) * 21) % 3 === 1 ? 0.052 : 0
+    const radius = 1 - joint + Math.sin(tier * 2.8 + angle * 3) * 0.045
+    // La cabeza se parte en un plano inclinado: antes se doblaba como un papel.
+    const cut = y > 0.49 ? (x * 0.6 + z * 0.35) * 0.05 : 0
+    vertices.setXYZ(index, x * radius, y + cut, z * radius)
+    uv.setXY(index, uv.getX(index) * 2.1, uv.getY(index) * 5.5)
+  }
+  geometry.computeVertexNormals()
+  prismShape = geometry
+  return geometry
+}
 
 function BasaltEscarpments({ quality }: { quality: GraphicsQuality }) {
   const columns = useRef<InstancedMesh>(null)
   const maps = stoneMaps('basalt')
-  const prism = useMemo(() => {
-    const geometry = new CylinderGeometry(0.92, 1, 1, 6, 21)
-    const vertices = geometry.getAttribute('position')
-    const uv = geometry.getAttribute('uv')
-    for (let index = 0; index < vertices.count; index += 1) {
-      const x = vertices.getX(index)
-      const y = vertices.getY(index)
-      const z = vertices.getZ(index)
-      const angle = Math.atan2(z, x)
-      const tier = Math.round((y + 0.5) * 7)
-      const joint = Math.round((y + 0.5) * 21) % 3 === 1 ? 0.052 : 0
-      const radius = 1 - joint + Math.sin(tier * 2.8 + angle * 3) * 0.045
-      const cut = y > 0.49 ? Math.sin(angle * 2 + 0.8) * 0.055 : 0
-      vertices.setXYZ(index, x * radius, y + cut, z * radius)
-      uv.setXY(index, uv.getX(index) * 2.1, uv.getY(index) * 5.5)
-    }
-    geometry.computeVertexNormals()
-    return geometry
-  }, [])
-  useEffect(() => () => prism.dispose(), [prism])
+  const rock = useTexture(withBase('/assets/terrain/lava-caldera-roca-v1.webp'), repeatRock)
+  const prism = basaltPrism()
   const formations = useMemo(() => {
     const entries: { position: Vector3; scale: Vector3; angle: number; shade: Color }[] = []
     const rows = quality === 'low' ? 2 : 3
@@ -83,9 +97,8 @@ function BasaltEscarpments({ quality }: { quality: GraphicsQuality }) {
     if (columns.current.instanceColor) columns.current.instanceColor.needsUpdate = true
     columns.current.computeBoundingSphere()
   }, [formations])
-  return <instancedMesh ref={columns} args={[undefined, undefined, formations.length]} castShadow={quality !== 'low'} receiveShadow={quality !== 'low'}>
-    <primitive object={prism} attach="geometry" />
-    <meshStandardMaterial {...maps} color="#626775" bumpScale={0.045} roughness={0.95} metalness={0.015} />
+  return <instancedMesh ref={columns} args={[prism, undefined, formations.length]} dispose={null} castShadow={quality !== 'low'} receiveShadow={quality !== 'low'}>
+    <meshStandardMaterial {...maps} map={rock} color="#a9a3a4" bumpScale={0.05} roughness={0.92} metalness={0.02} onBeforeCompile={lavaUnderlight} />
   </instancedMesh>
 }
 
@@ -155,7 +168,7 @@ export function CalderaScenario({ quality, reducedMotion, event }: CalderaScenar
     <LavaSurface quality={quality} reducedMotion={reducedMotion} flare={flare} />
     <mesh receiveShadow={quality !== 'low'} castShadow={quality !== 'low'} dispose={null}>
       <primitive object={volcanicMesaGeometry()} attach="geometry" />
-      <meshStandardMaterial {...basalt} color="#5c616f" bumpScale={0.045} metalness={0.025} roughness={0.96} />
+      <meshStandardMaterial {...basalt} color="#5c616f" bumpScale={0.045} metalness={0.025} roughness={0.96} onBeforeCompile={lavaUnderlight} />
     </mesh>
     <BasaltEscarpments quality={quality} />
     <GreatAnvil quality={quality} flare={flare} />

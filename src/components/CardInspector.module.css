@@ -85,6 +85,8 @@
 .tags { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .tags li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: .75rem; padding: .5rem .8rem .5rem .5rem; border-left: 2px solid var(--kw, #d7b467); background: linear-gradient(90deg, color-mix(in srgb, var(--kw, #d7b467) 20%, transparent), transparent 78%); }
 .tags svg { width: 2.5rem; height: 2.5rem; padding: .5rem; border-radius: 50%; color: var(--kw, #f1d68f); background: #06070ccc; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kw, #d7b467) 60%, transparent), 0 0 .8rem color-mix(in srgb, var(--kw, #d7b467) 35%, transparent); }
+.tags li[data-animated] { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
+.tags li > svg:last-child:not(:first-child) { width: 3.4rem; height: 4.1rem; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .tags p { margin: 0; color: #cfc6b2; font-size: .88rem; line-height: 1.4; }
 .tags strong { display: block; color: color-mix(in srgb, var(--kw, #f1d68f) 65%, #fff); font: 700 .98rem/1.3 var(--epic); }
 

@@ -5,6 +5,7 @@ import { CardFaceTextureProvider, useCardFaceTexture } from './useCardFaceTextur
 import { Html, OrbitControls, PerformanceMonitor, useCursor, useTexture } from '@react-three/drei'
 import { BudgetSparkles } from './BudgetSparkles'
 import { ScenePrecompile } from './ScenePrecompile'
+import { breatheCellLights, cellLightMaterial } from './cellLight'
 import { TERRAIN_STYLE } from './terrain/obstacleModels'
 import { PARTICLE_BUDGET_LOW, ParticleBudgetContext } from './particleBudget'
 import { summarizePerf, usePerfLog } from '../store/perfLog'
@@ -43,6 +44,9 @@ import { NexusMend } from './NexusMend'
 import { FinalSnapshot } from './FinalSnapshot'
 import { RoutePreview } from './RoutePreview'
 import { EdgeMist } from './EdgeMist'
+import { FactionTrail } from './FactionTrail'
+import { FieldAir } from './FieldAir'
+import { STILL, idleKindOf, idlePose } from './idlePose'
 import { CounterStack } from './CounterStack'
 import { AimLine } from './AimLine'
 import { EventEffects } from './EventEffects'
@@ -621,6 +625,14 @@ function PlanMarker({ surfaceY }: { surfaceY: number }) {
   )
 }
 
+const mixColor = (from: string, to: string, amount: number): string => `#${new Color(from).lerp(new Color(to), amount).getHexString()}`
+
+/** El pulso de las casillas con luz: un solo reloj para todo el tablero. */
+function CellLightBreath() {
+  useFrame(({ clock }) => breatheCellLights(clock.elapsedTime))
+  return null
+}
+
 const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, hazard, occupied, scorched, rubble, cover, breach, ruinAccent, terrainStyle, floor, colossos, scenario, organicForest, own, deployRow, threatened, intent, colorblindMode, reducedMotion, onCell, onHover, marked = false, onMark }: { marked?: boolean; onMark?: (position: Position) => void; position: Position; elevation?: number; valid: boolean; hazard?: MovementHazard; occupied: boolean; scorched: boolean; rubble: boolean; cover: boolean; breach: boolean; ruinAccent?: string; terrainStyle: BoardTileStyle; floor?: string; colossos: boolean; scenario: ScenarioId; organicForest: boolean; own: boolean; deployRow: boolean; threatened: boolean; intent: 'move' | 'deploy'; colorblindMode?: boolean; reducedMotion: boolean; onCell: (position: Position) => void; onHover?: (position?: Position) => void }) {
   const [hovered, setHovered] = useState(false)
   useCursor(hovered && (valid || breach))
@@ -647,7 +659,7 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
     ? own ? '#dce0d0' : '#becdc3'
     : ZONE_TINTS_BY_STYLE[terrainStyle][zone][(position.x * 7 + position.y * 13) % 3]!
   const hazardColor = hazard ? hazard.deaths > 0 ? '#ff5c52' : '#ffc04d' : undefined
-  const color = hazardColor ?? (valid ? (hovered ? '#ffe9a8' : validColor) : scorched ? '#c96a4a' : hovered && !occupied ? '#ffe9c0' : tint)
+  const color = hazardColor ?? (valid ? mixColor(tint, validColor, 0.3) : scorched ? '#c96a4a' : hovered && !occupied ? '#ffe9c0' : tint)
   const emissive = hazard ? (hazard.deaths > 0 ? '#a91e19' : '#8a4e0a') : valid
     ? validEmissive
     : scorched ? '#7a2c12'
@@ -663,7 +675,7 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
     map: slab, normalMap: normal, roughnessMap: rough, emissiveMap: slab,
     color, roughness: 1, metalness: terrainStyle === 'forge' ? 0.58 : 0.05,
     envMapIntensity: terrainStyle === 'forge' ? 2.2 : 1, emissive,
-    emissiveIntensity: hazard ? 1.3 : valid ? 1.15 : scorched ? 1 : hovered ? 0.62 : threatened ? 0.7 : deployRow ? 0.38 : 0,
+    emissiveIntensity: hazard ? 1.3 : valid ? 0.5 : scorched ? 1 : hovered ? 0.62 : threatened ? 0.7 : deployRow ? 0.38 : 0,
   }
   return (
     <mesh
@@ -693,11 +705,9 @@ const BoardCell = memo(function BoardCell({ position, elevation = 0, valid, haza
       <Suspense fallback={<meshStandardMaterial {...material} />}>
         {floor ? <FactionTileMaterial floor={floor} position={position} material={material} /> : <DetailedTileMaterial terrainStyle={terrainStyle === 'forest' && !organicForest ? 'bestiary' : terrainStyle} variant={((Math.imul(position.x + 1, 73856093) ^ Math.imul(position.y + 1, 19349663)) >>> 0) % 24} material={material} />}
       </Suspense>
-      {(terrainStyle === 'basalt' || terrainStyle === 'forest' || floor) && valid && !hazard && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, height / 2 + 0.003, 0]} raycast={() => null}>
-        <planeGeometry args={[TILE_SIZE * 0.94, TILE_SIZE * 0.94]} />
-        {/* El azul desaparecía al multiplicarse por superficies oscuras.
-            La veladura conserva el material y distingue el destino. */}
-        <meshBasicMaterial color={validColor} transparent opacity={0.32} depthWrite={false} toneMapped={false} />
+      {valid && !hazard && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, height / 2 + 0.004, 0]} raycast={() => null} renderOrder={1}
+        material={cellLightMaterial(intent === 'deploy' ? 'deploy' : 'move', hovered ? '#ffe9a8' : validColor)}>
+        <planeGeometry args={[TILE_SIZE * 0.97, TILE_SIZE * 0.97]} />
       </mesh>}
       {hazard && <MovementHazardMarker hazard={hazard} surfaceY={height / 2 + .016} />}
       {breach && <>
@@ -1088,6 +1098,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   // Arte vivo solo en míticas y nunca con movimiento reducido.
   const livingArt = card?.rarity === 'mythic' && !reducedMotion
   const livingCompiler = useMemo(() => livingArtCompiler(livingArtRect(factionFrame?.art), [...piece.instanceId].length * 0.7), [factionFrame, piece.instanceId])
+  const idleKind = useMemo(() => idleKindOf(piece.cardId, flyer), [piece.cardId, flyer])
   const idlePhase = useMemo(() => [...piece.instanceId].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 628 / 100, [piece.instanceId])
   useFrame(({ clock, camera }, delta) => {
     if (livingArt) LIVING_ART_TIME.value = clock.elapsedTime
@@ -1106,9 +1117,19 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       if (label.current.style.opacity !== opacity) label.current.style.opacity = opacity
     }
     if (arrivalGroup.current) {
-      arrivalGroup.current.position.y = pose?.height ?? 0
-      arrivalGroup.current.scale.setScalar(pose?.scale ?? 1)
-      arrivalGroup.current.rotation.set(pose?.lean ?? 0, pose?.turn ?? 0, 0)
+      // F35: sin llegada en curso manda el gesto de reposo de su especie. Una
+      // agotada, congelada o que se está leyendo de cerca se queda quieta.
+      const idle = pose || reducedMotion || spent || frozen || hovered || hop.current ? STILL : idlePose(idleKind, clock.elapsedTime, idlePhase)
+      const rest = pose ? 1 : 1 - Math.exp(-delta * 7)
+      const body = arrivalGroup.current
+      body.position.y = pose ? pose.height : MathUtils.lerp(body.position.y, idle.rise, rest)
+      if (pose) body.scale.setScalar(pose.scale)
+      else body.scale.set(1, MathUtils.lerp(body.scale.y, idle.stretch, rest), 1)
+      body.rotation.set(
+        pose ? pose.lean : MathUtils.lerp(body.rotation.x, idle.lean, rest),
+        pose ? pose.turn : MathUtils.lerp(body.rotation.y, idle.turn, rest),
+        pose ? 0 : MathUtils.lerp(body.rotation.z, idle.roll, rest),
+      )
     }
     const speed = 8
     const lift = selected ? 0.3 : hovered ? 0.22 : 0.15
@@ -1328,6 +1349,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
         <meshBasicMaterial map={glowTexture(mine ? 'gold' : 'ember')} color={glowColor} transparent opacity={isLegendPiece ? 0.62 : 0.42}
           blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
+      {selected && !reducedMotion && <FactionTrail color={FACTION_BY_ID[card.faction].accentColor} anchor={group} />}
       {isHunted && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.112 + cellElevation, target.z]} raycast={() => null}>
           <ringGeometry args={[0.42, 0.49, 24]} />
@@ -2369,6 +2391,7 @@ function Scene(props: Board3DProps) {
       <group name="battle-view" rotation={[0, props.localPlayerId === 'ai' ? Math.PI : 0, 0]}>
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
+      {decorReady && props.quality !== 'low' && <FieldAir key={props.scenario} scenario={props.scenario} board={props.state.board} reducedMotion={props.reducedMotion} />}
       {decorReady && !props.photoMode && <PrepareCombatEffects cardIds={matchSpellIds} />}
       {/* Nombrado para que el reflejo del agua lo omita (ver ReflectiveWater). */}
       <group name={REFLECTION_SKIP_CELLS}>
@@ -2636,6 +2659,7 @@ function Scene(props: Board3DProps) {
         target={[...CAMERA_TARGET]}
       />
       <LabelZoomFloor />
+      {!props.reducedMotion && <CellLightBreath />}
     </>
   )
 }

@@ -1,15 +1,13 @@
 import { useTexture } from '@react-three/drei'
 import { BudgetSparkles } from '../BudgetSparkles'
-import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
 import { DoubleSide } from 'three'
-import type { Mesh } from 'three'
 import { withBase } from '../../utils/assets'
 import type { GraphicsQuality } from '../../store/preferences'
 import { CORSAIR_HARBOR_ROWS } from '../../game/terrain'
 import { CELL_SIZE, gridToWorldX, gridToWorldZ } from '../grid/gridCoordinates'
 import { ReflectiveWater } from '../materials/ReflectiveWater'
 import { AtmosphericPlumes, type PlumeVent } from '../materials/AtmosphericPlumes'
+import { LiveFlame } from './architecture/LiveFlame'
 import { DistantVista } from './architecture/DistantVista'
 import { ScenarioAmbientLight, ScenarioDirectionalLight, ScenarioHemisphereLight } from './ScenarioLights'
 
@@ -27,16 +25,12 @@ const deckSections = CORSAIR_HARBOR_ROWS.flatMap((row, y) =>
     width: match[0].length * CELL_SIZE,
   })))
 
-function Lantern({ x, z }: { x: number; z: number }) {
-  const flame = useRef<Mesh>(null)
-  useFrame(({ clock }) => {
-    if (flame.current) flame.current.scale.y = 1 + Math.sin(clock.elapsedTime * 2.7 + x) * .08
-  })
+function Lantern({ x, z, reducedMotion }: { x: number; z: number; reducedMotion?: boolean }) {
   return <group position={[x, 0, z]} raycast={() => null}>
     <mesh position={[0, .3, 0]} castShadow><cylinderGeometry args={[.065, .085, .64, 8]} /><meshStandardMaterial color="#27211d" roughness={.85} /></mesh>
     <mesh position={[0, .7, 0]}><boxGeometry args={[.22, .34, .22]} /><meshStandardMaterial color="#2f302e" roughness={.7} metalness={.3} /></mesh>
-    <mesh ref={flame} position={[0, .7, 0]}><sphereGeometry args={[.075, 8, 8]} /><meshBasicMaterial color="#ffca76" toneMapped={false} /></mesh>
-    <pointLight position={[0, .7, 0]} color="#ffc47d" intensity={.65} distance={2.6} decay={2} />
+    <mesh position={[0, .7, 0]}><sphereGeometry args={[.05, 8, 8]} /><meshBasicMaterial color="#ffca76" toneMapped={false} /></mesh>
+    <LiveFlame position={[0, .74, 0]} size={.3} light="#ffc47d" intensity={.8} distance={2.8} reducedMotion={reducedMotion} />
   </group>
 }
 
@@ -128,8 +122,8 @@ export function CorsairHarbor({ quality, reducedMotion }: { quality: GraphicsQua
       </group>)}
     </group>
     {/* Las piezas de atrezzo quedan fuera de las casillas y de los Nexos. */}
-    <Lantern x={-4.35} z={-3.1} /><Lantern x={4.4} z={-3.1} />
-    <Lantern x={-4.35} z={3.1} /><Lantern x={4.4} z={3.1} />
+    <Lantern x={-4.35} z={-3.1} reducedMotion={reducedMotion} /><Lantern x={4.4} z={-3.1} reducedMotion={reducedMotion} />
+    <Lantern x={-4.35} z={3.1} reducedMotion={reducedMotion} /><Lantern x={4.4} z={3.1} reducedMotion={reducedMotion} />
     <Cannon x={-4.45} z={-1.35} angle={Math.PI / 2} />
     <Cannon x={-4.45} z={1.35} angle={Math.PI / 2} />
     <MastAndSail />

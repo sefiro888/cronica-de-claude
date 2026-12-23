@@ -351,8 +351,9 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 8 · Visual y audio
 
-- ⬜ 8.1 (97) Terminar de pulir los campos nuevos.
-- ⬜ 8.2 (F30–F44):
+- 🟢 8.1 (97) Campos pulidos: revisados los 28 en captura; casillas con luz en el canto en vez de pintura
+  plana, estandartes con la Esencia de cada facción, Caldera con basalto y resplandor de lava, humo con volutas.
+- 🟢 8.2 (F30–F44), todas:
   - expresiones del comandante;
   - transición del menú a la batalla;
   - sombras de nubes;
@@ -368,9 +369,9 @@ esquiva animada mentiría sobre lo que ha pasado.
   - mulligan con cartas que vuelan al mazo;
   - animación al subir de rango;
   - fondos de pantalla descargables.
-- ⬜ 8.3 (108) Música propia por facción: sigue con síntesis. Música grabada
+- 🟡 8.3 (108) Cada facción tiene su motivo y cada escenario su ambiente, sintetizados. Música propia por facción: sigue con síntesis. Música grabada
   solo si aparece una con licencia libre adecuada; si no, se queda 🟡.
-- ⬜ 8.4 (F45–F52):
+- 🟢 8.4 (F45–F52), todas:
   - sonido por palabra clave;
   - grito por tipo de criatura;
   - sonido al pasar el ratón por la mano;

@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom'
 import { FACTION_LABELS } from '../../utils/cardLabels'
 import { useCollection } from '../../store/collection'
 import { useProgress } from '../../progress/store'
+import { RankCeremony } from './RankCeremony'
 import { useProfile } from '../../components/useProfile'
 import { StreakEmblem } from '../../components/ProfileBadges'
 import styles from '../BattlePage.module.css'
@@ -119,6 +120,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   const progress = useProgress((state) => state.recent)
   const packTotal = rewards.reduce((sum, reward) => sum + reward.amount, 0)
   const rewardFaction = rewards[0]?.faction
+  const ascent = progress.find((note) => note.kind === 'rango')
   const won = props.match.winner === props.me
   const mvp = matchMvp(props.match)
   const advice = won ? undefined : defeatAdvice(props.match, props.me, props.healthHistory)
@@ -128,6 +130,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   return (
     <div className={styles.resultBackdrop}>
       <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'}>
+        {ascent?.faction && <RankCeremony rank={ascent.title} faction={ascent.faction} reducedMotion={props.reducedMotion ?? false} />}
         {/* Foto del desenlace de fondo tras el retrato: no añade altura al
             resumen, que a 1366 × 768 ya va justo. */}
         {photo && <img className={styles.finalPhoto} src={photo.image} alt="El tablero en el desenlace" />}
