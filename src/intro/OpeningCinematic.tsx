@@ -9,7 +9,7 @@ import { useOpening } from './openingStore'
 const filmFor = (): string => {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
   const wide = window.innerWidth * window.devicePixelRatio >= 1400
-  return withBase(`/assets/intro/cronica-${wide && !connection?.saveData ? '1080' : 'ligera'}.mp4`)
+  return withBase(`/assets/intro/nexo-${wide && !connection?.saveData ? '1080' : 'ligera'}.mp4`)
 }
 
 const CONTROLS_MS = 2600
@@ -107,7 +107,7 @@ function Overlay({ stage }: { stage: 'gate' | 'film' }) {
       role="dialog" aria-modal="true" aria-label="Presentación de Crónicas del Nexo" data-testid="presentacion"
       onPointerMove={() => { if (stage === 'film') setControls(true) }}>
       <video ref={video} className={styles.film} src={source} preload={stage === 'gate' ? 'metadata' : 'auto'} playsInline
-        aria-label="Vuelo por los mundos del juego, sus comandantes y una partida real" tabIndex={-1}
+        aria-label="Vuelo hasta el Nexo, criaturas de los pueblos del juego, un sobre que se abre y el asedio de una torre" tabIndex={-1}
         onEnded={leave} onError={() => { if (stage === 'film') leave() }}
         onWaiting={() => setBuffering(true)} onPlaying={() => setBuffering(false)} />
       {stage === 'gate' && (

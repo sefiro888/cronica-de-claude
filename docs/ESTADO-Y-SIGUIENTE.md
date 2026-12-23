@@ -2,39 +2,47 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## EN CURSO: presentación en vídeo con los clips del propietario (23 de diciembre de 2026, Claude) — VIGENTE
+## La presentación definitiva, con los vídeos del propietario (23 de diciembre de 2026, Claude) — VIGENTE
 
-- La versión de «marionetas» (la que hay publicada) **fue rechazada**: «movimientos
-  extraños, nada reales». El propietario hizo **nueve vídeos con Gemini** y pidió que
-  salgan **todos**, con prioridad sobre lo demás, más las ilustraciones de cartas en
-  movimiento que le gustaron. Sin coste alguno: nada de servicios de pago.
-- Los originales están en `tools/local/gemini/` (ignorado por Git). Guion de 96 s en
-  `tools/intro/montaje.mjs` (`PLANOS`, `GOLPES`, `ROTULOS`, `NEGROS`), banda sonora en
-  `partitura.py` + `orquesta.py`, clips a 1080p/30 en `clips.py`, vídeo final con
-  `codifica.py`. Los planos 3D (sala, umbrales, losa, remolino, título) son `planos.py`.
-- **Falta**: acabar el rodaje 3D, montar, codificar y meterlo en el juego con nombre de
-  archivo nuevo (`OpeningCinematic.tsx`), borrar los dos MP4 viejos y publicar.
-- Para otro día, cuando el propietario tenga cupo: `6-barco.mp4` y `7-carga.mp4`
-  (imágenes y prompts guardados en la misma carpeta). Irían en lugar de la lámina del
-  corsario (28,8 s) y al empezar la batalla (72 s).
+- La versión de «marionetas» **fue rechazada** («movimientos extraños, nada reales»).
+  Esta la sustituye: **96 s** a 1080p con los **nueve vídeos que el propietario hizo con
+  Gemini**, ilustraciones de cartas en movimiento (volcán, ventisca, Duna, aurora,
+  corsario, grulla, ballena, coral, oso…), el Santuario en 3D, el sobre y el asedio.
+- Decisiones del propietario: sus vídeos tienen **prioridad y salen todos**; nada que
+  cueste dinero; **letras sin dorado**: marfil y luz, con la esencia y el nombre de la
+  facción («me gusta el toque nuevo»). El título final y el de la puerta van igual.
+- Archivos: `public/assets/intro/nexo-1080.mp4` (80 MB) y `nexo-ligera.mp4` (36 MB, 720p,
+  para ventanas pequeñas y ahorro de datos). Nombre nuevo para que nadie vea la versión
+  vieja guardada en su navegador.
+- Cómo se hace, en `tools/intro/`: `planos.py` y `templo.py` ruedan el 3D con Blender;
+  `clips.py` pasa los vídeos a 30 fps y 1080p; `partitura.py` y `orquesta.py` sintetizan
+  la música y mezclan debajo el sonido propio de cada vídeo; `montaje.mjs` lleva el guion
+  (`PLANOS`, `GOLPES`, `ROTULOS`, `NEGROS`), los efectos y los rótulos; `codifica.py` da
+  los MP4. Los fotogramas intermedios viven en el temporal y **no** se guardan: para
+  cambiar un plano 3D hay que rodarlo otra vez (la sala, el título y el remolino, unos
+  40 minutos cada uno).
+- Los originales del propietario están en `tools/local/gemini/` (ignorado por Git).
+  **Vendrán más**: `6-barco.mp4` iría en lugar del corsario (28,8 s) y `7-carga.mp4` al
+  empezar la batalla (72 s). Cada vídeo nuevo ocupa el sitio de una ilustración.
+- El sonido no se ha podido escuchar: solo se han medido niveles (−11,5 dB de media,
+  −0,5 dB de pico) y que cada golpe cae en su imagen.
 
-## A MEDIAS: Saira, Maera y láminas alternativas (23 de diciembre de 2026, Claude) — VIGENTE
+## Saira, Maera y las láminas alternativas (23 de diciembre de 2026, Claude) — VIGENTE
 
-- **Hecho**: Saira (Centauros: la primera unidad que mueves cada turno gana Retirada;
-  poder: 3 de daño y roba 1) y Maera (Corsarios: la primera presa del turno deja Niebla
-  y cura 2; poder: Niebla bajo los suyos, roba 1 y cura 2). Con pruebas y vistas a
-  975 × 810 y 1920 × 1080.
-- **Láminas alternativas (6.7)**: 27 ilustraciones sin usar en
-  `public/assets/cards/variantes/`. `craftArtVariant` y `showArtVariant` en la tienda de
-  colección; `withBase` cambia la ruta para todo el juego. Sin botones todavía, así que
-  el jugador no nota nada. **Falta**: panel en la ficha (`CardInspector`, solo fuera de
-  la partida), sala en el Álbum como la de Leyendas, que `FullArtwork` se entere del
-  cambio, pruebas de la tienda, nota de versión y captura.
-- **Vídeo**: el rodaje 3D sigue en el temporal
-  (`…/scratchpad/cine3/3d`: vortice 144, umbrales 24 cada uno, titulo 216). Al acabar:
-  montar (`tools/intro/montaje.mjs`), revisar, codificar y enseñárselo al propietario.
-  **No publicar antes**: `OpeningCinematic.tsx` (sin commit) apunta a los MP4 nuevos.
-- **Sin publicar**: todo desde `4226f93`. Antes: build y e2e de mazos, álbum y galería.
+- **Saira, Flecha del Ocaso** (Centauros, Nexo 34): la primera unidad que mueves cada
+  turno gana Retirada; poder «Última luz», 3 de daño y roba 1. **Maera, la del Farol**
+  (Corsarios, Nexo 34): la primera presa de cada turno deja Niebla donde cayó y cura 2;
+  poder «Luz entre la bruma», Niebla bajo los suyos, roba 1 y cura 2. Sus retratos eran
+  propuestas guardadas; Sairon y Marek siguen siendo los principales.
+- **Láminas alternativas (6.7)**: 27 ilustraciones terminadas que no llevaba ninguna
+  carta, en `public/assets/cards/variantes/`. Se descubren con Esquirlas (lo mismo que
+  forjar una carta de esa rareza) en la ficha, se alternan cuando se quiera y tienen sala
+  en el Álbum. Es solo visual. `withBase` resuelve la lámina elegida, así que cambia a la
+  vez en tablero, mano, historial y menús; dentro de la partida no se puede cambiar.
+- Descartadas como variante: las cuatro de Corsarios con setas por medio (error de origen
+  ya anotado en `SEIS-FACCIONES-EN-CURSO.md`) y las que repetían personaje en Hongos.
+- 6.8 y 6.9 cerradas sin hacer, con su motivo en el plan.
+- Pruebas: `artVariants.test.ts`, `alt-commanders.test.ts`. Visto a 975 × 810 y 1920 × 1080.
 
 ## Ghorza, elegir comandante en Mazos y diez láminas limpias (23 de diciembre de 2026, Claude) — VIGENTE
 
@@ -148,7 +156,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - Cómo se generan: [OBSTACULOS-3D.md](OBSTACULOS-3D.md). Vistos los 28 dentro del
   juego a 1366 × 768 y varios a 1920 × 1080.
 
-## Vídeo de apertura nuevo (23 de diciembre de 2026, Claude) — VIGENTE
+## Vídeo de apertura nuevo (23 de diciembre de 2026, Claude) — SUPERADO por «La presentación definitiva»
 
 - El propietario encontraba el anterior «cutre y triste». Rehecho desde cero:
   15 figuras recortadas de sus láminas y 11 láminas enteras, articuladas con

@@ -318,13 +318,15 @@ esquiva animada mentiría sobre lo que ha pasado.
   la Pila** (Orcos). Más **Saira, Flecha del Ocaso** (Centauros) y **Maera, la del
   Farol** (Corsarios). Son ya nueve facciones con dos líderes. ⛔ Las otras 19 no tienen retrato: a la lista de arte del propietario.
 - 🟢 6.6 (54) Fuentes con un efecto menor.
-- 🟡 6.7 (55) Láminas alternativas: 27 elegidas y convertidas, tienda hecha
-  (`artVariants.ts`, `collection.ts`). **Falta la interfaz**: botón en la ficha y sala en el Álbum.
-- ⬜ 6.8 (251) Tablero ilustrado de Goblins: decidir si se termina o se
-  retira, y dejarlo anotado.
-- ⬜ 6.9 Los 12 comandantes que solo tienen arte a 480 px: buscar una versión
-  más grande en las carpetas del propietario. Si no existe, apuntarlos en la
-  lista de arte que falta.
+- 🟢 6.7 (55) Láminas alternativas: 27 cartas con una segunda ilustración de los
+  originales sin usar. Se descubren con Esquirlas en la ficha, se alternan y tienen
+  sala en el Álbum (`src/presentation/artVariants.ts`).
+- ⛔ 6.8 (251) Tablero ilustrado de Goblins: **se queda aparcado**. El propietario lo
+  pausó el 29 de noviembre y los obstáculos y campos nuevos ya cubren lo que buscaba.
+  Código e imagen se conservan; ninguna pantalla los carga.
+- ⛔ 6.9 Comandantes con arte a 480 px: buscado en todas las carpetas y no hay
+  versión mayor de Kaela, Oriel, Verdania, Asterin, Malachar ni Nyxaris. A la lista
+  de arte que falta.
 
 ---
 
@@ -510,7 +512,7 @@ propietario:
   uno de los 28 escenarios (ver OBSTACULOS-3D.md).
 - 🟢 A.4 HECHO: 28 escenas, una por facción. Al descubrir una carta en un sobre, las rayas del fondo no le gustan:
   hace falta algo mucho más espectacular, y que cada facción tenga el suyo.
-- ⬜ A.5 El vídeo se mueve «raro»: rehacerlo sin doblar las figuras, a nivel
+- 🟢 A.5 (hecho con los nueve vídeos del propietario, 96 s) El vídeo se movía «raro»: rehacerlo sin doblar las figuras, a nivel
   profesional y sin ningún coste para el propietario.
 - 🟢 A.6 HECHO (portada con pintura viva y puertas; Jugar, Torre, Liga, Aprender y Atlas rehechos): Portada y modos de juego: rehacer la pantalla de inicio donde se eligen
   los modos y repasar por dentro cada uno, pulidos y mucho más épicos.
