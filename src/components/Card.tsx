@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 
 import { FACTION_IDS, type CardDefinition, type CardType, type ManaCost } from '../game/types';
+import { useCollection } from '../store/collection';
 import { withBase } from '../utils/assets';
 import { FactionSigil, FACTION_LABELS } from './FactionSigil';
 import { GlossaryText } from './GlossaryText';
@@ -104,10 +105,9 @@ const buildPlaceholder = (card: CardDefinition): string => {
 
 function CardArtwork({ card, eager }: { readonly card: CardDefinition; readonly eager: boolean }) {
   const placeholder = useMemo(() => buildPlaceholder(card), [card]);
-  const sources = useMemo(
-    () => [withBase(card.art.webp), withBase(card.art.fallback), placeholder].filter((source, index, list) => list.indexOf(source) === index),
-    [card.art.fallback, card.art.webp, placeholder],
-  );
+  // La lámina alternativa cambia lo que devuelve `withBase`: hay que volver a preguntar cuando se elige otra.
+  useCollection((state) => state.artVariants[card.id]);
+  const sources = [withBase(card.art.webp), withBase(card.art.fallback), placeholder].filter((source, index, list) => list.indexOf(source) === index);
   const [sourceIndex, setSourceIndex] = useState(0);
 
   const source = sources[sourceIndex] ?? placeholder;

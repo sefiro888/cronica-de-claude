@@ -315,11 +315,11 @@ esquiva animada mentiría sobre lo que ha pasado.
 - 🟢 6.4 (51) Ventaja leve en el escenario propio. **Opcional**, como las
   reglas de la fase 5.
 - 🟢 6.5 (53) Comandante alternativo con arte que ya existe: **Ghorza, Memoria de
-  la Pila** (Orcos). Ya eran seis facciones con dos líderes; ahora son siete. ⛔ Las
-  otras 21 no tienen retrato: a la lista de arte del propietario.
+  la Pila** (Orcos). Más **Saira, Flecha del Ocaso** (Centauros) y **Maera, la del
+  Farol** (Corsarios). Son ya nueve facciones con dos líderes. ⛔ Las otras 19 no tienen retrato: a la lista de arte del propietario.
 - 🟢 6.6 (54) Fuentes con un efecto menor.
-- ⬜ 6.7 (55) Fichas coleccionables con arte variante, de las ilustraciones
-  existentes.
+- 🟡 6.7 (55) Láminas alternativas: 27 elegidas y convertidas, tienda hecha
+  (`artVariants.ts`, `collection.ts`). **Falta la interfaz**: botón en la ficha y sala en el Álbum.
 - ⬜ 6.8 (251) Tablero ilustrado de Goblins: decidir si se termina o se
   retira, y dejarlo anotado.
 - ⬜ 6.9 Los 12 comandantes que solo tienen arte a 480 px: buscar una versión

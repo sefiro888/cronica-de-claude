@@ -586,6 +586,22 @@ export const COMMANDERS = [
     power: { name: 'La llanura despierta', description: 'Tus unidades ganan +1 Ataque y +1 Movimiento hasta el final del turno. Roba 1 carta.', cost: { generic: 2, colored: { centauros: 1 } }, effects: [{ kind: 'passive', id: 'centaur-power-march' }, { kind: 'draw', amount: 1 }], effectId: 'nature-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
+    id: 'maera-la-del-farol', name: 'Maera', title: 'La del Farol', faction: 'corsarios', nexusHealth: 34,
+    rules: 'La primera unidad enemiga que destruyes en cada uno de tus turnos deja Niebla en su casilla y cura 2 de Vida a tu Nexo.',
+    flavor: 'La luz verde no guía al puerto. Guía a los suyos.',
+    art: { webp: '/assets/cards/art/maera-la-del-farol.webp', fallback: '/assets/cards/art/maera-la-del-farol.svg', alt: 'Maera, capitana de trenzas grises, alza un farol verde al timón entre la bruma' },
+    vfx: { impactEffect: 'water-impact' },
+    power: { name: 'Luz entre la bruma', description: 'Crea Niebla bajo cada una de tus unidades, roba 1 carta y cura 2 de Vida a tu Nexo.', cost: { generic: 2, colored: { corsarios: 1 } }, effects: [{ kind: 'passive', id: 'corsair-mist-under-own-units' }, { kind: 'draw', amount: 1 }, { kind: 'heal-nexus', amount: 2 }], effectId: 'marea-power' },
+  }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'saira-flecha-del-ocaso', name: 'Saira', title: 'Flecha del Ocaso', faction: 'centauros', nexusHealth: 34,
+    rules: 'La primera unidad tuya que mueves en cada uno de tus turnos gana Retirada: después de atacar puede moverse una casilla.',
+    flavor: 'Cuando oyes el arco, ella ya está en la colina siguiente.',
+    art: { webp: '/assets/cards/art/saira-flecha-del-ocaso.webp', fallback: '/assets/cards/art/saira-flecha-del-ocaso.svg', alt: 'Saira, centáuride de trenzas al viento, galopa con el arco en la mano bajo la tormenta' },
+    vfx: { impactEffect: 'heavy-impact' },
+    power: { name: 'Última luz', description: 'Inflige 3 de daño a una unidad enemiga y roba 1 carta.', cost: { generic: 2, colored: { centauros: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'damage', amount: 3, target: 'enemy-piece' }, { kind: 'draw', amount: 1 }], effectId: 'nature-power' },
+  }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
     id: 'dhorak-rey-del-umbral-de-arena', name: 'Dhorak', title: 'Rey del Umbral de Arena', faction: 'minotauros', nexusHealth: 35,
     rules: 'La primera vez en cada uno de tus turnos que una unidad aliada carga, gana escudo 1.',
     flavor: 'El honor se demuestra avanzando.',

@@ -71,7 +71,7 @@ const makePiece = (
 describe('elección de comandante', () => {
   it('cada facción con dos líderes deja quedarse con el elegido', () => {
     // Las expansiones posteriores aún no tienen comandante alternativo.
-    const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete']);
+    const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'hongos', 'enanos', 'minotauros', 'colosos', 'alba', 'grillete']);
     for (const deck of STARTER_DECKS.filter((candidate) => !soloCommanderFactions.has(candidate.faction))) {
       const leaders = COMMANDERS.filter((commander) => commander.faction === deck.faction);
       expect(leaders, deck.id).toHaveLength(2);
@@ -91,6 +91,68 @@ describe('elección de comandante', () => {
     const state = matchWith('furia-caldera', 'borran-yunque-vivo');
     expect(state.players.player.commanderId).toBe('borran-yunque-vivo');
     expect(state.players.player.nexusHealth).toBe(35);
+  });
+});
+
+describe('Saira, Flecha del Ocaso (Centauros)', () => {
+  it('la primera unidad que se mueve puede retirarse tras atacar; la segunda, no', () => {
+    const state: MatchState = { ...matchWith('centauros-marcha-prueba', 'saira-flecha-del-ocaso'), board: [
+      makePiece('a', 'sabueso-brasa', 'player', { x: 2, y: 2 }),
+      makePiece('b', 'sabueso-brasa', 'player', { x: 5, y: 2 }),
+      makePiece('muro1', 'gigante-magma', 'ai', { x: 2, y: 4 }),
+      makePiece('muro2', 'gigante-magma', 'ai', { x: 5, y: 4 }),
+    ] };
+    const sana = { ...state, board: state.board.map((piece) => piece.owner === 'player' ? { ...piece, currentHealth: 30 } : piece) };
+    const uno = applyAction(sana, { type: 'move', playerId: 'player', pieceId: 'a', to: { x: 2, y: 3 } });
+    const dos = applyAction(uno.state, { type: 'move', playerId: 'player', pieceId: 'b', to: { x: 5, y: 3 } });
+    expect([uno.ok, dos.ok]).toEqual([true, true]);
+    const sinRetirada = applyAction(dos.state, { type: 'attack-piece', playerId: 'player', attackerId: 'b', defenderId: 'muro2' });
+    expect(sinRetirada.ok).toBe(true);
+    expect(sinRetirada.state.pendingDecisions ?? []).toHaveLength(0);
+    const conRetirada = applyAction(sinRetirada.state, { type: 'attack-piece', playerId: 'player', attackerId: 'a', defenderId: 'muro1' });
+    expect(conRetirada.state.pendingDecisions?.[0]).toMatchObject({ reason: 'centaur-retreat', owner: 'player' });
+  });
+
+  it('Última luz inflige 3 y roba 1', () => {
+    const state: MatchState = { ...withPlayer(matchWith('centauros-marcha-prueba', 'saira-flecha-del-ocaso'), 'player', { resources: resources('centauros', 3) }),
+      board: [makePiece('muro', 'gigante-magma', 'ai', { x: 2, y: 4 }, { currentHealth: 5 })] };
+    const antes = state.players.player.hand.length;
+    const result = applyAction(state, { type: 'commander-power', playerId: 'player', target: { kind: 'piece', pieceId: 'muro' } });
+    expect(result.ok).toBe(true);
+    expect(result.state.board[0]?.currentHealth).toBe(2);
+    expect(result.state.players.player.hand).toHaveLength(antes + 1);
+  });
+});
+
+describe('Maera, la del Farol (Corsarios)', () => {
+  const niebla = (state: MatchState) => (state.mist ?? []).map((marker) => `${marker.position.x},${marker.position.y}`);
+
+  it('solo la primera presa del turno deja Niebla y cura 2', () => {
+    const state: MatchState = { ...withPlayer(matchWith('corsarios-niebla-prueba', 'maera-la-del-farol'), 'player', { nexusHealth: 20 }), board: [
+      makePiece('a', 'gigante-magma', 'player', { x: 2, y: 3 }),
+      makePiece('b', 'gigante-magma', 'player', { x: 5, y: 3 }),
+      makePiece('presa1', 'sabueso-brasa', 'ai', { x: 2, y: 4 }, { currentHealth: 1 }),
+      makePiece('presa2', 'sabueso-brasa', 'ai', { x: 5, y: 4 }, { currentHealth: 1 }),
+    ] };
+    const una = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'a', defenderId: 'presa1' });
+    expect(una.ok).toBe(true);
+    expect(una.state.players.player.nexusHealth).toBe(22);
+    expect(niebla(una.state)).toEqual(['2,4']);
+    const dos = applyAction(una.state, { type: 'attack-piece', playerId: 'player', attackerId: 'b', defenderId: 'presa2' });
+    expect(dos.state.players.player.nexusHealth).toBe(22);
+    expect(niebla(dos.state)).toEqual(['2,4']);
+  });
+
+  it('Luz entre la bruma cubre a los suyos, roba 1 y cura 2', () => {
+    const state: MatchState = { ...withPlayer(matchWith('corsarios-niebla-prueba', 'maera-la-del-farol'), 'player', { nexusHealth: 20, resources: resources('corsarios', 3) }), board: [
+      makePiece('a', 'gigante-magma', 'player', { x: 2, y: 3 }), makePiece('b', 'gigante-magma', 'player', { x: 5, y: 3 }), makePiece('c', 'gigante-magma', 'ai', { x: 5, y: 5 }),
+    ] };
+    const antes = state.players.player.hand.length;
+    const result = applyAction(state, { type: 'commander-power', playerId: 'player' });
+    expect(result.ok).toBe(true);
+    expect(niebla(result.state).sort()).toEqual(['2,3', '5,3']);
+    expect(result.state.players.player.hand).toHaveLength(antes + 1);
+    expect(result.state.players.player.nexusHealth).toBe(22);
   });
 });
 

@@ -1135,6 +1135,12 @@ const damagePieceDetailed = (
         }
       }
     }
+    // Maera, la del Farol: la primera presa de cada turno propio deja Niebla donde cayó.
+    if (dyingDefinition?.type === 'unit' && sourceOwner && sourceOwner !== target.owner && sourceOwner === next.activePlayer
+      && next.players[sourceOwner].commanderId === 'maera-la-del-farol' && next.players[sourceOwner].maeraPreyTurn !== next.turn) {
+      next = withPlayer(next, sourceOwner, { ...next.players[sourceOwner], maeraPreyTurn: next.turn });
+      next = healNexus({ ...next, mist: createMist(next.mist ?? [], target.position, sourceOwner) }, sourceOwner, 2);
+    }
     // Saqueo solo se dispara en el turno propio por daño atribuible a una
     // carta controlada; cada copia activa su habilidad una vez por turno.
     if (dyingDefinition?.type === 'unit' && sourceOwner && sourceCard
@@ -2911,6 +2917,11 @@ const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position)
     && state.players[moved.owner].saironMoveTurn !== state.turn) {
     moveBuff += 1;
     next = withPlayer(next, moved.owner, { ...next.players[moved.owner], saironMoveTurn: state.turn });
+  }
+  // Saira, Flecha del Ocaso: la primera en moverse cada turno podrá retirarse tras atacar.
+  if (state.players[moved.owner].commanderId === 'saira-flecha-del-ocaso' && state.players[moved.owner].sairaMoveTurn !== state.turn) {
+    next = withPlayer(next, moved.owner, { ...next.players[moved.owner], sairaMoveTurn: state.turn });
+    next = updatePiece(next, pieceId, (piece) => ({ ...piece, grantedRetreatTurn: state.turn }));
   }
   const banners = state.board.filter((piece) => piece.owner === moved.owner && piece.centaurBannerUsedTurn !== state.turn
     && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-first-move-buff'));

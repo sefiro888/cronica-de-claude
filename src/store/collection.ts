@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { artVariantPath, artVariantTitle } from '../presentation/artVariants'
+import { setAssetSwaps } from '../utils/assets'
 import { CARD_BY_ID, FACTION_IDS, RARITIES, STARTER_DECKS, nextRandom, type CardDefinition, type FactionId, type Rarity } from '../game'
 
 /**
@@ -71,6 +73,8 @@ interface CollectionState {
   recentRewards: readonly PackReward[]
   titleId?: string
   frameId?: string
+  /** Láminas alternativas conseguidas: `true` si la carta la está luciendo. */
+  artVariants: Readonly<Record<string, boolean>>
   grantPack: (amount?: number) => void
   grantFactionPack: (faction: FactionId, amount?: number, reason?: string) => void
   /** Da el premio solo la primera vez que se cobra `key`. Devuelve si lo dio. */
@@ -84,6 +88,10 @@ interface CollectionState {
   openFactionPack: (faction: FactionId, seed: number) => readonly PackCard[] | undefined
   /** Descubre una carta que falta gastando Esquirlas de Nexo. */
   craftCard: (cardId: string) => boolean
+  /** Consigue la lámina alternativa de una carta descubierta gastando Esquirlas, y la estrena. */
+  craftArtVariant: (cardId: string) => boolean
+  /** Alterna entre la lámina original y la alternativa ya conseguida. */
+  showArtVariant: (cardId: string, shown: boolean) => void
   setTitle: (titleId?: string) => void
   setFrame: (frameId?: string) => void
 }
@@ -174,7 +182,7 @@ const collect = (rolled: readonly RolledCard[], current: Readonly<Record<string,
   return { cards, owned, shards }
 }
 
-type SavedCollection = Partial<Pick<CollectionState, 'packs' | 'factionPacks' | 'shards' | 'opened' | 'owned' | 'claimed' | 'titleId' | 'frameId'>>
+type SavedCollection = Partial<Pick<CollectionState, 'packs' | 'factionPacks' | 'shards' | 'opened' | 'owned' | 'claimed' | 'titleId' | 'frameId' | 'artVariants'>>
 
 /**
  * Las versiones 1 y 2 no bloqueaban cartas: quien se montó un mazo con cartas
@@ -205,7 +213,7 @@ export const migrateCollection = (persisted: unknown): SavedCollection => {
   for (const cardId of cardsInSavedDecks()) {
     if (!isCardDiscovered(cardId, owned)) owned[cardId] = { count: 1, foils: 0 }
   }
-  return { ...saved, owned, factionPacks: saved.factionPacks ?? {}, shards: saved.shards ?? 0, claimed: saved.claimed ?? [] }
+  return { ...saved, owned, artVariants: saved.artVariants ?? {}, factionPacks: saved.factionPacks ?? {}, shards: saved.shards ?? 0, claimed: saved.claimed ?? [] }
 }
 
 export const useCollection = create<CollectionState>()(
@@ -219,6 +227,7 @@ export const useCollection = create<CollectionState>()(
       claimed: [],
       recentRewards: [],
       titleId: undefined,
+      artVariants: {},
       frameId: undefined,
       grantPack: (amount = 1) => set((current) => ({ packs: current.packs + amount })),
       grantFactionPack: (faction, amount = 1, reason) => set((current) => ({
@@ -264,6 +273,17 @@ export const useCollection = create<CollectionState>()(
         set({ shards: state.shards - cost, owned: { ...state.owned, [cardId]: { count: 1, foils: 0 } } })
         return true
       },
+      craftArtVariant: (cardId) => {
+        const card = CARD_BY_ID[cardId]
+        const state = get()
+        if (!card || !artVariantTitle(cardId) || cardId in state.artVariants || !isCardDiscovered(cardId, state.owned)) return false
+        const cost = CRAFT_COST[card.rarity]
+        if (state.shards < cost) return false
+        set({ shards: state.shards - cost, artVariants: { ...state.artVariants, [cardId]: true } })
+        return true
+      },
+      showArtVariant: (cardId, shown) => set((current) => (cardId in current.artVariants
+        ? { artVariants: { ...current.artVariants, [cardId]: shown } } : current)),
       setTitle: (titleId) => set({ titleId }),
       setFrame: (frameId) => set({ frameId }),
     }),
@@ -272,11 +292,21 @@ export const useCollection = create<CollectionState>()(
       version: 3,
       // Sin `migrate`, zustand descarta lo guardado con otra versión: se perdería el álbum entero.
       migrate: (persisted) => migrateCollection(persisted) as CollectionState,
-      partialize: ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId }) =>
-        ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId }) as CollectionState,
+      partialize: ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId, artVariants }) =>
+        ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId, artVariants }) as CollectionState,
     },
   ),
 )
+
+// Fuera de React: la lámina elegida tiene que valer también en el tablero 3D y en las imágenes exportadas.
+const applyArtVariants = ({ artVariants }: Pick<CollectionState, 'artVariants'>): void => setAssetSwaps(new Map(
+  Object.entries(artVariants).filter(([cardId, shown]) => shown && artVariantTitle(cardId)).flatMap(([cardId]) => [
+    [`/assets/cards/art/${cardId}.webp`, artVariantPath(cardId)] as const,
+    [`/assets/cards/art-full/${cardId}.webp`, artVariantPath(cardId)] as const,
+  ]),
+))
+applyArtVariants(useCollection.getState())
+useCollection.subscribe((state, previous) => { if (state.artVariants !== previous.artVariants) applyArtVariants(state) })
 
 /** Sobres por abrir en total, sean del Nexo o de facción. */
 export const totalPacks = (state: Pick<CollectionState, 'packs' | 'factionPacks'>): number =>

@@ -505,6 +505,9 @@ export interface PlayerState {
   readonly worksTurn?: number;
   readonly ascension?: AscensionId;
   readonly saironMoveTurn?: number;
+  readonly sairaMoveTurn?: number;
+  /** Turno propio en que Maera cobró su primera presa. */
+  readonly maeraPreyTurn?: number;
   readonly dhorakChargeTurn?: number;
   readonly luminoNetworkTurn?: number;
   readonly brottorGateTurn?: number;

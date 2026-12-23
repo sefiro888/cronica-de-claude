@@ -25,6 +25,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Más de quinientas cartas por descubrir en sobres de facción: 2 sobres al ganar y 1 al perder.',
       'Las cartas repetidas dan Esquirlas, y con ellas forjas la carta que quieras.',
       'Ghorza, Memoria de la Pila, segunda comandante de la Horda de Ceniza: cura al Nexo cuando caen los suyos y roba cartas según tus Trofeos. Ahora también se elige comandante en Mazos.',
+      'Saira, Flecha del Ocaso, y Maera, la del Farol: segundas comandantes de Centauros y Corsarios.',
       'Diez ilustraciones antiguas limpias: fuera los marcos y los letreros en inglés que llevaban pintados.',
       'Mazos híbridos: suma a tu pueblo un aliado, con hasta doce cartas y diez fuentes suyas.',
       'La Sala de las Leyendas, en el Álbum: la carta más grande de cada pueblo, con su sobrenombre.',

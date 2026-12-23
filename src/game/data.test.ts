@@ -88,9 +88,9 @@ describe('catálogo del Nexo', () => {
     });
   });
 
-  it('define 35 comandantes con la vida indicada por sus dosieres', () => {
-    expect(COMMANDERS).toHaveLength(35);
-    expect(COMMANDERS.every((commander) => commander.nexusHealth === (['farnesio-duque-de-parma', 'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'ysolde-la-que-reune-pueblos'].includes(commander.id) ? 34 : commander.id === 'vainamoinen-el-cantor-eterno' ? 32 : commander.id === 'el-hombre-de-las-mil-marcas' ? 30 : 35))).toBe(true);
+  it('define 37 comandantes con la vida indicada por sus dosieres', () => {
+    expect(COMMANDERS).toHaveLength(37);
+    expect(COMMANDERS.every((commander) => commander.nexusHealth === (['farnesio-duque-de-parma', 'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'maera-la-del-farol', 'saira-flecha-del-ocaso', 'ysolde-la-que-reune-pueblos'].includes(commander.id) ? 34 : commander.id === 'vainamoinen-el-cantor-eterno' ? 32 : commander.id === 'el-hombre-de-las-mil-marcas' ? 30 : 35))).toBe(true);
     for (const commander of COMMANDERS) {
       expect(CommanderDefinitionSchema.safeParse(commander).success).toBe(true);
     }
@@ -99,7 +99,7 @@ describe('catálogo del Nexo', () => {
   it('da a cada facción comandantes únicos que no colisionan con ninguna carta', () => {
     // Las seis originales tienen líder de siempre y alternativo de NEX-02.
     // Las nueve facciones nuevas son recientes y de momento solo traen el suyo.
-      const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete']);
+      const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'hongos', 'enanos', 'minotauros', 'colosos', 'alba', 'grillete']);
     for (const faction of PLAYABLE_FACTIONS) {
       const owners = COMMANDERS.filter((commander) => commander.faction === faction.id);
       expect(owners, faction.id).toHaveLength(soloCommanderFactions.has(faction.id) ? 1 : 2);

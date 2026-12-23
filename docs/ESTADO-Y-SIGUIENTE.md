@@ -18,6 +18,24 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   (imágenes y prompts guardados en la misma carpeta). Irían en lugar de la lámina del
   corsario (28,8 s) y al empezar la batalla (72 s).
 
+## A MEDIAS: Saira, Maera y láminas alternativas (23 de diciembre de 2026, Claude) — VIGENTE
+
+- **Hecho**: Saira (Centauros: la primera unidad que mueves cada turno gana Retirada;
+  poder: 3 de daño y roba 1) y Maera (Corsarios: la primera presa del turno deja Niebla
+  y cura 2; poder: Niebla bajo los suyos, roba 1 y cura 2). Con pruebas y vistas a
+  975 × 810 y 1920 × 1080.
+- **Láminas alternativas (6.7)**: 27 ilustraciones sin usar en
+  `public/assets/cards/variantes/`. `craftArtVariant` y `showArtVariant` en la tienda de
+  colección; `withBase` cambia la ruta para todo el juego. Sin botones todavía, así que
+  el jugador no nota nada. **Falta**: panel en la ficha (`CardInspector`, solo fuera de
+  la partida), sala en el Álbum como la de Leyendas, que `FullArtwork` se entere del
+  cambio, pruebas de la tienda, nota de versión y captura.
+- **Vídeo**: el rodaje 3D sigue en el temporal
+  (`…/scratchpad/cine3/3d`: vortice 144, umbrales 24 cada uno, titulo 216). Al acabar:
+  montar (`tools/intro/montaje.mjs`), revisar, codificar y enseñárselo al propietario.
+  **No publicar antes**: `OpeningCinematic.tsx` (sin commit) apunta a los MP4 nuevos.
+- **Sin publicar**: todo desde `4226f93`. Antes: build y e2e de mazos, álbum y galería.
+
 ## Ghorza, elegir comandante en Mazos y diez láminas limpias (23 de diciembre de 2026, Claude) — VIGENTE
 
 - **Ghorza, Memoria de la Pila** (Orcos, Nexo 34): la primera unidad propia destruida

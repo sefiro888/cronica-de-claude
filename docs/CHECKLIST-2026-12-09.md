@@ -64,7 +64,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 50. 🟢 Frases de entrada y muerte de cartas clave — epitafio al morir y frases de comandante ya existían; añadido el grito de entrada por facción (raras y míticas, `entryCries.ts`)
 51. 🟢 Ventaja leve en el escenario propio — hecho: regla opcional en Ajustes, apagada de serie
 52. 🟢 Diálogos de rivalidad — 22 rivalidades originales (`rivalries.ts`); la crónica abre con el título y una frase de cada comandante
-53. 🟡 Comandante alternativo — 7 de 28 facciones: la última, Ghorza (Orcos, 23 dic.). A las otras 21 les falta retrato (lista de arte del propietario)
+53. 🟡 Comandante alternativo — 9 de 28 facciones: las últimas, Ghorza, Saira y Maera (23 dic.). A las otras 19 les falta retrato (lista de arte del propietario)
 54. 🟢 Fuentes con efecto menor — hecho: regla opcional en Ajustes, apagada de serie
 55. 🔴 Fichas coleccionables con arte variante
 56. 🟢 Revisar el dosier de Enjambre — revisado el 11 dic.: faltan las ilustraciones, choques con «Metamorfosis», `plaga` y las esporas de Hongos; 23 dic.: **facción descartada por el propietario** por el propietario ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))

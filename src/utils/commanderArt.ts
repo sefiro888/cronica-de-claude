@@ -6,7 +6,7 @@ import { withBase } from './assets'
 export const COMMANDERS_WITHOUT_FULL_ART: ReadonlySet<string> = new Set([
   'kaela-corazon-caldera', 'oriel-custodio-septima-runa', 'verdania-guardiana-raices',
   'asterin-protector-luz', 'malachar-reidor-sombra', 'nyxaris-heraldo-vacio',
-  'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'marek-el-sin-puerto', 'lumino-voz-de-la-red',
+  'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'marek-el-sin-puerto', 'maera-la-del-farol', 'saira-flecha-del-ocaso', 'lumino-voz-de-la-red',
   'brottor-guardian-del-umbral', 'sairon-explorador-del-horizonte', 'dhorak-rey-del-umbral-de-arena',
 ])
 
