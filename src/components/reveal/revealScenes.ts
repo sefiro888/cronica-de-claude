@@ -260,5 +260,7 @@ void main(){
   float vi=smoothstep(1.25,.45,length((gl_FragCoord.xy/uSize.xy-.5)*vec2(1.25,1.15)));
   o*=mix(.55,1.,vi);
   o.rgb=o.rgb/(1.+max(0.,max(o.r,max(o.g,o.b))-.85)*.55);
-  outColor=vec4(o.rgb,clamp(o.a,0.,1.));
+  // La luz lleva su propia opacidad: un color premultiplicado mayor que su alfa
+  // no es válido y cada navegador lo compone a su manera.
+  o.rgb=min(o.rgb,vec3(1.)); outColor=vec4(o.rgb,clamp(max(o.a,max(o.r,max(o.g,o.b))),0.,1.));
 }`
