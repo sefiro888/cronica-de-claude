@@ -103,7 +103,7 @@ export function EssenceStream({ from, to, durationMs }: { from: readonly [number
 function commanderMotif(faction?: FactionId) {
   if (faction === 'marea' || faction === 'corsarios' || faction === 'fimbul') return { sides: 32, arc: Math.PI * 0.86, width: 3.2, pace: 0.92 }
   if (faction === 'forja' || faction === 'goblins' || faction === 'enanos' || faction === 'tercios') return { sides: 8, arc: Math.PI * 0.72, width: 2.2, pace: 1.12 }
-  if (faction === 'orcos' || faction === 'colosos' || faction === 'minotauros' || faction === 'bestiario') return { sides: 6, arc: Math.PI * 0.9, width: 2.5, pace: 0.78 }
+  if (faction === 'orcos' || faction === 'colosos' || faction === 'minotauros' || faction === 'bestiario' || faction === 'grillete') return { sides: 6, arc: Math.PI * 0.9, width: 2.5, pace: 0.78 }
   if (faction === 'nature' || faction === 'hongos' || faction === 'centauros' || faction === 'samsara') return { sides: 20, arc: Math.PI * 1.15, width: 2.7, pace: 0.96 }
   if (faction === 'arcane' || faction === 'void' || faction === 'shadow' || faction === 'jade') return { sides: 12, arc: Math.PI * 0.66, width: 2.6, pace: 1.2 }
   return { sides: 24, arc: Math.PI, width: 2.3, pace: 1 }

@@ -32,6 +32,8 @@ const showcase: Record<string, readonly string[]> = {
   plaga: ['titan-de-la-plaga', 'zombi-contagiado', 'golem-de-carne-cosida'],
   marea: ['leviatan-de-las-simas', 'coloso-de-marea', 'oraculo-de-las-mareas'],
   forja: ['coloso-de-la-fundicion', 'titan-de-cuerda', 'reloj-del-gremio'],
+  alba: ['kyros-el-que-salio-del-laberinto', 'ser-aldric-escudo-de-la-puerta', 'bran-pastor-de-robles'],
+  grillete: ['el-desterrado-del-monte', 'el-sin-cuernos', 'sir-edmar-el-perjuro'],
   goblins: ['maquina-andante', 'el-gran-petardo', 'ingeniera-jefa'],
   tercios: ['piquero-de-flandes', 'el-gran-capitan', 'mosquetero-veterano'],
   kalevala: ['aguila-de-pohjola', 'ilmarinen-el-herrero', 'louhi-senora-de-pohjola'],
@@ -71,6 +73,8 @@ const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   minotauros: 'Versión de prueba: avanza dos casillas en línea recta para cargar; despeja corredores antes de atacar.',
   orcos: 'Versión de prueba: acumula Trofeos por las bajas y devora Despojos para fortalecer a tus Orcos.',
   colosos: 'Cría una manada en sus Nidos, alimenta a los superdepredadores y decide cuándo desencadenar la Extinción.',
+  alba: 'Protege a tus héroes con Juramentos mientras suman Gestas: a la tercera se convierten en Leyenda.',
+  grillete: 'Hiere, rodea y sube la Infamia: las unidades acorraladas del rival acaban desertando a tu bando.',
 }
 
 /** Mejora 24 · carácter del rival: cómo mueve las piezas que no tienen un golpe a mano. */

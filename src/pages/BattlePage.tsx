@@ -62,7 +62,12 @@ import { LESSON_BY_ID, LESSON_LOADED_KEY, isLessonMatch, type LessonId } from '.
 import { LessonPanel, markLessonCompleted } from './battle/LessonPanel'
 import { GlossaryPanel } from '../components/GlossaryPanel'
 import { actionHintFor, attackNexusPreviewLines, attackNexusVerdicts, attackPieceVerdicts, attackPiecePreviewLines, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from '../battle/ui/battleHints'
-import { explainAiAction } from '../game/aiExplain'
+import { expertAdvice, type ExpertAdvice } from '../game/expertAdvice'
+import { planOrder, startPlan, sureAttacks, undoOrder, type BattlePlan } from '../battle/orders'
+import { cardReach, reachVerdicts, turnForesight } from '../battle/foresight'
+import { TurnForesightNote } from './battle/TurnForesightNote'
+import { OrdersDock } from './battle/OrdersDock'
+import { ExpertNote } from './battle/ExpertNote'
 import { describePendingActions, pendingTurnActions } from '../battle/ui/pendingTurnActions'
 import { CardInspector, FactionSigil, formatManaCost } from '../components'
 import { GameIcon } from '../components/GameIcon'
@@ -223,7 +228,7 @@ export function BattlePage() {
   const [paceHint, setPaceHint] = useState<string>()
   const [paused, setPaused] = useState(false)
   const [seenPanelOpen, setSeenPanelOpen] = useState(false)
-  const [tacticalHint, setTacticalHint] = useState<string>()
+  const [tacticalHint, setTacticalHint] = useState<{ readonly advice: ExpertAdvice; readonly for: MatchState }>()
   const [focusPoint, setFocusPoint] = useState<readonly [number, number]>()
   const prevActivePlayerRef = useRef<PlayerId | undefined>(undefined)
   const lastDrawCueRef = useRef<string | undefined>(undefined)
@@ -235,7 +240,14 @@ export function BattlePage() {
     return () => window.clearTimeout(timer)
   }, [paceHint])
 
-  const match = store.match
+  /**
+   * Plan de órdenes (F17). Mientras hay uno abierto, la mesa enseña el ensayo
+   * y no la partida: `match` es el estado del plan, y nada llega al motor
+   * hasta que se ejecuta. Si la partida cambia por otro lado, el plan se cae.
+   */
+  const [openPlan, setPlan] = useState<BattlePlan>()
+  const plan = openPlan && openPlan.base === store.match ? openPlan : undefined
+  const match = plan?.state ?? store.match
   const currentEvent = store.currentEvent
 
   useEffect(() => {
@@ -896,13 +908,19 @@ export function BattlePage() {
    * dejaría su estado desincronizado del que ya vio el rival.
    */
   const [undoState, setUndoState] = useState<{ snapshot: MatchState; pieceId: string }>()
-  const doAction = useCallback((action: GameAction) => {
+  const doAction = useStableCallback((action: GameAction) => {
+    if (plan) {
+      const next = planOrder(plan, action)
+      if (typeof next === 'string') useMatchStore.getState().setMessage(next)
+      else setPlan(next)
+      return typeof next !== 'string'
+    }
     if (role === 'guest') return sendIntent({ kind: 'action', action })
     const before = useMatchStore.getState().match
     const ok = useMatchStore.getState().dispatch(action)
     setUndoState(ok && action.type === 'move' && before ? { snapshot: before, pieceId: action.pieceId } : undefined)
     return ok
-  }, [role, sendIntent])
+  })
   const undoLastMove = useCallback(() => {
     if (!undoState || room) return
     useMatchStore.getState().replaceMatch(undoState.snapshot, 'Deshaces tu último movimiento.')
@@ -1116,6 +1134,15 @@ export function BattlePage() {
     return previewFactionSpell(match, ME, selectedInstance.instanceId, selectedCard.id, deployment, target)
   }, [match, selectedCard, selectedInstance, selectedPlayable, queueBusy, cursorEnabled, ME, focusedCell, deployCells, spellAim, spellTargets])
   const focusedMovement = !queueBusy && cursorEnabled && focusedCell ? movementHazards.get(`${focusedCell.x},${focusedCell.y}`) : undefined
+  // F16: a quién tocaría la carta elegida, ensayada tal y como se jugaría.
+  const reach = useMemo(() => {
+    if (!match || !selectedCard || !selectedInstance || !selectedPlayable || queueBusy || !cursorEnabled || match.activePlayer !== ME) return undefined
+    const position = isBoardCard(selectedCard)
+      ? focusedCell && deployCells.find(({ x, y }) => x === focusedCell.x && y === focusedCell.y) : undefined
+    const targetId = requiresPieceTarget(selectedCard) && spellAim && spellTargets.includes(spellAim) ? spellAim : undefined
+    if (isBoardCard(selectedCard) ? !position : requiresPieceTarget(selectedCard) && !targetId) return undefined
+    return cardReach(match, ME, selectedCard, selectedInstance.instanceId, { position, targetId, offering })
+  }, [match, selectedCard, selectedInstance, selectedPlayable, queueBusy, cursorEnabled, ME, focusedCell, deployCells, spellAim, spellTargets, offering])
   const pieceVerdicts = useMemo(() => {
     const verdicts = new Map<string, readonly PreviewVerdict[]>()
     for (const loss of focusedMovement?.losses ?? []) {
@@ -1132,8 +1159,11 @@ export function BattlePage() {
       verdicts.set(factionPreview.targetId, [{ tone: 'sink', title: end ? `Empuje → ${cellName(end)}` : 'No se desplaza',
         detail: end ? `${factionPreview.route.length} de ${factionPreview.limit} casillas${factionPreview.falls ? ' · Cae' : ''}` : undefined }])
     }
+    if (reach) for (const [id, marks] of reachVerdicts(reach)) if (!verdicts.has(id)) verdicts.set(id, marks)
     return verdicts
-  }, [focusedMovement, factionPreview])
+  }, [focusedMovement, factionPreview, reach])
+  const sure = useMemo(() => (match && !plan && !queueBusy && !canTakeMulligan(match, ME) ? sureAttacks(match, ME) : []), [match, plan, queueBusy, ME])
+  const foresight = useMemo(() => (match && !queueBusy && !canTakeMulligan(match, ME) ? turnForesight(match, ME) : undefined), [match, queueBusy, ME])
 
   /**
    * Aviso de acciones sin usar. Ceder el turno con una unidad parada, con
@@ -1339,35 +1369,20 @@ export function BattlePage() {
   /** Estado visual del botón de turno: listo, resolviendo, turno rival o fin. */
   const turnState = match.winner ? 'over' : match.activePlayer !== ME ? 'enemy' : queueBusy ? 'busy' : 'ready'
 
-  const rivalSeenMap = new Map<string, { cardId: string; name: string; count: number }>()
-  const addSeen = (cardId?: string) => {
-    if (!cardId) return
-    const card = CARD_BY_ID[cardId]
-    if (!card) return
-    const prev = rivalSeenMap.get(cardId)
-    rivalSeenMap.set(cardId, { cardId, name: card.name, count: (prev?.count ?? 0) + 1 })
-  }
-  for (const unit of match.board) if (unit.owner === RIVAL) addSeen(unit.cardId)
-  for (const item of rival.discard) addSeen(item.cardId)
-  for (const entry of store.chronicle) if (entry.by === 'ai' && entry.cardId) addSeen(entry.cardId)
-  const rivalSeenCards = [...rivalSeenMap.values()]
+  const addSeen = (seen: Map<string, number>, cardId: string) => seen.set(cardId, (seen.get(cardId) ?? 0) + 1)
+  const inPlay = new Map<string, number>()
+  const played = new Map<string, number>()
+  for (const unit of match.board) if (unit.owner === RIVAL) addSeen(inPlay, unit.cardId)
+  for (const item of rival.discard) addSeen(inPlay, item.cardId)
+  for (const entry of store.chronicle) if (entry.by === RIVAL && entry.cardId) addSeen(played, entry.cardId)
+  // La misma copia sale en la crónica al jugarla y en la mesa después: se
+  // toma la mayor de las dos cuentas, no la suma.
+  const rivalSeenCards = [...new Set([...inPlay.keys(), ...played.keys()])].flatMap((cardId) => {
+    const name = CARD_BY_ID[cardId]?.name
+    return name ? [{ cardId, name, count: Math.max(inPlay.get(cardId) ?? 0, played.get(cardId) ?? 0) }] : []
+  })
 
   const turnDamageDealt = store.turnDamage?.turn === match.turn && store.turnDamage.by === ME ? store.turnDamage.amount : 0
-
-  const upcomingTriggers: string[] = []
-  const infectedCount = match.board.filter((u) => u.statuses.some((s) => s.kind === 'infected')).length
-  const cursedCount = match.board.filter((u) => u.statuses.some((s) => s.kind === 'cursed')).length
-  const frozenCount = match.board.filter((u) => u.statuses.some((s) => s.kind === 'frozen')).length
-  if (infectedCount > 0) upcomingTriggers.push(`${infectedCount} infectadas`)
-  if (cursedCount > 0) upcomingTriggers.push(`${cursedCount} malditas`)
-  if (frozenCount > 0) upcomingTriggers.push(`${frozenCount} congeladas`)
-
-  const safeNexusAttackers = turnState !== 'ready' || match.board.some((u) => u.owner === RIVAL && CARD_BY_ID[u.cardId]?.keywords.includes('guard'))
-    ? []
-    : match.board.filter((unit) => {
-      if (unit.owner !== ME || !readyPieceIds.has(unit.instanceId)) return false
-      return getValidAttacks(match, unit.instanceId).canAttackNexus
-    })
 
   const rivalSpot = store.lastSpots[RIVAL]
   const lastRivalPos = rivalSpot ? ([rivalSpot.x, rivalSpot.y] as const) : undefined
@@ -1380,20 +1395,25 @@ export function BattlePage() {
 
   const askTacticalHint = () => {
     if (match.activePlayer !== ME || match.winner) return
-    const action = chooseNextAiAction(match, new Set(), 'master', ME)
-    if (!action) {
-      setTacticalHint('Conviene finalizar el turno para recargar tus fuentes.')
-      return
-    }
-    const simulated = applyAction(match, action)
-    const reason = simulated.ok ? explainAiAction(match, action, simulated.state) : undefined
-    const label = action.type === 'play-resource' ? 'Juega una fuente de Esencia'
-      : action.type === 'play-card' ? `Juega ${CARD_BY_ID[player.hand.find((c) => c.instanceId === action.cardInstanceId)?.cardId ?? '']?.name ?? 'una carta'}`
-      : action.type === 'attack-nexus' ? 'Ataca directamente al Nexo rival'
-      : action.type === 'attack-piece' ? 'Realiza un intercambio favorable en mesa'
-      : action.type === 'move' ? 'Avanza una unidad hacia una mejor casilla'
-      : 'Finaliza el turno'
-    setTacticalHint(`${label}${reason ? ` — ${reason}` : ''}`)
+    const advice = expertAdvice(match, chooseNextAiAction(match, new Set(), 'master', ME), ME, cellName)
+    setTacticalHint({ advice, for: match })
+    // Se deja elegida la carta o la unidad del consejo, para verla sobre la mesa.
+    if (advice.handId) useMatchStore.getState().selectHand(advice.handId)
+    else if (advice.pieceId) useMatchStore.getState().selectPiece(advice.pieceId)
+  }
+
+  const runSureAttacks = () => {
+    for (const action of sure) if (!doAction(action)) break
+    finishSelection()
+  }
+  const closePlan = () => { setPlan(undefined); finishSelection() }
+  const runPlan = () => {
+    const orders = plan?.orders ?? []
+    setPlan(undefined)
+    // Directo al almacén: `doAction` todavía ve el plan hasta el próximo dibujo.
+    for (const order of orders) if (!useMatchStore.getState().dispatch(order)) break
+    setUndoState(undefined)
+    finishSelection()
   }
 
   const contextStatsBase = viewedPiece && viewedBoardCard
@@ -1970,22 +1990,14 @@ export function BattlePage() {
           </div>
           <div className={styles.turnDock}>
             {turnDamageDealt > 0 && <p className={styles.turnDamageCounter}>⚔ Daño este turno: <strong>{turnDamageDealt}</strong></p>}
-            {upcomingTriggers.length > 0 && <p className={styles.upcomingTriggers}>Al iniciar turno: {upcomingTriggers.join(' · ')}</p>}
-            {safeNexusAttackers.length > 0 && turnState === 'ready' && (
-              <button
-                type="button"
-                className={styles.undoMove}
-                onClick={() => {
-                  const first = safeNexusAttackers[0]
-                  if (first && doAction({ type: 'attack-nexus', playerId: ME, attackerId: first.instanceId })) finishSelection()
-                }}
-                title="Ejecuta un ataque directo sin bloqueo al Nexo rival"
-              >
-                ⚡ Golpe seguro al Nexo ({safeNexusAttackers.length})
-              </button>
+            {foresight && !plan && <TurnForesightNote foresight={foresight} />}
+            {turnState === 'ready' && !room && !photoMode && !canTakeMulligan(match, ME) && (
+              <OrdersDock plan={plan} sureCount={sure.length} canPlan={readyPieceIds.size > 1}
+                onSure={runSureAttacks} onOpen={() => { finishSelection(); setTacticalHint(undefined); setPlan(startPlan(match)) }}
+                onRun={runPlan} onUndo={() => { finishSelection(); if (plan) setPlan(undoOrder(plan)) }} onCancel={closePlan} />
             )}
             {hybrisClosingLoss !== undefined && <p className={styles.hybrisNotice}>Hybris · perderías {hybrisClosingLoss} de Vida al cerrar el turno</p>}
-            {undoState && !room && turnState === 'ready' && (
+            {undoState && !plan && !room && turnState === 'ready' && (
               <button
                 className={styles.undoMove}
                 onClick={undoLastMove}
@@ -2132,10 +2144,8 @@ export function BattlePage() {
       )}
 
       {store.message && <button className={styles.message} onClick={() => store.setMessage(undefined)}>{store.message}</button>}
-      {tacticalHint && (
-        <button className={styles.message} onClick={() => setTacticalHint(undefined)} title="Pulsa para cerrar la pista">
-          💡 {tacticalHint}
-        </button>
+      {tacticalHint?.for === match && (
+        <ExpertNote advice={tacticalHint.advice} portrait={commander && withBase(commander.art.webp)} onClose={() => setTacticalHint(undefined)} />
       )}
       {seenPanelOpen && (
         <div className={styles.seenRivalDrawer} role="dialog" aria-label="Cartas vistas del rival">

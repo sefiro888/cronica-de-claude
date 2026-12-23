@@ -451,6 +451,7 @@ const tileVariantsOf = (source: Texture): readonly Texture[] => {
 }
 
 const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
+  alba: 'suelo-alba-v1.webp',
   arcane: 'suelo-arcane-v1.webp',
   colosos: 'suelo-colosos-v2.webp',
   corsarios: 'suelo-corsarios-v1.webp',
@@ -464,6 +465,7 @@ const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   fimbul: 'suelo-fimbul-v1.webp',
   forja: 'suelo-forja-v1.webp',
   goblins: 'suelo-goblins-v1.webp',
+  grillete: 'suelo-grillete-v1.webp',
   jade: 'suelo-jade-v1.webp',
   kalevala: 'suelo-kalevala-v1.webp',
   marea: 'suelo-marea-v1.webp',
@@ -482,7 +484,7 @@ const DARK_FACTION_FLOORS = new Set([
   FACTION_FLOORS.forja, FACTION_FLOORS.goblins, FACTION_FLOORS.marea,
   FACTION_FLOORS.plaga, FACTION_FLOORS.shadow, FACTION_FLOORS.corsarios,
   FACTION_FLOORS.enanos, FACTION_FLOORS.hongos,
-  FACTION_FLOORS.orcos, FACTION_FLOORS.minotauros,
+  FACTION_FLOORS.orcos, FACTION_FLOORS.minotauros, FACTION_FLOORS.grillete,
 ])
 
 const factionTileMaps = new WeakMap<Texture, readonly Texture[]>()

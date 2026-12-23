@@ -77,7 +77,7 @@
 .keyBinding input:focus { outline: 2px solid #e8c477; }
 .keyReset { min-height: 36px; padding: 6px 12px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; cursor: pointer; }
 
-.inlineAction { padding: 2px 4px; border: 0; background: none; color: #e8cd85; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.inlineAction { min-height: 34px; padding: 2px 6px; border: 0; background: none; color: #e8cd85; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 .memory { margin: 6px 0 14px; padding: 10px 14px; border: 1px solid #ffffff1c; border-radius: 8px; font-size: 14px; line-height: 1.5; }
 .memory > summary { cursor: pointer; font-weight: 600; }

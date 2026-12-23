@@ -439,7 +439,18 @@ export const isRestorableMatch = (value: unknown): value is MatchState =>
   && (value.activePlayer === 'player' || value.activePlayer === 'ai') && Array.isArray(value.board)
   && isRecord(value.players) && isRestorableSeat(value.players.player) && isRestorableSeat(value.players.ai)
 
-const LIST_KEYS = ['history', 'chronicle', 'matchLog', 'healthHistory', 'resolvedEffects'] as const
+/** Un turno normal deja menos de treinta; el tope evita guardar una cola desbocada. */
+const RESUME_LIMIT = 60
+const LIST_KEYS = ['history', 'chronicle', 'matchLog', 'healthHistory', 'resolvedEffects', 'pendingAnimations'] as const
+
+/** Lo que falta por ver, empezando por lo que se estaba viendo. */
+const resumableEvents = (state: Pick<MatchStore, 'currentEvent' | 'pendingAnimations' | 'castImpacts'>): Pick<MatchStore, 'pendingAnimations' | 'castImpacts'> => {
+  const pendingAnimations = [...(state.currentEvent ? [state.currentEvent] : []), ...state.pendingAnimations].slice(-RESUME_LIMIT)
+  return {
+    pendingAnimations,
+    castImpacts: Object.fromEntries(pendingAnimations.flatMap(({ id }) => state.castImpacts[id] ? [[id, state.castImpacts[id]]] : [])),
+  }
+}
 
 export const restorePersistedMatch = <T extends Pick<MatchStore, 'match' | typeof LIST_KEYS[number] | 'turnBoards'>>(persisted: unknown, current: T): T => {
   if (!isRecord(persisted)) return current
@@ -447,6 +458,11 @@ export const restorePersistedMatch = <T extends Pick<MatchStore, 'match' | typeo
   const saved: Record<string, unknown> = { ...persisted }
   for (const key of LIST_KEYS) if (!Array.isArray(saved[key])) delete saved[key]
   if (!isRecord(saved.turnBoards)) delete saved.turnBoards
+  if (!isRecord(saved.castImpacts)) delete saved.castImpacts
+  // Una animación guardada a la que le falte algo se descarta entera: quedarse
+  // sin ver un golpe es mejor que dejar la mesa esperando un evento roto.
+  if (Array.isArray(saved.pendingAnimations) && !saved.pendingAnimations.every((event) =>
+    isRecord(event) && typeof event.id === 'string' && typeof event.type === 'string' && Number.isFinite(event.durationMs))) delete saved.pendingAnimations
   const match = persisted.match as MatchState | undefined
   return { ...current, ...saved, match: match ? restoreThreeDimensionalBoard(match) : current.match }
 }
@@ -637,12 +653,15 @@ export const useMatchStore = create<MatchStore>()(
       storage: unchangedStorage(),
       version: MATCH_PERSIST_VERSION,
       merge: (persisted, current) => restorePersistedMatch(persisted, current),
-      // Solo el estado necesario para retomar la partida: nunca la cola de
-      // animaciones ni la selección en curso, que no tienen sentido tras recargar.
+      // Solo el estado necesario para retomar la partida, nunca la selección en
+      // curso. La cola de animaciones sí se guarda (F13): el estado va por
+      // delante de lo que se ve, y sin ella quien cerraba la ventana a mitad de
+      // un ataque se encontraba el resultado sin saber qué había pasado.
       partialize: (state) => ({
         mode: state.mode,
         resolvedEffects: state.resolvedEffects,
         match: state.match,
+        ...resumableEvents(state),
         history: state.history,
         chronicle: state.chronicle,
         turnBoards: state.turnBoards,

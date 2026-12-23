@@ -840,6 +840,8 @@
   /* Resultado de partida: 530px fijo no cabe en móvil. */
   .result { width: min(480px, 100%); padding: 22px; }
   .result h2 { font-size: 34px; }
+  /* El resumen creció con los sobres y los logros: las salidas se quedan a mano. */
+  .resultActions { position: sticky; z-index: 2; bottom: -22px; margin: 0 -22px -22px; padding: 12px 22px 14px; background: linear-gradient(transparent, #10121a 28%); }
   .resultStats { grid-template-columns: repeat(2, 1fr); }
   .resultStats div:nth-child(2) { border-right: 0; }
 }

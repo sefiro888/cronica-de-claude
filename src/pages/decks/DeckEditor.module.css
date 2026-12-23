@@ -103,3 +103,12 @@
   .counter { grid-template-columns: 42px 28px 42px; }
   .counter button, .add { width: 42px; height: 42px; }
 }
+
+/* En el móvil manda el nombre: dos líneas enteras antes que uno cortado. */
+@media (max-width: 480px) {
+  .entryInfo { grid-template-columns: 26px 42px minmax(0, 1fr); gap: 7px; }
+  .entryInfo img, .unknown { width: 42px; }
+  .costGem { width: 26px; height: 26px; font-size: 13px; }
+  .name strong { white-space: normal; font-size: 14px; line-height: 1.2; }
+  .name small { display: none; }
+}

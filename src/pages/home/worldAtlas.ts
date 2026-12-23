@@ -8,13 +8,13 @@ export const WORLD_CHAPTERS = [
     image: 'territorios-hierro-v1', color: '#f3ad6f', factions: ['fury', 'forja', 'goblins', 'tercios', 'orcos', 'enanos'] },
   { id: 'imperios', title: 'Los dioses también combaten.', label: 'Los imperios del alba',
     description: 'Bajo el mármol, el jade y la arena, los antiguos poderes vuelven a despertar.',
-    image: 'territorios-imperios-v1', color: '#e6cf92', factions: ['order', 'duna', 'jade', 'olimpo', 'sol', 'minotauros'] },
+    image: 'territorios-imperios-v1', color: '#e6cf92', factions: ['order', 'duna', 'jade', 'olimpo', 'sol', 'minotauros', 'alba'] },
   { id: 'salvajes', title: 'Lo indomable te llama.', label: 'Más allá de las fronteras',
     description: 'El bosque recuerda. El hielo desafía. En las profundidades, algo inmenso se mueve.',
     image: 'territorios-salvajes-v1', color: '#97d6b8', factions: ['nature', 'bestiario', 'fimbul', 'marea', 'kalevala', 'centauros', 'colosos', 'corsarios'] },
   { id: 'umbrales', title: 'Nada termina al caer.', label: 'Al otro lado del velo',
     description: 'Cruza el umbral de lo imposible: cristal, sombras, renacimiento y mundos que se fracturan.',
-    image: 'territorios-umbrales-v1', color: '#bab5f4', factions: ['arcane', 'shadow', 'void', 'plaga', 'samsara', 'hongos'] },
+    image: 'territorios-umbrales-v1', color: '#bab5f4', factions: ['arcane', 'shadow', 'void', 'plaga', 'samsara', 'hongos', 'grillete'] },
 ] as const satisfies readonly {
   id: string; title: string; label: string; description: string;
   image: string; color: string; factions: readonly FactionId[];
@@ -36,5 +36,5 @@ export const WORLD_CREATURES: Readonly<Record<FactionId, string>> = {
   colosos: 'tiranosaurio-rex-el-ultimo-rey',
   orcos: 'rufian-de-primera-linea',
   tercios: 'piquero-de-flandes', kalevala: 'aguila-de-pohjola',
-  alba: 'ysolde-la-que-reune-pueblos', grillete: 'el-hombre-de-las-mil-marcas',
+  alba: 'kyros-el-que-salio-del-laberinto', grillete: 'el-sin-cuernos',
 }

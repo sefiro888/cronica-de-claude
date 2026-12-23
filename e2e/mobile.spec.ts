@@ -291,7 +291,7 @@ test('en móvil, el constructor de mazos sigue enseñando el coste de cada carta
   await expect(filas.first()).toBeVisible({ timeout: 20_000 })
 
   // Toda fila del mazo enseña su coste, y la chapa se ve de verdad.
-  const chapas = page.locator('article[class*="entry"] [class*="costShort"]')
+  const chapas = page.locator('article[class*="entry"] [class*="costGem"]')
   expect(await chapas.count()).toBe(await filas.count())
   const caja = (await chapas.first().boundingBox())!
   expect(caja.width).toBeGreaterThan(18)

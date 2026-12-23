@@ -183,8 +183,10 @@
 /* Móvil: los mínimos de la rejilla de dos columnas (18rem + 23rem = 41rem,
    656px) siguen sin caber en un teléfono — se apila en una sola columna. */
 @media (max-width: 700px) {
-  .dialog { grid-template-columns: 1fr; width: min(30rem, 100%); gap: 1rem; padding: 1.1rem; overflow: auto; }
+  .dialog { grid-template-columns: minmax(0, 1fr); width: min(30rem, 100%); gap: 1rem; padding: 1.1rem; overflow: auto; }
   .exhibit { height: auto; }
+  .viewControls { flex-wrap: wrap; }
+  .viewControls > * { flex: 1 1 auto; }
   .fullArtwork { height: auto; max-height: 50vh; }
   .exhibit > article { width: min(100%, 18rem); }
   .details { padding: 0; overflow: visible; }
