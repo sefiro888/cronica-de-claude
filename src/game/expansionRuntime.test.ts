@@ -80,7 +80,7 @@ describe('habilidades de comienzo de turno de la expansión', () => {
     const chosen = applyAction(rolled.state, { type: 'choose-spark', playerId: 'player', face, target: face === 'cara' ? { kind: 'piece', pieceId: 'objetivo' } : undefined });
     expect(chosen.ok).toBe(true);
     expect(chosen.state.pendingSpark).toBeUndefined();
-    expect(chosen.state.players.player.hand).toHaveLength(0);
+    expect(chosen.state.players.player.hand.some((card) => card.instanceId === 'chispa')).toBe(false);
     expect(chosen.state.players.player.resources[0]?.exhausted).toBe(true);
     expect(chosen.state.sparkRandomState).toBe(rolled.state.sparkRandomState);
     expect(chosen.state.board[0]?.currentHealth).toBe(face === 'cara' ? 5 : 7);

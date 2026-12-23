@@ -335,7 +335,7 @@ describe('fuentes y despliegue', () => {
   it('paga, agota maná e invoca una unidad solo en la fila propia', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
-      hand: [handCard('sabueso-brasa', 'hound')],
+      hand: [handCard('sabueso-brasa', 'hound'), handCard('sabueso-brasa', 'reserva')],
       resources: resources('fury', 1),
     });
     const invalid = applyAction(state, {
@@ -909,7 +909,7 @@ describe('cambio de turno y cola visual', () => {
   });
 
   it('mantiene una cola FIFO con ids únicos que puede vaciarse', () => {
-    let state = withPlayer(freshMatch(), 'player', { hand: [handCard('fuente-furia', 'source')] });
+    let state = withPlayer(freshMatch(), 'player', { hand: [handCard('fuente-furia', 'source'), handCard('fuente-furia', 'reserva')] });
     const played = applyAction(state, { type: 'play-resource', playerId: 'player', cardInstanceId: 'source' });
     expect(played.ok).toBe(true);
     state = played.state;

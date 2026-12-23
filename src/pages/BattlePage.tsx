@@ -42,6 +42,7 @@ import {
   type MatchState,
   type PlayerId,
   type Position,
+  REFILL_EFFECT,
 } from '../game'
 import { Board3D } from '../battle/Board3D'
 import { previewMovementHazard, type MovementHazard } from '../game/movementHazard'
@@ -131,6 +132,7 @@ import { ScryDialog } from './battle/ScryDialog'
 import { SparkDialog } from './battle/SparkDialog'
 import { TacticalDialog } from './battle/TacticalDialog'
 import { TurnBanner } from './battle/TurnBanner'
+import { FreshHand } from './battle/FreshHand'
 import { RecentPlays } from './battle/RecentPlays'
 import { EffectChronicle } from './battle/EffectChronicle'
 import { SelectionPanel } from './battle/SelectionPanel'
@@ -319,11 +321,9 @@ export function BattlePage() {
     if (rarity === 'mythic') playSynthCue('draw-mythic')
     else if (rarity === 'rare') playSynthCue('draw-rare')
   }, [visualEvent, match, ME, preferences.muted])
-  const arrivingDrawId = !preferences.reducedMotion
-    ? (currentEvent?.type === 'draw' && currentEvent.actorId === ME
-      ? currentEvent.targetId
-      : store.pendingAnimations.find((event) => event.type === 'draw' && event.actorId === ME)?.targetId)
-    : undefined
+  const arrivingDraws = useMemo(() => preferences.reducedMotion ? undefined : new Set(
+    [currentEvent, ...store.pendingAnimations].flatMap((event) => event?.type === 'draw' && event.actorId === ME && event.targetId ? [event.targetId] : []),
+  ), [currentEvent, store.pendingAnimations, ME, preferences.reducedMotion])
   const nextSpell = !preferences.reducedMotion && store.pendingAnimations.find(({ type, cast }) => type === 'spell' && cast)
   const waitingSpell = nextSpell && !currentEvent?.cast ? store.castImpacts[nextSpell.id] : undefined
   const pendingCount = store.pendingAnimations.length
@@ -1790,6 +1790,16 @@ export function BattlePage() {
               nexusPreview={'nexusPreview' in attackPreview ? attackPreview.nexusPreview : undefined}
               nexusCommanderId={match.players[RIVAL].commanderId} nexusHealth={displayedNexusHealth[RIVAL]} />
           )}
+          {director.freshHand && !photoMode && (
+            <FreshHand
+              key={director.freshHand.key}
+              mine={director.freshHand.owner === ME}
+              total={director.freshHand.total}
+              left={[currentEvent, ...store.pendingAnimations].filter((event) => event?.effectId === REFILL_EFFECT && event.actorId === director.freshHand?.owner).length}
+              faction={COMMANDER_BY_ID[match.players[director.freshHand.owner].commanderId]?.faction ?? 'fury'}
+              reducedMotion={preferences.reducedMotion}
+            />
+          )}
           {director.banner && !photoMode && (
             <TurnBanner
               key={`${match.turn}-${director.banner}`}
@@ -1906,7 +1916,7 @@ export function BattlePage() {
               ))}
             </div>
           )}
-          {!resolvedImpact && director.eventBanner && !director.exchange && !photoMode && (
+          {!resolvedImpact && !director.freshHand && director.eventBanner && !director.exchange && !photoMode && (
             <div key={director.eventBanner} className={styles.eventBanner} data-kind={director.eventBannerKind} role="status">{director.eventBanner}</div>
           )}
           {director.nexusFlash && <div className={styles.nexusFlash} data-who={director.nexusFlash} aria-hidden="true" />}
@@ -2188,7 +2198,7 @@ export function BattlePage() {
         </section>
         <HandFan
           reducedMotion={preferences.reducedMotion}
-          arrivingId={arrivingDrawId}
+          arriving={arrivingDraws}
           match={match}
           localPlayerId={ME}
           selectedHandId={store.selectedHandId}

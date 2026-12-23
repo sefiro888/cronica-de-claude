@@ -26,6 +26,6 @@ describe('despliegue con Niebla', () => {
     const played = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'fog-card', position: { x: 0, y: 7 } });
     expect(played.ok).toBe(true);
     expect(played.state.mist).toEqual([{ creator: 'player', position: { x: 0, y: 7 } }]);
-    expect(played.state.players.player.hand).toHaveLength(0);
+    expect(played.state.players.player.hand.some((card) => card.instanceId === 'fog-card')).toBe(false);
   });
 });

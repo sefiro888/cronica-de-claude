@@ -359,7 +359,9 @@ describe('Bug #27 — Pesadilla Mortal descarta de la mano enemiga y debilita a 
     });
     const result = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'pesadilla', position: { x: 2, y: 7 } });
     expect(result.ok).toBe(true);
-    expect(result.state.players.player.hand).toHaveLength(0);
+    // Era su última carta: la mano nueva son diez del mazo, y ninguna de las suyas se ha descartado.
+    expect(result.state.players.player.hand.map((card) => card.instanceId)).toEqual(state.players.player.deck.slice(0, 10).map((card) => card.instanceId));
+    expect(result.state.players.player.discard).toHaveLength(0);
     expect(result.state.players.ai.hand).toHaveLength(1);
     expect(result.state.players.ai.discard).toHaveLength(2);
     expect(result.state.board.find((piece) => piece.instanceId === 'enemiga')?.currentHealth).toBe(5);
@@ -562,10 +564,10 @@ describe('Bug #22 — Espectro Siniestro ignora a los Guardias y descarta de la 
         makePiece('victima', 'gigante-magma', 'ai', { x: 2, y: 3 }),
       ],
     };
-    state = withPlayer(state, 'ai', { hand: [handCard('fuente-sombra', 'e1')] });
+    state = withPlayer(state, 'ai', { hand: [handCard('fuente-sombra', 'e1'), handCard('fuente-sombra', 'e2')] });
     const result = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'espectro', defenderId: 'victima' });
     expect(result.ok).toBe(true);
-    expect(result.state.players.ai.hand).toHaveLength(0);
+    expect(result.state.players.ai.hand.map((card) => card.instanceId)).toEqual(['e2']);
     expect(result.state.players.ai.discard.some((card) => card.instanceId === 'e1')).toBe(true);
   });
 });

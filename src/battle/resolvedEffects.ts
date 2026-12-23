@@ -1,4 +1,4 @@
-import { CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type FactionId, type MatchState } from '../game'
+import { CARD_BY_ID, COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type FactionId, type MatchState } from '../game'
 
 export type ProtectionEffect = 'absorb' | 'grant' | 'vitality'
 export const protectionEffect = (event: Pick<AnimationEvent, 'effectId'>): ProtectionEffect => {
@@ -107,13 +107,18 @@ const eventResult = (event: AnimationEvent): PlateResult | undefined => {
   }
 }
 
+const refillResult = (amount: number): PlateResult => ({ label: 'Mano nueva', keyword: 'robo', metric: `+${amount}`, text: `Sin cartas en la mano: roba ${amount}` })
+
 export const resolvedEffectsFor = (before: MatchState, after: MatchState, events: readonly AnimationEvent[]): readonly ResolvedEffect[] => {
   let caster: AnimationEvent | undefined
-  const plates = events.flatMap((event): ResolvedEffect[] => {
+  const plates = events.flatMap((event, index): ResolvedEffect[] => {
+    // Una mano nueva son diez robos iguales: se cuenta una vez, con su número.
+    const refill = event.effectId === REFILL_EFFECT
+    if (refill && events.slice(0, index).some((other) => other.effectId === REFILL_EFFECT && other.actorId === event.actorId)) return []
     if (event.cast || event.type === 'attack' || event.type === 'summon') caster = event
     const result = event.piercing
       ? { label: 'Perforar', keyword: 'perforar', metric: `−${event.amount ?? 0}`, text: `${event.amount ?? 0} de daño al Nexo` }
-      : eventResult(event)
+      : refill ? refillResult(events.filter((other) => other.effectId === REFILL_EFFECT && other.actorId === event.actorId).length) : eventResult(event)
     if (!result) return []
     const periodic = periodicEffect(event)
     const origin = event.from && before.board.find((piece) => piece.position.x === event.from?.x && piece.position.y === event.from?.y)

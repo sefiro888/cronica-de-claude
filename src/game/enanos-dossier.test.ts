@@ -166,7 +166,8 @@ describe('Mejora 41 · Enanos según su dosier', () => {
     const target = { kind: 'piece', pieceId: 'aliada' } as const;
     const lone = cast(table('enanos-juramento-del-portero', board), target);
     expect([find(lone, 'aliada').permanentAttackBonus, find(lone, 'aliada').permanentHealthBonus]).toEqual([1, 2]);
-    expect(lone.players.player.hand).toHaveLength(0);
+    // Sin robo de la carta, la mano se vacía y entran las diez de la regla.
+    expect(lone.players.player.hand).toHaveLength(10);
     expect(cast(table('enanos-juramento-del-portero', board, { gates: [gate('g', 3, 6)] }), target).players.player.hand).toHaveLength(1);
   });
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type PlayerId } from '../../game'
+import { CARD_BY_ID, COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type PlayerId } from '../../game'
 import { unlockedVoices } from '../../progress/commanderVoices'
 import { useProgress } from '../../progress/store'
 import { HURT_QUOTE_DAMAGE, quoteFor, type QuoteMoment } from '../commanderQuotes'
@@ -118,6 +118,8 @@ export interface EventDirector {
   dismissDuel: () => void
   /** Quién golpea a quién en el intercambio que se está reproduciendo. */
   exchange?: CombatExchange
+  /** Alguien se ha quedado sin cartas y está robando una mano entera. */
+  freshHand?: { readonly key: string; readonly owner: PlayerId; readonly total: number }
   /** Frase del comandante que habla ahora. */
   quote?: { readonly key: string; readonly owner: PlayerId; readonly text: string }
   /** Respuesta del tablero a la jugada en curso (Escudo, Petardazo, silencio). */
@@ -190,6 +192,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   const [reaction, setReaction] = useState<Reaction>()
   /** Bocadillo del comandante que habla ahora (poder, golpe fuerte o victoria). */
   const [quote, setQuote] = useState<{ readonly key: string; readonly owner: PlayerId; readonly text: string }>()
+  const [freshHand, setFreshHand] = useState<{ readonly key: string; readonly owner: PlayerId; readonly total: number }>()
   const reactedRef = useRef(new Set<string>())
   /** Evento que abrió la jugada en curso: agrupa las respuestas de una misma jugada. */
   const playRootRef = useRef('')
@@ -338,6 +341,11 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
         if (run.splash && run.count >= 2) setChain({ key: currentEvent.id, count: run.count })
         run.splash = false
       }
+      if (currentEvent.effectId === REFILL_EFFECT && (currentEvent.actorId === 'player' || currentEvent.actorId === 'ai')) {
+        const owner = currentEvent.actorId
+        const waiting = state.pendingAnimations.filter((event) => event.effectId === REFILL_EFFECT && event.actorId === owner).length
+        setFreshHand((shown) => shown?.owner === owner ? shown : { key: currentEvent.id, owner, total: waiting + 1 })
+      }
       if (currentEvent.type === 'turn') {
         comboRef.current = { count: 0 }
         setCombo(undefined)
@@ -418,6 +426,14 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
       window.clearTimeout(landing)
     }
   }, [currentEvent, preferences.animationSpeed, preferences.effectsVolume, preferences.masterVolume, preferences.muted, preferences.reducedMotion, preferences.presentationPace, me])
+
+  // El aviso de la mano nueva dura lo que el reparto y un respiro para leerlo.
+  const dealing = currentEvent?.effectId === REFILL_EFFECT
+  useEffect(() => {
+    if (!freshHand || dealing) return
+    const timer = window.setTimeout(() => setFreshHand(undefined), preferences.reducedMotion ? 1900 : 1100)
+    return () => window.clearTimeout(timer)
+  }, [freshHand, dealing, preferences.reducedMotion])
 
   useEffect(() => {
     if (!quote) return
@@ -538,6 +554,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     lastHistoryRef.current = []
     setEventBanner(undefined)
     setNexusFlash(undefined)
+    setFreshHand(undefined)
     setSpotlight(undefined)
     setExchange(undefined)
     setDuelHold(undefined)
@@ -553,6 +570,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     eventBanner,
     eventBannerKind,
     nexusFlash,
+    freshHand,
     revealedCardId,
     scryAmount,
     scryOrder,

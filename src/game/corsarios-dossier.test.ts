@@ -87,8 +87,10 @@ describe('Mejora 41 · Corsarios según su dosier', () => {
     const cell = deployCell(dry);
     const plain = deployAt(dry, cell);
     expect(scries(plain)).toBeGreaterThan(scries(dry));
-    expect(plain.players.player.hand).toHaveLength(0);
+    const draws = (state: MatchState) => state.animations.filter((event) => event.effectId === 'draw-card').length;
+    expect(draws(plain)).toBe(draws(dry));
     const wet = deployAt({ ...dry, mist: mistAt(cell) }, cell);
+    expect(draws(wet)).toBe(draws(dry) + 1);
     expect(wet.players.player.hand).toHaveLength(1);
   });
 

@@ -58,6 +58,10 @@ import type {
 } from './types';
 
 export const OPENING_HAND_SIZE = 10;
+/** Cartas que se roban al quedarse sin mano (regla del propietario, 23 de diciembre de 2026). */
+export const REFILL_HAND_SIZE = 10;
+/** Marca los robos de esa mano nueva, para que la mesa los presente juntos. */
+export const REFILL_EFFECT = 'hand-refill';
 
 export interface ValidAttacks {
   readonly pieceIds: readonly string[];
@@ -251,7 +255,7 @@ const declareVictory = (state: MatchState, winner: PlayerId, effectId: string): 
   { type: 'victory', actorId: winner, targetId: `${opponentOf(winner)}-nexus`, effectId, durationMs: 900 },
 );
 
-const drawInternal = (state: MatchState, playerId: PlayerId): MatchState => {
+const drawInternal = (state: MatchState, playerId: PlayerId, refill = false): MatchState => {
   const current = state.players[playerId];
   if (current.deck.length === 0 && hasRule(state, 'fatigue')) {
     if (state.phase === 'finished') return state;
@@ -277,8 +281,29 @@ const drawInternal = (state: MatchState, playerId: PlayerId): MatchState => {
     hand: [...player.hand, card],
   });
   return enqueue(next, {
-    type: 'draw', actorId: playerId, targetId: card.instanceId, effectId: 'draw-card', durationMs: 240,
+    type: 'draw', actorId: playerId, targetId: card.instanceId,
+    ...(refill ? { effectId: REFILL_EFFECT, durationMs: 170 } : { effectId: 'draw-card', durationMs: 240 }),
   });
+};
+
+/**
+ * Quien se queda sin cartas en la mano roba diez en el acto, en su turno o en
+ * el del rival. Solo al vaciarse: un tablero preparado con la mano vacía (las
+ * lecciones, por ejemplo) no reparte nada. Se roba lo que haya; si el mazo se
+ * acaba a medias, el cementerio se baraja como siempre, y con la fatiga
+ * activa la mano nueva se detiene ahí en vez de herir a su dueño.
+ */
+const refillEmptyHands = (before: MatchState, after: MatchState): MatchState => {
+  let next = after;
+  for (const playerId of [after.activePlayer, opponentOf(after.activePlayer)]) {
+    if (next.phase === 'finished' || !before.players[playerId].hand.length || next.players[playerId].hand.length) continue;
+    for (let drawn = 0; drawn < REFILL_HAND_SIZE; drawn += 1) {
+      const { deck, discard } = next.players[playerId];
+      if (!deck.length && (!discard.length || hasRule(next, 'fatigue'))) break;
+      next = drawInternal(next, playerId, true);
+    }
+  }
+  return next;
 };
 
 export const drawCard = (state: MatchState, playerId: PlayerId = state.activePlayer): ActionResult => {
@@ -5386,7 +5411,7 @@ export const mulliganOpeningHand = (
   if (!canTakeMulligan(state, playerId)) return fail(state, 'wrong-phase', 'El mulligan solo está disponible al comienzo de la partida.');
   const selected = new Set(cardInstanceIds);
   if (selected.size !== cardInstanceIds.length) {
-    return fail(state, 'card-not-found', 'La selección de mulligan contiene cartas duplicadas.');
+    return fail(state, 'card-not-found', 'Has marcado dos veces la misma carta para cambiarla.');
   }
   if (cardInstanceIds.some((id) => !player.hand.some((card) => card.instanceId === id))) {
     return fail(state, 'card-not-found', 'Una carta seleccionada no pertenece a la mano inicial.');
@@ -5673,7 +5698,7 @@ const applyActionBase = (state: MatchState, action: GameAction): ActionResult =>
 
 export const applyAction = (state: MatchState, action: GameAction): ActionResult => {
   const result = applyActionBase(state, action);
-  return result.ok ? { ...result, state: recordContributions(state, action, result.state) } : result;
+  return result.ok ? { ...result, state: refillEmptyHands(state, recordContributions(state, action, result.state)) } : result;
 };
 
 export const clearAnimationQueue = (state: MatchState): MatchState => ({ ...state, animations: [] });

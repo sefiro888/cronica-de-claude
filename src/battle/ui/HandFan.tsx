@@ -7,7 +7,8 @@ import styles from './HandFan.module.css'
 interface HandFanProps {
   readonly match: MatchState
   readonly reducedMotion?: boolean
-  readonly arrivingId?: string
+  /** Cartas que ya están en la mano pero aún viajan desde el mazo: guardan su hueco sin enseñarse. */
+  readonly arriving?: ReadonlySet<string>
   /** Bando de la partida que controla este navegador: 'player' en solitario y para el anfitrión, 'ai' para el invitado. */
   readonly localPlayerId: PlayerId
   readonly selectedHandId?: string
@@ -28,7 +29,7 @@ interface HandFanProps {
  * Mano en abanico del jugador. Memoizada: solo se vuelve a renderizar cuando
  * cambia la partida o la selección, no en cada evento visual de la cola.
  */
-export const HandFan = memo(function HandFan({ match, reducedMotion, arrivingId, localPlayerId, selectedHandId, onSelect, onInspect, onDragStart, draggingId, favoriteIds, onToggleFavorite, large }: HandFanProps) {
+export const HandFan = memo(function HandFan({ match, reducedMotion, arriving, localPlayerId, selectedHandId, onSelect, onInspect, onDragStart, draggingId, favoriteIds, onToggleFavorite, large }: HandFanProps) {
   const player = match.players[localPlayerId]
   const count = player.hand.length
   // Las cartas fijadas van primero, conservando su orden relativo entre sí
@@ -70,7 +71,7 @@ export const HandFan = memo(function HandFan({ match, reducedMotion, arrivingId,
             data-selected={selected}
             data-playable={playable}
             data-dragging={draggingId === instance.instanceId || undefined}
-            data-arriving={arrivingId === instance.instanceId || undefined}
+            data-arriving={arriving?.has(instance.instanceId) || undefined}
             data-hand-instance={instance.instanceId}
             title={handCardBlockReason(match, localPlayerId, card, instance) ?? 'Lista para jugar. Selecciona esta carta.'}
             onPointerDown={(event) => { if (playable) onDragStart?.(instance.instanceId, event) }}

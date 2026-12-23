@@ -5,6 +5,7 @@ import { persist } from 'zustand/middleware'
 import { unchangedStorage } from './unchangedStorage'
 import {
   applyAction,
+  REFILL_EFFECT,
   clearAnimationQueue,
   COMMANDER_BY_ID,
   createMatch,
@@ -81,6 +82,14 @@ const openingChronicle = (match: MatchState): readonly ChronicleEntry[] => {
 
 const chronicled = (current: readonly ChronicleEntry[], entry: ChronicleEntry): readonly ChronicleEntry[] =>
   [...current.slice(-(CHRONICLE_LIMIT - 1)), entry]
+
+/** La mano nueva se apunta detrás de la jugada que la provocó: si no, diez cartas aparecerían sin explicación. */
+const withFreshHands = (entries: readonly ChronicleEntry[], turn: number, events: readonly AnimationEvent[]): readonly ChronicleEntry[] =>
+  (['player', 'ai'] as const).reduce((list, owner) => {
+    const amount = events.filter((event) => event.effectId === REFILL_EFFECT && event.actorId === owner).length
+    if (!amount) return list
+    return chronicled(list, { turn, by: owner, text: owner === 'player' ? `Te quedas sin cartas en la mano y robas ${amount}.` : `Se queda sin cartas en la mano y roba ${amount}.` })
+  }, entries)
 
 /** Una lectura de la Vida de los dos Nexos en un momento dado, para la gráfica del resumen final. */
 export interface HealthSnapshot {
@@ -494,7 +503,7 @@ export const useMatchStore = create<MatchStore>()(
       message: undefined,
       history: [...current.history.slice(-9), description],
       chronicle: ((entries) => comment ? chronicled(entries, { turn: match.turn, text: `🎙 ${comment}` }) : tell ? chronicled(entries, { turn: match.turn, by: 'ai', text: tell }) : entries)(
-        chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: aiReason ? `${description} — por qué: ${aiReason}` : description, cardId: logEntry.card })),
+        withFreshHands(chronicled(current.chronicle, { turn: match.turn, by: action.playerId, text: aiReason ? `${description} — por qué: ${aiReason}` : description, cardId: logEntry.card }), match.turn, events)),
       matchLog: [...current.matchLog, logEntry],
       turnBoards: recordTurnBoard(current.turnBoards, cleaned, match.turn),
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),

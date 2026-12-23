@@ -107,9 +107,11 @@ El comandante y las cartas deben pertenecer a la facción del mazo.
 
 Ambos bandos empiezan con **10 cartas** y conservan el robo normal de turno.
 Cuando hay que robar y el mazo está vacío, se baraja el cementerio para formar
-un nuevo mazo y se roba lo que corresponda. No se rellena automáticamente la
-mano ni se recuperan piezas o fuentes en juego. Si tampoco queda cementerio,
-no se roba ni se aplica daño de fatiga.
+un nuevo mazo y se roba lo que corresponda. No se recuperan piezas ni fuentes
+en juego. Si tampoco queda cementerio, no se roba ni se aplica daño de fatiga.
+
+**Mano nueva:** quien se queda sin cartas en la mano roba **10** en el acto, en
+su turno o en el del rival. Vale para los dos bandos.
 
 1. En el mulligan, conserva la mano o marca las cartas que quieras cambiar.
 2. Pulsa una fuente de Esencia para colocarla: como regla general, una por turno.

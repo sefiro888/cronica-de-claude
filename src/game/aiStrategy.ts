@@ -5,6 +5,7 @@ import {
   applyAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves,
   spellNeedsPiece, validSpellTargets,
 } from './engine'
+import { withUnseenRefill } from './unseenDraws'
 import { formationAttackBonus } from './tercios'
 import { runoAttackBonus } from './kalevala'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
@@ -340,7 +341,7 @@ export const planStrategicAction = (
   const simulate = (from: MatchState, action: GameAction) => {
     remaining -= 1
     const result = applyAction(from, action)
-    return result.ok ? { ...result.state, animations: [] } : undefined
+    return result.ok ? { ...withUnseenRefill(from, result.state, me), animations: [] } : undefined
   }
   const root: Node = { state: { ...state, animations: [] }, score: strategicValue(state, me, memory, mood) }
   const leaves: Node[] = [root]
@@ -413,7 +414,22 @@ export const changesTheBattle = (state: MatchState, action: GameAction): boolean
 /** Ganancia inmediata de una jugada según la valoración estratégica. */
 export const actionGain = (state: MatchState, action: GameAction, me: PlayerId, memory?: AiMemory, mood: StrategyMood = CALM): number => {
   const result = applyAction(state, action)
-  return result.ok ? strategicValue(result.state, me, memory, mood) - strategicValue(state, me, memory, mood) : Number.NEGATIVE_INFINITY
+  return result.ok ? strategicValue(withUnseenRefill({ ...state, animations: [] }, result.state, me), me, memory, mood) - strategicValue(state, me, memory, mood) : Number.NEGATIVE_INFINITY
+}
+
+/**
+ * Con una sola carta en la mano, jugarla trae diez nuevas: guardarla «para un
+ * blanco mejor» deja de tener sentido. Devuelve la mejor forma de gastarla.
+ */
+export const emptyHandPlay = (state: MatchState, me: PlayerId, skipped: ReadonlySet<string>): GameAction | undefined => {
+  if (state.players[me].hand.length !== 1) return undefined
+  let best: { action: GameAction; gain: number } | undefined
+  for (const action of strategicCandidates(state, me, skipped)) {
+    if (action.type !== 'play-card') continue
+    const gain = actionGain(state, action, me)
+    if (gain > 0 && (!best || gain > best.gain)) best = { action, gain }
+  }
+  return best?.action
 }
 
 export const STRATEGY_BUDGET: Readonly<Record<'hard' | 'master', StrategyBudget>> = {

@@ -1,5 +1,5 @@
 import { BATTLE_TACTICAL_BUDGET, planTacticalAction, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
-import { STRATEGY_BUDGET, actionGain, changesTheBattle, planStrategicAction, strategyMood } from './aiStrategy';
+import { STRATEGY_BUDGET, actionGain, changesTheBattle, emptyHandPlay, planStrategicAction, strategyMood } from './aiStrategy';
 import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
 import { givesCover, isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
@@ -1133,6 +1133,9 @@ const chooseCoreAction = (
     timeout === undefined ? undefined : () => performance.now() - started >= timeout * .5);
   if (difficulty === 'easy' || state.winner || state.activePlayer !== me || state.pendingDecisions?.length) return fallback;
   if (faction === 'goblins' && state.pendingSpark) return chooseSparkAction(state, me, true) ?? fallback;
+  // Fácil sigue guardándose la última carta: es uno de sus descuidos.
+  const lastCard = fallback.type === 'end-turn' && !state.pendingSpark ? emptyHandPlay(state, me, skipped) : undefined;
+  if (lastCard) return lastCard;
   if (state.pendingSpark || !scoped || !faction) return fallback;
   if (fallback.type === 'play-resource' || fallback.type === 'commander-power') return fallback;
   // Mejora 29: si la base ha elegido el ataque que evita una respuesta

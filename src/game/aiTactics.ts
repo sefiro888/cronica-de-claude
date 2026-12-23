@@ -5,6 +5,7 @@ import {
   applyAction, canPlayHandCard, getValidAttacks, getValidDeploymentPositions, getValidMoves,
   previewAttackNexus, spellNeedsPiece, validSpellTargets,
 } from './engine'
+import { withUnseenRefill } from './unseenDraws'
 import { formationAttackBonus } from './tercios'
 import { spoilsMoveValue } from './horda'
 import type { FactionId, GameAction, MatchState, PlayerId } from './types'
@@ -160,7 +161,7 @@ export const planTacticalAction = (
     if (exhausted()) return undefined
     remaining -= 1
     const result = applyAction(from, action)
-    return result.ok ? { ...result.state, animations: [] } : undefined
+    return result.ok ? { ...withUnseenRefill(from, result.state, me), animations: [] } : undefined
   }
 
   // Amenazas de tablero tras el cierre real. Los golpes directos son legales

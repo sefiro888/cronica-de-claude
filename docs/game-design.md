@@ -32,7 +32,7 @@ Los comandantes quedan fuera del mazo. Las otras cuatro facciones —Naturaleza,
 
 - Cada jugador comienza con la Vida del Nexo de su comandante, un mazo de 50 cartas barajado mediante semilla y una mano inicial de 10 cartas.
 - El jugador humano despliega en la fila más cercana a su lado; la IA, en la opuesta.
-- Se gana al reducir el Nexo rival a 0. Cuando un robo encuentra el mazo vacío, se baraja el cementerio para formar un nuevo mazo y se roba normalmente. Solo se recuperan cartas usadas o destruidas: las de la mano, las fuentes y las piezas en juego permanecen donde están. Si tampoco hay cementerio, ese robo no añade cartas ni causa fatiga. Vaciar la mano no la rellena automáticamente.
+- Se gana al reducir el Nexo rival a 0. Cuando un robo encuentra el mazo vacío, se baraja el cementerio para formar un nuevo mazo y se roba normalmente. Solo se recuperan cartas usadas o destruidas: las de la mano, las fuentes y las piezas en juego permanecen donde están. Si tampoco hay cementerio, ese robo no añade cartas ni causa fatiga. **Mano nueva** (decisión del propietario, 23 de diciembre de 2026; sustituye a la regla anterior de no rellenarla): quien se queda sin cartas en la mano, en su turno o en el ajeno, roba 10 en el acto. Se roban las que haya si no llegan a diez; con la regla opcional de fatiga, la mano nueva se detiene al acabarse el mazo y no hiere.
 - El resumen final muestra ganador, turnos, daño y cartas jugadas, además de repetir o volver al menú.
 
 ## Tablero y combate
@@ -86,7 +86,7 @@ La pantalla de mazos prioriza inspeccionar las dos listas iniciales y comprender
 
 Curva temprana, diagonales de ataque y efectos de entrada. `Sabueso de Brasa` y `Lancera de Magma` ganan iniciativa espacial; `Berserker Ignívoro` premia combatir; `Lluvia de Ceniza` y `Temblor Rojo` abren rutas; `Dragón de la Caldera` cierra partidas con riesgo de daño adyacente también para aliados.
 
-El jugador debe sentir que cada turno sin presión tiene un coste. La debilidad provisional es quedarse sin mano y exponer unidades frágiles.
+El jugador debe sentir que cada turno sin presión tiene un coste. La debilidad es exponer unidades frágiles: desde que vaciar la mano trae diez cartas nuevas, jugarlo todo deja de ser un callejón sin salida y pasa a ser su manera de recargar.
 
 ### Arcano
 
