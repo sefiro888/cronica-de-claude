@@ -593,6 +593,22 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'heavy-impact' },
     power: { name: 'La Extinción', description: 'Inicia una cuenta atrás de 3 turnos. Si ya está en marcha, la adelanta un turno.', cost: { generic: 2, colored: { colosos: 1 } }, effects: [{ kind: 'passive', id: 'colosos-extinction', value: 3 }], effectId: 'nature-power' },
   }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'ysolde-la-que-reune-pueblos', name: 'Ysolde', title: 'La que Reúne Pueblos', faction: 'alba', nexusHealth: 34,
+    rules: 'Cuando un Campeón aliado se convierte en Leyenda, robas 1 carta.',
+    flavor: 'No les pido que olviden de dónde vienen. Les pido que vengan.',
+    art: { webp: '/assets/cards/art/ysolde-la-que-reune-pueblos.webp', fallback: '/assets/cards/art/ysolde-la-que-reune-pueblos.svg', alt: 'Ysolde en lo alto de la colina al amanecer' },
+    vfx: { impactEffect: 'order-hit' },
+    power: { name: 'El Llamamiento', description: 'Busca en tu mazo un Campeón de coste 4 o menos y ponlo en juego junto a tu Nexo con 1 Gesta.', cost: { generic: 2, colored: { alba: 1 } }, effects: [{ kind: 'commander-ysolde-call' }], effectId: 'order-power' },
+  }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
+    id: 'el-hombre-de-las-mil-marcas', name: 'Corvan', title: 'El Hombre de las Mil Marcas', faction: 'grillete', nexusHealth: 30,
+    rules: 'Empiezas la partida con 2 Infamia.',
+    flavor: 'Cada pueblo le marcó la piel al echarlo. Ya no queda sitio.',
+    art: { webp: '/assets/cards/art/el-hombre-de-las-mil-marcas.webp', fallback: '/assets/cards/art/el-hombre-de-las-mil-marcas.svg', alt: 'Corvan en el cruce de caminos bajo la luna' },
+    vfx: { impactEffect: 'shadow-hit' },
+    power: { name: 'Saldar cuentas', description: 'Gasta toda tu Infamia para infligir ese daño a la unidad enemiga más dañada o peligrosa.', cost: { generic: 3, colored: { grillete: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'commander-corvan-reckoning' }], effectId: 'shadow-power' },
+  }) as CommanderDefinition,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(
@@ -1246,38 +1262,38 @@ const orcosDeck = DeckDefinitionSchema.parse({
   id: 'horda-ceniza-prueba', name: 'La Horda de Ceniza · prueba', faction: 'orcos', commanderId: 'ghorak-el-que-cuenta-cascos',
   cards: [
     { cardId: 'fuente-orcos', count: 20 },
-    ...cardsForFaction('orcos').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 })),
+    ...cardsForFaction('orcos').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 })),
   ],
 }) as DeckDefinition;
 
 const corsariosDeck = DeckDefinitionSchema.parse({
   id: 'corsarios-niebla-prueba', name: 'Corsarios de la Niebla · prueba', faction: 'corsarios', commanderId: 'marek-el-sin-puerto',
   cards: [{ cardId: 'corsarios-fuente-de-bruma', count: 20 },
-    ...cardsForFaction('corsarios').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
+    ...cardsForFaction('corsarios').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const hongosDeck = DeckDefinitionSchema.parse({
   id: 'hongos-red-prueba', name: 'Pueblo de los Hongos · prueba', faction: 'hongos', commanderId: 'lumino-voz-de-la-red',
   cards: [{ cardId: 'hongos-fuente-de-micelio', count: 20 },
-    ...cardsForFaction('hongos').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
+    ...cardsForFaction('hongos').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const enanosDeck = DeckDefinitionSchema.parse({
   id: 'enanos-puertas-prueba', name: 'Enanos de las Puertas · prueba', faction: 'enanos', commanderId: 'brottor-guardian-del-umbral',
   cards: [{ cardId: 'enanos-fuente-del-umbral', count: 20 },
-    ...cardsForFaction('enanos').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
+    ...cardsForFaction('enanos').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const centaurosDeck = DeckDefinitionSchema.parse({
   id: 'centauros-marcha-prueba', name: 'Centauros de las Llanuras · prueba', faction: 'centauros', commanderId: 'sairon-explorador-del-horizonte',
   cards: [{ cardId: 'centauros-fuente-del-horizonte', count: 20 },
-    ...cardsForFaction('centauros').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
+    ...cardsForFaction('centauros').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const minotaurosDeck = DeckDefinitionSchema.parse({
   id: 'minotauros-carga-prueba', name: 'Reyes Minotauro · prueba', faction: 'minotauros', commanderId: 'dhorak-rey-del-umbral-de-arena',
   cards: [{ cardId: 'minotauros-fuente-del-laberinto', count: 20 },
-    ...cardsForFaction('minotauros').filter((card) => card.type !== 'mana').map((card) => ({ cardId: card.id, count: 1 }))],
+    ...cardsForFaction('minotauros').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 }))],
 }) as DeckDefinition;
 
 const colososDeck = DeckDefinitionSchema.parse({
@@ -1287,11 +1303,30 @@ const colososDeck = DeckDefinitionSchema.parse({
     ...['tiranosaurio-rex-el-ultimo-rey', 'megalodon-sombra-del-abismo', 'la-estrella-que-cae', 'iberomesornis-de-cuenca', 'proa-de-teruel', 'el-tirano-de-las-marismas', 'hatzegopteryx-de-la-isla', 'estegosaurio-guardian-de-las-placas', 'mamut-el-viejo-colmillo', 'bajo-los-helechos', 'la-caza-en-manada', 'puesta-de-primavera', 'nidal-de-coll-de-nargo', 'repenomamo-ladron-de-huevos', 'arquelon-escudo-del-mar', 'xiphactinus-fauces-de-plata'].map((cardId) => ({ cardId, count: 1 }))],
 }) as DeckDefinition;
 
+const albaDeck = DeckDefinitionSchema.parse({
+  id: 'campeones-alba', name: 'Los Campeones del Alba', faction: 'alba', commanderId: 'ysolde-la-que-reune-pueblos',
+  cards: [
+    { cardId: 'fuente-alba', count: 20 },
+    ...['vesna-la-que-apaga-velas', 'lysandre-la-del-ultimo-indice', 'bran-pastor-de-robles', 'ser-aldric-escudo-de-la-puerta', 'ilyan-el-que-cierra-portales', 'nefru-la-escriba-justa', 'hjordis-portadora-del-fuego-de-invierno', 'garran-domador-sin-latigo', 'pip-la-que-desactiva', 'don-rodrigo-alferez-sin-bandera', 'torvi-la-que-abrio-la-montana', 'kyros-el-que-salio-del-laberinto', 'juramento-solemne', 'primera-gesta', 'relevo-de-la-guardia', 'rescate-a-tiempo', 'estocada-justa', 'luz-del-amanecer', 'consejo-de-heroes', 'marcha-del-alba', 'torre-del-alba', 'salon-de-las-gestas', 'faro-del-juramento', 'campamento-de-voluntarios'].map((cardId) => ({ cardId, count: 1 })),
+    ...['escudero-del-alba', 'aprendiz-de-heroe', 'lancero-voluntario'].map((cardId) => ({ cardId, count: 2 })),
+  ],
+}) as DeckDefinition;
+
+const grilleteDeck = DeckDefinitionSchema.parse({
+  id: 'proscritos-grillete', name: 'Los Proscritos del Grillete', faction: 'grillete', commanderId: 'el-hombre-de-las-mil-marcas',
+  cards: [
+    { cardId: 'fuente-grillete', count: 20 },
+    ...['brasen-el-que-prendio-su-aldea', 'espino-el-que-envenena-raices', 'sir-edmar-el-perjuro', 'oszar-el-que-abrio-sin-permiso', 'hetep-el-juez-comprado', 'el-desterrado-del-monte', 'el-boticario-de-la-fosa', 'ferro-el-de-las-llaves-falsas', 'el-sargento-que-huyo', 'ghul-mak-el-desertor-de-la-horda', 'el-sin-cuernos', 'rematar', 'soborno', 'cuchillo-en-la-espalda', 'rumor-de-motin', 'emboscada', 'marca-de-la-presa', 'sin-honor', 'fuga-de-la-prision', 'guarida-de-ladrones', 'tablon-de-recompensas', 'mercado-negro'].map((cardId) => ({ cardId, count: 1 })),
+    ...['ratero-del-muelle', 'carcelero-comprado', 'envenenador-a-sueldo', 'mercenario-sin-bandera'].map((cardId) => ({ cardId, count: 2 })),
+  ],
+}) as DeckDefinition;
+
 export const STARTER_DECKS = Object.freeze([
   furyDeck, arcaneDeck, natureDeck, orderDeck, shadowDeck, voidDeck,
   dunaDeck, fimbulDeck, samsaraDeck, jadeDeck, olimpoDeck, solDeck, bestiarioDeck, plagaDeck, mareaDeck, forjaDeck,
   goblinsDeck,
   terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck, centaurosDeck, minotaurosDeck, colososDeck,
+  albaDeck, grilleteDeck,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

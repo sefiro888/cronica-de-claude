@@ -55,6 +55,7 @@ const SOURCE_BY_FACTION: Record<FactionId, string> = {
   minotauros: 'minotauros-fuente-del-laberinto',
   orcos: 'fuente-orcos',
   goblins: 'fuente-goblin', tercios: 'fuente-tercios', kalevala: 'fuente-kalevala', colosos: 'fuente-colosos',
+  alba: 'fuente-alba', grillete: 'fuente-grillete',
 };
 
 const resources = (faction: FactionId, count: number, exhausted = false): readonly ResourceState[] =>

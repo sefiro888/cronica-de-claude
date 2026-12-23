@@ -57,8 +57,10 @@ const MAX_AI_ACTIONS = 64;
  *   ficha y elige el mejor intercambio, midiendo qué muere de cada lado y el
  *   contragolpe que va a recibir. Solo golpea el Nexo cuando eso vale más que
  *   el mejor intercambio disponible (o cuando es letal).
+ * - `master`: amplía la búsqueda táctica de `hard`, evita gastar golpes en
+ *   unidades condenadas por veneno/quemadura y evalúa mejor las amenazas.
  */
-export type AiDifficulty = 'easy' | 'normal' | 'hard';
+export type AiDifficulty = 'easy' | 'normal' | 'hard' | 'master';
 
 /**
  * Sesgo de puntuación por arquetipo de facción: cada IA rival prioriza sus
@@ -289,7 +291,8 @@ const targetScore = (state: MatchState, pieceId: string): number => {
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   if (!piece) return Number.NEGATIVE_INFINITY;
   const definition = CARD_BY_ID[piece.cardId];
-  return (definition?.attack ?? 0) * 4 + (definition?.type === 'structure' ? 2 : 0) - piece.currentHealth;
+  const doomed = piece.statuses.filter((s) => s.kind === 'infected' || s.kind === 'cursed').length >= piece.currentHealth;
+  return (definition?.attack ?? 0) * 4 + (definition?.type === 'structure' ? 2 : 0) - piece.currentHealth - (doomed ? 25 : 0);
 };
 
 /** Lo que vale una ficha en el tablero: perderla o matarla pesa esto. */
@@ -540,10 +543,13 @@ const chooseBestAttack = (state: MatchState, me: PlayerId): GameAction | undefin
     if (attacks.canAttackNexus) {
       const damage = attackPower(state, piece, { x: piece.position.x, y: nexusRow(rivalOf(piece.owner)) });
       const lethal = damage >= enemy.nexusHealth;
+      const pressure = enemy.nexusHealth <= 15 ? 1.4 : 0.9;
       plans.push({
         action: { type: 'attack-nexus', playerId: me, attackerId: piece.instanceId },
         // Un golpe letal termina la partida: nada puede valer más que eso.
-        value: lethal ? Number.POSITIVE_INFINITY : damage * NEXUS_DAMAGE_WEIGHT,
+        // Con el Nexo ya alcanzable, presionar al Nexo supera a rascar daño
+        // sin baja contra un defensor duro, sin llegar a ignorar muertes limpias.
+        value: lethal ? Number.POSITIVE_INFINITY : damage * pressure,
         key: `nexus-${piece.instanceId}`,
       });
     }
@@ -908,9 +914,9 @@ export const chooseBaselineAiAction = (
     if (defense) return defense;
   }
 
-  // En difícil el combate se decide mirando el tablero entero de una vez y
+  // En difícil/maestro el combate se decide mirando el tablero entero de una vez y
   // eligiendo el mejor intercambio, no ficha por ficha en orden fijo.
-  if (difficulty === 'hard') {
+  if (difficulty === 'hard' || difficulty === 'master') {
     const best = chooseBestAttack(state, me);
     if (best) return best;
   }
@@ -918,7 +924,7 @@ export const chooseBaselineAiAction = (
   const pieces = state.board
     .filter((piece) => piece.owner === me)
     .sort((left, right) => left.instanceId.localeCompare(right.instanceId));
-  if (difficulty !== 'hard') {
+  if (difficulty !== 'hard' && difficulty !== 'master') {
     for (const piece of pieces) {
       const attacks = getValidAttacks(state, piece.instanceId);
       // En fácil la IA no remata el Nexo: pelea en el tablero y deja respirar al jugador.
@@ -1002,10 +1008,13 @@ export const chooseNextAiAction = (
   // Mejora 27: en difícil, todas las facciones planifican secuencias de
   // hasta tres acciones (mover, lanzar, atacar) en vez de elegir cada una
   // por separado. Las cuatro especialistas ya lo hacían desde normal.
-  const general = difficulty === 'hard' && !specialist && faction !== undefined;
+  const general = (difficulty === 'hard' || difficulty === 'master') && !specialist && faction !== undefined;
   const scoped = difficulty !== 'easy' && (specialist || general);
+  const effectiveBudget = difficulty === 'master'
+    ? { ...budget, maxSimulations: Math.round(budget.maxSimulations * 1.5), maxMs: Math.round((budget.maxMs ?? BATTLE_TACTICAL_BUDGET.maxMs ?? 24) * 1.4) }
+    : budget;
   const started = performance.now();
-  const timeout = scoped ? budget.maxMs : undefined;
+  const timeout = scoped ? effectiveBudget.maxMs : undefined;
   const fallback = chooseBaselineAiAction(state, skipped, difficulty, me,
     timeout === undefined ? undefined : () => performance.now() - started >= timeout * .5);
   if (difficulty === 'easy' || state.winner || state.activePlayer !== me || state.pendingDecisions?.length) return fallback;
@@ -1022,8 +1031,8 @@ export const chooseNextAiAction = (
   if (card?.effects.some((effect) => effect.kind === 'spark')) return fallback;
   if (faction === 'duna' && (!card || (offeringOf(card) === undefined && !card.effects.some((effect) => effect.kind === 'judgement')))) return fallback;
   if (!state.board.length && faction !== 'duna') return fallback;
-  return planTacticalAction(state, me, faction, skipped, fallback, timeout === undefined ? budget : {
-    ...budget, maxMs: Math.max(0, timeout - (performance.now() - started)),
+  return planTacticalAction(state, me, faction, skipped, fallback, timeout === undefined ? effectiveBudget : {
+    ...effectiveBudget, maxMs: Math.max(0, timeout - (performance.now() - started)),
   });
 };
 

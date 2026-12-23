@@ -127,6 +127,24 @@ export const CARD_STORIES: Readonly<Record<string, string>> = {
   'vieja-madre-del-agua': 'Flotaba en el mar primordial antes de que hubiera cielo, y de un huevo roto en su rodilla salió el mundo. A veces se rasca la rodilla y tiembla la tierra.',
   'el-robo-del-sampo': 'Lo sacaron de la montaña de cobre a remo y cantando. La persecución fue tan larga que los cantos se volvieron leyenda antes de que acabara.',
   'el-sampo': 'Un molino mágico que molía harina, sal y oro sin que nadie lo empujara. Cuando se rompió, sus pedazos se repartieron por el mar, y por eso la costa es rica.',
+  // Expansión nuevas cartas (17 míticas)
+  'el-desterrado-del-monte': 'Cuando le cerraron el santuario de mármol, bajó a la ladera con la espada desnuda y juró no volver sino como tormenta.',
+  'laberinto-cubico-del-abismo': 'Nadie dibuja sus seis caras dos veces igual. Quien entra buscando una salida descubre que el techo acaba de convertirse en suelo.',
+  'ballena-cosmica-del-horizonte-invertido': 'Cruza el cielo nocturno como si el firmamento fuera un océano boca abajo, y cada coletazo deja una estela de constelaciones rotas.',
+  'el-juez-desterrado-y-la-balanza-rota': 'Partió su propio fiel cuando comprendió que ninguna ley pesaba igual el hambre de un reino y la soberbia de un rey.',
+  'mamut-del-fiordo-sin-sol': 'Lleva siglos de escarcha pegados al pelaje. Cuando brama entre los acantilados, el hielo antiguo responde resquebrajándose.',
+  'el-elefante-de-las-cicatrices-doradas': 'Cada herida que sobrevivió en la arena fue sellada con oro fundido; hoy camina como un relicario vivo que aplasta murallas.',
+  'ultimo-giro-del-renacimiento': 'Nadie recuerda qué forma tenía al principio de la rueda, solo que al cerrarse el ciclo todo vuelve a empezar distinto.',
+  'el-trono-vacio-de-los-cinco-elementos': 'Cinco coronas descansan sobre sus brazos de piedra, pero quien intenta sentarse en él descubre que exige gobernarlas a todas a la vez.',
+  'ciudad-de-las-cupulas': 'Sus torres doradas reflejan el ocaso mucho después de que el valle quede a oscuras, como si la ciudad recordara un día más largo.',
+  'reina-de-las-campanas-coral': 'Cada toque suyo bajo la espuma reúne a los bancos perdidos y hace encallar a los barcos que olvidaron su tributo.',
+  'titan-de-los-tres-caminos': 'Sus tres pasos marcan las fronteras del páramo; nadie ha logrado cruzar entre sus piernas sin pagar peaje.',
+  'boveda-de-las-siete-llaves': 'Siete gremios forjaron una cerradura distinta cada uno para que ningún maestro pudiera abrirla a solas.',
+  'la-maestra-del-cerrojo-ancestral': 'No necesita forzar ninguna puerta: escucha el metal un instante y cada pasador recuerda quién lo templó.',
+  'puerta-de-bronce-entre-hielo-y-fuego': 'De un lado sopla la ventisca eterna; del otro arde la fragua profunda. El bronce del umbral nunca se enfría ni se funde.',
+  'hoguera-que-no-se-apaga': 'Se encendió con el primer juramento del Alba y todavía hoy basta acercarle una astilla para encender cien estandartes.',
+  'cuerno-del-primer-acuerdo': 'Su sonido no llama al saqueo ni a la venganza, sino a recordar que los primeros clanes sobrevivieron juntos.',
+  'el-cielo-antes-del-silencio': 'Quienes lo vieron abrirse dicen que durante un latido no se oyó el viento ni la guerra, solo la luz cayendo entera sobre la tierra.',
 }
 
 export type CardStoryState =
@@ -177,4 +195,6 @@ export const COMMANDER_STORIES: Readonly<Record<string, string>> = {
   'sairon-explorador-del-horizonte': 'Ha galopado más lejos que cualquier otro centauro de la llanura y siempre vuelve. Dice que el horizonte se alcanza, pero solo si se va acompañado.',
   'dhorak-rey-del-umbral-de-arena': 'Ganó su corona en la arena, embistiendo en línea recta contra todo un ejército. Desde entonces ningún minotauro le discute el camino más corto.',
   'turia-la-madre-de-la-manada': 'Guía a la manada desde hace cuarenta inviernos y conoce cada ruta de migración. Últimamente se detiene a mirar el cielo, como si esperara algo que todavía no ha llegado.',
+  'ysolde-la-que-reune-pueblos': 'No pidió a nadie que olvidara su estandarte ni su tierra. Solo ató una cinta blanca y oro en lo alto de la colina y esperó a que llegaran quienes todavía creían en algo.',
+  'el-hombre-de-las-mil-marcas': 'Cada pueblo le grabó una marca de destierro antes de cerrarle la puerta. Ahora camina bajo la luna con las llaves de todas esas puertas.',
 }

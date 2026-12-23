@@ -61,6 +61,8 @@ export const RIVALRIES: readonly Rivalry[] = [
     lines: { a: 'Tu cielo tiene un agujero. Lo hice yo.', b: 'El Mandato también gobierna lo que no se ve.' } },
   { a: 'duna', b: 'marea', title: 'Arena y agua',
     lines: { a: 'Todo mar termina siendo desierto.', b: 'Y todo desierto fue fondo del mar.' } },
+  { a: 'alba', b: 'grillete', title: 'La banda y el grillete',
+    lines: { a: 'Ninguno de los nuestros se vende ni abandona al que jura proteger.', b: 'Veremos cuánto dura ese juramento cuando el hambre llame a tu puerta.' } },
 ]
 
 /** La rivalidad entre dos facciones, en cualquier orden, con las frases del lado de cada una. */

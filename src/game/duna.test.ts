@@ -80,9 +80,9 @@ const conMano = (cardId: string, instanceId: string, extras: Partial<MatchState[
 };
 
 describe('el catálogo de Duna', () => {
-  it('trae 31 cartas de la facción, con fuente propia y mazo jugable', () => {
+  it('trae 51 cartas de la facción, con fuente propia y mazo jugable', () => {
     const duna = CARDS.filter((card) => card.faction === 'duna');
-    expect(duna).toHaveLength(31);
+    expect(duna).toHaveLength(51);
     expect(duna.filter((card) => card.type === 'mana')).toHaveLength(1);
     const deck = STARTER_DECKS.find((candidate) => candidate.faction === 'duna');
     expect(deck?.commanderId).toBe('khaeris-la-balanza');

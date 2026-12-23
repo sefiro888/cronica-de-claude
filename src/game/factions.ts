@@ -171,6 +171,8 @@ export const FACTIONS = [
   { id: 'centauros', name: 'Centauros de las Grandes Llanuras', description: 'Atacan en marcha y cambian de posición después del golpe.', color: '#5b4639', accentColor: '#e7c885', icon: 'arrow', unlocked: true, themes: ['marcha', 'retirada', 'llanuras'] },
   { id: 'minotauros', name: 'Reyes Minotauro', description: 'Abren corredores para cargar en línea recta y dominar la arena.', color: '#623d30', accentColor: '#e5ad69', icon: 'shield', unlocked: true, themes: ['carga', 'arena', 'laberinto'] },
   { id: 'colosos', name: 'La Era de los Colosos', description: 'Forma rebaños, caza en manada y prepara la Extinción para cambiar el ecosistema.', color: '#3f5a2e', accentColor: '#f0b45a', icon: 'nature', unlocked: true, themes: ['rebaño', 'depredadores', 'nidos', 'extinción'] },
+  { id: 'alba', name: 'Campeones del Alba', description: 'Héroes de todos los pueblos reunidos: juran protegerse y alcanzan la Leyenda con sus Gestas.', color: '#7c2638', accentColor: '#f4c96b', icon: 'sun-shield', unlocked: true, themes: ['gesta', 'leyenda', 'juramento'] },
+  { id: 'grillete', name: 'Proscritos del Grillete', description: 'Renegados y desterrados: suben Infamia, hieren y rodean para provocar la Deserción.', color: '#292d33', accentColor: '#c9414a', icon: 'eclipse', unlocked: true, themes: ['infamia', 'deserción', 'precio'] },
 ] as const satisfies readonly FactionDefinition[];
 
 export const FACTION_BY_ID = Object.freeze({
@@ -200,6 +202,8 @@ export const FACTION_BY_ID = Object.freeze({
   centauros: FACTIONS[23],
   minotauros: FACTIONS[24],
   colosos: FACTIONS[25],
+  alba: FACTIONS[26],
+  grillete: FACTIONS[27],
 }) satisfies Readonly<Record<FactionId, FactionDefinition>>;
 
 export const PLAYABLE_FACTIONS = FACTIONS.filter((faction) => faction.unlocked);

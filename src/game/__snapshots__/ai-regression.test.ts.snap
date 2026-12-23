@@ -1,5 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`banco de regresión de la IA por facción > alba 1`] = `
+{
+  "nexus": {
+    "alba": 0,
+    "void": 35,
+  },
+  "rival": "void",
+  "turn": 48,
+  "winner": "ai",
+}
+`;
+
 exports[`banco de regresión de la IA por facción > arcane 1`] = `
 {
   "nexus": {
@@ -28,10 +40,10 @@ exports[`banco de regresión de la IA por facción > centauros 1`] = `
 {
   "nexus": {
     "centauros": 0,
-    "shadow": 35,
+    "nature": 35,
   },
-  "rival": "shadow",
-  "turn": 36,
+  "rival": "nature",
+  "turn": 48,
   "winner": "ai",
 }
 `;
@@ -40,10 +52,10 @@ exports[`banco de regresión de la IA por facción > colosos 1`] = `
 {
   "nexus": {
     "colosos": 0,
-    "duna": 35,
+    "shadow": 35,
   },
-  "rival": "duna",
-  "turn": 38,
+  "rival": "shadow",
+  "turn": 32,
   "winner": "ai",
 }
 `;
@@ -51,12 +63,12 @@ exports[`banco de regresión de la IA por facción > colosos 1`] = `
 exports[`banco de regresión de la IA por facción > corsarios 1`] = `
 {
   "nexus": {
-    "arcane": 30,
-    "corsarios": 0,
+    "corsarios": 35,
+    "grillete": 0,
   },
-  "rival": "arcane",
-  "turn": 42,
-  "winner": "ai",
+  "rival": "grillete",
+  "turn": 45,
+  "winner": "player",
 }
 `;
 
@@ -75,11 +87,11 @@ exports[`banco de regresión de la IA por facción > duna 1`] = `
 exports[`banco de regresión de la IA por facción > enanos 1`] = `
 {
   "nexus": {
+    "arcane": 35,
     "enanos": 0,
-    "order": 35,
   },
-  "rival": "order",
-  "turn": 32,
+  "rival": "arcane",
+  "turn": 44,
   "winner": "ai",
 }
 `;
@@ -132,15 +144,27 @@ exports[`banco de regresión de la IA por facción > goblins 1`] = `
 }
 `;
 
+exports[`banco de regresión de la IA por facción > grillete 1`] = `
+{
+  "nexus": {
+    "duna": 34,
+    "grillete": 0,
+  },
+  "rival": "duna",
+  "turn": 32,
+  "winner": "ai",
+}
+`;
+
 exports[`banco de regresión de la IA por facción > hongos 1`] = `
 {
   "nexus": {
-    "hongos": 0,
-    "nature": 35,
+    "fury": 0,
+    "hongos": 35,
   },
-  "rival": "nature",
-  "turn": 44,
-  "winner": "ai",
+  "rival": "fury",
+  "turn": 65,
+  "winner": "player",
 }
 `;
 
@@ -184,10 +208,10 @@ exports[`banco de regresión de la IA por facción > minotauros 1`] = `
 {
   "nexus": {
     "minotauros": 0,
-    "void": 35,
+    "order": 35,
   },
-  "rival": "void",
-  "turn": 48,
+  "rival": "order",
+  "turn": 38,
   "winner": "ai",
 }
 `;
@@ -219,11 +243,11 @@ exports[`banco de regresión de la IA por facción > olimpo 1`] = `
 exports[`banco de regresión de la IA por facción > orcos 1`] = `
 {
   "nexus": {
-    "fury": 0,
-    "orcos": 34,
+    "alba": 0,
+    "orcos": 32,
   },
-  "rival": "fury",
-  "turn": 43,
+  "rival": "alba",
+  "turn": 27,
   "winner": "player",
 }
 `;

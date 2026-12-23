@@ -53,9 +53,9 @@ const makePiece = (
 };
 
 describe('el catálogo de Fimbul', () => {
-  it('trae 31 cartas de la facción, con fuente propia y mazo jugable', () => {
+  it('trae 51 cartas de la facción, con fuente propia y mazo jugable', () => {
     const fimbul = CARDS.filter((card) => card.faction === 'fimbul');
-    expect(fimbul).toHaveLength(31);
+    expect(fimbul).toHaveLength(51);
     expect(fimbul.filter((card) => card.type === 'mana')).toHaveLength(1);
     const deck = STARTER_DECKS.find((candidate) => candidate.faction === 'fimbul');
     expect(deck?.commanderId).toBe('hildr-la-que-elige');

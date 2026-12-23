@@ -1,3 +1,5 @@
+import { ALBA_GRILLETE_CARDS } from './albaGrilleteCards';
+import { NEW_POOL_CARDS } from './newPoolCards';
 import { FACTION_BY_ID } from './factions';
 import { CardDefinitionSchema } from './schemas';
 import { READY_EXPANSION_CARDS } from './expansionCards';
@@ -4553,10 +4555,12 @@ export const CARDS = Object.freeze([
   ...mareaCards,
   ...forjaCards,
   ...READY_EXPANSION_CARDS,
+  ...ALBA_GRILLETE_CARDS,
+  ...NEW_POOL_CARDS,
 ]) as readonly CardDefinition[];
 
-if (CARDS.length !== 748 || new Set(CARDS.map((card) => card.id)).size !== 748) {
-  throw new Error('El catálogo debe contener 748 cartas con identificadores únicos.');
+if (CARDS.length !== 1327 || new Set(CARDS.map((card) => card.id)).size !== 1327) {
+  throw new Error('El catálogo debe contener 1327 cartas con identificadores únicos.');
 }
 
 export const CARD_BY_ID: Readonly<Record<string, CardDefinition>> = Object.freeze(

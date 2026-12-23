@@ -26,16 +26,16 @@ const playLeague = (season: LeagueSeason): LeagueSeason => {
 }
 
 describe('Liga contra la IA: calendario', () => {
-  it('26 facciones: 25 jornadas de 13 partidos y cada par se cruza una sola vez', () => {
-    expect(TEAMS).toHaveLength(26)
+  it('28 facciones: 27 jornadas de 14 partidos y cada par se cruza una sola vez', () => {
+    expect(TEAMS).toHaveLength(28)
     const fixtures = roundRobin(TEAMS, 77)
-    expect(fixtures).toHaveLength(26 * 25 / 2)
+    expect(fixtures).toHaveLength(28 * 27 / 2)
     const pairs = new Set(fixtures.map((fixture) => [fixture.home, fixture.away].sort().join('|')))
     expect(pairs.size).toBe(fixtures.length)
-    for (let round = 0; round < 25; round += 1) {
+    for (let round = 0; round < 27; round += 1) {
       const inRound = fixtures.filter((fixture) => fixture.round === round)
-      expect(inRound).toHaveLength(13)
-      expect(new Set(inRound.flatMap((fixture) => [fixture.home, fixture.away])).size).toBe(26)
+      expect(inRound).toHaveLength(14)
+      expect(new Set(inRound.flatMap((fixture) => [fixture.home, fixture.away])).size).toBe(28)
     }
   })
 
@@ -55,8 +55,8 @@ describe('Liga contra la IA: calendario', () => {
 
   it('el jugador tiene un partido en cada jornada', () => {
     const season = createSeason(TEAMS, PLAYER, 9)
-    expect(roundCount(season)).toBe(25)
-    for (let round = 0; round < 25; round += 1) {
+    expect(roundCount(season)).toBe(27)
+    for (let round = 0; round < 27; round += 1) {
       expect(roundFixtures(season, round).filter((fixture) => fixture.home === PLAYER || fixture.away === PLAYER)).toHaveLength(1)
     }
     expect(playerFixture(season)).toBeDefined()
@@ -154,16 +154,16 @@ describe('Liga contra la IA: copa', () => {
 })
 
 describe('Liga contra la IA: tu temporada', () => {
-  it('calendario de 25 partidos, racha y mejor victoria', async () => {
+  it('calendario de 27 partidos, racha y mejor victoria', async () => {
     const { teamCalendar, seasonSummary } = await import('./league')
     const season = playLeague(createSeason(TEAMS, PLAYER, 61))
-    expect(teamCalendar(season, PLAYER)).toHaveLength(25)
+    expect(teamCalendar(season, PLAYER)).toHaveLength(27)
     const summary = seasonSummary(season, PLAYER)
     // En la liga de prueba gana siempre el de menor índice: PLAYER (TEAMS[0]) lo gana todo.
-    expect(summary).toMatchObject({ played: 25, won: 25, lost: 0, longestWinStreak: 25 })
+    expect(summary).toMatchObject({ played: 27, won: 27, lost: 0, longestWinStreak: 27 })
     expect(summary.bestWin?.margin).toBe(30)
     expect(summary.cupReach).toBe('quarter')
-    const last = seasonSummary(season, TEAMS[25]!)
+    const last = seasonSummary(season, TEAMS[27]!)
     expect(last.won).toBe(0)
     expect(last.bestWin).toBeUndefined()
     expect(last.cupReach).toBeUndefined()

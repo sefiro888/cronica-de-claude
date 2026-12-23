@@ -1,4 +1,4 @@
-export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'] as const;
+export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete'] as const;
 export type FactionId = (typeof FACTION_IDS)[number];
 
 export const CARD_TYPES = [
@@ -198,6 +198,25 @@ export type CardEffect =
   | { readonly kind: 'buff-automata'; readonly attack: number; readonly health?: number }
   /** Forja — el Plano Maestro: tus estructuras recuperan toda su Resistencia. */
   | { readonly kind: 'restore-structures' }
+  | { readonly kind: 'alba-gesta'; readonly amount: number }
+  | { readonly kind: 'alba-oath' }
+  | { readonly kind: 'alba-swap-guard' }
+  | { readonly kind: 'alba-bounce-draw' }
+  | { readonly kind: 'alba-gesta-strike' }
+  | { readonly kind: 'alba-heal-all'; readonly amount: number; readonly nexusHeal: number }
+  | { readonly kind: 'alba-consejo' }
+  | { readonly kind: 'alba-march'; readonly amount: number }
+  | { readonly kind: 'grillete-execute'; readonly maxHealth: number }
+  | { readonly kind: 'grillete-bribe'; readonly maxCost: number }
+  | { readonly kind: 'grillete-backstab'; readonly amount: number }
+  | { readonly kind: 'grillete-rumor' }
+  | { readonly kind: 'grillete-ambush' }
+  | { readonly kind: 'grillete-mark' }
+  | { readonly kind: 'grillete-no-honor' }
+  | { readonly kind: 'grillete-prison-break' }
+  | { readonly kind: 'commander-ysolde-call' }
+  | { readonly kind: 'commander-ilvane-offer' }
+  | { readonly kind: 'commander-corvan-reckoning' }
   | { readonly kind: 'passive'; readonly id: string; readonly value?: number };
 
 /** Jade — los cinco elementos: cada uno genera al siguiente en el ciclo fijo. */
@@ -455,6 +474,15 @@ export interface BoardPiece {
   readonly formationMarch?: boolean;
   readonly permanentHealthPenalty?: number;
   readonly permanentHealthBonus?: number;
+  /** Campeones del Alba: cuenta de Gestas (0..3; en 3 se vuelve Leyenda) y último turno en que ganó una. */
+  readonly gestaCount?: number;
+  readonly gestaTurn?: number;
+  /** Campeones del Alba: instanceId de la unidad aliada jurada a proteger. */
+  readonly oathTo?: string;
+  /** Proscritos del Grillete: si desertó de su dueño original, cuenta como Proscrita y pierde su texto previo. */
+  readonly desertedFrom?: PlayerId;
+  /** Marca de la Presa: turno hasta el que recibe +1 de daño de tus unidades. */
+  readonly huntedOnTurn?: number;
   readonly statuses: readonly PieceStatus[];
 }
 
@@ -537,6 +565,12 @@ export interface PlayerState {
   readonly firstInfectionDrawUsedThisTurn?: boolean;
   /** Plaga — Monumento a la Plaga: si una Infectada enemiga suya murió así este turno. */
   readonly infectedEnemyDiedThisTurn?: boolean;
+  /** Proscritos del Grillete: Infamia acumulada (0..9). */
+  readonly infamia?: number;
+  /** Turno en que ya sumó Infamia por dañar al Nexo rival. */
+  readonly grilleteNexusDamageTurn?: number;
+  /** Turno en que Rumor de motín reduce a 1 Proscrita el requisito de Deserción. */
+  readonly rumorMotinTurn?: number;
   readonly mulliganTaken: boolean;
   /** El poder del comandante solo se puede usar una vez por partida. */
   readonly commanderPowerUsed: boolean;
