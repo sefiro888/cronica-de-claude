@@ -13,6 +13,7 @@ import { COLLECTIBLE_CARDS, collectionProgress, factionDiscoveryProgress, isCard
 import { useCardStats } from '../store/cardStats'
 import { usePreferences } from '../store/preferences'
 import { LegendHall } from './album/LegendHall'
+import { VariantHall } from './album/VariantHall'
 import styles from './AlbumPage.module.css'
 
 const CARDS_PER_PAGE = 48
@@ -140,6 +141,7 @@ export function AlbumPage() {
         </section>
 
         <LegendHall owned={owned} onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
+        <VariantHall onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
 
         <ProfileShowcase />
 
@@ -190,7 +192,7 @@ export function AlbumPage() {
           <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Siguiente →</button>
         </nav>
       </div>
-      <CardInspector
+      <CardInspector customizable
         card={inspected ?? null}
         onClose={() => setInspected(undefined)}
         navigation={cardWalk(filtered.filter((card) => isCardDiscovered(card.id, owned)), inspected, setInspected)}

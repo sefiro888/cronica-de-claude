@@ -6,6 +6,7 @@ import { Card, CARD_TYPE_LABELS, formatManaCost } from './Card';
 import type { CardStatus, CardStatValues } from './Card';
 import { FactionSigil, FACTION_LABELS } from './FactionSigil';
 import { CARD_GLOSSARY, GlossaryText } from './GlossaryText';
+import { ArtVariantPanel } from './inspector/ArtVariantPanel';
 import { CardShowcase } from './inspector/CardShowcase';
 import { InspectorWorld } from './inspector/InspectorWorld';
 import { KeywordGlyph, keywordIdentity, keywordStyle } from './keywordIdentity';
@@ -16,6 +17,7 @@ import { FACTION_BY_ID } from '../game/factions';
 import { legendEpithet } from '../game/legends';
 import { FullArtwork } from './FullArtwork';
 import type { CardStoryState } from '../game/cardStories';
+import { useCollection } from '../store/collection';
 import { usePreferences } from '../store/preferences';
 import styles from './CardInspector.module.css';
 
@@ -38,6 +40,8 @@ export interface CardInspectorProps {
   readonly className?: string;
   /** Recorrido de la lista de la que viene la carta, si viene de una. */
   readonly navigation?: CardInspectorNavigation;
+  /** Fuera de la partida se puede conseguir y elegir la lámina alternativa. */
+  readonly customizable?: boolean;
   readonly onClose: () => void;
 }
 
@@ -111,6 +115,7 @@ export function CardInspector({
   story,
   className,
   navigation,
+  customizable = false,
   onClose,
 }: CardInspectorProps) {
   const visible = (open ?? isOpen ?? true) && card !== null;
@@ -125,6 +130,8 @@ export function CardInspector({
   const { onPrevious, onNext } = navigation ?? {};
   const favoriteCards = usePreferences((s) => s.favoriteCards);
   const toggleFavoriteCard = usePreferences((s) => s.toggleFavoriteCard);
+  // El mundo de fondo y la descarga también llevan la lámina elegida.
+  useCollection((s) => (card ? s.artVariants[card.id] : undefined));
   const isFavorite = card ? favoriteCards.includes(card.id) : false;
 
   useEffect(() => {
@@ -303,6 +310,8 @@ export function CardInspector({
                   {view === 'art' ? ' Abre «Carta completa» para consultarlos.' : ' Se muestran sobre la carta.'}
                 </p>
               )}
+
+              {customizable && <ArtVariantPanel card={card} />}
 
               <blockquote className={styles.flavor}>«{card.flavor}»</blockquote>
 

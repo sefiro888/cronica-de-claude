@@ -236,7 +236,7 @@ export function GalleryPage() {
       ) : <LockedCard key={card.id} card={card} className={styles.lockedCard!} onSelect={() => setInspected(card)} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
       {shown < ordered.length && <div ref={sentinel} className={styles.more}><button type="button" className={styles.headerButton} onClick={showMore}>Ver más cartas</button></div>}
       {shownCard && !isCardDiscovered(shownCard.id, owned) && <ForgeDialog card={shownCard} onClose={closeInspector} />}
-      <CardInspector card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} navigation={cardWalk(knownCards, shownCard, setInspected)} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
+      <CardInspector customizable card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} navigation={cardWalk(knownCards, shownCard, setInspected)} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
     </>

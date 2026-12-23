@@ -66,7 +66,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 52. 🟢 Diálogos de rivalidad — 22 rivalidades originales (`rivalries.ts`); la crónica abre con el título y una frase de cada comandante
 53. 🟡 Comandante alternativo — 9 de 28 facciones: las últimas, Ghorza, Saira y Maera (23 dic.). A las otras 19 les falta retrato (lista de arte del propietario)
 54. 🟢 Fuentes con efecto menor — hecho: regla opcional en Ajustes, apagada de serie
-55. 🔴 Fichas coleccionables con arte variante
+55. 🟢 Láminas alternativas coleccionables — 27 cartas con segunda ilustración, sala en el Álbum (23 dic.)
 56. 🟢 Revisar el dosier de Enjambre — revisado el 11 dic.: faltan las ilustraciones, choques con «Metamorfosis», `plaga` y las esporas de Hongos; 23 dic.: **facción descartada por el propietario** por el propietario ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 
 ## Táctica y reglas
@@ -314,7 +314,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 250. 🟢 V100 · Calidad automática — hecho: además de bajar la resolución, avisa la primera vez «Resolución reducida para mantener la fluidez»
 
 ## Rescatable: existe en el proyecto pero no se usa
-251. 🔴 Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma
+251. ⛔ Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma
 252. 🟢 Borradas el 11 dic. (unas 990 líneas) · 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
 
 ## Ideas a futuro (preguntar antes)
@@ -339,7 +339,7 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 264. 🟢 Hecho (Ilustraciones): cada ficha lleva de fondo el retrato de su comandante, el emblema en un medallón y el recuento de ilustraciones; prueba `e2e/ilustraciones.spec.ts`. Cuando lleguen las 520 imágenes se puede usar una propia por facción. Petición original: mejorar la rejilla de las 26 facciones (tarjetas con icono, nombre y descripción): el icono sale diminuto y las tarjetas, oscuras y casi vacías; tienen que llevar ilustración propia de cada facción y verse mucho mejor
 265. ⚪ **Cartas por descubrir en sobres** (idea del propietario, 11 dic.): cada facción empieza con las cartas de su mazo y el resto, más 520 cartas nuevas (20 por facción, con ilustraciones que entregará el propietario), se descubren en sobres de facción ganados jugando. Propuesta en [CARTAS-POR-DESCUBRIR.md](CARTAS-POR-DESCUBRIR.md); falta que el propietario decida los puntos abiertos **23 dic.: respondido**: victoria, 2 sobres; derrota, 1; editor de mazos, sí; no se inventan más cartas y parte de las que ya hay se bloquea. Hay trabajo previo sin guardar en `cronicasss`; ver `CARTAS-POR-DESCUBRIR.md`.
 266. 🟢 Al descubrir una carta, fuera las rayas: 28 escenas propias, una por facción, que nacen del borde de la carta. Prueba `e2e/revelado-facciones.spec.ts`
-267. ⬜ Vídeo de apertura sin movimientos raros, profesional y sin coste
+267. 🟢 Vídeo de apertura sin movimientos raros, profesional y sin coste
 268. 🟢 Portada y modos de juego, por dentro y por fuera, mucho más épicos
 269. 🟢 Ficha de carta ampliada: vitrina a pantalla completa en el mundo de su facción, con marco de oro, dorso de verdad y flechas para pasar de carta
 270. 🟢 El coste impreso en las cartas era menor que el real en 1126 de 1387: corregido, con prueba de todo el catálogo

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { FACTION_LABELS } from '../../components'
 import { FACTION_BY_ID, LEGEND_CARDS, legendEpithet, type CardDefinition } from '../../game'
 import { isCardDiscovered } from '../../store/collection'
 import { withBase } from '../../utils/assets'
 import { essenceArt } from '../../utils/essences'
 import { legendArt } from './legendArt'
+import { useRail } from './useRail'
 import styles from './LegendHall.module.css'
 
 /**
@@ -15,30 +16,8 @@ export function LegendHall({ owned, onOpen }: {
   readonly owned: Parameters<typeof isCardDiscovered>[1]
   readonly onOpen: (card: CardDefinition, discovered: boolean) => void
 }) {
-  const rail = useRef<HTMLUListElement>(null)
-  const [edges, setEdges] = useState({ start: true, end: false })
+  const { rail, edges, measure, walk } = useRail()
   const found = LEGEND_CARDS.filter((card) => isCardDiscovered(card.id, owned)).length
-
-  const measure = useCallback(() => {
-    const element = rail.current
-    if (!element) return
-    const start = element.scrollLeft < 8
-    const end = element.scrollLeft + element.clientWidth > element.scrollWidth - 8
-    setEdges((current) => (current.start === start && current.end === end ? current : { start, end }))
-  }, [])
-  useEffect(() => {
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [measure])
-
-  /** Avanza casi una pantalla: la última hornacina a la vista queda como referencia. */
-  const walk = (direction: 1 | -1) => {
-    const element = rail.current
-    if (!element) return
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    element.scrollBy({ left: direction * element.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' })
-  }
 
   return (
     <section className={styles.hall} aria-labelledby="sala-leyendas">

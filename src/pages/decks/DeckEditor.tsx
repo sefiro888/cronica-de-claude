@@ -393,7 +393,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
           </div>
         </div>
       </section>
-      <CardInspector
+      <CardInspector customizable
         card={(inspected && CARD_BY_ID[inspected]) || null}
         onClose={() => setInspected(undefined)}
         navigation={cardWalk([...deckRows, ...catalogue.filter((row) => row.known)].map((row) => row.card), inspected ? CARD_BY_ID[inspected] : undefined, (card) => setInspected(card.id))}
