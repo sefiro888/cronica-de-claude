@@ -228,7 +228,9 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
       // Exige una estructura aliada: tiene su propia prueba en enanos-dossier.test.ts.
       'enanos-la-puerta-resiste',
       // Exigen Campeón aliado, enemigo de coste ≤ 2 o Secuaz en mano.
-      'primera-gesta', 'estocada-justa', 'soborno', 'emboscada']);
+      'primera-gesta', 'estocada-justa', 'soborno', 'emboscada',
+      // Cartas nuevas con su propio escenario en newPool.test.ts.
+      'reparacion-del-baluarte', 'renacer-entre-humo-ambar', 'orden-del-cuadro-cerrado', 'cazadores-tras-la-niebla', 'memoria-de-los-caidos']);
     for (const card of CARDS.filter((candidate) => candidate.type === 'instant' && !SITUATIONAL.has(candidate.id))) {
       let acted = false;
       for (const board of BOARDS) {

@@ -4,7 +4,7 @@ import { CardDefinitionSchema } from './schemas';
 import type { CardDefinition, FactionId } from './types';
 
 /**
- * Cartas adicionales de las 26 facciones (20+ por facción, 524 en total)
+ * Cartas adicionales de las 28 facciones (20 o más por facción, 584 en total)
  * preparadas para descubrimiento en sobres de facción y construcción de mazos.
  */
 export const NEW_POOL_CARDS: readonly CardDefinition[] = Object.freeze(

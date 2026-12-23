@@ -10,6 +10,9 @@
 export const STORY_UNLOCK_PLAYS = 3
 
 export const CARD_STORIES: Readonly<Record<string, string>> = {
+  'la-ciudad-que-vuelve-a-encenderse': 'La última noche de la guerra quedó entera a oscuras. Una niña puso una lámpara en su ventana para que su padre encontrara la casa, y antes del amanecer había una luz en cada calle.',
+  'amanecer-en-la-herida-del-cielo': 'La grieta llevaba abierta desde antes de los primeros mapas. Los Campeones no supieron cerrarla: se quedaron debajo, de pie, hasta que el sol lo hizo por ellos.',
+  'corona-de-la-falsa-salida': 'Baruk talló cien puertas que no llevaban a ninguna parte. Esta es la única que brilla, y todavía hay quien corre hacia ella.',
   // Corsarios de la Niebla
   'corsarios-corsario-de-las-mil-tormentas': 'Dicen que ha cruzado mil tormentas, pero él solo cuenta las que perdió. Navega de noche con una sola linterna verde, y los puertos que la ven no saben si encender la suya o apagarla.',
   'corsarios-navio-de-la-quilla-negra': 'Nadie recuerda quién lo botó. Cada capitán que lo manda jura que el barco elige el rumbo, y ninguno ha conseguido llevarlo a un puerto donde no hubiera algo que saquear.',

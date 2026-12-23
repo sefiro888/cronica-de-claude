@@ -21,7 +21,7 @@ export const EMBLEMATIC_SPELLS = {
   'canto-de-la-helada': { faction: 'kalevala', name: 'Runas en el aire', path: 'vec3(cos(a+p*9.)*(.36+r*.45),.26+p*(1.+r),sin(a+p*9.)*(.36+r*.45)+sin(p*18.+q*8.)*.19)' },
   'luz-del-amanecer': { faction: 'alba', name: 'Estandarte del alba', path: 'vec3(cos(a)*r*(1.-p*.4),3.1*(1.-p)+.25,sin(a)*r*(1.-p*.4))' },
   'fuga-de-la-prision': { faction: 'grillete', name: 'Eslabones rotos', path: 'vec3(cos(a+p*12.)*r*(.4+p*1.1),.2+sin(p*PI)*1.1+q*.25,sin(a+p*12.)*r*(.4+p*1.1))' },
-  'altar-de-ceniza-y-hueso': { faction: 'orcos', name: 'Fuego del colmillo', path: 'vec3(cos(a)*r*(.5+p),.15+p*2.1*(1.-p*.4)+abs(sin(p*12.+q*5.))*.35,sin(a)*r*(.5+p))' },
+  'estandarte-del-colmillo-roto': { faction: 'orcos', name: 'Fuego del colmillo', path: 'vec3(cos(a)*r*(.5+p),.15+p*2.1*(1.-p*.4)+abs(sin(p*12.+q*5.))*.35,sin(a)*r*(.5+p))' },
   'botin-que-cambia-de-muelle': { faction: 'corsarios', name: 'Estela del abordaje', path: 'vec3((p-.5)*2.4,0.22+sin(p*PI)*1.25+cos(a)*r*.25,sin(p*9.+a)*r*.65)' },
   'fractura-de-la-red': { faction: 'hongos', name: 'Esporas del micelio', path: 'vec3(cos(a+p*5.)*r*(.4+p*1.3),.18+sin(p*PI)*q*1.4,sin(a+p*5.)*r*(.4+p*1.3))' },
   'enanos-sellar-el-umbral': { faction: 'enanos', name: 'Runas del umbral', path: 'vec3(sign(cos(a))*(.4+r*.7),3.0*(1.-p)+.2,sign(sin(a))*(.4+r*.7))' },

@@ -18,9 +18,9 @@ describe('catálogo del Nexo', () => {
     expect(FACTIONS.filter((faction) => !faction.unlocked)).toHaveLength(0);
   });
 
-  it('contiene 1327 diseños únicos, incluidos los mazos nuevos completos', () => {
-    expect(CARDS).toHaveLength(1327);
-    expect(new Set(CARDS.map((card) => card.id)).size).toBe(1327);
+  it('contiene 1387 diseños únicos, incluidos los mazos nuevos completos', () => {
+    expect(CARDS).toHaveLength(1387);
+    expect(new Set(CARDS.map((card) => card.id)).size).toBe(1387);
     expect(cardsForFaction('colosos').length).toBeGreaterThanOrEqual(45);
     for (const faction of ['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros'] as const) {
       expect(cardsForFaction(faction).length, faction).toBeGreaterThanOrEqual(31);

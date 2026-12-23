@@ -4559,8 +4559,8 @@ export const CARDS = Object.freeze([
   ...NEW_POOL_CARDS,
 ]) as readonly CardDefinition[];
 
-if (CARDS.length !== 1327 || new Set(CARDS.map((card) => card.id)).size !== 1327) {
-  throw new Error('El catálogo debe contener 1327 cartas con identificadores únicos.');
+if (CARDS.length !== 1387 || new Set(CARDS.map((card) => card.id)).size !== 1387) {
+  throw new Error('El catálogo debe contener 1387 cartas con identificadores únicos.');
 }
 
 export const CARD_BY_ID: Readonly<Record<string, CardDefinition>> = Object.freeze(

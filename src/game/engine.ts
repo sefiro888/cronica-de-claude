@@ -284,6 +284,10 @@ const pieceDefinition = (piece: BoardPiece): CardDefinition | undefined => {
   if (card && piece.statuses.some((status) => status.kind === 'silenced')) return { ...card, effects: [], keywords: [] };
   return card && piece.sparkFace ? { ...card, effects: sparkEffects(card.effects, piece.sparkFace) } : card;
 };
+/** Si la pieza lleva ese efecto pasivo, venga de la carta que venga: así una carta nueva puede compartirlo. */
+const hasPassive = (piece: BoardPiece, id: string): boolean =>
+  pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === id) ?? false;
+
 /** El daño permanente de Tuonela y las mejoras de Vida cambian el máximo,
  * no solo la cifra actual: curar contra la carta impresa los borraba. */
 const maximumPieceHealth = (piece: BoardPiece): number => {
@@ -454,7 +458,7 @@ const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boole
   const movementAura = state.board.filter((ally) => ally.owner === piece.owner && !ally.statuses.some((status) => status.kind === 'silenced') &&
     (ally.cardId === 'tobogan-de-tubos' || ally.cardId === 'camino-espanol' ||
       (ally.cardId === 'tambor-del-tercio' && distance(ally.position, piece.position) === 1))).length;
-  const tracks = state.board.some((ally) => ally.owner === piece.owner && ally.cardId === 'las-huellas-de-enciso'
+  const tracks = state.board.some((ally) => ally.owner === piece.owner && hasPassive(ally, 'colosos-tracks')
     && distance(ally.position, piece.position) === 1 && piece.enteredOnTurn !== state.turn) ? 1 : 0;
   const woundedMove = definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-wounded-move')
     && state.board.some((enemy) => enemy.owner !== piece.owner && enemy.currentHealth < maximumPieceHealth(enemy)
@@ -1478,7 +1482,7 @@ export const spellNeedsPiece = (card: CardDefinition): boolean =>
       effect.kind === 'push-target' ||
       effect.kind === 'grant-keyword' ||
       effect.kind === 'grant-formation' || effect.kind === 'heal-unit' || effect.kind === 'silence-unit' || effect.kind === 'mine-structure' ||
-      (effect.kind === 'passive' && effect.id === 'curse-drain-health') ||
+      (effect.kind === 'passive' && (effect.id === 'curse-drain-health' || effect.id === 'infect-target')) ||
       (effect.kind === 'passive' && effect.id === 'target-attack-until-end') ||
       (effect.kind === 'passive' && (effect.id === 'mycelium-canto' || effect.id === 'mycelium-link')) ||
       (effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn', 'slow-target', 'horde-sacrifice-buff-orcs'].includes(effect.id)) ||
@@ -1999,7 +2003,7 @@ const resolveSpell = (
       const champs = next.board.filter((p) => p.owner === caster && isAlbaChampion(pieceDefinition(p))).length;
       next = resolveDrawAndDiscard(next, caster, champs >= 3 ? 3 : 2, 0);
     } else if (effect.kind === 'alba-march') {
-      next = { ...next, board: next.board.map((p) => p.owner === caster && pieceDefinition(p)?.type === 'unit' ? { ...p, movementModifier: (p.movementModifier ?? 0) + effect.amount } : p) };
+      next = addAlliesMovement(next, caster, effect.amount);
     } else if (effect.kind === 'grillete-execute') {
       if (targetPiece && targetPiece.owner !== caster && targetPiece.currentHealth <= effect.maxHealth) {
         next = damagePiece(next, targetPiece.instanceId, targetPiece.currentHealth + 99, caster, card.vfx.impactEffect, undefined, card);
@@ -2091,6 +2095,8 @@ const resolveSpell = (
     } else if (effect.kind === 'passive' && effect.id === 'gain-hybris') {
       // Hybris (hechizo, Olimpo): sube el contador directamente, sin pasar por el Nexo enemigo.
       next = withPlayer(next, caster, { ...next.players[caster], hybris: (next.players[caster].hybris ?? 0) + (effect.value ?? 1) });
+    } else if (effect.kind === 'passive' && effect.id === 'gain-infamia') {
+      next = addInfamia(next, caster, effect.value ?? 1);
     } else if (effect.kind === 'reset-hybris-and-heal') {
       // Poder de Némesis: cura tanta Vida como Hybris borra.
       const current = next.players[caster].hybris ?? 0;
@@ -2721,6 +2727,9 @@ const cardTargetRejectionReason = (
   if (card.id === 'ultimo-aliento' && !piece.statuses.some((status) => status.kind === 'infected')) {
     return 'Solo puede destruir una unidad enemiga ya Infectada.';
   }
+  // Infectar sin daño previo (Marca sobre Piedra Húmeda): solo unidades enemigas.
+  if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'infect-target')
+    && (piece.owner === playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Solo puede apuntar a una unidad enemiga.';
   const curseDrain = card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'curse-drain-health');
   if (curseDrain && piece.owner === playerId) return 'Solo puede apuntar a una ficha enemiga.';
   // Aturdir es un castigo, no una bendición: solo vale contra unidades
@@ -2993,9 +3002,9 @@ export const playCard = (
       { type: 'spell', actorId: playerId, cardId: card.id, effectId: 'goblins-spark-roll', durationMs: 360 }));
   }
   const receivesForgeBuff =
-    card.type === 'unit' &&
+    card.type === 'unit' && card.faction === 'fury' &&
     !player.forgeBuffUsedThisTurn &&
-    state.board.some((piece) => piece.owner === playerId && piece.cardId === 'forja-carmesi');
+    state.board.some((piece) => piece.owner === playerId && hasPassive(piece, 'first-fury-unit-attack'));
   const usedUnitDiscount =
     card.type === 'unit' && player.unitDiscountPending && card.cost.generic > 0;
   // Duna — Ofrenda: se cobra AQUÍ, con la carta ya pagada en Esencia y antes
@@ -3231,6 +3240,7 @@ export const playCard = (
       for (const effect of card.effects) {
         if (effect.kind !== 'passive') continue;
         // Centinela del Salón: escudo propio al entrar.
+        if (effect.id === 'gain-infamia') next = addInfamia(next, playerId, effect.value ?? 1);
         if (effect.id === 'entry-self-shield') next = grantShield(next, piece.instanceId, effect.value ?? 1);
         // Heraldo de los Reyes: otra aliada elegida gana Ataque hasta el final del turno.
         if (effect.id === 'entry-ally-attack') next = queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false,
@@ -3406,7 +3416,7 @@ export const playCard = (
     next = resolveSpell(next, playerId, card, target, paysOffering);
     const afterSpell = next.players[playerId];
     const hasTower = next.board.some(
-      (piece) => piece.owner === playerId && piece.cardId === 'torre-horizonte',
+      (piece) => piece.owner === playerId && hasPassive(piece, 'loot-after-spell'),
     );
     if (hasTower && !afterSpell.towerLootUsedThisTurn) {
       next = withPlayer(next, playerId, { ...afterSpell, towerLootUsedThisTurn: true });
