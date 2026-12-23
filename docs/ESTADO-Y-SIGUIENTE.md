@@ -2,6 +2,13 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Enjambre descartado (23 de diciembre de 2026, Claude) — VIGENTE
+
+Decisión del propietario: **olvidar la facción Enjambre** («La Corte de
+Quitina»). No se da de alta ni se vuelve a proponer. `docs/FACCION_ENJAMBRE.md`
+queda marcado como histórico. La carta «Enjambre de Moscas» de Plaga es otra
+cosa y sigue en el juego.
+
 ## El parte de combate ya no tapa las cartas (12 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario mandó dos capturas del duelo. Lo que quería enseñar era que el

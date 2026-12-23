@@ -1,5 +1,9 @@
 # Facción nueva · ENJAMBRE — «La Corte de Quitina»
 
+> **DESCARTADA por el propietario el 23 de diciembre de 2026.** No se da de alta
+> ni se proponen sus cartas. Se conserva el dosier solo como archivo histórico.
+> La carta «Enjambre de Moscas» de Plaga no tiene nada que ver y sigue en juego.
+
 Dosier completo de la novena facción: insectos y arácnidos. Identidad, mecánica
 propia, comandante y **31 cartas** con su prompt de arte. Mismo flujo que los
 dosieres anteriores: tú generas las ilustraciones, yo doy de alta las cartas.

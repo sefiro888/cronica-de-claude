@@ -85,7 +85,7 @@ concentra en IA, reglas nuevas, progresión, modos de juego y rendimiento.
 53. 🔴 **Comandante alternativo para las 26.** Hoy solo algunas facciones tienen segundo comandante a elegir.
 54. 🔴 **Fuentes con efecto menor.** Que algunas fuentes de Esencia hagan algo pequeño además de dar Esencia.
 55. 🔴 **Fichas con arte variante.** Versiones coleccionables de cartas con otra ilustración.
-56. 🟢 **Revisar el dosier de Enjambre.** Revisado el 11 dic.: faltan sus ilustraciones en el proyecto, «Metamorfosis» ya es de Olimpo, una carta se llama `plaga` como la facción y la «Nube de esporas» pisa a Hongos. Sigue esperando tu decisión.
+56. 🟢 **Revisar el dosier de Enjambre.** Revisado el 11 dic.: faltan sus ilustraciones en el proyecto, «Metamorfosis» ya es de Olimpo, una carta se llama `plaga` como la facción y la «Nube de esporas» pisa a Hongos. Sigue esperando tu decisión. **23 dic.: el propietario descarta la facción Enjambre; no se hará.**
 
 ## Táctica y reglas
 

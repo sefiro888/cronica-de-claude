@@ -67,7 +67,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 53. 🔴 Comandante alternativo para las 26 facciones
 54. 🔴 Fuentes con efecto menor
 55. 🔴 Fichas coleccionables con arte variante
-56. 🟢 Revisar el dosier de Enjambre — revisado el 11 dic.: faltan las ilustraciones, choques con «Metamorfosis», `plaga` y las esporas de Hongos; sigue bloqueado por el propietario ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
+56. 🟢 Revisar el dosier de Enjambre — revisado el 11 dic.: faltan las ilustraciones, choques con «Metamorfosis», `plaga` y las esporas de Hongos; 23 dic.: **facción descartada por el propietario** por el propietario ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
 
 ## Táctica y reglas
 57. 🔴 Iniciativa por velocidad

@@ -45,6 +45,8 @@ colección acabará en un solo formato.
 
 ## 56 · Dosier de Enjambre («La Corte de Quitina»)
 
+> **23 dic.: el propietario descarta la facción Enjambre.** Lo de abajo queda como histórico.
+
 Sigue **bloqueado esperando al propietario**. Al revisarlo hoy salieron cuatro
 cosas nuevas o que siguen vigentes:
 
