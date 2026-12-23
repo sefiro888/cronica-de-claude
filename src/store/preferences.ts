@@ -10,8 +10,9 @@ export type GraphicsQuality = 'low' | 'medium' | 'high'
  */
 export type ScenarioId = 'auto' | 'aether-citadel' | 'sanctuary' | 'caldera' | 'duna' | 'fimbul' | 'grove' | 'shore' | 'puerto-corsarios' | 'puerta-profunda' | 'caverna-micelio' | 'foundry' | 'jade-court' | 'wheel-ghat' | 'solar-court' | 'bestiary-ravine'
   | 'bastion-alba' | 'acropolis-olimpo' | 'baluarte-tercios' | 'umbral-vacio' | 'cripta-plaga' | 'desguace-goblin' | 'lago-kalevala' | 'valle-colosos'
-  | 'llanura-centauros' | 'laberinto-minotauros' | 'bastion-orcos'
-export type AiDifficulty = 'easy' | 'normal' | 'hard'
+  | 'llanura-centauros' | 'laberinto-minotauros' | 'bastion-orcos' | 'ciudadela-alba' | 'carcel-grillete'
+export type AiDifficulty = 'easy' | 'normal' | 'hard' | 'master'
+export type UiTextScale = 'normal' | 'large' | 'xlarge'
 export type RivalPersonality = 'auto' | 'aggressive' | 'guarded' | 'opportunist'
 /** Mejora 77: atajos de la batalla que el jugador puede cambiar. */
 export type BindableAction = 'endTurn' | 'tuckHand' | 'overview' | 'inspect'
@@ -89,6 +90,34 @@ export interface PreferencesState {
    * segunda pulsación; quien juega rápido y sabe lo que hace puede apagarlo.
    */
   confirmEndTurn: boolean
+  /** F63: tamaño de texto global en toda la interfaz. */
+  uiTextScale: UiTextScale
+  /** F67: alto contraste en toda la interfaz. */
+  uiHighContrast: boolean
+  /** F65: invierte los paneles laterales en batalla para zurdos. */
+  leftHanded: boolean
+  /** F66: agranda el marcador de casilla sobre el tablero 3D. */
+  largeBoardCursor: boolean
+  /** F68: multiplicador de sensibilidad al girar o acercar la cámara. */
+  cameraSensitivity: number
+  /** F69: invierte el sentido del giro horizontal de la cámara. */
+  invertCameraOrbit: boolean
+  /** F64: subtítulos discretos en pantalla para señales sonoras tácticas. */
+  soundCaptions: boolean
+  /** F53: limita partículas y tasa de refresco para ahorrar batería. */
+  batterySaver: boolean
+  /** F21: lanza automáticamente un hechizo si solo tiene un blanco válido. */
+  autoSingleTarget: boolean
+  /** F27: palabras clave vistas al menos una vez en partida. */
+  seenKeywords: readonly string[]
+  /** F79: cartas marcadas como favoritas en Galería o Álbum. */
+  favoriteCards: readonly string[]
+  /** F72: mazos marcados como favoritos en el selector. */
+  favoriteDecks: readonly string[]
+  /** F73: notas personales por id de mazo. */
+  deckNotes: Readonly<Record<string, string>>
+  /** F85: facciones con las que ya lograste al menos una victoria. */
+  firstWinFactions: readonly string[]
   setVolume: (channel: 'masterVolume' | 'musicVolume' | 'effectsVolume', value: number) => void
   setMuted: (muted: boolean) => void
   setReducedMotion: (reduced: boolean) => void
@@ -115,6 +144,20 @@ export interface PreferencesState {
   setLargeHand: (largeHand: boolean) => void
   setEffectsIntensity: (intensity: EffectsIntensity) => void
   setConfirmEndTurn: (enabled: boolean) => void
+  setUiTextScale: (scale: UiTextScale) => void
+  setUiHighContrast: (enabled: boolean) => void
+  setLeftHanded: (enabled: boolean) => void
+  setLargeBoardCursor: (enabled: boolean) => void
+  setCameraSensitivity: (value: number) => void
+  setInvertCameraOrbit: (enabled: boolean) => void
+  setSoundCaptions: (enabled: boolean) => void
+  setBatterySaver: (enabled: boolean) => void
+  setAutoSingleTarget: (enabled: boolean) => void
+  markSeenKeywords: (keywords: readonly string[]) => void
+  toggleFavoriteCard: (cardId: string) => void
+  toggleFavoriteDeck: (deckId: string) => void
+  setDeckNote: (deckId: string, note: string) => void
+  markFactionFirstWin: (factionId: string) => void
   reset: () => void
 }
 
@@ -145,6 +188,20 @@ const defaults = {
   largeHand: false,
   effectsIntensity: 1 as EffectsIntensity,
   confirmEndTurn: true,
+  uiTextScale: 'normal' as UiTextScale,
+  uiHighContrast: false,
+  leftHanded: false,
+  largeBoardCursor: false,
+  cameraSensitivity: 1,
+  invertCameraOrbit: false,
+  soundCaptions: false,
+  batterySaver: false,
+  autoSingleTarget: false,
+  seenKeywords: [] as readonly string[],
+  favoriteCards: [] as readonly string[],
+  favoriteDecks: [] as readonly string[],
+  deckNotes: {} as Readonly<Record<string, string>>,
+  firstWinFactions: [] as readonly string[],
 }
 
 export const usePreferences = create<PreferencesState>()(
@@ -184,11 +241,52 @@ export const usePreferences = create<PreferencesState>()(
       setLargeHand: (largeHand) => set({ largeHand }),
       setEffectsIntensity: (effectsIntensity) => set({ effectsIntensity }),
       setConfirmEndTurn: (confirmEndTurn) => set({ confirmEndTurn }),
+      setUiTextScale: (uiTextScale) => set({ uiTextScale }),
+      setUiHighContrast: (uiHighContrast) => set({ uiHighContrast }),
+      setLeftHanded: (leftHanded) => set({ leftHanded }),
+      setLargeBoardCursor: (largeBoardCursor) => set({ largeBoardCursor }),
+      setCameraSensitivity: (cameraSensitivity) => set({ cameraSensitivity: Math.max(0.5, Math.min(2, cameraSensitivity)) }),
+      setInvertCameraOrbit: (invertCameraOrbit) => set({ invertCameraOrbit }),
+      setSoundCaptions: (soundCaptions) => set({ soundCaptions }),
+      setBatterySaver: (batterySaver) => set({ batterySaver }),
+      setAutoSingleTarget: (autoSingleTarget) => set({ autoSingleTarget }),
+      markSeenKeywords: (keywords) =>
+        set((state) => {
+          const next = new Set(state.seenKeywords)
+          let changed = false
+          for (const kw of keywords) {
+            if (!next.has(kw)) {
+              next.add(kw)
+              changed = true
+            }
+          }
+          return changed ? { seenKeywords: [...next] } : state
+        }),
+      toggleFavoriteCard: (cardId) =>
+        set((state) => ({
+          favoriteCards: state.favoriteCards.includes(cardId)
+            ? state.favoriteCards.filter((id) => id !== cardId)
+            : [...state.favoriteCards, cardId],
+        })),
+      toggleFavoriteDeck: (deckId) =>
+        set((state) => ({
+          favoriteDecks: state.favoriteDecks.includes(deckId)
+            ? state.favoriteDecks.filter((id) => id !== deckId)
+            : [...state.favoriteDecks, deckId],
+        })),
+      setDeckNote: (deckId, note) =>
+        set((state) => ({ deckNotes: { ...state.deckNotes, [deckId]: note } })),
+      markFactionFirstWin: (factionId) =>
+        set((state) => (
+          state.firstWinFactions.includes(factionId)
+            ? state
+            : { firstWinFactions: [...state.firstWinFactions, factionId] }
+        )),
       reset: () => set(defaults),
     }),
     {
       name: 'cronicas-nexo-preferences',
-      version: 7,
+      version: 8,
       migrate: (persisted) => ({ ...defaults, ...(persisted as Partial<PreferencesState>) }),
     },
   ),

@@ -16,6 +16,7 @@ import {
   COMMANDER_BY_ID,
   FACTION_BY_ID,
   canPlayHandCard,
+  chooseNextAiAction,
   handCardCost,
   handCardBlockReason,
   handCardCostDetails,
@@ -54,12 +55,14 @@ import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
 import { downloadMatchLog } from '../battle/matchLog'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
+import { SCENARIO_PRESENTATION } from '../battle/scenarioPresentation'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
 import { GuidedTutorial } from '../battle/ui/GuidedTutorial'
 import { LESSON_BY_ID, LESSON_LOADED_KEY, isLessonMatch, type LessonId } from '../game/tutorialLessons'
 import { LessonPanel, markLessonCompleted } from './battle/LessonPanel'
 import { GlossaryPanel } from '../components/GlossaryPanel'
 import { actionHintFor, attackNexusPreviewLines, attackNexusVerdicts, attackPieceVerdicts, attackPiecePreviewLines, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from '../battle/ui/battleHints'
+import { explainAiAction } from '../game/aiExplain'
 import { describePendingActions, pendingTurnActions } from '../battle/ui/pendingTurnActions'
 import { CardInspector, FactionSigil, formatManaCost } from '../components'
 import { GameIcon } from '../components/GameIcon'
@@ -104,6 +107,7 @@ import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
 import { FinishingBlow } from './battle/FinishingBlow'
 import { useProfile } from '../components/useProfile'
+import { resolvePlayerDeck } from '../store/collection'
 import { StreakEmblem } from '../components/ProfileBadges'
 import { ScryDialog } from './battle/ScryDialog'
 import { SparkDialog } from './battle/SparkDialog'
@@ -216,6 +220,12 @@ export function BattlePage() {
   const [introSeed, setIntroSeed] = useState<number>()
   const finishIntro = useCallback(() => setIntroSeed(useMatchStore.getState().match?.seed), [])
   const [paceHint, setPaceHint] = useState<string>()
+  const [paused, setPaused] = useState(false)
+  const [seenPanelOpen, setSeenPanelOpen] = useState(false)
+  const [tacticalHint, setTacticalHint] = useState<string>()
+  const [focusPoint, setFocusPoint] = useState<readonly [number, number]>()
+  const prevActivePlayerRef = useRef<PlayerId | undefined>(undefined)
+  const lastDrawCueRef = useRef<string | undefined>(undefined)
   // Con temporizador y no con el fin de la animación: con movimiento reducido
   // no hay animación y el aviso se quedaba para siempre.
   useEffect(() => {
@@ -226,6 +236,33 @@ export function BattlePage() {
 
   const match = store.match
   const currentEvent = store.currentEvent
+
+  useEffect(() => {
+    if (!match) return
+    const keywords = new Set<string>()
+    for (const unit of match.board) {
+      for (const kw of CARD_BY_ID[unit.cardId]?.keywords ?? []) keywords.add(kw)
+    }
+    for (const card of match.players[ME].hand) {
+      for (const kw of CARD_BY_ID[card.cardId]?.keywords ?? []) keywords.add(kw)
+    }
+    if (keywords.size > 0) preferences.markSeenKeywords([...keywords])
+  }, [match, ME, preferences])
+
+  useEffect(() => {
+    if (!match) return
+    const prev = prevActivePlayerRef.current
+    prevActivePlayerRef.current = match.activePlayer
+    if (prev && prev !== ME && match.activePlayer === ME && !match.winner && !preferences.muted) {
+      playSynthCue('ai-turn-end')
+    }
+  }, [match, ME, preferences.muted])
+
+  useEffect(() => {
+    if (!match || match.winner !== ME) return
+    const ownFaction = COMMANDER_BY_ID[match.players[ME].commanderId]?.faction
+    if (ownFaction) preferences.markFactionFirstWin(ownFaction)
+  }, [match, ME, preferences])
   const cue = currentEvent?.id.split(REPLAY_MARK)[0]
   const resolvedPlates = cue ? store.resolvedEffects.filter(({ id, cueId }) => id === cue || cueId === cue) : []
   const resolvedImpact = resolvedPlates[0]
@@ -235,6 +272,16 @@ export function BattlePage() {
       presentationPace: preferences.presentationPace,
     }),
   } : undefined, [currentEvent, preferences.animationSpeed, preferences.reducedMotion, preferences.presentationPace])
+
+  useEffect(() => {
+    if (!visualEvent || visualEvent.type !== 'draw' || visualEvent.actorId !== ME || !match || preferences.muted) return
+    if (lastDrawCueRef.current === visualEvent.id) return
+    lastDrawCueRef.current = visualEvent.id
+    const drawn = match.players[ME].hand.find((card) => card.instanceId === visualEvent.targetId)
+    const rarity = drawn ? CARD_BY_ID[drawn.cardId]?.rarity : undefined
+    if (rarity === 'mythic') playSynthCue('draw-mythic')
+    else if (rarity === 'rare') playSynthCue('draw-rare')
+  }, [visualEvent, match, ME, preferences.muted])
   const arrivingDrawId = !preferences.reducedMotion
     ? (currentEvent?.type === 'draw' && currentEvent.actorId === ME
       ? currentEvent.targetId
@@ -387,7 +434,7 @@ export function BattlePage() {
     // En ritmo cinemático la IA respira entre jugadas: si encadena una carta
     // detrás de otra, la segunda tapa el resultado de la primera.
     delayMs: preferences.aiDelayMs * AI_GAP_SCALE[preferences.presentationPace],
-    blocked: queueBusy || scryOpen || Boolean(director.spotlight),
+    blocked: queueBusy || scryOpen || Boolean(director.spotlight) || paused,
   })
 
   useEffect(() => {
@@ -427,7 +474,7 @@ export function BattlePage() {
       const rivalDeck = STARTER_DECKS.find((deck) => deck.id === rivalId)
       const homeDeck = STARTER_DECKS.find((deck) => deck.id === matchUp.home)
       if (!playerDeck || !rivalDeck || !homeDeck) { navigate('/liga', { replace: true }); return }
-      const prepared = createMatch(playerDeck, rivalDeck, forcedSeed ?? fixtureSeed(season, matchUp.home, matchUp.away, [...matchUp.label].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) | 0, 0)), {
+      const prepared = createMatch(resolvePlayerDeck(playerDeck), rivalDeck, forcedSeed ?? fixtureSeed(season, matchUp.home, matchUp.away, [...matchUp.label].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) | 0, 0)), {
         playerCommanderId: preferences.commanderByDeck[playerDeck.id],
         boardLayout: boardLayoutForScenario(resolveScenario('auto', homeDeck.faction)),
       })
@@ -467,7 +514,7 @@ export function BattlePage() {
       if (!store.match || !towerMatchIsPrepared(store.match, towerRun)) {
         const playerDeck = STARTER_DECKS.find((deck) => deck.id === towerRun.deckId)
         if (!playerDeck || !chosenOpponent) { navigate('/tower', { replace: true }); return }
-        const prepared = createMatch(playerDeck, chosenOpponent, forcedSeed ?? towerRun.seed + towerRun.floor, {
+        const prepared = createMatch(resolvePlayerDeck(playerDeck), chosenOpponent, forcedSeed ?? towerRun.seed + towerRun.floor, {
           ...towerBattleSetup(towerRun, preferences.commanderByDeck[towerRun.deckId]),
           boardLayout: boardLayoutForScenario(resolveScenario(preferences.scenario, playerDeck.faction)),
         })
@@ -916,8 +963,21 @@ export function BattlePage() {
       if (doAction({ type: 'play-resource', playerId: ME, cardInstanceId: instanceId })) finishSelection()
       return
     }
+    if (preferences.autoSingleTarget && requiresPieceTarget(card)) {
+      const targets = validSpellTargets(match, ME, card)
+      if (targets.length === 1 && doAction({
+        type: 'play-card',
+        playerId: ME,
+        cardInstanceId: instanceId,
+        target: { kind: 'piece', pieceId: targets[0]!.instanceId },
+        offering,
+      })) {
+        finishSelection()
+        return
+      }
+    }
     useMatchStore.getState().selectHand(store.selectedHandId === instanceId ? undefined : instanceId)
-  }, [match, player, store.selectedHandId, doAction, finishSelection, ME, consumeDragged])
+  }, [match, player, store.selectedHandId, doAction, finishSelection, ME, consumeDragged, preferences.autoSingleTarget, offering])
 
   const inspectCard = useCallback((cardId?: string, pieceId?: string) => {
     setInspectedHandId(undefined)
@@ -1102,7 +1162,12 @@ export function BattlePage() {
       if (inspected) return
       if (event.altKey || event.ctrlKey || event.metaKey) return
       const key = event.key.toLowerCase()
-      if (key === preferences.keyBindings.endTurn && match?.activePlayer === ME && !match.winner && !queueBusy) {
+      if (key === 'p' && !room && !match?.winner) {
+        event.preventDefault()
+        setPaused((current) => !current)
+        return
+      }
+      if (key === preferences.keyBindings.endTurn && match?.activePlayer === ME && !match.winner && !queueBusy && !paused) {
         event.preventDefault()
         endTurn()
         return
@@ -1115,6 +1180,16 @@ export function BattlePage() {
       if (key === preferences.keyBindings.overview) {
         event.preventDefault()
         setPlaysOverview((current) => !current)
+        return
+      }
+      if (key === 'Tab' && !event.shiftKey && match?.activePlayer === ME && readyPieceIds.size > 0 && player?.mulliganTaken) {
+        const ids = Array.from(readyPieceIds)
+        const current = store.selectedPieceId
+        const nextId = ids[(current ? ids.indexOf(current) + 1 : 0) % ids.length]
+        if (nextId) {
+          event.preventDefault()
+          onPiece(nextId)
+        }
         return
       }
       // 1–9 eligen la carta de la mano en esa posición, de izquierda a
@@ -1130,7 +1205,7 @@ export function BattlePage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect, preferences.keyBindings])
+  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect, preferences.keyBindings, readyPieceIds, store.selectedPieceId, onPiece, paused, room])
 
   const closeHowTo = useCallback(() => {
     const firstTime = !hasSeenHowTo()
@@ -1258,13 +1333,81 @@ export function BattlePage() {
   /** Estado visual del botón de turno: listo, resolviendo, turno rival o fin. */
   const turnState = match.winner ? 'over' : match.activePlayer !== ME ? 'enemy' : queueBusy ? 'busy' : 'ready'
 
-  const contextStats = viewedPiece && viewedBoardCard
+  const rivalSeenMap = new Map<string, { cardId: string; name: string; count: number }>()
+  const addSeen = (cardId?: string) => {
+    if (!cardId) return
+    const card = CARD_BY_ID[cardId]
+    if (!card) return
+    const prev = rivalSeenMap.get(cardId)
+    rivalSeenMap.set(cardId, { cardId, name: card.name, count: (prev?.count ?? 0) + 1 })
+  }
+  for (const unit of match.board) if (unit.owner === RIVAL) addSeen(unit.cardId)
+  for (const item of rival.discard) addSeen(item.cardId)
+  for (const entry of store.chronicle) if (entry.by === 'ai' && entry.cardId) addSeen(entry.cardId)
+  const rivalSeenCards = [...rivalSeenMap.values()]
+
+  let turnDamageDealt = 0
+  for (const entry of store.chronicle) {
+    if (entry.turn !== match.turn || entry.by !== 'player') continue
+    const dmgMatch = entry.text.match(/(\d+)\s+de daño/)
+    if (dmgMatch) turnDamageDealt += Number(dmgMatch[1])
+  }
+
+  const upcomingTriggers: string[] = []
+  const infectedCount = match.board.filter((u) => u.statuses.some((s) => s.kind === 'infected')).length
+  const cursedCount = match.board.filter((u) => u.statuses.some((s) => s.kind === 'cursed')).length
+  const frozenCount = match.board.filter((u) => u.statuses.some((s) => s.kind === 'frozen')).length
+  if (infectedCount > 0) upcomingTriggers.push(`${infectedCount} infectadas`)
+  if (cursedCount > 0) upcomingTriggers.push(`${cursedCount} malditas`)
+  if (frozenCount > 0) upcomingTriggers.push(`${frozenCount} congeladas`)
+
+  const safeNexusAttackers = turnState !== 'ready' || match.board.some((u) => u.owner === RIVAL && CARD_BY_ID[u.cardId]?.keywords.includes('guard'))
+    ? []
+    : match.board.filter((unit) => {
+      if (unit.owner !== ME || !readyPieceIds.has(unit.instanceId)) return false
+      return getValidAttacks(match, unit.instanceId).canAttackNexus
+    })
+
+  const enemyUnitsOnBoard = match.board.filter((u) => u.owner === RIVAL)
+  const lastRivalUnit = enemyUnitsOnBoard[enemyUnitsOnBoard.length - 1]
+  const lastRivalPos = lastRivalUnit ? ([lastRivalUnit.position.x, lastRivalUnit.position.y] as const) : undefined
+
+  const commanderMood = displayedNexusHealth[ME] <= 8
+    ? { id: 'danger', label: 'En apuros' }
+    : displayedNexusHealth[ME] >= displayedNexusHealth[RIVAL] + 4
+      ? { id: 'dominant', label: 'Dominante' }
+      : { id: 'steady', label: 'Decidido' }
+
+  const askTacticalHint = () => {
+    if (match.activePlayer !== ME || match.winner) return
+    const action = chooseNextAiAction(match, new Set(), 'master', ME)
+    if (!action) {
+      setTacticalHint('Conviene finalizar el turno para recargar tus fuentes.')
+      return
+    }
+    const simulated = applyAction(match, action)
+    const reason = simulated.ok ? explainAiAction(match, action, simulated.state) : undefined
+    const label = action.type === 'play-resource' ? 'Juega una fuente de Esencia'
+      : action.type === 'play-card' ? `Juega ${CARD_BY_ID[player.hand.find((c) => c.instanceId === action.cardInstanceId)?.cardId ?? '']?.name ?? 'una carta'}`
+      : action.type === 'attack-nexus' ? 'Ataca directamente al Nexo rival'
+      : action.type === 'attack-piece' ? 'Realiza un intercambio favorable en mesa'
+      : action.type === 'move' ? 'Avanza una unidad hacia una mejor casilla'
+      : 'Finaliza el turno'
+    setTacticalHint(`${label}${reason ? ` — ${reason}` : ''}`)
+  }
+
+  const contextStatsBase = viewedPiece && viewedBoardCard
     ? pieceStatLine(viewedPiece, viewedBoardCard)
     : selectedPiece && selectedBoardCard
       ? pieceStatLine(selectedPiece, selectedBoardCard)
       : selectedCard
         ? cardStatLine(selectedCard)
         : undefined
+  const activePiece = viewedPiece ?? selectedPiece
+  const enteredTurn = activePiece?.enteredOnTurn
+  const contextStats = contextStatsBase && enteredTurn !== undefined
+    ? `${contextStatsBase} · T${Math.max(1, match.turn - enteredTurn + 1)} en mesa`
+    : contextStatsBase
 
   const tide = tidePhase(match)
   const sunDamage = selectedCard?.effects.find((effect) => effect.kind === 'damage-all-enemies-by-sun-count')
@@ -1314,6 +1457,7 @@ export function BattlePage() {
     <div className={styles.battle} data-motion={preferences.reducedMotion ? 'reduced' : 'full'}
       data-cinema={(preferences.cinemaRivalTurn && match.activePlayer !== ME && !match.winner) || undefined}
       data-hand-collapsed={handTucked || player.hand.length === 0 || undefined}
+      data-left-handed={preferences.leftHanded || undefined}
       style={{ '--battle-accent': FACTION_BY_ID[commander?.faction ?? 'fury'].accentColor } as CSSProperties}>
       <header className={styles.topbar}>
         {!photoMode && <FactionPowers match={match} me={ME} ownFaction={commander?.faction} rivalFaction={rivalCommander?.faction} hold={queueBusy || Boolean(director.spotlight) || Boolean(director.exchange) || Boolean(director.eventBanner)} />}
@@ -1359,6 +1503,11 @@ export function BattlePage() {
               <span className={styles.enemyChip} data-kind="deck" title="Cartas en el mazo del rival">
                 <GameIcon name="deck" /> {rival.deck.length}
               </span>
+              {rivalSeenCards.length > 0 && (
+                <span className={styles.enemyChip} title={`Cartas vistas del rival: ${rivalSeenCards.map((c) => `${c.name}${c.count > 1 ? ` ×${c.count}` : ''}`).join(', ')}`}>
+                  👁 {rivalSeenCards.length}
+                </span>
+              )}
             </div>
           </div>
           <div className={styles.nexusOrb} title="Vida del Nexo rival"><GameIcon name="health" />{displayedNexusHealth[RIVAL]}</div>
@@ -1396,6 +1545,58 @@ export function BattlePage() {
       >
         §
       </button>
+
+      {!room && !match.winner && (
+        <button
+          className={styles.glossaryButton}
+          type="button"
+          data-active={paused || undefined}
+          onClick={() => setPaused((current) => !current)}
+          aria-pressed={paused}
+          aria-label={paused ? 'Reanudar partida' : 'Pausar partida (P)'}
+          title={paused ? 'Reanudar partida (P)' : 'Pausar partida (P)'}
+        >
+          {paused ? '▶' : '⏸'}
+        </button>
+      )}
+
+      {lastRivalPos && !photoMode && (
+        <button
+          className={styles.glossaryButton}
+          type="button"
+          onClick={() => { setFocusPoint(lastRivalPos); window.setTimeout(() => setFocusPoint(undefined), 1500) }}
+          aria-label="Centrar cámara en la última unidad rival"
+          title="Centrar cámara en la última unidad rival"
+        >
+          ⌖
+        </button>
+      )}
+
+      {!room && turnState === 'ready' && !photoMode && (
+        <button
+          className={styles.glossaryButton}
+          type="button"
+          onClick={askTacticalHint}
+          aria-label="Pedir pista táctica"
+          title="¿Qué haría un experto aquí?"
+        >
+          💡
+        </button>
+      )}
+
+      {rivalSeenCards.length > 0 && !photoMode && (
+        <button
+          className={styles.glossaryButton}
+          type="button"
+          data-active={seenPanelOpen || undefined}
+          onClick={() => setSeenPanelOpen((current) => !current)}
+          aria-pressed={seenPanelOpen}
+          aria-label="Ver cartas reveladas del rival"
+          title="Cartas del rival vistas en esta partida"
+        >
+          👁
+        </button>
+      )}
 
           </div>
         </div>
@@ -1456,10 +1657,15 @@ export function BattlePage() {
             pushPreview={factionPreview?.kind === 'push' ? factionPreview : undefined}
             photoMode={photoMode}
             reducedMotion={preferences.reducedMotion}
-            renderPaused={Boolean(inspected || discardOwner || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || match.pendingDecisions?.length || canTakeMulligan(match, ME))}
+            renderPaused={Boolean(paused || inspected || discardOwner || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || match.pendingDecisions?.length || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
             showPerfTelemetry={preferences.showPerfTelemetry}
             effectsIntensity={preferences.effectsIntensity}
+            cameraSensitivity={preferences.cameraSensitivity}
+            invertCameraOrbit={preferences.invertCameraOrbit}
+            largeBoardCursor={preferences.largeBoardCursor}
+            batterySaver={preferences.batterySaver}
+            focusPoint={focusPoint}
             scenario={scenario}
             activeEvent={visualEvent}
             waitingSpell={waitingSpell}
@@ -1616,11 +1822,14 @@ export function BattlePage() {
           <section className={styles.panelSection}>
             <span className={styles.panelLabel}>Comandante</span>
             <div className={`${styles.commander} ${styles.ownCommander}`}>
-              <div className={styles.portraitFrame} data-profile-frame={profile.frame.id}>
+              <div className={styles.portraitFrame} data-profile-frame={profile.frame.id} data-mood={commanderMood.id}>
                 <img className={styles.portrait} src={commander ? withBase(commander.art.webp) : undefined} alt="" />
                 {commander && <FactionSigil faction={commander.faction} size="large" decorative className={styles.commanderSigil} />}
               </div>
-              <div className={styles.commanderIdentity}><strong>{commander?.name}</strong><small>{commander?.title}</small></div>
+              <div className={styles.commanderIdentity}>
+                <strong>{commander?.name}</strong>
+                <small>{commander?.title} · {commanderMood.label}</small>
+              </div>
             </div>
             {/* Tu perfil: el título elegido y la racha, ganados con logros y victorias. */}
             <div className={styles.profileStrip}>
@@ -1743,10 +1952,38 @@ export function BattlePage() {
           {/* En móvil se oculta: el aviso central de eventos ya anuncia cada
               acción, así que este registro es redundante ahí y solo le quita
               sitio al tablero. En PC se conserva, plegado por defecto. */}
+          {!photoMode && match.turn === 1 && !canTakeMulligan(match, ME) && !preferences.reducedMotion && (
+            <div className={styles.matchIntroBanner} aria-hidden="true">
+              <small>{SCENARIO_PRESENTATION[scenario]?.name ?? 'Batalla en el Nexo'}</small>
+              <strong>{commander?.name ?? 'Comandante'} <em>vs</em> {rivalCommander?.name ?? 'Rival'}</strong>
+            </div>
+          )}
           <div className={styles.historyLogWrap}>
+            {!photoMode && store.history.length > 0 && (
+              <ul className={styles.recentActionsStrip} aria-label="Últimas acciones">
+                {store.history.slice(-3).map((item, idx) => (
+                  <li key={`${store.history.length - 3 + idx}-${item.slice(0, 12)}`}>{item}</li>
+                ))}
+              </ul>
+            )}
             <HistoryLog chronicle={store.chronicle} entries={store.history} turnBoards={store.turnBoards} seed={match.seed} />
           </div>
           <div className={styles.turnDock}>
+            {turnDamageDealt > 0 && <p className={styles.turnDamageCounter}>⚔ Daño este turno: <strong>{turnDamageDealt}</strong></p>}
+            {upcomingTriggers.length > 0 && <p className={styles.upcomingTriggers}>Al iniciar turno: {upcomingTriggers.join(' · ')}</p>}
+            {safeNexusAttackers.length > 0 && turnState === 'ready' && (
+              <button
+                type="button"
+                className={styles.undoMove}
+                onClick={() => {
+                  const first = safeNexusAttackers[0]
+                  if (first && doAction({ type: 'attack-nexus', playerId: ME, attackerId: first.instanceId })) finishSelection()
+                }}
+                title="Ejecuta un ataque directo sin bloqueo al Nexo rival"
+              >
+                ⚡ Golpe seguro al Nexo ({safeNexusAttackers.length})
+              </button>
+            )}
             {hybrisClosingLoss !== undefined && <p className={styles.hybrisNotice}>Hybris · perderías {hybrisClosingLoss} de Vida al cerrar el turno</p>}
             {undoState && !room && turnState === 'ready' && (
               <button
@@ -1808,7 +2045,18 @@ export function BattlePage() {
             style={{ '--essence-charge': `${mana.total ? mana.available / mana.total * 100 : 0}%`,
               '--reserve-source-count': Math.max(1, Math.min(12, player.resources.length)) } as CSSProperties}
             aria-label={`Esencia disponible: ${mana.available} de ${mana.total}`}>
-            <span className={styles.essenceSigil} aria-hidden="true"><EssenceSeal /><FactionSigil faction={commander?.faction ?? 'fury'} decorative size="large" /></span>
+            <span className={styles.essenceSigil} aria-hidden="true">
+              <EssenceSeal />
+              {commander?.faction ? (
+                <img
+                  className={styles.essenceMedallionImg}
+                  src={withBase(`/assets/essences/${commander.faction}.webp`)}
+                  alt=""
+                />
+              ) : (
+                <FactionSigil faction="fury" decorative size="large" />
+              )}
+            </span>
             <div className={styles.reserveReadout}>
               <small>Esencia disponible</small>
               <strong key={`${mana.available}/${mana.total}`} className={styles.essenceCount}>{mana.available} / {mana.total}</strong>
@@ -1824,7 +2072,13 @@ export function BattlePage() {
                   style={{ '--resource-color': FACTION_BY_ID[resource.faction].accentColor } as CSSProperties}
                   data-exhausted={resource.exhausted}
                   data-spend={(payment?.payable && payment.resourceIds.includes(resource.instanceId)) || undefined}
-                ><FactionSigil faction={resource.faction} decorative size="small" /></span>
+                >
+                  <img
+                    className={styles.essenceGemImg}
+                    src={withBase(`/assets/essences/${resource.faction}.webp`)}
+                    alt=""
+                  />
+                </span>
               ))}
               <EssenceBursts resources={player.resources} reducedMotion={preferences.reducedMotion} />
             </span>
@@ -1878,6 +2132,37 @@ export function BattlePage() {
       )}
 
       {store.message && <button className={styles.message} onClick={() => store.setMessage(undefined)}>{store.message}</button>}
+      {tacticalHint && (
+        <button className={styles.message} onClick={() => setTacticalHint(undefined)} title="Pulsa para cerrar la pista">
+          💡 {tacticalHint}
+        </button>
+      )}
+      {seenPanelOpen && (
+        <div className={styles.seenRivalDrawer} role="dialog" aria-label="Cartas vistas del rival">
+          <div className={styles.seenRivalHead}>
+            <strong>Cartas vistas del rival ({rivalSeenCards.length})</strong>
+            <button type="button" onClick={() => setSeenPanelOpen(false)}>✕</button>
+          </div>
+          <ul>
+            {rivalSeenCards.map((entry) => (
+              <li key={entry.cardId}>
+                <button type="button" onClick={() => inspectCard(entry.cardId)}>
+                  {entry.name}{entry.count > 1 ? ` ×${entry.count}` : ''}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {paused && (
+        <div className={styles.pauseOverlay} role="dialog" aria-modal="true" aria-label="Partida en pausa">
+          <div className={styles.pauseCard}>
+            <h2>Partida en pausa</h2>
+            <p>Las animaciones y el turno de la IA están detenidos.</p>
+            <button type="button" onClick={() => setPaused(false)}>▶ Reanudar partida</button>
+          </div>
+        </div>
+      )}
 
       {revealedCard && (
         <div className={styles.revealToast} role="status">

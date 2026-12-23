@@ -1,8 +1,8 @@
-import { Fragment, useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { PLAYABLE_FACTIONS } from '../game'
 import { usePreferences } from '../store/preferences'
-import { playSynthCue } from '../services/audio'
+import { playSynthCue, subscribeSoundCaptions } from '../services/audio'
 import { useAudioMix, useSoundtrack } from '../services/useAudioMix'
 import { AchievementToast } from '../components/AchievementToast'
 import { CardPalette } from './CardPalette'
@@ -47,9 +47,29 @@ const links: readonly { readonly to: string; readonly label: string; readonly ic
 
 export function AppShell() {
   const location = useLocation()
-  const { muted, setMuted } = usePreferences()
+  const { muted, setMuted, uiTextScale, uiHighContrast, soundCaptions } = usePreferences()
+  const [caption, setCaption] = useState<string | null>(null)
   const isBattle = location.pathname === '/battle'
   useAudioMix()
+
+  useEffect(() => {
+    document.documentElement.dataset.textScale = uiTextScale
+    document.documentElement.dataset.uiContrast = uiHighContrast ? 'high' : 'normal'
+  }, [uiTextScale, uiHighContrast])
+
+  useEffect(() => {
+    if (!soundCaptions) return
+    let timer = 0
+    const unsub = subscribeSoundCaptions((label) => {
+      setCaption(label)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => setCaption(null), 1900)
+    })
+    return () => {
+      window.clearTimeout(timer)
+      unsub()
+    }
+  }, [soundCaptions])
   // Tema de menús: la batalla monta el suyo (el del escenario), así que fuera
   // de /battle suena este y dentro no se pisan.
   useSoundtrack('menu', !isBattle)
@@ -146,6 +166,30 @@ export function AppShell() {
             <span className={styles.footerBrand}>✦ CRÓNICAS DEL NEXO</span>
             <span>{PLAYABLE_FACTIONS.length} FACCIONES · INFINITAS CRÓNICAS</span>
           </footer>
+        </div>
+      )}
+      {soundCaptions && caption && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: 'fixed',
+            bottom: isBattle ? 132 : 24,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 90,
+            padding: '5px 14px',
+            borderRadius: 999,
+            background: 'rgba(8, 10, 16, 0.88)',
+            border: '1px solid rgba(239, 202, 119, 0.45)',
+            color: '#f5eddc',
+            fontSize: 12,
+            letterSpacing: '0.04em',
+            pointerEvents: 'none',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.45)',
+          }}
+        >
+          ♪ {caption}
         </div>
       )}
     </>

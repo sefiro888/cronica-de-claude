@@ -46,6 +46,17 @@ describe('CardInspector', () => {
     expect(screen.getByRole('button', { name: 'Ilustración' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('permite ocultar el texto y ver solo la ilustración con «Solo arte»', async () => {
+    const user = userEvent.setup();
+    render(<CardInspector card={source} onClose={vi.fn()} />);
+    expect(screen.getByText('Texto de reglas')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Solo arte' }));
+    expect(screen.queryByText('Texto de reglas')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: source.art.alt })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Solo arte' }));
+    expect(screen.getByText('Texto de reglas')).toBeInTheDocument();
+  });
+
   it('respalda las ilustraciones antiguas hasta el SVG cuando faltan ambos WebP', () => {
     render(<CardInspector card={source} onClose={vi.fn()} />);
     const art = screen.getByRole('img', { name: source.art.alt });

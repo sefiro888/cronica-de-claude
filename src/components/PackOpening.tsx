@@ -4,7 +4,7 @@ import { Card } from './Card'
 import { CardInspector } from './CardInspector'
 import { RARITY_LABELS } from './RarityGem'
 import { FACTION_LABELS } from './FactionSigil'
-import { CARD_BY_ID } from '../game'
+import { CARD_BY_ID, type FactionId } from '../game'
 import { useCollection, type PackCard } from '../store/collection'
 import { usePreferences } from '../store/preferences'
 import { playSynthCue, resumeAudio } from '../services/audio'
@@ -12,9 +12,10 @@ import styles from './PackOpening.module.css'
 
 type Stage = 'sealed' | 'tearing' | 'cards'
 
-export function PackOpening({ onClose }: { onClose: () => void }) {
+export function PackOpening({ onClose, faction }: { onClose: () => void; faction?: FactionId }) {
   const openPack = useCollection((state) => state.openPack)
-  const packs = useCollection((state) => state.packs)
+  const openFactionPack = useCollection((state) => state.openFactionPack)
+  const packs = useCollection((state) => faction ? (state.factionPacks[faction] ?? 0) : state.packs)
   const preference = usePreferences((state) => state.reducedMotion)
   const systemReducedMotion = useReducedMotion()
   const reducedMotion = preference || Boolean(systemReducedMotion)
@@ -60,7 +61,7 @@ export function PackOpening({ onClose }: { onClose: () => void }) {
   const tear = (seed: number) => {
     if (openingLock.current) return
     openingLock.current = true
-    const result = openPack(seed)
+    const result = faction ? openFactionPack(faction, seed) : openPack(seed)
     if (!result) {
       openingLock.current = false
       return

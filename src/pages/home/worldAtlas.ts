@@ -36,4 +36,5 @@ export const WORLD_CREATURES: Readonly<Record<FactionId, string>> = {
   colosos: 'tiranosaurio-rex-el-ultimo-rey',
   orcos: 'rufian-de-primera-linea',
   tercios: 'piquero-de-flandes', kalevala: 'aguila-de-pohjola',
+  alba: 'ysolde-la-que-reune-pueblos', grillete: 'el-hombre-de-las-mil-marcas',
 }

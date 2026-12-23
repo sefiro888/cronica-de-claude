@@ -33,6 +33,8 @@ export const ATLAS_MARKERS: Readonly<Record<SceneId, readonly [number, number]>>
   'puerto-corsarios': [5, 75],
   duna: [42, 79],
   caldera: [65, 81],
+  'ciudadela-alba': [15, 42],
+  'carcel-grillete': [84, 78],
 }
 
 const SCENES = new Map(SCENARIO_ATLAS.map((scene) => [scene.id, scene]))

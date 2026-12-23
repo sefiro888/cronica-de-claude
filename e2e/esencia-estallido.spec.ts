@@ -24,9 +24,13 @@ test('los cristales de Esencia estallan al gastarse', async ({ page }) => {
   const fiberUrl = await fiber
 
   const burst = () => page.evaluate(async (fiberUrl) => {
-    const { _roots } = await import(/* @vite-ignore */ fiberUrl) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+    const w = window as unknown as { __e2eRoots?: ReadonlyMap<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+    if (!w.__e2eRoots) {
+      const { _roots } = await import(/* @vite-ignore */ fiberUrl) as { _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState: () => RootState } }> }
+      w.__e2eRoots = _roots
+    }
     const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="battle-board"] canvas')!
-    const scene = _roots.get(canvas)?.store.getState().scene
+    const scene = w.__e2eRoots.get(canvas)?.store.getState().scene
     const shards = scene?.getObjectByName('esquirlas-esencia-player') as InstancedMesh | undefined
     const rings = scene?.getObjectByName('ondas-esencia-player') as InstancedMesh | undefined
     return { shards: shards?.count ?? -1, rings: rings?.count ?? -1 }
@@ -44,9 +48,15 @@ test('los cristales de Esencia estallan al gastarse', async ({ page }) => {
     return false
   }, url)
   expect(played).toBe(true)
-  await expect.poll(async () => (await burst()).shards, { timeout: 3000, intervals: [30] }).toBeGreaterThan(0)
-  await expect(page.getByTestId('estallido-esencia')).toHaveCount(3)
-  const boxes = await page.getByTestId('estallido-esencia').evaluateAll((list) => list.map((el) => Math.round(el.getBoundingClientRect().width)))
+  let boxes: number[] = []
+  await Promise.all([
+    expect.poll(async () => (await burst()).shards, { timeout: 3000, intervals: [30] }).toBeGreaterThan(0),
+    expect.poll(async () => {
+      const list = await page.getByTestId('estallido-esencia').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)))
+      if (list.length === 3) boxes = list
+      return list.length
+    }, { timeout: 3000, intervals: [30] }).toBe(3),
+  ])
   // Cada estallido ocupa solo la casilla de su gema.
   expect(new Set(boxes).size).toBe(1)
   await page.waitForTimeout(150)

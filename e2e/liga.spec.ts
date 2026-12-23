@@ -22,10 +22,10 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   await page.getByTestId('empezar-liga').click()
   const play = page.getByTestId('jugar-liga')
   await expect(play).toBeEnabled({ timeout: 20000 })
-  await expect(page.getByText('Jornada 1 de 25')).toBeVisible()
-  // Ficha del rival y tu calendario de 25 partidos, con la jornada 1 marcada.
+  await expect(page.getByText('Jornada 1 de 27')).toBeVisible()
+  // Ficha del rival y tu calendario de 27 partidos, con la jornada 1 marcada.
   await expect(page.getByTestId('ficha-rival')).toContainText('puntos')
-  await expect(page.getByTestId('calendario-liga').locator('li')).toHaveCount(25)
+  await expect(page.getByTestId('calendario-liga').locator('li')).toHaveCount(27)
   await expect(page.getByTestId('calendario-liga').locator('li[data-current]')).toContainText('J1')
   if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/liga-jornada.png`, fullPage: true })
 
@@ -49,14 +49,14 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   await expect(page.getByTestId('nota-liga')).toContainText(/Liga: vas \d+\.º con 3 puntos/)
   await back.click()
   await expect(page).toHaveURL(/\/liga$/)
-  await expect(page.getByText('Jornada 2 de 25')).toBeVisible({ timeout: 20000 })
+  await expect(page.getByText('Jornada 2 de 27')).toBeVisible({ timeout: 20000 })
   const mine = page.getByTestId('clasificacion-liga').locator('tr[data-me]')
   await expect(mine.locator('td').nth(6)).toHaveText('3')
   await expect(page.getByTestId('calendario-liga').locator('li').first()).toHaveAttribute('data-result', 'win')
   // Abandonar pide confirmación dentro de la página; «Seguir jugando» la cancela.
   await page.getByRole('button', { name: 'Abandonar la temporada' }).click()
   await page.getByTestId('confirmar-abandono').getByRole('button', { name: 'Seguir jugando' }).click()
-  await expect(page.getByText('Jornada 2 de 25')).toBeVisible()
+  await expect(page.getByText('Jornada 2 de 27')).toBeVisible()
   await page.getByRole('button', { name: 'Abandonar la temporada' }).click()
   await page.getByRole('button', { name: 'Sí, abandonar' }).click()
   await expect(page.getByTestId('empezar-liga')).toBeVisible()

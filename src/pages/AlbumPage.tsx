@@ -4,22 +4,27 @@ import { PackOpening } from '../components/PackOpening'
 import { ProfileShowcase } from '../components/ProfileShowcase'
 import { withBase } from '../utils/assets'
 import { CARD_BY_ID, FACTION_IDS, RARITIES, type FactionId } from '../game'
-import { collectionProgress, useCollection } from '../store/collection'
+import { collectionProgress, factionDiscoveryProgress, useCollection } from '../store/collection'
+import { useCardStats } from '../store/cardStats'
 import styles from './AlbumPage.module.css'
 
 /**
  * Álbum de colección: lo que ha salido de los sobres, con cuántas copias y
- * cuántas doradas. Las cartas que aún no tienes se ven en silueta. Es una
- * colección para lucir: no limita qué se puede jugar (ver store/collection).
+ * cuántas doradas. Las cartas que aún no tienes se ven en silueta.
  */
 export function AlbumPage() {
   const packs = useCollection((state) => state.packs)
+  const factionPacks = useCollection((state) => state.factionPacks)
+  const shards = useCollection((state) => state.shards)
   const owned = useCollection((state) => state.owned)
   const [opening, setOpening] = useState(false)
+  const [openingFaction, setOpeningFaction] = useState<FactionId | undefined>(undefined)
   const openButton = useRef<HTMLButtonElement>(null)
   const [faction, setFaction] = useState<FactionId | 'all'>('all')
   const [page, setPage] = useState(0)
   const [ownedOnly, setOwnedOnly] = useState(false)
+  const [unplayedOnly, setUnplayedOnly] = useState(false)
+  const cardStats = useCardStats((state) => state.stats)
   const progress = collectionProgress(owned)
   const cards = useMemo(
     () =>
@@ -39,7 +44,7 @@ export function AlbumPage() {
     )
     return { rarity, have: pool.filter((card) => owned[card.id]).length, total: pool.length }
   })
-  const filtered = ownedOnly ? cards.filter((card) => owned[card.id]) : cards
+  const filtered = cards.filter((card) => (!ownedOnly || owned[card.id]) && (!unplayedOnly || !cardStats[card.id]?.played))
   const pageCount = Math.max(1, Math.ceil(filtered.length / 48))
   const currentPage = Math.min(page, pageCount - 1)
 
@@ -51,7 +56,7 @@ export function AlbumPage() {
             <p className={styles.eyebrow}>Colección</p>
             <h1 tabIndex={-1}>Álbum del Nexo</h1>
             <p className={styles.lead}>
-              Cada victoria te da un sobre. Lo que sale se queda aquí para siempre.
+              Ganas 2 sobres por victoria y 1 por derrota. Lo que sale se desbloquea para tus mazos.
             </p>
             <div
               className={styles.progress}
@@ -80,20 +85,37 @@ export function AlbumPage() {
               alt=""
             />
             <strong>
-              {packs} {packs === 1 ? 'sobre' : 'sobres'}
+              {packs} {packs === 1 ? 'sobre' : 'sobres'} · {shards} Esquirlas
             </strong>
             <button
               ref={openButton}
               type="button"
               disabled={packs <= 0}
-              onClick={() => setOpening(true)}
+              onClick={() => { setOpeningFaction(undefined); setOpening(true) }}
             >
               {packs > 0 ? 'Abrir sobre' : 'Gana partidas para conseguir sobres'}
             </button>
+            {faction !== 'all' && (factionPacks[faction] ?? 0) > 0 && (
+              <button
+                type="button"
+                onClick={() => { setOpeningFaction(faction); setOpening(true) }}
+              >
+                Abrir sobre de {FACTION_LABELS[faction]} ({factionPacks[faction]})
+              </button>
+            )}
           </div>
         </header>
 
         <ProfileShowcase />
+
+        {faction !== 'all' && (() => {
+          const fp = factionDiscoveryProgress(faction, owned)
+          return (
+            <p className={styles.lead} style={{ marginBottom: '0.75rem' }}>
+              {FACTION_LABELS[faction]} · {fp.have} de {fp.total} cartas descubiertas
+            </p>
+          )
+        })()}
 
         <label className={styles.filter}>
           Facción
@@ -123,6 +145,17 @@ export function AlbumPage() {
               }}
             />{' '}
             Solo mis cartas
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={unplayedOnly}
+              onChange={(event) => {
+                setUnplayedOnly(event.target.checked)
+                setPage(0)
+              }}
+            />{' '}
+            Sin jugar aún
           </label>
           <span>
             {filtered.length} cartas · Página {currentPage + 1} de {pageCount}
@@ -181,8 +214,10 @@ export function AlbumPage() {
       </div>
       {opening && (
         <PackOpening
+          faction={openingFaction}
           onClose={() => {
             setOpening(false)
+            setOpeningFaction(undefined)
             window.requestAnimationFrame(() => {
               if (openButton.current?.disabled)
                 openButton.current

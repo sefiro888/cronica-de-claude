@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useRecords } from '../store/records'
 import { evaluateAchievements, type Achievement } from '../store/achievements'
+import { playSynthCue } from '../services/audio'
 import styles from './AchievementToast.module.css'
 
 /**
@@ -32,6 +33,7 @@ export function AchievementToast() {
     const newlyUnlocked = achievements.filter((achievement) => achievement.unlocked && !seen.current!.has(achievement.id))
     if (newlyUnlocked.length === 0) return
     for (const achievement of newlyUnlocked) seen.current.add(achievement.id)
+    playSynthCue('achievement')
     setQueue((current) => [...current, ...newlyUnlocked])
   }, [records])
 

@@ -259,18 +259,18 @@ describe('tema musical por facción (mejora 108)', () => {
 })
 
 describe('ambiente por escenario (mejora 244)', () => {
-  it('los 26 escenarios tienen segunda capa y ninguno suena igual que otro', async () => {
+  it('los 28 escenarios tienen segunda capa y ninguno suena igual que otro', async () => {
     const { SCENARIO_AMBIENCE, ambienceFor } = await import('./audio')
     const { factionStageMusic, isFactionStage } = await import('../battle/scenarios/factionStages')
     const scenarios = Object.keys(SCENARIO_AMBIENCE) as (keyof typeof SCENARIO_AMBIENCE)[]
-    expect(scenarios).toHaveLength(26)
-    const themeOf = (id: string) => (isFactionStage(id as never) ? factionStageMusic[id as keyof typeof factionStageMusic] : ({ 'puerto-corsarios': 'shore', 'puerta-profunda': 'foundry', 'caverna-micelio': 'grove', 'llanura-centauros': 'grove', 'valle-colosos': 'grove', 'laberinto-minotauros': 'grove', 'bestiary-ravine': 'grove', 'bastion-orcos': 'caldera', 'solar-court': 'duna' } as Record<string, string>)[id] ?? id) as Parameters<typeof ambienceFor>[0]
+    expect(scenarios).toHaveLength(28)
+    const themeOf = (id: string) => (isFactionStage(id as never) ? factionStageMusic[id as keyof typeof factionStageMusic] : ({ 'puerto-corsarios': 'shore', 'puerta-profunda': 'foundry', 'caverna-micelio': 'grove', 'llanura-centauros': 'grove', 'valle-colosos': 'grove', 'laberinto-minotauros': 'grove', 'bestiary-ravine': 'grove', 'bastion-orcos': 'caldera', 'solar-court': 'duna', 'ciudadela-alba': 'aether-citadel', 'carcel-grillete': 'sanctuary' } as Record<string, string>)[id] ?? id) as Parameters<typeof ambienceFor>[0]
     const prints = scenarios.map((id) => {
       const profile = ambienceFor(themeOf(id), undefined, id)
       expect(profile.extra).toBeDefined()
       return JSON.stringify([profile.air, profile.echo, profile.detail, profile.extra, profile.drone])
     })
-    expect(new Set(prints).size).toBe(26)
+    expect(new Set(prints).size).toBe(28)
   })
 
   it('cada suceso nuevo suena sin errores', async () => {

@@ -5,6 +5,7 @@ import { Card, CardInspector, GlossaryPanel } from '../components'
 import { cardStatLine, useCardStats } from '../store/cardStats'
 import { CARDS, CARD_TYPES, FACTION_IDS, RARITIES, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
 import { RarityGem } from '../components/RarityGem'
+import { usePreferences } from '../store/preferences'
 import { FACTION_LABELS, KEYWORD_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../utils/cardLabels'
 import styles from './GalleryPage.module.css'
 
@@ -38,6 +39,10 @@ export function GalleryPage() {
   const [cost, setCost] = useState('all')
   const [keyword, setKeyword] = useState('all')
   const [sort, setSort] = useState<SortId>('collection')
+  const [onlyFavorites, setOnlyFavorites] = useState(false)
+  const [compareMode, setCompareMode] = useState(false)
+  const [compareIds, setCompareIds] = useState<readonly string[]>([])
+  const favoriteCards = usePreferences((state) => state.favoriteCards)
   const [inspected, setInspected] = useState<CardDefinition>()
   // Paleta de cartas (Ctrl+K): «?carta=id» abre esa carta directamente.
   const [params, setParams] = useSearchParams()
@@ -80,10 +85,11 @@ export function GalleryPage() {
       if (cost === '3-4' && (value < 3 || value > 4)) return false
       if (cost === '5+' && value < 5) return false
       if (keyword !== 'all' && !card.keywords.includes(keyword as never)) return false
+      if (onlyFavorites && !favoriteCards.includes(card.id)) return false
       if (normalized && !`${card.name} ${card.subtype ?? ''} ${card.rules} ${card.flavor}`.toLocaleLowerCase('es').includes(normalized)) return false
       return true
     })
-  }, [cost, faction, keyword, query, rarity, type])
+  }, [cost, faction, keyword, query, rarity, type, onlyFavorites, favoriteCards])
 
   const ordered = useMemo(() => {
     const list = [...filtered]
@@ -111,6 +117,22 @@ export function GalleryPage() {
       <header className={styles.header}>
         <div><small>Archivo del Nexo · {setCount} conjuntos</small><h1>Galería de cartas</h1></div>
         <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={styles.headerButton}
+            aria-pressed={onlyFavorites}
+            onClick={() => setOnlyFavorites((v) => !v)}
+          >
+            {onlyFavorites ? '★ Favoritas' : '☆ Favoritas'} ({favoriteCards.length})
+          </button>
+          <button
+            type="button"
+            className={styles.headerButton}
+            aria-pressed={compareMode}
+            onClick={() => { setCompareMode((v) => !v); setCompareIds([]) }}
+          >
+            ⚖ {compareMode ? 'Salir de comparar' : 'Comparar'}
+          </button>
           <button type="button" className={styles.headerButton} onClick={() => setGlossaryOpen(true)}>Glosario</button>
           <div className={styles.count}><strong>{filtered.length}</strong> de {CARDS.length} diseños</div>
         </div>
@@ -133,7 +155,48 @@ export function GalleryPage() {
           </span>
         ))}
       </div>
-      <section className={styles.grid} aria-live="polite">{ordered.map((card) => <Card key={card.id} card={card} size="gallery" onSelect={setInspected} onInspect={setInspected} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
+      {compareMode && (
+        <section style={{ margin: '12px 0', padding: 14, borderRadius: 14, background: 'rgba(12,15,24,0.92)', border: '1px solid rgba(239,202,119,0.38)' }} aria-label="Comparador de cartas">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <strong style={{ color: 'var(--gold)', fontSize: 13 }}>⚖ Comparador lado a lado ({compareIds.length}/2) — pulsa hasta 2 cartas</strong>
+            {compareIds.length > 0 && <button type="button" className={styles.headerButton} onClick={() => setCompareIds([])}>Limpiar</button>}
+          </div>
+          {compareIds.length > 0 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
+              {compareIds.map((id) => {
+                const c = CARDS.find((entry) => entry.id === id)
+                if (!c) return null
+                return (
+                  <div key={id} style={{ display: 'flex', gap: 12, padding: 10, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    <Card card={c} size="gallery" />
+                    <div style={{ fontSize: 12, display: 'grid', gap: 4, alignContent: 'start' }}>
+                      <strong style={{ color: 'var(--gold)' }}>{c.name}</strong>
+                      <span>Coste: {totalCost(c.cost.generic, c.cost.colored)} · {RARITY_LABELS[c.rarity]}</span>
+                      {c.type === 'unit' && <span>ATQ {c.attack ?? 0} / VID {c.health ?? 0}</span>}
+                      <p style={{ margin: 0, color: 'var(--muted)' }}>{c.rules}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      )}
+      <section className={styles.grid} aria-live="polite">{ordered.map((card) => (
+        <Card
+          key={card.id}
+          card={card}
+          size="gallery"
+          onSelect={(c) => {
+            if (compareMode) {
+              setCompareIds((prev) => prev.includes(c.id) ? prev.filter((id) => id !== c.id) : prev.length < 2 ? [...prev, c.id] : [prev[1]!, c.id])
+              return
+            }
+            setInspected(c)
+          }}
+          onInspect={setInspected}
+        />
+      ))}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
       <CardInspector card={shownCard ?? null} onClose={closeInspector} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>

@@ -53,6 +53,16 @@
   animation: dialogIn 190ms cubic-bezier(.2,.8,.2,1) both;
 }
 
+.dialog[data-clean='true'] {
+  width: min(44rem, 100%);
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.dialog[data-clean='true'] .exhibit {
+  max-height: 76vh;
+}
+
 .dialog::before {
   content: '';
   position: absolute;

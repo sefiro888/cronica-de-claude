@@ -2,7 +2,7 @@ import { PACE_LABELS, PRESENTATION_PACES, type PresentationPace } from '../battl
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import { useState } from 'react'
-import { usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId } from '../store/preferences'
+import { usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId, type UiTextScale } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 import { PerfLogPanel } from './settings/PerfLogPanel'
 
@@ -10,6 +10,7 @@ const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: s
   { value: 'easy', label: 'Fácil', hint: 'El rival pelea en el tablero pero no remata tu Nexo. Ideal para aprender.' },
   { value: 'normal', label: 'Normal', hint: 'Ataca en cuanto tiene algo a tiro, ficha por ficha. Directo y previsible.' },
   { value: 'hard', label: 'Difícil', hint: 'Estudia el tablero entero antes de mover y escoge el cambio que más le conviene.' },
+  { value: 'master', label: 'Maestro', hint: 'Evalúa amenazas futuras, protege piezas clave y prioriza remates letales.' },
 ]
 
 
@@ -46,9 +47,38 @@ const TEXT_SCALE_OPTIONS = [
   { value: 1.4, label: 'Muy grande' },
 ] as const
 
+const UI_TEXT_SCALE_OPTIONS: readonly { value: UiTextScale; label: string }[] = [
+  { value: 'normal', label: 'Normal' },
+  { value: 'large', label: 'Grande (+12 %)' },
+  { value: 'xlarge', label: 'Muy grande (+25 %)' },
+]
+
 export function SettingsPage() {
   const settings = usePreferences()
   const [keyNotice, setKeyNotice] = useState<string>()
+  const downloadDiagnostics = () => {
+    const payload = {
+      version: '0.1.0-local',
+      timestamp: new Date().toISOString(),
+      userAgent: navigator.userAgent,
+      viewport: { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio },
+      preferences: {
+        graphicsQuality: settings.graphicsQuality,
+        effectsIntensity: settings.effectsIntensity,
+        batterySaver: settings.batterySaver,
+        aiDifficulty: settings.aiDifficulty,
+        uiTextScale: settings.uiTextScale,
+        uiHighContrast: settings.uiHighContrast,
+      },
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `cronicas-nexo-diagnostico-${Date.now()}.json`
+    link.click()
+    URL.revokeObjectURL(url)
+  }
   const volumes = [
     ['masterVolume', 'Volumen general'],
     ['musicVolume', 'Música'],
@@ -121,7 +151,8 @@ export function SettingsPage() {
             </select>
             <output>{EFFECTS_OPTIONS.find((option) => option.value === settings.effectsIntensity)?.hint}</output>
           </div>
-          <div className={styles.toggleRow}><span><strong>Mostrar rendimiento</strong><small>FPS, llamadas de dibujo y texturas durante la batalla.</small></span><button className={styles.toggle} data-on={settings.showPerfTelemetry} onClick={() => settings.setShowPerfTelemetry(!settings.showPerfTelemetry)} aria-label="Mostrar rendimiento" aria-pressed={settings.showPerfTelemetry} /></div>
+          <div className={styles.toggleRow}><span><strong>Modo ahorro de batería</strong><small>Limita la tasa de refresco en 3D y reduce partículas para alargar la batería.</small></span><button className={styles.toggle} data-on={settings.batterySaver} onClick={() => settings.setBatterySaver(!settings.batterySaver)} aria-label="Modo ahorro de batería" aria-pressed={settings.batterySaver} /></div>
+          <div className={styles.toggleRow}><span><strong>Mostrar rendimiento</strong><small>FPS, llamadas de dibujo, memoria y texturas durante la batalla.</small></span><button className={styles.toggle} data-on={settings.showPerfTelemetry} onClick={() => settings.setShowPerfTelemetry(!settings.showPerfTelemetry)} aria-label="Mostrar rendimiento" aria-pressed={settings.showPerfTelemetry} /></div>
           {settings.showPerfTelemetry && <PerfLogPanel />}
           <div className={styles.control}>
             <label htmlFor="animationSpeed">Velocidad de animaciones</label>
@@ -162,6 +193,31 @@ export function SettingsPage() {
           <div className={styles.toggleRow}><span><strong>Mano ampliada</strong><small>Al pasar el ratón por una carta de tu mano, crece bastante más para leer su texto sin abrir la ficha.</small></span><button className={styles.toggle} data-on={settings.largeHand} onClick={() => settings.setLargeHand(!settings.largeHand)} aria-label="Mano ampliada" aria-pressed={settings.largeHand} /></div>
           <div className={styles.toggleRow}><span><strong>Modo daltonismo</strong><small>Cambia el verde de "casilla de despliegue" por ámbar, para no confundirlo con el rojo de "casilla amenazada".</small></span><button className={styles.toggle} data-on={settings.colorblindMode} onClick={() => settings.setColorblindMode(!settings.colorblindMode)} aria-label="Modo daltonismo" aria-pressed={settings.colorblindMode} /></div>
           <div className={styles.toggleRow}><span><strong>Avisar al ceder el turno</strong><small>Si te quedan unidades sin actuar, cartas jugables o la fuente de Esencia del turno sin jugar, la primera pulsación avisa y la segunda cede igualmente.</small></span><button className={styles.toggle} data-on={settings.confirmEndTurn} onClick={() => settings.setConfirmEndTurn(!settings.confirmEndTurn)} aria-label="Avisar al ceder el turno" aria-pressed={settings.confirmEndTurn} /></div>
+          <div className={styles.toggleRow}><span><strong>Lanzar hechizos de blanco único al vuelo</strong><small>Si un hechizo solo tiene un objetivo válido, lo aplica directamente sin pedir un segundo clic.</small></span><button className={styles.toggle} data-on={settings.autoSingleTarget} onClick={() => settings.setAutoSingleTarget(!settings.autoSingleTarget)} aria-label="Lanzar hechizos de blanco único al vuelo" aria-pressed={settings.autoSingleTarget} /></div>
+          <div className={styles.toggleRow}><span><strong>Subtítulos tácticos de sonido</strong><small>Muestra rótulos discretos en pantalla cuando suena un golpe, hechizo, baja o cambio de turno.</small></span><button className={styles.toggle} data-on={settings.soundCaptions} onClick={() => settings.setSoundCaptions(!settings.soundCaptions)} aria-label="Subtítulos tácticos de sonido" aria-pressed={settings.soundCaptions} /></div>
+          <div className={styles.toggleRow}><span><strong>Modo para zurdos</strong><small>Invierte la disposición de los paneles laterales durante la batalla.</small></span><button className={styles.toggle} data-on={settings.leftHanded} onClick={() => settings.setLeftHanded(!settings.leftHanded)} aria-label="Modo para zurdos" aria-pressed={settings.leftHanded} /></div>
+          <div className={styles.toggleRow}><span><strong>Cursor grande en el tablero</strong><small>Amplía el anillo de selección y la casilla señalada en el tablero 3D.</small></span><button className={styles.toggle} data-on={settings.largeBoardCursor} onClick={() => settings.setLargeBoardCursor(!settings.largeBoardCursor)} aria-label="Cursor grande en el tablero" aria-pressed={settings.largeBoardCursor} /></div>
+          <div className={styles.toggleRow}><span><strong>Alto contraste en toda la interfaz</strong><small>Refuerza bordes y textos en menús, mazos, galería y batalla.</small></span><button className={styles.toggle} data-on={settings.uiHighContrast} onClick={() => settings.setUiHighContrast(!settings.uiHighContrast)} aria-label="Alto contraste en toda la interfaz" aria-pressed={settings.uiHighContrast} /></div>
+          <div className={styles.toggleRow}><span><strong>Invertir giro de cámara</strong><small>Invierte la rotación horizontal al arrastrar la cámara en batalla.</small></span><button className={styles.toggle} data-on={settings.invertCameraOrbit} onClick={() => settings.setInvertCameraOrbit(!settings.invertCameraOrbit)} aria-label="Invertir giro de cámara" aria-pressed={settings.invertCameraOrbit} /></div>
+          <div className={styles.control}>
+            <label htmlFor="uiTextScale">Tamaño de texto de la interfaz</label>
+            <select
+              id="uiTextScale"
+              className={styles.select}
+              value={settings.uiTextScale}
+              onChange={(event) => settings.setUiTextScale(event.target.value as UiTextScale)}
+            >
+              {UI_TEXT_SCALE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
+            </select>
+            <output>Escala global en menús y paneles.</output>
+          </div>
+          <div className={styles.control}>
+            <label htmlFor="cameraSensitivity">Sensibilidad de cámara</label>
+            <input id="cameraSensitivity" type="range" min="0.5" max="2" step="0.1" value={settings.cameraSensitivity} onChange={(event) => settings.setCameraSensitivity(Number(event.target.value))} />
+            <output>×{settings.cameraSensitivity.toFixed(1)}</output>
+          </div>
           <div className={styles.control} data-testid="key-bindings">
             <label>Atajos de teclado en la batalla</label>
             <div className={styles.keyBindings}>
@@ -217,7 +273,11 @@ export function SettingsPage() {
             <input id="aiDelay" type="range" min="150" max="1200" step="50" value={settings.aiDelayMs} onChange={(event) => settings.setAiDelay(Number(event.target.value))} />
             <output>{settings.aiDelayMs}ms</output>
           </div>
-          <button className={styles.reset} onClick={settings.reset}>Restaurar valores</button>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+            <button className={styles.reset} onClick={settings.reset}>Restaurar valores</button>
+            <button type="button" className={styles.select} onClick={downloadDiagnostics}>Descargar informe local</button>
+          </div>
+          <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · v0.1.0 (Local)</p>
         </section>
       </div>
     </div>

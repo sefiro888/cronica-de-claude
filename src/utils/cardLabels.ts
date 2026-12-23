@@ -25,6 +25,7 @@ export const FACTION_LABELS: Record<FactionId, string> = {
   colosos: 'La Era de los Colosos',
   orcos: 'Horda de Ceniza',
   goblins: 'Goblins', tercios: 'Tercios', kalevala: 'Kalevala',
+  alba: 'Campeones del Alba', grillete: 'Proscritos del Grillete',
 }
 
 export const TYPE_LABELS: Record<CardType, string> = {

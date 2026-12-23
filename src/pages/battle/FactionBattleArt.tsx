@@ -120,6 +120,16 @@ const SIGNATURES = {
     motif: 'M14 52Q13 28 23 17Q36 8 48 21Q59 31 51 51 M25 48L25 37 M38 46L38 35 M48 44L48 34',
     trail: 'M4 40Q35 12 64 34T124 34T196 23 M29 49L36 37 M91 44L99 32 M159 41L166 29',
   },
+  alba: {
+    name: 'Banda del alba', ink: '#7c2638', light: '#f4c96b', rhythm: 'surge',
+    motif: 'M32 10 V54 M12 36 Q24 24 32 38 Q40 24 52 36 M20 18 L44 18',
+    trail: 'M4 35 H196 M20 26 Q80 12 140 26 M20 44 Q80 56 140 44',
+  },
+  grillete: {
+    name: 'Hierro quebrado', ink: '#56616d', light: '#c9414a', rhythm: 'strike',
+    motif: 'M20 22 C10 22 10 42 20 42 H29 M44 22 C54 22 54 42 44 42 H35 M16 50 L48 14',
+    trail: 'M6 40 L48 24 L92 42 L140 22 L194 38',
+  },
 } as const satisfies Record<FactionId, Signature>
 
 const ATTACK_TRACES: Record<AttackKind, string> = {

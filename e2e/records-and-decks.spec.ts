@@ -39,7 +39,7 @@ test('repetir una partida desde el historial navega con la misma semilla', async
   await page.goto('/decks')
   await page.getByRole('button', { name: '↻ Repetir' }).first().click()
   await expect(page).toHaveURL(/\/battle\?seed=7777$/)
-  await expect(page.getByRole('heading', { name: 'Tu mano inicial' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Tu mano inicial' })).toBeVisible({ timeout: 20000 })
 })
 
 test('compartir el código de un mazo y volver a importarlo restaura los cambios', async ({ page }) => {

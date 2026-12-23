@@ -33,6 +33,16 @@
 * { box-sizing: border-box; }
 
 html { min-height: 100%; background: var(--bg-void); }
+html[data-text-scale="large"] { font-size: 112.5%; }
+html[data-text-scale="xlarge"] { font-size: 125%; }
+html[data-ui-contrast="high"] {
+  --panel: rgba(8, 10, 16, 0.98);
+  --panel-soft: rgba(16, 20, 30, 0.95);
+  --line: rgba(244, 214, 130, 0.62);
+  --line-bright: rgba(255, 228, 152, 0.95);
+  --muted: #ddd6c7;
+  --ivory: #ffffff;
+}
 
 body {
   margin: 0;

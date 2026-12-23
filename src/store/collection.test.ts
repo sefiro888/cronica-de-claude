@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { CARD_BY_ID } from '../game'
-import { PACK_SIZE, rollPack, useCollection } from './collection'
+import { CARD_BY_ID, STARTER_DECKS } from '../game'
+import { CRAFT_COST, PACK_SIZE, isCardDiscovered, resolvePlayerDeck, rollPack, useCollection } from './collection'
 import { activeTitle, streakLevel, unlockedFrames } from './profile'
 import type { Achievement } from './achievements'
 
 describe('sobres', () => {
-  beforeEach(() => useCollection.setState({ packs: 0, opened: 0, owned: {} }))
+  beforeEach(() => useCollection.setState({ packs: 0, factionPacks: {}, shards: 0, opened: 0, owned: {} }))
 
   it('un sobre tiene cinco cartas, sin fuentes, y la mítica solo puede ir al final', () => {
     for (let seed = 1; seed < 200; seed += 1) {
@@ -31,6 +31,22 @@ describe('sobres', () => {
     expect(useCollection.getState().packs).toBe(0)
     expect(cards[0]!.isNew).toBe(true)
     expect(Object.values(useCollection.getState().owned).reduce((sum, entry) => sum + entry.count, 0)).toBe(PACK_SIZE)
+  })
+
+  it('los sobres de facción garantizan una carta no descubierta y las repetidas dan Esquirlas para forjar', () => {
+    const col = useCollection.getState()
+    col.grantFactionPack('fury', 2)
+    const pack1 = useCollection.getState().openFactionPack('fury', 17)!
+    expect(pack1).toHaveLength(PACK_SIZE)
+    expect(pack1.every((entry) => CARD_BY_ID[entry.cardId]!.faction === 'fury')).toBe(true)
+    expect(pack1.some((entry) => entry.isNew)).toBe(true)
+
+    // Forjar una carta nueva de Furia con Esquirlas
+    const target = Object.values(CARD_BY_ID).find((c) => c.faction === 'fury' && c.type !== 'mana' && !isCardDiscovered(c.id, useCollection.getState().owned))!
+    useCollection.setState({ shards: CRAFT_COST[target.rarity] })
+    expect(useCollection.getState().craftCard(target.id)).toBe(true)
+    expect(isCardDiscovered(target.id, useCollection.getState().owned)).toBe(true)
+    expect(resolvePlayerDeck(STARTER_DECKS[0]!)).toEqual(STARTER_DECKS[0]!)
   })
 })
 

@@ -29,6 +29,11 @@ export type SoundCue =
   // por encima, a un roce muy suave.
   | 'ui-select'
   | 'ui-hover'
+  | 'ui-card-hover'
+  | 'ai-turn-end'
+  | 'achievement'
+  | 'draw-rare'
+  | 'draw-mythic'
   // Un sonido por tipo de ataque (ver battle/attackStyle.ts): antes todos
   // los golpes sonaban con el mismo silbido.
   | 'attack-slash'
@@ -307,6 +312,31 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
       ]
     case 'ui-hover':
       return [{ wave: 'sine', freq: 1760, toFreq: 1975, at: 0, duration: 0.05, gain: 0.045, attack: 0.003 }]
+    case 'ui-card-hover':
+      return [{ wave: 'noise', freq: 4200, toFreq: 2600, at: 0, duration: 0.045, gain: 0.06, q: 1.8 }]
+    case 'ai-turn-end':
+      return [
+        { wave: 'triangle', freq: 587.33, at: 0, duration: 0.18, gain: 0.18, attack: 0.006 },
+        { wave: 'sine', freq: 880, at: 0.09, duration: 0.28, gain: 0.2, attack: 0.006 },
+      ]
+    case 'achievement':
+      return [
+        { wave: 'triangle', freq: 523.25, at: 0, duration: 0.22, gain: 0.22, attack: 0.008 },
+        { wave: 'triangle', freq: 659.25, at: 0.08, duration: 0.24, gain: 0.22, attack: 0.008 },
+        { wave: 'sine', freq: 783.99, at: 0.16, duration: 0.35, gain: 0.24, attack: 0.01 },
+        { wave: 'sine', freq: 1046.5, at: 0.24, duration: 0.45, gain: 0.2, attack: 0.01 },
+      ]
+    case 'draw-rare':
+      return [
+        { wave: 'noise', freq: 3400, toFreq: 1600, at: 0, duration: 0.14, gain: 0.4, q: 1.4 },
+        { wave: 'sine', freq: 740, toFreq: 1110, at: 0.03, duration: 0.2, gain: 0.22 },
+      ]
+    case 'draw-mythic':
+      return [
+        { wave: 'noise', freq: 3800, toFreq: 1900, at: 0, duration: 0.16, gain: 0.45, q: 1.5 },
+        { wave: 'sine', freq: 880, at: 0.02, duration: 0.24, gain: 0.22 },
+        { wave: 'sine', freq: 1318.5, at: 0.09, duration: 0.34, gain: 0.24 },
+      ]
     case 'ui':
     default:
       return [{ wave: 'sine', freq: 640, toFreq: 820, at: 0, duration: 0.07, gain: 0.22 }]
@@ -494,7 +524,35 @@ const HIT_CUES: ReadonlySet<SoundCue> = new Set(['impact', 'destroy', 'attack', 
  * donde ocurre (V91). Se aplica solo a la señal directa: la reverberación
  * sigue centrada para que la sala no salte de un lado a otro.
  */
+/** F64: rótulos breves para señales tácticas relevantes en subtítulos opcionales. */
+export const SOUND_CAPTION_LABELS: Partial<Record<SoundCue, string>> = {
+  summon: 'Unidad invocada',
+  spell: 'Hechizo lanzado',
+  impact: 'Impacto en combate',
+  thunder: 'Golpe contundente',
+  destroy: 'Unidad caída',
+  freeze: 'Escarcha aplicada',
+  shield: 'Escudo activado',
+  turn: 'Cambio de turno',
+  'ai-turn-end': 'Tu turno comienza',
+  victory: 'Victoria',
+  defeat: 'Derrota',
+  achievement: 'Logro desbloqueado',
+}
+
+type CaptionListener = (label: string) => void
+const captionListeners = new Set<CaptionListener>()
+
+export const subscribeSoundCaptions = (listener: CaptionListener): (() => void) => {
+  captionListeners.add(listener)
+  return () => captionListeners.delete(listener)
+}
+
 export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0): void {
+  const caption = SOUND_CAPTION_LABELS[cue]
+  if (caption) {
+    for (const listener of captionListeners) listener(caption)
+  }
   if (mix.muted) return
   const active = getEngine()
   if (!active) return
@@ -697,6 +755,8 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, MotifVoice>> = {
   centauros: voice('mixolydian', 330, 'triangle', 2200, 7),
   minotauros: voice('harmonicMinor', 185, 'sawtooth', 1200, 0),
   colosos: voice('inSen', 131, 'sine', 900, 7),
+  alba: voice('ionian', 330, 'triangle', 2300, 12),
+  grillete: voice('hungarianMinor', 196, 'sawtooth', 1100, 0),
 }
 
 type ScenarioAmbience = {
@@ -758,6 +818,10 @@ export const SCENARIO_AMBIENCE: Readonly<Record<Exclude<ScenarioId, 'auto'>, Sce
   'laberinto-minotauros': { air: { color: 'brown', cutoff: 360, gain: 0.16 }, echo: { time: 0.58, feedback: 0.4, mix: 0.3 }, detail: { kind: 'drip', everyMin: 5, everyMax: 12, gain: 0.1 }, extra: { kind: 'stomp', everyMin: 12, everyMax: 24, gain: 0.08 } },
   // Barranco de las Bestias: hojas, aves y aullidos lejanos.
   'bestiary-ravine': { echo: { time: 0.48, feedback: 0.28, mix: 0.2 }, detail: { kind: 'bird', everyMin: 5, everyMax: 12, gain: 0.07 }, extra: { kind: 'howl', everyMin: 14, everyMax: 28, gain: 0.06 } },
+  // Ciudadela del Alba: viento limpio en la colina y campanillas doradas.
+  'ciudadela-alba': { air: { cutoff: 1100, breath: 0.04 }, echo: { time: 0.44, feedback: 0.22, mix: 0.16 }, detail: { kind: 'chime', everyMin: 9, everyMax: 20, gain: 0.08 }, extra: { kind: 'chime', everyMin: 18, everyMax: 34, gain: 0.05 } },
+  // Cárcel del Grillete: viento frío entre rejas y crujidos de hierro.
+  'carcel-grillete': { air: { color: 'brown', cutoff: 340, gain: 0.15 }, echo: { time: 0.72, feedback: 0.36, mix: 0.28 }, detail: { kind: 'creak', everyMin: 6, everyMax: 14, gain: 0.08 }, extra: { kind: 'drip', everyMin: 8, everyMax: 18, gain: 0.06 } },
 }
 
 /**

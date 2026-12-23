@@ -12,6 +12,7 @@ import { withBase } from '../utils/assets';
 import { FACTION_BY_ID } from '../game/factions';
 import { FullArtwork } from './FullArtwork';
 import type { CardStoryState } from '../game/cardStories';
+import { usePreferences } from '../store/preferences';
 import styles from './CardInspector.module.css';
 
 export interface CardInspectorProps {
@@ -69,7 +70,10 @@ export function CardInspector({
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const descriptionId = useId();
-  const [view, setView] = useState<'art' | 'card'>('art');
+  const [view, setView] = useState<'art' | 'card' | 'clean' | 'back'>('art');
+  const favoriteCards = usePreferences((s) => s.favoriteCards);
+  const toggleFavoriteCard = usePreferences((s) => s.toggleFavoriteCard);
+  const isFavorite = card ? favoriteCards.includes(card.id) : false;
 
   useEffect(() => {
     if (!visible) return;
@@ -133,6 +137,7 @@ export function CardInspector({
       />
       <div
         className={[styles.dialog, className].filter(Boolean).join(' ')}
+        data-clean={view === 'clean' || undefined}
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
@@ -149,18 +154,54 @@ export function CardInspector({
           <div className={styles.viewControls} role="group" aria-label="Vista de la carta">
             <button type="button" aria-pressed={view === 'art'} onClick={() => setView('art')}>Ilustración</button>
             <button type="button" aria-pressed={view === 'card'} onClick={() => setView('card')}>Carta completa</button>
+            <button type="button" aria-pressed={view === 'clean'} onClick={() => setView(view === 'clean' ? 'art' : 'clean')}>Solo arte</button>
+            <button type="button" aria-pressed={view === 'back'} onClick={() => setView(view === 'back' ? 'art' : 'back')}>↻ Dorso</button>
+            <button type="button" aria-pressed={isFavorite} onClick={() => toggleFavoriteCard(card.id)} title={isFavorite ? 'Quitar de favoritas' : 'Marcar como favorita'}>
+              {isFavorite ? '★ Favorita' : '☆ Favorita'}
+            </button>
+            <a
+              href={withBase(card.art.webp)}
+              download={`${card.id}.webp`}
+              style={{ textDecoration: 'none', color: 'inherit', padding: '5px 10px', borderRadius: 8, border: '1px solid rgba(239,202,119,0.28)', fontSize: 12 }}
+              title="Descargar ilustración"
+            >
+              ⬇ Fondo
+            </a>
           </div>
           <div className={styles.exhibit} data-view={view}>
-            {view === 'art' ? (
-              <FullArtwork key={card.id} card={card} className={styles.fullArtwork} />
-            ) : (
+            {view === 'card' ? (
               <Card card={card} size="inspect" playable={playable} statusEffects={statusEffects} combatStats={combatStats} cost={cost} />
+            ) : view === 'back' ? (
+              <div
+                style={{
+                  width: 280,
+                  height: 392,
+                  borderRadius: 18,
+                  padding: 24,
+                  display: 'grid',
+                  placeItems: 'center',
+                  textAlign: 'center',
+                  background: `radial-gradient(circle at 50% 35%, ${FACTION_BY_ID[card.faction].accentColor}33, rgba(10,12,20,0.96) 72%)`,
+                  border: `2px solid ${FACTION_BY_ID[card.faction].accentColor}`,
+                  boxShadow: '0 22px 48px rgba(0,0,0,0.65)',
+                }}
+              >
+                <div style={{ display: 'grid', gap: 12, placeItems: 'center' }}>
+                  <FactionSigil faction={card.faction} size="large" decorative />
+                  <strong style={{ fontFamily: 'var(--epic)', color: 'var(--gold)', letterSpacing: '0.1em' }}>{FACTION_LABELS[card.faction]}</strong>
+                  <small style={{ color: 'var(--muted)', fontStyle: 'italic' }}>{FACTION_BY_ID[card.faction].description}</small>
+                  <span style={{ fontSize: 11, opacity: 0.7 }}>Crónicas del Nexo</span>
+                </div>
+              </div>
+            ) : (
+              <FullArtwork key={card.id} card={card} className={styles.fullArtwork} />
             )}
           </div>
           <p className={styles.shortcutHint}>Pulsa <kbd>Esc</kbd> para cerrar</p>
         </div>
 
-        <section className={styles.details}>
+        {view !== 'clean' && (
+          <section className={styles.details}>
           <header className={styles.heading}>
             <div className={styles.identity}>
               <FactionSigil faction={card.faction} size="large" />
@@ -224,6 +265,7 @@ export function CardInspector({
             </p>
           )}
         </section>
+        )}
       </div>
     </div>
   );

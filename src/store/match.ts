@@ -21,6 +21,7 @@ import {
 import { castImpact, type CastImpact } from '../battle/castImpact'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
 import { usePreferences } from './preferences'
+import { resolvePlayerDeck } from './collection'
 import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
@@ -471,7 +472,7 @@ export const useMatchStore = create<MatchStore>()(
     const aiDeck = chosen ?? opponents[opponentIndex] ?? opponents[0]
     if (!playerDeck || !aiDeck) throw new Error('Faltan mazos iniciales para crear la partida.')
     const chosenScenario = resolveScenario(usePreferences.getState().scenario, playerDeck.faction)
-    const match = createMatch(playerDeck, aiDeck, matchSeed, {
+    const match = createMatch(resolvePlayerDeck(playerDeck), aiDeck, matchSeed, {
       ...setup,
       boardLayout: setup?.boardLayout ?? boardLayoutForScenario(chosenScenario),
     })
