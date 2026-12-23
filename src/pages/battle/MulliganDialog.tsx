@@ -2,7 +2,9 @@ import { useEffect, useId, useRef, type KeyboardEvent } from 'react'
 import { CARD_BY_ID, type CardInstance, type CommanderDefinition } from '../../game'
 import type { ScenarioId } from '../../store/preferences'
 import type { Feat } from '../../progress/feats'
+import { FactionSigil } from '../../components/FactionSigil'
 import { withBase } from '../../utils/assets'
+import { totalCost, TYPE_LABELS } from '../../utils/cardLabels'
 import { CommanderDuel } from './CommanderDuel'
 import styles from '../BattlePage.module.css'
 import presentation from './MulliganPresentation.module.css'
@@ -63,7 +65,7 @@ export function MulliganDialog({ hand, selectedIds, onToggle, onConfirm, ownComm
         <small>Preparación de la crónica</small>
         <h2 id={titleId}>Tu mano inicial</h2>
         <p className={presentation.instruction}>
-          El <strong>mulligan</strong> permite cambiar cartas una vez. Marca las que quieras devolver.
+          Puedes cambiar cartas <strong>una sola vez</strong>. Marca las que quieras devolver al mazo.
         </p>
         <p className={`${styles.mulliganHint} ${presentation.hint}`} data-ok={balanced}>
           Tienes <strong>{sources}</strong> {sources === 1 ? 'fuente' : 'fuentes'} de Esencia.
@@ -90,15 +92,22 @@ export function MulliganDialog({ hand, selectedIds, onToggle, onConfirm, ownComm
                 onClick={() => onToggle(instance.instanceId)}
               >
                 <img src={withBase(card.art.webp)} alt="" />
+                {/* Lo que hace falta para decidir: cuánto cuesta, qué es y cómo pega. */}
+                <i className={presentation.cost} data-source={card.type === 'mana' || undefined} aria-hidden="true">
+                  {card.type === 'mana' ? <FactionSigil faction={card.faction} size="small" decorative /> : totalCost(card.cost.generic, card.cost.colored)}
+                </i>
                 <strong>{card.name}</strong>
+                <small className={presentation.kind} aria-hidden="true">
+                  {card.type === 'mana' ? 'Fuente' : TYPE_LABELS[card.type]}{card.attack !== undefined && card.health !== undefined && <b>{card.attack} / {card.health}</b>}
+                </small>
                 <span>{selected ? 'Cambiar' : 'Conservar'}</span>
               </button>
             )
           })}
         </div>
-        <button ref={confirm} className={`${styles.confirmMulligan} ${presentation.confirm}`} onClick={onConfirm}>
+        <div className={presentation.foot}><button ref={confirm} className={`${styles.confirmMulligan} ${presentation.confirm}`} onClick={onConfirm}>
           {selectedIds.length > 0 ? `Cambiar ${selectedIds.length} ${selectedIds.length === 1 ? 'carta' : 'cartas'}` : hand.length === 10 ? 'Conservar las diez' : `Conservar las ${hand.length} cartas`}
-        </button>
+        </button></div>
       </section>
     </div>
   )

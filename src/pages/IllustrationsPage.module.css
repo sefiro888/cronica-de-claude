@@ -47,7 +47,7 @@
 }
 .pickerTile strong { font-size: 19px; text-shadow: 0 2px 6px #000, 0 0 16px color-mix(in srgb, var(--faction-accent) 50%, transparent); }
 .pickerTile .pickerText { color: #e3ddd0; text-shadow: 0 1px 3px #000; }
-.pickerCount { color: var(--faction-accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 3px #000; }
+.pickerCount { color: color-mix(in srgb, var(--faction-accent) 45%, #fff); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 3px #000; }
 .pickerTile:hover, .pickerTile:focus-visible {
   border-color: var(--faction-accent); transform: translateY(-4px);
   box-shadow: 0 16px 34px #000a, 0 0 26px color-mix(in srgb, var(--faction-accent) 40%, transparent);

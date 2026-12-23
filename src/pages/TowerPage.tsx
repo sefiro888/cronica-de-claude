@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CARD_BY_ID, COMMANDER_BY_ID, STARTER_DECKS } from '../game'
+import { preloadBattleAssets } from '../battle/preloadBattleAssets'
 import { FactionFaces } from '../components/FactionFaces'
 import { LivingPainting } from '../components/living/LivingPainting'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
@@ -56,6 +57,15 @@ export function TowerPage() {
   const chooseRoute = useTower((state) => state.chooseRoute)
   const chooseEncounter = useTower((state) => state.chooseEncounter)
   const abandon = useTower((state) => state.abandon)
+  // La Torre no pasaba por la sala de duelo, que es la que adelantaba el escenario: se entraba en frío.
+  const ready = Boolean(run && towerCanEnter(run))
+  useEffect(() => {
+    const deck = ready && run && STARTER_DECKS.find(({ id }) => id === run.deckId)
+    if (!deck) return undefined
+    const rival = STARTER_DECKS.find(({ id }) => id === opponentForFloor(run, run.floor))
+    const timer = window.setTimeout(() => preloadBattleAssets(deck, preferences.scenario, preferences.commanderByDeck[deck.id] ?? deck.commanderId, rival), 450)
+    return () => window.clearTimeout(timer)
+  }, [ready, run, preferences.scenario, preferences.commanderByDeck])
   // F50: la campana de la Torre suena una vez por piso conquistado.
   const conqueredFloor = run?.awaitingBlessing ? `${run.seed}:${run.floor}` : undefined
   useEffect(() => {

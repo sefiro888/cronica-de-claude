@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { BOARD_SIZE, CARD_BY_ID, FACTION_BY_ID } from '../game'
 import { usePreferences } from '../store/preferences'
-import { withBase } from '../utils/assets'
+import { miniArt } from '../utils/assets'
 import type { MiniFrame } from './miniFrame'
 import styles from './MiniReel.module.css'
 
@@ -68,7 +68,7 @@ export function MiniReel({ frames, label, loading = false, autoPlay = false, com
                 title={card?.name}
                 style={{ left: percent(piece.x), top: percent(piece.y), '--tint': card && FACTION_BY_ID[card.faction].accentColor } as CSSProperties}
               >
-                {card && <img src={withBase(card.art.webp)} alt="" loading="lazy" draggable={false} />}
+                {card && <img src={miniArt(card.art.webp)} alt="" loading="lazy" draggable={false} />}
                 {piece.health > 0 && <b>{piece.health}</b>}
                 {labels(piece).length > 0 && (
                   <span className={styles.changes} key={`${shown}-${piece.id}`}>

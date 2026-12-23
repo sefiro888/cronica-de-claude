@@ -54,7 +54,9 @@ import { cellName, useBoardCursor } from '../battle/hooks/useBoardCursor'
 import { useEventDirector } from '../battle/hooks/useEventDirector'
 import { eventDuration } from '../battle/eventTiming'
 import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
+import { preloadOpponents } from '../battle/preloadBattleAssets'
 import { downloadMatchLog } from '../battle/matchLog'
+import { currentTape } from '../store/matchTape'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
@@ -92,7 +94,7 @@ import { clearTicket, readTicket } from '../multiplayer/ticket'
 import { MIRROR_RIVAL, usePreferences } from '../store/preferences'
 import { fixtureSeed, playerMatchUp, useLeague } from '../store/league'
 import { isLeagueStamped, leagueStandingNote, leagueMatchIsPrepared, leagueMatchKey, leagueStartOf, playerLeagueResult, prepareLeagueMatch } from '../league/battle'
-import { opponentForFloor, towerBattleSetup, prepareTowerMatch, towerCanEnter, towerMatchIsPrepared, useTower } from '../store/tower'
+import { nextOpponents, opponentForFloor, towerBattleSetup, prepareTowerMatch, towerCanEnter, towerMatchIsPrepared, useTower } from '../store/tower'
 import { adaptiveDifficulty } from '../store/adaptiveDifficulty'
 import { summarizeRecords, useRecords } from '../store/records'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
@@ -438,6 +440,16 @@ export function BattlePage() {
     towerReported.current = match
     useTower.getState().finishFloor(match.winner === ME, match.players[ME].nexusHealth)
   }, [isTowerMatch, match, ME])
+
+  // F57: con la partida ya en marcha se van trayendo los rivales del piso siguiente.
+  const towerUnderway = isTowerMatch && (match?.turn ?? 0) >= 3
+  useEffect(() => {
+    const run = useTower.getState().run
+    if (!towerUnderway || !run) return undefined
+    const next = nextOpponents(run).flatMap((id) => STARTER_DECKS.filter((deck) => deck.id === id))
+    const timer = window.setTimeout(() => preloadOpponents(next), 1500)
+    return () => window.clearTimeout(timer)
+  }, [towerUnderway])
 
   // Partido de Liga terminado: se anota una sola vez en el calendario.
   const leagueReported = useRef<MatchState | undefined>(undefined)
@@ -1378,7 +1390,7 @@ export function BattlePage() {
       setHomeward(leaving)
       setShuffle({ key: match.seed, delayMs: homeDuration(leaving.length) })
     }
-    store.replaceMatch(result.state, mulliganIds.length > 0 ? `Cambias ${mulliganIds.length} cartas de la mano inicial.` : 'Conservas tu mano inicial.')
+    store.replaceMatch(result.state, mulliganIds.length > 0 ? `Cambias ${mulliganIds.length} cartas de la mano inicial.` : 'Conservas tu mano inicial.', { type: 'mulligan', playerId: ME, ids: mulliganIds })
     // Ya lo cuenta el aviso central: el recuadro rojo se queda para los errores.
     store.setMessage(undefined)
     setMulliganIds([])
@@ -1393,7 +1405,7 @@ export function BattlePage() {
     }
     const result = reorderTopCards(match, ME, director.scryOrder)
     if (result.ok) {
-      store.replaceMatch(result.state, 'Ordenas la parte superior de tu mazo.')
+      store.replaceMatch(result.state, 'Ordenas la parte superior de tu mazo.', { type: 'scry', playerId: ME, order: director.scryOrder })
       store.setMessage(undefined)
     }
     director.setScryAmount(0)
@@ -1761,6 +1773,7 @@ export function BattlePage() {
           />
           {/* Voz del cursor de teclado para lectores de pantalla: el tablero 3D
               es un lienzo WebGL, así que su contenido no existe como texto. */}
+          <h1 className={styles.srOnly}>Batalla</h1>
           <p className={styles.srOnly} role="status" aria-live="polite">{boardCursor.announcement}</p>
           {(match.mist?.length || match.spoils?.length || match.gates?.length) ? <p className={styles.srOnly}>
             {match.mist?.length ? `Niebla en ${match.mist.map(({ position }) => `columna ${position.x + 1}, fila ${position.y + 1}`).join('; ')}. ` : ''}
@@ -2403,6 +2416,7 @@ export function BattlePage() {
           onRematch={requestRematch}
           onRepeat={repeat}
           onReplay={store.lastPlay ? () => store.replayLastPlay() : undefined}
+          onWatch={currentTape() ? () => leaveToHome('/aprender?partida=ultima') : undefined}
           onHome={() => leaveToHome('/')}
           onDownloadLog={() => downloadMatchLog({
             match,

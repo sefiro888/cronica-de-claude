@@ -7,7 +7,7 @@ import { summarizeWeek } from '../../progress/week'
 import type { DailyChallenge } from '../../store/dailyChallenge'
 import { useCollection } from '../../store/collection'
 import type { MatchRecord } from '../../store/records'
-import { withBase } from '../../utils/assets'
+import { miniArt, withBase } from '../../utils/assets'
 import styles from './ProgressBoard.module.css'
 
 const RING = 2 * Math.PI * 17
@@ -76,7 +76,7 @@ export function ProgressBoard({ records, daily, now }: { records: readonly Match
           </li>)}
         </ol>
         {week.star && <div className={styles.star}>
-          <img src={withBase(week.star.card.art.webp)} alt="" loading="lazy" />
+          <img src={miniArt(week.star.card.art.webp)} alt="" loading="lazy" />
           <p><small>Carta de la semana</small><strong>{week.star.card.name}</strong><span>{week.star.amount} de daño en tus mejores golpes</span></p>
         </div>}
       </>}

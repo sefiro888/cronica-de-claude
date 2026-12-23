@@ -25,7 +25,7 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
   },
   arcane: {
     power: ['Silencio. Ahora hablan las runas.', 'La séptima runa lo ha previsto.'],
-    hurt: ['Una grieta en el cálculo... la corregiré.', 'Interesante. Doloroso, pero interesante.'],
+    hurt: ['Una grieta en el cálculo… la corregiré.', 'Interesante. Doloroso, pero interesante.'],
     win: ['Todo ocurrió como estaba escrito.', 'La ecuación está resuelta.'],
   },
   nature: {
@@ -35,7 +35,7 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
   },
   order: {
     power: ['¡Por la Luz Eterna!', 'Que la égida nos cubra a todos.'],
-    hurt: ['Mi fe no se resquebraja tan fácil.', 'La luz se tambalea... pero no se apaga.'],
+    hurt: ['Mi fe no se resquebraja tan fácil.', 'La luz se tambalea… pero no se apaga.'],
     win: ['El orden ha sido restaurado.', 'La Luz no conoce derrota.'],
   },
   shadow: {
@@ -45,7 +45,7 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
   },
   void: {
     power: ['Mira el vacío. Te devuelve la mirada.', 'Aquí termina la orilla del mundo.'],
-    hurt: ['El vacío no siente... casi.', 'Has abierto una grieta. Error.'],
+    hurt: ['El vacío no siente… casi.', 'Has abierto una grieta. Error.'],
     win: ['Nada. Eso es lo que queda de ti.', 'El vacío te ha tragado.'],
   },
   duna: {
@@ -85,7 +85,7 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
   },
   plaga: {
     power: ['El brote está listo. Respira hondo.', 'Toses, ¿verdad? Ya es tarde.'],
-    hurt: ['El contagio no se detiene por un golpe.', 'Me has tocado... y ahora tú también lo llevas.'],
+    hurt: ['El contagio no se detiene por un golpe.', 'Me has tocado… y ahora tú también lo llevas.'],
     win: ['Paciente cero, paciente final.', 'Todos acaban enfermando.'],
   },
   marea: {
@@ -99,7 +99,7 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
     win: ['Forjado, templado y terminado.', 'El metal siempre gana.'],
   },
   goblins: {
-    power: ['¿Y si... funciona? ¡Ja!', '¡Mecha encendida! ¡Corred!'],
+    power: ['¿Y si… funciona? ¡Ja!', '¡Mecha encendida! ¡Corred!'],
     hurt: ['¡Ay! ¡Eso no estaba en el plan!', 'Perdí otra ceja. Da igual, ¡seguimos!'],
     win: ['¡Lo sabía! ¡Bueno, casi!', '¡Gané! ¿Alguien ha visto mi dedo?'],
   },
@@ -109,7 +109,7 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
     win: ['El cuadro no se ha roto.', 'Victoria, y en buen orden.'],
   },
   kalevala: {
-    power: ['Escucha mi canto... y húndete.', 'El pantano te llama por tu nombre.'],
+    power: ['Escucha mi canto… y húndete.', 'El pantano te llama por tu nombre.'],
     hurt: ['Un verso roto. Cantaré otro.', 'El canto no se calla tan fácil.'],
     win: ['El canto ha terminado. Tú también.', 'Duerme bajo el agua.'],
   },

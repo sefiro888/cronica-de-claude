@@ -677,7 +677,7 @@
 .mulliganCard { width: 132px; overflow: hidden; padding: 0 0 10px; border: 1px solid rgba(255,255,255,.14); color: var(--ivory); background: #11131a; cursor: pointer; }
 .mulliganCard:hover { border-color: var(--line-bright); transform: translateY(-3px); }
 .mulliganCard[data-selected="true"] { border-color: var(--danger); box-shadow: 0 0 18px rgba(255,86,72,.22); transform: translateY(5px); filter: saturate(.65); }
-.mulliganCard img { width: 100%; height: 105px; display: block; object-fit: cover; }
+.mulliganCard > img { width: 100%; height: 105px; display: block; object-fit: cover; }
 .mulliganCard strong { display: block; height: 35px; padding: 8px 6px 0; font: 500 12px var(--display); }
 .mulliganCard span { display: block; color: #807d76; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
 .mulliganCard[data-selected="true"] span { color: #ff9b8f; }
@@ -783,7 +783,7 @@
      cada una recupera ancho y el nombre cabe en dos líneas. */
   .mulliganCards { flex-wrap: wrap; gap: 8px; margin: 18px 0; }
   .mulliganCard { width: calc(33.333% - 6px); }
-  .mulliganCard img { height: 84px; }
+  .mulliganCard > img { height: 84px; }
   .mulliganCard strong {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
     height: auto; min-height: 2.5em; padding: 6px 5px 0; overflow: hidden;

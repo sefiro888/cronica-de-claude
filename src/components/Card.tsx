@@ -3,7 +3,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from 'rea
 
 import { FACTION_IDS, type CardDefinition, type CardType, type ManaCost } from '../game/types';
 import { useCollection } from '../store/collection';
-import { withBase } from '../utils/assets';
+import { MINI_WIDTH, miniArt, withBase } from '../utils/assets';
 import { FactionSigil, FACTION_LABELS } from './FactionSigil';
 import { GlossaryText } from './GlossaryText';
 import { RarityGem, RARITY_LABELS } from './RarityGem';
@@ -103,7 +103,10 @@ const buildPlaceholder = (card: CardDefinition): string => {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 };
 
-function CardArtwork({ card, eager }: { readonly card: CardDefinition; readonly eager: boolean }) {
+/** Lo que ocupa la ilustración en pantalla, para que el navegador elija entre la miniatura y la grande. */
+const ART_WIDTH: Readonly<Partial<Record<CardSize, string>>> = { thumbnail: '110px', board: '130px', hand: '190px', gallery: '260px' };
+
+function CardArtwork({ card, eager, size }: { readonly card: CardDefinition; readonly eager: boolean; readonly size: CardSize }) {
   const placeholder = useMemo(() => buildPlaceholder(card), [card]);
   // La lámina alternativa cambia lo que devuelve `withBase`: hay que volver a preguntar cuando se elige otra.
   useCollection((state) => state.artVariants[card.id]);
@@ -111,9 +114,13 @@ function CardArtwork({ card, eager }: { readonly card: CardDefinition; readonly 
   const [sourceIndex, setSourceIndex] = useState(0);
 
   const source = sources[sourceIndex] ?? placeholder;
+  const mini = miniArt(card.art.webp);
+  const width = ART_WIDTH[size];
+  const choice = sourceIndex === 0 && width && mini !== source ? { srcSet: `${mini} ${MINI_WIDTH}w, ${source} 640w`, sizes: width } : undefined;
   return (
     <img
       className={styles.artImage}
+      {...choice}
       src={source}
       alt={card.art.alt}
       draggable={false}
@@ -331,6 +338,7 @@ export function Card({
 
       <div className={styles.artwork}>
         <CardArtwork
+          size={size}
           key={`${card.id}-${card.art.webp}-${card.art.fallback}`}
           card={card}
           eager={size === 'hand' || size === 'board' || size === 'inspect'}

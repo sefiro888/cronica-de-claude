@@ -14,6 +14,8 @@ export type ScenarioId = 'auto' | 'aether-citadel' | 'sanctuary' | 'caldera' | '
   | 'llanura-centauros' | 'laberinto-minotauros' | 'bastion-orcos' | 'ciudadela-alba' | 'carcel-grillete'
 export type AiDifficulty = 'easy' | 'normal' | 'hard' | 'master'
 export type UiTextScale = 'normal' | 'large' | 'xlarge'
+export type HintDelay = 'instant' | 'normal' | 'calm' | 'never'
+export const HINT_DELAY_MS: Readonly<Record<HintDelay, number>> = { instant: 0, normal: 450, calm: 1100, never: 0 }
 /** Rival espejo (2.7): valor de `opponentDeckId` que pide jugar contra tu propio mazo. */
 export const MIRROR_RIVAL = 'espejo'
 
@@ -121,6 +123,8 @@ export interface PreferencesState {
   largeBoardCursor: boolean
   /** F68: multiplicador de sensibilidad al girar o acercar la cámara. */
   cameraSensitivity: number
+  /** Cuánto se espera antes de enseñar una ayuda emergente (F70). */
+  hintDelay: HintDelay
   /** F69: invierte el sentido del giro horizontal de la cámara. */
   invertCameraOrbit: boolean
   /** F64: subtítulos discretos en pantalla para señales sonoras tácticas. */
@@ -176,6 +180,7 @@ export interface PreferencesState {
   setLeftHanded: (enabled: boolean) => void
   setLargeBoardCursor: (enabled: boolean) => void
   setCameraSensitivity: (value: number) => void
+  setHintDelay: (value: HintDelay) => void
   setInvertCameraOrbit: (enabled: boolean) => void
   setSoundCaptions: (enabled: boolean) => void
   setBatterySaver: (enabled: boolean) => void
@@ -225,6 +230,7 @@ const defaults = {
   leftHanded: false,
   largeBoardCursor: false,
   cameraSensitivity: 1,
+  hintDelay: 'normal' as HintDelay,
   invertCameraOrbit: false,
   soundCaptions: false,
   batterySaver: false,
@@ -284,6 +290,7 @@ export const usePreferences = create<PreferencesState>()(
       setUiHighContrast: (uiHighContrast) => set({ uiHighContrast }),
       setLeftHanded: (leftHanded) => set({ leftHanded }),
       setLargeBoardCursor: (largeBoardCursor) => set({ largeBoardCursor }),
+      setHintDelay: (hintDelay) => set({ hintDelay }),
       setCameraSensitivity: (cameraSensitivity) => set({ cameraSensitivity: Math.max(0.5, Math.min(2, cameraSensitivity)) }),
       setInvertCameraOrbit: (invertCameraOrbit) => set({ invertCameraOrbit }),
       setSoundCaptions: (soundCaptions) => set({ soundCaptions }),

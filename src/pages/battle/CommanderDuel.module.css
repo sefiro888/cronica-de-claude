@@ -25,6 +25,8 @@
 .versus span { font-size: 7px; letter-spacing: .1em; text-transform: uppercase; }
 @keyframes artArrival { from { opacity: .1; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
 .duel[data-reduced-motion] .art { animation: none; }
+/* A 768 de alto, las diez cartas y su botón mandan: el retrato cede sitio. */
+@media (max-height: 790px) and (min-width: 761px) { .wing.wing { height: 104px; } }
 @media (max-height: 820px) {
   .wing { height: 154px; }
   .identity { top: 11px; }

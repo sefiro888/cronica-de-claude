@@ -87,7 +87,7 @@ con 1846 cambios y contiene:
 
 **Se rescata, no se rehace.**
 
-- 🟢 1.1 **Trabajo de `cronicasss`: YA ESTÁ TRAÍDO A ESTE PROYECTO (23 dic.).**
+- 🟢 1.1 <!-- interno --> **Trabajo de `cronicasss`: YA ESTÁ TRAÍDO A ESTE PROYECTO (23 dic.).**
   Se copió tal cual, **sin commit**, a la copia de trabajo de este
   repositorio:
   - 85 archivos modificados;
@@ -176,12 +176,12 @@ con 1846 cambios y contiene:
   - logros de primera vez;
   - Liga: jornada ganada, 1 sobre; campeón de copa, 5 sobres.
   - _hecho el 23 dic.; cada premio se cobra una sola vez_
-- 🟢 1.12 **Campeones del Alba y Proscritos del Grillete**, rescatados de
+- 🟢 1.12 **Dos pueblos nuevos: Campeones del Alba y Proscritos del Grillete.** Rescatados de
   `cronicasss`.
   - Comprueba que siguen la regla de personajes inventados.
   - Comprueba que tienen escenario, comandante, mazo y que entran en la Liga.
   - _hecho el 23 dic.; mazo, comandante, escenario, suelo, medallón, marco y Liga; personajes inventados_
-- 🟢 1.13 **Mazos** (F71–F80):
+- 🟢 1.13 (F71–F80) **Mazos a tu medida**:
   - probar un mazo contra la IA con un clic;
   - favoritos y orden;
   - notas por mazo;
@@ -339,7 +339,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 - 🟢 7.3 (113) Narrador en texto: una frase al empezar y en los giros. Se apaga en
   Ajustes. Voz grabada: no hay audio libre adecuado; queda solo el texto.
 - 🟢 7.4 (115) Tres misiones diarias, locales y sin castigo; dan Esquirlas y huellas.
-- 🟢 7.5 (118) Unido a la forja con Esquirlas de la fase 1: es el mismo taller.
+- 🟢 7.5 (118) Taller de cartas, unido a la forja con Esquirlas. Es el mismo de la fase 1.
 - 🟢 7.6 (119) 28 mazos temáticos, uno por facción, al llegar a Campeón con ella.
 - 🟢 7.7 (120) Temporadas cosméticas por estación, con título, marco y dorso.
 - 🟢 7.8 (123) Cada título cuenta su historia en el perfil del Álbum.
@@ -353,7 +353,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 - 🟢 8.1 (97) Campos pulidos: revisados los 28 en captura; casillas con luz en el canto en vez de pintura
   plana, estandartes con la Esencia de cada facción, Caldera con basalto y resplandor de lava, humo con volutas.
-- 🟢 8.2 (F30–F44), todas:
+- 🟢 8.2 (F30–F44) Un campo de batalla y unos menús más vivos, todas:
   - expresiones del comandante;
   - transición del menú a la batalla;
   - sombras de nubes;
@@ -371,7 +371,7 @@ esquiva animada mentiría sobre lo que ha pasado.
   - fondos de pantalla descargables.
 - 🟡 8.3 (108) Cada facción tiene su motivo y cada escenario su ambiente, sintetizados. Música propia por facción: sigue con síntesis. Música grabada
   solo si aparece una con licencia libre adecuada; si no, se queda 🟡.
-- 🟢 8.4 (F45–F52), todas:
+- 🟢 8.4 (F45–F52) Sonidos con intención, todas:
   - sonido por palabra clave;
   - grito por tipo de criatura;
   - sonido al pasar el ratón por la mano;
@@ -385,9 +385,9 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 9 · Rendimiento y técnica
 
-- ⬜ 9.1 (86) Instanciar losas y decoración. Solo si las capturas antes y
+- ⬜ 9.1 (86) <!-- interno --> Instanciar losas y decoración. Solo si las capturas antes y
   después son idénticas; si cambia el aspecto, se deja ⛔.
-- ⬜ 9.2 (F53–F62):
+- ⬜ 9.2 (F53–F62) Más ligero y más fiable:
   - modo ahorro de batería;
   - medidor de memoria;
   - jugar sin conexión;
@@ -416,7 +416,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 11 · Calidad y entrega
 
-- ⬜ 11.1 (F92–F99):
+- ⬜ 11.1 (F92–F99) Calidad que se comprueba sola:
   - prueba de una partida completa contra la IA;
   - capturas de referencia por escenario;
   - versión visible en Ajustes;
@@ -425,9 +425,9 @@ esquiva animada mentiría sobre lo que ha pasado.
   - reproducir una partida desde su registro;
   - revisión de erratas;
   - página de licencias automática.
-- ⬜ 11.2 (142) Una rama y un PR por bloque, si ayuda al trabajo sin parar. Si
+- ⬜ 11.2 (142) <!-- interno --> Una rama y un PR por bloque, si ayuda al trabajo sin parar. Si
   solo estorba, se queda en `main` y se apunta.
-- ⬜ 11.3 (149) Hoja de ruta pública: una página dentro del juego, generada a
+- ⬜ 11.3 (149) Hoja de ruta dentro del juego. Una página generada a
   partir de este plan.
 
 ---

@@ -179,6 +179,13 @@ export const opponentForFloor = (run: TowerRun, floor: number): string | undefin
   }
   return towerOpponents(run.deckId, run.seed)[floor - 1]
 }
+/** Quién puede esperar en el piso siguiente: uno, o los de cada camino si aún no se ha elegido. */
+export const nextOpponents = (run: TowerRun): readonly string[] => {
+  const floor = run.floor + 1
+  const known = opponentForFloor(run, floor)
+  if (known) return [known]
+  return towerVariant(run) === 'paths' && floor < towerFloorCount(run) ? towerRoutes({ ...run, floor }).map(({ deckId }) => deckId) : []
+}
 export const commanderOfDeck = (deckId: string | undefined): string => {
   const deck = STARTER_DECKS.find((candidate) => candidate.id === deckId)
   return (deck && COMMANDER_BY_ID[deck.commanderId]?.name) ?? '—'

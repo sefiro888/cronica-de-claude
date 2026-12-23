@@ -1,4 +1,6 @@
 import { Component, type ReactNode } from 'react'
+import { CrashScreen } from './CrashScreen'
+import { noteError } from './services/crashReport'
 
 const RELOAD_FLAG = 'cronicas-chunk-reload'
 
@@ -12,7 +14,8 @@ interface Props {
 }
 
 interface State {
-  readonly hasError: boolean
+  readonly error?: unknown
+  readonly failed: boolean
 }
 
 /**
@@ -26,13 +29,14 @@ interface State {
  * actual, que ya apunta a los hashes vigentes.
  */
 export class ChunkErrorBoundary extends Component<Props, State> {
-  state: State = { hasError: false }
+  state: State = { failed: false }
 
-  static getDerivedStateFromError(): State {
-    return { hasError: true }
+  static getDerivedStateFromError(error: unknown): State {
+    return { error, failed: true }
   }
 
   componentDidCatch(error: unknown): void {
+    noteError(error)
     if (!isChunkLoadError(error)) return
     if (window.sessionStorage.getItem(RELOAD_FLAG)) return
     window.sessionStorage.setItem(RELOAD_FLAG, '1')
@@ -40,7 +44,7 @@ export class ChunkErrorBoundary extends Component<Props, State> {
   }
 
   render(): ReactNode {
-    if (this.state.hasError) return null
+    if (this.state.failed) return <CrashScreen outdated={isChunkLoadError(this.state.error)} />
     return this.props.children
   }
 }

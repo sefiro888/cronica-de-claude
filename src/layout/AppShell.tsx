@@ -9,6 +9,8 @@ import { playSynthCue, subscribeSoundCaptions } from '../services/audio'
 import { useAudioMix, useSoundtrack } from '../services/useAudioMix'
 import { AchievementToast } from '../components/AchievementToast'
 import { CardPalette } from './CardPalette'
+import { HintLayer } from './HintLayer'
+import { warmPages } from './warmPages'
 import { withBase } from '../utils/assets'
 import styles from './AppShell.module.css'
 
@@ -54,6 +56,13 @@ export function AppShell() {
   const [caption, setCaption] = useState<string | null>(null)
   const isBattle = location.pathname === '/battle'
   useAudioMix()
+
+  // En batalla no: los ratos libres de la partida son para la partida.
+  useEffect(() => {
+    if (isBattle) return undefined
+    const timer = window.setTimeout(warmPages, 2500)
+    return () => window.clearTimeout(timer)
+  }, [isBattle])
 
   useEffect(() => {
     document.documentElement.dataset.textScale = uiTextScale
@@ -122,6 +131,7 @@ export function AppShell() {
           en ambas, cada navegación entre /battle y el resto la remontaría y
           perdería el registro de qué logros ya se anunciaron en esta sesión. */}
       <AchievementToast />
+      <HintLayer />
       {!isBattle && <CardPalette />}
       {isBattle ? (
         <Outlet />

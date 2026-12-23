@@ -50,7 +50,7 @@ const ARTIST_CREDITS: Readonly<Record<string, string>> = Object.freeze({
   'fuente-furia': 'L. Valcazar, M. Iriarte & Taller de Luz Volcanica',
   'sabueso-brasa': 'V. Sanz, I. Rauk & Taller de Bestiario Igneo',
   'berserker-ignivoro': 'A. Montiel, C. Nervo & Taller de Oleo Heroico',
-  'dragon-caldera': 'S. Aranda, D. Korr & Taller de Mural Epico',
+  'dragon-caldera': 'S. Aranda, D. Korr & Taller de Mural Épico',
   'lluvia-ceniza': 'N. Beltran, E. Ros & Taller de Atmosfera Negra',
   'forja-carmesi': 'P. Duarte, L. Maceira & Taller de Metal Ritual',
   'lancera-magma': 'R. Astar, M. Quiral & Taller de Figura Dinamica',

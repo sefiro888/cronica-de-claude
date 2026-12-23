@@ -12,7 +12,7 @@ import { CRAFT_COST, factionDiscoveryProgress, isCardDiscovered, useCollection }
 import { copyLimit, describeDeckChange, randomDeck, useDecks, validatePlayerDeck } from '../../store/decks'
 import { usePreferences } from '../../store/preferences'
 import { FACTION_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../../utils/cardLabels'
-import { withBase } from '../../utils/assets'
+import { miniArt, withBase } from '../../utils/assets'
 import { commanderFace } from '../../utils/commanderArt'
 import { decodeDeckCode, encodeDeckCode } from '../../utils/deckCode'
 import { deckImage, downloadBlob } from '../../utils/deckImage'
@@ -344,7 +344,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
               <article className={styles.entry} key={card.id} data-picked={comparing?.includes(card.id) || undefined} style={card.faction === selected.faction ? undefined : { '--accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties} data-ally={card.faction === selected.faction ? undefined : true}>
                 <button type="button" className={styles.entryInfo} onClick={() => pick(card.id)} aria-label={`Ver la ficha de ${card.name}`}>
                   <span className={styles.costGem}>{card.type === 'mana' ? '◆' : costOf(card)}</span>
-                  <img src={withBase(card.art.webp)} alt="" loading="lazy" decoding="async" />
+                  <img src={miniArt(card.art.webp)} alt="" loading="lazy" decoding="async" />
                   <span className={styles.name}><strong>{card.name}</strong><small>{TYPE_LABELS[card.type]} · {RARITY_LABELS[card.rarity]}{card.unique ? ' · Única' : ''}</small></span>
                 </button>
                 <div className={styles.counter}>
@@ -375,7 +375,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
                 <div className={styles.poolCard} key={card.id} data-picked={comparing?.includes(card.id) || undefined}>
                   <button type="button" className={styles.entryInfo} onClick={() => pick(card.id)} aria-label={`Ver la ficha de ${card.name}`}>
                     <span className={styles.costGem}>{card.type === 'mana' ? '◆' : costOf(card)}</span>
-                    <img src={withBase(card.art.webp)} alt="" loading="lazy" decoding="async" />
+                    <img src={miniArt(card.art.webp)} alt="" loading="lazy" decoding="async" />
                     <span className={styles.name}><strong>{card.name}</strong><small>{TYPE_LABELS[card.type]} · {RARITY_LABELS[card.rarity]}{card.unique ? ' · Única' : ''}</small></span>
                   </button>
                   <button type="button" className={styles.add} onClick={() => changeCount(card, 1)} aria-label={`Añadir ${card.name} al mazo`}>+</button>
@@ -384,7 +384,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
                 <div className={styles.lockedRow} key={card.id} data-testid="fila-bloqueada">
                   <button type="button" className={styles.entryInfo} onClick={() => setForging(card)} aria-label={`Carta por descubrir número ${card.collectorNumber}, ${RARITY_LABELS[card.rarity]}`}>
                     <span className={styles.costGem}>{costOf(card)}</span>
-                    <span className={styles.unknown} style={{ backgroundImage: `url(${withBase(card.art.webp)})` }}><b>?</b></span>
+                    <span className={styles.unknown} style={{ backgroundImage: `url(${miniArt(card.art.webp)})` }}><b>?</b></span>
                     <span className={styles.name}><strong>Por descubrir</strong><small>{TYPE_LABELS[card.type]} · {RARITY_LABELS[card.rarity]} · N.º {card.collectorNumber}</small></span>
                   </button>
                   <button type="button" className={styles.forge} disabled={shards < CRAFT_COST[card.rarity]} onClick={() => setForging(card)} aria-label={`Forjar esta carta por ${CRAFT_COST[card.rarity]} Esquirlas`}>{CRAFT_COST[card.rarity]} ✦</button>

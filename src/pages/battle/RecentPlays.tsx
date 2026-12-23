@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
 import type { RecentPlay } from '../../battle/presentation'
-import { withBase } from '../../utils/assets'
+import { miniArt, withBase } from '../../utils/assets'
 import styles from './RecentPlays.module.css'
 
 interface RecentPlaysProps {
@@ -45,7 +45,7 @@ export function RecentPlays({ plays, me, onInspect }: RecentPlaysProps) {
               aria-label={description}
               title={description}
             >
-              {art && <img src={withBase(art.webp)} alt="" onError={(event) => { event.currentTarget.src = withBase(art.fallback) }} />}
+              {art && <img src={miniArt(art.webp)} alt="" onError={(event) => { event.currentTarget.src = withBase(art.fallback) }} />}
               <span className={styles.kind} aria-hidden="true">{KIND_ICON[play.kind]}</span>
               <span className={styles.tip} aria-hidden="true">
                 <small>{play.owner === me ? 'Tú' : 'Rival'} · {KIND_LABEL[play.kind]}</small>

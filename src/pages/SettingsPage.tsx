@@ -1,11 +1,13 @@
+import { Link } from 'react-router-dom'
 import { PACE_LABELS, PRESENTATION_PACES, type PresentationPace } from '../battle/presentation'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { useOpening } from '../intro/openingStore'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import { useState } from 'react'
-import { DIFFICULTY_OPTIONS, usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type ScenarioId, type UiTextScale } from '../store/preferences'
+import { DIFFICULTY_OPTIONS, usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type HintDelay, type ScenarioId, type UiTextScale } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 import { OptionalRulesSection } from './settings/OptionalRulesSection'
+import { downloadCrashReport } from '../services/crashReport'
 import { PerfLogPanel } from './settings/PerfLogPanel'
 import { RivalMemory } from './settings/RivalMemory'
 import { Toggle } from './settings/Toggle'
@@ -49,32 +51,16 @@ const UI_TEXT_SCALE_OPTIONS: readonly { value: UiTextScale; label: string }[] = 
   { value: 'xlarge', label: 'Muy grande (+25 %)' },
 ]
 
+const HINT_DELAYS: readonly { value: HintDelay; label: string; hint: string }[] = [
+  { value: 'instant', label: 'Al instante', hint: 'Salen nada más pasar por encima.' },
+  { value: 'normal', label: 'Normales', hint: 'Esperan casi medio segundo.' },
+  { value: 'calm', label: 'Tranquilas', hint: 'Esperan más de un segundo: solo salen si te paras.' },
+  { value: 'never', label: 'Nunca', hint: 'No sale ninguna. Las reglas siguen en la ficha y en el glosario.' },
+]
+
 export function SettingsPage() {
   const settings = usePreferences()
   const [keyNotice, setKeyNotice] = useState<string>()
-  const downloadDiagnostics = () => {
-    const payload = {
-      version: __APP_VERSION__,
-      timestamp: new Date().toISOString(),
-      userAgent: navigator.userAgent,
-      viewport: { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio },
-      preferences: {
-        graphicsQuality: settings.graphicsQuality,
-        effectsIntensity: settings.effectsIntensity,
-        batterySaver: settings.batterySaver,
-        aiDifficulty: settings.aiDifficulty,
-        uiTextScale: settings.uiTextScale,
-        uiHighContrast: settings.uiHighContrast,
-      },
-    }
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `cronicas-nexo-diagnostico-${Date.now()}.json`
-    link.click()
-    URL.revokeObjectURL(url)
-  }
   const volumes = [
     ['masterVolume', 'Volumen general'],
     ['musicVolume', 'Música'],
@@ -147,7 +133,7 @@ export function SettingsPage() {
             </select>
             <output>{EFFECTS_OPTIONS.find((option) => option.value === settings.effectsIntensity)?.hint}</output>
           </div>
-          <Toggle label="Modo ahorro de batería" hint="Limita la tasa de refresco en 3D y reduce partículas para alargar la batería." pressed={settings.batterySaver} onChange={settings.setBatterySaver} />
+          <Toggle label="Modo ahorro de batería" hint="El tablero se dibuja a 30 imágenes por segundo, sin sombras y con la mitad de partículas." pressed={settings.batterySaver} onChange={settings.setBatterySaver} />
           <Toggle label="Mostrar rendimiento" hint="FPS, llamadas de dibujo, memoria y texturas durante la batalla." pressed={settings.showPerfTelemetry} onChange={settings.setShowPerfTelemetry} />
           {settings.showPerfTelemetry && <PerfLogPanel />}
           <div className={styles.control}>
@@ -217,6 +203,13 @@ export function SettingsPage() {
             <input id="cameraSensitivity" type="range" min="0.5" max="2" step="0.1" value={settings.cameraSensitivity} onChange={(event) => settings.setCameraSensitivity(Number(event.target.value))} />
             <output>×{settings.cameraSensitivity.toFixed(1)}</output>
           </div>
+          <div className={styles.control}>
+            <label htmlFor="hintDelay">Ayudas emergentes</label>
+            <select id="hintDelay" className={styles.select} value={settings.hintDelay} onChange={(event) => settings.setHintDelay(event.target.value as HintDelay)}>
+              {HINT_DELAYS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </select>
+            <output>{HINT_DELAYS.find(({ value }) => value === settings.hintDelay)?.hint}</output>
+          </div>
           <div className={styles.control} data-testid="key-bindings">
             <label>Atajos de teclado en la batalla</label>
             <div className={styles.keyBindings}>
@@ -277,9 +270,9 @@ export function SettingsPage() {
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
             <button className={styles.reset} onClick={settings.reset}>Restaurar valores</button>
-            <button type="button" className={styles.select} onClick={downloadDiagnostics}>Descargar informe local</button>
+            <button type="button" className={styles.select} onClick={downloadCrashReport}>Descargar informe local</button>
           </div>
-          <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · {__APP_VERSION__}</p>
+          <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · {__APP_VERSION__} · <Link to="/hoja-de-ruta" className={styles.inlineAction}>Hoja de ruta</Link> · <Link to="/licencias" className={styles.inlineAction}>Licencias</Link></p>
         </section>
       </div>
     </div>

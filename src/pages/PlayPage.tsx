@@ -20,7 +20,7 @@ import { useRecords } from '../store/records'
 import { useProgress } from '../progress/store'
 import { factionRankLine, rankFromWins } from '../store/factionRank'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
-import { withBase } from '../utils/assets'
+import { miniArt, withBase } from '../utils/assets'
 import stage from './play/DuelStage.module.css'
 import styles from './PlayPage.module.css'
 
@@ -90,7 +90,7 @@ export function PlayPage() {
             <div className={stage.insignia} aria-label="Cartas insignia" role="group">
               {DECK_SHOWCASE[deck.faction]?.map((cardId) => {
                 const card = CARD_BY_ID[cardId]
-                return card ? <img key={cardId} src={withBase(card.art.webp)} alt={card.name} title={card.name} /> : null
+                return card ? <img key={cardId} src={miniArt(card.art.webp)} alt={card.name} title={card.name} /> : null
               })}
             </div>
             {leaders.length > 1 && (

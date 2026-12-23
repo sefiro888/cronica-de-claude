@@ -168,6 +168,7 @@ export function HomePage() {
             <ul>{note.items.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         ))}
+        <p><Link to="/hoja-de-ruta">Ver la hoja de ruta: lo hecho y lo que viene</Link></p>
       </details>
     </div>
   )

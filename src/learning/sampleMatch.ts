@@ -8,6 +8,7 @@ import { actionDescription } from '../battle/actionDescription'
 import { castImpact } from '../battle/castImpact'
 import { miniNexus, miniPieces, type MiniFrame } from './miniFrame'
 import { SAMPLE_SEEDS } from './sampleSeeds'
+import { playTape, type MatchTape } from '../game/tape'
 
 export interface SampleFrame extends MiniFrame {
   readonly turn: number
@@ -49,6 +50,29 @@ const purpose = (before: MatchState, action: GameAction, after: MatchState, me: 
   return alive(action.attackerId) ? 'La deja tocada para rematarla después.' : 'El contragolpe la destruye: atacar cuerpo a cuerpo tiene su riesgo.'
 }
 
+/** Fuentes, pases y manos iniciales no se paran a enseñar: ralentizan sin contar nada. */
+const QUIET: ReadonlySet<GameAction['type']> = new Set<GameAction['type']>(['play-resource', 'end-turn', 'draw', 'resolve-choice'])
+
+const frameOf = (before: MatchState, played: GameAction, state: MatchState, names: Readonly<Record<PlayerId, string>>, taught?: Set<string>): SampleFrame => {
+  // Una elección o una reacción puede ser de quien no tiene el turno.
+  const me = played.playerId ?? before.activePlayer
+  const impact = castImpact(before, state)
+  const changes = new Map(impact.pieces.map((piece) => [piece.instanceId, piece.changes]))
+  const pieces = miniPieces(state).map((piece) => ({ ...piece, changes: changes.get(piece.id) }))
+  const fallen = miniPieces(before).filter(({ id }) => !pieces.some((piece) => piece.id === id)).map((piece) => ({ ...piece, health: 0, changes: changes.get(piece.id) }))
+  const card = cardOf(before, played, me)
+  const term = card && taught && TERMS.find(({ entry, pattern }) => !taught?.has(entry.id) && pattern.test(card.rules))?.entry
+  if (term) taught?.add(term.id)
+  const text = actionDescription(before, played, state.animations)
+  return {
+    title: state.winner ? `Gana ${names[state.winner]}` : `Turno ${before.turn} · ${names[me]}`,
+    caption: [text, card?.rules, purpose(before, played, state, me)].filter(Boolean).join(' '),
+    pieces: [...pieces, ...fallen], nexus: miniNexus(state), turn: before.turn, by: me,
+    focus: focusOf(played) ?? state.board.find(({ instanceId }) => !before.board.some((piece) => piece.instanceId === instanceId))?.instanceId,
+    ...(term ? { lesson: { term: term.label, text: term.definition } } : {}),
+  }
+}
+
 /**
  * Partida de ejemplo de una facción (F25), jugada por la IA en los dos lados.
  *
@@ -81,23 +105,18 @@ export function* sampleMatch(faction: FactionId, seed = SAMPLE_SEEDS[faction][0]
     const before = state
     state = result.state
     if (state.activePlayer !== me) skipped = new Set()
-    // Fuentes, pases y manos iniciales no se paran a enseñar: ralentizan sin contar nada.
-    if (['play-resource', 'end-turn', 'draw', 'mulligan', 'resolve-choice'].includes(played.type) && !state.winner) continue
+    if (QUIET.has(played.type) && !state.winner) continue
+    yield frameOf(before, played, state, names, taught)
+  }
+}
 
-    const impact = castImpact(before, state)
-    const changes = new Map(impact.pieces.map((piece) => [piece.instanceId, piece.changes]))
-    const pieces = miniPieces(state).map((piece) => ({ ...piece, changes: changes.get(piece.id) }))
-    const fallen = miniPieces(before).filter(({ id }) => !pieces.some((piece) => piece.id === id)).map((piece) => ({ ...piece, health: 0, changes: changes.get(piece.id) }))
-    const card = cardOf(before, played, me)
-    const term = card && TERMS.find(({ entry, pattern }) => !taught.has(entry.id) && pattern.test(card.rules))?.entry
-    if (term) taught.add(term.id)
-    const text = actionDescription(before, played, state.animations)
-    yield {
-      title: state.winner ? `Gana ${names[state.winner]}` : `Turno ${before.turn} · ${names[me]}`,
-      caption: [text, card?.rules, purpose(before, played, state, me)].filter(Boolean).join(' '),
-      pieces: [...pieces, ...fallen], nexus: miniNexus(state), turn: before.turn, by: me,
-      focus: focusOf(played) ?? state.board.find(({ instanceId }) => !before.board.some((piece) => piece.instanceId === instanceId))?.instanceId,
-      ...(term ? { lesson: { term: term.label, text: term.definition } } : {}),
-    }
+/** Una partida propia vuelta a jugar desde su cinta (F97), con las mismas viñetas. */
+export function* tapeFrames(tape: MatchTape): Generator<SampleFrame, void> {
+  const { opening } = tape
+  const names = { player: COMMANDER_BY_ID[opening.players.player.commanderId]?.name ?? 'Tú', ai: COMMANDER_BY_ID[opening.players.ai.commanderId]?.name ?? 'Rival' }
+  yield { title: 'La mesa', caption: `${names.player} (abajo) contra ${names.ai} (arriba).`, pieces: miniPieces(opening), nexus: miniNexus(opening), turn: opening.turn, by: opening.activePlayer }
+  for (const { before, move, after } of playTape(tape)) {
+    if (move.type === 'mulligan' || move.type === 'scry' || (QUIET.has(move.type) && !after.winner)) continue
+    yield frameOf(before, move, after, names)
   }
 }

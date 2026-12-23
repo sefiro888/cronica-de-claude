@@ -13,6 +13,8 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     date: '23 de diciembre de 2026',
     title: 'El despertar del Nexo',
     items: [
+      'Los despojos de los orcos son por fin restos de batalla: escudo partido y hacha, yelmo con su espada clavada o un estandarte roto sobre calaveras. Al devorarlos, desaparecen en un remolino.',
+      'Cada pueblo deja su huella en el tablero: puertas enanas de bronce que se abren de verdad, niebla corsaria que se arremolina, raíces y setas en la red de los hongos, tierra agrietada donde Furia abrasa y una poza donde duerme cada unidad hundida por el canto.',
       'Vuelve el duelo contra un amigo: crea una sala en Multijugador, pásale el enlace y jugad cada uno desde su ordenador.',
       'Entrar en batalla es cruzar una puerta: el campo de tu facción se parte en dos y detrás te espera el duelo.',
       'Las cartas que devuelves en la mano inicial vuelan al mazo, y el mazo se baraja delante de ti.',

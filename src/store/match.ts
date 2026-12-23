@@ -28,6 +28,8 @@ import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
 import { actionSpot, tallyTurnDamage, type TurnDamage } from './turnTally'
 import { rivalryOpening } from '../game/rivalries'
+import type { TapeMove } from '../game/tape'
+import { openTape, recordOnTape, rewindTape } from './matchTape'
 import { NO_FALLEN, countFallen, type FallenCount } from '../progress/fallen'
 
 /**
@@ -199,7 +201,8 @@ interface MatchStore {
   /** Arranca la partida a partir de un MatchState ya construido (multijugador: lo crea el anfitrión y lo recibe el invitado). */
   startFromMatch: (match: MatchState, mode?: 'skirmish' | 'adventure') => void
   dispatch: (action: GameAction) => boolean
-  replaceMatch: (match: MatchState, message?: string) => void
+  /** `move` es la jugada que ha llevado hasta aquí; sin ella se entiende que se vuelve atrás. */
+  replaceMatch: (match: MatchState, message?: string, move?: TapeMove) => void
   advanceEvent: () => void
   finishEvent: () => void
   skipAnimations: () => void
@@ -426,6 +429,7 @@ export const useMatchStore = create<MatchStore>()(
       boardLayout: setup?.boardLayout ?? boardLayoutForScenario(chosenScenario),
     })
     const cleaned = clearAnimationQueue(restoreThreeDimensionalBoard(match))
+    openTape(cleaned)
     set({
       ...initialState,
       match: cleaned,
@@ -443,6 +447,7 @@ export const useMatchStore = create<MatchStore>()(
   },
   startFromMatch: (match, mode = 'skirmish') => {
     const cleaned = clearAnimationQueue(restoreThreeDimensionalBoard(match))
+    openTape(cleaned)
     set({
       ...initialState,
       match: cleaned,
@@ -477,6 +482,7 @@ export const useMatchStore = create<MatchStore>()(
     }
     const logEntry: MatchLogEntry = { turn: match.turn, by: action.playerId, type: action.type, ...compactAction(match, action), ok: true }
     const { match: cleaned, events } = drainAnimations(result.state)
+    recordOnTape(action, cleaned)
     const description = actionDescription(match, action, events)
     const aiReason = explainAiAction(match, action, cleaned)
     // En multijugador el otro bando es una persona: no se le atribuyen gestos.
@@ -506,8 +512,10 @@ export const useMatchStore = create<MatchStore>()(
     }))
     return true
   },
-  replaceMatch: (match, message) => {
+  replaceMatch: (match, message, move) => {
     const { match: cleaned, events } = drainAnimations(match)
+    if (move) recordOnTape(move, cleaned)
+    else rewindTape(match, cleaned)
     set((current) => ({
       match: cleaned,
       castImpacts: current.match ? withCastImpact(current.castImpacts, current.match, cleaned, events) : current.castImpacts,

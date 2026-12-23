@@ -46,6 +46,8 @@ interface MatchResultDialogProps {
   onDownloadLog: () => void
   /** Vuelve a ver el golpe que decidió la partida (la última jugada, a cámara lenta). */
   onReplay?: () => void
+  /** Va a ver la partida entera, viñeta a viñeta. */
+  onWatch?: () => void
   reducedMotion?: boolean
 }
 
@@ -242,6 +244,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
               con ganador) en vez de empezar una nueva. */}
           <button onClick={props.onHome}>Volver al inicio</button>
         </div>
+        {props.onWatch && <button className={styles.downloadLog} onClick={props.onWatch} data-testid="ver-partida">🎞 Ver la partida entera, jugada a jugada</button>}
         <MatchSurvey seed={props.match.seed} won={won} />
         <button
           className={styles.downloadLog}

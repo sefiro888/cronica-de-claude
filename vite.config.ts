@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { generatedPages } from './vite/generatedPages.ts'
 
 /** Fecha y commit de la compilación: con ellos se sabe qué versión tenía delante quien manda un informe. */
 const appVersion = (): string => {
@@ -17,6 +18,7 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   plugins: [
     react(),
+    generatedPages(),
     VitePWA({
       registerType: 'autoUpdate',
       // El icono de commander ya sirve de logo; el manifest usa rutas
@@ -50,12 +52,23 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html}'],
         runtimeCaching: [
           {
-            urlPattern: /\/assets\/(cards\/(?:art|frames)|scenarios|interface|commanders|territorios)\/.*\.(webp|svg|png|glb)$/,
+            // Las miniaturas aparte: con su propio cupo caben todas las cartas del juego.
+            urlPattern: /\/assets\/cards\/art-mini\/.*\.webp$/,
             handler: 'CacheFirst',
-            options: {
-              cacheName: 'game-art',
-              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 },
-            },
+            options: { cacheName: 'game-mini', expiration: { maxEntries: 2500, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+          },
+          {
+            urlPattern: /\/assets\/cards\/(?:art|frames|variantes)\/.*\.(webp|svg|png)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'game-art', expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+          },
+          {
+            // El campo entero (F55): sin obstáculos, suelos ni sonidos, una
+            // partida sin conexión se jugaba sobre un tablero a medio hacer.
+            // El vídeo de apertura no entra: pesa cien megas y se pide a trozos.
+            urlPattern: /\/assets\/(?:scenarios|terrain|obstacles|basis|interface|commanders|territorios|essences|factions|icons|audio)\/.*\.(webp|svg|png|jpg|glb|ktx2|wasm|js|ogg|mp3|json)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'game-field', expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 90 } },
           },
         ],
       },

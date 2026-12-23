@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { CARD_BY_ID, type PlayerState } from '../../game'
-import { withBase } from '../../utils/assets'
+import { miniArt } from '../../utils/assets'
 import styles from '../BattlePage.module.css'
 
 interface DiscardDialogProps {
@@ -43,7 +43,7 @@ export function DiscardDialog({ owner, mine, onClose, onInspect }: DiscardDialog
               <button key={cardId} type="button" className={styles.discardCard}
                 onClick={() => { onClose(); onInspect(cardId) }}
                 aria-label={`Inspeccionar ${card?.name ?? cardId}, ${count} ${count === 1 ? 'copia' : 'copias'}`}>
-                {card && <img src={withBase(card.art.webp)} alt="" loading="lazy" />}
+                {card && <img src={miniArt(card.art.webp)} alt="" loading="lazy" />}
                 <span><strong>{card?.name ?? cardId}</strong><small>{card?.type === 'mana' ? 'Fuente' : card?.type === 'unit' ? 'Unidad' : card?.type === 'instant' ? 'Hechizo' : 'Carta'}</small></span>
                 <b>×{count}</b>
               </button>

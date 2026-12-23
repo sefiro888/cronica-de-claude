@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
+import { watchErrors } from './services/crashReport'
 import { watchUpdates } from './services/liveUpdate'
 import '@fontsource/cinzel/latin-500.css'
 import '@fontsource/cinzel/latin-700.css'
@@ -23,6 +24,8 @@ import './styles/global.css'
  * controlador, así el usuario nunca llega a pisar esa ventana rota.
  */
 if ('serviceWorker' in navigator) watchUpdates(navigator.serviceWorker, () => window.location.reload())
+
+watchErrors()
 
 const root = document.getElementById('root')
 

@@ -17,6 +17,8 @@ const LeaguePage = lazy(() => import('./pages/LeaguePage').then((module) => ({ d
 const TowerPage = lazy(() => import('./pages/TowerPage').then((module) => ({ default: module.TowerPage })))
 const LearnPage = lazy(() => import('./pages/LearnPage').then((module) => ({ default: module.LearnPage })))
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
+const RoadmapPage = lazy(() => import('./pages/info/RoadmapPage').then((module) => ({ default: module.RoadmapPage })))
+const LicensesPage = lazy(() => import('./pages/info/LicensesPage').then((module) => ({ default: module.LicensesPage })))
 const ScenarioAtlasPage = lazy(() => import('./pages/ScenarioAtlasPage').then((module) => ({ default: module.ScenarioAtlasPage })))
 
 export function App() {
@@ -43,6 +45,8 @@ export function App() {
             <Route path="liga" element={<LeaguePage />} />
             <Route path="atlas" element={<ScenarioAtlasPage />} />
             <Route path="aprender" element={<LearnPage />} />
+            <Route path="hoja-de-ruta" element={<RoadmapPage />} />
+            <Route path="licencias" element={<LicensesPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="battle" element={<BattlePage />} />
           </Route>

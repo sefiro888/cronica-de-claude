@@ -45,7 +45,7 @@
   pointer-events: none;
   text-align: left;
   transform: translate(-50%, 0.25rem);
-  transition: opacity 120ms ease, transform 120ms ease;
+  transition: opacity 120ms ease, transform 120ms ease, visibility 0s;
 }
 
 .tooltip::after {
@@ -60,10 +60,10 @@
 
 .tooltip strong { color: #f2d184; font-family: Georgia, 'Times New Roman', serif; font-size: 1.05em; }
 .term:hover .tooltip,
-.term:focus-visible .tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.term:focus-visible .tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: var(--hint-delay, 0ms); }
 
 @media (prefers-reduced-motion: reduce) {
-  .tooltip { transition: none; }
+  .tooltip { transition-duration: 0s; }
 }
 
 .tooltipHead {

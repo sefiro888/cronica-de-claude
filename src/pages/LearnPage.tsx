@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { GlossaryPanel } from '../components'
 import { ModeHero } from '../components/ModeHero'
-import { PLAYABLE_FACTIONS, STARTER_DECKS, type FactionId } from '../game'
+import { COMMANDER_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, type FactionId } from '../game'
 import { LESSONS } from '../game/tutorialLessons'
 import { completedLessons } from './battle/LessonPanel'
 import { MiniReel } from '../learning/MiniReel'
-import { sampleMatch, type SampleFrame } from '../learning/sampleMatch'
+import { readTape } from '../learning/readTape'
+import { sampleMatch, tapeFrames, type SampleFrame } from '../learning/sampleMatch'
+import type { MatchTape } from '../game/tape'
+import { currentTape } from '../store/matchTape'
 import { QUIZ_LENGTH, QUIZ_PASS, buildQuiz } from '../learning/quiz'
 import { QUIZ_PASSED } from '../store/achievements'
 import { useCollection } from '../store/collection'
@@ -18,6 +21,7 @@ import styles from './LearnPage.module.css'
 export function LearnPage() {
   const [glossary, setGlossary] = useState(false)
   const done = completedLessons()
+  const watching = useSearchParams()[0].get('partida') === 'ultima'
   return (
     <>
     <ModeHero painting="territorios-umbrales-v1" focus={[0.5, 0.3]} emblem="aprender" light="#ffb347" eyebrow="Academia del Nexo" title="Aprender">
@@ -35,7 +39,9 @@ export function LearnPage() {
           ))}
         </div>
       </section>
+      {watching && <ReplayPanel focused />}
       <SampleMatchPanel />
+      {!watching && <ReplayPanel focused={false} />}
       <QuizPanel />
       {glossary && <GlossaryPanel onClose={() => setGlossary(false)} />}
     </div>
@@ -46,6 +52,7 @@ export function LearnPage() {
 function SampleMatchPanel() {
   const [faction, setFaction] = useState<FactionId>(() =>
     STARTER_DECKS.find((deck) => deck.id === usePreferences.getState().selectedDeckId)?.faction ?? 'fury')
+  const tell = useMemo(() => () => sampleMatch(faction), [faction])
   return (
     <section className={styles.panel} aria-labelledby="ejemplo">
       <div className={styles.panelHead}>
@@ -60,17 +67,17 @@ function SampleMatchPanel() {
           </select>
         </label>
       </div>
-      <SampleReel key={faction} faction={faction} />
+      <StoryReel key={faction} tell={tell} label="Partida de ejemplo" />
     </section>
   )
 }
 
 /** Las viñetas se calculan a ratos cortos: la primera sale al instante y el resto, mientras se mira. */
-function SampleReel({ faction }: { readonly faction: FactionId }) {
+function StoryReel({ tell, label }: { readonly tell: () => Generator<SampleFrame, void>; readonly label: string }) {
   const [frames, setFrames] = useState<readonly SampleFrame[]>([])
   const [ready, setReady] = useState(false)
   useEffect(() => {
-    const story = sampleMatch(faction)
+    const story = tell()
     const found: SampleFrame[] = []
     let timer = 0
     const work = () => {
@@ -87,17 +94,56 @@ function SampleReel({ faction }: { readonly faction: FactionId }) {
     }
     timer = window.setTimeout(work, 0)
     return () => window.clearTimeout(timer)
-  }, [faction])
+  }, [tell])
   return (
     <MiniReel
       frames={frames}
       loading={!ready}
-      label="Partida de ejemplo"
+      label={label}
       note={(frame) => {
         const lesson = (frame as SampleFrame).lesson
         return lesson && <p className={styles.lesson}><strong>{lesson.term}</strong> {lesson.text}</p>
       }}
     />
+  )
+}
+
+/**
+ * Tus partidas, vueltas a jugar por el motor (F97). Sirve para repasar la
+ * última y para abrir el archivo que alguien haya guardado con un fallo.
+ */
+function ReplayPanel({ focused }: { readonly focused: boolean }) {
+  const last = useMemo(() => currentTape(), [])
+  const [tape, setTape] = useState<MatchTape | undefined>(() => (focused ? last : undefined))
+  const [notice, setNotice] = useState<string>()
+  const panel = useRef<HTMLElement>(null)
+  useEffect(() => { if (focused) panel.current?.scrollIntoView({ block: 'start' }) }, [focused])
+  const tell = useMemo(() => tape && (() => tapeFrames(tape)), [tape])
+  const open = async (file: File | undefined) => {
+    if (!file) return
+    const read = readTape(await file.text())
+    setNotice(read ? undefined : 'Ese archivo no lleva ninguna partida grabada. Vale el registro que se descarga al terminar una escaramuza.')
+    if (read) setTape(read)
+  }
+  const names = tape && [tape.opening.players.player, tape.opening.players.ai].map(({ commanderId }) => COMMANDER_BY_ID[commanderId]?.name ?? 'Comandante')
+  return (
+    <section ref={panel} className={styles.panel} aria-labelledby="repeticion" data-testid="repeticion">
+      <div className={styles.panelHead}>
+        <div>
+          <h2 id="repeticion">Repasa tus partidas</h2>
+          <p>{names ? `${names[0]} contra ${names[1]}, tal como se jugó.` : last ? 'La última está guardada: vuelve a verla jugada a jugada.' : 'Cuando juegues una, podrás volver a verla aquí jugada a jugada.'}</p>
+        </div>
+        <div className={styles.replayActions}>
+          {last && tape !== last && <button type="button" onClick={() => { setNotice(undefined); setTape(last) }}>Ver la última</button>}
+          <label className={styles.fileButton}>
+            <input type="file" accept="application/json,.json" onChange={(event) => { void open(event.target.files?.[0]); event.target.value = '' }} />
+            <span>Abrir un registro</span>
+          </label>
+        </div>
+      </div>
+      {notice && <p role="alert" className={styles.notice}>{notice}</p>}
+      {tape && tell && <StoryReel key={`${tape.opening.seed}-${tape.moves.length}`} tell={tell} label="Repetición de la partida" />}
+    </section>
   )
 }
 

@@ -8,7 +8,7 @@ import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, 
 import { useCollection } from '../../store/collection'
 import { evaluateAchievements } from '../../store/achievements'
 import { diaryEntries } from '../../store/commanderDiary'
-import { withBase } from '../../utils/assets'
+import { miniArt } from '../../utils/assets'
 import styles from '../DecksPage.module.css'
 
 type ChronicleTab = 'history' | 'achievements' | 'plays' | 'diary'
@@ -126,7 +126,7 @@ function MemorablePlays() {
           const card = record.highlight?.cardId ? CARD_BY_ID[record.highlight.cardId] : undefined
           return (
             <li key={record.id}>
-              {card?.art.webp && <img src={withBase(card.art.webp)} alt="" loading="lazy" />}
+              {card?.art.webp && <img src={miniArt(card.art.webp)} alt="" loading="lazy" />}
               <span>
                 <strong>{record.highlight!.amount} de daño</strong>
                 <small>{card?.name ?? 'Golpe'} · turno {record.highlight!.turn} · contra {record.opponentDeckName}{record.won ? ' · victoria' : ''}</small>

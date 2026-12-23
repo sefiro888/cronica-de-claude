@@ -13,3 +13,13 @@ declare module '*.module.css' {
 
 /** La pone vite.config.ts: fecha y commit de la compilación. */
 declare const __APP_VERSION__: string
+
+/** Las dos las genera vite/generatedPages.ts al compilar. */
+declare module 'virtual:licencias' {
+  const licenses: readonly import('./pages/info/types').License[]
+  export default licenses
+}
+declare module 'virtual:hoja-de-ruta' {
+  const phases: readonly import('./pages/info/types').RoadmapPhase[]
+  export default phases
+}

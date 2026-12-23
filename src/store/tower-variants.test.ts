@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { CARD_BY_ID, STARTER_DECKS, createMatch } from '../game'
 import {
   TOWER_FLOORS,
+  nextOpponents,
   nextTowerRelic,
   opponentForFloor,
   prepareTowerMatch,
@@ -196,5 +197,19 @@ describe('expediciones de Torre', () => {
     useTower.getState().finishFloor(false, 0)
     expect(useTower.getState().run).toBeUndefined()
     expect(useTower.getState().lastRun?.won).toBe(false)
+  })
+
+  it('F57 · adelanta al rival del piso siguiente, y a los de cada camino si aún no se ha elegido', () => {
+    useTower.getState().start(STARTER_DECKS[0]!.id, 77, 'classic')
+    const classic = useTower.getState().run!
+    expect(nextOpponents(classic)).toEqual([opponentForFloor(classic, 2)])
+    expect(nextOpponents({ ...classic, floor: 99 })).toEqual([])
+    useTower.setState({ run: undefined })
+    useTower.getState().start(STARTER_DECKS[0]!.id, 77, 'paths')
+    const paths = useTower.getState().run!
+    const next = nextOpponents(paths)
+    expect(next).toEqual(towerRoutes({ ...paths, floor: 2 }).map(({ deckId }) => deckId))
+    expect(next).toHaveLength(2)
+    expect(next.every((id) => STARTER_DECKS.some((deck) => deck.id === id))).toBe(true)
   })
 })

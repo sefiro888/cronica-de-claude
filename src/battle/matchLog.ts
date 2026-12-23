@@ -1,5 +1,7 @@
 import { COMMANDER_BY_ID, STARTER_DECKS, type MatchState, type PlayerId } from '../game'
 import type { PreferencesState } from '../store/preferences'
+import { currentTape } from '../store/matchTape'
+import { downloadJson } from '../utils/downloadJson'
 
 export interface MatchLogExportOptions {
   match: MatchState
@@ -71,11 +73,9 @@ export const buildMatchLogExport = (options: MatchLogExportOptions) => {
 
 /** Genera y descarga el registro de la partida como archivo JSON. */
 export const downloadMatchLog = (options: MatchLogExportOptions): void => {
-  const blob = new Blob([JSON.stringify(buildMatchLogExport(options))], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `cronicas-partida-${new Date().toISOString().slice(0, 10)}-${options.match.seed}.json`
-  link.click()
-  URL.revokeObjectURL(url)
+  downloadJson(`cronicas-partida-${new Date().toISOString().slice(0, 10)}-${options.match.seed}.json`, {
+    ...buildMatchLogExport(options),
+    // Con la cinta, Aprender vuelve a jugar esta partida exacta (F97).
+    tape: currentTape(),
+  })
 }
