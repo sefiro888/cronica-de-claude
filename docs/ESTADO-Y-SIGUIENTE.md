@@ -2,6 +2,29 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Sobres y cartas por descubrir: decisiones y trabajo encontrado (23 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario ha contestado a la propuesta de los sobres:
+
+- victoria, 2 sobres; derrota, 1;
+- editor de mazos, sí;
+- no inventar más cartas: algunas de las que ya hay en cada facción quedan
+  bloqueadas hasta salir en un sobre.
+
+Al buscar sus ilustraciones apareció **trabajo grande sin guardar en Git** en
+`Desktop\Cronicas-facciones\cronicasss`. Es una copia de este repositorio
+que solo tiene el remoto `cronicas-nube`, y contiene:
+
+- 524 cartas nuevas;
+- 581 ilustraciones convertidas;
+- las facciones Campeones del Alba y Proscritos del Grillete;
+- sobres de facción, Esquirlas y editor de mazos.
+
+Todo el detalle está en [CARTAS-POR-DESCUBRIR.md](CARTAS-POR-DESCUBRIR.md).
+**No se ha tocado nada; queda a la espera de la orden de trabajo larga del
+propietario.** Al traerlo, hacerlo a este repositorio y nunca a
+`cronicas-nube`.
+
 ## Enjambre descartado (23 de diciembre de 2026, Claude) — VIGENTE
 
 Decisión del propietario: **olvidar la facción Enjambre** («La Corte de
