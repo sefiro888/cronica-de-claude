@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { CARD_BY_ID } from '../../game'
 import { usePreferences } from '../../store/preferences'
 import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeByOpponent, summarizeRecords, useRecords } from '../../store/records'
+import { useCollection } from '../../store/collection'
 import { evaluateAchievements } from '../../store/achievements'
 import { diaryEntries } from '../../store/commanderDiary'
 import { withBase } from '../../utils/assets'
@@ -34,7 +35,8 @@ export function DeckChronicle({ commanderName }: { commanderName?: string }) {
 
 function AchievementsPanel() {
   const records = useRecords((state) => state.records)
-  const achievements = useMemo(() => evaluateAchievements(records), [records])
+  const claimed = useCollection((state) => state.claimed)
+  const achievements = useMemo(() => evaluateAchievements(records, claimed), [records, claimed])
   const unlocked = achievements.filter((achievement) => achievement.unlocked).length
 
   return (

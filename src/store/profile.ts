@@ -54,6 +54,7 @@ export const PROFILE_TITLES: readonly ProfileTitle[] = [
   { id: 'cronista', label: 'Cronista del Nexo', achievementId: 'cronista' },
   { id: 'leyenda', label: 'Leyenda Viva', achievementId: 'racha-legendaria' },
   { id: 'maestro', label: 'Maestro del Nexo', achievementId: 'maestro' },
+  { id: 'erudito', label: 'Erudito del Nexo', achievementId: 'erudito' },
 ]
 
 export const COLLECTOR_TITLES: readonly ProfileTitle[] = FACTION_IDS.map((factionId) => ({ id: collectorId(factionId), label: COLLECTOR_TITLE_LABELS[factionId], factionId }))
@@ -69,6 +70,7 @@ export const PROFILE_FRAMES: readonly ProfileFrame[] = [
   { id: 'oro', label: 'Oro', achievementId: 'cronista' },
   { id: 'prisma', label: 'Prisma', achievementId: 'racha-legendaria' },
   { id: 'real', label: 'Real', achievementId: 'maestro' },
+  { id: 'pergamino', label: 'Pergamino', achievementId: 'erudito' },
 ]
 
 const NO_FACTIONS: ReadonlySet<FactionId> = new Set()

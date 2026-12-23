@@ -17,6 +17,7 @@ const MultiplayerPage = lazy(() => import('./pages/MultiplayerPage').then((modul
 const PlayPage = lazy(() => import('./pages/PlayPage').then((module) => ({ default: module.PlayPage })))
 const LeaguePage = lazy(() => import('./pages/LeaguePage').then((module) => ({ default: module.LeaguePage })))
 const TowerPage = lazy(() => import('./pages/TowerPage').then((module) => ({ default: module.TowerPage })))
+const LearnPage = lazy(() => import('./pages/LearnPage').then((module) => ({ default: module.LearnPage })))
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
 const ScenarioAtlasPage = lazy(() => import('./pages/ScenarioAtlasPage').then((module) => ({ default: module.ScenarioAtlasPage })))
 
@@ -57,6 +58,7 @@ export function App() {
             <Route path="tower" element={<TowerPage />} />
             <Route path="liga" element={<LeaguePage />} />
             <Route path="atlas" element={<ScenarioAtlasPage />} />
+            <Route path="aprender" element={<LearnPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="battle" element={<BattlePage />} />
           </Route>

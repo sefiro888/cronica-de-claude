@@ -5,7 +5,6 @@ import { persist } from 'zustand/middleware'
 import { unchangedStorage } from './unchangedStorage'
 import {
   applyAction,
-  CARD_BY_ID,
   clearAnimationQueue,
   COMMANDER_BY_ID,
   createMatch,
@@ -19,6 +18,7 @@ import {
   type Position,
   type SpellTarget,
 } from '../game'
+import { actionDescription } from '../battle/actionDescription'
 import { castImpact, type CastImpact } from '../battle/castImpact'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
 import { MIRROR_RIVAL, usePreferences } from './preferences'
@@ -210,98 +210,6 @@ interface MatchStore {
   /** Registra un error de JS atrapado durante la partida en el registro exportable. */
   logError: (message: string) => void
   reset: () => void
-}
-
-/** Nombre de la carta en una casilla, tal como estaba justo antes de aplicar la acción. */
-const pieceName = (state: MatchState, pieceId: string): string => {
-  const piece = state.board.find((candidate) => candidate.instanceId === pieceId)
-  return (piece && CARD_BY_ID[piece.cardId]?.name) ?? 'Una unidad'
-}
-
-const spellTargetName = (state: MatchState, target: SpellTarget | undefined): string | undefined => {
-  if (!target) return undefined
-  if (target.kind === 'piece') return pieceName(state, target.pieceId)
-  if (target.kind === 'nexus') return 'el Nexo'
-  return undefined
-}
-
-/** Suma el daño de los eventos de animación que produjo la acción, filtrando por objetivo si se da. */
-const damageDealt = (events: readonly AnimationEvent[], targetId?: string): number =>
-  events
-    .filter((event) => (event.type === 'damage' || event.type === 'nexus-damage') && (!targetId || event.targetId === targetId))
-    .reduce((sum, event) => sum + (event.amount ?? 0), 0)
-
-/**
- * Descripción legible de la acción, para el registro «Crónica de batalla» y
- * el aviso central de eventos. Los nombres se leen del estado ANTERIOR a
- * aplicar la acción (así las piezas que el efecto destruye o mueve aún están
- * donde el jugador las vio), pero las cifras de daño vienen de los eventos
- * de animación YA resueltos — antes de esto no había forma de saber cuánto
- * había dolido un golpe sin abrir la Crónica y aun así no se veía la cifra.
- */
-const actionDescription = (state: MatchState, action: GameAction, events: readonly AnimationEvent[] = []): string => {
-  const player = state.players[action.playerId ?? state.activePlayer]
-  if (action.type === 'play-resource') {
-    const instance = player.hand.find((card) => card.instanceId === action.cardInstanceId)
-    const name = instance ? CARD_BY_ID[instance.cardId]?.name : undefined
-    return `${name ?? 'Una fuente'} entra en la reserva.`
-  }
-  if (action.type === 'play-card') {
-    const instance = player.hand.find((card) => card.instanceId === action.cardInstanceId)
-    const card = instance ? CARD_BY_ID[instance.cardId] : undefined
-    const name = card?.name ?? 'Una carta'
-    if (card?.effects.some((effect) => effect.kind === 'spark')) return `${name}: se lanza la Chispa.`
-    if (card && (card.type === 'unit' || card.type === 'structure')) return `${name} entra en juego.`
-    // Hechizo inmediato: se anuncia como tal (el usuario pedía que quedara
-    // claro que ES un hechizo, no solo "se resuelve") y con la cifra real de
-    // daño si la tuvo, sumando TODOS los objetivos (cubre efectos de área).
-    const prefix = card?.type === 'instant' ? '¡Hechizo! ' : ''
-    const target = spellTargetName(state, action.target)
-    const dealt = damageDealt(events)
-    if (dealt > 0) return `${prefix}${name} inflige ${dealt} de daño${target ? ` a ${target}` : ''}.`
-    return target ? `${prefix}${name} alcanza a ${target}.` : `${prefix}${name} se resuelve.`
-  }
-  if (action.type === 'resolve-choice') {
-    const decision = state.pendingDecisions?.[0]
-    const name = decision ? CARD_BY_ID[decision.sourceCardId]?.name ?? COMMANDER_BY_ID[decision.sourceCardId]?.name : undefined
-    return action.skip ? `${name ?? 'Elección'}: se continúa sin otra selección.` : `${name ?? 'Elección'}: se confirma la selección.`
-  }
-  if (action.type === 'choose-spark') {
-    const pending = state.pendingSpark
-    const instance = player.hand.find((card) => card.instanceId === pending?.cardInstanceId)
-    const name = instance ? CARD_BY_ID[instance.cardId]?.name : 'Chispa'
-    const dealt = damageDealt(events)
-    return `${name}: ${action.face}${dealt > 0 ? `, ${dealt} de daño` : ''}.`
-  }
-  if (action.type === 'move') return `${pieceName(state, action.pieceId)} se reposiciona.`
-  if (action.type === 'break-obstacle') return `${pieceName(state, action.attackerId)} derriba el obstáculo. Paso libre.`
-  if (action.type === 'toggle-gate') return 'Se cambia el estado de una puerta.'
-  if (action.type === 'devour-ally') return `${pieceName(state, action.attackerId)} se alimenta de ${pieceName(state, action.targetId)}.`
-  if (action.type === 'attack-piece') {
-    const dealt = damageDealt(events, action.defenderId)
-    const base = `${pieceName(state, action.attackerId)} ataca a ${pieceName(state, action.defenderId)}`
-    return dealt > 0 ? `${base} (−${dealt}).` : `${base}.`
-  }
-  if (action.type === 'attack-nexus') {
-    const dealt = damageDealt(events)
-    const base = `${pieceName(state, action.attackerId)} golpea el Nexo enemigo`
-    return dealt > 0 ? `${base} (−${dealt}).` : `${base}.`
-  }
-  if (action.type === 'commander-power') {
-    // Antes caía al «default» de más abajo y anunciaba "Has cedido el
-    // turno." — un poder de comandante quedaba indistinguible de pasar el
-    // turno, tanto en la Crónica como en el aviso central.
-    const power = COMMANDER_BY_ID[player.commanderId]?.power
-    const name = power?.name ?? 'Poder de mando'
-    const target = spellTargetName(state, action.target)
-    const dealt = damageDealt(events)
-    if (dealt > 0) return `¡${name}! Inflige ${dealt} de daño${target ? ` a ${target}` : ''}.`
-    return target ? `¡${name}! Alcanza a ${target}.` : `¡${name}!`
-  }
-  if (action.type === 'draw') return 'Se roba una carta.'
-  // Fraseo neutro para el bando no-'player': en solitario es la IA, pero en
-  // multijugador es un rival humano de verdad, así que no se le llama «IA».
-  return action.playerId === 'player' ? 'Has cedido el turno.' : 'Se cede el turno.'
 }
 
 const initialState = {

@@ -75,6 +75,8 @@ interface CollectionState {
   grantFactionPack: (faction: FactionId, amount?: number, reason?: string) => void
   /** Da el premio solo la primera vez que se cobra `key`. Devuelve si lo dio. */
   claimFactionPack: (key: string, faction: FactionId, amount: number, reason: string) => boolean
+  /** Apunta algo conseguido una sola vez, sin sobre de por medio. Devuelve si era nuevo. */
+  claimMark: (key: string) => boolean
   clearRecentRewards: () => void
   /** Abre un sobre del Nexo (cartas de cualquier facción). */
   openPack: (seed: number) => readonly PackCard[] | undefined
@@ -227,6 +229,11 @@ export const useCollection = create<CollectionState>()(
         if (get().claimed.includes(key)) return false
         set((current) => ({ claimed: [...current.claimed, key] }))
         get().grantFactionPack(faction, amount, reason)
+        return true
+      },
+      claimMark: (key) => {
+        if (get().claimed.includes(key)) return false
+        set((current) => ({ claimed: [...current.claimed, key] }))
         return true
       },
       clearRecentRewards: () => set((current) => (current.recentRewards.length > 0 ? { recentRewards: [] } : current)),

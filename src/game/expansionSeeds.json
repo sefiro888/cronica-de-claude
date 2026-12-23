@@ -603,7 +603,7 @@
   },
   {
     "id": "la-fabrica",
-    "name": "La fabrica",
+    "name": "La fábrica",
     "faction": "goblins",
     "type": "structure",
     "subtype": "Fábrica",
@@ -930,7 +930,7 @@
   },
   {
     "id": "el-ultimo-cuadro",
-    "name": "El ultimo cuadro",
+    "name": "El último cuadro",
     "faction": "tercios",
     "type": "unit",
     "subtype": "Infantería",

@@ -20,11 +20,12 @@ export const useProfile = (): {
   const titleId = useCollection((state) => state.titleId)
   const frameId = useCollection((state) => state.frameId)
   const owned = useCollection((state) => state.owned)
+  const claimed = useCollection((state) => state.claimed)
   const completed = useMemo(() => completedFactions(owned), [owned])
   const deckId = usePreferences((state) => state.selectedDeckId)
   const commanderByDeck = usePreferences((state) => state.commanderByDeck)
   return useMemo(() => {
-    const achievements = evaluateAchievements(records)
+    const achievements = evaluateAchievements(records, claimed)
     const deck = STARTER_DECKS.find((candidate) => candidate.id === deckId)
     return {
       commander: deck ? commanderForDeck(deck, commanderByDeck[deck.id]) : undefined,
@@ -34,5 +35,5 @@ export const useProfile = (): {
       achievements,
       completed,
     }
-  }, [records, titleId, frameId, deckId, commanderByDeck, completed])
+  }, [records, titleId, frameId, deckId, commanderByDeck, completed, claimed])
 }

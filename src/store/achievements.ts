@@ -19,8 +19,11 @@ const factionOfDeck = (deckId: string): string | undefined =>
 
 const ratio = (value: number, goal: number): number => Math.max(0, Math.min(1, value / goal))
 
-/** Evalúa el estado de los logros a partir del historial de partidas. */
-export const evaluateAchievements = (records: readonly MatchRecord[]): readonly Achievement[] => {
+/** Marca que deja en la colección aprobar el cuestionario de «Aprender». */
+export const QUIZ_PASSED = 'cuestionario-aprobado'
+
+/** Evalúa el estado de los logros a partir del historial de partidas y de lo ya conseguido fuera de ellas. */
+export const evaluateAchievements = (records: readonly MatchRecord[], claimed: readonly string[] = []): readonly Achievement[] => {
   const wins = records.filter((record) => record.won)
   const factionsWon = new Set(wins.map((record) => factionOfDeck(record.deckId)).filter(Boolean))
   const factionsPlayed = new Set(records.map((record) => factionOfDeck(record.deckId)).filter(Boolean))
@@ -55,6 +58,7 @@ export const evaluateAchievements = (records: readonly MatchRecord[]): readonly 
     define('racha-legendaria', 'Racha legendaria', 'Encadena 5 victorias seguidas.', '🌟', bestStreak, 5),
     define('duelista', 'Duelista', 'Gana tu primera partida contra otra persona.', '🤝', pvpWins, 1),
     define('cronista', 'Cronista del Nexo', 'Acumula 25 victorias.', '📜', wins.length, 25),
+    define('erudito', 'Erudito del Nexo', 'Acierta 8 de 10 en el cuestionario de «Aprender».', '📖', claimed.includes(QUIZ_PASSED) ? 1 : 0, 1),
     // Mejora 117: logros ocultos (el historial va de la más reciente a la más antigua).
     secret('revancha', 'Revancha', 'Gana una partida con la misma semilla con la que antes perdiste.', '🔁',
       records.some((record, index) => record.won && records.slice(index + 1).some((older) => !older.won && older.seed === record.seed))),

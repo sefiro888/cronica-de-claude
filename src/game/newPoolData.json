@@ -593,7 +593,7 @@
   },
   {
     "id": "arana-de-escarcha-azul",
-    "name": "Arana de Escarcha Azul",
+    "name": "Araña de Escarcha Azul",
     "faction": "arcane",
     "type": "unit",
     "subtype": "Criatura arcana",
@@ -681,7 +681,7 @@
   },
   {
     "id": "buho-del-prisma-nocturno",
-    "name": "Buho del Prisma Nocturno",
+    "name": "Búho del Prisma Nocturno",
     "faction": "arcane",
     "type": "unit",
     "subtype": "Ave",
@@ -744,7 +744,7 @@
   },
   {
     "id": "caracol-de-la-memoria-fria",
-    "name": "Caracol de la Memoria Fria",
+    "name": "Caracol de la Memoria Fría",
     "faction": "arcane",
     "type": "unit",
     "subtype": "Criatura arcana",
@@ -834,7 +834,7 @@
   },
   {
     "id": "libelula-de-las-siete-lentes",
-    "name": "Libelula de las Siete Lentes",
+    "name": "Libélula de las Siete Lentes",
     "faction": "arcane",
     "type": "unit",
     "subtype": "Insecto",
@@ -1074,7 +1074,7 @@
   },
   {
     "id": "tiburon-del-cielo-fractal",
-    "name": "Tiburon del Cielo Fractal",
+    "name": "Tiburón del Cielo Fractal",
     "faction": "arcane",
     "type": "unit",
     "subtype": "Criatura arcana",
@@ -1763,7 +1763,7 @@
   },
   {
     "id": "tejon-de-la-colina-abierta",
-    "name": "Tejon de la Colina Abierta",
+    "name": "Tejón de la Colina Abierta",
     "faction": "nature",
     "type": "unit",
     "subtype": "Bestia",
@@ -6266,7 +6266,7 @@
   },
   {
     "id": "ceramista-de-las-anforas-negras",
-    "name": "Ceramista de las Anforas Negras",
+    "name": "Ceramista de las Ánforas Negras",
     "faction": "olimpo",
     "type": "unit",
     "subtype": "Artesano",
@@ -6331,7 +6331,7 @@
   },
   {
     "id": "delfin-del-arco-de-espuma",
-    "name": "Delfin del Arco de Espuma",
+    "name": "Delfín del Arco de Espuma",
     "faction": "olimpo",
     "type": "unit",
     "subtype": "Bestia",
@@ -6361,7 +6361,7 @@
   },
   {
     "id": "halcon-de-la-cupula-pintada",
-    "name": "Halcon de la Cupula Pintada",
+    "name": "Halcón de la Cúpula Pintada",
     "faction": "olimpo",
     "type": "unit",
     "subtype": "Ave",
@@ -6418,7 +6418,7 @@
   },
   {
     "id": "leon-de-la-escalinata-roja",
-    "name": "Leon de la Escalinata Roja",
+    "name": "León de la Escalinata Roja",
     "faction": "olimpo",
     "type": "unit",
     "subtype": "Bestia",
@@ -6658,7 +6658,7 @@
   },
   {
     "id": "teatro-de-las-mascaras-caidas",
-    "name": "Teatro de las Mascaras Caidas",
+    "name": "Teatro de las Máscaras Caídas",
     "faction": "olimpo",
     "type": "structure",
     "subtype": "Teatro",
@@ -6744,7 +6744,7 @@
   },
   {
     "id": "vigia-del-tejado-purpura",
-    "name": "Vigia del Tejado Purpura",
+    "name": "Vigía del Tejado Púrpura",
     "faction": "olimpo",
     "type": "unit",
     "subtype": "Vigía",
@@ -6838,7 +6838,7 @@
   },
   {
     "id": "calendario-que-pierde-un-dia",
-    "name": "Calendario Que Pierde Un Dia",
+    "name": "Calendario Que Pierde Un Día",
     "faction": "sol",
     "type": "instant",
     "subtype": "Calendario",
@@ -6924,7 +6924,7 @@
   },
   {
     "id": "colibri-del-minuto-robado",
-    "name": "Colibri del Minuto Robado",
+    "name": "Colibrí del Minuto Robado",
     "faction": "sol",
     "type": "unit",
     "subtype": "Ave",
@@ -6951,7 +6951,7 @@
   },
   {
     "id": "condor-de-las-cinco-sombras",
-    "name": "Condor de las Cinco Sombras",
+    "name": "Cóndor de las Cinco Sombras",
     "faction": "sol",
     "type": "unit",
     "subtype": "Ave",
@@ -6983,7 +6983,7 @@
   },
   {
     "id": "coyote-del-ultimo-calendario",
-    "name": "Coyote del Ultimo Calendario",
+    "name": "Coyote del Último Calendario",
     "faction": "sol",
     "type": "unit",
     "subtype": "Bestia",
@@ -7045,7 +7045,7 @@
   },
   {
     "id": "eclipse-de-la-plaza-vacia",
-    "name": "Eclipse de la Plaza Vacia",
+    "name": "Eclipse de la Plaza Vacía",
     "faction": "sol",
     "type": "instant",
     "subtype": "Eclipse",
@@ -7134,7 +7134,7 @@
   },
   {
     "id": "murcielago-del-ocaso-ofrendado",
-    "name": "Murcielago del Ocaso Ofrendado",
+    "name": "Murciélago del Ocaso Ofrendado",
     "faction": "sol",
     "type": "unit",
     "subtype": "Ave",
@@ -7166,7 +7166,7 @@
   },
   {
     "id": "nahui-guardian-del-quinto-dia",
-    "name": "Nahui Guardian del Quinto Dia",
+    "name": "Nahui Guardián del Quinto Día",
     "faction": "sol",
     "type": "unit",
     "subtype": "Guerrero",
@@ -7198,7 +7198,7 @@
   },
   {
     "id": "ocelote-de-las-gradas-vacias",
-    "name": "Ocelote de las Gradas Vacias",
+    "name": "Ocelote de las Gradas Vacías",
     "faction": "sol",
     "type": "unit",
     "subtype": "Bestia",
@@ -7256,7 +7256,7 @@
   },
   {
     "id": "piramide-de-los-cinco-horizontes",
-    "name": "Piramide de los Cinco Horizontes",
+    "name": "Pirámide de los Cinco Horizontes",
     "faction": "sol",
     "type": "structure",
     "subtype": "Templo",
@@ -7402,7 +7402,7 @@
   },
   {
     "id": "aguila-de-las-gargantas-verdes",
-    "name": "Aguila de las Gargantas Verdes",
+    "name": "Águila de las Gargantas Verdes",
     "faction": "bestiario",
     "type": "unit",
     "subtype": "Ave",
@@ -7640,7 +7640,7 @@
   },
   {
     "id": "guarida-del-corazon-salvaje",
-    "name": "Guarida del Corazon Salvaje",
+    "name": "Guarida del Corazón Salvaje",
     "faction": "bestiario",
     "type": "structure",
     "subtype": "Refugio",
@@ -7667,7 +7667,7 @@
   },
   {
     "id": "halcon-de-la-cascada-rota",
-    "name": "Halcon de la Cascada Rota",
+    "name": "Halcón de la Cascada Rota",
     "faction": "bestiario",
     "type": "unit",
     "subtype": "Ave",
@@ -7693,7 +7693,7 @@
   },
   {
     "id": "jabalina-de-las-raices-torcidas",
-    "name": "Jabalina de las Raices Torcidas",
+    "name": "Jabalina de las Raíces Torcidas",
     "faction": "bestiario",
     "type": "unit",
     "subtype": "Bestia",
@@ -7866,7 +7866,7 @@
   },
   {
     "id": "rugido-entre-las-montanas",
-    "name": "Rugido Entre las Montanas",
+    "name": "Rugido Entre las Montañas",
     "faction": "bestiario",
     "type": "instant",
     "subtype": "Instinto",
@@ -7925,7 +7925,7 @@
   },
   {
     "id": "serpiente-del-rio-vivo",
-    "name": "Serpiente del Rio Vivo",
+    "name": "Serpiente del Río Vivo",
     "faction": "bestiario",
     "type": "unit",
     "subtype": "Serpiente",
@@ -7985,7 +7985,7 @@
   },
   {
     "id": "arana-del-velo-febril",
-    "name": "Arana del Velo Febril",
+    "name": "Araña del Velo Febril",
     "faction": "plaga",
     "type": "unit",
     "subtype": "Insecto",
@@ -8043,7 +8043,7 @@
   },
   {
     "id": "ciempies-del-foso-verde",
-    "name": "Ciempies del Foso Verde",
+    "name": "Ciempiés del Foso Verde",
     "faction": "plaga",
     "type": "unit",
     "subtype": "Insecto",
@@ -8103,7 +8103,7 @@
   },
   {
     "id": "drak-curandero-de-la-ultima-puerta",
-    "name": "Drak Curandero de la Ultima Puerta",
+    "name": "Drak Curandero de la Última Puerta",
     "faction": "plaga",
     "type": "unit",
     "subtype": "Médico",
@@ -8254,7 +8254,7 @@
   },
   {
     "id": "la-ultima-barrera-de-sal",
-    "name": "La Ultima Barrera de Sal",
+    "name": "La Última Barrera de Sal",
     "faction": "plaga",
     "type": "structure",
     "subtype": "Barricada",
@@ -8332,7 +8332,7 @@
   },
   {
     "id": "murcielago-de-las-torres-huecas",
-    "name": "Murcielago de las Torres Huecas",
+    "name": "Murciélago de las Torres Huecas",
     "faction": "plaga",
     "type": "unit",
     "subtype": "Bestia",
@@ -8724,7 +8724,7 @@
   },
   {
     "id": "gaviota-de-la-ultima-ola",
-    "name": "Gaviota de la Ultima Ola",
+    "name": "Gaviota de la Última Ola",
     "faction": "marea",
     "type": "unit",
     "subtype": "Ave",
@@ -8815,7 +8815,7 @@
   },
   {
     "id": "liron-el-cartografo-de-olas",
-    "name": "Liron el Cartografo de Olas",
+    "name": "Lirón el Cartógrafo de Olas",
     "faction": "marea",
     "type": "unit",
     "subtype": "Cartógrafo",
@@ -8852,7 +8852,7 @@
   },
   {
     "id": "medusa-de-las-luces-frias",
-    "name": "Medusa de las Luces Frias",
+    "name": "Medusa de las Luces Frías",
     "faction": "marea",
     "type": "unit",
     "subtype": "Bestia",
@@ -9119,7 +9119,7 @@
   },
   {
     "id": "tiburon-del-canal-estrecho",
-    "name": "Tiburon del Canal Estrecho",
+    "name": "Tiburón del Canal Estrecho",
     "faction": "marea",
     "type": "unit",
     "subtype": "Bestia",
@@ -9184,7 +9184,7 @@
   },
   {
     "id": "anden-de-los-automatismos",
-    "name": "Anden de los Automatismos",
+    "name": "Andén de los Automatismos",
     "faction": "forja",
     "type": "structure",
     "subtype": "Taller",
@@ -9241,7 +9241,7 @@
   },
   {
     "id": "avispa-mecanica-de-laton",
-    "name": "Avispa Mecanica de Laton",
+    "name": "Avispa Mecánica de Latón",
     "faction": "forja",
     "type": "unit",
     "subtype": "Autómata",
@@ -9303,7 +9303,7 @@
   },
   {
     "id": "caldera-de-presion-vigilada",
-    "name": "Caldera de Presion Vigilada",
+    "name": "Caldera de Presión Vigilada",
     "faction": "forja",
     "type": "structure",
     "subtype": "Caldera",
@@ -9362,7 +9362,7 @@
   },
   {
     "id": "chispa-en-la-ultima-tuerca",
-    "name": "Chispa en la Ultima Tuerca",
+    "name": "Chispa en la Última Tuerca",
     "faction": "forja",
     "type": "instant",
     "subtype": "Chispa",
@@ -9453,7 +9453,7 @@
   },
   {
     "id": "escarabajo-de-relojeria",
-    "name": "Escarabajo de Relojeria",
+    "name": "Escarabajo de Relojería",
     "faction": "forja",
     "type": "unit",
     "subtype": "Autómata",
@@ -9483,7 +9483,7 @@
   },
   {
     "id": "esfera-de-control-termico",
-    "name": "Esfera de Control Termico",
+    "name": "Esfera de Control Térmico",
     "faction": "forja",
     "type": "structure",
     "subtype": "Artefacto",
@@ -9510,7 +9510,7 @@
   },
   {
     "id": "ferron-el-maestro-de-los-ejes",
-    "name": "Ferron el Maestro de los Ejes",
+    "name": "Ferrón el Maestro de los Ejes",
     "faction": "forja",
     "type": "unit",
     "subtype": "Artesano",
@@ -9737,7 +9737,7 @@
   },
   {
     "id": "vapor-bajo-la-boveda-de-hierro",
-    "name": "Vapor Bajo la Boveda de Hierro",
+    "name": "Vapor Bajo la Bóveda de Hierro",
     "faction": "forja",
     "type": "instant",
     "subtype": "Vapor",
@@ -9769,7 +9769,7 @@
   },
   {
     "id": "bomba-que-vuelve-al-dueno",
-    "name": "Bomba Que Vuelve al Dueno",
+    "name": "Bomba que Vuelve al Dueño",
     "faction": "goblins",
     "type": "instant",
     "subtype": "Artefacto explosivo",
@@ -9871,7 +9871,7 @@
   },
   {
     "id": "chispazo-del-ultimo-segundo",
-    "name": "Chispazo del Ultimo Segundo",
+    "name": "Chispazo del Último Segundo",
     "faction": "goblins",
     "type": "instant",
     "subtype": "Chispazo",
@@ -9996,7 +9996,7 @@
   },
   {
     "id": "jabali-del-carro-chirriante",
-    "name": "Jabali del Carro Chirriante",
+    "name": "Jabalí del Carro Chirriante",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Bestia",
@@ -10082,7 +10082,7 @@
   },
   {
     "id": "mog-domador-del-jabali",
-    "name": "Mog Domador del Jabali",
+    "name": "Mog Domador del Jabalí",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -10112,7 +10112,7 @@
   },
   {
     "id": "murcielago-del-taller-roto",
-    "name": "Murcielago del Taller Roto",
+    "name": "Murciélago del Taller Roto",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Bestia",
@@ -10226,7 +10226,7 @@
   },
   {
     "id": "snik-ladron-de-tuercas",
-    "name": "Snik Ladron de Tuercas",
+    "name": "Snik Ladrón de Tuercas",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -10341,7 +10341,7 @@
   },
   {
     "id": "zapo-vigia-del-tejado",
-    "name": "Zapo Vigia del Tejado",
+    "name": "Zapo Vigía del Tejado",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -10454,7 +10454,7 @@
   },
   {
     "id": "diego-el-cartografo-del-fortin",
-    "name": "Diego el Cartografo del Fortin",
+    "name": "Diego el Cartógrafo del Fortín",
     "faction": "tercios",
     "type": "unit",
     "subtype": "Oficial",
@@ -10522,7 +10522,7 @@
   },
   {
     "id": "el-ultimo-paso-del-fortin",
-    "name": "El Ultimo Paso del Fortin",
+    "name": "El Último Paso del Fortín",
     "faction": "tercios",
     "type": "structure",
     "subtype": "Fortín",
@@ -10583,7 +10583,7 @@
   },
   {
     "id": "gaspar-el-vigia-de-la-almena",
-    "name": "Gaspar el Vigia de la Almena",
+    "name": "Gaspar el Vigía de la Almena",
     "faction": "tercios",
     "type": "unit",
     "subtype": "Arcabucero",
@@ -10702,7 +10702,7 @@
   },
   {
     "id": "martin-el-cabo-de-la-vanguardia",
-    "name": "Martin el Cabo de la Vanguardia",
+    "name": "Martín el Cabo de la Vanguardia",
     "faction": "tercios",
     "type": "unit",
     "subtype": "Soldado",
@@ -10732,7 +10732,7 @@
   },
   {
     "id": "mulo-del-carro-de-municion",
-    "name": "Mulo del Carro de Municion",
+    "name": "Mulo del Carro de Munición",
     "faction": "tercios",
     "type": "unit",
     "subtype": "Bestia",
@@ -10787,7 +10787,7 @@
   },
   {
     "id": "pabellon-de-la-pica-rota",
-    "name": "Pabellon de la Pica Rota",
+    "name": "Pabellón de la Pica Rota",
     "faction": "tercios",
     "type": "structure",
     "subtype": "Campamento",
@@ -10871,7 +10871,7 @@
   },
   {
     "id": "picas-a-traves-de-la-niebla",
-    "name": "Picas a Traves de la Niebla",
+    "name": "Picas a Través de la Niebla",
     "faction": "tercios",
     "type": "instant",
     "subtype": "Orden",
@@ -10932,7 +10932,7 @@
   },
   {
     "id": "tambor-del-ultimo-relevo",
-    "name": "Tambor del Ultimo Relevo",
+    "name": "Tambor del Último Relevo",
     "faction": "tercios",
     "type": "instant",
     "subtype": "Orden",
@@ -11140,7 +11140,7 @@
   },
   {
     "id": "jari-el-guardian-del-pino-rojo",
-    "name": "Jari el Guardian del Pino Rojo",
+    "name": "Jari el Guardián del Pino Rojo",
     "faction": "kalevala",
     "type": "unit",
     "subtype": "Guardián",
@@ -11172,7 +11172,7 @@
   },
   {
     "id": "la-cancion-del-remo-lento",
-    "name": "La Cancion del Remo Lento",
+    "name": "La Canción del Remo Lento",
     "faction": "kalevala",
     "type": "instant",
     "subtype": "Canto",
@@ -11202,7 +11202,7 @@
   },
   {
     "id": "la-ultima-cuerda-del-kantele",
-    "name": "La Ultima Cuerda del Kantele",
+    "name": "La Última Cuerda del Kantele",
     "faction": "kalevala",
     "type": "instant",
     "subtype": "Canto",
@@ -11231,7 +11231,7 @@
   },
   {
     "id": "lago-de-los-acordes-de-ambar",
-    "name": "Lago de los Acordes de Ambar",
+    "name": "Lago de los Acordes de Ámbar",
     "faction": "kalevala",
     "type": "structure",
     "subtype": "Lago",
@@ -11284,7 +11284,7 @@
   },
   {
     "id": "puente-de-raices-y-aurora",
-    "name": "Puente de Raices y Aurora",
+    "name": "Puente de Raíces y Aurora",
     "faction": "kalevala",
     "type": "structure",
     "subtype": "Puente",
@@ -11576,7 +11576,7 @@
   },
   {
     "id": "bastion-de-las-dos-brechas",
-    "name": "Bastion de las Dos Brechas",
+    "name": "Bastión de las Dos Brechas",
     "faction": "orcos",
     "type": "structure",
     "subtype": "Bastión",
@@ -11633,7 +11633,7 @@
   },
   {
     "id": "cuervo-de-los-cascos-vacios",
-    "name": "Cuervo de los Cascos Vacios",
+    "name": "Cuervo de los Cascos Vacíos",
     "faction": "orcos",
     "type": "unit",
     "subtype": "Ave",
@@ -11664,7 +11664,7 @@
   },
   {
     "id": "emboscada-del-paso-de-carbon",
-    "name": "Emboscada del Paso de Carbon",
+    "name": "Emboscada del Paso de Carbón",
     "faction": "orcos",
     "type": "instant",
     "subtype": "Emboscada",
@@ -11750,7 +11750,7 @@
   },
   {
     "id": "grom-el-ultimo-abanderado",
-    "name": "Grom el Ultimo Abanderado",
+    "name": "Grom el Último Abanderado",
     "faction": "orcos",
     "type": "unit",
     "subtype": "Orco",
@@ -11951,7 +11951,7 @@
   },
   {
     "id": "noche-de-los-yelmos-caidos",
-    "name": "Noche de los Yelmos Caidos",
+    "name": "Noche de los Yelmos Caídos",
     "faction": "orcos",
     "type": "instant",
     "subtype": "Cataclismo",
@@ -12755,7 +12755,7 @@
   },
   {
     "id": "bastian-el-cerrajero-del-muelle",
-    "name": "Bastian el Cerrajero del Muelle",
+    "name": "Bastián el Cerrajero del Muelle",
     "faction": "corsarios",
     "type": "unit",
     "subtype": "Corsario",
@@ -12785,7 +12785,7 @@
   },
   {
     "id": "elias-el-cocinero-del-regreso",
-    "name": "Elias el Cocinero del Regreso",
+    "name": "Elías el Cocinero del Regreso",
     "faction": "corsarios",
     "type": "unit",
     "subtype": "Corsario",
@@ -12846,7 +12846,7 @@
   },
   {
     "id": "lina-la-vigia-de-los-faroles",
-    "name": "Lina la Vigia de los Faroles",
+    "name": "Lina la Vigía de los Faroles",
     "faction": "corsarios",
     "type": "unit",
     "subtype": "Corsario",

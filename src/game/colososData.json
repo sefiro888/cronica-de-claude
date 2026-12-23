@@ -45,7 +45,7 @@
   },
   {
     "id": "repenomamo-ladron-de-huevos",
-    "name": "Repenomamo ladron de huevos",
+    "name": "Repenomamo ladrón de huevos",
     "type": "unit",
     "subtype": "Cazador",
     "rarity": "common",
@@ -253,7 +253,7 @@
   },
   {
     "id": "estampida-del-rebano",
-    "name": "Estampida del rebano",
+    "name": "Estampida del rebaño",
     "type": "instant",
     "subtype": "Instinto",
     "rarity": "common",
@@ -301,7 +301,7 @@
   },
   {
     "id": "el-ambar-que-atrapa",
-    "name": "El ambar que atrapa",
+    "name": "El ámbar que atrapa",
     "type": "instant",
     "subtype": "Ciclo",
     "rarity": "rare",
@@ -325,7 +325,7 @@
   },
   {
     "id": "la-ley-del-mas-grande",
-    "name": "La ley del mas grande",
+    "name": "La ley del más grande",
     "type": "instant",
     "subtype": "Instinto",
     "rarity": "rare",
@@ -337,7 +337,7 @@
   },
   {
     "id": "la-larga-migracion",
-    "name": "La larga migracion",
+    "name": "La larga migración",
     "type": "instant",
     "subtype": "Ciclo",
     "rarity": "mythic",
@@ -388,7 +388,7 @@
   },
   {
     "id": "cienaga-de-cicadas",
-    "name": "Cienaga de cicadas",
+    "name": "Ciénaga de cícadas",
     "type": "structure",
     "subtype": "Refugio",
     "rarity": "uncommon",
@@ -440,7 +440,7 @@
   },
   {
     "id": "cria-de-cazador",
-    "name": "Cria de cazador",
+    "name": "Cría de cazador",
     "type": "unit",
     "subtype": "Cazador",
     "rarity": "common",
@@ -456,7 +456,7 @@
   },
   {
     "id": "cria-de-herbivoro",
-    "name": "Cria de herbivoro",
+    "name": "Cría de herbívoro",
     "type": "unit",
     "subtype": "Herbívoro",
     "rarity": "common",

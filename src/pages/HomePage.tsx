@@ -29,6 +29,7 @@ function SceneImage({ name, eager = false, className }: { name: string; eager?: 
 
 export function HomePage() {
   const records = useRecords((state) => state.records)
+  const claimed = useCollection((state) => state.claimed)
   const packs = useCollection(totalPacks)
   const match = useMatchStore((state) => state.match)
   // Una partida de la Torre o de la Liga se reanuda en su modo: en «/battle» a
@@ -50,7 +51,7 @@ export function HomePage() {
   const resume = useMemo(() => resumableMatch(match), [match])
   const me = useMemo(() => summarizeForHome(records), [records])
   const daily = useMemo(() => evaluateDailyChallenge(records), [records])
-  const achievements = useMemo(() => evaluateAchievements(records), [records])
+  const achievements = useMemo(() => evaluateAchievements(records, claimed), [records, claimed])
   const unlocked = achievements.filter((achievement) => achievement.unlocked).length
   const facts = useMemo(() => gameFacts(), [])
   const season = useLeague((state) => state.season)

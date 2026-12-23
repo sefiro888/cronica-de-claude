@@ -144,7 +144,7 @@ export function PlayPage() {
           antes de los preparativos porque es lo primero que necesita quien
           llega nuevo, y quien ya sabe jugar lo salta de un vistazo. */}
       <section className={styles.lessons} aria-label="Aprende a jugar">
-        <small>Aprende a jugar · tres partidas cortas</small>
+        <small>Aprende a jugar · tres partidas cortas · <Link className={styles.atlasLink} to="/aprender">partidas de ejemplo y cuestionario</Link></small>
         <div className={styles.lessonList}>
           {LESSONS.map((lesson) => (
             <Link key={lesson.id} to={`/battle?leccion=${lesson.id}`} className={styles.lesson} data-done={lessonsDone.includes(lesson.id) || undefined}>

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent } from 'react';
 
 import type { CardDefinition, ManaCost } from '../game/types';
@@ -14,6 +14,9 @@ import { FullArtwork } from './FullArtwork';
 import type { CardStoryState } from '../game/cardStories';
 import { usePreferences } from '../store/preferences';
 import styles from './CardInspector.module.css';
+
+// Aparte: ensaya jugadas con el motor y solo hace falta si se pide la explicación.
+const CardDemo = lazy(() => import('../learning/CardDemoReel'));
 
 export interface CardInspectorProps {
   readonly cost?: ManaCost;
@@ -70,7 +73,7 @@ export function CardInspector({
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const descriptionId = useId();
-  const [view, setView] = useState<'art' | 'card' | 'clean' | 'back'>('art');
+  const [view, setView] = useState<'art' | 'card' | 'clean' | 'back' | 'demo'>('art');
   const favoriteCards = usePreferences((s) => s.favoriteCards);
   const toggleFavoriteCard = usePreferences((s) => s.toggleFavoriteCard);
   const isFavorite = card ? favoriteCards.includes(card.id) : false;
@@ -154,6 +157,7 @@ export function CardInspector({
           <div className={styles.viewControls} role="group" aria-label="Vista de la carta">
             <button type="button" aria-pressed={view === 'art'} onClick={() => setView('art')}>Ilustración</button>
             <button type="button" aria-pressed={view === 'card'} onClick={() => setView('card')}>Carta completa</button>
+            {card.type !== 'mana' && <button type="button" aria-pressed={view === 'demo'} onClick={() => setView(view === 'demo' ? 'art' : 'demo')}>▶ Cómo funciona</button>}
             <button type="button" aria-pressed={view === 'clean'} onClick={() => setView(view === 'clean' ? 'art' : 'clean')}>Solo arte</button>
             <button type="button" aria-pressed={view === 'back'} onClick={() => setView(view === 'back' ? 'art' : 'back')}>↻ Dorso</button>
             <button type="button" aria-pressed={isFavorite} onClick={() => toggleFavoriteCard(card.id)} title={isFavorite ? 'Quitar de favoritas' : 'Marcar como favorita'}>
@@ -171,6 +175,8 @@ export function CardInspector({
           <div className={styles.exhibit} data-view={view}>
             {view === 'card' ? (
               <Card card={card} size="inspect" playable={playable} statusEffects={statusEffects} combatStats={combatStats} cost={cost} />
+            ) : view === 'demo' ? (
+              <Suspense fallback={<p>Preparando la mesa…</p>}><CardDemo card={card} /></Suspense>
             ) : view === 'back' ? (
               <div
                 style={{

@@ -3943,7 +3943,7 @@
   },
   {
     "id": "golpe-al-caido",
-    "name": "Golpe Al Caido",
+    "name": "Golpe al Caído",
     "faction": "orcos",
     "type": "instant",
     "subtype": "Conjuro",
@@ -4014,7 +4014,7 @@
   },
   {
     "id": "la-ultima-carga",
-    "name": "La Ultima Carga",
+    "name": "La Última Carga",
     "faction": "orcos",
     "type": "instant",
     "subtype": "Conjuro",
@@ -4123,7 +4123,7 @@
   },
   {
     "id": "arena-de-desafios",
-    "name": "Arena de Desafios",
+    "name": "Arena de Desafíos",
     "faction": "orcos",
     "type": "structure",
     "subtype": "Lugar",

@@ -266,11 +266,14 @@ con 1846 cambios y contiene:
 
 - 🟢 4.1 (F24) Pistas opcionales: «¿qué haría un experto?».
   - _hecho el 23 dic.; la bombilla nombra la jugada y el porqué_
-- ⬜ 4.2 (F25) Una partida de ejemplo grabada por facción.
-- ⬜ 4.3 (F26) Cuestionario de palabras clave con recompensa cosmética.
+- 🟢 4.2 (F25) Una partida de ejemplo grabada por facción.
+  - _Página «Aprender»: partida de ejemplo de cada facción, comentada; se guarda la semilla y el motor la vuelve a jugar, así no caduca_
+- 🟢 4.3 (F26) Cuestionario de palabras clave con recompensa cosmética.
+  - _Cuestionario de 10 preguntas distintas cada vez; con 8 aciertos, título Erudito y marco Pergamino_
 - 🟢 4.4 (F27) En el glosario, marcar los términos ya vistos.
   - _hecho el 23 dic._
-- ⬜ 4.5 (F28) «Explícame esta carta» en un minitablero.
+- 🟢 4.5 (F28) «Explícame esta carta» en un minitablero.
+  - _Botón «Cómo funciona» en la ficha de cualquier carta: el motor la juega en un minitablero (las 1.359 cartas)_
 - 🟢 4.6 (F29) Tabla de combinaciones y contrarios entre palabras clave.
   - _hecho el 23 dic._
 
