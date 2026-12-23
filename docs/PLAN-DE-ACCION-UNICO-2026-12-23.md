@@ -87,11 +87,46 @@ con 1846 cambios y contiene:
 
 **Se rescata, no se rehace.**
 
-- ⬜ 1.1 **Rescatar el trabajo de `cronicasss`.**
-  1. Haz `git diff` allí y aplícalo aquí por partes, con su carpeta
-     `public/assets/cards`.
-  2. Revisa cada parte y que compile y pase las pruebas.
-  3. **No subas nada desde esa carpeta** (su remoto es `cronicas-nube`).
+- 🟡 1.1 **Trabajo de `cronicasss`: YA ESTÁ TRAÍDO A ESTE PROYECTO (23 dic.).**
+  Se copió tal cual, **sin commit**, a la copia de trabajo de este
+  repositorio:
+  - 85 archivos modificados;
+  - 1761 archivos nuevos: ilustraciones en `public/assets/cards/art` y
+    `art-full`, `public/assets/essences/`, escenarios y suelos de Alba y
+    Grillete, `src/game/newPoolCards.ts`, `newPoolData.json`,
+    `albaGrillete*.ts` y `src/battle/CombatVisualEffects.tsx`.
+
+  Ya no hace falta volver a esa carpeta; el trabajo se sigue **aquí**.
+  Comprobado al traerlo: `tsc` y `npm run lint` sin errores. Lo demás, sin comprobar.
+
+  **Lo siguiente que hay que hacer, en orden:**
+  1. `git status`: confirmar que no se cuela nada de lo que no se sube nunca
+     (`assets-source/grab3d`, `tevy`, el fósil de Colosos, `tools/blender`).
+  2. Pasar `npm run lint`, `npx vitest run` y `npm run build`, y arreglar lo
+     que falle. Ojo con `ai-regression.test.ts.snap`: viene cambiado.
+  3. Pasar la batería e2e completa (`E2E_PORT=4198 npx playwright test`), sin
+     tocar `src` mientras corre. Arreglar lo que falle, sobre todo:
+     - `records-and-decks`, `liga` y `esencia-estallido`, que vienen
+       modificadas;
+     - Galería, Álbum y Mazos.
+  4. Revisar en el navegador:
+     - Mazos: el editor, con sus pestañas Mazo y Catálogo;
+     - Galería y Álbum: siluetas o bloqueo;
+     - abrir un sobre de facción;
+     - una partida con Campeones del Alba y otra con Proscritos del Grillete.
+  5. Hacer commits por partes en español:
+     - motor y cartas;
+     - colección y sobres;
+     - editor;
+     - Alba y Grillete;
+     - ilustraciones.
+  6. Subir a `origin main` y comprobar que GitHub pasa y publica.
+  7. Seguir con 1.2 en adelante. Parte de 1.3 a 1.9 ya viene hecha en este
+     código: comprobar y completar, no rehacer.
+  8. Anotar en el registro qué se comprobó y qué se arregló.
+
+  **No subas nada desde `cronicasss`** (su remoto es `cronicas-nube`). Esa
+  carpeta queda como copia de seguridad hasta que todo esté subido aquí.
 - ⬜ 1.2 **Las 524 cartas nuevas.**
   - Comprueba con las pruebas de comportamiento carta a carta que cada una
     hace lo que dice y cuesta lo que marca.

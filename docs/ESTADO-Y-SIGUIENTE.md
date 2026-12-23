@@ -15,6 +15,11 @@ conversación lo haga entero, sin parar y sin preguntar. Está en
 
 **Quien retome el trabajo debe empezar por ese plan.**
 
+**Actualización del mismo día:** el trabajo de `cronicasss` ya está **copiado
+a este proyecto, sin commit**: 85 archivos modificados y 1761 nuevos. `tsc` y el lint
+pasa. Lo siguiente (pruebas, revisión, commits y subida) está en el punto 1.1
+del plan.
+
 ## Sobres y cartas por descubrir: decisiones y trabajo encontrado (23 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario ha contestado a la propuesta de los sobres:
