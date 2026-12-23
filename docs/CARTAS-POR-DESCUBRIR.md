@@ -1,5 +1,103 @@
 # Cartas por descubrir en sobres — propuesta (11 de diciembre de 2026)
 
+## Decisiones del propietario (23 de diciembre de 2026) — VIGENTE
+
+Respuestas a las preguntas del final de este documento (punto 75 de la lista
+del 23 dic., checklist 265):
+
+1. **Sobres por partida**: **victoria, 2 sobres; derrota, 1 sobre.** La
+   derrota cuenta siempre, sin mínimo de turnos.
+2. **Editor de mazos**: **sí**, hecho como haga falta para que las cartas
+   descubiertas se puedan jugar.
+3. **Cartas nuevas**: **no hay que inventar más.** Las cartas nuevas ya están
+   hechas (ver abajo). La idea es que, **de las cartas que ya tenemos, algunas
+   de cada facción estén bloqueadas** hasta que salgan en un sobre.
+4. **Ilustraciones**: el propietario ya las preparó todas (ver abajo).
+5. **Esquirlas**: no las ha comentado. La copia de trabajo ya las trae; se
+   dejan y se le enseñan al probar.
+
+Se espera una orden de trabajo larga del propietario con más cosas. **No se
+empieza a programar esto hasta recibirla.**
+
+### Lo que ya existe fuera de este repositorio (revisado el 23 dic.)
+
+**Ilustraciones**, en `Desktop\Identidad-Facciones\primeras-facciones\<nn>-<facción>\ilustraciones\`:
+
+- 20 PNG por facción en 25 facciones;
+- **Corsarios solo tiene 8.**
+
+En `Desktop\Identidad-Facciones\Cartas-nuevas-26-facciones\undefined\`
+hay un catálogo por facción con 20 cartas propuestas cada una: nombre, tipo,
+rareza, coste, estadísticas, reglas, sabor y archivo de imagen.
+
+> Ojo: los catálogos debían estar en subcarpetas por facción, pero quedaron
+> todos en una carpeta llamada `undefined`.
+
+**Trabajo de programación SIN GUARDAR EN GIT**, en la copia
+`Desktop\Cronicas-facciones\cronicasss`:
+
+- Es un clon de este repositorio en el commit `98eb2cf` (12 dic.), pero su
+  remoto es solo `cronicas-nube`, al que no se sube nada.
+- Tiene **1846 cambios sin commit**: 85 archivos modificados, unos 2900
+  líneas añadidas, más archivos nuevos. Sus últimas fechas son del 12 y 13 de
+  diciembre, por la noche.
+
+Lo que contiene:
+
+- **524 cartas nuevas** en `src/game/newPoolCards.ts` y `newPoolData.json`:
+  - 20 por facción;
+  - Corsarios 26; Hongos y Enanos 19.
+- **581 ilustraciones convertidas** en `public/assets/cards/art` y `art-full`,
+  en WebP y SVG.
+- **Dos facciones nuevas**: Campeones del Alba (`alba`) y Proscritos del
+  Grillete (`grillete`).
+  - Código en `src/game/albaGrillete.ts` y `albaGrilleteCards.ts`, con 89
+    cartas o entradas.
+  - Escenarios y suelos nuevos.
+  - Nuevos efectos en `types.ts` y `engine.ts`.
+- **Colección y sobres** en `src/store/collection.ts`:
+  - Las cartas de los mazos iniciales son conocidas desde el principio; el
+    resto, incluidas las 524 nuevas, está por descubrir.
+  - Sobres de facción, con al menos una carta no descubierta mientras quede
+    alguna.
+  - Esquirlas por cartas repetidas: común 5, infrecuente 10, rara 25,
+    mítica 60.
+  - Forjar una carta con Esquirlas: 20, 40, 100 o 200 según la rareza.
+- **Sobres al terminar** (`useMatchRecorder.ts`):
+  - victoria, 1 sobre general y 1 de tu facción;
+  - derrota, 1 de tu facción.
+
+  Coincide con la decisión del propietario de 2 y 1.
+- **Editor de mazos** en `DecksPage.tsx`, con las pestañas Mazo y Catálogo.
+  Los mazos guardados se usan en batalla mediante `resolvePlayerDeck`; la IA
+  sigue con sus mazos fijos.
+- Otros cambios:
+  - Galería, Álbum e Inspector;
+  - efectos de combate (`CombatVisualEffects.tsx`);
+  - audio y ajustes.
+
+**Riesgo**: nada de esto está en GitHub. Si esa carpeta se borra, se pierde.
+
+**Cómo traerlo**, cuando llegue la orden:
+
+1. Revisarlo.
+2. Pasarlo a este repositorio por partes.
+3. Probarlo.
+4. Subirlo a `cronica-de-claude`.
+
+En ningún caso se sube a `cronicas-nube`.
+
+**Pendiente de comprobar al traerlo**:
+
+- que compile y pasen las pruebas;
+- que las reglas de las 524 cartas funcionen en el motor (los catálogos dicen
+  que son propuestas);
+- que falten 12 imágenes de Corsarios en la carpeta original;
+- qué cartas exactas quedan bloqueadas por facción.
+
+---
+
+
 **Estado**: idea del propietario, explicada aquí para que la apruebe. No se ha
 tocado nada del juego. El propietario está preparando **520 ilustraciones
 nuevas**, 20 por facción, y las entregará más adelante.
