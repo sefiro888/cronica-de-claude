@@ -14,6 +14,8 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     title: 'El despertar del Nexo',
     items: [
       'Portada nueva: la gran pintura del Nexo cobra vida y los seis modos de juego te esperan tras su propia puerta, con lo que tienes a medias en cada uno.',
+      'Ver una carta de cerca es otra cosa: aparece sobre su peana en el mundo de su facción, con su dorso, sus cifras en medallones y las reglas en pergamino. Pasa de una a otra con las flechas.',
+      'Corregido el coste impreso en las cartas: en 22 facciones se veía menos del que de verdad se paga.',
       'Jugar es ahora una sala de duelo: tu comandante frente al rival y las 28 facciones a la vista para elegir por los dos.',
       'La Torre enseña el camino a la cima con la cara de cada rival, y la Liga presenta cada partido como un cara a cara.',
       'Presentación en vídeo al abrir el juego, con los héroes de las cartas en movimiento. Puedes saltarla y volver a verla desde Ajustes.',

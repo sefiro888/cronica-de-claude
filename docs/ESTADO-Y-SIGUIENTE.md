@@ -2,6 +2,32 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Ficha de carta rehecha, y el coste que se imprimía mal (23 de diciembre de 2026, Claude) — VIGENTE
+
+- El propietario mandó tres capturas de la ficha ampliada: «mejorar muchísimo más,
+  que sea más atractiva, fantasía». Además estaba rota: su ventana mide unos
+  **975 × 810 px** (portátil al 150 %) y ahí la botonera tapaba el título, las reglas
+  pisaban la ilustración y el dorso era un panel vacío. **Desde ahora toda pantalla
+  se comprueba también a 975 × 810.**
+- Ahora es una vitrina a pantalla completa en el mundo de la facción: la carta es un
+  objeto sobre una peana de runas, con marco de oro, que entra girando desde su dorso
+  y se inclina con el ratón; a la derecha, cifras en medallones, reglas en pergamino y
+  cada palabra clave explicada. Las 130 ilustraciones cuadradas tienen su propio marco.
+  Se pasa de carta con ‹ › o las flechas en Galería, Álbum y Mazos.
+- Código: `CardInspector.tsx`, `src/components/inspector` (`InspectorWorld`,
+  `CardShowcase`, `cardWalk`). Orfebrería modelada en Blender: `tools/interfaz`
+  (`piezas.py` → `empaqueta.py`; `pergamino.py`) → `public/assets/interface/*-v1.webp`.
+- **Fallo serio corregido**: 1126 de las 1387 cartas imprimían solo la parte genérica
+  del coste (el Coloso de la Necrópolis cuesta 6 y ponía 4), porque la lista de
+  facciones de `Card.tsx` se quedó en las seis primeras. El motor siempre cobró bien.
+  Una prueba compara ahora el coste impreso y el real de todo el catálogo.
+- Textos: seis cartas decían «propuesta pendiente» en nombre y cita (Escarabajo de la
+  Costra Verde, Marca del Último Contagio, Chispazo por la Puerta de Atrás, Jabalí
+  Cohete Desbocado, Alonso el Gastador del Vado y Pasillo de Picas); unas 250 citas
+  salían con comillas dobles; 13 subtipos seguían en inglés.
+- Galería con la cabecera viva de los modos y filtros legibles; «Carta por descubrir»
+  con la misma sala; la sala de duelo cabe entera a 975 × 810.
+
 ## Portada y modos de juego, por fuera y por dentro (23 de diciembre de 2026, Claude) — VIGENTE
 
 - El propietario pidió «mejorar mucho la interfaz del comienzo, donde están los
@@ -28,6 +54,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   seis mazos y cinco comandantes que ya son facciones completas (los `id` no
   cambian); y el texto «ARCHIVO: rufian…» impreso en la carta Rufián de Primera Línea.
 - Pruebas: `e2e/portada-modos.spec.ts` y `e2e/expansion-selection.spec.ts` (reescrita).
+- Publicado (`d6654ca`), con Actions en verde.
 
 ## Descubrir una carta: una escena por facción (23 de diciembre de 2026, Claude) — VIGENTE
 

@@ -341,3 +341,7 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 266. 🟢 Al descubrir una carta, fuera las rayas: 28 escenas propias, una por facción, que nacen del borde de la carta. Prueba `e2e/revelado-facciones.spec.ts`
 267. ⬜ Vídeo de apertura sin movimientos raros, profesional y sin coste
 268. 🟢 Portada y modos de juego, por dentro y por fuera, mucho más épicos
+269. 🟢 Ficha de carta ampliada: vitrina a pantalla completa en el mundo de su facción, con marco de oro, dorso de verdad y flechas para pasar de carta
+270. 🟢 El coste impreso en las cartas era menor que el real en 1126 de 1387: corregido, con prueba de todo el catálogo
+271. 🟢 Fuera «propuesta pendiente», comillas dobles y subtipos en inglés de las cartas
+272. 🟢 Galería con cabecera viva y filtros legibles; sala de duelo entera en la ventana del propietario (975 × 810)

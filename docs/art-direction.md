@@ -431,3 +431,11 @@ opaca encima de la ilustración. Cada modo tiene un color de luz y un emblema 3D
 (escaramuza brasa, torre cian, liga oro, academia ámbar, atlas celeste, colección
 violeta). Se mueve lo que se movería de verdad —agua, humo, fuego, nubes, magia—;
 las figuras y la arquitectura, no.
+
+### Orfebrería de la interfaz (23 de diciembre de 2026)
+
+La ficha de carta usa piezas propias modeladas en Blender (`tools/interfaz`): marco
+2:3 y marco cuadrado, panel elástico, medallón, separador y peana de runas, en oro
+cálido con obsidiana y una gema por esquina que toma el color de la facción. El oro
+enmarca **la ilustración en la ficha**, nunca las cartas del tablero. Las reglas van
+en tinta oscura sobre pergamino; el resto, claro sobre obsidiana.

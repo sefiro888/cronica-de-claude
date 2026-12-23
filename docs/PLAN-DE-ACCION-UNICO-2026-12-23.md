@@ -512,3 +512,5 @@ propietario:
   profesional y sin ningún coste para el propietario.
 - 🟢 A.6 HECHO (portada con pintura viva y puertas; Jugar, Torre, Liga, Aprender y Atlas rehechos): Portada y modos de juego: rehacer la pantalla de inicio donde se eligen
   los modos y repasar por dentro cada uno, pulidos y mucho más épicos.
+- 🟢 A.7 HECHO: la ficha de carta ampliada es una vitrina en el mundo de su facción
+  (marco, peana, medallones y pergamino propios), y el coste impreso ya es el real.
