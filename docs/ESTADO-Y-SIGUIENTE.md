@@ -2,6 +2,19 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Plan de acción único (23 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario pide reunir todo lo pendiente en un solo plan para que otra
+conversación lo haga entero, sin parar y sin preguntar. Está en
+[PLAN-DE-ACCION-UNICO-2026-12-23.md](PLAN-DE-ACCION-UNICO-2026-12-23.md):
+
+- unos 150 puntos en 12 fases, empezando por los sobres, las cartas
+  bloqueadas y el editor de mazos;
+- reúne las 🔴 y 🟡 de la checklist, F1–F100 y los asuntos sueltos;
+- el **multijugador queda aparcado** (135 y F87–F91).
+
+**Quien retome el trabajo debe empezar por ese plan.**
+
 ## Sobres y cartas por descubrir: decisiones y trabajo encontrado (23 de diciembre de 2026, Claude) — VIGENTE
 
 El propietario ha contestado a la propuesta de los sobres:

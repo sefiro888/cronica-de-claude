@@ -1,0 +1,420 @@
+# Plan de acción único — 23 de diciembre de 2026
+
+**Este es el único plan de trabajo vigente.** Reúne en un solo sitio:
+
+- todo lo pendiente de [CHECKLIST-2026-12-09.md](CHECKLIST-2026-12-09.md): 41 tareas 🔴 y 5 🟡;
+- los asuntos que estaban fuera de la lista;
+- las 100 ideas de [IDEAS-FUTURAS-2026-12-10.md](IDEAS-FUTURAS-2026-12-10.md), F1–F100;
+- las decisiones del propietario del 23 de diciembre.
+
+El propietario lo ha aprobado todo para que **otra conversación lo haga de
+principio a fin, sin parar y sin preguntarle**. La única excepción es lo que
+figura como aparcado o descartado al final.
+
+---
+
+## 0. Reglas para quien ejecute este plan (leer antes de empezar)
+
+1. **Lee primero** [AGENTS.md](../AGENTS.md) y
+   [ESTADO-Y-SIGUIENTE.md](ESTADO-Y-SIGUIENTE.md), empezando por las notas más
+   recientes.
+2. **No preguntes al propietario.**
+   - Si algo es ambiguo, elige la opción más prudente, apúntala en el registro
+     y sigue.
+   - Si algo es imposible, márcalo como bloqueado con el motivo y pasa al
+     siguiente punto.
+3. **Todo en español**: textos del juego, mensajes, commits, notas y
+   resúmenes. El propietario se ha quejado del inglés.
+4. **Dónde se sube**:
+   - Solo a `origin` = `https://github.com/sefiro888/cronica-de-claude.git`,
+     rama `main`. El juego se publica solo en
+     https://sefiro888.github.io/cronica-de-claude/.
+   - **Nunca** a `cronicas-nube`.
+5. **Nada se publica sin probar.** Antes de cada subida tienen que pasar:
+   - `npx tsc -p tsconfig.app.json --noEmit`;
+   - `npm run lint`;
+   - `npx vitest run`;
+   - `npm run build`;
+   - las e2e de la zona tocada.
+
+   Si el cambio se ve, compruébalo también en el navegador con una captura.
+6. **No edites `src` mientras corre la batería e2e completa**: la recarga en
+   caliente rompe las pruebas.
+7. **No se suben nunca**:
+   - `assets-source/grab3d`;
+   - `assets-source/tevy`;
+   - `public/assets/obstacles/colossus-fossil.glb`;
+   - `tools/blender/*`.
+8. **Reglas de contenido que siguen vigentes**:
+   - Nada de marcos ni bordes 3D en las cartas del tablero.
+   - Nada de propiedad intelectual ajena: ni nombres, ni personajes, ni
+     mecánicas copiadas de otros juegos.
+   - **No se retocan cartas ni la IA según el % de victorias de cada
+     facción.** El equilibrio sigue aparcado: la IA puede jugar mejor, pero no
+     se cambian estadísticas para igualar facciones.
+   - Las facciones de héroes y villanos usan personajes inventados, sin copiar
+     las reglas de la facción de origen.
+9. **Tras cada bloque**, actualiza estos tres documentos con fecha, cambios,
+   pruebas y qué está publicado:
+   - [ESTADO-Y-SIGUIENTE.md](ESTADO-Y-SIGUIENTE.md);
+   - [CHECKLIST-2026-12-09.md](CHECKLIST-2026-12-09.md);
+   - este plan: marca 🟢, 🟡 o ⛔ en cada punto.
+10. **Commits pequeños**, uno por bloque, en español y terminados con la línea
+    de coautoría.
+11. **Reglas nuevas del juego (fase 5)**: van detrás de una opción de
+    «Reglas opcionales», **desactivada por defecto**. Así el juego de siempre
+    no cambia hasta que el propietario las pruebe y las active.
+
+Leyenda: ⬜ por hacer · 🟢 hecho · 🟡 a medias · ⛔ bloqueado (con motivo).
+Entre paréntesis va el número original: 25 = checklist, F12 = idea futura.
+
+---
+
+## FASE 1 · Cartas por descubrir, sobres y editor de mazos (lo primero)
+
+Decisiones del propietario del 23 de diciembre. El detalle está en
+[CARTAS-POR-DESCUBRIR.md](CARTAS-POR-DESCUBRIR.md).
+
+**Punto de partida**: en `Desktop\Cronicas-facciones\cronicasss` hay mucho
+trabajo **sin commit**. Es un clon de este repositorio en el commit `98eb2cf`
+con 1846 cambios y contiene:
+
+- 524 cartas nuevas;
+- 581 ilustraciones convertidas;
+- las facciones Campeones del Alba y Proscritos del Grillete;
+- sobres de facción, Esquirlas y forja de cartas;
+- un editor de mazos.
+
+**Se rescata, no se rehace.**
+
+- ⬜ 1.1 **Rescatar el trabajo de `cronicasss`.**
+  1. Haz `git diff` allí y aplícalo aquí por partes, con su carpeta
+     `public/assets/cards`.
+  2. Revisa cada parte y que compile y pase las pruebas.
+  3. **No subas nada desde esa carpeta** (su remoto es `cronicas-nube`).
+- ⬜ 1.2 **Las 524 cartas nuevas.**
+  - Comprueba con las pruebas de comportamiento carta a carta que cada una
+    hace lo que dice y cuesta lo que marca.
+  - Los catálogos del escritorio avisan de que reglas y costes eran
+    propuestas. Ajusta al motor lo que no funcione, sin inventar mecánicas
+    copiadas.
+  - Las ilustraciones originales están en
+    `Desktop\Identidad-Facciones\primeras-facciones\*\ilustraciones`.
+    **Corsarios solo tiene 8 imágenes para 26 cartas**: las que no tengan arte
+    llevan una imagen provisional y se apuntan en una lista para el
+    propietario.
+- ⬜ 1.3 **Cartas bloqueadas.**
+  - Cada facción empieza con las cartas de su mazo inicial.
+  - **El resto de cartas de la facción, las de antes y las nuevas, queda
+    bloqueado** hasta que salga en un sobre.
+  - Lo que el jugador ya tenga en el Álbum cuenta como descubierto: nadie
+    pierde nada.
+- ⬜ 1.4 **Sobres al terminar la partida.**
+  - **Victoria: 2 sobres. Derrota: 1 sobre**, siempre, sin mínimo de turnos.
+  - Son de la facción con la que se ha jugado.
+  - `cronicasss` ya da 1 general + 1 de facción al ganar y 1 de facción al
+    perder. Decide si el «general» pasa a ser de facción y apúntalo.
+- ⬜ 1.5 **Sobres de facción**: 5 cartas, de menos a más rara, con al menos
+  una sin descubrir mientras quede alguna.
+- ⬜ 1.6 **Siluetas con «?»** en la Galería y el Álbum para las bloqueadas,
+  con su rareza y número, y una barra de progreso por facción: «Forja · 12 de
+  31».
+- ⬜ 1.7 **Esquirlas de Nexo** por cartas repetidas y forja de la carta que
+  elijas. Ya están en `cronicasss`; se mantienen.
+- ⬜ 1.8 **Revelado a pantalla completa** al descubrir una carta.
+- ⬜ 1.9 **Editor de mazos** con las cartas descubiertas, respetando
+  `validateDeck`. La IA sigue con sus mazos fijos.
+- ⬜ 1.10 Completar una facción da **un título y un marco de coleccionista**,
+  solo en el retrato o el perfil, nunca en las cartas del tablero.
+- ⬜ 1.11 **Más formas de ganar sobres**:
+  - reto del día;
+  - logros de primera vez;
+  - Liga: jornada ganada, 1 sobre; campeón de copa, 5 sobres.
+- ⬜ 1.12 **Campeones del Alba y Proscritos del Grillete**, rescatados de
+  `cronicasss`.
+  - Comprueba que siguen la regla de personajes inventados.
+  - Comprueba que tienen escenario, comandante, mazo y que entran en la Liga.
+- ⬜ 1.13 **Mazos** (F71–F80):
+  - probar un mazo contra la IA con un clic;
+  - favoritos y orden;
+  - notas por mazo;
+  - historial de cambios con resultados;
+  - comparar dos cartas;
+  - filtro «aún no jugadas»;
+  - duplicar un mazo;
+  - mazo aleatorio válido;
+  - cartas favoritas;
+  - exportar el mazo como imagen.
+
+---
+
+## FASE 2 · Inteligencia artificial
+
+- ⬜ 2.1 **IA más agresiva con el Nexo rival.** El análisis del 11 de
+  diciembre ([ANALISIS-PARTIDAS-2026-12-11.md](ANALISIS-PARTIDAS-2026-12-11.md))
+  vio que casi no lo ataca. Debe atacarlo cuando le compense de verdad.
+- ⬜ 2.2 (25) Terminar el plan de asedio de Enanos y Centauros.
+- ⬜ 2.3 (26) Mejorar la IA de Goblins y Tercios.
+- ⬜ 2.4 (28) La IA farolea con la mano.
+- ⬜ 2.5 (30) La IA aprende del jugador. Datos locales, sin enviar nada.
+- ⬜ 2.6 (33) Dificultad dinámica **opcional**, desactivada por defecto.
+- ⬜ 2.7 (36) Rival espejo con tu propio mazo.
+- ⬜ 2.8 (F1–F10) Mejoras de la IA:
+  - no rematar a quien ya va a morir;
+  - guardar una carta de respuesta;
+  - proteger a su unidad más valiosa;
+  - elegir entre atacar el Nexo o limpiar el tablero;
+  - romper ruinas cuando le abren camino;
+  - registro de las jugadas que la hicieron perder;
+  - no repetir jugadas inútiles;
+  - nivel «Maestro»;
+  - prever tu Esencia del turno siguiente;
+  - retirar a sus unidades heridas.
+- Comprobar con el banco de regresión de la IA (`ai-regression`) y con
+  partidas simuladas. **No se cambian cartas para igualar porcentajes.**
+
+---
+
+## FASE 3 · Comodidad al jugar (F11–F23)
+
+- ⬜ 3.1 (F11) Botón para hacer de una vez los ataques que no tienen duda.
+- ⬜ 3.2 (F12) Pausa real contra la IA.
+- ⬜ 3.3 (F13) Reanudar en la animación donde se cerró el navegador.
+- ⬜ 3.4 (F14) Turnos que lleva cada unidad en mesa.
+- ⬜ 3.5 (F15) Cartas del rival ya vistas en la partida.
+- ⬜ 3.6 (F16) Resaltar las unidades afectadas al leer una carta.
+- ⬜ 3.7 (F17) Cola de órdenes que se ejecuta con un botón.
+- ⬜ 3.8 (F18) Recordatorio de los efectos del inicio del turno.
+- ⬜ 3.9 (F19) Centrar la cámara en la última acción del rival.
+- ⬜ 3.10 (F20) Tecla Tab para pasar a la siguiente unidad que puede actuar.
+- ⬜ 3.11 (F21) Objetivo automático cuando un hechizo solo tiene un blanco.
+- ⬜ 3.12 (F22) Daño total hecho este turno.
+- ⬜ 3.13 (F23) Exportar la crónica como texto.
+
+---
+
+## FASE 4 · Aprendizaje (F24–F29)
+
+- ⬜ 4.1 (F24) Pistas opcionales: «¿qué haría un experto?».
+- ⬜ 4.2 (F25) Una partida de ejemplo grabada por facción.
+- ⬜ 4.3 (F26) Cuestionario de palabras clave con recompensa cosmética.
+- ⬜ 4.4 (F27) En el glosario, marcar los términos ya vistos.
+- ⬜ 4.5 (F28) «Explícame esta carta» en un minitablero.
+- ⬜ 4.6 (F29) Tabla de combinaciones y contrarios entre palabras clave.
+
+---
+
+## FASE 5 · Reglas nuevas (opcionales, desactivadas por defecto)
+
+Cada regla va en **Ajustes → Reglas opcionales**, con su prueba del motor, y
+la IA tiene que saber jugar con ella. Con todas apagadas, el juego queda
+exactamente como hoy.
+
+- ⬜ 5.1 (57) Iniciativa por velocidad.
+- ⬜ 5.2 (58) Zonas de control de la Guardia.
+- ⬜ 5.3 (59) Flanqueo.
+- ⬜ 5.4 (60) Altura con efecto en las reglas.
+- ⬜ 5.5 (61) Cartas de terreno.
+- ⬜ 5.6 (62) Guardar una Esencia sobrante.
+- ⬜ 5.7 (63) Fatiga al vaciar el mazo.
+- ⬜ 5.8 (64) Cartas de reacción.
+- ⬜ 5.9 (65) Regla ambiental distinta por partida.
+- ⬜ 5.10 (66) Victoria por controlar el centro.
+- ⬜ 5.11 (177) Esquiva, si llega con alguna de estas reglas. Si no, se
+  queda ⛔ explicando por qué.
+
+---
+
+## FASE 6 · Facciones y cartas
+
+- ⬜ 6.1 (46) Mazos híbridos de dos facciones, en el editor de la fase 1.
+- ⬜ 6.2 (47) Mejoras del comandante a elegir durante la partida.
+- ⬜ 6.3 (49) Una carta legendaria por facción, elegida entre las que ya
+  existen: una mítica destacada, sin inventar cartas nuevas.
+- ⬜ 6.4 (51) Ventaja leve en el escenario propio. **Opcional**, como las
+  reglas de la fase 5.
+- ⬜ 6.5 (53) Comandante alternativo para las 26 facciones, solo con arte que
+  ya exista. Si no hay arte, ⛔ y lista para el propietario.
+- ⬜ 6.6 (54) Fuentes con un efecto menor.
+- ⬜ 6.7 (55) Fichas coleccionables con arte variante, de las ilustraciones
+  existentes.
+- ⬜ 6.8 (251) Tablero ilustrado de Goblins: decidir si se termina o se
+  retira, y dejarlo anotado.
+- ⬜ 6.9 Los 12 comandantes que solo tienen arte a 480 px: buscar una versión
+  más grande en las carpetas del propietario. Si no existe, apuntarlos en la
+  lista de arte que falta.
+
+---
+
+## FASE 7 · Progresión y extras
+
+- ⬜ 7.1 (110) Mapa del mundo del Nexo.
+- ⬜ 7.2 (112) Dorsos de carta por temporada.
+- ⬜ 7.3 (113) Voz del narrador: texto en pantalla. Voz grabada solo si hay
+  audio libre adecuado.
+- ⬜ 7.4 (115) Misiones diarias, locales.
+- ⬜ 7.5 (118) Taller de cartas, si no coincide con la forja con Esquirlas de
+  la fase 1. Si coincide, se unen.
+- ⬜ 7.6 (119) Mazos temáticos desbloqueables.
+- ⬜ 7.7 (120) Temporadas cosméticas.
+- ⬜ 7.8 (123) Títulos con historia.
+- ⬜ 7.9 (F81–F86):
+  - desafíos dentro de la partida;
+  - medallas por escenario;
+  - marco del retrato del comandante según el rango, nunca en las cartas;
+  - resumen semanal local;
+  - registro de la primera victoria por facción;
+  - frases de comandante que se desbloquean.
+
+---
+
+## FASE 8 · Visual y audio
+
+- ⬜ 8.1 (97) Terminar de pulir los campos nuevos.
+- ⬜ 8.2 (F30–F44):
+  - expresiones del comandante;
+  - transición del menú a la batalla;
+  - sombras de nubes;
+  - hierba o niebla que se aparta;
+  - antorchas;
+  - animación de reposo por tipo de unidad;
+  - rastro del color de la facción al seleccionar;
+  - iconos animados;
+  - fondo del menú según tu última facción;
+  - pantalla de carga con arte y frase;
+  - girar la carta en 3D;
+  - animación de barajar;
+  - mulligan con cartas que vuelan al mazo;
+  - animación al subir de rango;
+  - fondos de pantalla descargables.
+- ⬜ 8.3 (108) Música propia por facción: sigue con síntesis. Música grabada
+  solo si aparece una con licencia libre adecuada; si no, se queda 🟡.
+- ⬜ 8.4 (F45–F52):
+  - sonido por palabra clave;
+  - grito por tipo de criatura;
+  - sonido al pasar el ratón por la mano;
+  - fundido de la música al entrar y salir de la batalla;
+  - aviso al terminar el turno de la IA;
+  - piso de la Torre superado (solo si la Torre sigue en el juego);
+  - logro desbloqueado;
+  - robo según la rareza.
+
+---
+
+## FASE 9 · Rendimiento y técnica
+
+- ⬜ 9.1 (86) Instanciar losas y decoración. Solo si las capturas antes y
+  después son idénticas; si cambia el aspecto, se deja ⛔.
+- ⬜ 9.2 (F53–F62):
+  - modo ahorro de batería;
+  - medidor de memoria;
+  - jugar sin conexión;
+  - panoramas en varias resoluciones;
+  - precarga del siguiente piso de la Torre (si existe);
+  - informe de error descargable, sin enviar nada;
+  - sombras más ligeras en calidad media y baja;
+  - miniaturas ligeras;
+  - precarga de Mazos y Galería;
+  - aviso si no hay WebGL.
+
+---
+
+## FASE 10 · Accesibilidad (F63–F70)
+
+- ⬜ 10.1 Tamaño de texto configurable.
+- ⬜ 10.2 Rótulos para los sonidos.
+- ⬜ 10.3 Modo para zurdos.
+- ⬜ 10.4 Cursor grande.
+- ⬜ 10.5 Alto contraste en toda la interfaz.
+- ⬜ 10.6 Sensibilidad de la cámara.
+- ⬜ 10.7 Invertir el giro de la cámara.
+- ⬜ 10.8 Tiempo de las ayudas emergentes.
+
+---
+
+## FASE 11 · Calidad y entrega
+
+- ⬜ 11.1 (F92–F99):
+  - prueba de una partida completa contra la IA;
+  - capturas de referencia por escenario;
+  - versión visible en Ajustes;
+  - prueba de accesibilidad;
+  - prueba en un móvil lento simulado;
+  - reproducir una partida desde su registro;
+  - revisión de erratas;
+  - página de licencias automática.
+- ⬜ 11.2 (142) Una rama y un PR por bloque, si ayuda al trabajo sin parar. Si
+  solo estorba, se queda en `main` y se apunta.
+- ⬜ 11.3 (149) Hoja de ruta pública: una página dentro del juego, generada a
+  partir de este plan.
+
+---
+
+## FASE 12 · Final
+
+- ⬜ 12.1 (150) Instalador de escritorio. Steam no: necesita la cuenta del
+  propietario, así que se deja preparado y anotado.
+- ⬜ 12.2 (F100) Traducción al inglés **como opción**. El español sigue siendo
+  el idioma principal y el de todo el trabajo.
+
+---
+
+## AL TERMINAR · Lo que solo puede hacer el propietario
+
+Hay que dejárselo en una lista clara al final:
+
+- (40) Jugar con las facciones nuevas.
+- (42) Revisar costes y textos tras jugar.
+- (96) Una partida larga.
+- (101) Aprobar el suelo de Colosos.
+- (104) Revisar el audio jugando.
+- Probar y, si le gustan, activar las reglas opcionales de la fase 5.
+- El arte que falte: Corsarios y los comandantes a baja resolución.
+- El tráiler: los vídeos los genera él con el guion de su escritorio.
+
+---
+
+## APARCADO o DESCARTADO · No tocar
+
+- **Multijugador, aparcado por decisión del propietario del 23 de
+  diciembre:**
+  - (135) prueba con dos equipos;
+  - F87 reacciones rápidas;
+  - F88 espectador por enlace;
+  - F89 lista de rivales recientes;
+  - F90 botón de «Buena partida»;
+  - F91 aviso al cerrar en mitad de una partida;
+  - y cualquier trabajo del servidor del multijugador.
+
+  Sigue funcionando como está, pero no se trabaja en él.
+- (39) **Equilibrio de facciones**: aparcado. No se retocan cartas por % de
+  victorias.
+- **Facción Enjambre**: descartada el 23 de diciembre.
+- **Modos de juego descartados**: cooperativo, oleadas, rompecabezas, tres
+  bandos, caos, carta heredada, contrarreloj, batalla de comandantes, editor
+  de escenarios, laboratorio y campañas. Solo queda la Liga.
+- **Descartadas tras medir**: 35, 87, 88 y 89.
+- **Imposibles en el motor actual**:
+  - V18, teletransporte;
+  - V45, contrahechizos.
+
+  Se retoman solo si las fases 5 y 6 traen esas mecánicas.
+- **V54 y V55**: se parecen al mapa de peligro que el propietario pidió
+  quitar. No se hacen.
+- **V59 y V62**: cuestan mucho rendimiento. No se hacen.
+- **Archivos locales de obstáculos 3D** (`assets-source/grab3d`, `tevy`, el
+  fósil de Colosos y los scripts de Blender): no se suben ni se borran.
+
+---
+
+## Recuento
+
+**Unos 150 puntos en 12 fases.** Por orden de importancia para el
+propietario:
+
+1. Cartas por descubrir, sobres y editor.
+2. La IA.
+3. Comodidad y aprendizaje.
+4. Contenido y progresión.
+5. Aspecto y sonido.
+6. Técnica y entrega.

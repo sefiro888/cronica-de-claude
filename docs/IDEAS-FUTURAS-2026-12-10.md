@@ -1,5 +1,9 @@
 # Ideas a futuro — 10 de diciembre de 2026
 
+> **23 dic. 2026: estas ideas pasan al plan único** [PLAN-DE-ACCION-UNICO-2026-12-23.md](PLAN-DE-ACCION-UNICO-2026-12-23.md),
+> aprobadas por el propietario, menos las de multijugador (F87–F91), que quedan aparcadas.
+> Ya no hay que preguntar antes de hacerlas: se siguen en el orden de ese plan.
+
 Cien ideas que Claude propuso el 10 de diciembre de 2026, revisadas contra el
 código: no estaban hechas ni preparadas en el proyecto.
 
