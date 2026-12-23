@@ -30,3 +30,10 @@ tools/__pycache__/
 assets-source/polyhaven/
 artifacts/blender/*-scan.png
 artifacts/blender/*-preview.png
+
+# Obstáculos 3D y guiones de Blender que el propietario no quiere publicar.
+assets-source/grab3d/
+assets-source/tevy/
+public/assets/obstacles/colossus-fossil.glb
+tools/blender/generate_obstacles.py
+tools/blender/preview_obstacle_source.py
