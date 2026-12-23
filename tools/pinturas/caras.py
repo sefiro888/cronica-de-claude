@@ -20,6 +20,7 @@ CARAS = {
     'kaela-corazon-caldera': (.5, .24, .5), 'oriel-custodio-septima-runa': (.5, .28, .48), 'verdania-guardiana-raices': (.47, .32, .46),
     'asterin-protector-luz': (.5, .26, .5), 'malachar-reidor-sombra': (.5, .24, .46), 'nyxaris-heraldo-vacio': (.5, .32, .46),
     'ghorak-el-que-cuenta-cascos': (.42, .17, .6), 'marek-el-sin-puerto': (.58, .17, .6), 'lumino-voz-de-la-red': (.40, .25, .7),
+    'ghorza-memoria-de-la-pila': (.5, .31, .40),
     'brottor-guardian-del-umbral': (.40, .20, .56), 'sairon-explorador-del-horizonte': (.5, .16, .5), 'dhorak-rey-del-umbral-de-arena': (.52, .16, .62),
 }
 CARTAS = 'public/assets/cards'

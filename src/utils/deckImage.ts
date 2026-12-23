@@ -1,4 +1,4 @@
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, allyFactionOf, type DeckDefinition } from '../game'
+import { CARD_BY_ID, FACTION_BY_ID, allyFactionOf, type CommanderDefinition, type DeckDefinition } from '../game'
 import { FACTION_LABELS, totalCost } from './cardLabels'
 import { withBase } from './assets'
 import { essenceArt } from './essences'
@@ -15,8 +15,7 @@ const ROW = 40
 const TOP = 250
 
 /** El mazo como imagen para compartir: comandante, curva y lista. Todo se dibuja en el navegador. */
-export const deckImage = async (deck: DeckDefinition, listName: string): Promise<Blob | undefined> => {
-  const commander = COMMANDER_BY_ID[deck.commanderId]
+export const deckImage = async (deck: DeckDefinition, listName: string, commander: CommanderDefinition): Promise<Blob | undefined> => {
   const accent = FACTION_BY_ID[deck.faction].accentColor
   const entries = deck.cards.flatMap((entry) => {
     const card = CARD_BY_ID[entry.cardId]
@@ -29,7 +28,7 @@ export const deckImage = async (deck: DeckDefinition, listName: string): Promise
   const ctx = canvas.getContext('2d')
   if (!ctx) return undefined
   const [portrait, essence, ...thumbs] = await Promise.all([
-    commander ? loadImage(withBase(commander.art.webp)) : undefined,
+    loadImage(withBase(commander.art.webp)),
     loadImage(withBase(essenceArt(deck.faction))),
     ...entries.map((entry) => loadImage(withBase(entry.card.art.webp))),
   ])
@@ -63,7 +62,7 @@ export const deckImage = async (deck: DeckDefinition, listName: string): Promise
   ctx.fillStyle = '#d9cba9'
   ctx.font = font(24)
   const ally = allyFactionOf(deck)
-  ctx.fillText(`${FACTION_LABELS[deck.faction]}${ally ? ` con ${FACTION_LABELS[ally]}` : ''} · ${commander?.name ?? ''}`, 192, 146, 620)
+  ctx.fillText(`${FACTION_LABELS[deck.faction]}${ally ? ` con ${FACTION_LABELS[ally]}` : ''} · ${commander.name}`, 192, 146, 620)
 
   entries.forEach(({ card, count, cost }, index) => {
     const x = index < rows ? 36 : WIDTH / 2 + 12

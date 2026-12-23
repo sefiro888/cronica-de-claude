@@ -1,7 +1,7 @@
 import type { FactionId, MatchState, PlayerId } from '../../game'
 import { tidePhase } from '../../game/marea'
 import { runoAttackBonus } from '../../game/kalevala'
-import { hordeThresholdCount } from '../../game/horda'
+import { hordeThresholdCount, isHordeCommander } from '../../game/horda'
 
 /**
  * Lectura de un poder de facción: el contador breve de la barra y, al
@@ -129,7 +129,7 @@ export function factionReadouts(match: MatchState, me: PlayerId, ownFaction?: Fa
         alert: active ? mine ? '¡El Tribunal falla a tu favor: Juicio activo!' : 'El rival entra en Juicio' : `Juicio ${mine ? 'tuyo' : 'rival'} desactivado`,
       })
     }
-    if (player.commanderId === 'ghorak-el-que-cuenta-cascos' || player.trophies !== undefined) {
+    if (isHordeCommander(player.commanderId) || player.trophies !== undefined) {
       const trophies = player.trophies ?? 0
       const steps = hordeThresholdCount(match, mine ? me : rival)
       const nextStep = TROPHY_STEPS[steps]

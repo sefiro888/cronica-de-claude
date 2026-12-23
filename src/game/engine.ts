@@ -20,7 +20,7 @@ import { pushAll, pushOne, tidePhase } from './marea';
 import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structureEntryBonus, windUpAutomata } from './forja';
 import { isChallenge, isFurious } from './fimbul';
 import { attackSinksDefender, gainRuno, returnSunkenUnits, runoAttackBonus, runoFromSpell, sinkUnit } from './kalevala';
-import { consumeAdjacentSpoils, consumeSpoilsOnArrival, hordeContinuousAttackBonus, hordeDrummerImpulse, hordeThresholdCount, registerHordeUnitDeath, spendTrophies } from './horda';
+import { consumeAdjacentSpoils, consumeSpoilsOnArrival, hordeContinuousAttackBonus, hordeDrummerImpulse, hordeThresholdCount, isHordeCommander, registerHordeUnitDeath, spendTrophies } from './horda';
 import { applyEntryMist, createMist, expireMistAtTurnStart, mistRangedReduction } from './newFactionMechanics';
 import { extinctionVictimIds, grantPredation, herdHealthBonus, packAttackBonus } from './colosos';
 import { myceliumNetwork } from './mycelium';
@@ -1077,12 +1077,16 @@ const damagePieceDetailed = (
         }
       }
       const hordePlayers = (['player', 'ai'] as const).filter(
-        (id) => next.players[id].commanderId === 'ghorak-el-que-cuenta-cascos',
+        (id) => isHordeCommander(next.players[id].commanderId),
       );
       next = registerHordeUnitDeath(next, target, hordePlayers);
       if (next.spoils?.length) for (const scavenger of next.board.filter((piece) => pieceDefinition(piece)?.effects.some(
         (effect) => effect.kind === 'passive' && effect.id === 'horde-devour-adjacent',
       ))) next = consumeAdjacentSpoils(next, scavenger.instanceId);
+      // Ghorza, Memoria de la Pila: la primera baja propia de cada turno cura a su Nexo.
+      if (next.players[target.owner].commanderId === 'ghorza-memoria-de-la-pila' && !next.players[target.owner].unitDiedThisTurn) {
+        next = healNexus(next, target.owner, 2);
+      }
       next = withPlayer(next, target.owner, { ...next.players[target.owner], unitDiedThisTurn: true });
       // Pozo de Despojos: una vez por turno, cualquier muerte deja también Despojos junto al pozo.
       for (const pit of next.board.filter((piece) => piece.firstEntryUsedTurn !== next.turn

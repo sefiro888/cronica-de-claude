@@ -6,7 +6,7 @@ import { withBase } from './assets'
 export const COMMANDERS_WITHOUT_FULL_ART: ReadonlySet<string> = new Set([
   'kaela-corazon-caldera', 'oriel-custodio-septima-runa', 'verdania-guardiana-raices',
   'asterin-protector-luz', 'malachar-reidor-sombra', 'nyxaris-heraldo-vacio',
-  'ghorak-el-que-cuenta-cascos', 'marek-el-sin-puerto', 'lumino-voz-de-la-red',
+  'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'marek-el-sin-puerto', 'lumino-voz-de-la-red',
   'brottor-guardian-del-umbral', 'sairon-explorador-del-horizonte', 'dhorak-rey-del-umbral-de-arena',
 ])
 
@@ -15,6 +15,10 @@ export const commanderPortrait = (commander: CommanderDefinition): string =>
   withBase(COMMANDERS_WITHOUT_FULL_ART.has(commander.id)
     ? commander.art.webp
     : commander.art.webp.replace('/cards/art/', '/cards/art-full/'))
+
+/** Encuadre propio cuando la cara queda más baja que en el resto: si no, la tapa su nombre. */
+export const commanderFraming = (commander: CommanderDefinition): string | undefined =>
+  commander.id === 'ghorza-memoria-de-la-pila' ? '50% 44%' : undefined
 
 /** Cara del comandante, en 256 px, para listas y selectores. */
 export const commanderFace = (commander: CommanderDefinition): string =>

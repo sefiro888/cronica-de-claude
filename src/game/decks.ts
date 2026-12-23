@@ -547,6 +547,14 @@ export const COMMANDERS = [
     power: { name: 'Otra vez', description: 'Quema 5 Trofeos: tus unidades que han atacado este turno pueden atacar otra vez.', cost: { generic: 2, colored: { orcos: 1 } }, effects: [{ kind: 'passive', id: 'horde-spend-refresh-attacks', value: 5 }], effectId: 'fury-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
+    id: 'ghorza-memoria-de-la-pila', name: 'Ghorza', title: 'Memoria de la Pila', faction: 'orcos', nexusHealth: 34,
+    rules: 'La primera unidad tuya destruida cada turno cura 2 de Vida a tu Nexo.',
+    flavor: 'Los nombres se le olvidan. Los cascos, nunca.',
+    art: { webp: '/assets/cards/art/ghorza-memoria-de-la-pila.webp', fallback: '/assets/cards/art/ghorza-memoria-de-la-pila.svg', alt: 'Ghorza, orca de trenzas blancas, sentada ante una pared de cascos con uno en las manos' },
+    vfx: { impactEffect: 'fury-impact' },
+    power: { name: 'Pasar lista', description: 'Roba 1 carta por cada umbral de Trofeos que tengas (1 como mínimo) y cura 3 de Vida a tu Nexo.', cost: { generic: 2, colored: { orcos: 1 } }, effects: [{ kind: 'passive', id: 'horde-draw-per-threshold' }, { kind: 'heal-nexus', amount: 3 }], effectId: 'fury-power' },
+  }) as CommanderDefinition,
+  CommanderDefinitionSchema.parse({
     id: 'marek-el-sin-puerto', name: 'Marek', title: 'El Sin Puerto', faction: 'corsarios', nexusHealth: 35,
     rules: 'La primera vez cada turno que una de tus unidades entra en Niebla, gana +1 Ataque hasta el final del turno.', flavor: 'El hogar es la cubierta que elegimos defender.',
     art: { webp: '/assets/cards/art/marek-el-sin-puerto.webp', fallback: '/assets/cards/art/marek-el-sin-puerto.svg', alt: 'Marek ante el puerto oculto' },

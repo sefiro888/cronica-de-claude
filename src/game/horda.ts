@@ -77,6 +77,10 @@ export const spendTrophies = (state: MatchState, owner: PlayerId, amount: number
   };
 };
 
+/** Quienes llevan la cuenta: sin uno de ellos al frente, la Horda no gana Trofeos. */
+const HORDE_COMMANDERS: ReadonlySet<string> = new Set(['ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila']);
+export const isHordeCommander = (commanderId: string): boolean => HORDE_COMMANDERS.has(commanderId);
+
 /** Registra una muerte exactamente una vez; quien llama debe haber retirado ya la unidad. */
 export const registerHordeUnitDeath = (
   state: MatchState,

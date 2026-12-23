@@ -2,6 +2,9 @@
 
 La facción tiene una **primera versión local para jugar y dar feedback**, con Ghorak, su fuente y 22 cartas registradas, un mazo de 50 y el marco elegido. Aún no están las 31 cartas del dosier ni el escenario propio; se usa Caldera de forma provisional. Quedan por revisar la IA, la presentación y partidas completas.
 
+> **23 de diciembre de 2026 (Claude):** Ghorza vuelve como comandante **alternativa**,
+> «Memoria de la Pila», con su retrato original. Ghorak sigue siendo el principal.
+
 El propietario pidió posteriormente priorizar comandantes masculinos: el nuevo comandante propuesto es Ghorak, el que Cuenta Cascos, en lugar de Ghorza. Se conserva el dosier y su retrato original como referencia. El cambio de nombre no implica que el comandante esté ya registrado.
 
 ## Avance

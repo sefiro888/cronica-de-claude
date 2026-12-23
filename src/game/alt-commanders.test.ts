@@ -71,7 +71,7 @@ const makePiece = (
 describe('elección de comandante', () => {
   it('cada facción con dos líderes deja quedarse con el elegido', () => {
     // Las expansiones posteriores aún no tienen comandante alternativo.
-    const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete']);
+    const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete']);
     for (const deck of STARTER_DECKS.filter((candidate) => !soloCommanderFactions.has(candidate.faction))) {
       const leaders = COMMANDERS.filter((commander) => commander.faction === deck.faction);
       expect(leaders, deck.id).toHaveLength(2);
@@ -91,6 +91,38 @@ describe('elección de comandante', () => {
     const state = matchWith('furia-caldera', 'borran-yunque-vivo');
     expect(state.players.player.commanderId).toBe('borran-yunque-vivo');
     expect(state.players.player.nexusHealth).toBe(35);
+  });
+});
+
+describe('Ghorza, Memoria de la Pila (Horda)', () => {
+  const horda = (): MatchState => withPlayer(matchWith('horda-ceniza-prueba', 'ghorza-memoria-de-la-pila'), 'player', { nexusHealth: 20 });
+
+  it('sigue contando Trofeos y su primera baja del turno cura 2, solo la primera', () => {
+    const state: MatchState = { ...horda(), board: [
+      makePiece('a', 'sabueso-brasa', 'player', { x: 2, y: 3 }, { currentHealth: 1 }),
+      makePiece('b', 'sabueso-brasa', 'player', { x: 5, y: 3 }, { currentHealth: 1 }),
+      makePiece('muro1', 'gigante-magma', 'ai', { x: 2, y: 4 }),
+      makePiece('muro2', 'gigante-magma', 'ai', { x: 5, y: 4 }),
+    ] };
+    const primera = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'a', defenderId: 'muro1' });
+    expect(primera.ok).toBe(true);
+    expect(primera.state.board.some((piece) => piece.instanceId === 'a')).toBe(false);
+    expect(primera.state.players.player.nexusHealth).toBe(22);
+    expect(primera.state.players.player.trophies).toBe(1);
+    const segunda = applyAction(primera.state, { type: 'attack-piece', playerId: 'player', attackerId: 'b', defenderId: 'muro2' });
+    expect(segunda.ok).toBe(true);
+    expect(segunda.state.players.player.nexusHealth).toBe(22);
+    expect(segunda.state.players.player.trophies).toBe(2);
+  });
+
+  it('Pasar lista roba según los umbrales de Trofeos y cura 3', () => {
+    const state = withPlayer(horda(), 'player', { trophies: 6, resources: resources('orcos', 3) });
+    const before = state.players.player.hand.length;
+    const result = applyAction(state, { type: 'commander-power', playerId: 'player' });
+    expect(result.ok).toBe(true);
+    expect(result.state.players.player.hand).toHaveLength(before + 2);
+    expect(result.state.players.player.nexusHealth).toBe(23);
+    expect(result.state.players.player.trophies).toBe(6);
   });
 });
 

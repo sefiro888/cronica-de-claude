@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ALLY_ACTION_LIMIT, ALLY_MANA_LIMIT, CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, allyFactionOf, cardsForFaction, type CardDefinition, type DeckDefinition, type DeckEntry, type FactionId } from '../../game'
+import { ALLY_ACTION_LIMIT, ALLY_MANA_LIMIT, CARD_BY_ID, COMMANDERS, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, allyFactionOf, cardsForFaction, commanderForDeck, type CardDefinition, type DeckDefinition, type DeckEntry, type FactionId } from '../../game'
 import { CardInspector } from '../../components'
 import { cardWalk } from '../../components/inspector/cardWalk'
 import { CardComparison } from '../../components/CardComparison'
@@ -13,6 +13,7 @@ import { copyLimit, describeDeckChange, randomDeck, useDecks, validatePlayerDeck
 import { usePreferences } from '../../store/preferences'
 import { FACTION_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../../utils/cardLabels'
 import { withBase } from '../../utils/assets'
+import { commanderFace } from '../../utils/commanderArt'
 import { decodeDeckCode, encodeDeckCode } from '../../utils/deckCode'
 import { deckImage, downloadBlob } from '../../utils/deckImage'
 import { DeckVersions } from './DeckVersions'
@@ -74,7 +75,10 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
   const note = usePreferences((state) => state.deckNotes[selected.id] ?? '')
   const setDeckNote = usePreferences((state) => state.setDeckNote)
 
-  const commander = COMMANDER_BY_ID[selected.commanderId]
+  const chosenCommander = usePreferences((state) => state.commanderByDeck[selected.id])
+  const setCommander = usePreferences((state) => state.setCommander)
+  const commander = commanderForDeck(selected, chosenCommander)
+  const leaders = COMMANDERS.filter((option) => option.faction === selected.faction)
   const isFavorite = favoriteDecks.includes(selected.id)
   const draft = useMemo<DeckDefinition>(() => ({ ...selected, cards: entries }), [selected, entries])
   const validation = useMemo(() => validatePlayerDeck(draft, owned), [draft, owned])
@@ -183,7 +187,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
     setImportOpen(false)
   }
   const exportImage = async () => {
-    const blob = await deckImage(draft, listName)
+    const blob = await deckImage(draft, listName, commander)
     if (blob) downloadBlob(blob, `${selected.id}.png`)
     setNotice(blob ? 'Imagen del mazo descargada.' : 'Este navegador no ha podido crear la imagen.')
   }
@@ -192,7 +196,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
     <div className={styles.layout} id="editor-mazo" style={{ '--accent': FACTION_BY_ID[selected.faction].accentColor } as CSSProperties}>
       <aside className={styles.summary}>
         <div className={styles.banner}>
-          {commander && <img src={withBase(commander.art.webp)} alt="" />}
+          <img src={withBase(commander.art.webp)} alt="" />
           <div className={styles.seal}><FactionSigil faction={selected.faction} size="large" decorative /></div>
           {ally && <div className={styles.allySeal} style={{ '--ally': FACTION_BY_ID[ally].accentColor } as CSSProperties}><FactionSigil faction={ally} size="small" decorative /></div>}
         </div>
@@ -200,7 +204,16 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
           <h2>{selected.name}</h2>
           <button type="button" className={styles.star} onClick={() => toggleFavoriteDeck(selected.id)} aria-pressed={isFavorite} aria-label={isFavorite ? 'Quitar de mazos favoritos' : 'Marcar mazo como favorito'}>{isFavorite ? '★' : '☆'}</button>
         </div>
-        <p className={styles.commander}>{commander?.name}, {commander?.title}</p>
+        <p className={styles.commander}>{commander.name}, {commander.title}</p>
+        {leaders.length > 1 && (
+          <div className={styles.leaders} role="group" aria-label="Comandante del mazo">
+            {leaders.map((option) => (
+              <button key={option.id} type="button" aria-pressed={option.id === commander.id} title={option.rules} onClick={() => setCommander(selected.id, option.id)}>
+                <img src={commanderFace(option)} alt="" width="44" height="44" />{option.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className={styles.listPicker}>
           <label>
@@ -290,10 +303,11 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
           <textarea rows={3} value={note} onChange={(event) => setDeckNote(selected.id, event.target.value)} placeholder="Combos, cambios pendientes, rivales difíciles…" />
         </label>
         <details className={styles.more}>
-          <summary>Poder de {commander?.name}</summary>
-          <p>{commander?.rules}</p>
+          <summary>Poderes de {commander.name}</summary>
+          <p>{commander.rules}</p>
+          <p><b>{commander.power.name}</b> (una vez por partida): {commander.power.description}</p>
         </details>
-        {commander && COMMANDER_STORIES[commander.id] && (
+        {COMMANDER_STORIES[commander.id] && (
           <details className={styles.more} data-testid="historia-comandante">
             <summary>Historia de {commander.name}</summary>
             <p>{COMMANDER_STORIES[commander.id]}</p>

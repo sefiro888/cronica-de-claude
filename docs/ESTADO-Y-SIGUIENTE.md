@@ -18,6 +18,23 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   (imágenes y prompts guardados en la misma carpeta). Irían en lugar de la lámina del
   corsario (28,8 s) y al empezar la batalla (72 s).
 
+## Ghorza, elegir comandante en Mazos y diez láminas limpias (23 de diciembre de 2026, Claude) — VIGENTE
+
+- **Ghorza, Memoria de la Pila** (Orcos, Nexo 34): la primera unidad propia destruida
+  cada turno cura 2; poder «Pasar lista», roba según los umbrales de Trofeos y cura 3.
+  Es alternativa: Ghorak sigue siendo el principal. Pruebas en `alt-commanders.test.ts`.
+- En **Mazos** se puede elegir comandante (antes solo en Jugar, y Mazos enseñaba siempre
+  al de serie). La imagen del mazo para compartir usa el elegido. Jugar explica ahora
+  también su poder, no solo la pasiva.
+- **Láminas con letreros pintados**: nueve cartas antiguas de Furia y Arcano llevaban
+  marcos y textos en inglés dentro del dibujo («Magma Drake», «Lava-Stalker»,
+  «The Cosmic Archmage»…) y «Reparto del botín» el aviso «Guárdala como…». Recortadas
+  por dentro del marco y limpiadas. Los originales están en el historial de Git.
+  «Erupción Volcánica» sigue siendo un grabado en blanco y negro: buena candidata a
+  lámina nueva del propietario.
+- Repasadas las franjas inferiores de las 1.455 láminas: no queda ningún otro letrero.
+- Pruebas: tipos, estilo y 1.903 unitarias en verde. Visto a 975 × 810 y 1920 × 1080.
+
 ## Mazos híbridos y la Leyenda de cada pueblo (23 de diciembre de 2026, Claude) — VIGENTE
 
 - **Híbridos (46)**: en el editor se elige un pueblo aliado. Límites en

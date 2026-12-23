@@ -99,7 +99,7 @@ export function PlayPage() {
                 ))}
               </div>
             )}
-            <p className={stage.power}><b>{commander.power.name}.</b> {commander.rules}</p>
+            <p className={stage.power}>{commander.rules} <b>{commander.power.name}:</b> {commander.power.description}</p>
             <p className={stage.rank} data-testid="faction-rank">{rankLine}</p>
           </Fighter>
 

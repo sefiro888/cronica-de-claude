@@ -21,6 +21,11 @@
 .titleRow h2 { margin: 0; font: 600 27px/1.15 var(--display); text-wrap: balance; }
 .star { width: 44px; height: 44px; flex: none; border: 0; background: none; color: #ffd76a; font-size: 26px; cursor: pointer; }
 .commander { margin: 4px 0 16px; color: color-mix(in srgb, var(--accent) 55%, #e8dcc0); font-size: 14px; }
+.leaders { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 16px; }
+.leaders button { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 3px 16px 3px 4px; border: 1px solid #ffffff2b; border-radius: 26px; background: #0c0f18; color: #e8dcc0; font: inherit; font-size: 14px; cursor: pointer; }
+.leaders button:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.leaders button[aria-pressed='true'] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, #0c0f18); color: #fff6e0; }
+.leaders img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .listPicker { display: grid; gap: 10px; }
 .listPicker label, .note { display: grid; gap: 5px; color: #b9ae93; font-size: 13px; }
 .listPicker select, .listPicker input, .note textarea, .import textarea, .toolbar input {

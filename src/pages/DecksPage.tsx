@@ -1,5 +1,5 @@
 import { useMemo, useState, type CSSProperties } from 'react'
-import { COMMANDER_BY_ID, FACTION_BY_ID, STARTER_DECKS } from '../game'
+import { FACTION_BY_ID, STARTER_DECKS, commanderForDeck } from '../game'
 import { PackOpening } from '../components/PackOpening'
 import { FactionSigil } from '../components/FactionSigil'
 import { usePreferences } from '../store/preferences'
@@ -18,6 +18,7 @@ export function DecksPage() {
   const selectedDeckId = usePreferences((state) => state.selectedDeckId)
   const selectDeck = usePreferences((state) => state.setSelectedDeck)
   const favoriteDecks = usePreferences((state) => state.favoriteDecks)
+  const commanders = usePreferences((state) => state.commanderByDeck)
   const owned = useCollection((state) => state.owned)
   const shards = useCollection((state) => state.shards)
   const factionPacks = useCollection((state) => state.factionPacks)
@@ -84,7 +85,7 @@ export function DecksPage() {
       <div className={styles.deckStripWrap}>
         <div className={styles.deckGallery} role="group" aria-label="Mazos">
           {sortedDecks.map((deck) => {
-            const commander = COMMANDER_BY_ID[deck.commanderId]
+            const commander = commanderForDeck(deck, commanders[deck.id])
             return (
               <button
                 key={deck.id}
@@ -95,11 +96,11 @@ export function DecksPage() {
                 onClick={() => selectDeck(deck.id)}
                 style={{ '--accent': FACTION_BY_ID[deck.faction].accentColor } as CSSProperties}
               >
-                {commander && <img src={withBase(commander.art.webp)} alt="" loading="lazy" />}
+                <img src={withBase(commander.art.webp)} alt="" loading="lazy" />
                 <span className={styles.bannerSigil}><FactionSigil faction={deck.faction} size="small" decorative /></span>
                 <span className={styles.bannerText}>
                   <strong>{favoriteDecks.includes(deck.id) ? '★ ' : ''}{deck.name}</strong>
-                  <small>{commander?.name}</small>
+                  <small>{commander.name}</small>
                 </span>
               </button>
             )
@@ -107,7 +108,7 @@ export function DecksPage() {
         </div>
       </div>
       <DeckEditor key={`${selected.id}:${activeLists[selected.id] ?? 'inicial'}`} selected={selected} />
-      <DeckChronicle commanderName={COMMANDER_BY_ID[selected.commanderId]?.name} />
+      <DeckChronicle commanderName={commanderForDeck(selected, commanders[selected.id]).name} />
       {openingPack && <PackOpening faction={selected.faction} onClose={() => setOpeningPack(false)} />}
     </div>
   )

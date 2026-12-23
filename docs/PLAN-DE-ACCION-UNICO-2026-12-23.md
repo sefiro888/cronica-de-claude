@@ -314,8 +314,9 @@ esquiva animada mentiría sobre lo que ha pasado.
   existían (`src/game/legends.ts`), con su sala en el Álbum. Es solo un honor.
 - 🟢 6.4 (51) Ventaja leve en el escenario propio. **Opcional**, como las
   reglas de la fase 5.
-- ⬜ 6.5 (53) Comandante alternativo para las 26 facciones, solo con arte que
-  ya exista. Si no hay arte, ⛔ y lista para el propietario.
+- 🟢 6.5 (53) Comandante alternativo con arte que ya existe: **Ghorza, Memoria de
+  la Pila** (Orcos). Ya eran seis facciones con dos líderes; ahora son siete. ⛔ Las
+  otras 21 no tienen retrato: a la lista de arte del propietario.
 - 🟢 6.6 (54) Fuentes con un efecto menor.
 - ⬜ 6.7 (55) Fichas coleccionables con arte variante, de las ilustraciones
   existentes.

@@ -192,6 +192,7 @@ export const COMMANDER_STORIES: Readonly<Record<string, string>> = {
   'farnesio-duque-de-parma': 'Pasó más años en campaña que en casa y conoce cada plaza fuerte por su barro. Sus soldados dicen que nunca grita: espera a que el cuadro haga el trabajo.',
   'vainamoinen-el-cantor-eterno': 'Vino al mundo ya anciano, con la voz hecha y la barba larga. Canta para que los barcos naveguen y las heridas cierren, y sabe que cada canto le cuesta algo.',
   'ghorak-el-que-cuenta-cascos': 'Guarda en su memoria el nombre de cada casco de la pila de trofeos. Cuando la horda duda, él recita la lista entera, y la horda deja de dudar.',
+  'ghorza-memoria-de-la-pila': 'Fue la primera en colgar un casco en la pared, el del hombre que quemó su aldea. Hoy la pared no se acaba, y las viudas de la horda van a sentarse con ella para que les diga cuál es el suyo.',
   'marek-el-sin-puerto': 'Lo expulsaron de todos los puertos de la costa, así que convirtió su cubierta en uno. Su tripulación es la única que nunca ha pedido volver a tierra.',
   'lumino-voz-de-la-red': 'Siente cada pisada de la caverna a través del micelio. Cuando habla, no lo hace él: lo hacen todos los que están conectados a la red.',
   'brottor-guardian-del-umbral': 'Lleva las llaves de todas las puertas de la fortaleza colgadas del cinturón. Sabe que abrir una a tiempo vale tanto como mantenerla cerrada.',
