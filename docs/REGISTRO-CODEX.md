@@ -1,0 +1,20 @@
+# Registro de Codex
+
+Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
+`codex/arte-y-escenarios`. Lo más reciente, arriba.
+
+| Bloque | Estado |
+| --- | --- |
+| 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | ⬜ |
+| 2 · 744 cartas probadas desde su texto (16 facciones) | ⬜ |
+| 3 · Escenarios: capturas y losas | ⬜ |
+| 4 · Caza de fallos | ⬜ |
+| 5 · Retratos de segundos comandantes (19) | ⬜ |
+| 6 · Batería de navegador | ⬜ |
+| 7 · Peso y velocidad de carga | ⬜ |
+| 8 · Música, tres pruebas | ⬜ |
+| 9 · Textos en inglés | ⬜ |
+| 10 · Guías técnicas | ⬜ |
+| 11 · Ronda continua | ⬜ |
+
+<!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
