@@ -35,7 +35,7 @@ test.describe('Sala real con presentación del invitado', () => {
         const { useMatchStore } = await import(path) as { useMatchStore: typeof Store }
         return !!useMatchStore.getState().match
       })
-      await Promise.all([host, guest].map((page) => expect(page.locator('canvas')).toBeVisible({ timeout: 45_000 })))
+      await Promise.all([host, guest].map((page) => expect(page.getByTestId('battle-board').locator('canvas').first()).toBeVisible({ timeout: 45_000 })))
       const initial = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 4451)
       const piece = (instanceId: string, cardId: string, owner: 'player' | 'ai', y: number, health: number): BoardPiece => ({ instanceId, cardId, owner, position: { x: 3, y }, currentHealth: health, attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: 0, statuses: [] })
       const match = { ...initial, turn: 4, activePlayer: 'player' as const, terrain: [], animations: [], board: [piece('attacker', 'lobo-salvaje', 'player', 3, 2), piece('victim', 'sabueso-brasa', 'ai', 4, 1)], players: { player: { ...initial.players.player, mulliganTaken: true }, ai: { ...initial.players.ai, mulliganTaken: true } } }
