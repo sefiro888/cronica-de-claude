@@ -1,9 +1,16 @@
 .narrator { position: absolute; z-index: 44; top: 13%; left: 50%; display: grid; justify-items: center; gap: 6px; width: min(620px, 74%); margin: 0; padding: 18px 60px 22px; translate: -50% 0; text-align: center; pointer-events: none; background: radial-gradient(closest-side, #05080ff0, #05080fb8 55%, transparent); animation: narratorLife 5600ms cubic-bezier(.2, .7, .3, 1) both; }
 .narrator small { color: #e8d3a2; font: 700 14px var(--epic); }
 .narrator span { color: #fff8ea; font: italic 400 clamp(17px, 1.55vw, 23px)/1.42 Georgia, serif; text-shadow: 0 2px 10px #000, 0 0 2px #000; text-wrap: balance; }
+.meeting { position: absolute; z-index: 44; top: 11%; left: 50%; display: grid; gap: 12px; width: min(660px, 78%); padding: 20px 46px 24px; translate: -50% 0; pointer-events: none; background: radial-gradient(closest-side, #05080ff5, #05080fc9 62%, transparent); animation: narratorLife 7600ms cubic-bezier(.2, .7, .3, 1) both; }
+.meeting p { display: flex; align-items: center; gap: 14px; margin: 0; }
+.meeting p:nth-child(2) { flex-direction: row-reverse; text-align: right; animation: answer .5s 1.5s ease-out both; }
+.meeting img { flex: none; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 0 2px #e8d3a2aa, 0 6px 18px #000; }
+.meeting span { color: #fff8ea; font: italic 400 clamp(16px, 1.4vw, 21px)/1.4 Georgia, serif; text-shadow: 0 2px 8px #000; text-wrap: balance; }
+.meeting b { display: block; color: #e8d3a2; font: 700 14px var(--epic); }
+@keyframes answer { from { opacity: 0; transform: translateX(18px); } }
 @keyframes narratorLife {
   0% { opacity: 0; filter: blur(6px); transform: translateY(8px); }
   12%, 84% { opacity: 1; filter: none; transform: none; }
   100% { opacity: 0; filter: blur(4px); }
 }
-@media (prefers-reduced-motion: reduce) { .narrator { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .narrator, .meeting, .meeting p { animation: none !important; } }

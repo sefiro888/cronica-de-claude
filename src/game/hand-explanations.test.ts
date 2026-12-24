@@ -71,13 +71,15 @@ describe('explicaciones de las cartas de la mano', () => {
     const state = scenario('dragon-caldera', { commanderId: 'xiwangmu-la-reina-madre', firstCardDiscountUsedThisTurn: false, resources: resources('fury', 4) }, { mandate: 'player' }, { costDiscount: 2 })
     const instance = state.players.player.hand[0]!
     const details = handCardCostDetails(state, 'player', CARD_BY_ID['dragon-caldera']!, instance)
-    expect(details.baseCost).toEqual({ generic: 5, colored: { fury: 2 } })
-    expect(details.cost).toEqual({ generic: 2, colored: { fury: 2 } })
+    const { generic, colored } = CARD_BY_ID['dragon-caldera']!.cost
+    expect(details.baseCost).toEqual({ generic, colored })
+    // Dos menos por Renacer y uno por el Mandato.
+    expect(details.cost).toEqual({ generic: generic - 3, colored })
     expect(details.reasons.join(' · ')).toMatch(/Renacer.*Mandato/)
     expect(explain(state, 'dragon-caldera')).toBeUndefined()
     const result = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'copia', position: { x: 3, y: 7 } })
     expect(result.ok).toBe(true)
-    expect(result.state.players.player.resources.filter((resource) => resource.exhausted)).toHaveLength(4)
+    expect(result.state.players.player.resources.filter((resource) => resource.exhausted)).toHaveLength(generic - 3 + colored.fury!)
   })
 
   it('no atribuye a Renacer un descuento que ya había agotado la pasiva de unidad', () => {

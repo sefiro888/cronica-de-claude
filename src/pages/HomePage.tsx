@@ -4,11 +4,13 @@ import { RELEASE_NOTES } from './home/releaseNotes'
 import { CARD_BY_ID, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS } from '../game'
 import { FactionSigil } from '../components/FactionSigil'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
+import { useFestival } from '../progress/useFestival'
 import { LivingPainting } from '../components/living/LivingPainting'
 import { evaluateAchievements } from '../store/achievements'
 import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { FeatureMedallions, PlayerChronicle } from './home/HomeStats'
 import { ProgressBoard } from './home/ProgressBoard'
+import { TodayCorner } from './home/TodayCorner'
 import { useProgress } from '../progress/store'
 import { ModeGates, type ModeGate } from './home/ModeGates'
 import { useOpening } from '../intro/openingStore'
@@ -30,6 +32,7 @@ import { WORLD_CHAPTERS } from './home/worldAtlas'
 import styles from './HomePage.module.css'
 
 export function HomePage() {
+  const festival = useFestival()
   const records = useRecords((state) => state.records)
   const claimed = useCollection((state) => state.claimed)
   const packs = useCollection(totalPacks)
@@ -84,7 +87,9 @@ export function HomePage() {
         <div className={styles.heroShade} aria-hidden="true" />
         <WorldAtmosphere />
         <div className={styles.heroContent}>
-          <span className={styles.eyebrow}><span aria-hidden="true">✦</span> Un mundo. {PLAYABLE_FACTIONS.length} destinos.</span>
+          {festival
+            ? <span className={styles.eyebrow} title={festival.tale} data-testid="fiesta-de-hoy"><span aria-hidden="true">✦</span> Hoy en el Nexo: {festival.name}</span>
+            : <span className={styles.eyebrow}><span aria-hidden="true">✦</span> Un mundo. {PLAYABLE_FACTIONS.length} destinos.</span>}
           <h1 id="home-title" className={styles.title} aria-label="CRÓNICAS DEL NEXO">CRÓNICAS <span>DEL NEXO</span></h1>
           <p className={styles.lead}>Los mundos convergen.<br />Tu voluntad decide qué permanece.</p>
           <p className={styles.heroDescription}>Canaliza la Esencia, despliega tus cartas sobre un tablero vivo y quiebra el Nexo de tu rival.</p>
@@ -100,6 +105,8 @@ export function HomePage() {
       </section>
 
       <FeatureMedallions facts={{ board: facts.board, cards: facts.cards, factions: PLAYABLE_FACTIONS.length, cardsPerDeck: facts.cardsPerDeck }} />
+
+      <TodayCorner now={nowMs} />
 
       {me.hasHistory && (
         <>

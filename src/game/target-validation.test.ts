@@ -140,7 +140,7 @@ describe('coste y disponibilidad de una carta en mano', () => {
     const state = freshMatch();
     const card = CARD_BY_ID['dragon-caldera']!;
     const copy = { instanceId: 'dragón-rebajado', cardId: card.id, costDiscount: 2 };
-    const resources = Array.from({ length: 4 }, (_, i) => ({
+    const resources = Array.from({ length: 3 }, (_, i) => ({
       instanceId: `fuente-${i}`, cardId: 'fuente-furia', faction: 'fury' as const, exhausted: false,
     }));
     const match: MatchState = {
@@ -150,7 +150,7 @@ describe('coste y disponibilidad de una carta en mano', () => {
         firstCardDiscountUsedThisTurn: false, hand: [copy], resources,
       } },
     };
-    expect(handCardCost(match, 'player', card, copy)).toEqual({ generic: 2, colored: { fury: 2 } });
+    expect(handCardCost(match, 'player', card, copy)).toEqual({ generic: 1, colored: { fury: 2 } });
     expect(canPlayHandCard(match, 'player', card, copy)).toBe(true);
     const played = applyAction(match, { type: 'play-card', playerId: 'player', cardInstanceId: copy.instanceId, position: { x: 3, y: 7 } });
     expect(played.ok).toBe(true);

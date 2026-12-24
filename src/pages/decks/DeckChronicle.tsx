@@ -4,16 +4,17 @@ import { CARD_BY_ID, COMMANDER_BY_ID } from '../../game'
 import { COMMANDER_VOICES, VOICE_STEPS } from '../../progress/commanderVoices'
 import { useProgress } from '../../progress/store'
 import { usePreferences } from '../../store/preferences'
-import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeByOpponent, summarizeRecords, useRecords } from '../../store/records'
+import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeRecords, useRecords } from '../../store/records'
 import { useCollection } from '../../store/collection'
 import { evaluateAchievements } from '../../store/achievements'
 import { diaryEntries } from '../../store/commanderDiary'
 import { miniArt } from '../../utils/assets'
+import { VersusPeoples } from './VersusPeoples'
 import styles from '../DecksPage.module.css'
 
-type ChronicleTab = 'history' | 'achievements' | 'plays' | 'diary'
+type ChronicleTab = 'history' | 'versus' | 'achievements' | 'plays' | 'diary'
 const TABS: readonly { readonly id: ChronicleTab; readonly label: string }[] = [
-  { id: 'history', label: 'Historial' }, { id: 'achievements', label: 'Logros' },
+  { id: 'history', label: 'Historial' }, { id: 'versus', label: 'Rivales' }, { id: 'achievements', label: 'Logros' },
   { id: 'plays', label: 'Jugadas memorables' }, { id: 'diary', label: 'Diario' },
 ]
 
@@ -28,6 +29,7 @@ export function DeckChronicle({ commanderName }: { commanderName?: string }) {
         ))}
       </div>
       {tab === 'history' && <MatchHistory />}
+      {tab === 'versus' && <VersusPeoples />}
       {tab === 'achievements' && <AchievementsPanel />}
       {tab === 'plays' && <MemorablePlays />}
       {tab === 'diary' && <CommanderDiary commanderName={commanderName} />}
@@ -158,11 +160,6 @@ function MatchHistory() {
   const tally = useMemo(() => summarizeRecords(vsAi), [vsAi])
   const pvpTally = useMemo(() => summarizeRecords(vsPvp), [vsPvp])
   const byDeck = useMemo(() => summarizeByDeck(vsAi), [vsAi])
-  // Solo contra la IA, igual que `byDeck`: mezclar rivales humanos y bots en
-  // el mismo ratio no tendría sentido (dificultad muy distinta). El nombre
-  // del rival ya se guardaba en cada registro pero nunca se agregaba — solo
-  // se veía suelto, fila a fila, en la lista de abajo.
-  const byOpponent = useMemo(() => summarizeByOpponent(vsAi), [vsAi])
   const streak = useMemo(() => currentStreak(vsAi), [vsAi])
   const streakLabel = streak > 0 ? `${streak} victoria${streak === 1 ? '' : 's'}` : streak < 0 ? `${-streak} derrota${streak === -1 ? '' : 's'}` : '—'
 
@@ -195,19 +192,6 @@ function MatchHistory() {
             {byDeck.map((entry) => (
               <li key={entry.deckId}>
                 <span>{entry.deckName}</span>
-                <strong>{entry.won}/{entry.played}</strong>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {byOpponent.length > 1 && (
-        <>
-          <span className={styles.pvpTallyLabel}>Contra cada rival</span>
-          <ul className={styles.byDeck}>
-            {byOpponent.map((entry) => (
-              <li key={entry.opponentDeckName}>
-                <span>{entry.opponentDeckName}</span>
                 <strong>{entry.won}/{entry.played}</strong>
               </li>
             ))}

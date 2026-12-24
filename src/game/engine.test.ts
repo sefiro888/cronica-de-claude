@@ -310,7 +310,7 @@ describe('fuentes y despliegue', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       hand: [handCard('berserker-ignivoro', 'berserker')],
-      resources: resources('fury', 2),
+      resources: resources('fury', 1),
     });
     const result = applyAction(state, {
       type: 'play-card', playerId: 'player', cardInstanceId: 'berserker', position: { x: 2, y: 7 },

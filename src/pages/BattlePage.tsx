@@ -9,7 +9,7 @@ import { CardVerdict } from './battle/CardVerdict'
 import { Notebook } from './battle/Notebook'
 import { tidePhase } from '../game/marea'
 import { EssenceSeal } from './battle/EssenceSeal'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   BOARD_SIZE,
@@ -62,7 +62,7 @@ import { eventDuration } from '../battle/eventTiming'
 import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
 import { preloadOpponents } from '../battle/preloadBattleAssets'
 import { downloadMatchLog, downloadTape } from '../battle/matchLog'
-import { tapeToReview, useMatchTape } from '../store/matchTape'
+import { currentTape, tapeToReview, useMatchTape } from '../store/matchTape'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
@@ -100,7 +100,7 @@ import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFa
 import { useNetworkStore } from '../store/network'
 import { rejoinRoom } from '../multiplayer/room'
 import { clearTicket, readTicket } from '../multiplayer/ticket'
-import { MIRROR_RIVAL, usePreferences } from '../store/preferences'
+import { HIDDEN_RIVAL, MIRROR_RIVAL, usePreferences } from '../store/preferences'
 import { fixtureSeed, playerMatchUp, useLeague } from '../store/league'
 import { isLeagueStamped, leagueStandingNote, leagueMatchIsPrepared, leagueMatchKey, leagueStartOf, playerLeagueResult, prepareLeagueMatch } from '../league/battle'
 import { nextOpponents, opponentForFloor, towerBattleSetup, prepareTowerMatch, towerCanEnter, towerMatchIsPrepared, useTower } from '../store/tower'
@@ -123,6 +123,8 @@ import { DiscardDialog } from './battle/DiscardDialog'
 import { ESSENCE_LABELS, PHASE_LABELS } from './battle/labels'
 import { MatchResultDialog } from './battle/MatchResultDialog'
 import { MatchReviewDialog } from './battle/MatchReviewDialog'
+import { canFilm } from './battle/clip/clipRecorder'
+import type { MatchTape } from '../game/tape'
 import { MulliganDialog } from './battle/MulliganDialog'
 import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
@@ -158,6 +160,8 @@ const TIP_PREFIX = 'Nueva mecánica · '
 const HOVER_REST_MS = 220
 const EMPTY_MARKS: ReadonlySet<string> = new Set()
 const EMPTY_CELLS: readonly Position[] = []
+
+const ClipStudio = lazy(() => import('./battle/clip/ClipStudio').then((module) => ({ default: module.ClipStudio })))
 
 export function BattlePage() {
   const navigate = useNavigate()
@@ -221,6 +225,9 @@ export function BattlePage() {
   const retryOnItsWay = useRef(false)
   const [reviewing, setReviewing] = useState(false)
   const closeReview = useCallback(() => setReviewing(false), [])
+  /** La cinta con la que se hace el vídeo de la mejor jugada (G39). */
+  const [filming, setFilming] = useState<MatchTape>()
+  const closeStudio = useCallback(() => setFilming(undefined), [])
   const leagueSeason = useLeague((state) => state.season)
   // Se calcula solo cuando cambia la temporada, no en cada redibujado de la batalla.
   const leagueNote = useMemo(() => (isLeagueMatch ? leagueStandingNote(leagueSeason) : undefined), [isLeagueMatch, leagueSeason])
@@ -516,6 +523,8 @@ export function BattlePage() {
     enabled: !room && !rejoining,
     difficulty,
     learns: preferences.aiLearns,
+    // En la Torre y en las lecciones el rival tiene su propio papel.
+    habits: !isTowerMatch && !lesson,
     personality: preferences.rivalPersonality,
     // En ritmo cinemático la IA respira entre jugadas: si encadena una carta
     // detrás de otra, la segunda tapa el resultado de la primera.
@@ -847,7 +856,13 @@ export function BattlePage() {
   }, [match, ME])
   const offering = Boolean(selectedInstance && offeringFor === selectedInstance.instanceId && offeringAffordable)
   const commander = player ? COMMANDER_BY_ID[player.commanderId] : undefined
-  const rivalCommander = rival ? COMMANDER_BY_ID[rival.commanderId] : undefined
+  // Rival tapado: hasta su primer turno, la pantalla no sabe más que el jugador.
+  const hiddenRival = preferences.opponentDeckId === HIDDEN_RIVAL && !room && !isTowerMatch && !isLeagueMatch && !lesson
+  // La mano inicial espera a que acabe el cara a cara: antes salían a la vez y lo tapaba entero.
+  const introPending = Boolean(match && match.turn <= 1 && introSeed !== match.seed && !photoMode
+    && COMMANDER_BY_ID[match.players.player.commanderId] && COMMANDER_BY_ID[match.players.ai.commanderId])
+  const rivalVeiled = Boolean(hiddenRival && match && match.turn <= 1 && !match.winner)
+  const rivalCommander = rival && !rivalVeiled ? COMMANDER_BY_ID[rival.commanderId] : undefined
   const inspected = store.inspectedCardId ? CARD_BY_ID[store.inspectedCardId] : undefined
   const [inspectedHandId, setInspectedHandId] = useState<string>()
   const inspectedHand = player?.hand.find(({ instanceId }) => instanceId === inspectedHandId)
@@ -1699,7 +1714,7 @@ export function BattlePage() {
           <div className={styles.enemyStats}>
             <div className={styles.enemyName}>
               {rivalCommander && <FactionSigil faction={rivalCommander.faction} size="small" decorative />}
-              <strong>{rivalCommander?.name}</strong>
+              <strong>{rivalCommander?.name ?? 'Rival tapado'}</strong>
             </div>
             <div className={styles.enemyChips}>
               <span className={styles.enemyChip} data-kind="mana" title="Esencia disponible del rival">
@@ -1822,7 +1837,7 @@ export function BattlePage() {
         </div>
       </header>
 
-      {enemyPanelOpen && <EnemyPanel rival={rival} onClose={() => setEnemyPanelOpen(false)} onInspectDiscard={() => { setEnemyPanelOpen(false); setDiscardOwner(RIVAL) }} />}
+      {enemyPanelOpen && <EnemyPanel rival={rival} veiled={rivalVeiled} human={Boolean(room)} onClose={() => setEnemyPanelOpen(false)} onInspectDiscard={() => { setEnemyPanelOpen(false); setDiscardOwner(RIVAL) }} />}
       {director.spotlight && !photoMode && (
         <CastSpotlight
           key={director.spotlight.eventId}
@@ -1849,6 +1864,7 @@ export function BattlePage() {
             displayedNexusHealth={displayedNexusHealth}
             nexusMaxHealth={nexusMaxHealth}
             localPlayerId={ME}
+            rivalVeiled={rivalVeiled}
             selectedPieceId={duelOnBoard?.attacker ?? (choice ? choice.source : store.selectedPieceId)}
             validCells={choiceCells ?? validCells}
             breakableObstacles={breakableObstacles}
@@ -1878,7 +1894,7 @@ export function BattlePage() {
             pushPreview={factionPreview?.kind === 'push' ? factionPreview : undefined}
             photoMode={photoMode}
             reducedMotion={preferences.reducedMotion}
-            renderPaused={Boolean(paused || inspected || discardOwner || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || canTakeMulligan(match, ME))}
+            renderPaused={Boolean(paused || filming || inspected || discardOwner || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
             showPerfTelemetry={preferences.showPerfTelemetry}
             effectsIntensity={preferences.effectsIntensity}
@@ -1934,6 +1950,7 @@ export function BattlePage() {
             <TurnBanner
               key={`${match.turn}-${director.banner}`}
               text={director.banner}
+              unveiled={hiddenRival && match.turn === 2 && director.banner !== 'Tu turno'}
               mine={director.banner === 'Tu turno'}
               commander={director.banner === 'Tu turno' ? commander : rivalCommander}
               turn={match.turn}
@@ -2333,7 +2350,9 @@ export function BattlePage() {
             <span className={styles.essenceChannel} aria-hidden="true"><i /></span>
           </div>
           <small className={styles.sourceStatus} data-used={player.resourcePlayedThisTurn || undefined}>
-            {player.resourcePlayedThisTurn ? 'Fuente del turno utilizada' : player.hand.some(({ cardId }) => CARD_BY_ID[cardId]?.type === 'mana') ? 'Puedes jugar una fuente' : 'Sin fuentes en la mano'}
+            {player.resources.some(({ instanceId }) => instanceId.startsWith('ventaja-'))
+              ? `+1 de Esencia por jugar segundo${player.headStart ? `: ${player.headStart} ${player.headStart === 1 ? 'turno' : 'turnos'} más` : ': último turno'}`
+              : player.resourcePlayedThisTurn ? 'Fuente del turno utilizada' : player.hand.some(({ cardId }) => CARD_BY_ID[cardId]?.type === 'mana') ? 'Puedes jugar una fuente' : 'Sin fuentes en la mano'}
           </small>
         </section>
         <HandFan
@@ -2499,7 +2518,7 @@ export function BattlePage() {
       )}
 
       {match.pendingSpark?.owner === ME && <SparkDialog key={match.pendingSpark.cardInstanceId} match={match} onChoose={doAction} />}
-      {canTakeMulligan(match, ME) && !match.pendingSpark && !match.pendingDecisions?.length && !match.winner && !howToOpen && (
+      {!introPending && canTakeMulligan(match, ME) && !match.pendingSpark && !match.pendingDecisions?.length && !match.winner && !howToOpen && (
         <MulliganDialog
           ownCommander={commander}
           rivalCommander={rivalCommander}
@@ -2525,14 +2544,15 @@ export function BattlePage() {
         />
       )}
       {/* Cara a cara al empezar: una vez por partida, antes del mulligan. */}
-      {match.turn <= 1 && introSeed !== match.seed && !behindGate && !photoMode && COMMANDER_BY_ID[match.players[ME].commanderId] && COMMANDER_BY_ID[match.players[ME === 'player' ? 'ai' : 'player'].commanderId] && (
+      {introPending && !behindGate && (
         <BattleIntro
+          seed={match.seed}
           own={COMMANDER_BY_ID[match.players[ME].commanderId]!}
           ownTitle={profile.title.label}
           ownName={duelName}
           rivalName={duel?.rival.name}
           rivalTitle={duel?.rival.title}
-          rival={COMMANDER_BY_ID[match.players[ME === 'player' ? 'ai' : 'player'].commanderId]!}
+          rival={rivalVeiled ? undefined : COMMANDER_BY_ID[match.players[ME === 'player' ? 'ai' : 'player'].commanderId]!}
           onDone={finishIntro}
         />
       )}
@@ -2562,6 +2582,7 @@ export function BattlePage() {
           onRematch={requestRematch}
           onRepeat={repeat}
           onReplay={store.lastPlay ? () => store.replayLastPlay() : undefined}
+          onFilm={hasTape && player.stats.damageDealt > 0 && canFilm() ? () => setFilming(currentTape()) : undefined}
           practiceTurn={match.practiceTurn}
           onReview={canReview ? () => setReviewing(true) : undefined}
           onWatch={hasTape ? () => leaveToHome('/aprender?partida=ultima') : undefined}
@@ -2579,6 +2600,8 @@ export function BattlePage() {
           })}
         />
       )}
+
+      {filming && match.winner && <Suspense fallback={null}><ClipStudio tape={filming} me={ME} onClose={closeStudio} /></Suspense>}
 
       {reviewing && match.winner && (() => {
         const tape = tapeToReview()

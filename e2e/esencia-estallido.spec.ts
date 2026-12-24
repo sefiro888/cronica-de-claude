@@ -8,7 +8,7 @@ import { matchStoreUrl } from './helpers/matchStoreUrl'
 /**
  * Al gastar Esencia, cada cristal estalla en esquirlas con el estilo de su
  * facción y deja una onda en el suelo (petición del propietario, 11 dic.).
- * Lección «El choque»: se juega una unidad de 3 y estallan tres cristales.
+ * Lección «El choque»: se juega una unidad de 2 y estallan dos cristales.
  */
 test('los cristales de Esencia estallan al gastarse', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 })
@@ -53,9 +53,9 @@ test('los cristales de Esencia estallan al gastarse', async ({ page }) => {
     expect.poll(async () => (await burst()).shards, { timeout: 3000, intervals: [30] }).toBeGreaterThan(0),
     expect.poll(async () => {
       const list = await page.getByTestId('estallido-esencia').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)))
-      if (list.length === 3) boxes = list
+      if (list.length === 2) boxes = list
       return list.length
-    }, { timeout: 3000, intervals: [30] }).toBe(3),
+    }, { timeout: 3000, intervals: [30] }).toBe(2),
   ])
   // Cada estallido ocupa solo la casilla de su gema.
   expect(new Set(boxes).size).toBe(1)

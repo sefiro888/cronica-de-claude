@@ -148,16 +148,16 @@ describe('Kaela — descuento tras daño al Nexo', () => {
     expect(hit.state.players.player.unitDiscountPending).toBe(true);
     expect(hit.state.players.player.nexusDamagedThisTurn).toBe(true);
 
-    // Turno del jugador: el Berserker (1 genérico + 2 Furia) se paga con solo 2 Furia.
+    // Turno del jugador: el Fénix (1 genérico + 1 Furia) se paga con solo 1 de Furia.
     let playerTurn = applyAction(hit.state, { type: 'end-turn', playerId: 'ai' }).state;
     playerTurn = withPlayer(playerTurn, 'player', {
-      hand: [handCard('berserker-ignivoro')],
-      resources: resources('fury', 2),
+      hand: [handCard('fenix-pavesa')],
+      resources: resources('fury', 1),
     });
-    const berserker = CARD_BY_ID['berserker-ignivoro']!;
-    expect(effectiveCost(playerTurn, 'player', berserker).generic).toBe(0);
+    const phoenix = CARD_BY_ID['fenix-pavesa']!;
+    expect(effectiveCost(playerTurn, 'player', phoenix).generic).toBe(0);
     const played = applyAction(playerTurn, {
-      type: 'play-card', playerId: 'player', cardInstanceId: 'hand-berserker-ignivoro', position: { x: 0, y: 7 },
+      type: 'play-card', playerId: 'player', cardInstanceId: 'hand-fenix-pavesa', position: { x: 0, y: 7 },
     });
     expect(played.ok).toBe(true);
     expect(played.state.players.player.unitDiscountPending).toBe(false);

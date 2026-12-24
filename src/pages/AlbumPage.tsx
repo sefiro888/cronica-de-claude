@@ -12,7 +12,12 @@ import { FACTION_BY_ID, FACTION_IDS, RARITIES, STARTER_DECKS, type CardDefinitio
 import { COLLECTIBLE_CARDS, collectionProgress, factionDiscoveryProgress, isCardDiscovered, totalPacks, useCollection } from '../store/collection'
 import { useCardStats } from '../store/cardStats'
 import { usePreferences } from '../store/preferences'
+import { CardDiary } from '../components/CardDiary'
+import { PickPack } from '../components/PickPack'
+import { ComboBook } from './album/ComboBook'
 import { LegendHall } from './album/LegendHall'
+import { Showcase } from './album/Showcase'
+import { WishList } from './album/WishList'
 import { VariantHall } from './album/VariantHall'
 import styles from './AlbumPage.module.css'
 
@@ -43,6 +48,8 @@ export function AlbumPage() {
   const [unplayedOnly, setUnplayedOnly] = useState(false)
   const [inspected, setInspected] = useState<CardDefinition>()
   const [locked, setLocked] = useState<CardDefinition>()
+  const pick = useCollection((state) => state.pick)
+  const [picking, setPicking] = useState(false)
   const cardStats = useCardStats((state) => state.stats)
   const progress = collectionProgress(owned)
   const shelf = useMemo(() => FACTION_IDS.map((id) => ({ id, ...factionDiscoveryProgress(id, owned) })), [owned])
@@ -76,7 +83,7 @@ export function AlbumPage() {
 
   return (
     <>
-      <div className={styles.page} inert={Boolean(opening) || undefined}>
+      <div className={styles.page} inert={Boolean(opening) || picking || undefined}>
         <header className={styles.header}>
           <div>
             <h1 tabIndex={-1}>Álbum del Nexo</h1>
@@ -109,8 +116,11 @@ export function AlbumPage() {
             <button ref={openButton} type="button" disabled={!nextPack} onClick={() => setOpening(nextPack)}>
               {!nextPack ? 'Juega para conseguir sobres' : nextPack === 'nexo' ? 'Abrir sobre' : `Abrir sobre de ${FACTION_LABELS[nextPack]} (${nextAmount})`}
             </button>
+            {pick && <button type="button" className={styles.pickButton} onClick={() => setPicking(true)}>Elige una de tres</button>}
           </div>
         </header>
+
+        <Showcase onOpen={setInspected} />
 
         <section aria-label="Colección por facción">
           <ul className={styles.shelf}>
@@ -140,8 +150,11 @@ export function AlbumPage() {
           </ul>
         </section>
 
+        <WishList onOpen={setLocked} />
         <LegendHall owned={owned} onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
         <VariantHall onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
+
+        <ComboBook onOpen={setInspected} />
 
         <ProfileShowcase />
 
@@ -194,10 +207,12 @@ export function AlbumPage() {
       </div>
       <CardInspector customizable
         card={inspected ?? null}
+        extra={inspected && <CardDiary card={inspected} />}
         onClose={() => setInspected(undefined)}
         navigation={cardWalk(filtered.filter((card) => isCardDiscovered(card.id, owned)), inspected, setInspected)}
       />
       {locked && <ForgeDialog card={locked} onClose={() => setLocked(undefined)} />}
+      {picking && <PickPack onClose={() => setPicking(false)} />}
       {opening && (
         <PackOpening
           key={opening}

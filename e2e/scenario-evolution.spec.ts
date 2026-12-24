@@ -26,7 +26,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42)
-    const match: MatchState = { ...base, turn: 18, phase: 'main', terrain: [], board: [],
+    const match: MatchState = { ...base, turn: 19, phase: 'main', terrain: [], board: [],
       players: { ...base.players, player: { ...base.players.player, nexusHealth: 8, mulliganTaken: true,
         hand: [{ instanceId: 'heal', cardId: 'bendicion-de-la-luna' }],
         resources: Array.from({ length: 3 }, (_, index) => ({ instanceId: `r${index}`,

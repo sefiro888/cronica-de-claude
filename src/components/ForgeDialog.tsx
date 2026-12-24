@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { FACTION_BY_ID, type CardDefinition } from '../game'
 import { CRAFT_COST, useCollection } from '../store/collection'
+import { MAX_WISHES, useKeepsakes } from '../store/keepsakes'
 import { usePreferences } from '../store/preferences'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import { FACTION_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../utils/cardLabels'
@@ -20,6 +21,9 @@ export function ForgeDialog({ card, onClose }: { card: CardDefinition; onClose: 
   const [forged, setForged] = useState(false)
   const close = useRef<HTMLButtonElement>(null)
   const cost = CRAFT_COST[card.rarity]
+  const wished = useKeepsakes((state) => state.wishes.includes(card.id))
+  const wishesFull = useKeepsakes((state) => state.wishes.length >= MAX_WISHES)
+  const toggleWish = useKeepsakes((state) => state.toggleWish)
   useEffect(() => {
     const previous = document.activeElement
     close.current?.focus()
@@ -54,6 +58,10 @@ export function ForgeDialog({ card, onClose }: { card: CardDefinition; onClose: 
               }}
             >
               {shards < cost ? `Te faltan ${cost - shards} Esquirlas` : `Forjar por ${cost} Esquirlas`}
+            </button>
+            <button type="button" aria-pressed={wished} disabled={!wished && wishesFull} onClick={() => toggleWish(card.id)}
+              title={!wished && wishesFull ? `Ya buscas ${MAX_WISHES}. Quita una de tu lista para buscar esta.` : undefined}>
+              {wished ? '★ La buscas' : wishesFull ? 'Lista completa' : '☆ La busco'}
             </button>
             <button ref={close} type="button" onClick={onClose}>Cerrar</button>
           </div>

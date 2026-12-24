@@ -9,7 +9,9 @@ import { playSynthCue, subscribeSoundCaptions } from '../services/audio'
 import { useAudioMix, useSoundtrack } from '../services/useAudioMix'
 import { AchievementToast } from '../components/AchievementToast'
 import { CardPalette } from './CardPalette'
+import { FestiveLayer } from './FestiveLayer'
 import { HintLayer } from './HintLayer'
+import { useArrivalScroll } from './useArrivalScroll'
 import { warmPages } from './warmPages'
 import { withBase } from '../utils/assets'
 import styles from './AppShell.module.css'
@@ -56,6 +58,7 @@ export function AppShell() {
   const [caption, setCaption] = useState<string | null>(null)
   const isBattle = location.pathname === '/battle'
   useAudioMix()
+  useArrivalScroll()
 
   // En batalla no: los ratos libres de la partida son para la partida.
   useEffect(() => {
@@ -178,6 +181,7 @@ export function AppShell() {
             </div>
           </header>
           <main className={styles.main}><Outlet /></main>
+          <FestiveLayer />
           <footer className={styles.footer}>
             <span className={styles.footerBrand}>✦ CRÓNICAS DEL NEXO</span>
             <span>{PLAYABLE_FACTIONS.length} FACCIONES · INFINITAS CRÓNICAS</span>

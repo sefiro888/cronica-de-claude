@@ -27,7 +27,7 @@ import type { GraphicsQuality } from '../store/preferences'
  * actualiza sesenta veces por segundo durante toda la partida.
  */
 
-interface DriftLook {
+export interface DriftLook {
   /** Cuántas partículas en calidad alta (en media baja a la mitad). */
   count: number
   color: string
@@ -93,13 +93,15 @@ export const BoardDrift = memo(function BoardDrift({
   terrainStyle,
   quality,
   reducedMotion,
+  look = DRIFT[terrainStyle],
 }: {
   terrainStyle: BoardTileStyle
+  /** Otra deriva distinta de la del terreno: la nieve de las fiestas, por ejemplo. */
+  look?: DriftLook
   quality: GraphicsQuality
   reducedMotion: boolean
 }) {
   const group = useRef<Group>(null)
-  const look = DRIFT[terrainStyle]
   const total = quality === 'high' ? look.count : Math.round(look.count * 0.5)
 
   // Fase y desfase de cada partícula, fijos: el bamboleo tiene que ser

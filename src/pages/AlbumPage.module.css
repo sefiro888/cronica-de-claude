@@ -432,3 +432,4 @@
 .shelfItem em { position: absolute; top: -7px; right: -5px; min-width: 24px; padding: 2px 7px; border-radius: 12px; background: #ffd76a; color: #120c06; font: 800 13px var(--display); text-align: center; box-shadow: 0 2px 10px #000a; }
 .lockedCell { width: 100%; }
 @media (max-width: 560px) { .shelf { grid-template-columns: 1fr 1fr; } .shelfItem { grid-template-columns: 38px minmax(0, 1fr); gap: 8px; padding: 8px; } .shelfItem > img { width: 38px; height: 38px; } }
+.packBox .pickButton { background: linear-gradient(#ffe5a6, #d7a54a); box-shadow: 0 0 26px #ffc95c80; color: #1d1407; }

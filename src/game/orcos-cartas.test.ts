@@ -117,7 +117,9 @@ describe('Orcos · umbrales', () => {
       const player = { ...base.players.player, resources: base.players.player.resources.slice(0, sources) };
       return refusal({ ...base, players: { ...base.players, player } }, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 3, y: 7 } }) === undefined;
     };
-    expect([payable(4, 0), payable(5, 0), payable(3, 6), payable(2, 10)]).toEqual([false, true, true, true]);
+    const { generic, colored } = CARD_BY_ID['rinoceronte-de-guerra']!.cost;
+    const full = generic + colored.orcos!;
+    expect([payable(full - 1, 0), payable(full, 0), payable(full - 2, 6), payable(full - 3, 10)]).toEqual([false, true, true, true]);
     const start = nexus(orcos({}), 'ai');
     const tomb = (count: number) => nexus(endTurn(orcos({ board: [mine('t', 'el-gran-tumulo', 0, 7)], player: { trophies: count } })), 'ai');
     expect([tomb(9), tomb(10)]).toEqual([start, start - 2]);

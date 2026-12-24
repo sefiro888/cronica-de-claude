@@ -1,0 +1,43 @@
+/* Una lámina de naturalista a pantalla completa: papel, tinta y una sola línea de suelo. */
+.plate { position: fixed; inset: 0; z-index: 1200; overflow: hidden; color: #2e2013; background:
+  radial-gradient(ellipse 60% 50% at 78% 12%, #fff6df 0, #fff0 70%),
+  radial-gradient(ellipse 90% 90% at 50% 50%, #0000 60%, #7a55283d 100%),
+  linear-gradient(#f0e2c2, #e6d2a8 74%, #cfb584); animation: enter .4s ease-out both; }
+.plate:focus { outline: none; }
+.stage { position: absolute; inset: 0 0 78px; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.figure, .person { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
+.figure { padding: 0; border: 0; background: none; cursor: pointer; }
+.figure img { display: block; width: 100%; height: 100%; max-width: none; filter: brightness(0) sepia(1) opacity(.8); user-select: none; }
+.figure[data-known] img { filter: none; }
+.person { pointer-events: none; }
+.tag { position: absolute; top: 0; left: 0; pointer-events: none; }
+.tag b { position: absolute; bottom: -34px; padding: 3px 10px; border-radius: 3px; translate: -50% 0; color: #f6e9cb; background: #3a2815d9; font: 600 15px Georgia, serif; white-space: nowrap; }
+/* Cuando la persona es una mota, el rótulo baja una línea hasta ella para que no se pierda. */
+.tag[data-tiny='true'] b::after { content: ''; position: absolute; top: 100%; left: 50%; width: 2px; height: 8px; background: #3a2815d9; }
+.entry { position: absolute; top: clamp(18px, 3.4vh, 40px); left: clamp(20px, 3vw, 56px); width: min(440px, 44vw); pointer-events: none; animation: write .55s .25s ease-out both; }
+.entry::before { content: ''; position: absolute; z-index: -1; inset: -60px -70px -50px -80px; background: radial-gradient(ellipse at 42% 48%, #f3e7cbf5 45%, #f3e7cb00 72%); }
+.entry > * { display: block; margin: 0; }
+.entry p { display: flex; align-items: center; gap: 8px; color: #6b4d29; font: 700 15px var(--display); }
+.entry h2 { margin: 6px 0 4px; color: #24170b; font: 700 clamp(27px, 3.1vw, 46px)/1.04 var(--epic); text-wrap: balance; }
+.entry strong { color: #7c2f17; font: 700 clamp(19px, 1.7vw, 25px)/1.25 var(--display); }
+.entry em { margin: 6px 0 0; font: italic 400 clamp(17px, 1.35vw, 20px)/1.4 Georgia, serif; }
+.entry span:not([class*='sigil']) { max-width: 40ch; margin: 10px 0 0; padding: 0; font: 400 clamp(16px, 1.2vw, 18px)/1.5 Georgia, serif; text-wrap: pretty; }
+.entry .unknown { color: #6b4d29; font-style: italic; }
+.entry button, .nav > button { min-height: 46px; padding: 9px 18px; border: 0; border-radius: 4px; color: #f8ecd0; background: #3a2815; font: 700 16px var(--display); cursor: pointer; }
+.entry button { margin-top: 14px; pointer-events: auto; }
+.entry button:hover, .nav > button:hover:not(:disabled) { background: #5b3d1f; }
+.plate button:focus-visible { outline: 3px solid #1c6fa3; outline-offset: 3px; }
+.nav { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 14px; height: 78px; padding: 0 20px; background: linear-gradient(#a988550f, #8b6a3a8c); }
+.nav > button:disabled { opacity: .4; cursor: default; }
+.nav ol { display: flex; align-items: flex-end; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.nav li { display: flex; }
+.nav li button { display: flex; align-items: flex-end; width: clamp(14px, 1.7vw, 24px); height: 46px; padding: 0 2px; border: 0; background: none; cursor: pointer; }
+.nav li button::before { content: ''; width: 100%; height: var(--tall); border-radius: 2px 2px 0 0; background: #3a281573; transition: background .2s; }
+.nav li button:hover::before { background: #3a2815; }
+.nav li button[aria-current]::before { background: #a83a19; }
+@keyframes enter { from { opacity: 0; } }
+@keyframes write { from { opacity: 0; translate: -18px 0; } }
+@media (max-width: 1100px) { .nav { gap: 9px; padding: 0 10px; } .nav > button { padding: 8px 12px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .plate, .entry { animation: none; } }
+:global([data-motion='reduced']) .plate, :global([data-motion='reduced']) .entry { animation: none; }

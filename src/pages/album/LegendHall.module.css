@@ -1,4 +1,4 @@
-.hall { position: relative; margin: 0 0 30px; padding: 26px 0 8px; }
+.hall { position: relative; scroll-margin-top: 96px; margin: 0 0 30px; padding: 26px 0 8px; }
 .header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 22px; margin-bottom: 18px; }
 .header > div:first-child { flex: 1 1 340px; }
 .header h2 { margin: 0; color: #fff0cc; font: 700 clamp(26px, 3vw, 36px)/1.1 var(--display); text-shadow: 0 2px 14px #000; }

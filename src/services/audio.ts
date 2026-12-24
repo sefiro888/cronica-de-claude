@@ -439,6 +439,8 @@ interface Engine {
   sfx: GainNode
   /** Bus de música: la capa ambiental de fondo. */
   music: GainNode
+  /** Todo lo que sale por los altavoces, ya mezclado: de aquí se graba. */
+  out: AudioNode
   /** Atenuador de la música tras el volumen del usuario, para silencios dramáticos. */
   duck: GainNode
   /** Envío compartido a la reverberación. */
@@ -502,7 +504,7 @@ const getEngine = (): Engine | null => {
     convolver.buffer = buildImpulse(context)
     reverb.connect(convolver).connect(master)
 
-    engine = { context, sfx, music, duck, reverb }
+    engine = { context, sfx, music, out: limiter, duck, reverb }
     applyMix()
     void preloadSamples(context)
     return engine
@@ -545,6 +547,18 @@ export const duckMusic = (holdSeconds: number): void => {
   gain.cancelScheduledValues(now)
   gain.setTargetAtTime(0.06, now, 0.08)
   gain.setTargetAtTime(1, now + Math.max(0.2, holdSeconds), 0.45)
+}
+
+/**
+ * El sonido del juego como pista grabable (G39). Se graba la mezcla ya hecha:
+ * lo que se oye es lo que queda en el vídeo, también si está todo en silencio.
+ */
+export const tapAudio = (): { readonly stream: MediaStream; readonly close: () => void } | undefined => {
+  const active = getEngine()
+  if (!active) return undefined
+  const tap = active.context.createMediaStreamDestination()
+  active.out.connect(tap)
+  return { stream: tap.stream, close: () => active.out.disconnect(tap) }
 }
 
 /**

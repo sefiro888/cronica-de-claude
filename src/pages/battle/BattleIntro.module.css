@@ -1,5 +1,5 @@
 /* Cara a cara al empezar. Las dos mitades entran desde sus lados, chocan en
-   la diagonal central y el «VS» estalla en el choque. Dura BATTLE_INTRO_MS. */
+   la diagonal central y el «VS» estalla en el choque. Dura `--life`. */
 .intro {
   position: fixed;
   inset: 0;
@@ -7,7 +7,7 @@
   overflow: hidden;
   background: #05060a;
   cursor: pointer;
-  animation: introLife 3600ms ease forwards;
+  animation: introLife var(--life) ease forwards;
 }
 .side {
   position: absolute;
@@ -34,7 +34,7 @@
   object-fit: cover;
   object-position: center 22%;
   filter: saturate(1.15) contrast(1.05) brightness(0.85);
-  animation: slowZoom 3600ms linear both;
+  animation: slowZoom var(--life) linear both;
 }
 .side::after {
   content: '';
@@ -63,6 +63,13 @@
 }
 .plate span { color: #d9ccaa; font: 600 clamp(13px, 1.2vw, 17px) var(--display); }
 .plate q { margin-top: 6px; color: #cfc4a8; font: italic 500 clamp(12px, 1.05vw, 15px)/1.4 Georgia, serif; }
+/* La frase de quien te recuerda es lo que hay que leer aquí. */
+.plate .greeting { max-width: 30ch; color: #fff4da; font-size: clamp(16px, 1.5vw, 23px); text-shadow: 0 2px 10px #000; animation: plateIn 600ms 1300ms both; }
+.side[data-nemesis] .plate small { color: #ff8d76; font-size: 15px; }
+.side[data-nemesis] img { filter: saturate(1.05) contrast(1.16) brightness(0.72); }
+.side[data-nemesis]::before { content: ''; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle at 55% 36%, transparent 26%, #7a0d0c88 100%); animation: menace 1.7s ease-in-out infinite alternate; }
+.side[data-veiled] { --accent: #9fb4d8; background: radial-gradient(circle at 56% 38%, #35405e, #141826 46%, #07080d 78%); }
+.side[data-veiled] > b { position: absolute; inset: 4% 0 auto 14%; text-align: center; color: #dfe8ff; font: 400 min(56vh, 40vw)/1 var(--display); opacity: .85; text-shadow: 0 0 70px #6f93ea; animation: slowZoom var(--life) linear both; }
 .split {
   position: absolute;
   top: -10%;
@@ -100,6 +107,7 @@
 @keyframes introLife { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes fromLeft { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes fromRight { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes menace { from { opacity: .45; } }
 @keyframes slowZoom { from { scale: 1.08; } to { scale: 1.18; } }
 @keyframes plateIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes splitFlash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0.4; } }

@@ -1,0 +1,11 @@
+.bonds { margin: 22px 0; }
+.bonds h3 { margin: 0 0 10px; color: #f4dfb9; font: 700 20px var(--display); }
+.bonds ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.bonds li { --tone: #8df0b4; }
+.bonds li[data-kind='odio'] { --tone: #ff8a78; }
+.bonds button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.bonds strong { color: #fbeed2; font: 700 16px var(--display); }
+.bonds em { margin-left: auto; color: var(--tone); font-size: 14px; font-style: normal; white-space: nowrap; }
+.bonds button:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.bonds button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+.bonds p { margin: 4px 0 0; color: #cfcfc6; font-size: 14.5px; line-height: 1.55; text-wrap: pretty; }

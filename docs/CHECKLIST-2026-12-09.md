@@ -174,14 +174,14 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 139. 🟢 Repositorio cronica-de-claude y GitHub Pages
 140. 🟢 README con el enlace de juego correcto
 141. 🟢 Semilla reproducible — `?seed=` y visible en la crónica con «Copiar enlace»
-142. 🔴 Rama y PR por bloque
+142. 🟢 Rama y PR por bloque: resuelto, se trabaja en `main` y solo Codex usa rama aparte
 143. 🟢 Plantilla de PR con verificación — hecho: `.github/pull_request_template.md`
 144. 🟢 Notas de versión — hecho: «Novedades» plegable al final de Inicio
 145. 🟢 Encuesta tras la partida — hecho: «¿Te ha gustado esta partida?» en el resumen final, solo en local
 146. 🟢 Exportar mazo como código — ya existía («Compartir código» e «Importar código» en Mazos)
 147. 🟢 Telemetría local opcional — hecho: con «Mostrar rendimiento», resumen de FPS por batalla en Ajustes (descargable, solo en local)
 148. 🟢 Pruebas de propiedad del motor — agitador de acciones al azar (legales e ilegales) con comprobación tras cada acción, determinismo y las 26 facciones (`engine-properties.test.ts`)
-149. 🔴 Hoja de ruta pública
+149. 🟢 Hoja de ruta pública: página dentro del juego hecha a partir del plan
 150. ⛔ Instalador o Steam al terminar el juego — aparcado por el propietario hasta que el juego esté definitivo
 
 ## Ideas visuales y de tablero (V1–V100, aprobadas el 9 de diciembre)
@@ -345,3 +345,11 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 270. 🟢 El coste impreso en las cartas era menor que el real en 1126 de 1387: corregido, con prueba de todo el catálogo
 271. 🟢 Fuera «propuesta pendiente», comillas dobles y subtipos en inglés de las cartas
 272. 🟢 Galería con cabecera viva y filtros legibles; sala de duelo entera en la ventana del propietario (975 × 810)
+273. 🟢 Partidas justas (fase 13): 1 Esencia más para quien juega segundo en sus 4 primeros turnos, manos escasas que se rellenan y pueblos descolgados corregidos
+274. 🟢 La sala con un amigo se pacta entre los dos (fase 14)
+275. 🟢 Ayudas en la mesa, repaso y cuaderno (fase 15); mazos y colección con más miga (fase 16)
+276. 🟢 Rivales con memoria, némesis, rival tapado, manías, libros, alianzas, correo, carta del día, fiestas y bestiario a escala (fase 17 entera)
+277. 🟢 La presentación de los comandantes salía tapada por la mano inicial: ahora la mano espera
+278. 🟢 Vídeo de la mejor jugada: MP4 de 12 segundos con portada, golpe en el campo y cierre (G39)
+279. 🟢 Hidra de Lerna y Pegaso de Corinto: la Metamorfosis sube también la Vida máxima (hallazgo de Codex)
+280. 🔴 Láminas de cuerpo entero para el bestiario, encargadas a Codex; hasta entonces no se anuncia en el Atlas

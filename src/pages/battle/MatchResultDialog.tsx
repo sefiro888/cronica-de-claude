@@ -1,6 +1,6 @@
 import { defeatAdvice } from './defeatAdvice'
 import { MatchSurvey } from './MatchSurvey'
-import { useState, type CSSProperties } from 'react'
+import { useCallback, useState, type CSSProperties } from 'react'
 import { freshFinalPhoto } from '../../battle/finalPhotos'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, contributionScore, matchMvp, type MatchState, type PlayerId, type PlayerStats } from '../../game'
 import type { Achievement } from '../../store/achievements'
@@ -8,7 +8,12 @@ import type { DailyChallenge } from '../../store/dailyChallenge'
 import type { BestPlay, HealthSnapshot } from '../../store/match'
 import type { RecordSummary } from '../../store/records'
 import { HealthChart } from './HealthChart'
-import { withBase } from '../../utils/assets'
+import { miniArt, withBase } from '../../utils/assets'
+import { comboDeed } from '../../utils/comboText'
+import { useKeepsakes, versusTally } from '../../store/keepsakes'
+import { useRecords } from '../../store/records'
+import { HABIT_GAMES, knownHabit, rivalFarewell } from '../../progress/rivalMemory'
+import { NemesisFall } from './NemesisFall'
 import { Link } from 'react-router-dom'
 import { FACTION_LABELS } from '../../utils/cardLabels'
 import { useCollection } from '../../store/collection'
@@ -48,6 +53,8 @@ interface MatchResultDialogProps {
   onDownloadLog: () => void
   /** Vuelve a ver el golpe que decidió la partida (la última jugada, a cámara lenta). */
   onReplay?: () => void
+  /** Abre el estudio que hace un vídeo con tu mejor jugada (G39). */
+  onFilm?: () => void
   /** Turno desde el que se estaba probando (G20): el resultado no cuenta. */
   practiceTurn?: number
   /** Abre el repaso: qué la decidió, qué venía después y volver a intentarlo. */
@@ -127,12 +134,24 @@ const outcomeLine = (match: MatchState, won: boolean): string => {
 export function MatchResultDialog(props: MatchResultDialogProps) {
   const { streak } = useProfile()
   const rewards = useCollection((state) => state.recentRewards)
+  const combos = useKeepsakes((state) => state.freshCombos)
+  const fallen = useKeepsakes((state) => state.fallenNemesis)
+  const versus = useKeepsakes((state) => state.versus)
+  const records = useRecords((state) => state.records)
+  const [sceneOver, setSceneOver] = useState(false)
+  const endScene = useCallback(() => setSceneOver(true), [])
   const progress = useProgress((state) => state.recent)
   const packTotal = rewards.reduce((sum, reward) => sum + reward.amount, 0)
   const rewardFaction = rewards[0]?.faction
   const ascent = progress.find((note) => note.kind === 'rango')
   const won = props.match.winner === props.me
   const practice = props.practiceTurn !== undefined
+  const own = COMMANDER_BY_ID[props.match.players[props.me].commanderId]
+  const rival = COMMANDER_BY_ID[props.match.players[props.me === 'player' ? 'ai' : 'player'].commanderId]
+  const nemesis = fallen && won && own && rival?.faction === fallen.faction && !sceneOver && !props.reducedMotion ? { own, rival, losses: fallen.losses } : undefined
+  // Justo la partida en la que se le pilla la costumbre: se cuenta una vez, aquí.
+  const kept = versusTally({ versus }, records)
+  const habit = !practice && !props.isPvp && rival && kept[rival.faction]?.played === HABIT_GAMES ? knownHabit(rival.faction, kept) : undefined
   const mvp = matchMvp(props.match)
   const advice = won ? undefined : defeatAdvice(props.match, props.me, props.healthHistory)
   const mvpCard = mvp && CARD_BY_ID[mvp.cardId]
@@ -143,7 +162,8 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   return (
     <div className={styles.resultBackdrop}>
       <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'}>
-        {ascent?.faction && <RankCeremony rank={ascent.title} faction={ascent.faction} reducedMotion={props.reducedMotion ?? false} />}
+        {nemesis && <NemesisFall {...nemesis} onDone={endScene} />}
+        {ascent?.faction && !nemesis && <RankCeremony rank={ascent.title} faction={ascent.faction} reducedMotion={props.reducedMotion ?? false} />}
         {/* Foto del desenlace de fondo tras el retrato: no añade altura al
             resumen, que a 1366 × 768 ya va justo. */}
         {photo && <img className={styles.finalPhoto} src={photo.image} alt="El tablero en el desenlace" />}
@@ -152,6 +172,8 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         <small>{practice ? `Prueba desde el turno ${props.practiceTurn}` : 'La crónica ha concluido'}</small>
         <h2>{won ? 'Victoria' : 'Derrota'}</h2>
         <p>{outcomeLine(props.match, won)}</p>
+        {won && !practice && !props.isPvp && rival && <p className={heroStyles.farewell} data-testid="despedida-rival"><b>{rival.name}:</b> «{rivalFarewell(rival.faction, kept)}»</p>}
+        {habit && <p className={heroStyles.habit} data-testid="mania-descubierta"><b>Le has pillado la manía.</b> {habit.tell} <em>{habit.answer}</em></p>}
         <div className={styles.resultStats}>
           <div><strong>{props.match.turn}</strong><span>Turnos</span></div>
           <div><strong>{formatDuration(props.elapsedSeconds)}</strong><span>Duración</span></div>
@@ -188,7 +210,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         {/* Recompensas y repetición en una sola fila: apiladas hacían la
             pantalla final muy alta, y el recuento de debajo (con margen
             negativo para pegarse a la gráfica) se montaba sobre el botón. */}
-        {(packTotal > 0 || props.onReplay) && (
+        {(packTotal > 0 || props.onReplay || props.onFilm) && (
           <div className={heroStyles.rewardRow}>
             {packTotal > 0 && rewardFaction && (
               <Link to={`/album?abrir=${rewardFaction}`} className={heroStyles.packReward} data-testid="sobres-ganados"
@@ -202,6 +224,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
                 🎬 <span className={heroStyles.longText}>Ver el golpe decisivo</span><span className={heroStyles.shortText}>Repetir golpe</span>
               </button>
             )}
+            {props.onFilm && <button type="button" className={heroStyles.replayDecisive} onClick={props.onFilm}>🎥 Vídeo de tu mejor jugada</button>}
           </div>
         )}
         {rewards.length > 1 && (
@@ -209,9 +232,15 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             {rewards.map((reward, index) => <li key={index}><b>+{reward.amount}</b> {reward.reason}</li>)}
           </ul>
         )}
+        {combos.length > 0 && !practice && (
+          <Link to="/album#combinaciones" className={heroStyles.combo} data-testid="combinacion-nueva">
+            {combos[0]!.cards.map((id) => CARD_BY_ID[id] && <img key={id} src={miniArt(CARD_BY_ID[id].art.webp)} alt="" />)}
+            <span><b>{combos.length === 1 ? 'Combinación nueva' : `${combos.length} combinaciones nuevas`}</b> {combos[0]!.cards.map((id) => CARD_BY_ID[id]?.name.split(' · ')[0]).join(' + ')}: {comboDeed(combos[0]!)}</span>
+          </Link>
+        )}
         {progress.length > 0 && (
           <ul className={heroStyles.progress} aria-label="Lo que has conseguido" data-testid="progreso-partida">
-            {progress.map((note, index) => <li key={index} data-kind={note.kind}><strong>{note.title}</strong><span>{note.detail}</span></li>)}
+            {progress.map((note, index) => <li key={index} data-kind={note.kind}><strong>{note.title}</strong><span>{note.detail}</span>{note.kind === 'libro' && <Link to={`/atlas?libro=${note.faction}`}>Leerla</Link>}{note.kind === 'carta' && <Link to="/">Abrirla</Link>}</li>)}
           </ul>
         )}
         {!practice && props.tally.played > 1 && (

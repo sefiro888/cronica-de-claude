@@ -20,6 +20,9 @@ const moves = (state: MatchState, id: string) => getValidMoves(state, id).map(({
 const targets = (state: MatchState, id: string) => getValidAttacks(state, id).pieceIds;
 const life = (state: MatchState, id: string) => get(state, id).currentHealth;
 const dealt = (state: MatchState, attacker: string, defender: string) => life(state, defender) - (find(hit(state, attacker, defender), defender)?.currentHealth ?? 0);
+/** Cifras impresas: las pruebas miden el efecto, no la cifra del momento. */
+const atk = (cardId: string) => CARD_BY_ID[cardId]!.attack!;
+const hp = (cardId: string) => CARD_BY_ID[cardId]!.health!;
 const rivalTurn = (state: MatchState): MatchState => ({ ...state, activePlayer: 'ai' });
 
 describe('Colosos · la cadena', () => {
@@ -36,16 +39,17 @@ describe('Colosos · la cadena', () => {
     const board = colosos({ hand: ['aragosaurio-joven'], player: { commanderId: 'kaela-voz-caldera' }, board: [
       mine('a', 'cria-de-herbivoro', 2, 7), mine('b', 'cria-de-herbivoro', 4, 7), mine('c', 'cria-de-herbivoro', 3, 6)] });
     const herd = deploy(board, 'aragosaurio-joven', 3);
-    expect(byCard(herd, 'aragosaurio-joven').currentHealth).toBe(6);
+    expect(byCard(herd, 'aragosaurio-joven').currentHealth).toBe(hp('aragosaurio-joven') + 2);
     expect(life(herd, 'c')).toBe(4);
     expect(life(step(herd, 'c', 3, 5), 'c')).toBe(3);
   });
 
   it('Manada da +1 una sola vez, y solo contra quien ya tiene a otro Cazador al lado', () => {
     const pack = [mine('raptor', 'raptor-emplumado', 3, 5), dummy('d', 3, 4)];
-    expect(dealt(colosos({ board: pack }), 'raptor', 'd')).toBe(3);
-    expect(dealt(colosos({ board: [...pack, mine('b', 'cria-de-cazador', 2, 4)] }), 'raptor', 'd')).toBe(4);
-    expect(dealt(colosos({ board: [...pack, mine('b', 'cria-de-cazador', 2, 4), mine('c', 'cria-de-cazador', 4, 4)] }), 'raptor', 'd')).toBe(4);
+    const alone = atk('raptor-emplumado');
+    expect(dealt(colosos({ board: pack }), 'raptor', 'd')).toBe(alone);
+    expect(dealt(colosos({ board: [...pack, mine('b', 'cria-de-cazador', 2, 4)] }), 'raptor', 'd')).toBe(alone + 1);
+    expect(dealt(colosos({ board: [...pack, mine('b', 'cria-de-cazador', 2, 4), mine('c', 'cria-de-cazador', 4, 4)] }), 'raptor', 'd')).toBe(alone + 1);
   });
 
   it('el Superdepredador crece al matar, pasa Hambre si no ataca y puede comerse a los suyos', () => {
@@ -55,7 +59,7 @@ describe('Colosos · la cadena', () => {
     expect(life(endTurn(after), 't')).toBe(life(after, 't'));
     expect(life(endTurn(board), 't')).toBe(3);
     const fed = act(board, { type: 'devour-ally', playerId: 'player', attackerId: 't', targetId: 'cria' });
-    expect(life(fed, 't')).toBe(6);
+    expect(life(fed, 't')).toBe(hp('el-tirano-de-las-marismas'));
     expect(get(fed, 't').permanentAttackBonus).toBeUndefined();
     expect(targets(fed, 't')).toEqual([]);
   });
@@ -64,9 +68,10 @@ describe('Colosos · la cadena', () => {
 describe('Colosos · unidades', () => {
   it('Repenomamo hace el doble a estructuras y Crías, y lo normal al resto', () => {
     const at = (target: BoardPiece) => dealt(colosos({ board: [mine('r', 'repenomamo-ladron-de-huevos', 3, 5), target] }), 'r', 'd');
-    expect(at(dummy('d', 3, 4))).toBe(1);
-    expect(at(wall('d', 3, 4))).toBe(2);
-    expect(at(foe('d', 'cria-de-herbivoro', 3, 4))).toBe(2);
+    const plain = atk('repenomamo-ladron-de-huevos');
+    expect(at(dummy('d', 3, 4))).toBe(plain);
+    expect(at(wall('d', 3, 4, { currentHealth: 9 }))).toBe(plain * 2);
+    expect(at(foe('d', 'cria-de-herbivoro', 3, 4, { currentHealth: 9 }))).toBe(plain * 2);
   });
 
   it('Iberomesornis roba al entrar solo si controlas un Nido', () => {
@@ -83,7 +88,7 @@ describe('Colosos · unidades', () => {
     const ranged = rivalTurn(colosos({ board: [...herd, foe('d', 'elasmosaurio-del-estrecho', 4, 3)] }));
     expect(life(hit(ranged, 'd', 'igua'), 'd')).toBe(3);
     const alone = rivalTurn(colosos({ board: [herd[0]!, dummy('d', 3, 4)] }));
-    expect(life(hit(alone, 'd', 'proa'), 'd')).toBe(28);
+    expect(life(hit(alone, 'd', 'proa'), 'd')).toBe(30 - atk('proa-de-teruel'));
   });
 
   it('Lohuecosuco embosca a la primera enemiga que termina su movimiento al lado, una por turno', () => {
@@ -164,18 +169,20 @@ describe('Colosos · unidades', () => {
 
   it('T. rex pega 1 más a quien tiene menos Vida que su Ataque', () => {
     const at = (currentHealth: number) => previewAttackPiece(colosos({ board: [mine('t', 'tiranosaurio-rex-el-ultimo-rey', 3, 5), dummy('d', 3, 4, { currentHealth })] }), 't', 'd')?.damageToDefender;
-    expect(at(7)).toBe(7);
-    expect(at(6)).toBe(8);
+    const base = atk('tiranosaurio-rex-el-ultimo-rey');
+    expect(at(base)).toBe(base);
+    expect(at(base - 1)).toBe(base + 1);
   });
 
   it('Estegosaurio pincha 1 antes del primer golpe cuerpo a cuerpo del turno, y puede frenar el golpe', () => {
     const board = rivalTurn(colosos({ board: [mine('e', 'estegosaurio-guardian-de-las-placas', 3, 5), dummy('a', 3, 4), dummy('b', 2, 5), foe('debil', 'cicada-de-alas-ambar', 4, 5)] }));
     const first = hit(board, 'a', 'e');
-    expect(life(first, 'a')).toBe(30 - 1 - 2);
-    expect(life(hit(first, 'b', 'e'), 'b')).toBe(28);
+    const back = atk('estegosaurio-guardian-de-las-placas');
+    expect(life(first, 'a')).toBe(30 - 1 - back);
+    expect(life(hit(first, 'b', 'e'), 'b')).toBe(30 - back);
     const pricked = hit(board, 'debil', 'e');
     expect(find(pricked, 'debil')).toBeUndefined();
-    expect(life(pricked, 'e')).toBe(6);
+    expect(life(pricked, 'e')).toBe(hp('estegosaurio-guardian-de-las-placas'));
     expect(previewAttackPiece(board, 'debil', 'e')).toMatchObject({ damageToDefender: 0, attackerDies: true });
   });
 
@@ -229,7 +236,7 @@ describe('Colosos · unidades', () => {
   it('Megalodón salpica 1 a las demás piezas enemigas junto al objetivo, y a ninguna aliada', () => {
     const board = colosos({ board: [mine('m', 'megalodon-sombra-del-abismo', 3, 5), dummy('d', 3, 4), dummy('lado', 4, 4), wall('muro', 3, 3), mine('igua', 'iguanodon-de-la-ribera', 2, 4), dummy('lejos', 5, 4)] });
     const after = hit(board, 'm', 'd');
-    expect([life(after, 'd'), life(after, 'lado'), life(after, 'igua'), life(after, 'lejos')]).toEqual([22, 29, 4, 30]);
+    expect([life(after, 'd'), life(after, 'lado'), life(after, 'igua'), life(after, 'lejos')]).toEqual([30 - atk('megalodon-sombra-del-abismo'), 29, 4, 30]);
     expect(life(after, 'muro')).toBe(life(board, 'muro') - 1);
   });
 
@@ -284,7 +291,7 @@ describe('Colosos · hechizos', () => {
   it('La Caza en Manada y Cazadores tras la Niebla suman el Ataque de cada Cazador adyacente', () => {
     for (const card of ['la-caza-en-manada', 'cazadores-tras-la-niebla']) {
       const board = colosos({ hand: [card], board: [mine('r', 'raptor-emplumado', 3, 5, { attackModifier: 1 }), mine('p', 'pterosaurio-sobre-el-sumidero', 2, 4), mine('igua', 'iguanodon-de-la-ribera', 4, 4), dummy('d', 3, 4)] });
-      expect(life(cast(board, card, 'd'), 'd'), card).toBe(30 - 4 - 2);
+      expect(life(cast(board, card, 'd'), 'd'), card).toBe(30 - (atk('raptor-emplumado') + 1) - atk('pterosaurio-sobre-el-sumidero'));
       expect(get(cast(board, card, 'd'), 'r').attackedThisTurn, card).toBe(false);
     }
   });
@@ -322,12 +329,15 @@ describe('Colosos · hechizos', () => {
     expect([...options(law)].sort()).toEqual(['barata', 'cara']);
     const small = choose(law, { pieceId: 'barata' });
     expect(find(small, 'barata')).toBeUndefined();
-    expect(get(small, 't')).toMatchObject({ currentHealth: 8, permanentAttackBonus: 2, permanentHealthBonus: 2 });
-    expect(get(choose(law, { pieceId: 'cara' }), 't')).toMatchObject({ currentHealth: 9, permanentAttackBonus: 3 });
+    const { generic, colored } = CARD_BY_ID['raptor-emplumado']!.cost;
+    const paid = generic + colored.colosos!;
+    const tirano = hp('el-tirano-de-las-marismas');
+    expect(get(small, 't')).toMatchObject({ currentHealth: tirano + paid, permanentAttackBonus: paid, permanentHealthBonus: paid });
+    expect(get(choose(law, { pieceId: 'cara' }), 't')).toMatchObject({ currentHealth: tirano + 3, permanentAttackBonus: 3 });
     expect(refusal(board, castAction(board, 'la-ley-del-mas-grande', 'barata'))).toBeDefined();
     const single = cast(colosos({ hand: ['la-ley-del-mas-grande'], board: [mine('rex', 'tiranosaurio-rex-el-ultimo-rey', 3, 5), mine('barata', 'raptor-emplumado', 2, 5)] }), 'la-ley-del-mas-grande', 'rex');
     expect(pending(single)).toBeUndefined();
-    expect(get(single, 'rex').permanentAttackBonus).toBe(2);
+    expect(get(single, 'rex').permanentAttackBonus).toBe(paid);
   });
 
   it('La Larga Migración: todos pueden marchar 2, los Herbívoros ganan +1/+1 este turno y el Nexo 1 por cada uno', () => {
@@ -336,7 +346,7 @@ describe('Colosos · hechizos', () => {
     expect(after.players.player.nexusHealth).toBe(22);
     expect([...options(after)].sort()).toEqual(['a', 'b', 'r']);
     expect(get(after, 'a')).toMatchObject({ currentHealth: 5, attackModifier: 1 });
-    expect(get(after, 'r')).toMatchObject({ currentHealth: 2, attackModifier: 0 });
+    expect(get(after, 'r')).toMatchObject({ currentHealth: hp('raptor-emplumado'), attackModifier: 0 });
     const moved = choose(after, { pieceId: 'r', to: { x: 3, y: 3 } });
     expect([...options(moved)].sort()).toEqual(['a', 'b']);
     const later = endTurn(skipAll(moved));
@@ -472,7 +482,7 @@ describe('Colosos · nidos, sendas y presagios', () => {
     expect([life(sky, 'fuerte'), life(sky, 'flojo')]).toEqual([27, 5]);
     expect(life(endTurn(sky), 'flojo')).toBe(4);
     const nest = colosos({ hand: ['raptor-emplumado'], board: [mine('caliza', 'nido-sobre-la-caliza', 1, 6), mine('grande', 'mamut-el-viejo-colmillo', 3, 5, { currentHealth: 4 }), mine('chica', 'cicada-de-alas-ambar', 5, 5), mine('n', 'nido-de-raptores', 6, 6, { nestEggs: 1 })] });
-    expect(byCard(deploy(nest, 'raptor-emplumado', 3), 'raptor-emplumado').currentHealth).toBe(3);
+    expect(byCard(deploy(nest, 'raptor-emplumado', 3), 'raptor-emplumado').currentHealth).toBe(hp('raptor-emplumado') + 1);
     expect(life(endTurn(nest), 'grande')).toBe(5);
     expect(byCard(fullRound(nest), 'cria-de-cazador').currentHealth).toBe(2);
     const resin = fullRound(colosos({ board: [mine('r', 'resina-de-la-era-antigua', 3, 6), dummy('cerca', 3, 3), dummy('lejos', 0, 0)] }));
@@ -482,6 +492,6 @@ describe('Colosos · nidos, sendas y presagios', () => {
   it('Turia: Herbívoros con +0/+1, Nidos con +2 de Resistencia, y nadie más', () => {
     const board = colosos({ hand: ['iguanodon-de-la-ribera', 'raptor-emplumado', 'nido-de-raptores', 'bosque-de-helechos'] });
     const all = deploy(deploy(deploy(deploy(board, 'iguanodon-de-la-ribera', 0), 'raptor-emplumado', 2), 'nido-de-raptores', 4), 'bosque-de-helechos', 6);
-    expect(['iguanodon-de-la-ribera', 'raptor-emplumado', 'nido-de-raptores', 'bosque-de-helechos'].map((id) => byCard(all, id).currentHealth)).toEqual([5, 2, 5, 4]);
+    expect(['iguanodon-de-la-ribera', 'raptor-emplumado', 'nido-de-raptores', 'bosque-de-helechos'].map((id) => byCard(all, id).currentHealth)).toEqual([5, hp('raptor-emplumado'), 5, 4]);
   });
 });

@@ -294,6 +294,8 @@
   mix-blend-mode: screen;
   animation: sheen 4s linear infinite;
 }
+.newTag[data-sought] { background: #ffd876; color: #2a1a04; box-shadow: 0 0 24px #ffd876; }
+.wishReady { color: #ffe9ad; }
 .newTag {
   position: absolute;
   top: -13px;

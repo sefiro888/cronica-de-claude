@@ -309,10 +309,10 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
       expect(revived[0]).toMatchObject({ cardId: ALLY, bonusAttack: 1, bonusHealth: 1 });
     });
 
-    it('Cuenta de los días daña según la Cuenta del Sol, con tope de 6', () => {
+    it('Cuenta de los días daña según la Cuenta del Sol, con tope de 4', () => {
       const { after } = cast('cuenta-de-los-dias', [piece('enemiga', ENEMY, 'ai', 3, 2, 20)], (state) => ({ ...state, players: { ...state.players,
         player: { ...state.players.player, sunCount: 9 } } }));
-      expect(healthOf(after, 'enemiga')).toBe(14);
+      expect(healthOf(after, 'enemiga')).toBe(16);
     });
 
     it('Plano maestro restaura las estructuras y da +1 de Ataque a los autómatas', () => {

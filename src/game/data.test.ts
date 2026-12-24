@@ -77,7 +77,7 @@ describe('catálogo del Nexo', () => {
       cost: { generic: 0, colored: { fury: 1 } },
     });
     expect(CARD_BY_ID['berserker-ignivoro']).toMatchObject({
-      attack: 3, health: 3, cost: { generic: 1, colored: { fury: 2 } },
+      attack: 3, health: 3, cost: { generic: 0, colored: { fury: 2 } },
     });
     expect(CARD_BY_ID['dragon-caldera']).toMatchObject({ attack: 7, health: 6, unique: true });
     expect(CARD_BY_ID['tejedora-escarcha']).toMatchObject({ attack: 2, health: 3, range: 2 });
@@ -142,13 +142,10 @@ describe('mazos iniciales', () => {
     });
   });
 
-  it('incluye las 30 cartas distintas de cada facción ampliada en su mazo inicial', () => {
-    for (const faction of ['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros'] as const) {
-      const deck = STARTER_DECKS.find((entry) => entry.faction === faction)!;
-      const nonMana = deck.cards.filter((entry) => CARD_BY_ID[entry.cardId]?.type !== 'mana');
-      expect(nonMana, faction).toHaveLength(30);
-      expect(nonMana.every((entry) => entry.count === 1), faction).toBe(true);
-      expect(new Set(nonMana.map((entry) => entry.cardId)).size, faction).toBe(30);
+  it('cada mazo inicial lleva unidades de sobra: sin ellas se perdía antes de empezar', () => {
+    for (const deck of STARTER_DECKS) {
+      const units = deck.cards.filter((entry) => CARD_BY_ID[entry.cardId]?.type === 'unit').reduce((sum, entry) => sum + entry.count, 0);
+      expect(units, deck.name).toBeGreaterThanOrEqual(14);
     }
   });
 

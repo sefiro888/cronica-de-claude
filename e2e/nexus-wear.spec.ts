@@ -8,7 +8,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
     const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42)
     const match: MatchState = {
-      ...base, turn: 6, phase: 'main', terrain: [], board: [],
+      ...base, turn: 7, phase: 'main', terrain: [], board: [],
       players: {
         player: {
           ...base.players.player, nexusHealth: 8, mulliganTaken: true,

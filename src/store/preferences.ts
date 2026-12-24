@@ -19,6 +19,9 @@ export const HINT_DELAY_MS: Readonly<Record<HintDelay, number>> = { instant: 0, 
 /** Rival espejo (2.7): valor de `opponentDeckId` que pide jugar contra tu propio mazo. */
 export const MIRROR_RIVAL = 'espejo'
 
+/** Rival tapado (G26): se sortea como «al azar», pero no se enseña hasta que juega su primer turno. */
+export const HIDDEN_RIVAL = 'tapado'
+
 export const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: string }[] = [
   { value: 'easy', label: 'Fácil', hint: 'Pelea en el tablero, pero no remata tu Nexo. Ideal para aprender.' },
   { value: 'normal', label: 'Normal', hint: 'Ataca en cuanto tiene algo a tiro. Directo y previsible.' },
@@ -113,6 +116,8 @@ export interface PreferencesState {
   confirmEndTurn: boolean
   /** Presentación en vídeo al abrir el juego por la portada, una vez por visita. */
   openingCinematic: boolean
+  /** Nieve, luces, faroles y hogueras en las fiestas del calendario (G34). */
+  festivals: boolean
   /** F63: tamaño de texto global en toda la interfaz. */
   uiTextScale: UiTextScale
   /** F67: alto contraste en toda la interfaz. */
@@ -175,6 +180,7 @@ export interface PreferencesState {
   setEffectsIntensity: (intensity: EffectsIntensity) => void
   setConfirmEndTurn: (enabled: boolean) => void
   setOpeningCinematic: (enabled: boolean) => void
+  setFestivals: (enabled: boolean) => void
   setUiTextScale: (scale: UiTextScale) => void
   setUiHighContrast: (enabled: boolean) => void
   setLeftHanded: (enabled: boolean) => void
@@ -225,6 +231,7 @@ const defaults = {
   effectsIntensity: 1 as EffectsIntensity,
   confirmEndTurn: true,
   openingCinematic: true,
+  festivals: true,
   uiTextScale: 'normal' as UiTextScale,
   uiHighContrast: false,
   leftHanded: false,
@@ -286,6 +293,7 @@ export const usePreferences = create<PreferencesState>()(
       setEffectsIntensity: (effectsIntensity) => set({ effectsIntensity }),
       setConfirmEndTurn: (confirmEndTurn) => set({ confirmEndTurn }),
       setOpeningCinematic: (openingCinematic) => set({ openingCinematic }),
+      setFestivals: (festivals) => set({ festivals }),
       setUiTextScale: (uiTextScale) => set({ uiTextScale }),
       setUiHighContrast: (uiHighContrast) => set({ uiHighContrast }),
       setLeftHanded: (leftHanded) => set({ leftHanded }),

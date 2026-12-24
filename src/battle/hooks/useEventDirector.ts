@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type PlayerId } from '../../game'
+import { COMMANDER_BY_ID, REFILL_EFFECT, type PlayerId } from '../../game'
 import { unlockedVoices } from '../../progress/commanderVoices'
 import { useProgress } from '../../progress/store'
 import { HURT_QUOTE_DAMAGE, quoteFor, type QuoteMoment } from '../commanderQuotes'
-import { attackKindFor } from '../attackStyle'
-import { idleKindOf } from '../idlePose'
+import { playEventSound } from '../eventSound'
 import { REPLAY_MARK } from '../../store/match'
 import { duckMusic, playSynthCue, type SoundCue } from '../../services/audio'
 import { useMatchStore } from '../../store/match'
@@ -24,37 +23,6 @@ export interface Reaction {
 
 /** Daños que salen de una muerte o una explosión y pueden encadenar más muertes. */
 const CHAIN_EFFECT = /petardazo|mine|splash|explos|deathburst/
-
-const cueForEvent = (event: AnimationEvent, me: PlayerId, board?: readonly { readonly instanceId: string; readonly cardId: string }[]): SoundCue | undefined => {
-  switch (event.type) {
-    case 'draw': return 'draw'
-    case 'resource': return 'resource'
-    case 'mana-flow': return undefined
-    case 'summon': return 'summon'
-    case 'spell': return 'spell'
-    case 'move': {
-      const cardId = event.cardId ?? board?.find((piece) => piece.instanceId === event.actorId)?.cardId
-      const card = cardId ? CARD_BY_ID[cardId] : undefined
-      if (card?.keywords.includes('flying')) return 'move-flyer'
-      return card && ((card.health ?? 0) >= 6 || (card.attack ?? 0) >= 6) ? 'move-heavy' : 'move'
-    }
-    case 'attack': {
-      // Cada tipo de criatura suena a su manera (acero, zarpa, pólvora...).
-      const card = event.cardId ? CARD_BY_ID[event.cardId] : undefined
-      const kind = attackKindFor(card, (card?.range ?? 1) <= 1)
-      return kind === 'orb' ? 'attack' : kind === 'barbs' ? 'attack-claw' : `attack-${kind}`
-    }
-    case 'damage': return event.effectId === 'olympus-thunderbolt' ? 'thunder' : 'impact'
-    case 'nexus-damage': return 'impact'
-    case 'shield': return 'shield'
-    case 'destroy': return 'destroy'
-    case 'freeze': return 'freeze'
-    case 'reveal': return 'reveal'
-    case 'turn': return 'turn'
-    case 'victory': return event.actorId === me ? 'victory' : 'defeat'
-    default: return undefined
-  }
-}
 
 const TRAIT_CUES: Readonly<Record<string, SoundCue>> = { pierce: 'trait-pierce', lifelink: 'trait-lifelink', stun: 'trait-stun', shield: 'trait-shield' }
 
@@ -273,23 +241,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   useEffect(() => {
     if (!currentEvent) return
     const state = useMatchStore.getState()
-    const cue = cueForEvent(currentEvent, me, state.match?.board)
-    if (cue && !preferences.muted) {
-      const cardFaction = currentEvent.cardId ? CARD_BY_ID[currentEvent.cardId]?.faction : undefined
-      const faction = currentEvent.faction ?? cardFaction
-      // Sonido espacial (V91): la columna del suceso, vista desde el bando de
-      // quien juega (el invitado mira el tablero girado), lo sitúa a izquierda
-      // o derecha. Con un 60 % de amplitud para no vaciar un oído.
-      const column = currentEvent.to?.x ?? currentEvent.from?.x
-      const pan = column === undefined ? 0 : ((column - 3.5) / 3.5) * 0.6 * (me === 'ai' ? -1 : 1)
-      playSynthCue(cue, currentEvent.type === 'turn' || currentEvent.type === 'victory' ? undefined : faction, pan)
-      // Al entrar habla cualquiera; al atacar solo ruge quien tiene garganta para ello.
-      if ((currentEvent.type === 'summon' || currentEvent.type === 'attack') && currentEvent.cardId) {
-        const kind = idleKindOf(currentEvent.cardId, CARD_BY_ID[currentEvent.cardId]?.keywords.includes('flying') ?? false)
-        const roars = kind === 'beast' || kind === 'giant' || kind === 'flyer'
-        if (kind !== 'still' && (currentEvent.type === 'summon' || roars)) playSynthCue(`cry-${kind}`, undefined, pan)
-      }
-    }
+    if (!preferences.muted) playEventSound(currentEvent, me, state.match?.board)
     // Los canales laterales actualizan estado de React fuera del cuerpo del
     // efecto para no encadenar renders síncronos.
     const sideChannel = window.setTimeout(() => {

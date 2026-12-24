@@ -2,6 +2,74 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## El vídeo de tu mejor jugada, y las imágenes para Codex (24 de diciembre de 2026, Claude) — VIGENTE
+
+- **Vídeo de la mejor jugada** (G39): botón en la pantalla final y en Aprender · «Repasa tus partidas».
+  `src/battle/bestPlay.ts` busca el golpe volviendo a jugar la cinta y da la mesa de justo antes;
+  `src/pages/battle/clip/ClipStudio.tsx` lo rueda otra vez en un `Board3D` aparte de 1280 × 720 y
+  `clipPaint.ts` compone portada, golpe y cierre. `clipRecorder.ts` comprime fotograma a fotograma y
+  `src/utils/mp4.ts` escribe un MP4 normal: el grabador del navegador perdía los primeros cinco
+  segundos mientras arrancaba el codificador, y daba archivos a trozos que no abren todos los programas.
+- **Dos cartas corregidas**, encontradas por Codex: la Hidra de Lerna crecía sin subir su Vida máxima
+  y el Pegaso de Corinto se quedaba en 5/4. Prueba en `olimpo-metamorfosis.test.ts`.
+- **Decisión del propietario**: las imágenes las hace Codex y los vídeos Gemini. Los recortes del bestiario
+  no le gustan: la entrada del Atlas queda apagada (`BESTIARY_READY`) hasta tener láminas de cuerpo entero.
+  Encargo completo en [ENCARGO-IMAGENES-2026-12-24.md](ENCARGO-IMAGENES-2026-12-24.md).
+- **Rama de Codex**: sin terminar, no se ha juntado nada. Vista por encima: 69 láminas fundadoras muy buenas
+  (hay que subir el encuadre en unas catorce que pierden la cabeza en el cuadrado), 909 pruebas de cartas,
+  19 segundos comandantes, glosario inglés y guías nuevas. Ojo al juntar: en `nexus-wear` y `scenario-evolution`
+  dejó un `\n` escrito dentro de un comentario que se traga la comprobación, y el bestiario usa recortes de cartas que cambian.
+- **Pruebas**: @@PRUEBAS2
+- **Publicado**: @@2
+
+## Partidas más justas, y un mundo que te recuerda (24 de diciembre de 2026, Claude) — VIGENTE
+
+Fases 13, 15, 16 y 17 del plan, enteras.
+
+**Equilibrio (fase 13)**. Medido con miles de partidas de la IA contra sí misma en Normal y en Difícil.
+- **Quien juega segundo tiene 1 Esencia más en cada uno de sus 4 primeros turnos** (`grantHeadStart` en
+  `src/game/engine.ts`, `HEAD_START_TURNS`; pruebas en `head-start.test.ts`). Empezar ganaba el 60–64 %
+  de las veces; ahora, entre el 49 y el 54 %. Vale para jugador e IA; en las lecciones no se da. Se probó
+  antes regalar dos fuentes en el primer turno y compensaba de más (44–46 %).
+- **Mano escasa**: con una o dos cartas que usar al empezar el turno se conservan y se roba hasta diez.
+- **Pueblos descolgados**: se han movido costes de 1 en 1, y solo genéricos, en pocas cartas por
+  pueblo; también se han cambiado las listas de diez mazos iniciales. La diferencia entre pueblos en
+  Difícil baja de una desviación de 29 puntos a unos 12. El coste se imprime desde los datos: no hay que
+  tocar láminas. Las cartas retiradas de un mazo inicial se siguen conociendo (`FORMER_STARTER_IDS`).
+- **La IA normal** usa el planificador si la partida se encalla (turno 40 y los dos Nexos enteros).
+- **Partidas de ejemplo** (`src/learning/sampleMatch.ts`): juega la IA de Difícil, los pasos seguidos
+  se cuentan en una sola viñeta y las semillas están elegidas de nuevo.
+
+**La batalla explica más (fase 15)** y **mazos y colección (fase 16)**: ver el plan, punto por punto.
+
+**Rivales con memoria (fase 17)**
+- **Te recuerda** (G24, `src/progress/rivalMemory.ts`, `src/battle/rivalVoices.ts`): te saluda y se
+  despide según vuestras partidas. **Némesis** (G25): el pueblo que más te ha ganado, con 3 derrotas o más y
+  por delante de ti; vencerlo tiene escena propia y un sobre más.
+- **Rival tapado** (G26): opción «Tapado» en Jugar; su Nexo está entre bruma hasta su primer turno.
+- **Manías** (G27, `src/game/aiHabits.ts`): entre dos jugadas parecidas la IA elige la suya. No se
+  aplica en Maestro, en la Torre ni en las lecciones, y tampoco en las simulaciones. Se descubre tras dos
+  partidas contra ese pueblo y queda en los datos del rival y en «Tú contra cada pueblo».
+- **Libro de cada pueblo** (G28, `src/progress/peopleBooks.ts`): 28 × 4 páginas; se abren con 0, 1, 3 y 6
+  victorias. Se lee en el Atlas (`/atlas?libro=<pueblo>`).
+- **Alianzas y odios** (G29, `src/progress/peopleBonds.ts`): 38 relaciones, dibujadas en el mapa del
+  Atlas y contadas en la ficha. **Se hablan** (G32): sus comandantes, en la presentación; y 24 parejas de
+  cartas con historia, si se encuentran en bandos contrarios (`src/battle/reunions.ts`).
+- **Correo** (G31, `src/progress/commanderLetters.ts`): 84 cartas; llegan a Inicio con la primera
+  victoria, tras tres derrotas seguidas y al ser Leyenda. **Carta del día** (G33,
+  `src/progress/cardOfTheDay.ts`): 56 trucos, sin citar cifras para que valgan aunque cambie una carta.
+- **Bestiario a escala** (G30, `src/pages/atlas/Bestiary.tsx`, `bestiaryEntries.ts`): 21 criaturas recortadas de
+  sus láminas (`tools/arte/bestiario.py` → `public/assets/bestiario`), con cámara que se aleja y una persona
+  de medida. Las que no se han descubierto salen en silueta. Se abre en `/atlas?bestiario=1`.
+- **Fiestas** (G34, `src/progress/festivals.ts`): solo adornan y se apagan en Ajustes. Con
+  `?fiesta=noche-blanca|fuegos|hogueras|faroles` se ven en desarrollo.
+
+**Avería vieja arreglada**: la presentación de los dos comandantes salía a la vez que la mano inicial,
+que la tapaba entera. Ahora la mano espera (`introPending` en `BattlePage.tsx`).
+
+- **Pruebas**: @@PRUEBAS
+- **Publicado**: @@
+
 ## La sala con un amigo se pacta entre los dos (24 de diciembre de 2026, Claude) — VIGENTE
 
 Fase 14 del plan entera (G1–G8).
@@ -24,8 +92,8 @@ Fase 14 del plan entera (G1–G8).
 - **Motor**: una partida simulada baja de 258 a 223 ms (listas de cartas hechas en `stabilizeFormation`).
   Idéntico en 98 partidas y 4.669 turnos.
 - **F92** (`e2e/partida-completa.spec.ts`): una partida entera contra la IA en la pantalla de verdad.
-- **Pruebas**: @@PRUEBAS
-- **Publicado**: @@
+- **Copia de seguridad** (G44): Ajustes guarda y recupera todo el progreso en un archivo.
+- **Pruebas y publicación**: con el bloque de arriba.
 
 ## Los comandantes hacen lo que prometen y la marea va por rondas (24 de diciembre de 2026, Claude) — VIGENTE
 

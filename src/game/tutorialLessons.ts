@@ -67,7 +67,7 @@ const lessonMatch = (options: {
   readonly rivalNexus: number
   readonly powerReady?: boolean
 }): MatchState => {
-  const base = createMatch(FURY, RIVAL, 2026)
+  const base = createMatch(FURY, RIVAL, 2026, { noHeadStart: true })
   return {
     ...base,
     phase: 'main',
@@ -200,7 +200,7 @@ export const factionLessonMatch = (faction: FactionId): MatchState => {
   const units = [...new Map(cardsOf.filter((card) => card.type === 'unit').map((card) => [card.id, card])).values()]
     .sort((a, b) => totalCost(a) - totalCost(b) || a.id.localeCompare(b.id))
   const spell = cardsOf.filter((card) => card.type === 'instant').sort((a, b) => totalCost(a) - totalCost(b) || a.id.localeCompare(b.id))[0]
-  const base = createMatch(deck, rivalDeck, 2026)
+  const base = createMatch(deck, rivalDeck, 2026, { noHeadStart: true })
   const fuentes = (prefix: string, count: number, cardId: string, owner: FactionId): ResourceState[] =>
     Array.from({ length: count }, (_, index) => ({ instanceId: `${prefix}-${index}`, cardId, faction: owner, exhausted: false }))
   const build = (striker: CardDefinition): MatchState => ({

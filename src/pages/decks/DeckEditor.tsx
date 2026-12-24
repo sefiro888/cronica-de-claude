@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ALLY_ACTION_LIMIT, ALLY_MANA_LIMIT, CARD_BY_ID, COMMANDERS, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, allyFactionOf, cardsForFaction, commanderForDeck, type CardDefinition, type DeckDefinition, type DeckEntry, type FactionId } from '../../game'
 import { CardInspector } from '../../components'
+import { CardDiary } from '../../components/CardDiary'
 import { cardWalk } from '../../components/inspector/cardWalk'
 import { CardComparison } from '../../components/CardComparison'
 import { FactionSigil } from '../../components/FactionSigil'
@@ -415,6 +416,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
       </section>
       <CardInspector customizable
         card={(inspected && CARD_BY_ID[inspected]) || null}
+        extra={inspected && CARD_BY_ID[inspected] && <CardDiary card={CARD_BY_ID[inspected]} />}
         onClose={() => setInspected(undefined)}
         navigation={cardWalk([...deckRows, ...catalogue.filter((row) => row.known)].map((row) => row.card), inspected ? CARD_BY_ID[inspected] : undefined, (card) => setInspected(card.id))}
       />

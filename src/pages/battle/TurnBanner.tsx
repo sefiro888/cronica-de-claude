@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { FACTION_BY_ID, type CommanderDefinition } from '../../game'
 import { withBase } from '../../utils/assets'
+import { FACTION_LABELS } from '../../utils/cardLabels'
 import styles from './TurnBanner.module.css'
 
 interface TurnBannerProps {
@@ -8,6 +9,8 @@ interface TurnBannerProps {
   readonly mine: boolean
   readonly commander?: CommanderDefinition
   readonly turn: number
+  /** Era un rival tapado y este es el momento en que se sabe quién es. */
+  readonly unveiled?: boolean
   readonly reducedMotion: boolean
 }
 
@@ -16,10 +19,10 @@ interface TurnBannerProps {
  * rival» se perdía entre los demás avisos; una franja del color de la
  * facción con el retrato del comandante se reconoce sin leerla.
  */
-export function TurnBanner({ text, mine, commander, turn, reducedMotion }: TurnBannerProps) {
+export function TurnBanner({ text, mine, commander, turn, unveiled = false, reducedMotion }: TurnBannerProps) {
   const accent = commander ? FACTION_BY_ID[commander.faction].accentColor : '#d8b46a'
   return (
-    <div className={styles.banner} data-side={mine ? 'own' : 'rival'} data-reduced-motion={reducedMotion || undefined} role="status" style={{ '--accent': accent } as CSSProperties}>
+    <div className={styles.banner} data-side={mine ? 'own' : 'rival'} data-unveiled={unveiled || undefined} data-reduced-motion={reducedMotion || undefined} role="status" style={{ '--accent': accent } as CSSProperties}>
       {/* Barrido: el comandante cruza la franja en grande, recortado en
           diagonal, con un filo de luz delante. Va antes del retrato para que
           este quede encima y se siga leyendo quién juega. */}
@@ -34,8 +37,8 @@ export function TurnBanner({ text, mine, commander, turn, reducedMotion }: TurnB
         {commander && <img src={withBase(commander.art.webp)} alt="" />}
       </span>
       <span className={styles.copy}>
-        <strong>{text}</strong>
-        <small>{commander ? `${commander.name} · Turno ${turn}` : `Turno ${turn}`}</small>
+        <strong>{unveiled && commander ? `¡Es ${commander.name}!` : text}</strong>
+        <small>{commander ? unveiled ? `${FACTION_LABELS[commander.faction]} · ${commander.title}` : `${commander.name} · Turno ${turn}` : `Turno ${turn}`}</small>
       </span>
     </div>
   )

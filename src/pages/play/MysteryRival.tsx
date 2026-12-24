@@ -5,7 +5,7 @@ import { commanderFace } from '../../utils/commanderArt'
 import styles from './DuelStage.module.css'
 
 /** Rival por sortear: los posibles comandantes van pasando tras la bruma. */
-export function MysteryRival({ candidates, children }: { candidates: readonly CommanderDefinition[]; children?: ReactNode }) {
+export function MysteryRival({ candidates, hidden = false, children }: { candidates: readonly CommanderDefinition[]; /** Ni siquiera se sabrá al empezar. */ hidden?: boolean; children?: ReactNode }) {
   const quiet = usePreferences((state) => state.reducedMotion)
   const [turn, setTurn] = useState(0)
   useEffect(() => {
@@ -22,9 +22,9 @@ export function MysteryRival({ candidates, children }: { candidates: readonly Co
         <b>?</b>
       </div>
       <div className={styles.plate}>
-        <small className={styles.sideLabel}>Tu rival · por sortear</small>
-        <h2>Rival al azar</h2>
-        <p className={styles.commander}>El Nexo decide <span>quién te espera</span></p>
+        <small className={styles.sideLabel}>Tu rival · {hidden ? 'secreto' : 'por sortear'}</small>
+        <h2>{hidden ? 'Rival tapado' : 'Rival al azar'}</h2>
+        <p className={styles.commander}>{hidden ? <>El Nexo lo sabe <span>y no lo dice</span></> : <>El Nexo decide <span>quién te espera</span></>}</p>
         {children}
       </div>
     </section>

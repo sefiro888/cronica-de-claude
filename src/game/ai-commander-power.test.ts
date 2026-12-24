@@ -81,7 +81,7 @@ describe('la IA y el poder de su comandante', () => {
       ...state,
       board: [
         makePiece('gorda', 'gigante-magma', 'player', { x: 2, y: 4 }),
-        makePiece('rematable', 'berserker-ignivoro', 'player', { x: 4, y: 4 }, { currentHealth: 3 }),
+        makePiece('rematable', 'ariete-volcanico', 'player', { x: 4, y: 4 }, { currentHealth: 3 }),
       ],
     };
     const action = chooseNextAiAction(state, new Set(), 'normal', 'ai');
