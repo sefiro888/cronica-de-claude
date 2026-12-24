@@ -130,3 +130,7 @@ Olimpo contra Furia, semilla 18, en escenario automático de templos, terminó e
 ## Verificación de cartas tras el ajuste de equilibrio
 
 Las pruebas contrastan el pago del motor con el coste impreso vigente. Los seis hechizos de área vuelven a comprobar el daño que indica su texto. Hidra y Pegaso pasan como regresiones ordinarias. La tanda dirigida pasó las 1261 pruebas.
+
+## Bloque 8 · empalmes y medición final
+
+Tres propuestas editadas a partir de las grabaciones Sound. Cada bucle dura 69 segundos y mide −18,0 LUFS integrados. Se entrega el guion reproducible. Queda la valoración auditiva del propietario.
