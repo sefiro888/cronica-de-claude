@@ -9,7 +9,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) 
       players: { ...base.players, ai: { ...base.players.ai, commanderId: 'farnesio-duque-de-parma' }, player: {
         ...base.players.player, mulliganTaken: true, resourcePlayedThisTurn: false,
         hand: [
-          { instanceId: 'dragón', cardId: 'dragon-caldera', costDiscount: 3 },
+          { instanceId: 'dragón', cardId: 'dragon-caldera', costDiscount: 2 },
           { instanceId: 'ceniza', cardId: 'lluvia-ceniza' },
           { instanceId: 'fuente', cardId: 'fuente-furia' },
         ],
@@ -32,7 +32,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) 
     const hand = page.getByLabel('Tu mano', { exact: true })
     const dragon = hand.locator('[data-card-id="dragon-caldera"]')
     const ash = hand.locator('[data-card-id="lluvia-ceniza"]')
-    await expect(dragon.getByLabel(/^Coste: 2 Furia y 1 genérico/)).toBeVisible()
+    await expect(dragon.getByLabel(/^Coste: 2 Furia y 2 genérico/)).toBeVisible()
     await expect(dragon.getByText('LISTA', { exact: true })).toHaveCount(0)
     await expect(ash.getByLabel(/^Coste: 1 Furia y 1 genérico/)).toHaveAttribute('data-affordable', 'true')
     await expect(ash.getByText('LISTA', { exact: true })).toHaveCount(0)
@@ -58,11 +58,11 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) 
     await ash.click()
     await expect(page.locator('[class*="actionHint"]')).toHaveText('No hay un objetivo válido para este hechizo.')
     await dragon.click()
-    await expect(page.locator('[class*="contextCost"]')).toHaveText('Coste: 2 Furia y 1 genérico')
+    await expect(page.locator('[class*="contextCost"]')).toHaveText('Coste: 2 Furia y 2 genérico')
     await dragon.click({ button: 'right' })
     const inspector = page.getByRole('dialog', { name: 'Dragón de la Caldera', exact: true })
     await expect(inspector).toBeVisible()
-    await expect(inspector.locator('dl')).toContainText('2 Furia y 1 genérico')
+    await expect(inspector.locator('dl')).toContainText('2 Furia y 2 genérico')
     await page.keyboard.press('Escape')
     if (process.env.RUN_SHOTS) await page.screenshot({ path: `tools/captures/coste-y-mano/${width}x${height}.png` })
     await dragon.click()

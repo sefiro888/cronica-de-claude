@@ -141,11 +141,18 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
   const columnsRef = useRef<HTMLDivElement>(null)
   const heldTop = useRef<number | undefined>(undefined)
   useLayoutEffect(() => {
-    if (heldTop.current === undefined || !columnsRef.current) return
-    const shift = columnsRef.current.getBoundingClientRect().top - heldTop.current
+    const columns = columnsRef.current
+    const held = heldTop.current
     heldTop.current = undefined
-    if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, behavior: 'instant' })
+    if (held === undefined || !columns) return
+    const drift = () => columns.getBoundingClientRect().top - held
+    const slack = parseFloat(columns.style.marginTop) || 0
+    if (drift() > 0 && slack > 0) columns.style.marginTop = `${Math.max(0, slack - drift())}px`
+    if (Math.abs(drift()) > 0.5) window.scrollBy({ top: drift(), behavior: 'instant' })
+    // Con la página arriba del todo no queda adónde subir: el hueco del aviso se guarda hasta que salga el ratón.
+    if (drift() < -0.5) columns.style.marginTop = `${(parseFloat(columns.style.marginTop) || 0) - drift()}px`
   }, [entries])
+  const releaseSlack = () => { if (columnsRef.current) columnsRef.current.style.marginTop = '' }
   const changeCount = (card: CardDefinition, delta: number) => {
     const current = entries.find((entry) => entry.cardId === card.id)?.count ?? 0
     const count = Math.max(0, Math.min(copyLimit(card), current + delta))
@@ -367,7 +374,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
             <CardComparison ids={comparing} />
           </div>
         )}
-        <div className={styles.columns} ref={columnsRef}>
+        <div className={styles.columns} ref={columnsRef} onPointerLeave={releaseSlack}>
           <div className={styles.deckColumn}>
             <h3>Tu mazo <span>{validation.totalCards} de 50</span></h3>
             {deckRows.map(({ card, count }) => (

@@ -92,6 +92,8 @@ import { RitualSeal } from './RitualSeal'
 import { Nexus } from './nexus/Nexus'
 import { VeiledNexus } from './nexus/VeiledNexus'
 import { WinnerSigil } from './nexus/WinnerSigil'
+import { StructureLife } from './StructureLife'
+import { structureKind } from './structureKind'
 import { NEXUS_CHARGE, NEXUS_FALL } from './nexus/nexusTimeline'
 import { BattleSkies } from './BattleSkies'
 import type { PreviewVerdict } from './ui/battleHints'
@@ -1007,6 +1009,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   const livingArt = card?.rarity === 'mythic' && !reducedMotion
   const livingCompiler = useMemo(() => livingArtCompiler(livingArtRect(factionFrame?.art), [...piece.instanceId].length * 0.7), [factionFrame, piece.instanceId])
   const idleKind = useMemo(() => idleKindOf(piece.cardId, flyer), [piece.cardId, flyer])
+  const structure = useMemo(() => structureKind(piece.cardId), [piece.cardId])
   const idlePhase = useMemo(() => [...piece.instanceId].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 628 / 100, [piece.instanceId])
   useFrame(({ clock, camera }, delta) => {
     if (livingArt) LIVING_ART_TIME.value = clock.elapsedTime
@@ -1247,7 +1250,9 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   // atacarla. No toca la carta, que se ve tal cual.
   return (
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
-      {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} /></group>}
+      {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} />
+        {structure && <StructureLife kind={structure} faction={card.faction} health={piece.currentHealth} maximum={maxHealth} phase={idlePhase} still={reducedMotion} />}
+      </group>}
       <mesh ref={contactShadow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.103 + cellElevation, target.z + 0.04]}>
         <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
         <meshBasicMaterial map={contactShadowTexture()} transparent depthWrite={false} opacity={0.72} />

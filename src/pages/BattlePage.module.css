@@ -569,7 +569,8 @@
 .resultAchievements { margin: -6px 0 20px; padding: 10px 14px; border: 1px solid var(--line-bright); background: rgba(215,180,103,.08); }
 .resultAchievements small { display: block; color: #918e86; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; margin-bottom: 6px; }
 .resultAchievements p { margin: 2px 0; color: var(--gold-bright); font-size: 13px; }
-.resultActions { display: flex; justify-content: center; gap: 10px; }
+/* El resumen crece con sobres, logros y cartas: las salidas se quedan siempre a la vista. */
+.resultActions { position: sticky; z-index: 2; bottom: -40px; display: flex; justify-content: center; gap: 10px; margin: 0 -40px; padding: 22px 40px 16px; background: linear-gradient(transparent, #10121a 34%); }
 .resultActions button, .resultActions a { padding: 11px 18px; border: 1px solid var(--line-bright); background: rgba(215,180,103,.1); cursor: pointer; }
 .resultActions button:disabled { opacity: .5; cursor: default; }
 .survey { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; color: #b9b3a5; font-size: 11px; }
@@ -839,8 +840,7 @@
   /* Resultado de partida: 530px fijo no cabe en móvil. */
   .result { width: min(480px, 100%); padding: 22px; }
   .result h2 { font-size: 34px; }
-  /* El resumen creció con los sobres y los logros: las salidas se quedan a mano. */
-  .resultActions { position: sticky; z-index: 2; bottom: -22px; margin: 0 -22px -22px; padding: 12px 22px 14px; background: linear-gradient(transparent, #10121a 28%); }
+  .resultActions { bottom: -22px; margin: 0 -22px; padding: 22px 22px 14px; }
   .resultStats { grid-template-columns: repeat(2, 1fr); }
   .resultStats div:nth-child(2) { border-right: 0; }
 }
