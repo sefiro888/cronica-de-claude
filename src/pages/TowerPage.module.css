@@ -149,7 +149,7 @@
 }
 .primary {
   margin-left: auto;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   border: 0;
   background: linear-gradient(180deg, #fff0c2, #edc265 40%, #b37a26 88%, #d9a548);
   clip-path: polygon(3.5% 0, 96.5% 0, 100% 50%, 96.5% 100%, 3.5% 100%, 0 50%);
@@ -344,7 +344,7 @@
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .abandonButton:hover {
   border-color: #dcad96;
@@ -373,7 +373,7 @@
   padding: 23px;
   border: 1px solid #e0bd7770;
   background: #142736;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .blessing > img {
   position: absolute;
@@ -648,7 +648,7 @@
   border-radius: 16px;
   background-position: center;
   background-size: cover;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
 }
 .variantPicker button[aria-pressed='true'] {
@@ -753,7 +753,7 @@
   background: #0d1b27;
   padding: 22px;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .encounterChoices strong {
   font: 19px var(--display);
@@ -766,7 +766,7 @@
 }
 .encounterChoices button:disabled {
   opacity: 0.45;
-  cursor: default;
+  cursor: var(--cursor-rest, default);
 }
 .routeChoices {
   display: grid;
@@ -782,7 +782,7 @@
   background: #0c1823;
   border: 1px solid #be9d635e;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .routeChoices button:hover,
 .encounterChoices button:not(:disabled):hover {

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { readStandard, type Standard } from '../components/standard/standard'
 import { SCENARIO_ATLAS } from '../battle/scenarioEnvironments'
 import { resolveScenario } from '../battle/scenarioForFaction'
 import { CARD_BY_ID, COMMANDER_BY_ID, OPTIONAL_RULE_IDS, STARTER_DECKS, validateDeck, type DeckDefinition, type FactionId, type OptionalRuleId } from '../game'
@@ -19,6 +20,8 @@ export interface DuelistCard {
   readonly title: string
   readonly rank: string
   readonly back?: string
+  /** Su estandarte: el que ondeará en su lado del tablero. */
+  readonly standard?: Standard
   readonly deckId: string
   readonly commanderId?: string
   /** Lista propia. Sin ella se juega con la baraja del juego. */
@@ -56,6 +59,8 @@ export const duelistSchema = z.object({
   title: z.string().max(60),
   rank: z.string().max(40),
   back: z.string().max(40).optional(),
+  // Uno que no se entienda (otra versión del juego) no estropea la sala: se iza el de su pueblo.
+  standard: z.unknown().transform(readStandard).optional(),
   deckId: z.string().max(60),
   commanderId: z.string().max(80).optional(),
   deckName: z.string().max(40).optional(),

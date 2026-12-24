@@ -13,6 +13,23 @@ export const factionStageMusic = {
   'carcel-grillete': 'sanctuary',
 } as const satisfies Partial<Record<ScenarioId, MusicTheme>>
 
+/** Qué ambiente suena en cada escenario; los que no tienen uno suyo parten del más parecido. */
+export const scenarioMusic = (id: Exclude<ScenarioId, 'auto'>): MusicTheme => {
+  if (isFactionStage(id)) return factionStageMusic[id]
+  switch (id) {
+    case 'puerto-corsarios': return 'shore'
+    case 'puerta-profunda': return 'foundry'
+    case 'caverna-micelio':
+    case 'llanura-centauros':
+    case 'valle-colosos':
+    case 'laberinto-minotauros':
+    case 'bestiary-ravine': return 'grove'
+    case 'bastion-orcos': return 'caldera'
+    case 'solar-court': return 'duna'
+    default: return id
+  }
+}
+
 export type FactionStageId = keyof typeof factionStageMusic
 
 export const isFactionStage = (id: ScenarioId): id is FactionStageId =>

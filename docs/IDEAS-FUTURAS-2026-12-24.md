@@ -64,14 +64,14 @@ Tamaño orientativo de cada una: 🔹 pequeña · 🔷 mediana · 🟦 grande.
 ## Imagen y sonido
 
 - 🟢 G35 🔷 · **Un final para cada forma de ganar.** No es igual rematar con una bestia que con un hechizo, por agotamiento o en el último suspiro.
-- G36 🔷 · **Tu estandarte.** Eliges color, forma y símbolo, y ondea al lado de tu Nexo.
-- G37 🔹 · **La hora de verdad.** El tablero amanece si juegas por la mañana y tiene luna si juegas de noche.
+- 🟢 G36 🔷 · **Tu estandarte.** Eliges color, forma y símbolo, y ondea al lado de tu Nexo.
+- 🟢 G37 🔹 · **La hora de verdad.** El tablero amanece si juegas por la mañana y tiene luna si juegas de noche.
 - 🟢 G38 🔷 · **Estructuras con vida.** Luces en las ventanas, humo, banderas y gente trabajando mientras siguen en pie.
 - 🟢 G39 ⭐ 🟦 · **Vídeo de tu mejor jugada.** Un clip de unos segundos, listo para mandárselo a tu amigo.
-- G40 🔹 · **La llamada de cada comandante.** Tres o cuatro notas propias que suenan al entrar y al usar su poder.
-- G41 🔹 · **Ambientes para escuchar.** El sonido de cada escenario como fondo, sin jugar.
-- G42 🔹 · **Sonido de noche.** Los golpes fuertes bajan y lo flojo sube, para jugar sin molestar.
-- G43 🔹 · **Cursor de tu pueblo.** El puntero cambia con la facción que llevas.
+- 🟢 G40 🔹 · **La llamada de cada comandante.** Tres o cuatro notas propias que suenan al entrar y al usar su poder.
+- 🟢 G41 🔹 · **Ambientes para escuchar.** El sonido de cada escenario como fondo, sin jugar.
+- 🟢 G42 🔹 · **Sonido de noche.** Los golpes fuertes bajan y lo flojo sube, para jugar sin molestar.
+- 🟢 G43 🔹 · **Cursor de tu pueblo.** El puntero cambia con la facción que llevas.
 
 ## Aprender y comodidad
 

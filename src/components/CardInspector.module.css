@@ -19,7 +19,7 @@
 .viewControls { grid-area: tools; position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.3rem, 1.3vh, .9rem); }
 .viewControls > * {
   display: grid; justify-items: center; gap: .1rem; width: 5.6rem; min-width: 0; padding: 0; border: 0; background: none;
-  color: #cfc3a8; font: 600 .72rem/1.15 var(--epic); letter-spacing: .03em; text-align: center; text-decoration: none; text-shadow: 0 1px 4px #000, 0 0 10px #000; cursor: pointer;
+  color: #cfc3a8; font: 600 .72rem/1.15 var(--epic); letter-spacing: .03em; text-align: center; text-decoration: none; text-shadow: 0 1px 4px #000, 0 0 10px #000; cursor: var(--cursor-press, pointer);
 }
 .toolIcon {
   position: relative; display: grid; width: clamp(3rem, 7.2vh, 4rem); aspect-ratio: 1; place-items: center; color: #e2c98d;
@@ -105,10 +105,10 @@
 /* ── esquina: recorrido y cierre ── */
 .corner { position: absolute; z-index: 20; top: clamp(.6rem, 1.6vh, 1.2rem); right: clamp(.9rem, 2.2vw, 2.6rem); display: flex; align-items: center; gap: .9rem; }
 .corner .toolIcon { width: 3rem; }
-.corner button { padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.corner button { padding: 0; border: 0; border-radius: 50%; background: none; cursor: var(--cursor-press, pointer); }
 .corner button:hover:not(:disabled) .toolIcon { filter: brightness(1.2) drop-shadow(0 0 .5rem #ffcf7a99); transform: scale(1.06); color: #fff6dc; }
 .corner button:focus-visible { outline: 2px solid #ffe7ab; outline-offset: 1px; }
-.corner button:disabled { opacity: .3; cursor: default; }
+.corner button:disabled { opacity: .3; cursor: var(--cursor-rest, default); }
 .navigation { display: flex; align-items: center; gap: .35rem; color: #d8c79f; font: 600 .84rem/1 var(--epic); font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 1px 4px #000; }
 .navigation b { color: #fff0c4; }
 

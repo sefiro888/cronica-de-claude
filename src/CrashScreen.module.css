@@ -5,10 +5,10 @@
 .screen h1 { margin: 0 0 16px; font: 700 clamp(28px, 4.4vw, 46px)/1.12 var(--epic); text-shadow: 0 0 34px #6fb7f066; text-wrap: balance; }
 .screen p { margin-inline: auto; max-width: 52ch; line-height: 1.6; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0 22px; }
-.actions button { min-height: 46px; padding: 0 22px; border: 1px solid #8fb8d8aa; border-radius: 8px; background: #0c1420d9; color: inherit; font: 600 15px var(--display); cursor: pointer; }
+.actions button { min-height: 46px; padding: 0 22px; border: 1px solid #8fb8d8aa; border-radius: 8px; background: #0c1420d9; color: inherit; font: 600 15px var(--display); cursor: var(--cursor-press, pointer); }
 .actions button:hover { border-color: #d9efff; background: #16263a; }
 .actions .primary { border-color: #ffd9a6; background: linear-gradient(180deg, #ffe7c4, #dba868); color: #21160a; }
 .actions .primary:hover { background: linear-gradient(180deg, #fff3de, #e8b87a); }
 .screen button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .report { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; font-size: 14px; color: #c3ccd6; }
-.report button { padding: 4px 0; border: 0; border-bottom: 1px solid #a9cdea; background: none; color: #cfe8ff; font: inherit; cursor: pointer; }
+.report button { padding: 4px 0; border: 0; border-bottom: 1px solid #a9cdea; background: none; color: #cfe8ff; font: inherit; cursor: var(--cursor-press, pointer); }

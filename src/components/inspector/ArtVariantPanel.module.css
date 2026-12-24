@@ -3,7 +3,7 @@
 .panel[data-got] img { filter: none; }
 .panel h3 { margin: 0; color: #e7c97f; font: 700 .82rem/1.2 var(--epic); letter-spacing: .04em; }
 .panel strong { display: block; margin: .25rem 0 .7rem; color: #fff2d2; font: 700 1.18rem/1.2 var(--epic); }
-.panel button { min-height: 2.75rem; padding: .35rem 1.1rem; border: 1px solid color-mix(in srgb, var(--inspection-accent) 70%, #fff); border-radius: .4rem; background: color-mix(in srgb, var(--inspection-accent) 34%, #0d0b12); color: #fff6e0; font: 700 .95rem/1.2 var(--epic); cursor: pointer; }
+.panel button { min-height: 2.75rem; padding: .35rem 1.1rem; border: 1px solid color-mix(in srgb, var(--inspection-accent) 70%, #fff); border-radius: .4rem; background: color-mix(in srgb, var(--inspection-accent) 34%, #0d0b12); color: #fff6e0; font: 700 .95rem/1.2 var(--epic); cursor: var(--cursor-press, pointer); }
 .panel button:hover:not(:disabled) { background: color-mix(in srgb, var(--inspection-accent) 52%, #0d0b12); }
 .panel button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
 .panel button:disabled { border-color: #ffffff2e; background: #ffffff0f; color: #b8ae9a; cursor: not-allowed; }

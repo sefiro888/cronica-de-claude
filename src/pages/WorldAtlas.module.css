@@ -14,7 +14,7 @@
   border-radius: 50%;
   background: transparent;
   color: #fff3d5;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .medallion {
   display: grid;

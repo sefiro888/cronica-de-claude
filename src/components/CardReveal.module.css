@@ -100,7 +100,7 @@
   background: linear-gradient(180deg, #ebd07f, #aa792f);
   color: #160f05;
   font: 800 16px var(--display);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .actions button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 4px; }
 .actions .skip { border-color: #ffffff4d; background: #0008; color: #e9dfc8; }

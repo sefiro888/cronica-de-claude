@@ -8,8 +8,8 @@
 .panel h2 { margin: 0; font-family: var(--display); font-size: 25px; font-weight: 400; color: var(--ivory); }
 .panelHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pager { display: flex; gap: 6px; }
-.pager button { width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; color: var(--ivory); background: #0007; cursor: pointer; }
-.pager button:disabled { opacity: .35; cursor: default; }
+.pager button { width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; color: var(--ivory); background: #0007; cursor: var(--cursor-press, pointer); }
+.pager button:disabled { opacity: .35; cursor: var(--cursor-rest, default); }
 .note { margin: 0; color: #8d877b; font-size: 14.5px; }
 
 .team { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: #e8e2d4; font-weight: 600; }
@@ -23,7 +23,7 @@
 .primary {
   justify-self: start; min-height: 62px; padding: 14px 46px; border: 0; color: #1d1102;
   background: linear-gradient(180deg, #fff0c2, #edc265 40%, #b37a26 88%, #d9a548); font: 600 clamp(18px, 1.35vw, 23px)/1.2 var(--display);
-  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%); cursor: pointer;
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%); cursor: var(--cursor-press, pointer);
 }
 .primary:focus-visible { filter: brightness(1.25); text-decoration: underline; text-underline-offset: 4px; }
 .primary:hover { filter: brightness(1.08); }
@@ -98,7 +98,7 @@
 .history { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .history li { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: #b9b2a3; font-size: 14.5px; }
 
-.abandon { justify-self: start; padding: 0; border: none; color: #8d877b; background: transparent; font-size: 14.5px; text-decoration: underline; cursor: pointer; }
+.abandon { justify-self: start; padding: 0; border: none; color: #8d877b; background: transparent; font-size: 14.5px; text-decoration: underline; cursor: var(--cursor-press, pointer); }
 .abandon:hover { color: #ff9d8a; }
 
 /* Los hijos de la rejilla no deben ensanchar la página más que la pantalla. */
@@ -156,18 +156,18 @@
 
 .leaders { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .leaders > span { color: var(--gold); font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.leaders button { padding: 7px 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; color: #ddd6c6; background: #0c0e15; cursor: pointer; font-weight: 600; }
+.leaders button { padding: 7px 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; color: #ddd6c6; background: #0c0e15; cursor: var(--cursor-press, pointer); font-weight: 600; }
 .leaders button[data-selected] { border-color: #e9c780; color: #fff3d0; box-shadow: 0 0 12px #e9c78044; }
 .leaders > small { flex-basis: 100%; color: #8d877b; font-size: 14.5px; }
 
 .confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-self: start; padding: 14px 18px; border: 1px solid #ff8a7688; border-radius: 10px; background: #1a0f10; }
 .confirm strong { color: #ffd2c8; font-size: 14px; }
-.danger, .cancel { padding: 8px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.danger, .cancel { padding: 8px 16px; border-radius: 999px; font-weight: 700; cursor: var(--cursor-press, pointer); }
 .danger { border: 1px solid #ff8a76; color: #fff; background: #8a2a22; }
 .cancel { border: 1px solid rgba(255, 255, 255, .2); color: #ddd6c6; background: transparent; }
 :is(.pick, .primary, .pager button, .leaders button, .danger, .cancel, .abandon):focus-visible { outline: 2px solid #ffe7a8; outline-offset: 3px; }
 
 .rules { padding: 14px 20px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #0d1018; color: #b9b2a3; font-size: 14.5px; line-height: 1.6; }
-.rules summary { color: var(--gold); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.rules summary { color: var(--gold); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; cursor: var(--cursor-press, pointer); }
 .rules ul { display: grid; gap: 6px; margin: 12px 0 0; padding-left: 18px; }
 .rules strong { color: #fff3d0; }

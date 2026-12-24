@@ -5,6 +5,8 @@ import { createMatch, STARTER_DECKS, type FactionId } from '../game'
 import { SCENARIO_ATLAS, SCENARIO_ENVIRONMENTS, type SceneId } from '../battle/scenarioEnvironments'
 import { resolveScenario } from '../battle/scenarioForFaction'
 import { usePreferences } from '../store/preferences'
+import { useListening } from '../store/listening'
+import { resumeAudio } from '../services/audio'
 import { SCENARIO_MOODS, SCENARIO_MOOD_LABELS, ScenarioMoodPreview, useScenarioMood, type ScenarioMood } from '../store/scenarioMood'
 import { WorldAtlas } from './WorldAtlas'
 import { ModeHero } from '../components/ModeHero'
@@ -40,6 +42,7 @@ export function ScenarioAtlasPage() {
   const [mood, setPreviewMood] = useState<ScenarioMood>(savedMood)
   const [exploring, setExploring] = useState(false)
   const [cameraKey, setCameraKey] = useState(0)
+  const { scene: hearing, listen, stop: hush } = useListening()
   const [message, setMessage] = useState('')
   const scene = SCENARIO_ATLAS.find((entry) => entry.id === selected)!
   const match = useMemo(() => {
@@ -101,6 +104,9 @@ export function ScenarioAtlasPage() {
       <div className={styles.story}>
         <span className={styles.faction}><FactionSigil faction={scene.faction} size="small" decorative />{FACTION_LABELS[scene.faction]}</span>
         <h2 id="atlas-scene-title">{scene.name}</h2><p className={styles.setting}>{scene.setting}</p><p className={styles.lore}>{scene.lore}</p>
+        <button type="button" className={styles.listen} data-silent-click aria-pressed={hearing === selected} data-testid="escuchar-lugar"
+          onClick={() => { if (hearing === selected) hush(); else { resumeAudio(); listen(selected) } }}>
+          <span aria-hidden="true">{hearing === selected ? '❚❚' : '►'}</span>{hearing === selected ? 'Dejar de escuchar este lugar' : 'Escuchar este lugar'}</button>
         <button type="button" className={styles.book} onClick={() => setParams({ libro: scene.faction }, { replace: true })} data-testid="abrir-libro">Leer el libro de este pueblo <span>{pages} de 4 páginas abiertas</span></button>
         {mail.length > 0 && <p className={styles.mail}>Cartas que te ha escrito: {mail.map((letter) => <button key={letter.moment} type="button" onClick={() => setLetter(letter)}>{LETTER_TITLES[letter.moment]}{letter.read ? '' : ' (sin abrir)'}</button>)}</p>}
         <TerritoryRecord scene={scene.id} faction={scene.faction} />
@@ -108,7 +114,7 @@ export function ScenarioAtlasPage() {
         <ul className={styles.features}>{scene.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
         <div className={styles.material}><img src={withBase(scene.floor)} alt={`Suelo propio de ${FACTION_LABELS[scene.faction]}`} /><div><strong>El pavimento de este mundo</strong><p>El escenario conserva su suelo propio también al elegirlo manualmente.</p></div></div>
         <fieldset className={styles.moods}><legend>Iluminación</legend>{SCENARIO_MOODS.map((option) => <button key={option} type="button" aria-pressed={mood === option} onClick={() => setPreviewMood(option)}>{SCENARIO_MOOD_LABELS[option]}</button>)}</fieldset>
-        <p className={styles.note}>Explorar no cambia tu elección. La variante de luz se aprecia en la vista 3D.</p>
+        <p className={styles.note}>Explorar no cambia tu elección. La variante de luz se aprecia en la vista 3D. Con «{SCENARIO_MOOD_LABELS.clock}», la mesa amanece, atardece y tiene luna según tu reloj.</p>
         <button type="button" className={styles.apply} onClick={() => { preferences.setScenario(selected); setMood(mood); setMessage(`${scene.name} y ${SCENARIO_MOOD_LABELS[mood].toLowerCase()} preparados para jugar. Tu mazo se conserva.`) }}>Usar este escenario y su luz</button>
         <p role="status" className={styles.status}>{message}</p>
       </div>

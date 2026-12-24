@@ -101,11 +101,11 @@
   color: #ffe6a6;
   background: rgba(40, 28, 10, 0.9);
   font: 700 13px var(--display);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .packBox button:disabled {
   opacity: 0.55;
-  cursor: default;
+  cursor: var(--cursor-rest, default);
 }
 .filter {
   display: inline-flex;
@@ -361,7 +361,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .shelfTools input {
   accent-color: #dfb969;
@@ -380,11 +380,11 @@
   padding: 10px 16px;
   color: #f3dfb7;
   background: #16212d;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .pagination button:disabled {
   opacity: 0.35;
-  cursor: default;
+  cursor: var(--cursor-rest, default);
 }
 .empty {
   padding: 50px 20px;
@@ -415,7 +415,7 @@
   color: #f2e8cf;
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .shelfItem:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }

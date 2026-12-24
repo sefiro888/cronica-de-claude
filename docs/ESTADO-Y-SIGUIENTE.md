@@ -2,6 +2,28 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Tu estandarte, la hora de verdad y las llamadas (24 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 18 del plan, entera.
+
+- **Tu estandarte** (G36): `src/components/standard/` guarda el modelo (corte, dibujo, dos tintes, emblema), lo pinta y lo
+  hace ondear; se diseña en el Álbum (`StandardStudio`) y se guarda en los recuerdos. En la mesa lo lee `FactionBanner`.
+  Viaja en la ficha del duelista de la sala: si llega uno que no se entiende, se iza el del pueblo y se juega igual.
+  Los dos de tu lado se han adelantado a media altura del campo, porque en la esquina los tapaban los paneles.
+- **La hora de verdad** (G37): `src/battle/sceneClock.ts` decide la luz con el reloj del ordenador (latitud 40° N, sin
+  pedir la ubicación) y `MoonDisc` pone la luna en su fase. Es el ánimo por defecto; quien eligió otra luz la conserva.
+  Los escenarios bajo techo no cambian, y tres oscurecen sin luna porque su pintura ya lleva sol o dosel.
+  En desarrollo, `?hora=22` prueba cualquier hora.
+- **La llamada de cada comandante** (G40): 37 melodías propias en `public/assets/audio/llamadas`, hechas con
+  `tools/audio/llamadas.py` y `a_ogg.py`. Suenan en la presentación, al usar el poder y al elegirlo.
+  **Un comandante nuevo necesita la suya** (hay prueba): faltarán las de los 19 segundos comandantes de Codex.
+- **Ambientes para escuchar** (G41): botón en el Atlas y barra `ListeningBar` en los menús; sigue con la pestaña oculta.
+- **Sonido de noche** (G42): compresor y volumen aparte en `nightSound.ts`; apagado por defecto.
+- **Puntero de tu pueblo** (G43): `src/layout/factionCursor.ts`. En los estilos ya no se escribe `cursor: pointer`, sino
+  `var(--cursor-press, pointer)`; en reposo, `var(--cursor-rest, default)`.
+- **Pruebas**: PRUEBAS_PENDIENTES
+- **Publicado**: PUBLICADO_PENDIENTE
+
 ## El vídeo de tu mejor jugada, y las imágenes para Codex (24 de diciembre de 2026, Claude) — VIGENTE
 
 - **Vídeo de la mejor jugada** (G39): botón en la pantalla final y en Aprender · «Repasa tus partidas».

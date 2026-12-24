@@ -2,7 +2,7 @@
    desaparecía la cabecera aunque no existiese una barra de desplazamiento. */
 .battle { height: 100vh; min-height: 720px; min-width: 1180px; position: relative; overflow: clip; background: #06080d; }
 .topbar { height: 60px; position: relative; z-index: 30; display: grid; grid-template-columns: 340px 1fr 340px; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--line); background: rgba(8,10,16,.92); backdrop-filter: blur(14px); }
-.exit { width: max-content; padding: 7px 11px; border: 1px solid rgba(255,255,255,.12); color: #aaa69e; background: rgba(255,255,255,.025); cursor: pointer; font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+.exit { width: max-content; padding: 7px 11px; border: 1px solid rgba(255,255,255,.12); color: #aaa69e; background: rgba(255,255,255,.025); cursor: var(--cursor-press, pointer); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
 .exit:hover { border-color: var(--line-bright); color: var(--ivory); }
 .exitShort { display: none; }
 .turn { text-align: center; }
@@ -14,7 +14,7 @@
    esta caja). Se ensancha la columna del header y se reserva un margen
    propio (padding-right) del ancho de esos dos botones para que nunca se
    solapen, y se muestran mana/mano/mazo siempre visibles, sin necesitar clic. */
-.enemySummary { justify-self: end; display: flex; align-items: center; gap: 10px; text-align: right; background: none; border: 0; padding: 5px 90px 5px 8px; margin: -5px -8px; cursor: pointer; font: inherit; color: inherit; border-radius: 6px; transition: background .15s ease; }
+.enemySummary { justify-self: end; display: flex; align-items: center; gap: 10px; text-align: right; background: none; border: 0; padding: 5px 90px 5px 8px; margin: -5px -8px; cursor: var(--cursor-press, pointer); font: inherit; color: inherit; border-radius: 6px; transition: background .15s ease; }
 .enemySummary:hover, .enemySummary[aria-expanded="true"] { background: rgba(255,255,255,.06); }
 .enemyStats { display: grid; gap: 4px; justify-items: end; min-width: 0; }
 .enemyName { display: flex; align-items: center; gap: 6px; }
@@ -34,7 +34,7 @@
   box-shadow: 0 18px 45px rgba(0,0,0,.4);
 }
 .enemyPanel .deckCounters { grid-template-columns: repeat(3, 1fr); }
-.enemyPanelClose { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #cfc9bd; cursor: pointer; font-size: 13px; line-height: 1; }
+.enemyPanelClose { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #cfc9bd; cursor: var(--cursor-press, pointer); font-size: 13px; line-height: 1; }
 .enemyPanelClose:hover { color: var(--ivory); border-color: var(--gold); }
 
 /* ── Arena: el tablero es el protagonista ─────────────────────────────────── */
@@ -78,7 +78,7 @@
 .gateControls p { margin: 4px 0 8px; color: #c3b59d; font-size: 11px; }
 .gateRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11px; }
 .gateRow small { display: block; color: #d4b77b; }
-.gateRow button { padding: 5px 8px; border: 1px solid #9b7945; border-radius: 4px; color: #f7e5b8; background: #302416; cursor: pointer; }
+.gateRow button { padding: 5px 8px; border: 1px solid #9b7945; border-radius: 4px; color: #f7e5b8; background: #302416; cursor: var(--cursor-press, pointer); }
 .gateRow button:disabled { opacity: .45; cursor: not-allowed; }
 .gateRow button:focus-visible { outline: 2px solid #ffe8a4; outline-offset: 2px; }
 /* Duna — Ofrenda: interruptor de pagar Vida por el efecto mejorado. Va en rojo
@@ -87,7 +87,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   width: 100%; margin-top: 9px; padding: 8px 10px; min-height: 40px;
   border: 1px solid rgba(215,180,103,.28); background: rgba(215,180,103,.05);
-  color: #c8bfa6; font-family: inherit; font-size: 11px; letter-spacing: .06em; cursor: pointer;
+  color: #c8bfa6; font-family: inherit; font-size: 11px; letter-spacing: .06em; cursor: var(--cursor-press, pointer);
 }
 .offering:hover:not(:disabled) { border-color: var(--gold); color: var(--ivory); }
 .offering[data-paying] { border-color: #d78a6a; background: rgba(199,90,60,.14); color: #f0cbb8; font-weight: 700; }
@@ -110,16 +110,16 @@
 .counter { padding: 9px 6px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); text-align: center; }
 .counter strong { display: block; font-family: var(--display); color: #d9d2c3; font-size: 18px; animation: statPop .32s ease; }
 .counter span { color: #716f69; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
-.counterButton { width: 100%; color: inherit; font: inherit; cursor: pointer; }
+.counterButton { width: 100%; color: inherit; font: inherit; cursor: var(--cursor-press, pointer); }
 .counterButton:hover, .counterButton:focus-visible { border-color: var(--gold); background: rgba(215, 173, 90, .1); outline: none; }
 .discardDialog { width: min(660px, calc(100vw - 60px)); max-height: min(680px, calc(100vh - 100px)); display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line-bright); background: linear-gradient(145deg,#191b26,#0e1017); box-shadow: 0 35px 100px #000; }
 .discardHeading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
 .discardHeading small { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .2em; }
 .discardHeading h2 { margin: 6px 0 20px; color: var(--ivory); font: 500 26px var(--display); }
 .discardHeading h2 span { color: #a9a39a; font-size: 18px; }
-.discardHeading button { width: 32px; height: 32px; border: 1px solid #ffffff30; background: #ffffff0a; color: var(--ivory); font-size: 21px; cursor: pointer; }
+.discardHeading button { width: 32px; height: 32px; border: 1px solid #ffffff30; background: #ffffff0a; color: var(--ivory); font-size: 21px; cursor: var(--cursor-press, pointer); }
 .discardCards { min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.discardCard { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 7px; border: 1px solid #ffffff20; background: #ffffff08; color: var(--ivory); text-align: left; cursor: pointer; }
+.discardCard { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 7px; border: 1px solid #ffffff20; background: #ffffff08; color: var(--ivory); text-align: left; cursor: var(--cursor-press, pointer); }
 .discardCard:hover, .discardCard:focus-visible { border-color: var(--gold); background: #d7ad5a1a; outline: none; }
 .discardCard img { width: 44px; height: 54px; flex: 0 0 auto; object-fit: cover; border: 1px solid #ffffff20; }
 .discardCard span { min-width: 0; flex: 1; }
@@ -168,12 +168,12 @@
 }
 .actionHint[data-warning] { border-left-color: var(--danger); color: #ffb9ae; background: rgba(255, 104, 91, 0.08); }
 @keyframes hintIn { from { opacity: 0; transform: translateY(3px); } }
-.cast { width: 100%; margin-top: 12px; padding: 9px; border: 1px solid var(--line-bright); color: #161006; background: linear-gradient(#dfc06f,#a97931); font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.cast { width: 100%; margin-top: 12px; padding: 9px; border: 1px solid var(--line-bright); color: #161006; background: linear-gradient(#dfc06f,#a97931); font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; cursor: var(--cursor-press, pointer); }
 .cast:hover { filter: brightness(1.08); }
 .devourChoices { display: grid; gap: 7px; padding: 12px 14px; border-top: 1px solid #b97f4055; background: linear-gradient(135deg, #312019, #11161a); }
 .devourChoices strong { color: #ffd58a; font-family: Georgia, serif; font-size: 15px; }
 .devourChoices p { margin: 0; color: #e0d3bd; font-size: 12px; line-height: 1.4; }
-.devourChoices button { padding: 8px; border: 1px solid #ba8749; background: #261b16; color: #ffe1a6; text-align: left; cursor: pointer; }
+.devourChoices button { padding: 8px; border: 1px solid #ba8749; background: #261b16; color: #ffe1a6; text-align: left; cursor: var(--cursor-press, pointer); }
 .devourChoices button:hover, .devourChoices button:focus-visible { background: #54321f; outline: 2px solid #f6d58c; outline-offset: 1px; }
 
 /* Botón de turno: placa rúnica compacta con estados claros. */
@@ -190,7 +190,7 @@
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   transition: background .15s ease, color .15s ease;
 }
 .undoMove:hover { background: rgba(255,255,255,.09); color: #ecdfb8; }
@@ -202,7 +202,7 @@
   clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
   color: #6a6760;
   background: linear-gradient(180deg, #1d2230, #0f1319);
-  cursor: default;
+  cursor: var(--cursor-rest, default);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .13em;
@@ -214,7 +214,7 @@
   color: #221604;
   background: linear-gradient(180deg, #e8cd85, #a87a2e);
   box-shadow: 0 0 0 1px rgba(20,16,6,.8), 0 0 16px rgba(226,195,119,.28);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   animation: turnBeacon 2.6s ease-in-out infinite;
 }
 .endTurn[data-state='ready']:hover { filter: brightness(1.12); animation-play-state: paused; box-shadow: 0 0 0 1px rgba(20,16,6,.8), 0 0 24px rgba(240,212,140,.5); }
@@ -227,7 +227,7 @@
 @keyframes enemySweep { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
 
 /* Discreto a propósito: está siempre a mano, pero nunca compite con ceder el turno. */
-.notebookButton { width: 100%; margin-top: 7px; padding: 6px 8px; border: 0; background: none; color: #a89f8f; font: 600 11.5px/1.2 system-ui, sans-serif; cursor: pointer; }
+.notebookButton { width: 100%; margin-top: 7px; padding: 6px 8px; border: 0; background: none; color: #a89f8f; font: 600 11.5px/1.2 system-ui, sans-serif; cursor: var(--cursor-press, pointer); }
 .notebookButton:hover, .notebookButton[aria-expanded='true'] { color: #ffe0a3; text-decoration: underline; }
 .notebookButton:focus-visible { outline: 2px solid #fff1b8; }
 
@@ -276,7 +276,7 @@
 .handBar[data-tucked] > [data-testid='hand-scroll-rail'] { transform: translateY(72%); pointer-events: none; }
 .handToggle {
   position: absolute; z-index: 42; top: -15px; left: 50%; transform: translateX(-50%);
-  padding: 4px 16px; cursor: pointer;
+  padding: 4px 16px; cursor: var(--cursor-press, pointer);
   display: inline-flex; align-items: center; justify-content: center; min-height: 30px;
   border: 1px solid var(--line-bright); border-radius: 99px;
   color: #e8dcbc; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
@@ -456,7 +456,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #cfc8b8;
   background: rgba(10, 12, 18, 0.85);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -492,11 +492,11 @@
 .decisionField select:focus-visible, .decisionSkip:focus-visible, .sparkFaces input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 .decisionActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .decisionActions > button { flex: 1 1 220px; min-width: 0; min-height: 46px; }
-.decisionSkip { padding: 12px 16px; border: 1px solid var(--line-bright); background: #151720; color: var(--ivory); font-family: inherit; font-size: 12px; cursor: pointer; }
+.decisionSkip { padding: 12px 16px; border: 1px solid var(--line-bright); background: #151720; color: var(--ivory); font-family: inherit; font-size: 12px; cursor: var(--cursor-press, pointer); }
 .decisionSkip:hover { border-color: var(--gold); background: #20212a; }
 .sparkFaces { display: flex; gap: 12px; margin: 22px 0 0; padding: 0; border: 0; }
 .sparkFaces legend { padding: 0 0 12px; color: var(--gold); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-.sparkFaces label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px; border: 1px solid var(--line-bright); background: #11131c; color: var(--ivory); cursor: pointer; }
+.sparkFaces label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px; border: 1px solid var(--line-bright); background: #11131c; color: var(--ivory); cursor: var(--cursor-press, pointer); }
 .sparkFaces label:has(input:checked) { border-color: var(--gold); background: #292317; color: var(--gold-bright); }
 .sparkFaces input { accent-color: var(--gold); width: 17px; height: 17px; }
 @media (max-width: 600px) {
@@ -522,7 +522,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--ivory);
   background: rgba(255, 255, 255, 0.05);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   font-size: 10px;
   text-align: left;
 }
@@ -571,21 +571,21 @@
 .resultAchievements p { margin: 2px 0; color: var(--gold-bright); font-size: 13px; }
 /* El resumen crece con sobres, logros y cartas: las salidas se quedan siempre a la vista. */
 .resultActions { position: sticky; z-index: 2; bottom: -40px; display: flex; justify-content: center; gap: 10px; margin: 0 -40px; padding: 22px 40px 16px; background: linear-gradient(transparent, #10121a 34%); }
-.resultActions button, .resultActions a { padding: 11px 18px; border: 1px solid var(--line-bright); background: rgba(215,180,103,.1); cursor: pointer; }
-.resultActions button:disabled { opacity: .5; cursor: default; }
+.resultActions button, .resultActions a { padding: 11px 18px; border: 1px solid var(--line-bright); background: rgba(215,180,103,.1); cursor: var(--cursor-press, pointer); }
+.resultActions button:disabled { opacity: .5; cursor: var(--cursor-rest, default); }
 .survey { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; color: #b9b3a5; font-size: 11px; }
 .survey span { margin-right: 4px; }
-.survey button { min-height: 32px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.18); background: none; color: inherit; cursor: pointer; font-size: 11px; }
+.survey button { min-height: 32px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.18); background: none; color: inherit; cursor: var(--cursor-press, pointer); font-size: 11px; }
 .survey button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold-bright); background: rgba(215,180,103,.12); }
 .rematchWaiting { margin: -12px 0 20px; color: var(--gold); font-size: 11px; }
 .leagueNote { margin: -6px 0 18px; padding: 8px 14px; border: 1px solid #e9c78066; border-radius: 999px; color: #ffe7a8; background: #e9c78014; font-size: 13px; font-weight: 700; text-align: center; }
 /* El repaso es lo siguiente que apetece hacer tras el resultado: se ve antes que lo de guardar y descargar. */
-.reviewButton { display: block; width: 100%; margin-top: 14px; padding: 12px 14px; border: 1px solid #c79a4e; border-radius: 8px; background: linear-gradient(180deg, #4a382099, #291f1299); color: #ffeac0; font: 700 13px/1.3 system-ui, sans-serif; cursor: pointer; transition: filter .15s ease; }
+.reviewButton { display: block; width: 100%; margin-top: 14px; padding: 12px 14px; border: 1px solid #c79a4e; border-radius: 8px; background: linear-gradient(180deg, #4a382099, #291f1299); color: #ffeac0; font: 700 13px/1.3 system-ui, sans-serif; cursor: var(--cursor-press, pointer); transition: filter .15s ease; }
 .reviewButton:hover { filter: brightness(1.25); }
 .reviewButton:focus-visible { outline: 2px solid #fff1b8; outline-offset: 2px; }
 /* Botón secundario, discreto a propósito: es para quien quiera dar feedback
    detallado, no una acción principal de la pantalla de resultado. */
-.downloadLog { display: block; width: 100%; margin-top: 14px; padding: 8px; border: 1px dashed rgba(255,255,255,.18); background: none; color: #8f8b82; cursor: pointer; font-size: 10px; letter-spacing: .04em; transition: color .15s ease, border-color .15s ease; }
+.downloadLog { display: block; width: 100%; margin-top: 14px; padding: 8px; border: 1px dashed rgba(255,255,255,.18); background: none; color: #8f8b82; cursor: var(--cursor-press, pointer); font-size: 10px; letter-spacing: .04em; transition: color .15s ease, border-color .15s ease; }
 .downloadLog:hover { color: var(--gold-bright); border-color: var(--gold); }
 .mulligan { width: min(850px, 90vw); padding: 34px; border: 1px solid var(--line-bright); background: linear-gradient(145deg,#191b26,#0e1017); box-shadow: 0 35px 100px #000; text-align: center; }
 .mulligan > small { color: var(--gold); font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
@@ -594,9 +594,9 @@
 .abandonDialog h2 { margin: 10px 0 8px; font-family: var(--display); font-size: 26px; font-weight: 500; color: var(--ivory); }
 .abandonDialog > p { margin: 0; color: #a39f97; font-size: 12px; line-height: 1.55; }
 .abandonActions { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
-.abandonCancel { padding: 11px 20px; border: 1px solid var(--line-bright); color: var(--ivory); background: rgba(255,255,255,.03); cursor: pointer; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.abandonCancel { padding: 11px 20px; border: 1px solid var(--line-bright); color: var(--ivory); background: rgba(255,255,255,.03); cursor: var(--cursor-press, pointer); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .abandonCancel:hover { border-color: var(--gold); }
-.abandonConfirm { padding: 11px 20px; border: 1px solid #d96a5a; color: #2a0d09; background: linear-gradient(#e08a7c,#c04a38); cursor: pointer; font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.abandonConfirm { padding: 11px 20px; border: 1px solid #d96a5a; color: #2a0d09; background: linear-gradient(#e08a7c,#c04a38); cursor: var(--cursor-press, pointer); font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
 .abandonConfirm:hover { filter: brightness(1.08); }
 .mulligan h2 { margin: 10px 0 5px; font-family: var(--display); font-size: 34px; font-weight: 500; }
 .mulligan > p { margin: 0; color: #8e8b84; }
@@ -604,7 +604,7 @@
 .mulliganHint { margin: 12px auto 0 !important; max-width: 60ch; padding: 9px 14px; border: 1px solid var(--line); border-radius: 6px; font-size: 12.5px; color: #c86a58; background: rgba(200,106,88,.08); }
 .photoModeButton {
   position: absolute; z-index: 45; top: 12px; right: 96px;
-  width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer;
+  width: 34px; height: 34px; display: grid; place-items: center; cursor: var(--cursor-press, pointer);
   font-size: 16px; color: #e6d9b6;
   border: 1px solid var(--line-bright); border-radius: 50%;
   background: rgba(11,13,20,.84); backdrop-filter: blur(8px);
@@ -617,7 +617,7 @@
    historial: en la cabecera tapaba los contadores del rival a 1366 px. */
 .paceButton {
   position: absolute; z-index: 45; top: 14px; left: 16px;
-  width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer;
+  width: 34px; height: 34px; display: grid; place-items: center; cursor: var(--cursor-press, pointer);
   font-size: 15px; color: #e6d9b6;
   border: 1px solid var(--line-bright); border-radius: 50%;
   background: rgba(11,13,20,.84); backdrop-filter: blur(8px);
@@ -628,7 +628,7 @@
 .paceButton[data-pace='cinematic'] { border-color: var(--gold); }
 /* Repetir jugada: justo a la derecha del botón de ritmo. */
 .replayButton { left: 58px; font-size: 18px; }
-.replayButton:disabled { opacity: .4; cursor: default; transform: none; }
+.replayButton:disabled { opacity: .4; cursor: var(--cursor-rest, default); transform: none; }
 .paceHint {
   position: absolute; z-index: 44; top: 14px; left: 60px; max-width: 320px;
   padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line-bright);
@@ -644,7 +644,7 @@
 }
 .helpButton {
   position: absolute; z-index: 45; top: 12px; right: 12px;
-  width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer;
+  width: 34px; height: 34px; display: grid; place-items: center; cursor: var(--cursor-press, pointer);
   font-family: var(--display); font-size: 18px; font-weight: 700; color: #e6d9b6;
   border: 1px solid var(--line-bright); border-radius: 50%;
   background: rgba(11,13,20,.84); backdrop-filter: blur(8px);
@@ -654,7 +654,7 @@
 .helpButton:focus-visible { outline: 2px solid #fff1b8; outline-offset: 2px; }
 .glossaryButton {
   position: absolute; z-index: 45; top: 12px; right: 54px;
-  width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer;
+  width: 34px; height: 34px; display: grid; place-items: center; cursor: var(--cursor-press, pointer);
   font-family: var(--display); font-size: 17px; font-weight: 700; color: #e6d9b6;
   border: 1px solid var(--line-bright); border-radius: 50%;
   background: rgba(11,13,20,.84); backdrop-filter: blur(8px);
@@ -672,14 +672,14 @@
 .mulliganHint[data-ok='true'] { color: var(--success); background: rgba(74,158,92,.09); }
 .mulliganHint strong { color: inherit; font-family: var(--display); }
 .mulliganCards { display: flex; justify-content: center; gap: 10px; margin: 25px 0; }
-.mulliganCard { width: 132px; overflow: hidden; padding: 0 0 10px; border: 1px solid rgba(255,255,255,.14); color: var(--ivory); background: #11131a; cursor: pointer; }
+.mulliganCard { width: 132px; overflow: hidden; padding: 0 0 10px; border: 1px solid rgba(255,255,255,.14); color: var(--ivory); background: #11131a; cursor: var(--cursor-press, pointer); }
 .mulliganCard:hover { border-color: var(--line-bright); transform: translateY(-3px); }
 .mulliganCard[data-selected="true"] { border-color: var(--danger); box-shadow: 0 0 18px rgba(255,86,72,.22); transform: translateY(5px); filter: saturate(.65); }
 .mulliganCard > img { width: 100%; height: 105px; display: block; object-fit: cover; }
 .mulliganCard strong { display: block; height: 35px; padding: 8px 6px 0; font: 500 12px var(--display); }
 .mulliganCard span { display: block; color: #807d76; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
 .mulliganCard[data-selected="true"] span { color: #ff9b8f; }
-.confirmMulligan { min-width: 220px; padding: 12px 18px; border: 1px solid #e6c879; color: #160f05; background: linear-gradient(#e5ca83,#ab7a30); cursor: pointer; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.confirmMulligan { min-width: 220px; padding: 12px 18px; border: 1px solid #e6c879; color: #160f05; background: linear-gradient(#e5ca83,#ab7a30); cursor: var(--cursor-press, pointer); font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
 
 /* Movimiento reducido: sin pulsos ni micro-animaciones. */
 @media (prefers-reduced-motion: reduce) {
@@ -830,7 +830,7 @@
 
   .ownPanelToggle {
     display: grid; place-items: center; position: absolute; z-index: 45;
-    top: 6px; left: 6px; width: 40px; height: 40px; cursor: pointer;
+    top: 6px; left: 6px; width: 40px; height: 40px; cursor: var(--cursor-press, pointer);
     font-size: 17px; color: #e6d9b6; border: 1px solid var(--line-bright); border-radius: 50%;
     background: rgba(11,13,20,.84); backdrop-filter: blur(8px);
     transition: color .15s ease, border-color .15s ease;
@@ -862,13 +862,13 @@
 /* ── Poder del comandante ── */
 .commanderPower {
   display: flex; flex-direction: column; gap: 5px; width: 100%; margin-top: 10px;
-  padding: 10px 12px; cursor: pointer; text-align: left;
+  padding: 10px 12px; cursor: var(--cursor-press, pointer); text-align: left;
   border: 1px solid rgba(215,180,103,.45); border-left: 3px solid var(--gold, #d7b467);
   background: rgba(215,180,103,.08); color: inherit;
   transition: background .15s ease, border-color .15s ease;
 }
 .commanderPower:hover:not(:disabled) { background: rgba(215,180,103,.16); }
-.commanderPower:disabled { cursor: default; opacity: .45; }
+.commanderPower:disabled { cursor: var(--cursor-rest, default); opacity: .45; }
 .commanderPower[data-used='true'] { border-left-color: #55524b; background: rgba(255,255,255,.02); }
 .commanderPower[data-aiming='true'] {
   border-color: #ffd77a; background: rgba(215,180,103,.22);
@@ -897,7 +897,7 @@
 /* Objetivos del poder del comandante. */
 .powerTargets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .powerTargets button {
-  padding: 6px 10px; cursor: pointer; border: 1px solid rgba(255,120,110,.5);
+  padding: 6px 10px; cursor: var(--cursor-press, pointer); border: 1px solid rgba(255,120,110,.5);
   background: rgba(255,90,80,.12); color: #f3ded9; font-size: 11px;
 }
 .powerTargets button:hover { background: rgba(255,90,80,.24); }
@@ -952,7 +952,7 @@
 .endTurn { border-radius: 2px; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
 .endTurn[data-state='ready'] { background: linear-gradient(135deg, #f0d99a, #b58a3d 65%, #d6b568); }
 .handBar { background: linear-gradient(180deg, #161922ed, #080b12fa); }
-.handToggle:disabled { color: #b8ad95; cursor: default; }
+.handToggle:disabled { color: #b8ad95; cursor: var(--cursor-rest, default); }
 .handBar[data-deciding] > .handToggle { visibility: hidden; }
 .battle[data-hand-collapsed] .arena { bottom: 56px; }
 .handToggle, .endTurn, .commanderPower { -webkit-tap-highlight-color: transparent; }
@@ -1129,7 +1129,7 @@
   text-transform: uppercase;
   text-shadow: 0 0 12px #ff8a3a, 0 2px 4px #000;
   transform: translateX(-50%);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   animation: finishCall 1s ease-in-out infinite alternate;
 }
 .finishButton small { color: #ffd9a8; font: 600 10px var(--display); letter-spacing: 0.16em; }
@@ -1533,7 +1533,7 @@
   background: transparent;
   border: 0;
   color: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .seenRivalDrawer ul {
   margin: 0;
@@ -1551,7 +1551,7 @@
   background: rgba(255, 255, 255, 0.04);
   color: #f4ead4;
   font-size: 12px;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .seenRivalDrawer li button:hover {
   border-color: rgba(239, 202, 119, 0.45);
@@ -1585,7 +1585,7 @@
   background: linear-gradient(180deg, rgba(239, 202, 119, 0.25), rgba(180, 130, 50, 0.18));
   color: #fff3d6;
   font-weight: 700;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .portraitFrame[data-profile-frame='temporada-invierno'] { --pf1: #2c5a86; --pf2: #a9dcff; }
 .portraitFrame[data-profile-frame='temporada-primavera'] { --pf1: #3b6b34; --pf2: #a8e08a; }

@@ -1,5 +1,5 @@
 .page { max-width: 1400px; margin: 0 auto; padding: 26px 28px 100px; display: grid; gap: 22px; }
-.inline { padding: 0; border: 0; color: var(--gold-bright); background: none; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.inline { padding: 0; border: 0; color: var(--gold-bright); background: none; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: var(--cursor-press, pointer); }
 
 .panel { display: grid; gap: 16px; padding: 22px 24px; border: 1px solid #ffffff1a; border-radius: 14px; background: linear-gradient(160deg, #141823ee, #0b0d14f2); box-shadow: 0 12px 30px #0008; }
 .panel h2 { margin: 0; font: 400 1.7rem/1.2 var(--display); color: var(--ivory); }
@@ -10,10 +10,10 @@
 .panelHead select { min-height: 2.75rem; padding: 0 12px; border: 1px solid #6d5a34; border-radius: 9px; color: #ffe9b8; background: #15120c; font: inherit; }
 
 .replayActions { display: flex; flex-wrap: wrap; gap: 10px; }
-.replayActions button, .fileButton span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 16px; border: 1px solid #6d5a34; border-radius: 9px; color: #ffe9b8; background: #15120c; font: 600 .9rem var(--display); cursor: pointer; }
+.replayActions button, .fileButton span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 16px; border: 1px solid #6d5a34; border-radius: 9px; color: #ffe9b8; background: #15120c; font: 600 .9rem var(--display); cursor: var(--cursor-press, pointer); }
 .replayActions button:hover, .fileButton:hover span { border-color: var(--gold); background: #211b10; }
 .panelHead label.fileButton { position: relative; }
-.fileButton input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fileButton input { position: absolute; inset: 0; opacity: 0; cursor: var(--cursor-press, pointer); }
 .fileButton input:focus-visible + span { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 .notice { margin-top: 12px; color: #ffb9a5; font-size: .9rem; }
 
@@ -31,16 +31,16 @@
 .quizStart { display: grid; justify-items: start; gap: 14px; color: #cfc7b6; line-height: 1.55; }
 .passed { color: var(--success); }
 .score { font: 600 2.6rem/1 var(--epic); color: var(--gold-bright); }
-.primary { justify-self: start; min-height: 2.9rem; padding: 0 1.7rem; border: 1px solid #e9c780; border-radius: 999px; color: #1b1206; background: linear-gradient(180deg, #f3d693, #c79a48); font: 700 .95rem var(--display); cursor: pointer; }
+.primary { justify-self: start; min-height: 2.9rem; padding: 0 1.7rem; border: 1px solid #e9c780; border-radius: 999px; color: #1b1206; background: linear-gradient(180deg, #f3d693, #c79a48); font: 700 .95rem var(--display); cursor: var(--cursor-press, pointer); }
 .primary:hover { filter: brightness(1.08); }
 .primary:focus-visible, .options button:focus-visible, .inline:focus-visible { outline: 2px solid #ffe9b8; outline-offset: 3px; }
 .quiz { display: grid; gap: 14px; }
 .quiz small { color: var(--muted); }
 .prompt { max-width: 50rem; color: var(--ivory); font: 500 1.15rem/1.5 var(--display); }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 10px; }
-.options button { display: flex; align-items: center; gap: 12px; min-height: 3.2rem; padding: .6rem .9rem; border: 1px solid #ffffff24; border-radius: 11px; color: #ece4d2; background: #0c0e15; font: inherit; text-align: left; cursor: pointer; }
+.options button { display: flex; align-items: center; gap: 12px; min-height: 3.2rem; padding: .6rem .9rem; border: 1px solid #ffffff24; border-radius: 11px; color: #ece4d2; background: #0c0e15; font: inherit; text-align: left; cursor: var(--cursor-press, pointer); }
 .options button:hover:not([aria-disabled='true']) { border-color: var(--gold); background: #17140d; }
-.options button[aria-disabled='true'] { cursor: default; }
+.options button[aria-disabled='true'] { cursor: var(--cursor-rest, default); }
 .options b { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; color: var(--gold-bright); background: #ffffff12; font-family: var(--epic); }
 .options [data-state='right'] { border-color: var(--success); background: #1d4a3340; }
 .options [data-state='right'] b { color: #08130d; background: var(--success); }

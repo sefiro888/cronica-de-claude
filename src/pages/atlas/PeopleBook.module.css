@@ -24,9 +24,9 @@
 .text::first-letter { float: left; margin: .06em .1em 0 0; color: color-mix(in srgb, var(--accent) 38%, #6e2f14); font: 700 3.3em/.78 var(--epic); }
 .closed { margin: 0; max-width: 30ch; color: #6a5233; font: italic 400 clamp(19px, 1.6vw, 24px)/1.5 Georgia, serif; }
 .pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
-.pages button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 4px; color: #f3e6c9; background: #ffffff14; font: 600 15px var(--display); cursor: pointer; }
+.pages button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 4px; color: #f3e6c9; background: #ffffff14; font: 600 15px var(--display); cursor: var(--cursor-press, pointer); }
 .pages button:hover:not(:disabled) { background: #ffffff2b; }
-.pages button:disabled { opacity: .35; cursor: default; }
+.pages button:disabled { opacity: .35; cursor: var(--cursor-rest, default); }
 .pages .mark { min-width: 44px; padding: 8px; font: 600 18px var(--epic); }
 .pages .mark[data-locked] { color: #a79a80; background: #ffffff08; }
 .pages .mark[aria-pressed='true'] { color: #1d1206; background: #f0dfb8; }

@@ -173,7 +173,7 @@
 .frameFiligree::before { left: -0.06rem; }
 .frameFiligree::after { right: -0.06rem; }
 
-.interactive { cursor: pointer; }
+.interactive { cursor: var(--cursor-press, pointer); }
 .interactive:hover,
 .interactive:focus-visible {
   z-index: 20;

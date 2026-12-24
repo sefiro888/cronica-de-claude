@@ -11,6 +11,19 @@ export interface ReleaseNote {
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     date: '24 de diciembre de 2026',
+    title: 'El campo de batalla vive a tu hora',
+    items: [
+      'Tu estandarte: diséñalo en el Álbum, con su corte, su dibujo, sus colores y su emblema. Ondea a los dos lados de tu campo en cada partida, y tu amigo también lo ve.',
+      'La hora de verdad: el tablero amanece si juegas por la mañana, se dora al atardecer y de noche tiene luna, con la misma fase que la de fuera. Si prefieres otra luz, se elige en Ajustes.',
+      'Cada comandante tiene su llamada, unas pocas notas suyas que suenan al presentarse, al usar su poder y cuando lo eliges para un mazo.',
+      'Escuchar un lugar: en el Atlas, deja sonando el ambiente de cualquier escenario mientras miras otras secciones o haces otra cosa, con apagado automático si quieres.',
+      'Sonido de noche: los golpes fuertes bajan y lo flojo se oye mejor, para jugar sin molestar. En Ajustes, siempre o solo de 22 a 8 h.',
+      'El puntero del ratón cambia con el pueblo que llevas. Se puede quitar en Ajustes.',
+      'Las estructuras tienen vida: humo, antorchas, banderines y gente trabajando, que se van apagando según las derriban.',
+    ],
+  },
+  {
+    date: '24 de diciembre de 2026',
     title: 'La batalla se gana avanzando',
     items: [
       'Partidas más justas: quien juega segundo tiene 1 Esencia más en cada uno de sus cuatro primeros turnos, y varios pueblos que se quedaban atrás o se escapaban han ajustado el coste de algunas cartas y su mazo inicial.',

@@ -3,10 +3,10 @@
 .showcase[data-empty] > header { align-items: center; margin: 0; padding: 18px 22px; background: linear-gradient(100deg, #e9c46a26, transparent 85%); }
 .showcase h2 { margin: 0; color: #fff0cc; font: 700 clamp(26px, 3vw, 36px)/1.1 var(--display); text-shadow: 0 2px 14px #000; }
 .showcase p { flex: 1 1 260px; margin: 0; color: #d6cbb0; font-size: 16px; }
-.showcase > header button { margin-left: auto; padding: 9px 18px; border: 1px solid #e9c46a80; background: #0b0e18b3; color: #ffe3a0; font: 700 15px var(--display); cursor: pointer; }
+.showcase > header button { margin-left: auto; padding: 9px 18px; border: 1px solid #e9c46a80; background: #0b0e18b3; color: #ffe3a0; font: 700 15px var(--display); cursor: var(--cursor-press, pointer); }
 .showcase > header button:hover { background: #e9c46a33; }
 .showcase > ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 20px); margin: 0; padding: 0; list-style: none; }
-.showcase li > button { display: grid; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: #f6ead0; text-align: center; cursor: pointer; }
+.showcase li > button { display: grid; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: #f6ead0; text-align: center; cursor: var(--cursor-press, pointer); }
 .showcase strong { font: 700 clamp(14px, 1.15vw, 18px)/1.2 var(--display); text-wrap: balance; }
 /* Una luz cae desde arriba sobre cada pieza y tiñe el cristal con su Esencia. */
 .glass { position: relative; display: block; overflow: hidden; aspect-ratio: 2 / 3; box-shadow: 0 -14px 34px -16px color-mix(in srgb, var(--accent) 80%, #fff), 0 18px 26px -12px #000; }
@@ -20,12 +20,12 @@
 .picker header { display: flex; align-items: center; gap: 18px; }
 .picker input { flex: 1; min-height: 46px; padding: 0 16px; border: 1px solid #ffffff33; background: #0a0c14; color: #f6ead0; font: 500 16px var(--body, inherit); }
 .picker header span { color: #ffe0a3; font: 700 17px var(--display); font-variant-numeric: tabular-nums; }
-.picker header button { min-height: 46px; padding: 0 26px; border: 0; background: linear-gradient(#ffe5a6, #d7a54a); color: #1d1407; font: 700 16px var(--epic); cursor: pointer; }
+.picker header button { min-height: 46px; padding: 0 26px; border: 0; background: linear-gradient(#ffe5a6, #d7a54a); color: #1d1407; font: 700 16px var(--epic); cursor: var(--cursor-press, pointer); }
 .picker ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); align-content: start; gap: 8px; min-height: 260px; margin: 0; padding: 4px; overflow-y: auto; list-style: none; scrollbar-width: thin; }
-.picker li button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 0 10px 0 0; border: 0; background: #ffffff0b; color: #f0e6cf; font: 600 14.5px/1.25 var(--display); text-align: left; cursor: pointer; }
+.picker li button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 0 10px 0 0; border: 0; background: #ffffff0b; color: #f0e6cf; font: 600 14.5px/1.25 var(--display); text-align: left; cursor: var(--cursor-press, pointer); }
 .picker li button:hover:not(:disabled) { background: #ffffff1c; }
 .picker li button[aria-pressed='true'] { background: #d9b36c; color: #1b130a; }
-.picker li button:disabled { opacity: .45; cursor: default; }
+.picker li button:disabled { opacity: .45; cursor: var(--cursor-rest, default); }
 .picker li img { width: 62px; height: 58px; object-fit: cover; object-position: 50% 22%; }
 .picker p { margin: 0; color: #cfc4a8; font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { .glass img { transition: none; } .showcase li > button:hover .glass img { transform: none; } }

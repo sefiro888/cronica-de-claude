@@ -171,7 +171,7 @@ export function HomePage() {
       <details className={styles.releaseNotes} data-testid="release-notes">
         <summary>Novedades · {RELEASE_NOTES[0]!.date}</summary>
         {RELEASE_NOTES.map((note) => (
-          <section key={note.date}>
+          <section key={note.title}>
             <h3>{note.title} <small>{note.date}</small></h3>
             <ul>{note.items.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>

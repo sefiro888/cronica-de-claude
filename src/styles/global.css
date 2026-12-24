@@ -32,7 +32,13 @@
 
 * { box-sizing: border-box; }
 
-html { min-height: 100%; background: var(--bg-void); }
+html { min-height: 100%; background: var(--bg-void); cursor: var(--cursor-rest, auto); }
+/* Puntero de tu pueblo (G43): sin peso, para que cada pieza pueda poner el suyo. */
+:where(a[href], button, select, summary, [role='button'], [type='checkbox'], [type='range']) { cursor: var(--cursor-press, pointer); }
+:where(button:disabled) { cursor: var(--cursor-rest, default); }
+/* El tablero 3D cambia el puntero en la etiqueta del cuerpo: solo así se le puede ganar. */
+html[data-cursor] body { cursor: var(--cursor-rest) !important; }
+html[data-cursor] body[style*="cursor: pointer"] { cursor: var(--cursor-press) !important; }
 html[data-text-scale="large"] { font-size: 112.5%; }
 html[data-text-scale="xlarge"] { font-size: 125%; }
 html[data-ui-contrast="high"] {

@@ -6,7 +6,7 @@
 .arenas { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 12px; max-height: 430px; overflow: auto; padding: 4px; }
 .arena { position: relative; }
 .arena > button:first-child {
-  display: grid; align-content: start; gap: 5px; width: 100%; height: 100%; padding: 0 0 12px; overflow: hidden; text-align: left; cursor: pointer;
+  display: grid; align-content: start; gap: 5px; width: 100%; height: 100%; padding: 0 0 12px; overflow: hidden; text-align: left; cursor: var(--cursor-press, pointer);
   border: 1px solid var(--line); border-radius: 9px; background: #131924; color: var(--ivory); transition: border-color .15s, box-shadow .15s;
 }
 .arena > button:first-child:hover { border-color: rgba(229,194,112,.45); }
@@ -21,14 +21,14 @@
 .arena[data-vetoed] img { filter: grayscale(1) brightness(.45); }
 .arena[data-vetoed] > button:first-child { border-color: #b2543f; box-shadow: none; }
 .veto {
-  position: absolute; top: 8px; right: 8px; padding: 6px 11px; border: 1px solid #d9775f; border-radius: 6px; cursor: pointer;
+  position: absolute; top: 8px; right: 8px; padding: 6px 11px; border: 1px solid #d9775f; border-radius: 6px; cursor: var(--cursor-press, pointer);
   background: rgba(20,8,6,.88); color: #ffc2b2; font-size: 12px;
 }
 .veto:hover, .veto[aria-pressed='true'] { background: #7c2c1c; color: #fff; }
 
 .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
 .rule {
-  position: relative; display: grid; align-content: start; gap: 4px; padding: 12px 14px; text-align: left; cursor: pointer;
+  position: relative; display: grid; align-content: start; gap: 4px; padding: 12px 14px; text-align: left; cursor: var(--cursor-press, pointer);
   border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.025); color: #a9a49a; transition: border-color .15s, background .15s;
 }
 .rule:hover { border-color: rgba(229,194,112,.45); }

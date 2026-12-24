@@ -1,7 +1,22 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { isNightSound } from './nightSound'
 import { currentMusicTheme, resumeAudio, setAudioMix, setBattleTension, startAmbientMusic, stopAmbientMusic, stopBattleTension, type MusicTheme } from './audio'
 import { usePreferences, type ScenarioId } from '../store/preferences'
 import type { FactionId } from '../game/types'
+
+/** ¿Toca sonido de noche? Se mira cada minuto: a las diez se pone solo aunque la partida esté a medias. */
+const useNightHours = (): boolean => {
+  const choice = usePreferences((state) => state.nightSound)
+  const [hour, setHour] = useState(() => new Date().getHours())
+  useEffect(() => {
+    if (choice !== 'auto') return undefined
+    const tick = () => setHour(new Date().getHours())
+    tick()
+    const timer = window.setInterval(tick, 60_000)
+    return () => window.clearInterval(timer)
+  }, [choice])
+  return isNightSound(choice, hour)
+}
 
 /**
  * Mantiene los buses del motor de audio sincronizados con los deslizadores de
@@ -19,9 +34,11 @@ export const useAudioMix = (): void => {
   const effectsVolume = usePreferences((state) => state.effectsVolume)
   const muted = usePreferences((state) => state.muted)
 
+  const night = useNightHours()
+
   useEffect(() => {
-    setAudioMix({ master: masterVolume, music: musicVolume, effects: effectsVolume, muted })
-  }, [masterVolume, musicVolume, effectsVolume, muted])
+    setAudioMix({ master: masterVolume, music: musicVolume, effects: effectsVolume, muted, night })
+  }, [masterVolume, musicVolume, effectsVolume, muted, night])
 
   useEffect(() => {
     const wake = () => resumeAudio()
@@ -38,9 +55,10 @@ export const useAudioMix = (): void => {
  * Capa ambiental de la batalla: arranca el tema del escenario activo, lo
  * silencia si el usuario baja la música a cero y lo corta al salir de la
  * pantalla o al ocultar la pestaña (nada peor que una música que sigue sonando
- * desde una pestaña de fondo).
+ * desde una pestaña de fondo). Con `background` sí sigue: quien ha elegido
+ * escuchar un lugar (G41) lo quiere de fondo mientras hace otra cosa.
  */
-export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: FactionId, scenario?: ScenarioId): void => {
+export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: FactionId, scenario?: ScenarioId, background = false): void => {
   const musicVolume = usePreferences((state) => state.musicVolume)
   const masterVolume = usePreferences((state) => state.masterVolume)
   const muted = usePreferences((state) => state.muted)
@@ -60,7 +78,7 @@ export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: Fac
     }
     startAmbientMusic(theme, faction, scenario)
     const onVisibility = () => {
-      if (document.hidden) stopMine()
+      if (document.hidden && !background) stopMine()
       else startAmbientMusic(theme, faction, scenario)
     }
     document.addEventListener('visibilitychange', onVisibility)
@@ -68,7 +86,7 @@ export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: Fac
       document.removeEventListener('visibilitychange', onVisibility)
       stopMine()
     }
-  }, [theme, audible, faction, scenario])
+  }, [theme, audible, faction, scenario, background])
 }
 
 /**

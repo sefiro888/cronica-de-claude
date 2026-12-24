@@ -62,7 +62,7 @@
   color: #f4da9d;
   background: #07101fe8;
   z-index: 4;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .overlay button:focus-visible {
   outline: 3px solid #a6e2ff;
@@ -107,7 +107,7 @@
   border: 0;
   background: none;
   padding: 0;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   filter: drop-shadow(0 25px 22px #000b) drop-shadow(0 0 24px #4aaffe50);
   animation: float 4s ease-in-out infinite;
 }
@@ -223,7 +223,7 @@
   border: 0;
   background: none;
   color: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   perspective: 1500px;
 }
 .inner {
@@ -355,7 +355,7 @@
     0 4px 16px #0006;
   color: #ffe5ac;
   font: 700 15px var(--display);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .actions button:disabled {
   opacity: 0.5;

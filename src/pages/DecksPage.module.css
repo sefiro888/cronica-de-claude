@@ -7,7 +7,7 @@
 .walletPill { display: grid; gap: 2px; padding: 8px 14px; border: 1px solid rgba(215, 180, 103, .28); border-radius: 10px; background: rgba(15, 18, 28, .85); }
 .walletPill small { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #b9ae93; }
 .walletPill strong { font-family: var(--display); font-size: 18px; color: var(--gold-bright); }
-.packBtn { padding: 11px 18px; border: 1px solid #f0cf7b; border-radius: 10px; background: linear-gradient(180deg, #ebd07f, #aa792f); color: #160f05; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(215, 180, 103, .28); }
+.packBtn { padding: 11px 18px; border: 1px solid #f0cf7b; border-radius: 10px; background: linear-gradient(180deg, #ebd07f, #aa792f); color: #160f05; font-weight: 800; font-size: 13px; cursor: var(--cursor-press, pointer); box-shadow: 0 6px 20px rgba(215, 180, 103, .28); }
 .packBtn:hover { filter: brightness(1.08); }
 .stripTools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 22px; color: #b9ae93; font-size: 13px; }
 .stripTools label { display: inline-flex; align-items: center; gap: 10px; }
@@ -29,7 +29,7 @@
   background: #0d1018;
   color: var(--ivory);
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .deckBanner img {
@@ -64,14 +64,14 @@
 .stat span { color: #79766f; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
 .chronicleWrap { margin-top: 30px; }
 .chronicleTabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.chronicleTabs button { padding: 8px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.02); color: #9c978d; font-size: 12px; font-weight: 700; cursor: pointer; }
+.chronicleTabs button { padding: 8px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(255,255,255,.02); color: #9c978d; font-size: 12px; font-weight: 700; cursor: var(--cursor-press, pointer); }
 .chronicleTabs button[data-active='true'] { border-color: var(--gold); background: rgba(215,180,103,.14); color: var(--gold-bright); }
 
 /* ── Historial de escaramuzas ─────────────────────────────────────────────── */
 .history { margin-top: 0; border: 1px solid var(--line); background: rgba(255,255,255,.014); }
 .historyHeader { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 23px; border-bottom: 1px solid var(--line); }
 .historyHeader h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 21px; }
-.historyClear { padding: 7px 13px; border: 1px solid rgba(255,255,255,.13); background: transparent; color: #aaa69e; font-size: 10px; cursor: pointer; }
+.historyClear { padding: 7px 13px; border: 1px solid rgba(255,255,255,.13); background: transparent; color: #aaa69e; font-size: 10px; cursor: var(--cursor-press, pointer); }
 .historyClear:hover { border-color: rgba(255,255,255,.26); color: #d6d1c7; }
 .historyEmpty { margin: 0; padding: 22px 23px; color: #817e77; font-size: 12px; }
 .historyTally { display: grid; grid-template-columns: repeat(5,1fr); border-bottom: 1px solid var(--line); }
@@ -91,7 +91,7 @@
 .historyList { margin: 0; padding: 0; list-style: none; }
 .historyRow { display: grid; grid-template-columns: 82px 1fr auto auto; align-items: center; gap: 14px; padding: 12px 23px; border-bottom: 1px solid rgba(255,255,255,.055); }
 .historyRow:last-child { border-bottom: 0; }
-.historyRepeat { padding: 6px 12px; border: 1px solid rgba(255,255,255,.13); background: transparent; color: #aaa69e; font-size: 10px; letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+.historyRepeat { padding: 6px 12px; border: 1px solid rgba(255,255,255,.13); background: transparent; color: #aaa69e; font-size: 10px; letter-spacing: .04em; cursor: var(--cursor-press, pointer); white-space: nowrap; }
 .historyRepeat:hover { border-color: var(--gold); color: var(--gold-bright); }
 .historyResult { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .historyRow[data-won='true'] .historyResult { color: var(--success); }

@@ -357,3 +357,10 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 282. 🟢 Taller de Mazos: la lista ya no se mueve bajo el ratón al quitar o añadir cartas
 283. 🟢 Estructuras con vida: humo, antorchas, banderines y gente en el pedestal, que se apagan con la Vida (G38)
 284. 🟢 El resumen de la partida deja siempre a la vista «Repetir» y «Volver al inicio»
+285. 🟢 Tu estandarte: editor en el Álbum, en tu lado del tablero y en la sala (G36)
+286. 🟢 La hora de verdad: amanecer, ocaso y noche con la luna en su fase real (G37)
+287. 🟢 La llamada de cada comandante, compuesta y sintetizada para el juego (G40)
+288. 🟢 Escuchar un lugar del Atlas fuera de la partida, con temporizador (G41)
+289. 🟢 Sonido de noche, apagado, automático o siempre (G42)
+290. 🟢 Puntero del ratón de tu pueblo (G43)
+291. 🟢 Los estandartes de tu lado quedaban medio tapados por los paneles: ahora se ven enteros

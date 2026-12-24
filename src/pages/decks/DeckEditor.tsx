@@ -22,6 +22,7 @@ import { costOf, deckAdvice, deckOdds, finishDeck } from './deckMath'
 import { DeckVersions } from './DeckVersions'
 import { ThemeDeckOffer } from './ThemeDeckOffer'
 import styles from './DeckEditor.module.css'
+import { callCommander } from '../../services/commanderCalls'
 
 type TypeFilter = 'all' | 'mana' | 'unit' | 'spell'
 type CatalogFilter = 'all' | 'unlocked' | 'locked' | 'unplayed' | 'favorites'
@@ -240,7 +241,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
         {leaders.length > 1 && (
           <div className={styles.leaders} role="group" aria-label="Comandante del mazo">
             {leaders.map((option) => (
-              <button key={option.id} type="button" aria-pressed={option.id === commander.id} title={option.rules} onClick={() => setCommander(selected.id, option.id)}>
+              <button key={option.id} type="button" aria-pressed={option.id === commander.id} title={option.rules} onClick={() => { setCommander(selected.id, option.id); callCommander(option) }}>
                 <img src={commanderFace(option)} alt="" width="44" height="44" />{option.name}
               </button>
             ))}

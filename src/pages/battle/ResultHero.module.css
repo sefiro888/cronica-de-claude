@@ -164,7 +164,7 @@
   background: rgba(40, 28, 10, 0.85);
   font-weight: 700;
   letter-spacing: 0.06em;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .replayDecisive:hover { background: rgba(80, 56, 16, 0.95); }
 @keyframes showcaseIn { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }

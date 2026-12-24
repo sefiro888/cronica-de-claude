@@ -1,4 +1,4 @@
-.piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: #f6ead0; font: inherit; text-align: center; cursor: pointer; }
+.piece { display: block; width: 100%; padding: 0; border: 0; background: none; color: #f6ead0; font: inherit; text-align: center; cursor: var(--cursor-press, pointer); }
 /* Cuadro colgado: moldura de madera oscura, filo de luz de la facción y sombra en la pared. */
 .canvas {
   position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; border: 7px solid #2a1b10; border-radius: 3px;

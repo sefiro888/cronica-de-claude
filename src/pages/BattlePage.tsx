@@ -1,6 +1,6 @@
 import { DiscardFlight, EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
 import { EssenceBursts } from '../battle/ui/EssenceBursts'
-import { factionStageMusic, isFactionStage } from '../battle/scenarios/factionStages'
+import { scenarioMusic } from '../battle/scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
 import { currentAttack } from '../game/attack'
 import { FactionPowers } from './battle/FactionPowers'
@@ -87,6 +87,8 @@ import { useNetworkSync } from '../multiplayer/useNetworkSync'
 import { useYourTurnCall, waitsFor } from '../multiplayer/useYourTurnCall'
 import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
 import { playSynthCue } from '../services/audio'
+import { usePowerCall } from './battle/usePowerCall'
+import { useFactionCursor } from '../layout/factionCursor'
 import { REPLAY_MARK } from '../store/match'
 import { threatLinks } from '../battle/threats'
 import { reachSummary, whoReachesCell, whoReachesTarget } from '../battle/reach'
@@ -132,6 +134,7 @@ import { FinishingBlow } from './battle/FinishingBlow'
 import { FinaleScene } from './battle/FinaleScene'
 import { useProfile } from '../components/useProfile'
 import { useDuel } from '../store/duel'
+import { useKeepsakes } from '../store/keepsakes'
 import { resolvePlayerDeck } from '../store/decks'
 import { StreakEmblem } from '../components/ProfileBadges'
 import { RankLaurel } from '../components/RankLaurel'
@@ -203,6 +206,9 @@ export function BattlePage() {
   /** Con quién se juega en la sala; en solitario no hay nadie. */
   const duel = useDuel((state) => (room ? state.duel : undefined))
   const duelName = useDuel((state) => (room ? state.name.trim() : ''))
+  const ownStandard = useKeepsakes((state) => state.standard)
+  const rivalStandard = duel?.rival.standard
+  const standards = useMemo(() => ({ [ME]: ownStandard, [RIVAL]: rivalStandard }), [ME, RIVAL, ownStandard, rivalStandard])
   const finishedSeed = room && store.match?.winner ? store.match.seed : undefined
   const finishedWon = store.match?.winner === ME
   useEffect(() => {
@@ -341,6 +347,9 @@ export function BattlePage() {
     }
   }, [match, ME, preferences.muted])
 
+  usePowerCall(match, ME)
+  useFactionCursor(match && COMMANDER_BY_ID[match.players[ME].commanderId]?.faction, Boolean(match))
+
   useEffect(() => {
     if (!match || match.winner !== ME) return
     const ownFaction = COMMANDER_BY_ID[match.players[ME].commanderId]?.faction
@@ -466,7 +475,7 @@ export function BattlePage() {
     match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined,
   )
   // Capa ambiental generativa del escenario activo (se apaga sola al salir).
-  useSoundtrack(isFactionStage(scenario) ? factionStageMusic[scenario] : scenario === 'puerto-corsarios' ? 'shore' : scenario === 'puerta-profunda' ? 'foundry' : scenario === 'caverna-micelio' || scenario === 'llanura-centauros' || scenario === 'valle-colosos' || scenario === 'laberinto-minotauros' || scenario === 'bestiary-ravine' ? 'grove' : scenario === 'bastion-orcos' ? 'caldera' : scenario === 'solar-court' ? 'duna' : scenario, Boolean(match), match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined, scenario)
+  useSoundtrack(scenarioMusic(scenario), Boolean(match), match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined, scenario)
   // La música se intensifica con la partida: misma tensión que la luz y el clima.
   const musicTension = match ? Math.round(battleStrain(match.turn, (['player', 'ai'] as const).map((id) => ({
     health: match.players[id].nexusHealth, maxHealth: COMMANDER_BY_ID[match.players[id].commanderId]?.nexusHealth ?? 35,
@@ -1871,6 +1880,7 @@ export function BattlePage() {
             nexusMaxHealth={nexusMaxHealth}
             localPlayerId={ME}
             rivalVeiled={rivalVeiled}
+            standards={standards}
             selectedPieceId={duelOnBoard?.attacker ?? (choice ? choice.source : store.selectedPieceId)}
             validCells={choiceCells ?? validCells}
             breakableObstacles={breakableObstacles}

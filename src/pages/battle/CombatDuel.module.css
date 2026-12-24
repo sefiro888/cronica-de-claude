@@ -22,7 +22,7 @@
 }
 .duel[data-holding] {
   pointer-events: auto;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 40%, rgba(4, 6, 12, 0.45));
 }
 
@@ -884,5 +884,5 @@
 .deathWords small { font: 700 13px/1.15 var(--display); color: #ffe0d6; max-width: 17em; }
 @media (prefers-reduced-motion: reduce) { .tickerOld, .ticker[data-lethal], .deathSkull { animation: none; } }
 :global([data-reduced-motion]) .tickerOld, :global([data-reduced-motion]) .ticker[data-lethal], :global([data-reduced-motion]) .deathSkull { animation: none; }
-.duel[data-reading] { pointer-events: auto; cursor: pointer; }
+.duel[data-reading] { pointer-events: auto; cursor: var(--cursor-press, pointer); }
 .continueHint { position: absolute; z-index: 6; top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 10px; border-radius: 999px; font: 700 12px/1 system-ui, sans-serif; color: #fde9c8; background: #0d0f1acc; border: 1px solid #d8b46a88; pointer-events: none; animation: outcomeRise 300ms ease-out both; }

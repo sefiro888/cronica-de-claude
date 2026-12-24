@@ -1,6 +1,6 @@
 .powers { position: absolute; inset: calc(100% + 3px) 0 auto; margin-inline: auto; width: max-content; max-width: min(66vw, 730px); z-index: 3; display: grid; justify-items: center; gap: 6px; }
 .row { display: flex; gap: 5px; max-width: 100%; overflow-x: auto; scrollbar-width: thin; padding: 2px 5px 3px; }
-.power { display: inline-flex; flex: none; align-items: center; gap: 5px; min-height: 25px; padding: 1px 8px; border: 1px solid color-mix(in srgb, var(--seal) 58%, #25221b); border-radius: 5px; background: linear-gradient(145deg, #28241d, #0b1017 72%); color: #e4dbcb; font: 600 11px/1.1 var(--display); white-space: nowrap; box-shadow: inset 0 0 0 1px #0009, 0 2px 5px #0008; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+.power { display: inline-flex; flex: none; align-items: center; gap: 5px; min-height: 25px; padding: 1px 8px; border: 1px solid color-mix(in srgb, var(--seal) 58%, #25221b); border-radius: 5px; background: linear-gradient(145deg, #28241d, #0b1017 72%); color: #e4dbcb; font: 600 11px/1.1 var(--display); white-space: nowrap; box-shadow: inset 0 0 0 1px #0009, 0 2px 5px #0008; cursor: var(--cursor-press, pointer); transition: transform .15s ease, border-color .15s ease; }
 .power:hover, .power:focus-visible, .power[aria-expanded='true'] { transform: translateY(-1px); border-color: var(--seal); outline: none; box-shadow: inset 0 0 0 1px #0009, 0 0 10px color-mix(in srgb, var(--seal) 45%, transparent); }
 .power[data-tone='good'] strong { color: #9fe6b4; }
 .power[data-tone='warn'] strong { color: #ffb08a; }
@@ -17,7 +17,7 @@
 .detail header svg { width: 24px; height: 24px; }
 .detail header b { font: 700 14px/1.1 var(--display); letter-spacing: .02em; }
 .detail header strong { margin-inline-start: auto; color: color-mix(in srgb, var(--seal) 70%, white); font: 700 15px/1 var(--display); font-variant-numeric: tabular-nums; }
-.close { border: 0; background: none; color: #bfb29b; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+.close { border: 0; background: none; color: #bfb29b; font-size: 18px; line-height: 1; cursor: var(--cursor-press, pointer); padding: 0 2px; }
 .close:hover { color: white; }
 .detail p { margin: 0; font: 500 12.5px/1.4 system-ui, sans-serif; }
 .now { font-weight: 700 !important; font-size: 13.5px !important; color: #fff4df; }

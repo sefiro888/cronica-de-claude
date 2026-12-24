@@ -100,7 +100,7 @@ import type { PreviewVerdict } from './ui/battleHints'
 import { ThreatArrows, type ThreatFocus } from './ThreatOverlay'
 import { BoardLinks, type ReachFocus, type SupportFocus } from './BoardLinks'
 import { TraitFlourishes, type TraitFx } from './TraitFlourish'
-import { FactionFrame } from './FactionFrame'
+import { FactionFrame, type Standards } from './FactionFrame'
 import { LavaRiver } from './LavaRiver'
 import { MaterialEnvironment } from './MaterialEnvironment'
 import { ARRIVAL_LANDING, arrivalMotion } from './arrivalMotion'
@@ -109,6 +109,9 @@ import { scenarioMaterialForFloor } from './scenarioEnvironments'
 import { useVisualTimers } from './useVisualTimers'
 import { battleStrain, BattleClimateProvider } from './scenarios/BattleClimate'
 import { ScenarioAtmosphere } from './scenarios/ScenarioAtmosphere'
+import { MoonDisc } from './scenarios/MoonDisc'
+import { showsMoon } from './sceneClock'
+import { SceneHour } from '../store/scenarioMood'
 import { NexusFocus } from './NexusFocus'
 import { FactionMidline } from './FactionMidline'
 import { TargetMark } from './TargetMark'
@@ -171,6 +174,8 @@ interface Board3DProps {
   localPlayerId: PlayerId
   /** «Rival tapado»: aún no se sabe contra qué pueblo se juega. */
   rivalVeiled?: boolean
+  /** Los estandartes propios de quienes juegan (G36). */
+  standards?: Standards
   selectedPieceId?: string
   validCells: readonly Position[]
   breakableObstacles?: readonly Position[]
@@ -1998,7 +2003,9 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
           pasa al anfitrión con el suyo. La cámara y sus controles no son
           hijos de este grupo, así que el punto de vista real no se mueve. */}
       <MaterialEnvironment quality={props.quality} />
+      <SceneHour scenario={props.scenario}>
       <ScenarioAtmosphere scenario={props.scenario} />
+      {showsMoon(props.scenario) && <MoonDisc />}
       {/* El tejado de Jade tapaba el Nexo del invitado al girar también el
           decorado. La arquitectura conserva la composición de cámara; solo
           el contenido táctico cambia de orientación para cada jugador. */}
@@ -2054,6 +2061,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
           proveedor de clima porque leen su tensión. */}
       <BattleSkies style={terrainStyle} scenario={props.scenario} quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} turn={props.state.turn} />
       </BattleClimateProvider>
+      </SceneHour>
       <group name="battle-view" rotation={[0, props.localPlayerId === 'ai' ? Math.PI : 0, 0]}>
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
@@ -2165,6 +2173,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
           player: COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction,
           ai: props.rivalVeiled ? undefined : COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction,
         }}
+        standards={props.standards}
+        localPlayerId={props.localPlayerId}
         reducedMotion={props.reducedMotion}
       />
       <BoardAtmosphere terrainStyle={terrainStyle} quality={props.quality} reducedMotion={props.reducedMotion} />

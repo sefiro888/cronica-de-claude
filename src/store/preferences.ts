@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { PresentationPace } from '../battle/presentation'
+import type { NightSound } from '../services/nightSound'
 import { isOptionalRule, OPTIONAL_RULE_IDS, type OptionalRuleId } from '../game/optionalRules'
 
 export type GraphicsQuality = 'low' | 'medium' | 'high'
@@ -44,6 +45,10 @@ export interface PreferencesState {
   musicVolume: number
   effectsVolume: number
   muted: boolean
+  /** G42: aplasta los golpes y sube lo flojo; siempre, solo de noche o nunca. */
+  nightSound: NightSound
+  /** G43: el puntero cambia con el pueblo que llevas. */
+  factionCursor: boolean
   reducedMotion: boolean
   /** Quita los destellos de pantalla de los golpes sin apagar el resto de efectos (V97). */
   reduceFlashes: boolean
@@ -150,6 +155,8 @@ export interface PreferencesState {
   firstWinFactions: readonly string[]
   setVolume: (channel: 'masterVolume' | 'musicVolume' | 'effectsVolume', value: number) => void
   setMuted: (muted: boolean) => void
+  setNightSound: (choice: NightSound) => void
+  setFactionCursor: (on: boolean) => void
   setReducedMotion: (reduced: boolean) => void
   setReduceFlashes: (reduce: boolean) => void
   setNarrator: (on: boolean) => void
@@ -204,6 +211,8 @@ const defaults = {
   musicVolume: 0.35,
   effectsVolume: 0.7,
   muted: false,
+  nightSound: 'off' as NightSound,
+  factionCursor: true,
   reducedMotion: false,
   reduceFlashes: false,
   narrator: true,
@@ -255,6 +264,8 @@ export const usePreferences = create<PreferencesState>()(
       ...defaults,
       setVolume: (channel, value) => set({ [channel]: Math.max(0, Math.min(1, value)) }),
       setMuted: (muted) => set({ muted }),
+      setNightSound: (nightSound) => set({ nightSound }),
+      setFactionCursor: (factionCursor) => set({ factionCursor }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
       setReduceFlashes: (reduceFlashes) => set({ reduceFlashes }),
       setNarrator: (narrator) => set({ narrator }),

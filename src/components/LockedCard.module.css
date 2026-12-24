@@ -11,7 +11,7 @@
   color: #efe3c6;
   font: inherit;
 }
-button.locked { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+button.locked { cursor: var(--cursor-press, pointer); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 button.locked:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #000a, 0 0 22px color-mix(in srgb, var(--accent) 35%, transparent); }
 button.locked:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 4px; }
 /* La ilustración se queda en contraluz: se adivina la forma, no qué es. */

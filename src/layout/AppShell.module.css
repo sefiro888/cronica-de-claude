@@ -60,7 +60,7 @@
 @media (prefers-reduced-motion: reduce) { .navLink[data-primary], .navLink[data-primary]::after, .header::before, .brandRing, .brandStar, .brandText strong { animation: none; } .navIcon, .socket::before { transition: none; } }
 
 .actions { display: flex; justify-self: end; gap: 10px; }
-.iconButton { position: relative; display: grid; place-items: center; min-width: 42px; height: 42px; color: #ecd9b0; border: 1px solid #c9a96a66; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2a3444, #0c131d 70%); box-shadow: inset 0 0 0 3px #0b121c, inset 0 0 0 4px #c9a96a2e, 0 4px 14px #0007; cursor: pointer; text-decoration: none; transition: color .2s, box-shadow .25s, transform .25s; }
+.iconButton { position: relative; display: grid; place-items: center; min-width: 42px; height: 42px; color: #ecd9b0; border: 1px solid #c9a96a66; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2a3444, #0c131d 70%); box-shadow: inset 0 0 0 3px #0b121c, inset 0 0 0 4px #c9a96a2e, 0 4px 14px #0007; cursor: var(--cursor-press, pointer); text-decoration: none; transition: color .2s, box-shadow .25s, transform .25s; }
 .iconButton:hover { color: #fff3d1; transform: rotate(-8deg) scale(1.05); box-shadow: inset 0 0 0 3px #0b121c, inset 0 0 0 4px #f2d38a88, 0 0 18px #f0c06066; }
 .main { position: relative; min-height: calc(100vh - 88px); }
 .footer { position: relative; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 26px max(24px, 6.5vw); color: #98a8b1; border-top: 1px solid #c9ab762a; background: #0c1722df; font-size: 12.5px; letter-spacing: .04em; }

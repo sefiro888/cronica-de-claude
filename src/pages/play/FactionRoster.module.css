@@ -2,11 +2,11 @@
 .roster { position: relative; z-index: 2; padding: 0 clamp(16px, 2.4vw, 46px) clamp(12px, 2vh, 24px); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 40px; margin-bottom: 6px; }
 .tabs, .special { display: flex; gap: 8px; }
-.tabs button { padding: 7px 16px; border: 0; border-bottom: 2px solid transparent; background: none; color: #bfb6a4; font: 400 clamp(16px, 1.15vw, 21px)/1.1 var(--display); cursor: pointer; }
+.tabs button { padding: 7px 16px; border: 0; border-bottom: 2px solid transparent; background: none; color: #bfb6a4; font: 400 clamp(16px, 1.15vw, 21px)/1.1 var(--display); cursor: var(--cursor-press, pointer); }
 .tabs button:hover { color: #fff; }
 .tabs button[aria-pressed='true'] { border-color: #ffd277; color: #ffe6b0; }
 .roster[data-side='rival'] .tabs button[aria-pressed='true'] { border-color: #ff7d66; color: #ffc8ba; }
-.special button { min-height: 34px; padding: 5px 15px; border: 1px solid #ff9a8573; border-radius: 999px; background: #070b12c7; color: #f0dcd3; font: 500 14px/1.2 var(--display); cursor: pointer; }
+.special button { min-height: 34px; padding: 5px 15px; border: 1px solid #ff9a8573; border-radius: 999px; background: #070b12c7; color: #f0dcd3; font: 500 14px/1.2 var(--display); cursor: var(--cursor-press, pointer); }
 .special button:hover { border-color: #ff9a85; }
 .special button[aria-pressed='true'] { background: #a8392c; border-color: #ff9a85; color: #fff; }
 .help { color: #ffd98a; font-size: 14px; text-underline-offset: 3px; }

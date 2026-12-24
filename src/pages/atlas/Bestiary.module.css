@@ -7,7 +7,7 @@
 .stage { position: absolute; inset: 0 0 78px; overflow: hidden; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .figure, .person { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
-.figure { padding: 0; border: 0; background: none; cursor: pointer; }
+.figure { padding: 0; border: 0; background: none; cursor: var(--cursor-press, pointer); }
 .figure img { display: block; width: 100%; height: 100%; max-width: none; filter: brightness(0) sepia(1) opacity(.8); user-select: none; }
 .figure[data-known] img { filter: none; }
 .person { pointer-events: none; }
@@ -24,15 +24,15 @@
 .entry em { margin: 6px 0 0; font: italic 400 clamp(17px, 1.35vw, 20px)/1.4 Georgia, serif; }
 .entry span:not([class*='sigil']) { max-width: 40ch; margin: 10px 0 0; padding: 0; font: 400 clamp(16px, 1.2vw, 18px)/1.5 Georgia, serif; text-wrap: pretty; }
 .entry .unknown { color: #6b4d29; font-style: italic; }
-.entry button, .nav > button { min-height: 46px; padding: 9px 18px; border: 0; border-radius: 4px; color: #f8ecd0; background: #3a2815; font: 700 16px var(--display); cursor: pointer; }
+.entry button, .nav > button { min-height: 46px; padding: 9px 18px; border: 0; border-radius: 4px; color: #f8ecd0; background: #3a2815; font: 700 16px var(--display); cursor: var(--cursor-press, pointer); }
 .entry button { margin-top: 14px; pointer-events: auto; }
 .entry button:hover, .nav > button:hover:not(:disabled) { background: #5b3d1f; }
 .plate button:focus-visible { outline: 3px solid #1c6fa3; outline-offset: 3px; }
 .nav { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 14px; height: 78px; padding: 0 20px; background: linear-gradient(#a988550f, #8b6a3a8c); }
-.nav > button:disabled { opacity: .4; cursor: default; }
+.nav > button:disabled { opacity: .4; cursor: var(--cursor-rest, default); }
 .nav ol { display: flex; align-items: flex-end; gap: 3px; margin: 0; padding: 0; list-style: none; }
 .nav li { display: flex; }
-.nav li button { display: flex; align-items: flex-end; width: clamp(14px, 1.7vw, 24px); height: 46px; padding: 0 2px; border: 0; background: none; cursor: pointer; }
+.nav li button { display: flex; align-items: flex-end; width: clamp(14px, 1.7vw, 24px); height: 46px; padding: 0 2px; border: 0; background: none; cursor: var(--cursor-press, pointer); }
 .nav li button::before { content: ''; width: 100%; height: var(--tall); border-radius: 2px 2px 0 0; background: #3a281573; transition: background .2s; }
 .nav li button:hover::before { background: #3a2815; }
 .nav li button[aria-current]::before { background: #a83a19; }

@@ -1,0 +1,1 @@
+Llamadas de los comandantes, propias del proyecto: se generan con tools/audio/llamadas.py y tools/audio/a_ogg.py. Sin grabaciones ajenas.

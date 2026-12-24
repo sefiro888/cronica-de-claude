@@ -12,18 +12,18 @@
 .pickers h2 { margin: 0 0 10px; color: #f2e8cf; font: 700 17px var(--epic); }
 .pickers h2 small { margin-left: 6px; color: #a99d80; font-size: 13px; font-variant-numeric: tabular-nums; }
 .titles, .frames, .backs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.titles button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 13px; border: 1px solid #e9c46a66; border-radius: 16px; color: #f2e8cf; background: #ffffff0a; font: 600 13px var(--display); cursor: pointer; }
+.titles button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 13px; border: 1px solid #e9c46a66; border-radius: 16px; color: #f2e8cf; background: #ffffff0a; font: 600 13px var(--display); cursor: var(--cursor-press, pointer); }
 .titles button:hover { border-color: #ffd76a; }
 .titles button[aria-pressed='true'] { color: #120c06; background: #ffd76a; border-color: #ffd76a; box-shadow: 0 0 14px #ffd76a80; }
 .titles button[aria-disabled='true'] { color: #a9a698; border-color: #ffffff24; background: none; cursor: help; }
 .lock { width: 10px; height: 12px; flex: none; opacity: .8; }
-.frames button { display: grid; justify-items: center; gap: 5px; min-width: 66px; padding: 7px 6px; border: 1px solid transparent; border-radius: 10px; color: #d6ccb0; background: none; font: 600 12px var(--display); cursor: pointer; }
+.frames button { display: grid; justify-items: center; gap: 5px; min-width: 66px; padding: 7px 6px; border: 1px solid transparent; border-radius: 10px; color: #d6ccb0; background: none; font: 600 12px var(--display); cursor: var(--cursor-press, pointer); }
 .frames button:hover:enabled { background: #ffffff0d; }
 .frames button[aria-pressed='true'], .backs button[aria-pressed='true'] { border-color: #ffd76a; background: #ffd76a1a; }
 .frames button:disabled { cursor: help; }
 .frames button:disabled > :first-child { opacity: .42; filter: grayscale(.8); }
 .backs { gap: 10px; }
-.backs button { display: grid; gap: 7px; justify-items: center; width: 112px; height: 100%; align-content: start; padding: 7px; border: 1px solid transparent; border-radius: 10px; color: #e2d8bf; background: none; font: 600 12.5px/1.25 var(--display); cursor: pointer; }
+.backs button { display: grid; gap: 7px; justify-items: center; width: 112px; height: 100%; align-content: start; padding: 7px; border: 1px solid transparent; border-radius: 10px; color: #e2d8bf; background: none; font: 600 12.5px/1.25 var(--display); cursor: var(--cursor-press, pointer); }
 .backs button > img, .factionBack { width: 100%; height: auto; aspect-ratio: 720 / 1075; border-radius: 6px; box-shadow: 0 8px 18px #000a; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .backs button:hover:enabled > :first-child { transform: translateY(-4px) rotate(-1deg); }
 .backs button:disabled { cursor: help; color: #a9a698; }
@@ -32,12 +32,12 @@
 .factionBack { display: grid; place-items: center; border: 2px solid color-mix(in srgb, var(--accent) 60%, #1a1206); background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 45%, #0a0d14), #0a0d14 74%); }
 .factionBack img { width: 92%; mix-blend-mode: screen; }
 .collector { border-top: 1px solid #e9c46a33; padding-top: 12px; }
-.collector summary { color: #f2e8cf; font: 700 15px var(--display); cursor: pointer; }
+.collector summary { color: #f2e8cf; font: 700 15px var(--display); cursor: var(--cursor-press, pointer); }
 .collector p { margin: 8px 0 12px; color: #b9ae93; font-size: 14px; }
 .collector ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .collector li { display: flex; align-items: center; gap: 10px; }
 .collector li:not([data-unlocked]) > :first-child { opacity: .4; }
-.collector button { padding: 4px 8px; border: 1px solid transparent; border-radius: 10px; background: none; color: #f2e8cf; font: 600 14px var(--display); text-align: left; cursor: pointer; }
+.collector button { padding: 4px 8px; border: 1px solid transparent; border-radius: 10px; background: none; color: #f2e8cf; font: 600 14px var(--display); text-align: left; cursor: var(--cursor-press, pointer); }
 .collector button:disabled, .collector button[aria-disabled='true'] { cursor: help; }
 .collector button[aria-disabled='true'] { color: #b4b0a2; }
 .collector button[aria-pressed='true'] { border-color: #ffd76a; background: #ffd76a1a; }
