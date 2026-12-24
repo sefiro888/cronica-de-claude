@@ -56,6 +56,30 @@ describe('sin cartas en la mano se roban diez', () => {
     expect(after.players.player.discard.map((card) => card.instanceId)).toEqual(['fuente-0', 'fuente-1', 'fuente-2'])
   })
 
+  describe('al empezar el turno con una o dos cartas que usar', () => {
+    const start = (hand: CardInstance[], deck = cards('mazo', 20)) =>
+      applyAction(table({}, { hand, deck, discard: [] }), { type: 'end-turn', playerId: 'player' }).state
+
+    it('se conservan y se roba hasta diez; las fuentes sueltas van al cementerio', () => {
+      const after = start([...cards('suelta', 2), ...cards('fuente', 3, 'fuente-furia')])
+      const { hand, discard } = after.players.ai
+      expect(hand).toHaveLength(REFILL_HAND_SIZE)
+      expect(hand.slice(0, 2).map((card) => card.instanceId)).toEqual(['suelta-0', 'suelta-1'])
+      expect(discard.map((card) => card.instanceId)).toEqual(['fuente-0', 'fuente-1', 'fuente-2'])
+      expect(refills(after)).toHaveLength(8)
+    })
+
+    it('con tres ya no: se roba una, como siempre', () => {
+      const after = start([...cards('suelta', 3), ...cards('fuente', 1, 'fuente-furia')])
+      expect(after.players.ai.hand).toHaveLength(5)
+      expect(refills(after)).toHaveLength(0)
+    })
+
+    it('se roba lo que haya, sin inventar cartas', () => {
+      expect(start(cards('suelta', 1), cards('mazo', 3)).players.ai.hand).toHaveLength(4)
+    })
+  })
+
   it('sin nada que robar, las fuentes se quedan en la mano', () => {
     const hand = [{ instanceId: 'ultima', cardId: 'sabueso-brasa' }, ...cards('fuente', 2, 'fuente-furia')]
     const resources = [{ instanceId: 'f', cardId: 'fuente-furia', faction: 'fury' as const, exhausted: false }]

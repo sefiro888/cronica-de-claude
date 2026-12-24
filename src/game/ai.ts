@@ -171,6 +171,15 @@ const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): S
       .sort((a, b) => ((CARD_BY_ID[a.cardId]?.attack ?? 0) + a.currentHealth) - ((CARD_BY_ID[b.cardId]?.attack ?? 0) + b.currentHealth) || a.instanceId.localeCompare(b.instanceId))[0];
     return victim ? { kind: 'piece', pieceId: victim.instanceId } : undefined;
   }
+  // Rueda que Gira y Resurrección Forzada: vuelve a la mano, más fuerte, la que
+  // ya está malherida. Sin este caso la IA buscaba una enemiga, el motor lo
+  // rechazaba y la carta se quedaba en la mano toda la partida.
+  if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed')) {
+    const wounds = (piece: BoardPiece) => (CARD_BY_ID[piece.cardId]?.health ?? 0) + healthOverPrinted(piece) - piece.currentHealth;
+    const hurt = validSpellTargets(state, me, card).filter((piece) => piece.owner === me && wounds(piece) > 0)
+      .sort((a, b) => wounds(b) - wounds(a) || a.instanceId.localeCompare(b.instanceId))[0];
+    return hurt ? { kind: 'piece', pieceId: hurt.instanceId } : undefined;
+  }
   if (card.id === 'bajo-los-helechos' || card.id === 'la-ley-del-mas-grande'
     || card.effects.some((effect) => effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn'].includes(effect.id))) {
     const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
@@ -1176,6 +1185,17 @@ const withOptionalPlans = (state: MatchState, action: GameAction, skipped: Reado
   return action;
 };
 
+/** Turno desde el que una partida sin rasguños se considera encallada. */
+const STALEMATE_TURN = 40;
+
+/**
+ * Con veinte fuentes y manos de diez, la IA normal rehacía su ejército cada
+ * turno sin llegar a empujar y la partida no acababa nunca. Si a esas alturas
+ * ningún Nexo ha bajado de la mitad, juega con el planificador para romperla.
+ */
+const isStalemate = (state: MatchState): boolean => state.turn >= STALEMATE_TURN
+  && (['player', 'ai'] as const).every((id) => state.players[id].nexusHealth > (COMMANDER_BY_ID[state.players[id].commanderId]?.nexusHealth ?? 35) / 2);
+
 const chooseCoreAction = (
   state: MatchState,
   skipped: ReadonlySet<string>,
@@ -1184,6 +1204,7 @@ const chooseCoreAction = (
   budget: TacticalBudget,
 ): GameAction => {
   if (difficulty === 'hard' || difficulty === 'master') return chooseStrategicAction(state, skipped, difficulty, me, budget.maxMs !== undefined);
+  if (difficulty === 'normal' && isStalemate(state)) return chooseStrategicAction(state, skipped, 'hard', me, budget.maxMs !== undefined);
   const faction = seatFaction(state, me);
   const specialist = faction === 'tercios' || faction === 'marea' || faction === 'duna' || faction === 'goblins';
   // En normal solo planifican las facciones cuyo plan no se entiende golpe a golpe.
