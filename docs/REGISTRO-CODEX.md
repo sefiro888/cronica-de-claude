@@ -96,3 +96,5 @@ La partida correcta de Naturaleza contra Grillete a 975×810, semilla 106, alcan
 La semilla 18 contra Grillete también llegó al turno 39, con 250 acciones propias y más de ocho minutos de ejecución, sin resultado final. La simulación del motor no predijo bien la duración de la partida en la pantalla. Se cerró esa ejecución y se cambió el rival de la ronda dirigida a Orcos, más ofensivo. Naturaleza sigue sin una partida completa verificada.
 
 Contra Orcos, semilla 18, la ronda de Naturaleza a 975×810 sí terminó en 2,3 minutos. La prueba comprobó ganador, pantalla de resultado y el botón «Repetir», que reinició la partida en el turno 1. Falta la misma partida a 1920×1080.
+
+La misma ronda a 1920×1080 acabó en derrota en el turno 24 tras 106 acciones propias, en 2,6 minutos. La pantalla mostró «Derrota» y «Repetir» reinició en turno 1. Ambas resoluciones quedan verificadas. La captura final mostró texto del encabezado tapado por el retrato; se anotó en HALLAZGOS-CODEX.md. La facción siguiente de la ronda será Arcano.
