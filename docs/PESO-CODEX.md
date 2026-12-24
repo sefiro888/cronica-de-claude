@@ -61,3 +61,21 @@ No se cambió `vite.config.ts` ni se eliminaron archivos porque no hay una segun
 ## Candidatos revisados sin borrar
 
 `public/assets/cards/art/sabueso-brasa-pilot.png` pesa 2531 KiB. No aparece en `src/`, `vite/`, `tools/` ni en las rutas de arte por identificador de carta. El identificador jugable es `sabueso-brasa`, por lo que `-pilot` parece una prueba antigua. Falta comprobar referencias externas antes de retirarlo. Los vídeos `nexo-1080.mp4` y `nexo-ligera.mp4` sí se usan: [OpeningCinematic](../src/intro/OpeningCinematic.tsx) elige uno según anchura y ahorro de datos. Reducir su peso podría ahorrar decenas de MiB, pero primero hay que comparar calidad de imagen y tiempo de arranque.
+
+## Propuesta medida para las ilustraciones de carta
+
+Se tomaron los cinco WebP de mayor peso en `public/assets/cards/art`. Todos medían 1024 × 1536. Para una vista que dibuje la carta a un máximo de 384 × 576 píxeles CSS en una pantalla de densidad doble, una copia de 768 × 1152 conserva dos píxeles de imagen por píxel CSS. Pillow generó estas muestras en memoria con Lanczos, calidad WebP 84 y método 5.
+
+| Carta | Bytes actuales | Bytes de la muestra |
+| --- | ---: | ---: |
+| La Gran Conexión | 823530 | 385696 |
+| Coloso de la Caverna | 734820 | 357818 |
+| Resplandor Subterráneo | 697070 | 318332 |
+| Puerta del Laberinto | 693248 | 314158 |
+| Jardinero de Esporas | 679414 | 324302 |
+
+El ahorro conjunto sería de 1 927 776 bytes si una visita necesitara las cinco. La vista ampliada y el fondo de escritorio requieren la lámina de mayor resolución. Conviene comprobar el tamaño efectivo de la vista y comparar detalles como caras e inscripciones antes de incorporar otra variante.
+
+## Herramientas de uso manual
+
+Una búsqueda del nombre con `rg` en el repositorio, excluyendo el propio archivo, no encontró llamadas a `compile_colosos.py` (6670 bytes), `prepare-expansion-seeds.py` (3755 bytes) ni `ui_deep_shots.mjs` (5749 bytes). Los dos primeros convierten dosieres y borradores en catálogos. El tercero toma capturas. Su utilidad depende de invocaciones manuales que el repositorio no permite contar.

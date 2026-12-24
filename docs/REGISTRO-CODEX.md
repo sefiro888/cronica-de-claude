@@ -142,3 +142,7 @@ Traducidas las 38 cartas de Orden con sus textos actuales en español. La traduc
 ## Bloque 4 · identidad de las cartas devueltas
 
 La sonda reconoce la identidad de origen al devolver una carta con Alba, permite que caduque la fuente temporal de ventaja y comprueba la Esencia disponible de cada facción. Alba contra Orcos, semilla 18, terminó en 211 jugadas con cero alertas.
+
+## Bloque 7 · tamaños de ilustración
+
+Cinco muestras medidas en memoria y tres herramientas de uso manual inventariadas en PESO-CODEX.md.
