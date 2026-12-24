@@ -23,7 +23,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas**: tsc, eslint y vitest enteros (2.530); dos instantáneas de IA actualizadas (Fimbul y
   Marea). Navegador: mazo, cámaras, manos, elecciones, arrastrar, liga, modo foto y una partida real
   entre dos jugadores por internet.
-- **Publicado**: @@
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## El Ataque que ves es el que golpea, y nadie se despliega en campo contrario (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -43,7 +43,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   ahora, siete las perdía la facción que se enseñaba o no acababan. Las 28 se ganan otra vez.
 - **Pruebas**: tsc, eslint y vitest enteros (2.481 en verde; 23 instantáneas de IA actualizadas, porque la
   regla de despliegue cambia las partidas); caza de estados imposibles (316 partidas, 194.000 jugadas) limpia.
-- **Publicado**: no. En el commit `4940d80`.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Carpeta de Codex, 50 ideas nuevas y listas al día (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -82,7 +82,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas**: tsc, eslint y vitest enteros; instantánea de IA de Enanos, Jade, Samsara y Tercios
   actualizada (cambia el desempate de curas); caza de estados imposibles (395 partidas, 247.000
   jugadas) limpia.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Escrutar y descartar son elecciones de verdad, en las 28 facciones (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -108,7 +108,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   tsc, eslint; instantánea de IA actualizada en las 22 facciones que escrutan o descartan; caza de
   estados imposibles (427 partidas, 254.000 jugadas) limpia; e2e `expansion-decisions` (6). Vista a
   1920×1080, 1366×768 y 975×810.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Colosos y Tercios hacen lo que dicen (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -135,7 +135,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas**: tsc, eslint, vitest (1100 + 1130). Instantánea de IA de Kalevala contra Colosos
   actualizada (cambia la partida, no la IA).
 - **Sigue**: Kalevala, Goblins y Corsarios.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Alba y Grillete hacen lo que dicen, y las elecciones se hacen en el tablero (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -168,7 +168,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas**: tsc, eslint, vitest, caza de estados imposibles limpia, e2e de elecciones a
   1920×1080, 1366×768 y 975×810.
 - **Sigue**: la misma revisión con Colosos, Tercios, Kalevala, Goblins y Corsarios.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Reparto sin rachas y mano llena de fuentes (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -189,7 +189,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - Las partidas duran más: de 49 a 63 medios turnos de media entre IA.
 - Partidas de ejemplo de Aprender vueltas a elegir (Nexos a 14). La prueba de invariantes cuenta
   ahora por carta: las resucitadas estrenan identificador y las hundidas esperan aparte.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Nexo nuevo: atacado, dañado y destruido (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -211,7 +211,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - La chapa con la Vida ya no tapa la corona: la del rival va encima y la propia al pie.
 - Retirados `NexusCrown`, `NexusRupture`, `NexusFractures` y `nexusRubble` (están en Git). La
   columna de luz del Nexo propio se conserva igual.
-- **Publicado**: no. Solo en local, con los cuatro commits anteriores, mientras el propietario juega.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Multijugador de vuelta con Supabase nuevo (23 de diciembre de 2026, Claude) — VIGENTE
 
