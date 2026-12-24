@@ -18,6 +18,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Cada comandante tiene su llamada, unas pocas notas suyas que suenan al presentarse, al usar su poder y cuando lo eliges para un mazo.',
       'Escuchar un lugar: en el Atlas, deja sonando el ambiente de cualquier escenario mientras miras otras secciones o haces otra cosa, con apagado automático si quieres.',
       'Sonido de noche: los golpes fuertes bajan y lo flojo se oye mejor, para jugar sin molestar. En Ajustes, siempre o solo de 22 a 8 h.',
+      'El final de la partida se ve entero de un vistazo: a la izquierda, quién gana y qué hacer; a la derecha, cómo se decidió y lo que te llevas.',
       'Varios jugadores en el mismo ordenador: en Ajustes, cada uno con su colección, sus mazos y su progreso, y el juego pregunta quién va a jugar.',
       'Se puede jugar entero con un mando de consola, con vibración cuando golpean un Nexo. Conéctalo y pulsa un botón.',
       'Inicio te cuenta lo que ha cambiado desde tu última partida.',

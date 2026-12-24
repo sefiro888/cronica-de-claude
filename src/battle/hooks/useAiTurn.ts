@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { COMMANDER_BY_ID, chooseNextAiAction, withHabit, type GameAction } from '../../game'
+import { COMMANDER_BY_ID, chooseNextAiAction, isAsked, withHabit, type GameAction, type MatchState } from '../../game'
 import { useMatchStore } from '../../store/match'
 import { recallForAi, useAiMemory } from '../../store/aiMemory'
 import type { AiDifficulty, RivalPersonality } from '../../store/preferences'
@@ -26,6 +26,10 @@ export interface AiTurnOptions {
   blocked: boolean
 }
 
+/** Le toca a la IA: en su turno, o en el tuyo si una carta suya le pide elegir. Si te preguntan a ti, espera. */
+const isDue = (match: MatchState): boolean => !match.winner
+  && (match.pendingDecisions?.length || match.pendingSpark ? isAsked(match, 'ai') : match.activePlayer === 'ai')
+
 /**
  * Turno de la IA paso a paso: cada tick pide una acción a la heurística y la
  * despacha, hasta que decide ceder el turno.
@@ -48,13 +52,13 @@ export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
   useEffect(() => {
     if (!enabled) return
     const current = useMatchStore.getState().match
-    if (!current || current.activePlayer !== 'ai' || current.winner || blocked) return
+    if (!current || !isDue(current) || blocked) return
     const delay = Math.max(140, delayMs / 3)
     let timer: number
     const step = () => {
       const stateNow = useMatchStore.getState()
       const matchNow = stateNow.match
-      if (!matchNow || matchNow.activePlayer !== 'ai' || matchNow.winner) return
+      if (!matchNow || !isDue(matchNow)) return
       if (stateNow.currentEvent || stateNow.pendingAnimations.length > 0) return
       stateNow.setAiThinking(true)
       const memory = learns ? recallForAi(useAiMemory.getState()) : undefined
@@ -66,7 +70,7 @@ export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
       const habitual = (state: typeof seen, chosen: GameAction) => habits && difficulty !== 'master'
         ? withHabit(state, chosen, COMMANDER_BY_ID[state.players.ai.commanderId]?.faction) : chosen
       const action: GameAction =
-        steps.current >= MAX_AI_STEPS
+        steps.current >= MAX_AI_STEPS && !isAsked(matchNow, 'ai')
           ? { type: 'end-turn', playerId: 'ai' }
           : habitual(seen, chooseNextAiAction(seen, skipped.current, difficulty))
       const ok = stateNow.dispatch(action)

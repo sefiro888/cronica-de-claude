@@ -959,6 +959,10 @@ const chooseSparkAction = (state: MatchState, me: PlayerId, tactical = false): G
   return best?.action;
 };
 
+/** Alguien espera respuesta de este bando: puede pasar en el turno del otro, y entonces hay que contestar igual. */
+export const isAsked = (state: MatchState, me: PlayerId): boolean =>
+  (state.pendingDecisions?.[0]?.owner ?? state.pendingSpark?.owner) === me;
+
 export const chooseBaselineAiAction = (
   state: MatchState,
   skippedCardIds: ReadonlySet<string> = new Set(),
@@ -967,7 +971,7 @@ export const chooseBaselineAiAction = (
   expired?: () => boolean,
 ): GameAction => {
   const endTurn: GameAction = { type: 'end-turn', playerId: me };
-  if (state.activePlayer !== me || state.phase === 'finished') return endTurn;
+  if ((state.activePlayer !== me && !isAsked(state, me)) || state.phase === 'finished') return endTurn;
   if (state.pendingSpark) return chooseSparkAction(state, me) ?? endTurn;
   if (state.pendingDecisions?.length) return chooseBoardAction(state, me) ?? endTurn;
 
@@ -1097,7 +1101,7 @@ const chooseStrategicAction = (
   state: MatchState, skipped: ReadonlySet<string>, level: 'hard' | 'master', me: PlayerId, timed: boolean,
 ): GameAction => {
   const endTurn: GameAction = { type: 'end-turn', playerId: me };
-  if (state.activePlayer !== me || state.phase === 'finished') return endTurn;
+  if ((state.activePlayer !== me && !isAsked(state, me)) || state.phase === 'finished') return endTurn;
   if (state.pendingSpark) return chooseSparkAction(state, me, true) ?? endTurn;
   if (state.pendingDecisions?.length) return chooseBoardAction(state, me) ?? endTurn;
   const resource = state.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');

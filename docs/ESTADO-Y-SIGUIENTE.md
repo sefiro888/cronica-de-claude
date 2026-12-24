@@ -16,6 +16,12 @@ Fase 19 del plan, entera. Con ella quedan hechas las 50 ideas G1–G50 salvo el 
 - **Lo nuevo desde tu última partida** (G50): `src/store/whatsNew.ts` guarda la huella de cada frase de
   `releaseNotes.ts`; se dan por leídas al jugar, no al verlas.
 - **Pausa**: Escape no la quitaba. Ahora sí.
+- **Pantalla de resultado**: dos columnas (`.verdict` y `.account` en `BattlePage.module.css`). Lo que pide una decisión
+  va a la izquierda y no se mueve; lo que crece con cada partida, a la derecha.
+- **Hallazgos de Codex atendidos** (de su `HALLAZGOS-CODEX.md`, sin juntar todavía su rama): retrato de la derrota, panel de
+  Oriel cortado y elecciones vacías. `dropSpentDecisions` en `engine.ts` retira del motor la elección que se quedó sin
+  opciones antes de tocarle. La partida de Furia contra Grillete (semilla 106) que vio parada llega al final (turno 48,
+  7 minutos): lo que fallaba era el piloto de su prueba. «Ambos Nexos en 0» era una mala lectura: la gráfica decía 3 y 0.
 - **Pruebas**: PRUEBAS_PENDIENTES
 - **Publicado**: PUBLICADO_PENDIENTE
 

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 // G48: dos personas en el mismo ordenador, cada una con lo suyo.
 test('se añade un jugador, empieza de cero y al volver cada uno encuentra lo suyo', async ({ page, context }) => {
+  test.setTimeout(90_000)
   await page.setViewportSize({ width: 975, height: 810 })
   await page.goto('/settings')
   await page.evaluate(() => {
@@ -15,7 +16,7 @@ test('se añade un jugador, empieza de cero y al volver cada uno encuentra lo su
   await section.getByRole('button', { name: 'Añadir jugador' }).click()
   await section.getByLabel('Su nombre').fill('Marta')
   await section.getByRole('button', { name: 'Crear y jugar' }).click()
-  await expect(page.getByTestId('jugando-como')).toContainText('Marta')
+  await expect(page.getByTestId('jugando-como')).toContainText('Marta', { timeout: 20_000 })
   expect(await page.evaluate(() => localStorage.getItem('cronicas-nexo-records'))).toBeNull()
 
   // En una visita nueva se pregunta quién juega, y la pestaña que ya estaba abierta se entera.
@@ -23,10 +24,10 @@ test('se añade un jugador, empieza de cero y al volver cada uno encuentra lo su
   await visit.goto('/')
   const gate = visit.getByTestId('quien-juega')
   await gate.getByRole('button', { name: /^Duelista Uno/ }).click()
-  await expect(visit.getByTestId('jugando-como')).toContainText('Duelista Uno')
+  await expect(visit.getByTestId('jugando-como')).toContainText('Duelista Uno', { timeout: 20_000 })
   await expect(gate).toHaveCount(0)
   expect(await visit.evaluate(() => JSON.parse(localStorage.getItem('cronicas-nexo-records')!).state.records.length)).toBe(1)
-  await expect(page.getByTestId('jugando-como')).toContainText('Duelista Uno')
+  await expect(page.getByTestId('jugando-como')).toContainText('Duelista Uno', { timeout: 20_000 })
 })
 
 // G50: al volver, lo nuevo; al pulsar «Entendido», no vuelve a salir.

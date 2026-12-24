@@ -368,3 +368,8 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 293. 🟢 Varios jugadores en el mismo ordenador, cada uno con lo suyo (G48)
 294. 🟢 Mando de consola: menús y partida entera, con vibración (G49)
 295. 🟢 Escape no quitaba la pausa
+296. 🟢 Pantalla de resultado en dos columnas: los botones y los premios se ven sin desplazar
+297. 🟢 El retrato de quien gana tapaba el título cuando la lámina era vertical (visto por Codex)
+298. 🟢 Elecciones sin opciones: ya no se pregunta por nada (dos Tabernas del Sin Puerto, visto por Codex)
+299. 🟢 La IA contesta si una carta suya le pide elegir en tu turno
+300. 🟢 «Mazo» y «Descarte» salían cortados en la ventana de 975 px (visto por Codex)

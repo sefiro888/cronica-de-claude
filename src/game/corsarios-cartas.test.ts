@@ -270,6 +270,14 @@ describe('Corsarios · turno a turno', () => {
     }
   });
 
+  it('dos Tabernas del Sin Puerto y un solo herido: la segunda no pregunta por nadie', () => {
+    const turn = nextTurn(corsarios({ board: [mine('t1', 'corsarios-taberna-del-sin-puerto', 0, 7), mine('t2', 'corsarios-taberna-del-sin-puerto', 1, 7),
+      ally('a', 3, 6, { currentHealth: 3 })] }));
+    expect(options(turn)).toEqual(['a']);
+    const healed = choose(turn, { pieceId: 'a' });
+    expect([life(healed, 'a'), pending(healed), healed.activePlayer]).toEqual([4, undefined, 'player']);
+  });
+
   it('Taberna del Sin Puerto: eliges a qué unidad dañada curar 1', () => {
     const turn = nextTurn(corsarios({ board: [mine('t', 'corsarios-taberna-del-sin-puerto', 0, 7), ally('a', 3, 6, { currentHealth: 3 }), ally('b', 4, 5, { currentHealth: 1 }), ally('sana', 6, 6)] }));
     expect([...options(turn)].sort()).toEqual(['a', 'b']);
