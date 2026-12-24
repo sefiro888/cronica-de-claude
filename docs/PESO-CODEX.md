@@ -57,3 +57,7 @@ No se han marcado archivos como huérfanos. Muchas rutas se construyen a partir 
 Con `npm run preview -- --port 4310`, Chromium a 1366×768, dos contextos nuevos y espera hasta el primer encabezado o tablero visible. La portada tardó 3214 ms y recibió 4 280 814 bytes declarados en 40 respuestas. La ruta de batalla tardó 4230 ms y recibió 704 514 bytes declarados en 36 respuestas. Solo se contaron respuestas con `Content-Length`. El equipo estaba bajo carga. El procedimiento está en `tools/pruebas/medir-carga.mjs`.
 
 No se cambió `vite.config.ts` ni se eliminaron archivos porque no hay una segunda medición que pruebe mejora.
+
+## Candidatos revisados sin borrar
+
+`public/assets/cards/art/sabueso-brasa-pilot.png` pesa 2531 KiB. No aparece en `src/`, `vite/`, `tools/` ni en las rutas de arte por identificador de carta. El identificador jugable es `sabueso-brasa`, por lo que `-pilot` parece una prueba antigua. Falta comprobar referencias externas antes de retirarlo. Los vídeos `nexo-1080.mp4` y `nexo-ligera.mp4` sí se usan: [OpeningCinematic](../src/intro/OpeningCinematic.tsx) elige uno según anchura y ahorro de datos. Reducir su peso podría ahorrar decenas de MiB, pero primero hay que comparar calidad de imagen y tiempo de arranque.
