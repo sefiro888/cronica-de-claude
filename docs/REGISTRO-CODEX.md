@@ -7,7 +7,7 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | --- | --- |
 | 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | Parcial |
 | 2 · 744 cartas probadas desde su texto (16 facciones) | Parcial |
-| 3 · Escenarios: capturas y losas | ⬜ |
+| 3 · Escenarios: capturas y losas | Parcial |
 | 4 · Caza de fallos | ⬜ |
 | 5 · Retratos de segundos comandantes (19) | ⬜ |
 | 6 · Batería de navegador | ⬜ |
@@ -16,6 +16,10 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 9 · Textos en inglés | ⬜ |
 | 10 · Guías técnicas | ⬜ |
 | 11 · Ronda continua | ⬜ |
+
+## 24 de diciembre · 3
+
+Prueba bajo demanda en 1366 × 768. RUN_REFERENCIAS=1 con E2E_PORT=4320 y --update-snapshots crea las bases locales por GPU. Verificada Caldera tras detectar y descartar una captura vacía. Medición de Caldera con RUN_DRAWCALLS=1, 239 llamadas y 142637 triángulos. Mantengo las losas porque falta probar equivalencia en selección y despliegue. Tanda completa en curso.
 
 ## 24 de diciembre · 1
 

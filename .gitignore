@@ -42,3 +42,6 @@ tools/blender/preview_obstacle_source.py
 tools/local/
 
 tools/intro/__pycache__/
+
+# Las capturas WebGL dependen del controlador local.
+/e2e/escenarios-referencia.spec.ts-snapshots/
