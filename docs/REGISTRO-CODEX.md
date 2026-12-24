@@ -76,3 +76,7 @@ Tres temas de 70 s generados con Sound, normalizados y convertidos a Ogg Vorbis.
 - Bloque 11. Preparada prueba de partidas completas para 975×810 y 1920×1080.
 
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
+
+## 24 de diciembre · ronda 11, Furia
+
+Primera partida dirigida a 975×810, semilla 106, llegó al turno 40 pero quedó sin progresar con la IA marcada como activa y la pantalla anunciando «Tu turno». Captura y pasos en HALLAZGOS-CODEX.md. La prueba a 1920 se interrumpió después del fallo por límite de tiempo. No se cuenta como partida completa.
