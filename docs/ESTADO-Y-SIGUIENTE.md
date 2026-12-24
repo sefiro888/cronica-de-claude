@@ -34,7 +34,11 @@ porque la IA perdía con ellos. Medido: en el turno 5 tenía 8 criaturas y 72 de
 - **Para Normal, Difícil y Maestro**: ve el remate que pide mover antes de golpear (`lethalAction`), defiende primero una
   amenaza mortal, sigue pensando después de robar carta (solo con lo que ya tenía en la mano), valora los parapetos si hay tiradores
   enfrente y sabe a quién apuntar con Primera Gesta, Rescate a Tiempo, Sin Honor y las cartas que devuelven a la mano.
-- **Finales de partida**: el aliento de dragones y serpientes sale del color de su pueblo; el fuego queda para Furia.
+- **Finales de partida**: el aliento de dragones y serpientes sale del color de su pueblo; el fuego queda para Furia y Fimbul echa hielo.
+
+**Pruebas**: tipos, estilo, 2.749 pruebas y compilación en verde; en navegador, una partida entera, `battle-ui`, Corsarios,
+chispas de Goblins, duelos y rutas de los pueblos nuevos. Finales con dragón vistos en pantalla a 975 × 810 y, el de Jade, a 1920 × 1080.
+**Publicado** en `origin/main` el 24 de diciembre. Sin probar: una partida de una persona contra el Colosos nuevo.
 
 ## Revisión de la rama de Codex (24 de diciembre de 2026, 17:15, Claude) — VIGENTE
 
