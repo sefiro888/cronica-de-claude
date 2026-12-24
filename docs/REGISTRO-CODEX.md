@@ -118,3 +118,7 @@ Minotauros contra Orcos, semilla 18, terminó en derrota en turno 26 y 129 accio
 ## 24 de diciembre · ronda 11, Kalevala
 
 Kalevala contra Orcos, semilla 18, en escenario automático de lago, terminó en derrota en turno 32 tras 115 acciones propias en 975×810 y 1920×1080. Los Nexos finales fueron 0/34; el rival conservó toda su vida. Las dos pruebas pasaron en 7,6 minutos, incluido «Repetir». La captura del primer turno se tomó antes de que terminase de dibujarse el tablero; la pantalla final sí lo muestra. La ronda dirigida guardará además una captura tras 25 acciones en las siguientes facciones.
+
+## 24 de diciembre · ronda 11, Marea
+
+Marea contra Orcos, semilla 18, en escenario automático costero, terminó en derrota en turno 26 y 86 acciones propias en ambas resoluciones. Los Nexos finales fueron 0/34. Las dos pruebas pasaron en 5,7 minutos y las capturas tras 25 acciones muestran el tablero completo en 975×810 y 1920×1080. El juego no mostró errores de página. Para evitar repetir siempre el mismo cruce, la ronda dirigida acepta ahora `RONDA_RIVAL`; se usará Furia como rival de Olimpo.
