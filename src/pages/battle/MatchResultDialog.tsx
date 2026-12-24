@@ -215,6 +215,10 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           {props.onReview && <button type="button" className={styles.reviewButton} onClick={props.onReview} data-testid="repasar">🔎 Repasar la partida: qué la decidió y volver a intentarlo</button>}
         </div>
         <div className={styles.account} data-testid="relato-partida">
+          {/* En PvP la revancha exige que los dos lados la pidan: uno solo
+              repitiendo no basta, sería jugar contra un rival que no lo sabe.
+              Va lo primero: quien pierde tiene que elegir campo. */}
+          {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={props.rematchSelf} />}
           <HealthChart history={props.healthHistory} me={props.me} />
           {advice && <p className={styles.defeatAdvice} data-testid="defeat-advice"><strong>Para la próxima:</strong> {advice}</p>}
           {mvp && contributionScore(mvp) > 0 && (
@@ -298,9 +302,6 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             </div>
           )}
           {!practice && props.leagueNote && <p className={styles.leagueNote} data-testid="nota-liga">{props.leagueNote}</p>}
-          {/* En PvP la revancha exige que los dos lados la pidan: uno solo
-              repitiendo no basta, sería jugar contra un rival que no lo sabe. */}
-          {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={props.rematchSelf} />}
           {!practice && <MatchSurvey seed={props.match.seed} won={won} />}
           {/* Para quien quiera conservarla o contar un problema: a mano, sin competir con lo demás. */}
           <div className={styles.resultExtras}>

@@ -82,3 +82,25 @@ Tamaño orientativo de cada una: 🔹 pequeña · 🔷 mediana · 🟦 grande.
 - 🟢 G48 🔷 · **Varios jugadores en el mismo PC.** Cada persona con su colección, sus mazos y su progreso.
 - 🟢 G49 🟦 · **Mando de consola.** Jugar entera la partida con un mando, desde el sofá.
 - 🟢 G50 🔹 · **Lo nuevo desde tu última partida.** Al volver, dos líneas con lo que ha cambiado mientras no estabas.
+
+## Añadidas por el propietario (24 de diciembre, tarde)
+
+**Solo apuntadas: no se empiezan hasta que él lo diga.** Nacen de ver los finales de partida (G35).
+
+- ⬜ G51 ⭐ 🟦 · **La entrada de las estrellas, en vídeo.** Al poner en el tablero una carta estrella sale un clip suyo
+  de dos o tres segundos. El propietario prefiere que sea al entrar y no al atacar: pasa una vez y no frena cada golpe.
+  - **Cuántas**: una mítica por pueblo, 28 (Alba no tiene ninguna: iría su Campeón de más Ataque). Se empieza por 6 u 8 para ver cómo queda antes de encargar el resto.
+  - **Quién hace qué**: los clips, Gemini, a partir de la ilustración de la carta; el encargo con cada texto e imagen, Claude.
+  - **Cómo se ve**: a pantalla completa, con el nombre de la carta en marfil y la luz de su pueblo, y se funde con la mesa
+    justo cuando la carta cae en su casilla. Un clic lo salta.
+  - **Una vez por carta y partida.** Si vuelve a la mano y sale otra vez, entra como cualquier otra.
+  - **En la sala** lo ven los dos, y nadie espera a nadie: es presentación, el motor ya ha resuelto la jugada.
+  - **Peso**: MP4 de 1280 × 720, sin sonido propio (suena la entrada que ya tiene), alrededor de 1 MB cada uno. Se piden
+    solo los de los dos mazos que se enfrentan, mientras dura la presentación. Si uno no ha llegado, sale la escena de G52.
+  - **Ajustes**: «Vídeos de entrada», y apagados con «Movimiento reducido».
+- ⬜ G52 ⭐ 🔷 · **La escena del golpe.** Lo mismo que ya se ve al rematar un Nexo, pero en un ataque: la ilustración entra
+  grande por un lado, cruza la marca de su arma (zarpazo, tajo, fuego, disparo) con el color del pueblo y se lee el daño.
+  - **Cuántas**: dos por pueblo, 56: sus unidades míticas y, donde no lleguen a dos, la de más Ataque.
+  - **Cuándo**: la primera vez que ataca cada una en la partida. Las demás veces, el duelo de siempre.
+  - **Cuánto**: algo más de un segundo, y un clic la salta. Sustituye al duelo en ese golpe, no se suma.
+  - **Arte**: ninguno nuevo. Reutiliza `finaleMark` y `finaleMarks.ts`, que ya sirven para los 28 pueblos.
