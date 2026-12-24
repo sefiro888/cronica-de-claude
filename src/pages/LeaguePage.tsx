@@ -14,6 +14,7 @@ import { usePreferences } from '../store/preferences'
 import { useMatchStore } from '../store/match'
 import { leagueMatchIsPrepared, leagueMatchKey } from '../league/battle'
 import styles from './LeaguePage.module.css'
+import { callCommander } from '../services/commanderCalls'
 
 /**
  * Liga contra la IA (checklist 263). Tres momentos:
@@ -260,7 +261,7 @@ export function LeaguePage() {
               <span>Al mando</span>
               {leaders.map((option) => (
                 <button key={option.id} type="button" aria-pressed={option.id === leader.id} data-selected={option.id === leader.id || undefined}
-                  onClick={() => setCommander(chosenDeck.id, option.id)} title={option.rules}>
+                  onClick={() => { setCommander(chosenDeck.id, option.id); callCommander(option) }} title={option.rules}>
                   {option.name}
                 </button>
               ))}

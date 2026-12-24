@@ -4,13 +4,12 @@ import { canPayOffering, offeringOf } from './duna'
 import {
   applyAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves,
   spellNeedsPiece, validSpellTargets,
-  usableCards,
 } from './engine'
 import { withUnseenRefill } from './unseenDraws'
 import { settleHandChoices } from './aiChoices'
 import { currentAttack } from './attack'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
-import { isBlocked } from './terrain'
+import { givesCover, isBlocked } from './terrain'
 import { textActive } from './pieceText'
 import type { AiMemory, BoardPiece, GameAction, MatchState, PlayerId, Position } from './types'
 
@@ -32,11 +31,15 @@ import type { AiMemory, BoardPiece, GameAction, MatchState, PlayerId, Position }
 const opponent = (seat: PlayerId): PlayerId => seat === 'player' ? 'ai' : 'player'
 const reach = (a: Position, b: Position): number => Math.abs(a.x - b.x) + Math.abs(a.y - b.y)
 
+/** Cuánto se aparta una casilla de las columnas centrales; sin empates, para que la elección no cambie de una vez a otra. */
+const offCentre = ({ x }: Position): number => Math.abs(x - (BOARD_SIZE - 1) / 2) + x * 0.01
 /** Pesos ajustados jugando la IA contra sí misma, no a ojo. */
 export const STRATEGY = {
   body: 3, attack: 1.6, health: 1.15,
   card: 1.9, instant: 2.6, resource: 2.2,
   advance: 0.34,
+  /** Estar a cubierto, con tiradores enfrente. */
+  shelter: 0.3,
   /** Parte del valor que se da por perdida si el rival puede destruirla en su turno. */
   hanging: 0.55, hangingByTwo: 0.3,
   /** Parte del valor de lo que yo podré destruir en mi próximo turno. */
@@ -147,7 +150,51 @@ const siegePower = (state: MatchState, side: readonly Read[], seat: PlayerId): n
 }
 
 /** Carácter y costumbres: inclinan la balanza, sin llegar a decidir por sí solos. */
-export interface StrategyMood { readonly siege: number; readonly besieged: number; readonly hunting: number }
+export interface StrategyMood {
+  readonly siege: number; readonly besieged: number; readonly hunting: number
+  /** Prisa: cuánto más pesan avanzar y golpear al Nexo rival. Ver `growingHaste`. */
+  readonly push?: number
+  /** Arrojo: con ventaja clara duele menos que caiga una de las propias. Ver `pressAdvantage`. */
+  readonly daring?: number
+}
+
+/**
+ * A partir de aquí la IA normal tiene cada vez más prisa. Mira poco por
+ * delante, así que sin esto se conformaba con rehacer su ejército: una de cada
+ * seis partidas no acababa nunca. Con ello se acortan una cuarta parte y no
+ * juega peor (24 de diciembre de 2026).
+ */
+const PATIENCE_TURN = 14
+export const growingHaste = (turn: number): number => Math.min(4, 1 + Math.max(0, turn - PATIENCE_TURN) * 0.08)
+
+/**
+ * Pasada la mitad de una partida normal, quien espera aburre. Dos ejércitos de
+ * veinte criaturas se quedaban mirándose hasta el turno cien porque el primero
+ * en cruzar siempre perdía alguna: cada turno importa un poco menos perderla.
+ */
+const STANDOFF = { from: 28, step: 0.06, most: 3 }
+export const standoffNerve = (turn: number): number => Math.min(STANDOFF.most, 1 + Math.max(0, turn - STANDOFF.from) * STANDOFF.step)
+
+/**
+ * Con mucha más tropa en la mesa hay que ir a por el Nexo, no seguir juntando
+ * más. Sin esto, Difícil y Maestro llegaban a tener veinte criaturas contra
+ * cuatro sin salir de su mitad, y acababan perdiendo (24 de diciembre de 2026).
+ */
+const LEAD = { from: 0.4, gain: 1.2, most: 2.5 }
+export const pressAdvantage = (state: MatchState, me: PlayerId): number => {
+  let mine = 0
+  let theirs = 0
+  for (const piece of state.board) {
+    const card = CARD_BY_ID[piece.cardId]
+    if (card?.type !== 'unit') continue
+    const body = Math.max(0, (card.attack ?? 0) + piece.attackModifier) + piece.currentHealth
+    if (piece.owner === me) mine += body
+    else theirs += body
+  }
+  // Los veinte puntos de más: al empezar, dos criaturas contra una no son una ventaja.
+  return 1 + Math.min(LEAD.most, Math.max(0, (mine - theirs) / (theirs + 20) - LEAD.from) * LEAD.gain)
+}
+
 export const strategyMood = (personality: 'aggressive' | 'guarded' | 'opportunist' | undefined, memory?: AiMemory): StrategyMood => {
   // Contra quien va siempre al Nexo hay que cubrirse; contra quien no lo
   // toca, se puede apretar más.
@@ -186,7 +233,8 @@ export const strategicValue = (state: MatchState, me: PlayerId, memory?: AiMemor
   const enemy = state.players[foe]
   const mine: Read[] = []
   const theirs: Read[] = []
-  let value = nexusWorth(own.nexusHealth) - nexusWorth(enemy.nexusHealth)
+  const push = mood.push ?? 1
+  let value = nexusWorth(own.nexusHealth) - nexusWorth(enemy.nexusHealth) * push
     + (own.resources.length - enemy.resources.length) * STRATEGY.resource - enemy.hand.length * STRATEGY.card
   for (const { cardId } of own.hand) value += CARD_BY_ID[cardId]?.type === 'instant' ? STRATEGY.instant : STRATEGY.card
   for (const piece of state.board) {
@@ -194,12 +242,16 @@ export const strategicValue = (state: MatchState, me: PlayerId, memory?: AiMemor
     if (!read) continue
     const side = piece.owner === me ? 1 : -1
     ;(side === 1 ? mine : theirs).push(read)
-    value += side * (read.worth + (read.mobile ? (7 - distanceToEnemyNexusRow(piece.owner, piece.position.y)) * STRATEGY.advance : 0))
+    value += side * (read.worth + (read.mobile ? (7 - distanceToEnemyNexusRow(piece.owner, piece.position.y)) * STRATEGY.advance * (side === 1 ? push : 1) : 0))
   }
-  value -= exposure(mine, theirs)
+  // Un parapeto solo vale algo si enfrente hay quien dispare.
+  const sheltered = (side: readonly Read[], shooters: readonly Read[]) => shooters.some((read) => read.range > 1)
+    ? side.filter((read) => read.mobile && givesCover(state, read.piece.position)).length : 0
+  value += (sheltered(mine, theirs) - sheltered(theirs, mine)) * STRATEGY.shelter
+  value -= exposure(mine, theirs) / (mood.daring ?? 1)
   value += exposure(theirs, mine) * STRATEGY.hunting * mood.hunting / STRATEGY.hanging
   const assault = siegePower(state, mine, me)
-  value += Math.min(assault, enemy.nexusHealth) * STRATEGY.siege * mood.siege
+  value += Math.min(assault, enemy.nexusHealth) * STRATEGY.siege * mood.siege * push
   // Lo que puede sacar de la mano con la Esencia de su próximo turno: no se
   // sabe qué lleva, pero apurar la Vida contra una mano llena es temerario.
   const reserve = enemy.hand.length ? Math.min(3, (enemy.resources.length + 1) / 3) : 0
@@ -220,7 +272,7 @@ export interface StrategyBudget {
   readonly replies: number
 }
 
-const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlySet<string>): GameAction[] => {
+const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlySet<string>, known: ReadonlySet<string>): GameAction[] => {
   const attacks: GameAction[] = []
   const spells: GameAction[] = []
   const deploys: GameAction[] = []
@@ -230,7 +282,7 @@ const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlyS
   const seen = new Set<string>()
   for (const instance of state.players[me].hand) {
     const card = CARD_BY_ID[instance.cardId]
-    if (!card || card.type === 'mana' || skipped.has(instance.instanceId) || seen.has(instance.cardId)) continue
+    if (!card || card.type === 'mana' || skipped.has(instance.instanceId) || !known.has(instance.instanceId) || seen.has(instance.cardId)) continue
     if (card.effects.some((effect) => effect.kind === 'spark') || !canPlayHandCard(state, me, card, instance)) continue
     seen.add(instance.cardId)
     const offering = offeringOf(card)
@@ -243,9 +295,10 @@ const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlyS
       }
       const lure = (cell: Position) => foes.length ? Math.min(...foes.map((piece) => reach(piece.position, cell))) : 0
       const cells = [...getValidDeploymentPositions(state, me)]
-      const ahead = [...cells].sort((a, b) => distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y) || lure(a) - lure(b) || a.x - b.x).slice(0, 3)
-      const close = [...cells].sort((a, b) => lure(a) - lure(b) || a.x - b.x).slice(0, 3)
-      const far = [...cells].sort((a, b) => lure(b) - lure(a) || a.x - b.x).slice(0, 2)
+      // A igualdad, el centro: por orden de casilla se amontonaba todo en la columna izquierda.
+      const ahead = [...cells].sort((a, b) => distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y) || lure(a) - lure(b) || offCentre(a) - offCentre(b)).slice(0, 3)
+      const close = [...cells].sort((a, b) => lure(a) - lure(b) || offCentre(a) - offCentre(b)).slice(0, 3)
+      const far = [...cells].sort((a, b) => lure(b) - lure(a) || offCentre(a) - offCentre(b)).slice(0, 2)
       for (const position of new Set([...ahead, ...close, ...far])) deploys.push({ ...action, position })
     }
   }
@@ -312,6 +365,9 @@ const answerTurn = (from: MatchState, me: PlayerId, simulate: (state: MatchState
   return state
 }
 
+/** Jugadas que se miran siempre, tarde lo que tarde el ordenador: en uno normal son unos pocos milisegundos. */
+const LEAST_STUDIED = 16
+
 interface Node {
   readonly state: MatchState
   readonly first?: GameAction
@@ -336,12 +392,17 @@ export const planStrategicAction = (
   let remaining = budget.maxSimulations
   // Si va a simular respuestas, la búsqueda deja tiempo para ellas.
   let deadline = (budget.maxMs ?? 0) * (budget.replies > 1 ? 0.65 : 1)
-  const exhausted = () => remaining <= 0 || (budget.maxMs !== undefined && performance.now() - start >= deadline)
+  // El reloj solo cuenta después de unas cuantas: con el ordenador ocupado, la IA jugaba a ciegas.
+  let studied = 0
+  const exhausted = () => remaining <= 0 || (budget.maxMs !== undefined && studied >= LEAST_STUDIED && performance.now() - start >= deadline)
   const simulate = (from: MatchState, action: GameAction) => {
     remaining -= 1
+    studied += 1
     const result = applyAction(from, action)
     return result.ok ? { ...withUnseenRefill(from, settleHandChoices(result.state), me), animations: [] } : undefined
   }
+  // Tras robar se sigue pensando, pero solo con las cartas que ya estaban en la mano.
+  const known = new Set(state.players[me].hand.map((instance) => instance.instanceId))
   const root: Node = { state: { ...state, animations: [] }, score: strategicValue(state, me, memory, mood) }
   const leaves: Node[] = [root]
   let frontier: Node[] = [root]
@@ -350,7 +411,7 @@ export const planStrategicAction = (
     const share = Math.ceil(remaining / (budget.depth - depth) / frontier.length)
     for (const node of frontier) {
       let left = depth ? share : remaining
-      for (const action of strategicCandidates(node.state, me, skipped)) {
+      for (const action of strategicCandidates(node.state, me, skipped, known)) {
         if (left-- <= 0 || exhausted()) break
         const after = simulate(node.state, action)
         if (!after || after.combatRandomState !== node.state.combatRandomState || after.pendingSpark) continue
@@ -359,8 +420,8 @@ export const planStrategicAction = (
         const score = strategicValue(after, me, memory, mood) - (depth + 1) * 0.05
         const child: Node = { state: after, first, score }
         leaves.push(child)
-        // Lo que venga después de robar o de una elección abierta no se sabe.
-        if (!after.pendingDecisions?.length && after.players[me].deck === node.state.players[me].deck) next.push(child)
+        // Lo que venga después de una elección abierta no se sabe.
+        if (!after.pendingDecisions?.length) next.push(child)
       }
     }
     next.sort((a, b) => b.score - a.score)
@@ -410,28 +471,52 @@ export const changesTheBattle = (state: MatchState, action: GameAction): boolean
   return sign(result.state) !== sign(state)
 }
 
+/**
+ * El remate que ya está en la mesa: golpes directos y los que piden dar antes
+ * unos pasos. La búsqueda general reparte sus pruebas entre toda la mano y,
+ * recién robadas diez cartas, podía no llegar a probar el paso que ganaba.
+ */
+export const lethalAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
+  const goal = nexusRow(opponent(me))
+  const strikers = state.board.filter((piece) => {
+    const card = CARD_BY_ID[piece.cardId]
+    return piece.owner === me && !piece.attackedThisTurn && Math.abs(goal - piece.position.y) <= (card?.movement ?? 1) + (card?.range ?? 1) + 1
+      && strikePower(state, piece) > 0
+  })
+  // Dos de margen: hay unidades que suben de Ataque al moverse o al golpear.
+  if (strikers.reduce((sum, piece) => sum + strikePower(state, piece), 0) + 2 < state.players[opponent(me)].nexusHealth) return undefined
+  const ready = new Set(strikers.filter((piece) => getValidAttacks(state, piece.instanceId).canAttackNexus).map((piece) => piece.instanceId))
+  let now = state
+  let first: GameAction | undefined
+  for (const { instanceId } of [...strikers].sort((a, b) => Number(ready.has(b.instanceId)) - Number(ready.has(a.instanceId)))) {
+    const strike: GameAction = { type: 'attack-nexus', playerId: me, attackerId: instanceId }
+    const walks: readonly (Position | undefined)[] = getValidAttacks(now, instanceId).canAttackNexus ? [undefined]
+      : [...getValidMoves(now, instanceId)].sort((a, b) => distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y)).slice(0, 4)
+    for (const to of walks) {
+      const step: GameAction | undefined = to && { type: 'move', playerId: me, pieceId: instanceId, to }
+      const walked = step ? applyAction(now, step) : undefined
+      if (step && !walked?.ok) continue
+      const hit = applyAction(walked?.ok ? walked.state : now, strike)
+      if (!hit.ok) continue
+      first ??= step ?? strike
+      now = { ...hit.state, animations: [] }
+      break
+    }
+    if (now.winner) return now.winner === me ? first : undefined
+  }
+  return undefined
+}
+
 /** Ganancia inmediata de una jugada según la valoración estratégica. */
 export const actionGain = (state: MatchState, action: GameAction, me: PlayerId, memory?: AiMemory, mood: StrategyMood = CALM): number => {
   const result = applyAction(state, action)
   return result.ok ? strategicValue(withUnseenRefill({ ...state, animations: [] }, result.state, me), me, memory, mood) - strategicValue(state, me, memory, mood) : Number.NEGATIVE_INFINITY
 }
 
-/**
- * Con una sola carta que usar, jugarla trae diez nuevas: guardarla «para un
- * blanco mejor» deja de tener sentido. Devuelve la mejor forma de gastarla.
- */
-export const emptyHandPlay = (state: MatchState, me: PlayerId, skipped: ReadonlySet<string>): GameAction | undefined => {
-  if (usableCards(state.players[me].hand) !== 1) return undefined
-  let best: { action: GameAction; gain: number } | undefined
-  for (const action of strategicCandidates(state, me, skipped)) {
-    if (action.type !== 'play-card') continue
-    const gain = actionGain(state, action, me)
-    if (gain > 0 && (!best || gain > best.gain)) best = { action, gain }
-  }
-  return best?.action
-}
-
-export const STRATEGY_BUDGET: Readonly<Record<'hard' | 'master', StrategyBudget>> = {
+export const STRATEGY_BUDGET: Readonly<Record<'normal' | 'hard' | 'master', StrategyBudget>> = {
+  // Ve la jugada buena y, a veces, la que la prepara: mira pocas, dos seguidas como mucho y sin
+  // imaginar la respuesta. Con 40 se acercaba demasiado a Difícil.
+  normal: { maxSimulations: 24, maxMs: 14, width: 2, depth: 2, replies: 0 },
   hard: { maxSimulations: 160, maxMs: 26, width: 3, depth: 3, replies: 0 },
   master: { maxSimulations: 900, maxMs: 90, width: 8, depth: 5, replies: 8 },
 }

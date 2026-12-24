@@ -6,7 +6,7 @@
   z-index: 80;
   overflow: hidden;
   background: #05060a;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   animation: introLife var(--life) ease forwards;
 }
 .side {

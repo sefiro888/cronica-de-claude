@@ -1,7 +1,7 @@
 .rules { display: grid; gap: 6px; margin-bottom: 8px; }
 .rules button {
   min-height: 34px; padding: 5px 10px; border: 1px solid #ffffff2e; border-radius: 5px; background: #ffffff0d;
-  color: #d3cbb6; font: 700 12px/1.2 system-ui, sans-serif; cursor: pointer; transition: background .15s ease, border-color .15s ease;
+  color: #d3cbb6; font: 700 12px/1.2 system-ui, sans-serif; cursor: var(--cursor-press, pointer); transition: background .15s ease, border-color .15s ease;
 }
 .rules button:hover { border-color: var(--gold); background: #d7b46724; color: #fff0c8; }
 .rules button:focus-visible { outline: 2px solid #a6e2ff; outline-offset: 2px; }

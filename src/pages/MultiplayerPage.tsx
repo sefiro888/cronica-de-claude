@@ -17,6 +17,7 @@ import { FactionSigil } from '../components/FactionSigil'
 import { DuelTermsPanel } from './multiplayer/DuelTermsPanel'
 import { duelistName, FaceOff } from './multiplayer/FaceOff'
 import styles from './MultiplayerPage.module.css'
+import { callCommander } from '../services/commanderCalls'
 
 type Mode = 'idle' | 'hosting' | 'joining'
 
@@ -260,7 +261,7 @@ export function MultiplayerPage() {
                   className={styles.deckOption}
                   data-selected={option.id === chosen.id}
                   aria-pressed={option.id === chosen.id}
-                  onClick={() => preferences.setCommander(deck.id, option.id)}
+                  onClick={() => { preferences.setCommander(deck.id, option.id); callCommander(option) }}
                   title={option.rules}
                 >
                   {option.name}

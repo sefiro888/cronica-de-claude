@@ -3,7 +3,7 @@
 .input { width: 100%; padding: 10px 12px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 5px; background: #05070c; color: #f3e7cc; font-size: 16px; }
 .input:focus { outline: 2px solid #e8c477; outline-offset: 1px; }
 .results { margin: 8px 0 0; padding: 0; list-style: none; max-height: 50vh; overflow-y: auto; }
-.results button { display: flex; width: 100%; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 0; border-radius: 4px; background: transparent; color: #eadfc6; text-align: left; cursor: pointer; }
+.results button { display: flex; width: 100%; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 0; border-radius: 4px; background: transparent; color: #eadfc6; text-align: left; cursor: var(--cursor-press, pointer); }
 .results button[data-active] { background: rgba(215, 180, 103, 0.16); }
 .results small { color: #9b958a; }
 .empty { padding: 8px 10px; color: #9b958a; }

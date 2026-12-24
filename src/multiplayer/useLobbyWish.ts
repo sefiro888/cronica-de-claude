@@ -3,6 +3,7 @@ import { type OptionalRuleId } from '../game'
 import { useProfile } from '../components/useProfile'
 import { useDecks } from '../store/decks'
 import { useDuel } from '../store/duel'
+import { useKeepsakes } from '../store/keepsakes'
 import { rankFromWins } from '../store/factionRank'
 import { usePreferences } from '../store/preferences'
 import { useProgress } from '../progress/store'
@@ -21,6 +22,7 @@ export const useLobbyWish = () => {
   const { title } = useProfile()
   const wins = useProgress((state) => state.factionWins[deck.faction] ?? 0)
   const backId = useProgress((state) => state.backId)
+  const standard = useKeepsakes((state) => state.standard)
   // Tu rival ve que traes mazo propio y cómo se llama, no qué cartas lleva.
   const deckName = useDecks(() => ownPeerDeck(deck.id).deckName)
   // El campo que ya tenías elegido para tus partidas es tu primera propuesta.
@@ -30,9 +32,9 @@ export const useLobbyWish = () => {
   const [series, setSeries] = useState(false)
 
   const wish = useMemo((): LobbyWish => ({
-    duelist: { id: selfId, name: name.trim(), title: title.label, rank: rankFromWins(wins).name, back: backId, deckId: deck.id, commanderId, deckName },
+    duelist: { id: selfId, name: name.trim(), title: title.label, rank: rankFromWins(wins).name, back: backId, standard, deckId: deck.id, commanderId, deckName },
     arenas, veto, rules, series,
-  }), [selfId, name, title.label, wins, backId, deck.id, commanderId, deckName, arenas, veto, rules, series])
+  }), [selfId, name, title.label, wins, backId, standard, deck.id, commanderId, deckName, arenas, veto, rules, series])
 
   return {
     wish,

@@ -9,10 +9,10 @@
 .hard p { margin: 7px 0 12px; color: #dfd5bd; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
 .hard .habit { color: #cfe9d8; }
 .hard .habit b { color: #a9efc4; }
-.hard button { min-height: 38px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--accent) 70%, #fff); background: #0008; color: #fff3d8; font: 700 14px var(--display); cursor: pointer; }
+.hard button { min-height: 38px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--accent) 70%, #fff); background: #0008; color: #fff3d8; font: 700 14px var(--display); cursor: var(--cursor-press, pointer); }
 .hard button:hover { background: color-mix(in srgb, var(--accent) 40%, #0008); }
 .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.all button { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 5px 12px 8px 8px; border: 0; background: #ffffff0a; color: #f0e6cf; font: 600 15px var(--display); text-align: left; cursor: pointer; }
+.all button { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 5px 12px 8px 8px; border: 0; background: #ffffff0a; color: #f0e6cf; font: 600 15px var(--display); text-align: left; cursor: var(--cursor-press, pointer); }
 .all button:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .all b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .all span { font-variant-numeric: tabular-nums; }

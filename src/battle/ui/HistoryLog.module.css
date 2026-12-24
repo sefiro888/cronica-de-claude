@@ -8,7 +8,7 @@
   border: 0;
   color: #8d8a82;
   background: none;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.18em;
@@ -29,7 +29,7 @@
 .filters { display: flex; gap: 4px; padding: 0 17px 8px; }
 .filters button {
   padding: 2px 8px; border: 1px solid rgba(215, 180, 103, 0.3); border-radius: 3px;
-  background: none; color: #8d8a82; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer;
+  background: none; color: #8d8a82; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; cursor: var(--cursor-press, pointer);
 }
 .filters button[aria-pressed='true'] { color: var(--ivory); border-color: var(--gold); background: rgba(215, 180, 103, 0.12); }
 .latest { margin: 0; padding: 0 17px 12px; color: #8a877f; font-size: 10px; line-height: 1.45; }
@@ -39,7 +39,7 @@
 .thumb { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 3px; object-fit: cover; object-position: 50% 30%; border: 1px solid rgba(215, 180, 103, 0.35); }
 
 /* Mejora 78 · tablero de un turno pasado. */
-.turnLabelButton { padding: 2px 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.turnLabelButton { padding: 2px 0; border: 0; background: none; cursor: var(--cursor-press, pointer); text-align: left; }
 .turnLabelButton:hover, .turnLabelButton:focus-visible { color: #fff2cf; }
 .turnBoard { margin: 4px 0 8px; display: grid; gap: 3px; justify-items: center; }
 .turnBoard figcaption { color: rgba(234, 223, 198, 0.75); font-size: 10px; }
@@ -52,4 +52,4 @@
 /* Mejora 141 · semilla visible para repetir la partida. */
 .seed { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: rgba(234, 223, 198, 0.7); font-size: 10px; }
 .seed code { color: #f3e7cc; }
-.seed button { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; font-size: 10px; cursor: pointer; }
+.seed button { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; font-size: 10px; cursor: var(--cursor-press, pointer); }

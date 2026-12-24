@@ -17,6 +17,7 @@ import { PickPack } from '../components/PickPack'
 import { ComboBook } from './album/ComboBook'
 import { LegendHall } from './album/LegendHall'
 import { Showcase } from './album/Showcase'
+import { StandardStudio } from './album/StandardStudio'
 import { WishList } from './album/WishList'
 import { VariantHall } from './album/VariantHall'
 import styles from './AlbumPage.module.css'
@@ -121,6 +122,7 @@ export function AlbumPage() {
         </header>
 
         <Showcase onOpen={setInspected} />
+        <StandardStudio faction={ownFaction} />
 
         <section aria-label="Colección por facción">
           <ul className={styles.shelf}>

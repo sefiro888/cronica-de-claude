@@ -1,4 +1,4 @@
-.aftermath { display: grid; justify-items: center; gap: 6px; margin: 14px 0; color: #cfc9bd; font-size: 14px; line-height: 1.5; text-align: center; }
+.aftermath { display: grid; justify-items: center; gap: 6px; margin: 0 0 18px; padding-bottom: 16px; border-bottom: 1px solid #ffffff14; color: #ded8ca; font-size: 15px; line-height: 1.5; text-align: center; }
 .aftermath strong { color: var(--ivory); font-family: var(--display); font-size: 20px; font-weight: 500; }
 .aftermath label { display: grid; justify-items: center; gap: 6px; }
 .aftermath select {

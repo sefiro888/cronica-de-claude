@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Combo } from '../battle/matchCombos'
+import { readStandard, type Standard } from '../components/standard/standard'
 import { CARD_BY_ID, STARTER_DECKS, type FactionId } from '../game'
 import { isCardDiscovered, useCollection } from './collection'
 import { useRecords, type MatchRecord } from './records'
@@ -28,6 +29,8 @@ interface KeepsakesState {
   readonly wishes: readonly string[]
   /** Las preferidas, en la portada del Álbum. */
   readonly showcase: readonly string[]
+  /** Tu estandarte (G36). Sin él, ondea el de la facción que lleves. */
+  readonly standard?: Standard
   readonly found: Readonly<Record<string, Finding>>
   readonly premieres: Readonly<Record<string, Premiere>>
   /** Tanteo contra cada pueblo de la IA. A diferencia del historial, no se recorta a cincuenta partidas. */
@@ -39,6 +42,7 @@ interface KeepsakesState {
   readonly fallenNemesis?: { readonly faction: FactionId; readonly losses: number }
   toggleWish: (cardId: string) => void
   toggleShowcase: (cardId: string) => void
+  setStandard: (standard: Standard | undefined) => void
   noteMatch: (played: readonly string[], firstTime: readonly string[], outcome: Omit<Premiere, 'at'> & { readonly rival?: FactionId }) => void
   noteCombos: (combos: readonly Combo[], against: string) => void
   clearFresh: () => void
@@ -73,6 +77,7 @@ export const useKeepsakes = create<KeepsakesState>()(
       toggleShowcase: (cardId) => set(({ showcase }) => ({
         showcase: showcase.includes(cardId) ? showcase.filter((id) => id !== cardId) : showcase.length < SHOWCASE_SIZE ? [...showcase, cardId] : showcase,
       })),
+      setStandard: (standard) => set({ standard }),
       noteMatch: (played, firstTime, { rival, against, won }) => set((state) => {
         const at = Date.now()
         const versus = state.versus ?? tallyFromRecords(useRecords.getState().records.slice(1))
@@ -104,12 +109,12 @@ export const useKeepsakes = create<KeepsakesState>()(
     {
       name: 'cronicas-nexo-recuerdos',
       version: 1,
-      partialize: ({ wishes, showcase, found, premieres, versus, combos }) => ({ wishes, showcase, found, premieres, versus, combos }) as KeepsakesState,
+      partialize: ({ wishes, showcase, standard, found, premieres, versus, combos }) => ({ wishes, showcase, standard, found, premieres, versus, combos }) as KeepsakesState,
       merge: (persisted, current) => {
         const saved = recordOf<unknown>(persisted)
         return {
           ...current,
-          wishes: listOf(saved.wishes, MAX_WISHES), showcase: listOf(saved.showcase, SHOWCASE_SIZE),
+          wishes: listOf(saved.wishes, MAX_WISHES), showcase: listOf(saved.showcase, SHOWCASE_SIZE), standard: readStandard(saved.standard),
           found: recordOf<Finding>(saved.found), premieres: recordOf<Premiere>(saved.premieres),
           ...(saved.versus ? { versus: recordOf<Tally>(saved.versus) } : {}),
           combos: Array.isArray(saved.combos) ? (saved.combos as ComboNote[]).filter((note) => Array.isArray(note?.cards) && note.cards.every((id) => CARD_BY_ID[id])) : [],

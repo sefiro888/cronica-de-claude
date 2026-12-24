@@ -10,5 +10,5 @@
 .wishes span { color: #d6cbb0; font-size: 14.5px; }
 .wishes li[data-ready] { box-shadow: inset 0 0 0 1px var(--accent), 0 0 30px -8px var(--accent); }
 .wishes li[data-ready] span { color: #ffe9ad; font-weight: 700; }
-.wishes div > button { justify-self: start; min-height: 38px; padding: 0 16px; border: 0; background: linear-gradient(#ffe5a6, #d7a54a); color: #1d1407; font: 700 14.5px var(--epic); cursor: pointer; }
+.wishes div > button { justify-self: start; min-height: 38px; padding: 0 16px; border: 0; background: linear-gradient(#ffe5a6, #d7a54a); color: #1d1407; font: 700 14.5px var(--epic); cursor: var(--cursor-press, pointer); }
 .wishes button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }

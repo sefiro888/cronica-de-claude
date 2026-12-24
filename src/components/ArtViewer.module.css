@@ -42,7 +42,7 @@
   box-shadow: 0 .4rem 1rem rgba(0,0,0,.4);
   font-size: 1.75rem;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
   transition: color 130ms ease, border-color 130ms ease, transform 130ms ease;
 }
 .close:hover { border-color: #edcf82; color: #fff6db; transform: rotate(4deg) scale(1.04); }

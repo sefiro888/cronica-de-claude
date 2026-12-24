@@ -2,7 +2,7 @@
 .panel { position: relative; z-index: 1; display: grid; gap: 14px; width: min(1120px, 100%, calc((100vh - 190px) * 16 / 9)); }
 .panel header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .panel h2 { margin: 0; font: 600 26px/1.15 var(--display); color: #fdf6e6; text-shadow: 0 0 26px var(--accent); }
-.panel header button { width: 40px; height: 40px; border: 1px solid #ffffff2e; border-radius: 50%; background: #0008; color: #f1e8d6; font-size: 23px; line-height: 1; cursor: pointer; }
+.panel header button { width: 40px; height: 40px; border: 1px solid #ffffff2e; border-radius: 50%; background: #0008; color: #f1e8d6; font-size: 23px; line-height: 1; cursor: var(--cursor-press, pointer); }
 .panel header button:hover { border-color: var(--accent); }
 .screen { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 10px; background: #05070d; box-shadow: 0 30px 90px #000, 0 0 70px color-mix(in srgb, var(--accent) 24%, transparent); }
 .screen canvas, .screen video { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -10,7 +10,7 @@
 .rec { position: absolute; top: 14px; right: 16px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; background: #04060bb8; color: #fdf6e6; font: 600 13px/1 system-ui, sans-serif; }
 .rec::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #ff4b3e; animation: blink 1.1s ease-in-out infinite; }
 .panel footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; min-height: 46px; }
-.panel footer a, .panel footer button { padding: 12px 22px; border: 1px solid #ffffff38; border-radius: 9px; background: #10141f; color: #f6eedf; font: 600 15px/1.2 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.panel footer a, .panel footer button { padding: 12px 22px; border: 1px solid #ffffff38; border-radius: 9px; background: #10141f; color: #f6eedf; font: 600 15px/1.2 system-ui, sans-serif; text-decoration: none; cursor: var(--cursor-press, pointer); }
 .panel footer .main { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 34%, #0c0f18); }
 .panel footer a:hover, .panel footer button:hover { border-color: #fdf6e6; }
 .note { margin: 0; color: #cfc7b8; font: 500 14px/1.5 system-ui, sans-serif; }

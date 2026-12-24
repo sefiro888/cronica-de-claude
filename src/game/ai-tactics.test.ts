@@ -95,7 +95,9 @@ describe('IA de facción en posiciones reproducibles', () => {
     } }
     const first = choose(state)
     expect(first).toMatchObject({ type: 'play-card', cardInstanceId: 'plegaria-al-sol', offering: true })
+    // La Ofrenda roba una carta: el plan no puede acabarse ahí, porque la Balanza ya estaba en la mano.
     const offered = resolve(state, first)
+    expect(offered.players.player.deck.length).toBeLessThan(state.players.player.deck.length)
     const second = choose(offered)
     expect(second).toMatchObject({ type: 'play-card', cardInstanceId: 'balanza-de-maat' })
     expect(resolve(offered, second).board.some((unit) => unit.instanceId === 'amenaza')).toBe(false)
@@ -106,7 +108,9 @@ describe('IA de facción en posiciones reproducibles', () => {
       piece('amenaza', 'gigante-magma', 'ai', 3, 7, { currentHealth: 3 }),
     ])
     expect(chooseBaselineAiAction(state, new Set(), 'normal', 'player')).toMatchObject({ offering: true })
-    expect(choose(state)).toMatchObject({ type: 'play-card', offering: false })
+    const chosen = choose(state)
+    expect(chosen).toMatchObject({ type: 'play-card', cardInstanceId: 'plegaria-al-sol' })
+    expect(chosen.type === 'play-card' && chosen.offering).toBeFalsy()
   })
 
   it('Goblins resuelve la cara sin blanco si la tirada no tiene objetivos legales', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chooseNextAiAction, runAiTurn } from './ai';
+import { chooseBaselineAiAction, chooseNextAiAction, runAiTurn } from './ai';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, getValidAttacks, spellNeedsPiece, validSpellTargets } from './engine';
@@ -106,7 +106,7 @@ describe('IA: valor del reposicionamiento real', () => {
       piece('enemy', 'oso-forestal', 'player', 3, 6),
       piece('hunter', 'leviatan-de-las-simas', 'ai', 2, 4),
     ]);
-    const action = chooseNextAiAction(state);
+    const action = chooseBaselineAiAction(state);
     expect(action.type).toBe('play-card');
     const pulled = applyAction(state, action);
     expect(pulled.ok).toBe(true);
@@ -115,6 +115,20 @@ describe('IA: valor del reposicionamiento real', () => {
     const result = applyAction(pulled.state, attack);
     expect(result.ok).toBe(true);
     expect(result.state.board.some((unit) => unit.instanceId === 'enemy')).toBe(false);
+  });
+
+  it('si puede cazar la presa andando, el planificador se guarda el conjuro', () => {
+    let state = scenario(['canto-de-la-sirena'], [
+      piece('enemy', 'oso-forestal', 'player', 3, 6),
+      piece('hunter', 'leviatan-de-las-simas', 'ai', 2, 4),
+    ]);
+    for (let step = 0; step < 6; step += 1) {
+      const action = chooseNextAiAction(state, new Set(), 'normal');
+      if (action.type === 'end-turn') break;
+      state = applyAction(state, action).state;
+    }
+    expect(state.board.map((unit) => unit.instanceId)).toEqual(['hunter']);
+    expect(state.players.ai.hand.some((card) => card.cardId === 'canto-de-la-sirena')).toBe(true);
   });
 
   it('prefiere evitar un remate a desplegar una unidad cara', () => {

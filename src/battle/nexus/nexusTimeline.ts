@@ -39,9 +39,13 @@ export const NEXUS_BREAKS = [0.75, 0.5, 0.25] as const
 export const breakCrossed = (before: number, after: number): number | undefined =>
   [...NEXUS_BREAKS].reverse().find((mark) => before > mark && after <= mark && after > 0)
 
-/** Energía visible del cristal mientras cae: se enciende al cargar, estalla y se apaga en brasas. */
-export const fallEnergy = (seconds: number): number => {
+/**
+ * Energía visible del cristal mientras cae: se enciende al cargar, estalla y se
+ * apaga en brasas. Si cae por agotamiento (`quiet`) no carga nada: se va apagando.
+ */
+export const fallEnergy = (seconds: number, quiet = false): number => {
   if (seconds < 0) return 1
+  if (quiet) return Math.max(0.16, 1 - seconds / NEXUS_CHARGE)
   if (seconds < NEXUS_CHARGE) return 1 + (seconds / NEXUS_CHARGE) ** 2 * 3.2
   return Math.max(0.16, 4.4 * Math.exp(-(seconds - NEXUS_CHARGE) * 1.5))
 }

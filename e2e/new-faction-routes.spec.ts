@@ -25,7 +25,8 @@ for (const { faction, scene, shot } of scenes) {
       await page.getByRole('button', { name: /Entrar al tablero/ }).click()
       const canvas = page.getByTestId('battle-board').locator('canvas')
       await expect(canvas).toBeVisible({ timeout: 30_000 })
-      await expect(page.getByText(scene, { exact: true }).first()).toBeVisible()
+      // Sale con la mano inicial, que espera a que acabe la presentación.
+      await expect(page.getByText(scene, { exact: true }).first()).toBeVisible({ timeout: 25_000 })
       const keep = page.getByRole('button', { name: /Conservar las diez/i })
       await keep.waitFor({ state: 'visible', timeout: 15_000 })
       await keep.click()

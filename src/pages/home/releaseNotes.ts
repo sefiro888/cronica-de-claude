@@ -11,6 +11,36 @@ export interface ReleaseNote {
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     date: '24 de diciembre de 2026',
+    title: 'Cada criatura vale lo que cuesta',
+    items: [
+      'Colosos ya no llena la mesa con cuatro Esencias: sus criaturas vuelven a costar lo que pesan. A cambio, su mazo inicial lleva más cazadores y menos muralla.',
+      'Mismo repaso para los demás pueblos: algunas cartas cuestan 1 más o 1 menos, y Enanos, Hongos, Goblins, Minotauros y Corsarios estrenan mazo inicial, más ágil y con más hechizos de daño.',
+      'Arreglado el reparto: muchas de las mejores cartas de cada mazo salían siempre tarde, o siempre pronto. Ahora cualquiera puede aparecer en cualquier momento, sin que vuelvan las rachas de manos vacías.',
+      'Tu rival ataca cuando va por delante: antes podía juntar un ejército y quedarse en su mitad. Las batallas son más cortas y más movidas.',
+      'La dificultad Normal juega mucho mejor: aprovecha lo que tiene a la vista y remata si le dejas. Si aprieta demasiado, Fácil sigue igual de amable.',
+      'En ventanas estrechas, las cartas de tu mano se ven enteras: ya no hay que pasar el ratón para leer su Ataque y su Vida.',
+      'En los finales de partida, el aliento de dragones y serpientes sale del color de su pueblo.',
+    ],
+  },
+  {
+    date: '24 de diciembre de 2026',
+    title: 'El campo de batalla vive a tu hora',
+    items: [
+      'Tu estandarte: diséñalo en el Álbum, con su corte, su dibujo, sus colores y su emblema. Ondea a los dos lados de tu campo en cada partida, y tu amigo también lo ve.',
+      'La hora de verdad: el tablero amanece si juegas por la mañana, se dora al atardecer y de noche tiene luna, con la misma fase que la de fuera. Si prefieres otra luz, se elige en Ajustes.',
+      'Cada comandante tiene su llamada, unas pocas notas suyas que suenan al presentarse, al usar su poder y cuando lo eliges para un mazo.',
+      'Escuchar un lugar: en el Atlas, deja sonando el ambiente de cualquier escenario mientras miras otras secciones o haces otra cosa, con apagado automático si quieres.',
+      'Sonido de noche: los golpes fuertes bajan y lo flojo se oye mejor, para jugar sin molestar. En Ajustes, siempre o solo de 22 a 8 h.',
+      'El final de la partida se ve entero de un vistazo: a la izquierda, quién gana y qué hacer; a la derecha, cómo se decidió y lo que te llevas.',
+      'Varios jugadores en el mismo ordenador: en Ajustes, cada uno con su colección, sus mazos y su progreso, y el juego pregunta quién va a jugar.',
+      'Se puede jugar entero con un mando de consola, con vibración cuando golpean un Nexo. Conéctalo y pulsa un botón.',
+      'Inicio te cuenta lo que ha cambiado desde tu última partida.',
+      'El puntero del ratón cambia con el pueblo que llevas. Se puede quitar en Ajustes.',
+      'Las estructuras tienen vida: humo, antorchas, banderines y gente trabajando, que se van apagando según las derriban.',
+    ],
+  },
+  {
+    date: '24 de diciembre de 2026',
     title: 'La batalla se gana avanzando',
     items: [
       'Partidas más justas: quien juega segundo tiene 1 Esencia más en cada uno de sus cuatro primeros turnos, y varios pueblos que se quedaban atrás o se escapaban han ajustado el coste de algunas cartas y su mazo inicial.',
@@ -18,6 +48,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Rival tapado: en Jugar puedes pedir un contrincante que no se descubre hasta su primer turno.',
       'Cada comandante tiene su manía al jugar. Enfréntate dos veces a un pueblo y la conocerás, con un consejo para aprovecharla.',
       'El libro de cada pueblo: cuatro páginas ilustradas en el Atlas que se abren según ganas con él. Y en el mapa, sus alianzas y sus odios, con su porqué.',
+      'Un final para cada forma de ganar: la marca de la bestia que lo derriba, un sello si fue un hechizo, ceniza si se apaga solo y un latido si ganas por los pelos.',
       'El vídeo de tu mejor jugada: al terminar una partida, un botón vuelve a rodarla y te da un clip listo para mandárselo a quien quieras.',
       'Los comandantes que se conocen se hablan al presentarse, y algunas cartas también, si se encuentran en la mesa.',
       'En Inicio te esperan la carta del día, con un truco para usarla, y el correo de tus comandantes.',

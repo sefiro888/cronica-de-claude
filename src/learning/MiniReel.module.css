@@ -53,10 +53,10 @@
 
 .controls { display: flex; align-items: center; gap: .5rem; }
 .reel[data-compact] .controls { justify-content: center; }
-.controls button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .8rem; border: 1px solid #a3823f; border-radius: 999px; color: #ffe9b8; background: #1a150c; font: inherit; font-size: .85rem; cursor: pointer; }
+.controls button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .8rem; border: 1px solid #a3823f; border-radius: 999px; color: #ffe9b8; background: #1a150c; font: inherit; font-size: .85rem; cursor: var(--cursor-press, pointer); }
 .controls button:hover:not(:disabled) { border-color: #f1d68f; background: #2a2112; }
 .controls button:focus-visible { outline: 2px solid #ffe08a; outline-offset: 2px; }
-.controls button:disabled { opacity: .35; cursor: default; }
+.controls button:disabled { opacity: .35; cursor: var(--cursor-rest, default); }
 .controls .playButton { min-width: 6.6rem; }
 .count { color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
 .story input[type='range'] { width: 100%; accent-color: #d7b467; }

@@ -1,6 +1,6 @@
 import { DiscardFlight, EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
 import { EssenceBursts } from '../battle/ui/EssenceBursts'
-import { factionStageMusic, isFactionStage } from '../battle/scenarios/factionStages'
+import { scenarioMusic } from '../battle/scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
 import { currentAttack } from '../game/attack'
 import { FactionPowers } from './battle/FactionPowers'
@@ -87,6 +87,9 @@ import { useNetworkSync } from '../multiplayer/useNetworkSync'
 import { useYourTurnCall, waitsFor } from '../multiplayer/useYourTurnCall'
 import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
 import { playSynthCue } from '../services/audio'
+import { usePowerCall } from './battle/usePowerCall'
+import { rumble } from '../input/padStore'
+import { useFactionCursor } from '../layout/factionCursor'
 import { REPLAY_MARK } from '../store/match'
 import { threatLinks } from '../battle/threats'
 import { reachSummary, whoReachesCell, whoReachesTarget } from '../battle/reach'
@@ -129,8 +132,10 @@ import { MulliganDialog } from './battle/MulliganDialog'
 import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
 import { FinishingBlow } from './battle/FinishingBlow'
+import { FinaleScene } from './battle/FinaleScene'
 import { useProfile } from '../components/useProfile'
 import { useDuel } from '../store/duel'
+import { useKeepsakes } from '../store/keepsakes'
 import { resolvePlayerDeck } from '../store/decks'
 import { StreakEmblem } from '../components/ProfileBadges'
 import { RankLaurel } from '../components/RankLaurel'
@@ -202,6 +207,9 @@ export function BattlePage() {
   /** Con quién se juega en la sala; en solitario no hay nadie. */
   const duel = useDuel((state) => (room ? state.duel : undefined))
   const duelName = useDuel((state) => (room ? state.name.trim() : ''))
+  const ownStandard = useKeepsakes((state) => state.standard)
+  const rivalStandard = duel?.rival.standard
+  const standards = useMemo(() => ({ [ME]: ownStandard, [RIVAL]: rivalStandard }), [ME, RIVAL, ownStandard, rivalStandard])
   const finishedSeed = room && store.match?.winner ? store.match.seed : undefined
   const finishedWon = store.match?.winner === ME
   useEffect(() => {
@@ -340,6 +348,9 @@ export function BattlePage() {
     }
   }, [match, ME, preferences.muted])
 
+  usePowerCall(match, ME)
+  useFactionCursor(match && COMMANDER_BY_ID[match.players[ME].commanderId]?.faction, Boolean(match))
+
   useEffect(() => {
     if (!match || match.winner !== ME) return
     const ownFaction = COMMANDER_BY_ID[match.players[ME].commanderId]?.faction
@@ -355,6 +366,12 @@ export function BattlePage() {
     }),
   } : undefined, [currentEvent, preferences.animationSpeed, preferences.reducedMotion, preferences.presentationPace])
 
+  useEffect(() => {
+    if (visualEvent?.type !== 'nexus-damage') return
+    // Se nota más el golpe que recibes que el que das.
+    const mine = visualEvent.targetId === `${ME}-nexus`
+    rumble(mine ? 0.9 : 0.45, mine ? 320 : 160)
+  }, [visualEvent, ME])
   useEffect(() => {
     if (!visualEvent || visualEvent.type !== 'draw' || visualEvent.actorId !== ME || !match || preferences.muted) return
     if (lastDrawCueRef.current === visualEvent.id) return
@@ -392,6 +409,10 @@ export function BattlePage() {
     }, preferences.reducedMotion ? 400 : wantsBestReplay ? 1400 : 2000)
     return () => window.clearTimeout(timer)
   }, [finishKey, preferences.reducedMotion, wantsBestReplay])
+
+  // G35: la escena del final acompaña a la caída del Nexo y al respiro de después.
+  const finaleOn = Boolean(match?.winner && store.finale && !preferences.reducedMotion
+    && (currentEvent?.type === 'victory' || (finishKey && resultFor !== finishKey && bestReplayedFor !== finishKey)))
 
   // ── Arrastrar una carta de la mano hasta su casilla ───────────────────────
   // La casilla bajo el cursor se guarda además en un ref porque la consultan
@@ -461,7 +482,7 @@ export function BattlePage() {
     match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined,
   )
   // Capa ambiental generativa del escenario activo (se apaga sola al salir).
-  useSoundtrack(isFactionStage(scenario) ? factionStageMusic[scenario] : scenario === 'puerto-corsarios' ? 'shore' : scenario === 'puerta-profunda' ? 'foundry' : scenario === 'caverna-micelio' || scenario === 'llanura-centauros' || scenario === 'valle-colosos' || scenario === 'laberinto-minotauros' || scenario === 'bestiary-ravine' ? 'grove' : scenario === 'bastion-orcos' ? 'caldera' : scenario === 'solar-court' ? 'duna' : scenario, Boolean(match), match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined, scenario)
+  useSoundtrack(scenarioMusic(scenario), Boolean(match), match ? COMMANDER_BY_ID[match.players[ME].commanderId]?.faction : undefined, scenario)
   // La música se intensifica con la partida: misma tensión que la luz y el clima.
   const musicTension = match ? Math.round(battleStrain(match.turn, (['player', 'ai'] as const).map((id) => ({
     health: match.players[id].nexusHealth, maxHealth: COMMANDER_BY_ID[match.players[id].commanderId]?.nexusHealth ?? 35,
@@ -1398,7 +1419,7 @@ export function BattlePage() {
       const key = event.key.toLowerCase()
       // Mientras se elige, las flechas y Entrar son del tablero y no hay mano.
       if (choice && key !== 'p') return
-      if (key === 'p' && !room && !match?.winner) {
+      if ((key === 'p' || (key === 'escape' && paused)) && !room && !match?.winner) {
         event.preventDefault()
         setPaused((current) => !current)
         return
@@ -1677,7 +1698,8 @@ export function BattlePage() {
 
   return (
     <div className={styles.battle} data-motion={preferences.reducedMotion ? 'reduced' : 'full'}
-      data-nexus-fall={currentEvent?.type === 'victory' && !preferences.reducedMotion || undefined}
+      data-nexus-fall={finaleOn || (currentEvent?.type === 'victory' && !preferences.reducedMotion) || undefined}
+      data-finale={finaleOn ? store.finale?.kind : undefined}
       data-cinema={(preferences.cinemaRivalTurn && match.activePlayer !== ME && !match.winner) || undefined}
       data-hand-collapsed={!choice && (handTucked || player.hand.length === 0) || undefined}
       data-left-handed={preferences.leftHanded || undefined}
@@ -1865,6 +1887,7 @@ export function BattlePage() {
             nexusMaxHealth={nexusMaxHealth}
             localPlayerId={ME}
             rivalVeiled={rivalVeiled}
+            standards={standards}
             selectedPieceId={duelOnBoard?.attacker ?? (choice ? choice.source : store.selectedPieceId)}
             validCells={choiceCells ?? validCells}
             breakableObstacles={breakableObstacles}
@@ -2009,9 +2032,9 @@ export function BattlePage() {
               {paceHint}
             </div>
           )}
-          {!photoMode && <><RecentPlays plays={director.recentPlays} me={ME} onInspect={inspectCard} /><EffectChronicle effects={store.resolvedEffects} /></>}
+          {!photoMode && !finaleOn && <><RecentPlays plays={director.recentPlays} me={ME} onInspect={inspectCard} /><EffectChronicle effects={store.resolvedEffects} /></>}
           {preferences.narrator && !lesson && !photoMode && (
-            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || Boolean(director.eventBanner) || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
+            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || finaleOn || Boolean(director.eventBanner) || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
           )}
           {/* El comandante habla: poder, golpe fuerte a su Nexo o victoria. */}
           {director.quote && !photoMode && COMMANDER_BY_ID[match.players[director.quote.owner].commanderId] && (
@@ -2020,6 +2043,7 @@ export function BattlePage() {
               commander={COMMANDER_BY_ID[match.players[director.quote.owner].commanderId]!}
               text={director.quote.text}
               duel={Boolean(director.exchange)}
+              aside={finaleOn}
               mine={director.quote.owner === ME}
               rank={director.quote.owner === ME ? rank.name : undefined}
             />
@@ -2536,6 +2560,10 @@ export function BattlePage() {
 
       {homeward.length > 0 && <CardsHome cards={homeward} faction={commander?.faction ?? 'fury'} onDone={landHomeward} />}
 
+      {finaleOn && store.finale && (
+        <FinaleScene finale={store.finale} match={match} me={ME} muted={preferences.muted} reduceFlashes={Boolean(preferences.reduceFlashes)}
+          durationMs={eventDuration({ id: 'final', type: 'victory', durationMs: 900 }, preferences)} />
+      )}
       {finishing && COMMANDER_BY_ID[match.players[ME].commanderId] && (
         <FinishingBlow
           commander={COMMANDER_BY_ID[match.players[ME].commanderId]!}
@@ -2571,6 +2599,7 @@ export function BattlePage() {
           achievements={recorder.achievements}
           healthHistory={store.healthHistory}
           bestPlay={store.bestPlay}
+          finale={store.finale}
           isPvp={Boolean(room)}
           isTower={isTowerMatch}
           isLeague={isLeagueMatch}

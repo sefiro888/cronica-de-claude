@@ -25,7 +25,7 @@ test('una partida contra la IA se juega entera, enseña el resultado y se puede 
   })
   const storeRequest = matchStoreUrl(page)
   // Cruce y semilla elegidos por cortos: con otros, la misma prueba dura el doble.
-  await page.goto('/battle?seed=106')
+  await page.goto('/battle?seed=117')
   const storeUrl = await storeRequest
   await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 45_000 })
   await page.getByRole('button', { name: 'Conservar las diez' }).click()

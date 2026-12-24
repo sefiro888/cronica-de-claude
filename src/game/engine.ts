@@ -5924,8 +5924,25 @@ const applyActionBase = (state: MatchState, action: GameAction): ActionResult =>
   }
 };
 
+/**
+ * Entre que se pide una elección y le toca responderse puede quedarse sin
+ * opciones: dos Tabernas del Sin Puerto y un solo herido, que ya curó la
+ * primera. Preguntar por nada dejaba la partida esperando una respuesta que no
+ * existe, y si era del rival, en pleno turno ajeno.
+ */
+const dropSpentDecisions = (result: ActionResult): ActionResult => {
+  let current = result;
+  for (let decision = current.ok ? current.state.pendingDecisions?.[0] : undefined; decision && current.ok; decision = current.state.pendingDecisions?.[0]) {
+    if (current.state.phase === 'finished' || decisionOptions(current.state, decision).length) return current;
+    const next = passTurnIfEnding(resolveBoardChoice(current.state, { type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id, skip: true }));
+    if (!next.ok) return current;
+    current = next;
+  }
+  return current;
+};
+
 export const applyAction = (state: MatchState, action: GameAction): ActionResult => {
-  const result = applyActionBase(state, action);
+  const result = dropSpentDecisions(applyActionBase(state, action));
   return result.ok ? { ...result, state: refillEmptyHands(state, recordContributions(state, action, breakOaths(result.state))) } : result;
 };
 

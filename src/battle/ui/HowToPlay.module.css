@@ -40,7 +40,7 @@
 .step p { margin: 0; color: #b3aea3; font-size: .85rem; line-height: 1.5; }
 
 .confirm {
-  display: block; width: 100%; padding: .85rem; cursor: pointer;
+  display: block; width: 100%; padding: .85rem; cursor: var(--cursor-press, pointer);
   border: 1px solid #e6c673; border-radius: .55rem;
   color: #160f05; font-weight: 800; font-size: .95rem; letter-spacing: .02em;
   background: linear-gradient(#e3c373, #aa792f);

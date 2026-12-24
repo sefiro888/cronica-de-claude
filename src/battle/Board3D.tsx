@@ -92,13 +92,15 @@ import { RitualSeal } from './RitualSeal'
 import { Nexus } from './nexus/Nexus'
 import { VeiledNexus } from './nexus/VeiledNexus'
 import { WinnerSigil } from './nexus/WinnerSigil'
+import { StructureLife } from './StructureLife'
+import { structureKind } from './structureKind'
 import { NEXUS_CHARGE, NEXUS_FALL } from './nexus/nexusTimeline'
 import { BattleSkies } from './BattleSkies'
 import type { PreviewVerdict } from './ui/battleHints'
 import { ThreatArrows, type ThreatFocus } from './ThreatOverlay'
 import { BoardLinks, type ReachFocus, type SupportFocus } from './BoardLinks'
 import { TraitFlourishes, type TraitFx } from './TraitFlourish'
-import { FactionFrame } from './FactionFrame'
+import { FactionFrame, type Standards } from './FactionFrame'
 import { LavaRiver } from './LavaRiver'
 import { MaterialEnvironment } from './MaterialEnvironment'
 import { ARRIVAL_LANDING, arrivalMotion } from './arrivalMotion'
@@ -107,6 +109,9 @@ import { scenarioMaterialForFloor } from './scenarioEnvironments'
 import { useVisualTimers } from './useVisualTimers'
 import { battleStrain, BattleClimateProvider } from './scenarios/BattleClimate'
 import { ScenarioAtmosphere } from './scenarios/ScenarioAtmosphere'
+import { MoonDisc } from './scenarios/MoonDisc'
+import { showsMoon } from './sceneClock'
+import { SceneHour } from '../store/scenarioMood'
 import { NexusFocus } from './NexusFocus'
 import { FactionMidline } from './FactionMidline'
 import { TargetMark } from './TargetMark'
@@ -169,6 +174,8 @@ interface Board3DProps {
   localPlayerId: PlayerId
   /** «Rival tapado»: aún no se sabe contra qué pueblo se juega. */
   rivalVeiled?: boolean
+  /** Los estandartes propios de quienes juegan (G36). */
+  standards?: Standards
   selectedPieceId?: string
   validCells: readonly Position[]
   breakableObstacles?: readonly Position[]
@@ -1007,6 +1014,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   const livingArt = card?.rarity === 'mythic' && !reducedMotion
   const livingCompiler = useMemo(() => livingArtCompiler(livingArtRect(factionFrame?.art), [...piece.instanceId].length * 0.7), [factionFrame, piece.instanceId])
   const idleKind = useMemo(() => idleKindOf(piece.cardId, flyer), [piece.cardId, flyer])
+  const structure = useMemo(() => structureKind(piece.cardId), [piece.cardId])
   const idlePhase = useMemo(() => [...piece.instanceId].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 628 / 100, [piece.instanceId])
   useFrame(({ clock, camera }, delta) => {
     if (livingArt) LIVING_ART_TIME.value = clock.elapsedTime
@@ -1247,7 +1255,9 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   // atacarla. No toca la carta, que se ve tal cual.
   return (
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
-      {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} /></group>}
+      {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} />
+        {structure && <StructureLife kind={structure} faction={card.faction} health={piece.currentHealth} maximum={maxHealth} phase={idlePhase} still={reducedMotion} />}
+      </group>}
       <mesh ref={contactShadow} rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.103 + cellElevation, target.z + 0.04]}>
         <primitive attach="geometry" object={CARD_SHADOW_GEOMETRY} dispose={null} />
         <meshBasicMaterial map={contactShadowTexture()} transparent depthWrite={false} opacity={0.72} />
@@ -1831,7 +1841,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
   const striker = activeEvent?.type === 'nexus-damage' ? props.state.board.find((piece) => piece.instanceId === activeEvent.actorId)?.position : undefined
   const strikerAt = useMemo(() => striker && gridToWorld(striker), [striker])
   const winnerFaction = props.state.winner ? COMMANDER_BY_ID[props.state.players[props.state.winner].commanderId]?.faction : undefined
-  const victoryAt = victory?.targetId ? NEXUS_WORLD[victory.targetId] : undefined
+  // Ganar por el centro no derriba ningún Nexo: el emblema se alza sobre lo conquistado.
+  const victoryAt = victory?.effectId === 'center-victory' ? [0, 0] as const : victory?.targetId ? NEXUS_WORLD[victory.targetId] : undefined
   // Conjuntos O(1) precalculados una vez por cambio de estado: evitan el
   // barrido .some() por cada una de las 64 casillas en cada render.
   const breachSet = useMemo(() => new Set(props.breakableObstacles?.map(cellKey)), [props.breakableObstacles])
@@ -1992,7 +2003,9 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
           pasa al anfitrión con el suyo. La cámara y sus controles no son
           hijos de este grupo, así que el punto de vista real no se mueve. */}
       <MaterialEnvironment quality={props.quality} />
+      <SceneHour scenario={props.scenario}>
       <ScenarioAtmosphere scenario={props.scenario} />
+      {showsMoon(props.scenario) && <MoonDisc />}
       {/* El tejado de Jade tapaba el Nexo del invitado al girar también el
           decorado. La arquitectura conserva la composición de cámara; solo
           el contenido táctico cambia de orientación para cada jugador. */}
@@ -2048,6 +2061,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
           proveedor de clima porque leen su tensión. */}
       <BattleSkies style={terrainStyle} scenario={props.scenario} quality={props.quality} reducedMotion={props.reducedMotion} event={props.activeEvent} turn={props.state.turn} />
       </BattleClimateProvider>
+      </SceneHour>
       <group name="battle-view" rotation={[0, props.localPlayerId === 'ai' ? Math.PI : 0, 0]}>
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
@@ -2159,6 +2173,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
           player: COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction,
           ai: props.rivalVeiled ? undefined : COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction,
         }}
+        standards={props.standards}
+        localPlayerId={props.localPlayerId}
         reducedMotion={props.reducedMotion}
       />
       <BoardAtmosphere terrainStyle={terrainStyle} quality={props.quality} reducedMotion={props.reducedMotion} />

@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { PresentationPace } from '../battle/presentation'
+import type { NightSound } from '../services/nightSound'
 import { isOptionalRule, OPTIONAL_RULE_IDS, type OptionalRuleId } from '../game/optionalRules'
 
 export type GraphicsQuality = 'low' | 'medium' | 'high'
@@ -24,7 +25,7 @@ export const HIDDEN_RIVAL = 'tapado'
 
 export const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: string }[] = [
   { value: 'easy', label: 'Fácil', hint: 'Pelea en el tablero, pero no remata tu Nexo. Ideal para aprender.' },
-  { value: 'normal', label: 'Normal', hint: 'Ataca en cuanto tiene algo a tiro. Directo y previsible.' },
+  { value: 'normal', label: 'Normal', hint: 'Juega bien lo que tiene a la vista, pero no mira más allá. Remata si le dejas.' },
   { value: 'hard', label: 'Difícil', hint: 'Planea el turno entero, protege a los suyos y mide tus amenazas.' },
   { value: 'master', label: 'Maestro', hint: 'Además imagina tu respuesta antes de decidirse. El rival más duro.' },
 ]
@@ -44,6 +45,12 @@ export interface PreferencesState {
   musicVolume: number
   effectsVolume: number
   muted: boolean
+  /** G42: aplasta los golpes y sube lo flojo; siempre, solo de noche o nunca. */
+  nightSound: NightSound
+  /** G43: el puntero cambia con el pueblo que llevas. */
+  factionCursor: boolean
+  /** G49 · el mando vibra con los golpes al Nexo. */
+  padRumble: boolean
   reducedMotion: boolean
   /** Quita los destellos de pantalla de los golpes sin apagar el resto de efectos (V97). */
   reduceFlashes: boolean
@@ -150,6 +157,9 @@ export interface PreferencesState {
   firstWinFactions: readonly string[]
   setVolume: (channel: 'masterVolume' | 'musicVolume' | 'effectsVolume', value: number) => void
   setMuted: (muted: boolean) => void
+  setNightSound: (choice: NightSound) => void
+  setFactionCursor: (on: boolean) => void
+  setPadRumble: (on: boolean) => void
   setReducedMotion: (reduced: boolean) => void
   setReduceFlashes: (reduce: boolean) => void
   setNarrator: (on: boolean) => void
@@ -204,6 +214,9 @@ const defaults = {
   musicVolume: 0.35,
   effectsVolume: 0.7,
   muted: false,
+  nightSound: 'off' as NightSound,
+  factionCursor: true,
+  padRumble: true,
   reducedMotion: false,
   reduceFlashes: false,
   narrator: true,
@@ -255,6 +268,9 @@ export const usePreferences = create<PreferencesState>()(
       ...defaults,
       setVolume: (channel, value) => set({ [channel]: Math.max(0, Math.min(1, value)) }),
       setMuted: (muted) => set({ muted }),
+      setNightSound: (nightSound) => set({ nightSound }),
+      setFactionCursor: (factionCursor) => set({ factionCursor }),
+      setPadRumble: (padRumble) => set({ padRumble }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
       setReduceFlashes: (reduceFlashes) => set({ reduceFlashes }),
       setNarrator: (narrator) => set({ narrator }),

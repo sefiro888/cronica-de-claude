@@ -30,7 +30,7 @@
   border-radius: 50%;
   background: #120f0c;
   box-shadow: 0 0 0 2px var(--side), 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent), 0 6px 14px rgba(0, 0, 0, 0.55);
-  cursor: pointer;
+  cursor: var(--cursor-press, pointer);
 }
 .chip img {
   width: 100%;

@@ -75,20 +75,22 @@ describe('Niveles de IA', () => {
     // Contra un Oso Forestal (4/4) hay dos candidatos: el Sabueso (2/1) muere
     // al contragolpe sin llegar a matarlo; el Elemental (Alcance 2) le pega
     // desde lejos sin recibir nada. Los ids fuerzan que el malo vaya primero
-    // en orden alfabético, que es justo el criterio que usa la IA normal.
+    // en orden alfabético, que es justo el criterio que usa la IA fácil.
     const state = aiCombatState([
       makePiece('a-sabueso', 'sabueso-brasa', 'ai', { x: 3, y: 3 }),
       makePiece('z-elemental', 'elemental-tormenta', 'ai', { x: 5, y: 4 }),
       makePiece('oso', 'oso-forestal', 'player', { x: 3, y: 4 }),
     ]);
-    // Normal recorre sus fichas por orden y manda al primero que tenga algo a tiro.
-    expect(chooseNextAiAction(state, new Set(), 'normal')).toEqual({
+    // Fácil recorre sus fichas por orden y manda al primero que tenga algo a tiro.
+    expect(chooseNextAiAction(state, new Set(), 'easy')).toEqual({
       type: 'attack-piece', playerId: 'ai', attackerId: 'a-sabueso', defenderId: 'oso',
     });
-    // Difícil compara los dos ataques y usa el que no le cuesta la ficha.
-    expect(chooseNextAiAction(state, new Set(), 'hard')).toEqual({
-      type: 'attack-piece', playerId: 'ai', attackerId: 'z-elemental', defenderId: 'oso',
-    });
+    // Normal y Difícil comparan los dos ataques y usan el que no les cuesta la ficha.
+    for (const level of ['normal', 'hard'] as const) {
+      expect(chooseNextAiAction(state, new Set(), level)).toEqual({
+        type: 'attack-piece', playerId: 'ai', attackerId: 'z-elemental', defenderId: 'oso',
+      });
+    }
   });
 
   it('difícil prefiere el remate limpio antes que arañar a un muro', () => {

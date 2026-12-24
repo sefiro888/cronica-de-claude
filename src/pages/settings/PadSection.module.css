@@ -1,0 +1,2 @@
+.maps { display: grid; gap: 22px; margin: 20px 0; }
+.maps h3 { margin: 0 0 10px; color: #ffe9bd; font: 700 17px var(--display); }

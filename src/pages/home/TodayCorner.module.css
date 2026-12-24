@@ -10,7 +10,7 @@
 .mail { align-self: center; }
 .mail ul { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
 /* Un sobre visto por detrás: la solapa en triángulo y el lacre encima. */
-.envelope { position: relative; display: grid; align-content: end; width: 100%; min-height: 112px; padding: 14px 18px 13px; border: 0; border-radius: 4px; overflow: hidden; text-align: left; color: #33271a; background: linear-gradient(168deg, #f6ebd1, #dfcb9f); box-shadow: 0 16px 30px #000a; cursor: pointer; transition: translate .25s; }
+.envelope { position: relative; display: grid; align-content: end; width: 100%; min-height: 112px; padding: 14px 18px 13px; border: 0; border-radius: 4px; overflow: hidden; text-align: left; color: #33271a; background: linear-gradient(168deg, #f6ebd1, #dfcb9f); box-shadow: 0 16px 30px #000a; cursor: var(--cursor-press, pointer); transition: translate .25s; }
 .envelope::before { content: ''; position: absolute; inset: 0 0 auto; height: 60px; background: linear-gradient(#fff8e6, #ead8b0); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 2px 2px #6b4a2270); }
 .envelope:hover { translate: 0 -4px; }
 .envelope[data-read] { filter: saturate(.6) brightness(.82); }

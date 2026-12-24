@@ -6,10 +6,10 @@
 .header .tally { margin: 0; color: #d9cba6; font: 600 15px var(--display); }
 .tally strong { color: #ffd98a; font-size: 26px; font-variant-numeric: tabular-nums; }
 .arrows { display: flex; gap: 8px; }
-.arrows button { width: 44px; height: 44px; border: 1px solid #e9c46a73; border-radius: 50%; background: #0b0e18d9; color: #ffe3a0; font: 700 26px/1 var(--display); cursor: pointer; transition: border-color .2s, transform .2s; }
+.arrows button { width: 44px; height: 44px; border: 1px solid #e9c46a73; border-radius: 50%; background: #0b0e18d9; color: #ffe3a0; font: 700 26px/1 var(--display); cursor: var(--cursor-press, pointer); transition: border-color .2s, transform .2s; }
 .arrows button:hover:not(:disabled) { border-color: #ffe3a0; transform: scale(1.06); }
 .arrows button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
-.arrows button:disabled { opacity: .32; cursor: default; }
+.arrows button:disabled { opacity: .32; cursor: var(--cursor-rest, default); }
 
 /* El borde se desvanece solo por donde queda sala que recorrer. */
 .rail {
@@ -23,7 +23,7 @@
 .rail[data-end] { --to: 0px; }
 .rail > li { scroll-snap-align: start; }
 
-.niche { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: #f6ead0; font: inherit; text-align: center; cursor: pointer; }
+.niche { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: #f6ead0; font: inherit; text-align: center; cursor: var(--cursor-press, pointer); }
 /* Hornacina de arco apuntado: la piedra es el degradado exterior; la figura, el hueco. */
 .arch {
   position: relative; display: block; aspect-ratio: 2 / 3; padding: 5px;

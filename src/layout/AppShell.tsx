@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { FACTION_BY_ID, PLAYABLE_FACTIONS } from '../game'
+import { FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS } from '../game'
 import { SCENARIO_ENVIRONMENTS } from '../battle/scenarioEnvironments'
 import { resolveScenario } from '../battle/scenarioForFaction'
 import { useLastFaction } from '../store/lastFaction'
@@ -8,9 +8,18 @@ import { usePreferences } from '../store/preferences'
 import { playSynthCue, subscribeSoundCaptions } from '../services/audio'
 import { useAudioMix, useSoundtrack } from '../services/useAudioMix'
 import { AchievementToast } from '../components/AchievementToast'
+import { PlayerGate } from '../components/players/PlayerGate'
+import { PadLegend } from '../input/PadLegend'
+import { useGamepad } from '../input/useGamepad'
+import { useOpening } from '../intro/openingStore'
+import { watchPlayers } from '../store/players'
 import { CardPalette } from './CardPalette'
 import { FestiveLayer } from './FestiveLayer'
+import { useFactionCursor } from './factionCursor'
 import { HintLayer } from './HintLayer'
+import { ListeningBar } from './ListeningBar'
+import { scenarioMusic } from '../battle/scenarios/factionStages'
+import { useListening } from '../store/listening'
 import { useArrivalScroll } from './useArrivalScroll'
 import { warmPages } from './warmPages'
 import { withBase } from '../utils/assets'
@@ -57,6 +66,9 @@ export function AppShell() {
   const { muted, setMuted, uiTextScale, uiHighContrast, soundCaptions } = usePreferences()
   const [caption, setCaption] = useState<string | null>(null)
   const isBattle = location.pathname === '/battle'
+  const opening = useOpening((state) => state.stage)
+  useEffect(() => watchPlayers(() => window.location.assign(import.meta.env.BASE_URL)), [])
+  useGamepad(isBattle)
   useAudioMix()
   useArrivalScroll()
 
@@ -85,9 +97,13 @@ export function AppShell() {
       unsub()
     }
   }, [soundCaptions])
+  const deckFaction = usePreferences((state) => STARTER_DECKS.find((deck) => deck.id === state.selectedDeckId)?.faction)
+  useFactionCursor(deckFaction, !isBattle)
   // Tema de menús: la batalla monta el suyo (el del escenario), así que fuera
   // de /battle suena este y dentro no se pisan.
-  useSoundtrack('menu', !isBattle)
+  // Si se está escuchando un lugar desde el Atlas (G41), ese lugar ocupa su sitio.
+  const listening = useListening((state) => state.scene)
+  useSoundtrack(listening ? scenarioMusic(listening) : 'menu', !isBattle, listening && SCENARIO_ENVIRONMENTS[listening].faction, listening, Boolean(listening))
 
   /**
    * En móvil la barra de secciones no cabe y se desplaza de lado. Al entrar en
@@ -135,7 +151,9 @@ export function AppShell() {
           perdería el registro de qué logros ya se anunciaron en esta sesión. */}
       <AchievementToast />
       <HintLayer />
+      <PadLegend isBattle={isBattle} />
       {!isBattle && <CardPalette />}
+      {!isBattle && opening === 'closed' && <PlayerGate />}
       {isBattle ? (
         <Outlet />
       ) : (
@@ -182,6 +200,7 @@ export function AppShell() {
           </header>
           <main className={styles.main}><Outlet /></main>
           <FestiveLayer />
+          <ListeningBar />
           <footer className={styles.footer}>
             <span className={styles.footerBrand}>✦ CRÓNICAS DEL NEXO</span>
             <span>{PLAYABLE_FACTIONS.length} FACCIONES · INFINITAS CRÓNICAS</span>

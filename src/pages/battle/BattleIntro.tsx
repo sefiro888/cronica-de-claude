@@ -3,6 +3,8 @@ import { FACTION_BY_ID, type CommanderDefinition } from '../../game'
 import { talkBetween } from '../../progress/peopleBonds'
 import { useRivalPast } from '../../progress/useRivalPast'
 import { withBase } from '../../utils/assets'
+import { playSample } from '../../services/audio'
+import { CALL_GAIN, RIVAL_CALL_AT, commanderCallFile } from '../../services/commanderCalls'
 import styles from './BattleIntro.module.css'
 
 /** Cuánto dura la presentación antes de cerrarse sola. */
@@ -51,6 +53,13 @@ export function BattleIntro({ own, rival, onDone, ownTitle, ownName, rivalName, 
       window.removeEventListener('keydown', onKey, true)
     }
   }, [onDone, life])
+
+  // G40: cada uno llega con su llamada. Si se salta la presentación, se callan.
+  useEffect(() => {
+    const calls = [playSample(commanderCallFile(own), CALL_GAIN.own, 0.25, -0.35)]
+    if (rival) calls.push(playSample(commanderCallFile(rival), CALL_GAIN.rival, RIVAL_CALL_AT, 0.35))
+    return () => calls.forEach((hush) => hush())
+  }, [own, rival])
 
   const side = (commander: CommanderDefinition, which: 'own' | 'rival', name?: string, title?: string) => (
     <div className={styles.side} data-side={which} data-nemesis={(which === 'rival' && past.nemesis) || undefined} style={{ '--accent': FACTION_BY_ID[commander.faction].accentColor } as CSSProperties}>

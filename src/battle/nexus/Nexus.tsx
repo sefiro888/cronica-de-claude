@@ -45,7 +45,7 @@ const stoneTexture = (style: BoardTileStyle): Texture => {
   }
 }
 
-interface Fall { readonly id: string; readonly durationMs: number; readonly startedAt: number; readonly settled?: boolean }
+interface Fall { readonly id: string; readonly durationMs: number; readonly startedAt: number; readonly settled?: boolean; readonly quiet?: boolean }
 
 interface MonumentProps {
   readonly faction: FactionId
@@ -72,6 +72,7 @@ function Monument({ faction, terrainStyle, health, damage, strike, fall, reduced
     rig.update({
       seconds: now / 1000, delta: Math.min(delta, 0.1), damage, agony: fall ? 0 : agonyFor(health),
       fall: !fall ? -1 : fall.settled || reducedMotion ? NEXUS_RUINS : (now - fall.startedAt) / fall.durationMs * NEXUS_FALL,
+      quiet: fall?.quiet,
       reducedMotion, reduceFlashes, pixels: gl.domElement.height,
     })
   })
@@ -144,13 +145,13 @@ export function Nexus({
     const hurt = activeEvent.type === 'nexus-damage' && (activeEvent.amount ?? 0) >= 0
     if (!hurt && activeEvent.type !== 'victory') return
     lastEvent.current = activeEvent.id
-    const { id, durationMs, amount = 0, type } = activeEvent
+    const { id, durationMs, amount = 0, type, effectId } = activeEvent
     const from = attackerAt ? [attackerAt[0], attackerAt[1] - z] as const : undefined
     const startedAt = performance.now()
     schedule(() => {
       setJustHit(true)
       if (hurt) setStrike({ id, amount, from })
-      if (type === 'victory' && health <= 0) setFall({ id, durationMs: Math.max(1, durationMs), startedAt })
+      if (type === 'victory' && health <= 0) setFall({ id, durationMs: Math.max(1, durationMs), startedAt, quiet: effectId === 'fatigue-victory' })
     }, 0)
     schedule(() => { if (lastEvent.current === id) setJustHit(false) }, Math.min(380, Math.max(40, durationMs)))
   }, [activeEvent, attackerAt, playerId, health, schedule, z])

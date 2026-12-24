@@ -36,6 +36,6 @@ export function DistantVista({ image, tint }: {
   })
   return <mesh ref={dome} name="scenario-distant-vista" renderOrder={-20}>
     <primitive object={panoramaBandGeometry()} attach="geometry" />
-    <meshBasicMaterial map={texture} color={mood === 'moonlight' ? '#819dbd' : mood === 'dusk' ? '#c9b6c9' : mood === 'dawn' ? '#fff4e4' : tint ?? '#ffffff'} alphaMap={panoramaBandMask()} side={BackSide} transparent depthWrite={false} fog={false} toneMapped={false} />
+    <meshBasicMaterial map={texture} color={mood === 'moonlight' ? '#5f7cab' : mood === 'dusk' ? '#c9b6c9' : mood === 'dawn' ? '#fff4e4' : tint ?? '#ffffff'} alphaMap={panoramaBandMask()} side={BackSide} transparent depthWrite={false} fog={false} toneMapped={false} />
   </mesh>
 }

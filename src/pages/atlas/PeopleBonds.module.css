@@ -3,7 +3,7 @@
 .bonds ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .bonds li { --tone: #8df0b4; }
 .bonds li[data-kind='odio'] { --tone: #ff8a78; }
-.bonds button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.bonds button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 0; border: 0; background: none; text-align: left; cursor: var(--cursor-press, pointer); }
 .bonds strong { color: #fbeed2; font: 700 16px var(--display); }
 .bonds em { margin-left: auto; color: var(--tone); font-size: 14px; font-style: normal; white-space: nowrap; }
 .bonds button:hover strong { text-decoration: underline; text-underline-offset: 4px; }

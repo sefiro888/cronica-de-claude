@@ -2,6 +2,123 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Costes sin saldos, y una IA que sabe atacar (24 de diciembre de 2026, tarde, Claude) — VIGENTE
+
+Aviso del propietario: «el de coloso con muy poco mana ha sacado muchísimas más criaturas». Tenía razón, y era culpa del
+ajuste de la mañana: se abarató en 1 casi todo el mazo de Colosos (y mucho de Enanos, Hongos, Minotauros y Goblins)
+porque la IA perdía con ellos. Medido: en el turno 5 tenía 8 criaturas y 72 de Ataque + Vida en mesa; los demás, de 6 a 38.
+
+- **La causa de verdad era la IA**: Difícil juntaba 23 criaturas contra 4 y **no salía de su mitad**. Ahora, con mucha más
+  tropa que el rival, aprieta (`pressAdvantage` en `src/game/aiStrategy.ts`): las partidas bajan de 40 a 34 turnos.
+- **Una vara de coste para todos**: una unidad trae Ataque + Vida ≈ 1,23 + 1,71 · coste. La vigila
+  `src/game/cost-yardstick.test.ts`. **Regla**: si un pueblo pierde en las simulaciones se arregla su mazo o cómo lo
+  juega la IA; no se le regalan criaturas. Y se mira siempre cuánta tropa hay en mesa, no solo quién gana.
+- **Fallo del reparto, arreglado** (`src/game/deckOrder.ts`): dentro de cada tramo de coste se barajaba con una semilla fija.
+  105 cartas de una copia salían siempre en la misma parte de la partida, y muchas de las mejores **nunca** antes del quinto
+  turno. Lo vigila `deckOrder.test.ts`. Cualquier medida de equilibrio anterior a esta nota está hecha con ese fallo.
+- **Colosos recupera sus costes originales** (el Tirano de las Marismas, uno más) y su mazo inicial cambia herbívoros lentos por
+  cazadores que se mueven. En el turno 5 pasa de 8 criaturas a 5 y de 72 de cuerpo a 36; en el 8, de 116 a 65.
+- **63 cartas de 14 pueblos cambian de coste** (casi todas ±1), y Enanos, Hongos, Goblins, Minotauros y Corsarios estrenan
+  mazo inicial: más unidades que se mueven y más hechizos de daño, menos muro quieto. Ningún mazo inicial lleva cartas de
+  sobre. Las que salen de los mazos se siguen conociendo (`FORMER_STARTER_IDS`).
+- **Equilibrio** (605 partidas en Difícil con todo puesto, unas 43 por pueblo, ±7): desviación de 9,7 puntos, todos entre el 35 %
+  (Alba) y el 69 % (Corsarios, al que después se le quitó un cazador), Colosos 43 %, mediana de 34 turnos, 3 % sin acabar y
+  abrir gana el 50 %.
+- **Se acaban los atascos**: con dos ejércitos mirándose, desde el turno 28 a la IA le importa cada vez menos perder una criatura
+  (`standoffNerve`), y Normal, pasado el turno 50, estudia tanto como Difícil. Mismas opciones de ganar; las partidas que llegaban al turno 116–136 acaban entre el 33 y el 70.
+- **La IA ya no juega a ciegas en un ordenador cargado**: se cortaba solo por tiempo; ahora estudia siempre al menos 16 jugadas.
+- **La IA despliega por el centro** cuando le da igual la casilla; antes se amontonaba en la columna izquierda.
+- **Partidas de ejemplo**: semillas elegidas de nuevo para 27 pueblos (`src/learning/sampleSeeds.ts`).
+- **IA normal**: ya no golpea pieza por pieza en orden fijo; usa el planificador con poca búsqueda y prisa creciente
+  desde el turno 14. Difícil le gana el 67 % y ella gana a Fácil el 93 %.
+- **Para Normal, Difícil y Maestro**: ve el remate que pide mover antes de golpear (`lethalAction`), defiende primero una
+  amenaza mortal, sigue pensando después de robar carta (solo con lo que ya tenía en la mano), valora los parapetos si hay tiradores
+  enfrente y sabe a quién apuntar con Primera Gesta, Rescate a Tiempo, Sin Honor y las cartas que devuelven a la mano.
+- **Finales de partida**: el aliento de dragones y serpientes sale del color de su pueblo; el fuego queda para Furia y Fimbul echa hielo.
+
+- **Mano a 975 px**: entera y más separada (`HandFan.module.css`, solo entre 761 y 1100 px de ancho). En ventanas grandes sigue
+  asomando a propósito y se levanta al pasar el ratón.
+
+**Pruebas**: tipos, estilo, 2.749 pruebas y compilación en verde; en navegador, una partida entera, `battle-ui`, Corsarios,
+chispas de Goblins, duelos y rutas de los pueblos nuevos. Finales con dragón vistos en pantalla a 975 × 810 y, el de Jade, a 1920 × 1080.
+**Publicado** en `origin/main` el 24 de diciembre. Sin probar: una partida de una persona contra el Colosos nuevo.
+
+## Revisión de la rama de Codex (24 de diciembre de 2026, 17:15, Claude) — VIGENTE
+
+Codex se quedó sin tokens a mitad de un cambio. El propietario pidió **comprobar** lo hecho; **juntarlo espera su visto bueno**.
+Revisado en una copia aparte, sin tocar su carpeta: último commit `08f350a9` y 17 archivos suyos sin guardar.
+
+**Se junta limpio**: la unión de ensayo con `5df7bf05` no da ni un conflicto, pasa tipos y 1.348 de 1.356 pruebas.
+
+- **Terminado**: 69 láminas fundadoras (6 comandantes y 63 cartas) a 1024 × 1536; 19 retratos de segundos comandantes con
+  su historia y una idea de pasiva y poder (sin conectar); 6 guías técnicas.
+- **A medias**: pruebas de 744 cartas (coste, despliegue y parte de los efectos); caza de fallos (2.000 partidas, 2 fallos
+  reales, ya corregidos en `main`; 378 alertas sin depurar); textos en inglés (glosario de 65 y 10 cartas de 1.387);
+  3 temas musicales sin escuchar; ronda por pueblos (Naturaleza, Arcano, Furia, Minotauros, Kalevala, Marea y Olimpo: 7 de 28).
+- **Sin empezar**: el encargo de [22 láminas del bestiario](ENCARGO-IMAGENES-2026-12-24.md), los reencuadres y las 76 láminas grandes.
+
+**Qué hay que hacer al juntarla** (lo hace Claude, nada necesita arte nuevo):
+1. Guardar sus 17 archivos: las pruebas leen el coste de los datos y ya no fallan al mover uno. Borrar
+   `tools/pruebas/migrar-costes-temporal.py`, que era de un solo uso.
+2. Seis pruebas con cifras viejas (Lluvia de Obsidiana, Ofrenda de Fuego, Monzón, Avalancha Podrida, Tempestad del Egeo,
+   Inundación del Río): el equilibrio les bajó 1 de daño. Carta y motor dicen lo mismo; se corrige la prueba.
+3. Quitar los dos `it.fails` de Hidra y Pegaso: ya pasan.
+4. `nexus-wear` y `scenario-evolution`: un `\n` escrito dentro de un comentario se traga la comprobación.
+5. Reencuadrar el cuadrado de las que pierden la cabeza, desde su lámina grande: las 14 del encargo más `eco-cronomante`,
+   `paladin-glorioso` y `quimera-caos`. Rehacer miniaturas.
+6. No aceptar el recorte de `README`, `GAME_RULES`, `ARCHITECTURE` y las otras tres guías: pasan de 885 líneas a 53 y se
+   pierde contenido. Quedarse con sus enlaces y conservar lo de antes.
+7. Los 19 comandantes, si se conectan, necesitan su llamada (`tools/audio/llamadas.py`) y reglas de verdad.
+
+## Comodidad de casa: varios jugadores, mando y novedades (24 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 19 del plan, entera. Con ella quedan hechas las 50 ideas G1–G50 salvo el bestiario (G30), que espera láminas.
+
+- **Varios jugadores en el mismo PC** (G48): quien juega vive en las claves `cronicas-nexo-*` de siempre; los demás
+  esperan en IndexedDB (`src/store/playerVault.ts`), porque en localStorage no cabrían varios con sus fotos. Cambiar es
+  guardar a uno, poner a otro y recargar (`src/store/players.ts`); si algo falla no se toca nada. La lista está en
+  `nexo-jugadores`, **sin** el prefijo del juego a propósito: es del ordenador y no debe ir en la copia de seguridad.
+  Cualquier dato nuevo de un jugador tiene que guardarse en una clave `cronicas-nexo-*` para que viaje con él.
+- **Mando** (G49): `src/input/`. El mando escribe las mismas teclas que ya entiende el juego, así que un atajo nuevo
+  sirve para los dos. En la batalla la cruceta es del tablero y el joystick derecho recorre los botones.
+- **Lo nuevo desde tu última partida** (G50): `src/store/whatsNew.ts` guarda la huella de cada frase de
+  `releaseNotes.ts`; se dan por leídas al jugar, no al verlas.
+- **Pausa**: Escape no la quitaba. Ahora sí.
+- **Pantalla de resultado**: dos columnas (`.verdict` y `.account` en `BattlePage.module.css`). Lo que pide una decisión
+  va a la izquierda y no se mueve; lo que crece con cada partida, a la derecha.
+- **Hallazgos de Codex atendidos** (de su `HALLAZGOS-CODEX.md`, sin juntar todavía su rama): retrato de la derrota, panel de
+  Oriel cortado y elecciones vacías. `dropSpentDecisions` en `engine.ts` retira del motor la elección que se quedó sin
+  opciones antes de tocarle. La partida de Furia contra Grillete (semilla 106) que vio parada llega al final (turno 48,
+  7 minutos): lo que fallaba era el piloto de su prueba. «Ambos Nexos en 0» era una mala lectura: la gráfica decía 3 y 0.
+- **Pruebas**: tipos y estilo limpios, 2.684 unitarias en verde y, en navegador, lo tocado: mando, jugadores, portada, resultado,
+  caída del Nexo, historial, batalla, Liga, Torre, lecciones y la sala real con dos jugadores. `partida-completa` se quedó
+  sin tiempo: esa partida (Furia contra Grillete, semilla 106) dura ahora 48 turnos; aparte, llegó al final. El mando se ha
+  probado simulado, no con uno de verdad.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`
+
+## Tu estandarte, la hora de verdad y las llamadas (24 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 18 del plan, entera.
+
+- **Tu estandarte** (G36): `src/components/standard/` guarda el modelo (corte, dibujo, dos tintes, emblema), lo pinta y lo
+  hace ondear; se diseña en el Álbum (`StandardStudio`) y se guarda en los recuerdos. En la mesa lo lee `FactionBanner`.
+  Viaja en la ficha del duelista de la sala: si llega uno que no se entiende, se iza el del pueblo y se juega igual.
+  Los dos de tu lado se han adelantado a media altura del campo, porque en la esquina los tapaban los paneles.
+- **La hora de verdad** (G37): `src/battle/sceneClock.ts` decide la luz con el reloj del ordenador (latitud 40° N, sin
+  pedir la ubicación) y `MoonDisc` pone la luna en su fase. Es el ánimo por defecto; quien eligió otra luz la conserva.
+  Los escenarios bajo techo no cambian, y tres oscurecen sin luna porque su pintura ya lleva sol o dosel.
+  En desarrollo, `?hora=22` prueba cualquier hora.
+- **La llamada de cada comandante** (G40): 37 melodías propias en `public/assets/audio/llamadas`, hechas con
+  `tools/audio/llamadas.py` y `a_ogg.py`. Suenan en la presentación, al usar el poder y al elegirlo.
+  **Un comandante nuevo necesita la suya** (hay prueba): faltarán las de los 19 segundos comandantes de Codex.
+- **Ambientes para escuchar** (G41): botón en el Atlas y barra `ListeningBar` en los menús; sigue con la pestaña oculta.
+- **Sonido de noche** (G42): compresor y volumen aparte en `nightSound.ts`; apagado por defecto.
+- **Puntero de tu pueblo** (G43): `src/layout/factionCursor.ts`. En los estilos ya no se escribe `cursor: pointer`, sino
+  `var(--cursor-press, pointer)`; en reposo, `var(--cursor-rest, default)`.
+- **Pruebas**: 2.663 unitarias en verde y 26 archivos de navegador; los dos fallos que quedaron eran esperas cortas con el equipo
+  cargado, repetidos después en verde.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`
+
 ## El vídeo de tu mejor jugada, y las imágenes para Codex (24 de diciembre de 2026, Claude) — VIGENTE
 
 - **Vídeo de la mejor jugada** (G39): botón en la pantalla final y en Aprender · «Repasa tus partidas».
@@ -10,6 +127,13 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   `clipPaint.ts` compone portada, golpe y cierre. `clipRecorder.ts` comprime fotograma a fotograma y
   `src/utils/mp4.ts` escribe un MP4 normal: el grabador del navegador perdía los primeros cinco
   segundos mientras arrancaba el codificador, y daba archivos a trozos que no abren todos los programas.
+- **Un final para cada forma de ganar** (G35): `src/battle/finale.ts` lee la última jugada y dice si fue un golpe,
+  un hechizo, una llegada, la orden del comandante, algo que ya estaba en la mesa, el agotamiento, el centro o la
+  Hybris; `src/pages/battle/FinaleScene.tsx` lo cuenta mientras cae el Nexo (marca según el arma, sello, ceniza,
+  grietas; doble latido si gana con 3 de Vida o menos). El Nexo que se agota ya no estalla: se apaga y se deshace.
+  Si se gana por el centro la cámara mira el centro, no un Nexo que sigue en pie. Solo presentación.
+- **Taller de Mazos**: los consejos de encima de la lista cambian de alto al tocar el mazo y la corrían hasta 84 px;
+  el segundo clic quitaba otra carta. `DeckEditor` compensa el desplazamiento.
 - **Dos cartas corregidas**, encontradas por Codex: la Hidra de Lerna crecía sin subir su Vida máxima
   y el Pegaso de Corinto se quedaba en 5/4. Prueba en `olimpo-metamorfosis.test.ts`.
 - **Decisión del propietario**: las imágenes las hace Codex y los vídeos Gemini. Los recortes del bestiario
@@ -19,8 +143,13 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   (hay que subir el encuadre en unas catorce que pierden la cabeza en el cuadrado), 909 pruebas de cartas,
   19 segundos comandantes, glosario inglés y guías nuevas. Ojo al juntar: en `nexus-wear` y `scenario-evolution`
   dejó un `\n` escrito dentro de un comentario que se traga la comprobación, y el bestiario usa recortes de cartas que cambian.
-- **Pruebas**: @@PRUEBAS2
-- **Publicado**: @@2
+- **Estructuras con vida** (G38): `src/battle/structureKind.ts` decide qué es cada una (obra, guardia, culto, vivo,
+  cripta, arcano) y `structureRig.ts` dibuja en el pedestal humo, chispas, antorchas, banderines, ánimas, luces y
+  gente trabajando. Con la Vida se apagan. Tres dibujos por estructura como mucho; nada rodea la carta.
+- **El botón que se escapaba**: con la página del Taller arriba del todo la lista aún subía 82 px (se guarda el hueco
+  hasta que sale el ratón) y en el resumen de la partida «Volver al inicio» queda siempre a la vista.
+- **Pruebas**: tipos, estilo y 2.647 unitarias en verde; 48 de navegador de las zonas tocadas; compilación correcta.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`.
 
 ## Partidas más justas, y un mundo que te recuerda (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -67,8 +196,8 @@ Fases 13, 15, 16 y 17 del plan, enteras.
 **Avería vieja arreglada**: la presentación de los dos comandantes salía a la vez que la mano inicial,
 que la tapaba entera. Ahora la mano espera (`introPending` en `BattlePage.tsx`).
 
-- **Pruebas**: @@PRUEBAS
-- **Publicado**: @@
+- **Pruebas**: las mismas de la nota de arriba, pasadas sobre el conjunto.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`.
 
 ## La sala con un amigo se pacta entre los dos (24 de diciembre de 2026, Claude) — VIGENTE
 

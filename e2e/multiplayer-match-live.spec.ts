@@ -47,7 +47,7 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
     await Promise.all([host, guest].map((page) => expect(page.getByRole('button', { name: /^Serie al mejor de tres/ })).toContainText('Acordado')))
     await host.getByRole('button', { name: 'Entrar a la batalla' }).click()
     await guest.getByRole('button', { name: 'Entrar a la batalla' }).click()
-    await Promise.all([host, guest].map((page) => expect(page.locator('canvas')).toBeVisible({ timeout: 45_000 })))
+    await Promise.all([host, guest].map((page) => expect(page.getByTestId('battle-board').locator('canvas').first()).toBeVisible({ timeout: 45_000 })))
     // Nexos a media Vida: la partida sigue siendo entera, pero acaba dentro del tiempo de la prueba.
     await host.evaluate(async () => {
       const storePath = '/src/store/match.ts'
@@ -109,7 +109,7 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
       if (actions % 5 === 0) console.log(`Partida completa · ${actions} acciones · turno ${resolved.turn}`)
       if (!reconnected && resolved.turn >= 10) {
         await guest.reload()
-        await expect(guest.locator('canvas')).toBeVisible({ timeout: 45_000 })
+        await expect(guest.getByTestId('battle-board').locator('canvas').first()).toBeVisible({ timeout: 45_000 })
         await expect.poll(received, { timeout: 20_000 }).toEqual(await expected())
         reconnected = true
       }

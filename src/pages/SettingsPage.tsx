@@ -3,10 +3,13 @@ import { PACE_LABELS, PRESENTATION_PACES, type PresentationPace } from '../battl
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { useOpening } from '../intro/openingStore'
 import { playSynthCue, resumeAudio } from '../services/audio'
+import { NIGHT_SOUND_OPTIONS, type NightSound } from '../services/nightSound'
 import { useState } from 'react'
 import { DIFFICULTY_OPTIONS, usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type HintDelay, type ScenarioId, type UiTextScale } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 import { BackupSection } from './settings/BackupSection'
+import { PadSection } from './settings/PadSection'
+import { PlayersSection } from './settings/PlayersSection'
 import { OptionalRulesSection } from './settings/OptionalRulesSection'
 import { downloadCrashReport } from '../services/crashReport'
 import { EFFECTS_OPTIONS, HINT_DELAYS, QUALITY_OPTIONS, SPEED_OPTIONS, VOLUME_CHANNELS } from './settings/options'
@@ -57,6 +60,13 @@ export function SettingsPage() {
               Reproducir un golpe
             </button>
             <output>Comprueba el nivel sin entrar en una partida.</output>
+          </div>
+          <div className={styles.control}>
+            <label htmlFor="nightSound">Sonido de noche</label>
+            <select id="nightSound" className={styles.select} value={settings.nightSound} onChange={(event) => settings.setNightSound(event.target.value as NightSound)}>
+              {NIGHT_SOUND_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </select>
+            <output>{NIGHT_SOUND_OPTIONS.find(({ value }) => value === settings.nightSound)?.hint}</output>
           </div>
           <Toggle label="Silenciar todo" hint="Conserva tus niveles de mezcla." pressed={settings.muted} onChange={settings.setMuted} />
         </section>
@@ -142,6 +152,7 @@ export function SettingsPage() {
           <label className={styles.toggleRow}><span><strong>Aviso de Nexo en peligro</strong><small>Elige la intensidad del aviso cuando queda poca Vida.</small></span><select className={styles.select} value={settings.nexusWarning} onChange={(event) => settings.setNexusWarning(event.target.value as 'off' | 'subtle' | 'pulse')}><option value="off">Desactivado</option><option value="subtle">Sutil y fijo</option><option value="pulse">Pulso suave</option></select></label>
           <Toggle label="Presentación al abrir" hint={<>El vídeo de apertura, una vez por visita. <button type="button" className={styles.inlineAction} onClick={() => useOpening.getState().play()}>Verla ahora</button></>} pressed={settings.openingCinematic} onChange={settings.setOpeningCinematic} />
           <Toggle label="Fiestas del calendario" hint="Nieve y luces en Navidad, fuegos en Fin de Año, hogueras en San Juan y faroles en otoño. Solo adornan los menús y el tablero." pressed={settings.festivals} onChange={settings.setFestivals} />
+          <Toggle label="Puntero de tu pueblo" hint="La flecha del ratón cambia con la facción que llevas." pressed={settings.factionCursor} onChange={settings.setFactionCursor} />
           <Toggle label="Reducir movimiento" hint="Acorta transiciones, golpes de cámara y partículas." pressed={settings.reducedMotion} onChange={settings.setReducedMotion} />
           <Toggle label="Reducir destellos" hint="Quita los fogonazos de pantalla de los golpes; el resto de efectos sigue igual." pressed={settings.reduceFlashes} onChange={settings.setReduceFlashes} />
           <Toggle label="Narrador" hint="Una frase al empezar la partida y en sus grandes giros. No da consejos ni explica reglas." pressed={settings.narrator} onChange={settings.setNarrator} />
@@ -246,6 +257,8 @@ export function SettingsPage() {
           </div>
           <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · {__APP_VERSION__} · <Link to="/hoja-de-ruta" className={styles.inlineAction}>Hoja de ruta</Link> · <Link to="/licencias" className={styles.inlineAction}>Licencias</Link></p>
         </section>
+        <PadSection />
+        <PlayersSection />
         <BackupSection />
       </div>
     </div>

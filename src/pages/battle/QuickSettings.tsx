@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { PACE_LABELS, PRESENTATION_PACES } from '../../battle/presentation'
 import { playSynthCue, resumeAudio } from '../../services/audio'
+import { NIGHT_SOUND_OPTIONS } from '../../services/nightSound'
 import { usePreferences } from '../../store/preferences'
 import { EFFECTS_OPTIONS, HINT_DELAYS, QUALITY_OPTIONS, SPEED_OPTIONS, VOLUME_CHANNELS } from '../settings/options'
 import styles from './QuickSettings.module.css'
@@ -61,6 +62,7 @@ export function QuickSettings({ onClose }: { readonly onClose: () => void }) {
               <output>{Math.round(settings[key] * 100)}</output>
             </label>
           ))}
+          <Choice label="Sonido de noche" value={settings.nightSound} options={NIGHT_SOUND_OPTIONS} onChange={settings.setNightSound} />
           <Switch label="Silenciar todo" on={settings.muted} onChange={settings.setMuted} />
         </section>
         <section aria-label="Ritmo">

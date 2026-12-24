@@ -26,6 +26,7 @@ import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { miniArt, withBase } from '../utils/assets'
 import stage from './play/DuelStage.module.css'
 import styles from './PlayPage.module.css'
+import { callCommander } from '../services/commanderCalls'
 
 /** Sala de duelo: los dos comandantes frente a frente sobre el escenario
  * elegido, con todas las facciones y las condiciones a la vista. */
@@ -107,7 +108,7 @@ export function PlayPage() {
               <div className={stage.leaders} role="group" aria-label={`Comandante de ${deck.name}`}>
                 {leaders.map((option) => (
                   <button key={option.id} type="button" aria-pressed={option.id === commander.id} title={option.rules}
-                    onClick={() => preferences.setCommander(deck.id, option.id)}>{option.name}</button>
+                    onClick={() => { preferences.setCommander(deck.id, option.id); callCommander(option) }}>{option.name}</button>
                 ))}
               </div>
             )}

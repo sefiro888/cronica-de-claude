@@ -1,6 +1,7 @@
 import { type CSSProperties } from 'react'
 import { FACTION_BY_ID, STARTER_DECKS } from '../../game'
 import { FactionSigil } from '../../components/FactionSigil'
+import { StandardCloth } from '../../components/standard/StandardCloth'
 import { commanderOfDuelist, type DuelistCard } from '../../multiplayer/lobby'
 import { CARD_BACKS } from '../../progress/cardBacks'
 import { withBase } from '../../utils/assets'
@@ -17,6 +18,7 @@ function Duelist({ duelist, side }: { duelist: DuelistCard; side: 'mine' | 'thei
   return (
     <article className={styles.duelist} data-side={side} style={{ '--accent': faction.accentColor } as CSSProperties}>
       <img className={styles.portrait} src={withBase(commander.art.webp)} alt="" />
+      <StandardCloth className={styles.standard} faction={deck.faction} standard={duelist.standard} />
       {back && <img className={styles.back} src={withBase(back.image)} alt={`Dorso ${back.name}`} />}
       <div className={styles.plate}>
         <strong>{duelistName(duelist, side === 'mine' ? 'Tú' : 'Tu rival')}</strong>

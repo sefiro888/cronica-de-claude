@@ -353,3 +353,31 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 278. 🟢 Vídeo de la mejor jugada: MP4 de 12 segundos con portada, golpe en el campo y cierre (G39)
 279. 🟢 Hidra de Lerna y Pegaso de Corinto: la Metamorfosis sube también la Vida máxima (hallazgo de Codex)
 280. 🔴 Láminas de cuerpo entero para el bestiario, encargadas a Codex; hasta entonces no se anuncia en el Atlas
+281. 🟢 Un final para cada forma de ganar: ocho desenlaces con su marca, su luz y su frase (G35)
+282. 🟢 Taller de Mazos: la lista ya no se mueve bajo el ratón al quitar o añadir cartas
+283. 🟢 Estructuras con vida: humo, antorchas, banderines y gente en el pedestal, que se apagan con la Vida (G38)
+284. 🟢 El resumen de la partida deja siempre a la vista «Repetir» y «Volver al inicio»
+285. 🟢 Tu estandarte: editor en el Álbum, en tu lado del tablero y en la sala (G36)
+286. 🟢 La hora de verdad: amanecer, ocaso y noche con la luna en su fase real (G37)
+287. 🟢 La llamada de cada comandante, compuesta y sintetizada para el juego (G40)
+288. 🟢 Escuchar un lugar del Atlas fuera de la partida, con temporizador (G41)
+289. 🟢 Sonido de noche, apagado, automático o siempre (G42)
+290. 🟢 Puntero del ratón de tu pueblo (G43)
+291. 🟢 Los estandartes de tu lado quedaban medio tapados por los paneles: ahora se ven enteros
+292. 🟢 Inicio cuenta lo nuevo desde tu última partida (G50)
+293. 🟢 Varios jugadores en el mismo ordenador, cada uno con lo suyo (G48)
+294. 🟢 Mando de consola: menús y partida entera, con vibración (G49)
+295. 🟢 Escape no quitaba la pausa
+296. 🟢 Pantalla de resultado en dos columnas: los botones y los premios se ven sin desplazar
+297. 🟢 El retrato de quien gana tapaba el título cuando la lámina era vertical (visto por Codex)
+298. 🟢 Elecciones sin opciones: ya no se pregunta por nada (dos Tabernas del Sin Puerto, visto por Codex)
+299. 🟢 La IA contesta si una carta suya le pide elegir en tu turno
+300. 🟢 «Mazo» y «Descarte» salían cortados en la ventana de 975 px (visto por Codex)
+301. 🟢 Colosos y otros pueblos nuevos sacaban demasiadas criaturas con muy poca Esencia (aviso del propietario)
+302. 🟢 La IA con mucha más tropa se quedaba en su mitad sin atacar
+303. 🟢 IA normal nueva: planea, remata y sabe jugar con los 28 pueblos
+304. 🟢 El aliento del dragón en los finales, del color de su pueblo
+305. 🟢 El reparto usaba siempre la misma baraja dentro de cada tramo de coste: las cartas caras únicas no salían nunca al empezar
+306. 🟢 La IA amontonaba sus criaturas en la columna izquierda
+307. 🟢 Dos ejércitos de la IA se quedaban mirándose hasta el turno cien
+308. 🟢 En una ventana de 975 px la mano salía cortada por abajo y no se leían Ataque ni Vida (visto por Codex)

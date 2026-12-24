@@ -48,6 +48,21 @@ describe('reparto sin rachas', () => {
     expect(balancedShuffle(cards, 5)).not.toEqual(balancedShuffle(cards, 6))
   })
 
+  it.each(STARTER_DECKS.map((deck) => [deck.name, deck] as const))('%s: cualquier carta puede salir pronto o tarde', (_, deck) => {
+    // Hubo un fallo así: el orden dentro de cada tramo de coste no miraba la semilla
+    // y ciento cinco cartas de una copia salían siempre, o nunca, en la misma parte de la partida.
+    const cards = instances(deck)
+    const early = new Map<string, number>()
+    for (const seed of Array.from({ length: 300 }, (_, index) => index * 7919 + 3)) {
+      for (const { cardId } of balancedShuffle(cards, seed).slice(0, 14)) early.set(cardId, (early.get(cardId) ?? 0) + 1)
+    }
+    for (const { cardId, count } of deck.cards) {
+      const perCopy = (early.get(cardId) ?? 0) / 300 / count
+      expect(perCopy, cardId).toBeGreaterThan(0.15)
+      expect(perCopy, cardId).toBeLessThan(0.42)
+    }
+  })
+
   it('sirve para un cementerio cualquiera: sin fuentes, con una sola carta o vacío', () => {
     const actions = instances(STARTER_DECKS[0]!).filter((card) => !isSource(card)).slice(0, 7)
     expect(balancedShuffle(actions, 9)).toHaveLength(7)

@@ -14,6 +14,9 @@
 .back { position: absolute; z-index: 1; top: 16px; width: 58px; border-radius: 5px; box-shadow: 0 8px 20px rgba(0,0,0,.6); }
 .duelist[data-side='mine'] .back { left: 16px; transform: rotate(-6deg); }
 .duelist[data-side='theirs'] .back { right: 16px; transform: rotate(6deg); }
+.standard { position: absolute; z-index: 1; top: 0; width: 86px; height: auto; filter: drop-shadow(0 10px 14px #000a); }
+.duelist[data-side='mine'] .standard { left: 88px; }
+.duelist[data-side='theirs'] .standard { right: 88px; }
 .plate { position: absolute; z-index: 1; bottom: 50px; left: 22px; right: 62px; display: grid; gap: 3px; text-align: left; }
 .duelist[data-side='theirs'] .plate { left: 62px; right: 22px; justify-items: end; text-align: right; }
 .plate strong { max-width: 100%; overflow: hidden; color: var(--ivory); font-family: var(--display); font-size: 27px; font-weight: 500; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }

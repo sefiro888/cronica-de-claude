@@ -15,16 +15,16 @@
 .toggleRow { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; }
 .toggleRow span strong { display: block; font-size: 13px; }
 .toggleRow span small { display: block; color: #85827b; margin-top: 4px; }
-.toggle { width: 50px; height: 26px; flex: 0 0 auto; position: relative; border: 1px solid var(--line); border-radius: 99px; background: #252630; cursor: pointer; }
+.toggle { width: 50px; height: 26px; flex: 0 0 auto; position: relative; border: 1px solid var(--line); border-radius: 99px; background: #252630; cursor: var(--cursor-press, pointer); }
 .toggle::after { content: ""; position: absolute; width: 18px; height: 18px; top: 3px; left: 4px; border-radius: 50%; background: #77756e; transition: .2s; }
 .toggle[data-on="true"] { background: rgba(197,149,61,.24); border-color: var(--line-bright); }
 .toggle[data-on="true"]::after { left: 26px; background: var(--gold-bright); box-shadow: 0 0 10px var(--gold); }
-.reset { margin-top: 24px; padding: 11px 16px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: #b9b5ad; cursor: pointer; }
+.reset { margin-top: 24px; padding: 11px 16px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: #b9b5ad; cursor: var(--cursor-press, pointer); }
 .reset:hover { border-color: var(--gold); color: var(--ivory); }
 .control output { min-width: 44px; }
 .control:has(.select) { grid-template-columns: 210px 220px 1fr; }
 .control:has(.select) output { text-align: left; color: #8f8c85; }
-.select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ivory); background: #191b24; font-size: 13px; cursor: pointer; }
+.select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ivory); background: #191b24; font-size: 13px; cursor: var(--cursor-press, pointer); }
 .select:hover { border-color: var(--line-bright); }
 
 /* Móvil: la rejilla de 3 columnas (210px + 220px + 1fr) no cabe en una
@@ -73,14 +73,14 @@
 /* Mejora 77 · atajos configurables. */
 .keyBindings { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .keyBinding { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-.keyBinding input { width: 2.6em; min-height: 36px; padding: 4px 0; border: 1px solid rgba(215, 180, 103, 0.5); border-radius: 4px; background: #06080d; color: #f3e7cc; font: 700 14px/1 monospace; text-align: center; cursor: pointer; }
+.keyBinding input { width: 2.6em; min-height: 36px; padding: 4px 0; border: 1px solid rgba(215, 180, 103, 0.5); border-radius: 4px; background: #06080d; color: #f3e7cc; font: 700 14px/1 monospace; text-align: center; cursor: var(--cursor-press, pointer); }
 .keyBinding input:focus { outline: 2px solid #e8c477; }
-.keyReset { min-height: 36px; padding: 6px 12px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; cursor: pointer; }
+.keyReset { min-height: 36px; padding: 6px 12px; border: 1px solid rgba(215, 180, 103, 0.4); border-radius: 4px; background: transparent; color: #eadfc6; cursor: var(--cursor-press, pointer); }
 
-.inlineAction { min-height: 34px; padding: 2px 6px; border: 0; background: none; color: #e8cd85; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.inlineAction { min-height: 34px; padding: 2px 6px; border: 0; background: none; color: #e8cd85; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: var(--cursor-press, pointer); }
 
 .memory { margin: 6px 0 14px; padding: 10px 14px; border: 1px solid #ffffff1c; border-radius: 8px; font-size: 14px; line-height: 1.5; }
-.memory > summary { cursor: pointer; font-weight: 600; }
+.memory > summary { cursor: var(--cursor-press, pointer); font-weight: 600; }
 .memory p, .memory ul { margin: 8px 0; }
 .memory ul { padding-left: 20px; }
 .section[id] { scroll-margin-top: 100px; }

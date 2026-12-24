@@ -1,7 +1,8 @@
 import type { FactionId } from '../game/types'
 import type { ScenarioId } from '../store/preferences'
 import { factionVoices } from './factionTimbres'
-import { playSampleCue, preloadSamples } from './audioSamples'
+import { loadSample, playSampleCue, preloadSamples } from './audioSamples'
+import { LOUDNESS } from './nightSound'
 
 export type SoundCue =
   | 'draw'
@@ -58,6 +59,8 @@ export type SoundCue =
   | 'cry-goblin'
   | 'cry-soldier'
   | 'cry-machine'
+  | 'finale-heart'
+  | 'finale-fade'
   | 'shuffle'
   | 'gate'
   | 'rank-up'
@@ -385,6 +388,19 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'sine', freq: 392, toFreq: 370, at: 0, duration: 0.42, gain: 0.24, attack: 0.003 },
         { wave: 'sine', freq: 1046.5, at: 0.01, duration: 0.3, gain: 0.12, attack: 0.003 },
       ]
+    case 'finale-heart':
+      // Un latido oído desde dentro: dos golpes sordos, sin nada agudo.
+      return [
+        { wave: 'sine', freq: 62, toFreq: 41, at: 0, duration: 0.24, gain: 0.62, attack: 0.012 },
+        { wave: 'sine', freq: 52, toFreq: 36, at: 0.2, duration: 0.3, gain: 0.46, attack: 0.014 },
+      ]
+    case 'finale-fade':
+      // Una luz que se va: la misma nota en tres alturas, cada vez más lejos.
+      return [
+        { wave: 'sine', freq: 392, toFreq: 330, at: 0, duration: 1.5, gain: 0.15, attack: 0.2 },
+        { wave: 'sine', freq: 262, toFreq: 220, at: 0.35, duration: 1.7, gain: 0.15, attack: 0.28 },
+        { wave: 'sine', freq: 131, toFreq: 98, at: 0.7, duration: 2, gain: 0.2, attack: 0.35 },
+      ]
     // Sin su grabación una criatura calla: un oscilador no sabe rugir.
     case 'cry-beast':
     case 'cry-giant':
@@ -445,10 +461,14 @@ interface Engine {
   duck: GainNode
   /** Envío compartido a la reverberación. */
   reverb: GainNode
+  /** Lo que cambia con el sonido de noche (G42). */
+  bass: BiquadFilterNode
+  limiter: DynamicsCompressorNode
+  output: GainNode
 }
 
 let engine: Engine | null = null
-let mix = { master: 0.75, effects: 0.7, music: 0.35, muted: false }
+let mix = { master: 0.75, effects: 0.7, music: 0.35, muted: false, night: false }
 
 /**
  * Genera una respuesta de impulso (sala mediana) por ruido decaído: da cuerpo a
@@ -483,11 +503,12 @@ const getEngine = (): Engine | null => {
     master.gain.value = 1
     // El compresor evita que un golpe y una fanfarria simultáneos saturen.
     const limiter = context.createDynamicsCompressor()
-    limiter.threshold.value = -12
-    limiter.ratio.value = 6
     limiter.attack.value = 0.003
-    limiter.release.value = 0.18
-    master.connect(limiter).connect(context.destination)
+    const bass = context.createBiquadFilter()
+    bass.type = 'lowshelf'
+    bass.frequency.value = 170
+    const output = context.createGain()
+    master.connect(bass).connect(limiter).connect(output).connect(context.destination)
 
     const sfx = context.createGain()
     const music = context.createGain()
@@ -504,7 +525,7 @@ const getEngine = (): Engine | null => {
     convolver.buffer = buildImpulse(context)
     reverb.connect(convolver).connect(master)
 
-    engine = { context, sfx, music, out: limiter, duck, reverb }
+    engine = { context, sfx, music, out: output, duck, reverb, bass, limiter, output }
     applyMix()
     void preloadSamples(context)
     return engine
@@ -518,6 +539,12 @@ const applyMix = (): void => {
   const master = mix.muted ? 0 : Math.max(0, Math.min(1, mix.master))
   engine.sfx.gain.value = master * Math.max(0, Math.min(1, mix.effects))
   engine.music.gain.value = master * Math.max(0, Math.min(1, mix.music))
+  const loudness = LOUDNESS[mix.night ? 'night' : 'day']
+  engine.limiter.threshold.value = loudness.threshold
+  engine.limiter.ratio.value = loudness.ratio
+  engine.limiter.release.value = loudness.release
+  engine.bass.gain.value = loudness.bass
+  engine.output.gain.value = loudness.output
 }
 
 /**
@@ -684,6 +711,44 @@ export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0): void 
   for (const voice of factionVoices(voicesForCue(cue), faction)) {
     renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, level, output)
   }
+}
+
+/**
+ * Toca un sonido suelto que se carga al pedirlo (las llamadas de los
+ * comandantes). Devuelve cómo callarlo: al saltarse la presentación no debe
+ * quedar sonando encima de la mano inicial.
+ */
+export const playSample = (file: string, gain: number, delay = 0, pan = 0): (() => void) => {
+  if (mix.muted) return () => undefined
+  const active = getEngine()
+  if (!active) return () => undefined
+  if (active.context.state === 'suspended') void active.context.resume()
+  const due = active.context.currentTime + delay
+  let silence: () => void = () => undefined
+  let cancelled = false
+  void loadSample(active.context, file).then((buffer) => {
+    if (!buffer || cancelled) return
+    const { context } = active
+    const source = context.createBufferSource()
+    source.buffer = buffer
+    const level = context.createGain()
+    level.gain.value = gain
+    let out: AudioNode = level
+    if (pan && typeof context.createStereoPanner === 'function') {
+      const panner = context.createStereoPanner()
+      panner.pan.value = pan
+      out = level.connect(panner)
+    }
+    source.connect(level)
+    out.connect(active.sfx)
+    source.start(Math.max(due, context.currentTime))
+    silence = () => {
+      level.gain.cancelScheduledValues(context.currentTime)
+      level.gain.setTargetAtTime(0, context.currentTime, 0.12)
+      try { source.stop(context.currentTime + 0.8) } catch { /* Ya había terminado. */ }
+    }
+  })
+  return () => { cancelled = true; silence() }
 }
 
 // ── Ambiente ─────────────────────────────────────────────────────────────────
@@ -1714,7 +1779,7 @@ export const __resetAudioForTests = (): void => {
     ambience = null
   }
   engine = null
-  mix = { master: 0.75, effects: 0.7, music: 0.35, muted: false }
+  mix = { master: 0.75, effects: 0.7, music: 0.35, muted: false, night: false }
 }
 
 

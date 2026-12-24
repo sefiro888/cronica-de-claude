@@ -1,5 +1,5 @@
-import { BATTLE_TACTICAL_BUDGET, planTacticalAction, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
-import { STRATEGY_BUDGET, actionGain, changesTheBattle, emptyHandPlay, planStrategicAction, strategyMood } from './aiStrategy';
+import { BATTLE_TACTICAL_BUDGET, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
+import { STRATEGY_BUDGET, actionGain, changesTheBattle, growingHaste, lethalAction, planStrategicAction, pressAdvantage, standoffNerve, strategyMood } from './aiStrategy';
 import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
 import { givesCover, isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
@@ -61,8 +61,9 @@ const MAX_AI_ACTIONS = 64;
  * Nivel de la IA rival. Nunca cambia qué jugadas son legales, solo cuáles elige:
  *
  * - `easy`: no remata el Nexo, pelea solo en el tablero y deja respirar.
- * - `normal`: ataca el Nexo en cuanto puede y golpea al objetivo más amenazante,
- *   pieza por pieza en un orden fijo. Es directa y previsible.
+ * - `normal`: el planificador de `aiStrategy.ts` mirando pocas jugadas y como
+ *   mucho dos seguidas. Hasta el 24 de diciembre golpeaba pieza por pieza en un orden fijo, y con
+ *   los pueblos que no viven de eso no ganaba nunca.
  * - `hard`: planifica el turno entero con `aiStrategy.ts`. Su base evalúa TODOS los pares atacante-objetivo posibles antes de mover
  *   ficha y elige el mejor intercambio, midiendo qué muere de cada lado y el
  *   contragolpe que va a recibir. Solo golpea el Nexo cuando eso vale más que
@@ -163,6 +164,10 @@ const ALLY_AIMS: Readonly<Record<string, (state: MatchState, piece: BoardPiece) 
   // Golpe veloz solo rinde en una recién llegada que ya tenga a quién pegar.
   'grillete-no-honor': (state, piece) => piece.enteredOnTurn === state.turn && !piece.attackedThisTurn && enemiesBeside(state, piece) ? 1 + attackOf(piece) : 0,
 };
+
+/** Cartas cuya mejor destinataria no se deduce mirando cómo queda la mesa. */
+const hasNaturalAim = (card: CardDefinition | undefined): boolean => Boolean(card?.effects.some((effect) =>
+  effect.kind in ALLY_AIMS || (effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed')));
 
 const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): SpellTarget | undefined => {
   // Carne para la Horda sacrifica a la aliada elegida: la IA entrega a la más débil.
@@ -959,6 +964,10 @@ const chooseSparkAction = (state: MatchState, me: PlayerId, tactical = false): G
   return best?.action;
 };
 
+/** Alguien espera respuesta de este bando: puede pasar en el turno del otro, y entonces hay que contestar igual. */
+export const isAsked = (state: MatchState, me: PlayerId): boolean =>
+  (state.pendingDecisions?.[0]?.owner ?? state.pendingSpark?.owner) === me;
+
 export const chooseBaselineAiAction = (
   state: MatchState,
   skippedCardIds: ReadonlySet<string> = new Set(),
@@ -967,7 +976,7 @@ export const chooseBaselineAiAction = (
   expired?: () => boolean,
 ): GameAction => {
   const endTurn: GameAction = { type: 'end-turn', playerId: me };
-  if (state.activePlayer !== me || state.phase === 'finished') return endTurn;
+  if ((state.activePlayer !== me && !isAsked(state, me)) || state.phase === 'finished') return endTurn;
   if (state.pendingSpark) return chooseSparkAction(state, me) ?? endTurn;
   if (state.pendingDecisions?.length) return chooseBoardAction(state, me) ?? endTurn;
 
@@ -1094,29 +1103,47 @@ const FALLBACK_TOLERANCE = -2.5;
  * cambian nada ni jugadas que empeoran claramente la posición.
  */
 const chooseStrategicAction = (
-  state: MatchState, skipped: ReadonlySet<string>, level: 'hard' | 'master', me: PlayerId, timed: boolean,
+  state: MatchState, skipped: ReadonlySet<string>, level: 'normal' | 'hard' | 'master', me: PlayerId, timed: boolean,
 ): GameAction => {
   const endTurn: GameAction = { type: 'end-turn', playerId: me };
-  if (state.activePlayer !== me || state.phase === 'finished') return endTurn;
+  if ((state.activePlayer !== me && !isAsked(state, me)) || state.phase === 'finished') return endTurn;
   if (state.pendingSpark) return chooseSparkAction(state, me, true) ?? endTurn;
   if (state.pendingDecisions?.length) return chooseBoardAction(state, me) ?? endTurn;
   const resource = state.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');
   if (resource && !state.players[me].resourcePlayedThisTurn && !skipped.has(resource.instanceId)) {
     return { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId };
   }
+  const lethal = lethalAction(state, me);
+  if (lethal) return lethal;
   const power = choosePowerAction(state, me);
   if (power) return power;
   const memory = state.aiMemory;
-  const mood = strategyMood((me === 'ai' && state.aiPersonality) || aiPersonality(seatFaction(state, me)), memory);
-  const budget = STRATEGY_BUDGET[level];
-  const plan = planStrategicAction(state, me, skipped, timed ? budget : { ...budget, maxMs: undefined }, memory, mood);
+  const temper = strategyMood((me === 'ai' && state.aiPersonality) || aiPersonality(seatFaction(state, me)), memory);
+  const pressure = pressAdvantage(state, me);
+  const nerve = standoffNerve(state.turn);
+  const mood = { ...temper, push: pressure * (level === 'normal' ? growingHaste(state.turn) : nerve), daring: (1 + (pressure - 1) * 0.5) * nerve };
+  // Una partida normal dura unos treinta turnos. Si sigue pasado el cincuenta es que hay dos muros
+  // reponiéndose a la par, y mirando poco Normal no encuentra la rendija por la que romperlo.
+  const budget = STRATEGY_BUDGET[level === 'normal' && state.turn > 50 ? 'hard' : level];
+  // Lo que hacen estas cartas no se ve en la mesa: las apunta la IA base, cuando ya no hay nada mejor.
+  const aimed = state.players[me].hand.filter((instance) => !skipped.has(instance.instanceId) && hasNaturalAim(CARD_BY_ID[instance.cardId]));
+  const planned = aimed.length ? new Set([...skipped, ...aimed.map((instance) => instance.instanceId)]) : skipped;
+  const plan = planStrategicAction(state, me, planned, timed ? budget : { ...budget, maxMs: undefined }, memory, mood);
+  // Una amenaza mortal que piden dos golpes: el primero, solo, no arregla nada, y la
+  // búsqueda lo descarta antes de ver el segundo. Se mira aparte, salvo si ya se gana.
+  const defense = plan.gain < 50_000 ? chooseEndgameDefense(state, me) : undefined;
+  if (defense) return defense;
   if (plan.action && plan.gain > 0.01) {
     // El farol se guarda esa carta, no renuncia al resto del turno.
     return plan.action.type === 'play-card' && bluffs(state, plan.action, plan.gain, me)
       ? chooseStrategicAction(state, new Set([...skipped, plan.action.cardInstanceId]), level, me, timed)
       : plan.action;
   }
-  const rejected = new Set(skipped);
+  for (const instance of aimed) {
+    const action = actionForCard(state, instance, me);
+    if (action && changesTheBattle(state, action)) return action;
+  }
+  const rejected = new Set(planned);
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const proposal = chooseBaselineAiAction(state, rejected, level, me);
     if (proposal.type === 'end-turn') return proposal;
@@ -1157,7 +1184,7 @@ const ascendAction = (state: MatchState, me: PlayerId): GameAction | undefined =
  * usar en una reacción o en una Cobertura. En fácil no usa las dos últimas.
  */
 const withOptionalPlans = (state: MatchState, action: GameAction, skipped: ReadonlySet<string>, difficulty: AiDifficulty, me: PlayerId): GameAction => {
-  if (action.type !== 'move' && action.type !== 'end-turn') return action;
+  if ((action.type !== 'move' && action.type !== 'end-turn') || (difficulty !== 'easy' && lethalAction(state, me))) return action;
   const units = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit');
   if (hasRule(state, 'center')) {
     const holders = (owner: PlayerId) => state.board.filter((piece) => piece.owner === owner && isCenter(piece.position) && CARD_BY_ID[piece.cardId]?.type === 'unit').length;
@@ -1185,17 +1212,6 @@ const withOptionalPlans = (state: MatchState, action: GameAction, skipped: Reado
   return action;
 };
 
-/** Turno desde el que una partida sin rasguños se considera encallada. */
-const STALEMATE_TURN = 40;
-
-/**
- * Con veinte fuentes y manos de diez, la IA normal rehacía su ejército cada
- * turno sin llegar a empujar y la partida no acababa nunca. Si a esas alturas
- * ningún Nexo ha bajado de la mitad, juega con el planificador para romperla.
- */
-const isStalemate = (state: MatchState): boolean => state.turn >= STALEMATE_TURN
-  && (['player', 'ai'] as const).every((id) => state.players[id].nexusHealth > (COMMANDER_BY_ID[state.players[id].commanderId]?.nexusHealth ?? 35) / 2);
-
 const chooseCoreAction = (
   state: MatchState,
   skipped: ReadonlySet<string>,
@@ -1203,36 +1219,8 @@ const chooseCoreAction = (
   me: PlayerId,
   budget: TacticalBudget,
 ): GameAction => {
-  if (difficulty === 'hard' || difficulty === 'master') return chooseStrategicAction(state, skipped, difficulty, me, budget.maxMs !== undefined);
-  if (difficulty === 'normal' && isStalemate(state)) return chooseStrategicAction(state, skipped, 'hard', me, budget.maxMs !== undefined);
-  const faction = seatFaction(state, me);
-  const specialist = faction === 'tercios' || faction === 'marea' || faction === 'duna' || faction === 'goblins';
-  // En normal solo planifican las facciones cuyo plan no se entiende golpe a golpe.
-  const scoped = difficulty !== 'easy' && specialist;
-  const started = performance.now();
-  const timeout = scoped ? budget.maxMs : undefined;
-  const fallback = chooseBaselineAiAction(state, skipped, difficulty, me,
-    timeout === undefined ? undefined : () => performance.now() - started >= timeout * .5);
-  if (difficulty === 'easy' || state.winner || state.activePlayer !== me || state.pendingDecisions?.length) return fallback;
-  if (faction === 'goblins' && state.pendingSpark) return chooseSparkAction(state, me, true) ?? fallback;
-  // Fácil sigue guardándose la última carta: es uno de sus descuidos.
-  const lastCard = fallback.type === 'end-turn' && !state.pendingSpark ? emptyHandPlay(state, me, skipped) : undefined;
-  if (lastCard) return lastCard;
-  if (state.pendingSpark || !scoped || !faction) return fallback;
-  if (fallback.type === 'play-resource' || fallback.type === 'commander-power') return fallback;
-  // Mejora 29: si la base ha elegido el ataque que evita una respuesta
-  // letal, el planificador (que solo mira el turno propio) no lo cambia.
-  if (fallback.type === 'attack-piece' && state.players[me].nexusHealth <= ENDGAME_NEXUS) {
-    const defense = chooseEndgameDefense(state, me);
-    if (defense && JSON.stringify(defense) === JSON.stringify(fallback)) return fallback;
-  }
-  const card = fallback.type === 'play-card' ? CARD_BY_ID[state.players[me].hand.find((item) => item.instanceId === fallback.cardInstanceId)?.cardId ?? ''] : undefined;
-  if (card?.effects.some((effect) => effect.kind === 'spark')) return fallback;
-  if (faction === 'duna' && (!card || (offeringOf(card) === undefined && !card.effects.some((effect) => effect.kind === 'judgement')))) return fallback;
-  if (!state.board.length && faction !== 'duna') return fallback;
-  return planTacticalAction(state, me, faction, skipped, fallback, timeout === undefined ? budget : {
-    ...budget, maxMs: Math.max(0, timeout - (performance.now() - started)),
-  });
+  if (difficulty !== 'easy') return chooseStrategicAction(state, skipped, difficulty, me, budget.maxMs !== undefined);
+  return chooseBaselineAiAction(state, skipped, difficulty, me);
 };
 
 /** Runs a complete, bounded and deterministic AI turn, always yielding control when possible. */

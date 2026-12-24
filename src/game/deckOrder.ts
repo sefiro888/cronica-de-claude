@@ -12,7 +12,7 @@ const costOf = (card: CardInstance): number => {
 };
 
 /** Fuentes por facción y cartas de acción por tramos de coste. Llegan ya barajadas: a igual coste, manda el azar. */
-const groupsOf = (shuffled: readonly CardInstance[]): readonly (readonly CardInstance[])[] => {
+const groupsOf = (shuffled: readonly CardInstance[], seed: number): readonly (readonly CardInstance[])[] => {
   const sources = new Map<string, CardInstance[]>();
   const actions: CardInstance[] = [];
   for (const card of shuffled) {
@@ -27,7 +27,9 @@ const groupsOf = (shuffled: readonly CardInstance[]): readonly (readonly CardIns
   }
   actions.sort((left, right) => costOf(left) - costOf(right));
   const size = Math.ceil(actions.length / COST_BANDS);
-  const bands = Array.from({ length: COST_BANDS }, (_, band) => shuffleSeeded(actions.slice(band * size, (band + 1) * size), band + 1 + shuffled.length));
+  // La semilla de la partida entra también aquí: con una fija, la carta más cara de cada
+  // tramo salía siempre en el mismo turno y muchas únicas no se veían nunca al empezar.
+  const bands = Array.from({ length: COST_BANDS }, (_, band) => shuffleSeeded(actions.slice(band * size, (band + 1) * size), deriveSeed(seed, 11 + band)));
   return [...sources.values(), ...bands];
 };
 
@@ -44,7 +46,7 @@ const groupsOf = (shuffled: readonly CardInstance[]): readonly (readonly CardIns
 export const balancedShuffle = (cards: readonly CardInstance[], seed: number): readonly CardInstance[] => {
   let state = deriveSeed(seed, 7);
   const placed: { readonly card: CardInstance; readonly at: number }[] = [];
-  for (const group of groupsOf(shuffleSeeded(cards, seed))) {
+  for (const group of groupsOf(shuffleSeeded(cards, seed), seed)) {
     group.forEach((card, index) => {
       const step = nextRandom(state);
       state = step.state;

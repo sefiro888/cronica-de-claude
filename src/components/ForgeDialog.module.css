@@ -10,7 +10,7 @@
 .text p { margin: 0 0 12px; color: #d3c9b0; line-height: 1.55; }
 .shards b { color: #ffd98a; font: 700 1.2em/1 var(--epic); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.actions button { min-height: 50px; padding: 0 22px; border: 1px solid #d7b46780; border-radius: 4px; background: #0a0c14cc; color: #f2e8cf; font: 700 15px var(--epic); cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.actions button { min-height: 50px; padding: 0 22px; border: 1px solid #d7b46780; border-radius: 4px; background: #0a0c14cc; color: #f2e8cf; font: 700 15px var(--epic); cursor: var(--cursor-press, pointer); transition: border-color .16s ease, background .16s ease; }
 .actions button:hover:not(:disabled) { border-color: #ffe3a0; background: #1c1710; }
 .actions .forge { border-color: #f0cf7b; background: linear-gradient(180deg, #f3dc92, #b07f33); color: #160f05; }
 .actions .forge:hover:not(:disabled) { background: linear-gradient(180deg, #ffeeb4, #c8933f); }

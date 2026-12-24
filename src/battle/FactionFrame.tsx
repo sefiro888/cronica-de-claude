@@ -3,6 +3,7 @@ import { memo, useRef } from 'react'
 import { AdditiveBlending, DoubleSide } from 'three'
 import type { Group, Mesh, MeshBasicMaterial } from 'three'
 import { FACTION_BY_ID, type FactionId, type PlayerId } from '../game'
+import type { Standard } from '../components/standard/standard'
 import { FactionBanner } from './FactionBanner'
 import { BOARD_WORLD_HALF, nexusWorldZ } from './grid/gridCoordinates'
 
@@ -14,9 +15,12 @@ import { BOARD_WORLD_HALF, nexusWorldZ } from './grid/gridCoordinates'
  * retratos.
  */
 const EDGE = 0.07
+/** Los del lado de quien mira se adelantan: en la esquina de abajo los tapaban los paneles y no se veía tu estandarte. */
+const NEAR_BANNER = 0.5
+export type Standards = Readonly<Partial<Record<PlayerId, Standard>>>
 const HALF = BOARD_WORLD_HALF + 0.12
 
-function Half({ faction, sign, reducedMotion }: { faction: FactionId; sign: number; reducedMotion: boolean }) {
+function Half({ faction, standard, sign, near, reducedMotion }: { faction: FactionId; standard?: Standard; sign: number; near: boolean; reducedMotion: boolean }) {
   const color = FACTION_BY_ID[faction].accentColor
   const glow = useRef<Group>(null)
   useFrame(({ clock }) => {
@@ -44,8 +48,8 @@ function Half({ faction, sign, reducedMotion }: { faction: FactionId; sign: numb
       {/* Estandartes en las esquinas del fondo: asta y paño con su Esencia. */}
       <group>
         {[-1, 1].map((side) => (
-          <group key={side} position={[side * (HALF + 0.2), 0, sign * (depth - 0.1)]}>
-            <FactionBanner faction={faction} seed={side + sign * 3} reducedMotion={reducedMotion} />
+          <group key={side} position={[side * (HALF + (near ? 0.42 : 0.2)), 0, sign * (depth * (near ? NEAR_BANNER : 1) - 0.1)]}>
+            <FactionBanner faction={faction} standard={standard} seed={side + sign * 3} reducedMotion={reducedMotion} />
           </group>
         ))}
       </group>
@@ -87,8 +91,11 @@ function Seam({ playerColor, aiColor, playerSign, reducedMotion }: { playerColor
   )
 }
 
-export const FactionFrame = memo(function FactionFrame({ factions, reducedMotion }: {
+export const FactionFrame = memo(function FactionFrame({ factions, standards, localPlayerId, reducedMotion }: {
   factions: Readonly<Record<PlayerId, FactionId | undefined>>
+  /** El paño propio de cada jugador (G36); quien no tenga, lleva el de su pueblo. */
+  standards?: Standards
+  localPlayerId: PlayerId
   reducedMotion: boolean
 }) {
   const playerSign = Math.sign(nexusWorldZ('player')) || 1
@@ -97,8 +104,8 @@ export const FactionFrame = memo(function FactionFrame({ factions, reducedMotion
   if (!player || !ai) return null
   return (
     <group>
-      <Half faction={player} sign={playerSign} reducedMotion={reducedMotion} />
-      <Half faction={ai} sign={-playerSign} reducedMotion={reducedMotion} />
+      <Half faction={player} standard={standards?.player} near={localPlayerId === 'player'} sign={playerSign} reducedMotion={reducedMotion} />
+      <Half faction={ai} standard={standards?.ai} near={localPlayerId === 'ai'} sign={-playerSign} reducedMotion={reducedMotion} />
       <Seam playerColor={FACTION_BY_ID[player].accentColor} aiColor={FACTION_BY_ID[ai].accentColor} playerSign={playerSign} reducedMotion={reducedMotion} />
     </group>
   )

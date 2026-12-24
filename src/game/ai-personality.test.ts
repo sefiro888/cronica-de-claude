@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aiPersonality, chooseNextAiAction } from './ai';
+import { aiPersonality, chooseBaselineAiAction } from './ai';
 import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID } from './index';
 import { STARTER_DECKS } from './decks';
@@ -27,6 +27,8 @@ const scenario = (faction: FactionId): MatchState => {
   };
 };
 
+// El carácter en estado puro se ve en la IA de base (la de Fácil y la de la Liga): Normal,
+// Difícil y Maestro lo llevan en los pesos del planificador, mezclado con lo que pasa en la mesa.
 describe('IA con personalidad', () => {
   it('asigna un carácter a cada facción', () => {
     expect(aiPersonality('fury')).toBe('aggressive');
@@ -36,8 +38,8 @@ describe('IA con personalidad', () => {
   });
 
   it('la guardiana sale al paso del intruso; la agresiva avanza hacia el Nexo rival', () => {
-    const guarded = chooseNextAiAction(scenario('order'), new Set(), 'normal');
-    const aggressive = chooseNextAiAction(scenario('fury'), new Set(), 'normal');
+    const guarded = chooseBaselineAiAction(scenario('order'), new Set(), 'normal');
+    const aggressive = chooseBaselineAiAction(scenario('fury'), new Set(), 'normal');
     expect(guarded.type).toBe('move');
     expect(aggressive.type).toBe('move');
     if (guarded.type !== 'move' || aggressive.type !== 'move') return;
@@ -51,8 +53,8 @@ describe('IA con personalidad', () => {
 
 describe('carácter elegido en «Jugar» (mejora 24)', () => {
   it('el carácter elegido manda sobre el de la facción', () => {
-    const chosen = chooseNextAiAction({ ...scenario('fury'), aiPersonality: 'guarded' }, new Set(), 'normal');
-    const own = chooseNextAiAction(scenario('order'), new Set(), 'normal');
+    const chosen = chooseBaselineAiAction({ ...scenario('fury'), aiPersonality: 'guarded' }, new Set(), 'normal');
+    const own = chooseBaselineAiAction(scenario('order'), new Set(), 'normal');
     expect(chosen).toEqual(own);
   });
 });
@@ -68,17 +70,17 @@ describe('plan de asedio (Enanos y Centauros)', () => {
   };
 
   it('no cruza el centro en solitario ni da pasos de lado', () => {
-    const action = chooseNextAiAction(siege('centauros', false), new Set(), 'normal');
+    const action = chooseBaselineAiAction(siege('centauros', false), new Set(), 'normal');
     expect(action.type === 'move' && action.pieceId === 'mia').toBe(false);
   });
 
   it('cruza el centro cuando lleva escolta', () => {
-    const action = chooseNextAiAction(siege('centauros', true), new Set(), 'normal');
+    const action = chooseBaselineAiAction(siege('centauros', true), new Set(), 'normal');
     expect(action).toMatchObject({ type: 'move', pieceId: 'mia', to: { x: 3, y: 4 } });
   });
 
   it('las demás facciones siguen avanzando solas', () => {
-    const action = chooseNextAiAction(siege('fury', false), new Set(), 'normal');
+    const action = chooseBaselineAiAction(siege('fury', false), new Set(), 'normal');
     expect(action).toMatchObject({ type: 'move', pieceId: 'mia' });
   });
 });

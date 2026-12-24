@@ -10,7 +10,7 @@
 .body { margin: 0; font: 400 clamp(17px, 1.5vw, 20px)/1.65 Georgia, 'Times New Roman', serif; text-wrap: pretty; hyphens: auto; }
 .seal { position: absolute; right: clamp(24px, 4vw, 52px); bottom: 20px; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 47% 53% 52% 48% / 52% 47% 53% 48%; background: radial-gradient(circle at 36% 28%, color-mix(in srgb, var(--accent) 62%, #fff), color-mix(in srgb, var(--accent) 70%, #400) 45%, color-mix(in srgb, var(--accent) 45%, #1c0505)); box-shadow: 0 5px 12px #2a140a8c, inset 0 0 0 5px #0000001f, inset 0 2px 5px #ffffff73; rotate: -9deg; animation: stamp .4s .55s cubic-bezier(.3, 1.5, .5, 1) both; }
 .seal > * { width: 46px; height: 46px; filter: drop-shadow(0 1px 0 #ffffff5c) drop-shadow(0 -1px 1px #0008); }
-.close { min-height: 48px; padding: 10px 24px; border: 0; border-radius: 4px; color: #1d1206; background: #f0dfb8; font: 700 16px var(--display); cursor: pointer; }
+.close { min-height: 48px; padding: 10px 24px; border: 0; border-radius: 4px; color: #1d1206; background: #f0dfb8; font: 700 16px var(--display); cursor: var(--cursor-press, pointer); }
 .close:hover { background: #fff3d6; }
 .close:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 4px; }
 @keyframes enter { from { opacity: 0; } }

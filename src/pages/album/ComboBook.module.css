@@ -1,7 +1,7 @@
 .rail { grid-auto-columns: clamp(270px, 31%, 360px); }
 /* Las cartas comparten viñeta, partidas en diagonal: se ve de un vistazo que actúan juntas. */
 .scene { display: flex; aspect-ratio: 16 / 9; filter: drop-shadow(0 14px 18px #000a); }
-.scene button { flex: 1; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.scene button { flex: 1; min-width: 0; padding: 0; border: 0; background: none; cursor: var(--cursor-press, pointer); }
 .scene button + button { margin-left: -9%; }
 .scene button { clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
 .scene button:first-child { clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }

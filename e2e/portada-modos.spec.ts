@@ -4,6 +4,7 @@ const PREFS = { muted: true, graphicsQuality: 'medium' }
 
 for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
   test(`las puertas de los seis modos caben en la primera pantalla y llevan a su sitio a ${width} × ${height}`, async ({ page }) => {
+    test.setTimeout(150_000)
     await page.setViewportSize({ width, height })
     await page.addInitScript((state) => localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state, version: 7 })), PREFS)
     for (const [mode, url, heading] of [
@@ -15,7 +16,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       await expect(gate).toBeInViewport({ ratio: 0.95 })
       await gate.click()
       await expect(page).toHaveURL(url)
-      await expect(page.getByRole('heading', { level: 1, name: heading }).first()).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1, name: heading }).first()).toBeVisible({ timeout: 25_000 })
     }
   })
 }

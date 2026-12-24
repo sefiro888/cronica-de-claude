@@ -454,7 +454,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 - 🟢 13.3 Partidas que se deciden jugando: que ir perdiendo tenga remedio y ganar no sea una bola de nieve.
 - 🟢 13.4 Pueblos descolgados: revisar los que ganan mucho más o mucho menos que el resto, primero por fallos y textos y después por cifras.
   Hecho: costes de 1 en 1 en pocas cartas por pueblo y diez mazos iniciales retocados. Conviene volver a medir cuando se añadan cartas.
-- ⬜ 13.5 Pensar tiene premio: comprobar que quien juega mejor gana casi siempre, con cualquier pueblo.
+- 🟢 13.5 Pensar tiene premio: comprobar que quien juega mejor gana casi siempre, con cualquier pueblo. **Medido el 24 de diciembre**: Difícil gana a Normal 2 de cada 3 y Normal a Fácil, 9 de cada 10; la IA normal es nueva.
 
 ---
 
@@ -519,22 +519,22 @@ esquiva animada mentiría sobre lo que ha pasado.
 ## FASE 18 · Más imagen y más sonido
 
 - 🟢 18.1 (G39) **Vídeo de tu mejor jugada** para mandarlo.
-- ⬜ 18.2 (G35) **Un final para cada forma de ganar.**
-- ⬜ 18.3 (G38) **Estructuras con vida**: luces, humo y banderas.
-- ⬜ 18.4 (G36) **Tu estandarte** junto al Nexo.
-- ⬜ 18.5 (G37) **La hora de verdad** en el tablero.
-- ⬜ 18.6 (G40) **La llamada de cada comandante.**
-- ⬜ 18.7 (G41) **Ambientes para escuchar** sin jugar.
-- ⬜ 18.8 (G42) **Sonido de noche.**
-- ⬜ 18.9 (G43) **Cursor de tu pueblo.**
+- 🟢 18.2 (G35) **Un final para cada forma de ganar.**
+- 🟢 18.3 (G38) **Estructuras con vida**: luces, humo y banderas.
+- 🟢 18.4 (G36) **Tu estandarte** junto al Nexo.
+- 🟢 18.5 (G37) **La hora de verdad** en el tablero.
+- 🟢 18.6 (G40) **La llamada de cada comandante.**
+- 🟢 18.7 (G41) **Ambientes para escuchar** sin jugar.
+- 🟢 18.8 (G42) **Sonido de noche.**
+- 🟢 18.9 (G43) **Cursor de tu pueblo.**
 
 ---
 
 ## FASE 19 · Comodidad de casa
 
-- ⬜ 19.1 (G50) **Lo nuevo desde tu última partida.**
-- ⬜ 19.2 (G48) **Varios jugadores en el mismo PC.**
-- ⬜ 19.3 (G49) **Mando de consola.**
+- 🟢 19.1 (G50) **Lo nuevo desde tu última partida.**
+- 🟢 19.2 (G48) **Varios jugadores en el mismo PC.**
+- 🟢 19.3 (G49) **Mando de consola.**
 
 ---
 

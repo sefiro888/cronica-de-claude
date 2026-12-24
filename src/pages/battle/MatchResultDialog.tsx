@@ -6,6 +6,7 @@ import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, contributionScore, matchMvp
 import type { Achievement } from '../../store/achievements'
 import type { DailyChallenge } from '../../store/dailyChallenge'
 import type { BestPlay, HealthSnapshot } from '../../store/match'
+import { finaleLine, type Finale } from '../../battle/finale'
 import type { RecordSummary } from '../../store/records'
 import { HealthChart } from './HealthChart'
 import { miniArt, withBase } from '../../utils/assets'
@@ -36,6 +37,8 @@ interface MatchResultDialogProps {
   achievements: readonly Achievement[]
   healthHistory: readonly HealthSnapshot[]
   bestPlay?: BestPlay
+  /** Cómo se ha ganado; falta si la partida se recuperó ya terminada. */
+  finale?: Finale
   isPvp: boolean
   /** En PvP: si este lado ya pidió la revancha y si la pidió el rival. */
   rematchSelf: boolean
@@ -119,6 +122,12 @@ const formatDuration = (seconds: number): string => {
   return resto === 0 ? `${minutos} min` : `${minutos}m ${resto}s`
 }
 
+/** El color de quien ha ganado: tiñe el título, las cifras y la luz de la pantalla. */
+const accentOf = (match: MatchState, me: PlayerId): string | undefined => {
+  const commander = COMMANDER_BY_ID[match.players[match.winner ?? me].commanderId]
+  return commander && FACTION_BY_ID[commander.faction].accentColor
+}
+
 /** Con el Nexo del vencido en pie solo se gana por el centro: hay que decirlo o el final no se entiende. */
 const outcomeLine = (match: MatchState, won: boolean): string => {
   const loser = match.winner === 'player' ? 'ai' : 'player'
@@ -161,143 +170,152 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   const seriesPending = useSeriesPending()
   return (
     <div className={styles.resultBackdrop}>
-      <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'}>
+      <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'} style={{ '--accent': accentOf(props.match, props.me) } as CSSProperties}>
         {nemesis && <NemesisFall {...nemesis} onDone={endScene} />}
         {ascent?.faction && !nemesis && <RankCeremony rank={ascent.title} faction={ascent.faction} reducedMotion={props.reducedMotion ?? false} />}
-        {/* Foto del desenlace de fondo tras el retrato: no añade altura al
-            resumen, que a 1366 × 768 ya va justo. */}
-        {photo && <img className={styles.finalPhoto} src={photo.image} alt="El tablero en el desenlace" />}
-        {photo && <a className={styles.finalPhotoLink} href={photo.image} download={`cronicas-nexo-${won ? 'victoria' : 'derrota'}-${photo.takenAt}.jpg`}>📷 Descargar foto</a>}
-        <ResultHero match={props.match} me={props.me} won={won} reducedMotion={props.reducedMotion} />
-        <small>{practice ? `Prueba desde el turno ${props.practiceTurn}` : 'La crónica ha concluido'}</small>
-        <h2>{won ? 'Victoria' : 'Derrota'}</h2>
-        <p>{outcomeLine(props.match, won)}</p>
-        {won && !practice && !props.isPvp && rival && <p className={heroStyles.farewell} data-testid="despedida-rival"><b>{rival.name}:</b> «{rivalFarewell(rival.faction, kept)}»</p>}
-        {habit && <p className={heroStyles.habit} data-testid="mania-descubierta"><b>Le has pillado la manía.</b> {habit.tell} <em>{habit.answer}</em></p>}
-        <div className={styles.resultStats}>
-          <div><strong>{props.match.turn}</strong><span>Turnos</span></div>
-          <div><strong>{formatDuration(props.elapsedSeconds)}</strong><span>Duración</span></div>
-          <div><strong>{props.stats.damageDealt}</strong><span>Daño</span></div>
-          <div><strong>{props.stats.cardsPlayed}</strong><span>Jugadas</span></div>
-        </div>
-        <HealthChart history={props.healthHistory} me={props.me} />
-        {advice && <p className={styles.defeatAdvice} data-testid="defeat-advice"><strong>Para la próxima:</strong> {advice}</p>}
-        {mvp && contributionScore(mvp) > 0 && (
-          <div className={`${heroStyles.bestShowcase} ${heroStyles.mvpShowcase}`} data-mine={mvp.owner === props.me || undefined}>
-            {mvpCard && <span className={heroStyles.podium}><img src={withBase(mvpCard.art.webp)} alt="" /></span>}
-            <div>
-              <small>🏆 MVP de la partida · {mvp.owner === props.me ? 'tu bando' : 'bando rival'}</small>
-              <strong>{mvpCard?.name ?? 'Una carta'}</strong>
-              <span>{mvp.damage} daño · {mvp.kills} bajas · {mvp.lifeGained} Vida ganada · {mvp.support} apoyo</span>
-            </div>
+        {/* A la izquierda, el veredicto y las salidas, que no se mueven; a la derecha, el relato, que es lo que crece. */}
+        <div className={styles.verdict}>
+          {/* Foto del desenlace de fondo tras el retrato: no añade altura al
+              resumen, que a 1366 × 768 ya va justo. */}
+          {photo && <img className={styles.finalPhoto} src={photo.image} alt="El tablero en el desenlace" />}
+          {photo && <a className={styles.finalPhotoLink} href={photo.image} download={`cronicas-nexo-${won ? 'victoria' : 'derrota'}-${photo.takenAt}.jpg`}>📷 Descargar foto</a>}
+          <ResultHero match={props.match} me={props.me} won={won} reducedMotion={props.reducedMotion} />
+          <small>{practice ? `Prueba desde el turno ${props.practiceTurn}` : 'La crónica ha concluido'}</small>
+          <h2>{won ? 'Victoria' : 'Derrota'}</h2>
+          <p>{props.finale ? finaleLine(props.finale, props.me) : outcomeLine(props.match, won)}</p>
+          {won && !practice && !props.isPvp && rival && <p className={heroStyles.farewell} data-testid="despedida-rival"><b>{rival.name}:</b> «{rivalFarewell(rival.faction, kept)}»</p>}
+          {habit && <p className={heroStyles.habit} data-testid="mania-descubierta"><b>Le has pillado la manía.</b> {habit.tell} <em>{habit.answer}</em></p>}
+          <div className={styles.resultStats}>
+            <div><strong>{props.match.turn}</strong><span>Turnos</span></div>
+            <div><strong>{formatDuration(props.elapsedSeconds)}</strong><span>Duración</span></div>
+            <div><strong>{props.stats.damageDealt}</strong><span>Daño</span></div>
+            <div><strong>{props.stats.cardsPlayed}</strong><span>Jugadas</span></div>
           </div>
-        )}
-        {props.bestPlay && (() => {
-          const card = CARD_BY_ID[props.bestPlay.cardId ?? '']
-          // La mejor jugada, como vitrina: la carta con su arte y el dato
-          // grande, en vez de una frase suelta al final de la lista.
-          return (
-            <div className={heroStyles.bestShowcase} data-mine={props.bestPlay.by === props.me || undefined}>
-              {card && <img src={withBase(card.art.webp)} alt="" />}
+          {props.isPvp && props.rematchSelf && !props.rematchPeer && (
+            <p className={styles.rematchWaiting}>Esperando a que tu rival acepte{seriesPending ? '' : ' la revancha'}…</p>
+          )}
+          <div className={styles.resultActions}>
+            {/* En la Torre no hay revancha ni repetición: el piso ya está
+                resuelto y lo que toca es volver a la escalera, donde se elige
+                bendición o se ve hasta dónde se llegó. */}
+            {practice
+              ? <button onClick={props.onRepeat}>Otra vez desde el turno {props.practiceTurn}</button>
+              : props.isTower
+              ? <button onClick={props.onTower}>Volver a la Torre</button>
+              : props.isLeague
+                ? <button onClick={props.onLeague} data-testid="volver-liga">Volver a la Liga</button>
+              : props.isPvp
+                ? <button onClick={() => props.onRematch(nextArena)} disabled={props.rematchSelf}>{seriesPending ? 'Siguiente partida' : props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
+                : <button onClick={props.onRepeat}>Repetir</button>}
+            {/* Sin el reset, la partida terminada quedaba persistida: si luego se
+                elegía la misma facción, se reanudaba esta misma (mismo rival, ya
+                con ganador) en vez de empezar una nueva. */}
+            <button onClick={props.onHome}>Volver al inicio</button>
+          </div>
+          {props.onReview && <button type="button" className={styles.reviewButton} onClick={props.onReview} data-testid="repasar">🔎 Repasar la partida: qué la decidió y volver a intentarlo</button>}
+        </div>
+        <div className={styles.account} data-testid="relato-partida">
+          {/* En PvP la revancha exige que los dos lados la pidan: uno solo
+              repitiendo no basta, sería jugar contra un rival que no lo sabe.
+              Va lo primero: quien pierde tiene que elegir campo. */}
+          {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={props.rematchSelf} />}
+          <HealthChart history={props.healthHistory} me={props.me} />
+          {advice && <p className={styles.defeatAdvice} data-testid="defeat-advice"><strong>Para la próxima:</strong> {advice}</p>}
+          {mvp && contributionScore(mvp) > 0 && (
+            <div className={`${heroStyles.bestShowcase} ${heroStyles.mvpShowcase}`} data-mine={mvp.owner === props.me || undefined}>
+              {mvpCard && <span className={heroStyles.podium}><img src={withBase(mvpCard.art.webp)} alt="" /></span>}
               <div>
-                <small>⚔ Mejor jugada · turno {props.bestPlay.turn}</small>
-                <strong>{card?.name ?? 'Una unidad'}</strong>
-                <span>{props.bestPlay.by === props.me ? 'Tuya' : 'Del rival'}: <b>{props.bestPlay.amount}</b> de daño de un golpe</span>
+                <small>🏆 MVP de la partida · {mvp.owner === props.me ? 'tu bando' : 'bando rival'}</small>
+                <strong>{mvpCard?.name ?? 'Una carta'}</strong>
+                <span>{mvp.damage} daño · {mvp.kills} bajas · {mvp.lifeGained} Vida ganada · {mvp.support} apoyo</span>
               </div>
             </div>
-          )
-        })()}
-        {/* Recompensas y repetición en una sola fila: apiladas hacían la
-            pantalla final muy alta, y el recuento de debajo (con margen
-            negativo para pegarse a la gráfica) se montaba sobre el botón. */}
-        {(packTotal > 0 || props.onReplay || props.onFilm) && (
-          <div className={heroStyles.rewardRow}>
-            {packTotal > 0 && rewardFaction && (
-              <Link to={`/album?abrir=${rewardFaction}`} className={heroStyles.packReward} data-testid="sobres-ganados"
-                title={rewards.map((reward) => `+${reward.amount} · ${reward.reason}`).join('\n')}>
-                🎁 +{packTotal} {packTotal === 1 ? 'sobre' : 'sobres'} de {FACTION_LABELS[rewardFaction]}<span className={heroStyles.longText}> · ábrelos ahora</span>
-              </Link>
-            )}
-            {won && !props.isPvp && !practice && <StreakEmblem streak={streak} />}
-            {props.onReplay && (
-              <button type="button" className={heroStyles.replayDecisive} onClick={props.onReplay}>
-                🎬 <span className={heroStyles.longText}>Ver el golpe decisivo</span><span className={heroStyles.shortText}>Repetir golpe</span>
-              </button>
-            )}
-            {props.onFilm && <button type="button" className={heroStyles.replayDecisive} onClick={props.onFilm}>🎥 Vídeo de tu mejor jugada</button>}
+          )}
+          {props.bestPlay && (() => {
+            const card = CARD_BY_ID[props.bestPlay.cardId ?? '']
+            // La mejor jugada, como vitrina: la carta con su arte y el dato
+            // grande, en vez de una frase suelta al final de la lista.
+            return (
+              <div className={heroStyles.bestShowcase} data-mine={props.bestPlay.by === props.me || undefined}>
+                {card && <img src={withBase(card.art.webp)} alt="" />}
+                <div>
+                  <small>⚔ Mejor jugada · turno {props.bestPlay.turn}</small>
+                  <strong>{card?.name ?? 'Una unidad'}</strong>
+                  <span>{props.bestPlay.by === props.me ? 'Tuya' : 'Del rival'}: <b>{props.bestPlay.amount}</b> de daño de un golpe</span>
+                </div>
+              </div>
+            )
+          })()}
+          {/* Recompensas y repetición en una sola fila: apiladas hacían la
+              pantalla final muy alta, y el recuento de debajo (con margen
+              negativo para pegarse a la gráfica) se montaba sobre el botón. */}
+          {(packTotal > 0 || props.onReplay || props.onFilm) && (
+            <div className={heroStyles.rewardRow}>
+              {packTotal > 0 && rewardFaction && (
+                <Link to={`/album?abrir=${rewardFaction}`} className={heroStyles.packReward} data-testid="sobres-ganados"
+                  title={rewards.map((reward) => `+${reward.amount} · ${reward.reason}`).join('\n')}>
+                  🎁 +{packTotal} {packTotal === 1 ? 'sobre' : 'sobres'} de {FACTION_LABELS[rewardFaction]}<span className={heroStyles.longText}> · ábrelos ahora</span>
+                </Link>
+              )}
+              {won && !props.isPvp && !practice && <StreakEmblem streak={streak} />}
+              {props.onReplay && (
+                <button type="button" className={heroStyles.replayDecisive} onClick={props.onReplay}>
+                  🎬 <span className={heroStyles.longText}>Ver el golpe decisivo</span><span className={heroStyles.shortText}>Repetir golpe</span>
+                </button>
+              )}
+              {props.onFilm && <button type="button" className={heroStyles.replayDecisive} onClick={props.onFilm}>🎥 Vídeo de tu mejor jugada</button>}
+            </div>
+          )}
+          {rewards.length > 1 && (
+            <ul className={heroStyles.rewardList} aria-label="De dónde salen tus sobres">
+              {rewards.map((reward, index) => <li key={index}><b>+{reward.amount}</b> {reward.reason}</li>)}
+            </ul>
+          )}
+          {combos.length > 0 && !practice && (
+            <Link to="/album#combinaciones" className={heroStyles.combo} data-testid="combinacion-nueva">
+              {combos[0]!.cards.map((id) => CARD_BY_ID[id] && <img key={id} src={miniArt(CARD_BY_ID[id].art.webp)} alt="" />)}
+              <span><b>{combos.length === 1 ? 'Combinación nueva' : `${combos.length} combinaciones nuevas`}</b> {combos[0]!.cards.map((id) => CARD_BY_ID[id]?.name.split(' · ')[0]).join(' + ')}: {comboDeed(combos[0]!)}</span>
+            </Link>
+          )}
+          {progress.length > 0 && (
+            <ul className={heroStyles.progress} aria-label="Lo que has conseguido" data-testid="progreso-partida">
+              {progress.map((note, index) => <li key={index} data-kind={note.kind}><strong>{note.title}</strong><span>{note.detail}</span>{note.kind === 'libro' && <Link to={`/atlas?libro=${note.faction}`}>Leerla</Link>}{note.kind === 'carta' && <Link to="/">Abrirla</Link>}</li>)}
+            </ul>
+          )}
+          {!practice && props.tally.played > 1 && (
+            <p className={styles.resultTally}>
+              Llevas <strong>{props.tally.won}</strong> {props.tally.won === 1 ? 'victoria' : 'victorias'} de{' '}
+              <strong>{props.tally.played}</strong> escaramuzas · {props.tally.winRate}%
+            </p>
+          )}
+          {!practice && won && props.daily.done && (
+            <p className={styles.dailyResultNote}>✓ Reto de hoy completado: {props.daily.title}</p>
+          )}
+          {props.achievements.length > 0 && (
+            <div className={styles.resultAchievements}>
+              <small>Logro{props.achievements.length > 1 ? 's' : ''} desbloqueado{props.achievements.length > 1 ? 's' : ''}</small>
+              {props.achievements.map((achievement) => (
+                <p key={achievement.id}>
+                  <span aria-hidden="true">{achievement.icon}</span> {achievement.name}
+                </p>
+              ))}
+            </div>
+          )}
+          {!practice && props.leagueNote && <p className={styles.leagueNote} data-testid="nota-liga">{props.leagueNote}</p>}
+          {!practice && <MatchSurvey seed={props.match.seed} won={won} />}
+          {/* Para quien quiera conservarla o contar un problema: a mano, sin competir con lo demás. */}
+          <div className={styles.resultExtras}>
+            {props.onWatch && <button type="button" onClick={props.onWatch} data-testid="ver-partida">🎞 Ver la partida entera</button>}
+            {props.onSaveTape && <button type="button" onClick={props.onSaveTape} data-testid="guardar-partida" title="Un archivo pequeño: quien lo tenga puede verla en Aprender, con «Abrir una partida guardada»">💾 Guardarla para enviarla</button>}
+            <button
+              type="button"
+              onClick={props.onDownloadLog}
+              title="Descarga un archivo con el registro de esta partida, útil para reportar un problema"
+            >
+              ⬇ Descargar el registro
+            </button>
           </div>
-        )}
-        {rewards.length > 1 && (
-          <ul className={heroStyles.rewardList} aria-label="De dónde salen tus sobres">
-            {rewards.map((reward, index) => <li key={index}><b>+{reward.amount}</b> {reward.reason}</li>)}
-          </ul>
-        )}
-        {combos.length > 0 && !practice && (
-          <Link to="/album#combinaciones" className={heroStyles.combo} data-testid="combinacion-nueva">
-            {combos[0]!.cards.map((id) => CARD_BY_ID[id] && <img key={id} src={miniArt(CARD_BY_ID[id].art.webp)} alt="" />)}
-            <span><b>{combos.length === 1 ? 'Combinación nueva' : `${combos.length} combinaciones nuevas`}</b> {combos[0]!.cards.map((id) => CARD_BY_ID[id]?.name.split(' · ')[0]).join(' + ')}: {comboDeed(combos[0]!)}</span>
-          </Link>
-        )}
-        {progress.length > 0 && (
-          <ul className={heroStyles.progress} aria-label="Lo que has conseguido" data-testid="progreso-partida">
-            {progress.map((note, index) => <li key={index} data-kind={note.kind}><strong>{note.title}</strong><span>{note.detail}</span>{note.kind === 'libro' && <Link to={`/atlas?libro=${note.faction}`}>Leerla</Link>}{note.kind === 'carta' && <Link to="/">Abrirla</Link>}</li>)}
-          </ul>
-        )}
-        {!practice && props.tally.played > 1 && (
-          <p className={styles.resultTally}>
-            Llevas <strong>{props.tally.won}</strong> {props.tally.won === 1 ? 'victoria' : 'victorias'} de{' '}
-            <strong>{props.tally.played}</strong> escaramuzas · {props.tally.winRate}%
-          </p>
-        )}
-        {!practice && won && props.daily.done && (
-          <p className={styles.dailyResultNote}>✓ Reto de hoy completado: {props.daily.title}</p>
-        )}
-        {props.achievements.length > 0 && (
-          <div className={styles.resultAchievements}>
-            <small>Logro{props.achievements.length > 1 ? 's' : ''} desbloqueado{props.achievements.length > 1 ? 's' : ''}</small>
-            {props.achievements.map((achievement) => (
-              <p key={achievement.id}>
-                <span aria-hidden="true">{achievement.icon}</span> {achievement.name}
-              </p>
-            ))}
-          </div>
-        )}
-        {!practice && props.leagueNote && <p className={styles.leagueNote} data-testid="nota-liga">{props.leagueNote}</p>}
-        {/* En PvP la revancha exige que los dos lados la pidan: uno solo
-            repitiendo no basta, sería jugar contra un rival que no lo sabe. */}
-        {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={props.rematchSelf} />}
-        {props.isPvp && props.rematchSelf && !props.rematchPeer && (
-          <p className={styles.rematchWaiting}>Esperando a que tu rival acepte{seriesPending ? '' : ' la revancha'}…</p>
-        )}
-        <div className={styles.resultActions}>
-          {/* En la Torre no hay revancha ni repetición: el piso ya está
-              resuelto y lo que toca es volver a la escalera, donde se elige
-              bendición o se ve hasta dónde se llegó. */}
-          {practice
-            ? <button onClick={props.onRepeat}>Otra vez desde el turno {props.practiceTurn}</button>
-            : props.isTower
-            ? <button onClick={props.onTower}>Volver a la Torre</button>
-            : props.isLeague
-              ? <button onClick={props.onLeague} data-testid="volver-liga">Volver a la Liga</button>
-            : props.isPvp
-              ? <button onClick={() => props.onRematch(nextArena)} disabled={props.rematchSelf}>{seriesPending ? 'Siguiente partida' : props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
-              : <button onClick={props.onRepeat}>Repetir</button>}
-          {/* Sin el reset, la partida terminada quedaba persistida: si luego se
-              elegía la misma facción, se reanudaba esta misma (mismo rival, ya
-              con ganador) en vez de empezar una nueva. */}
-          <button onClick={props.onHome}>Volver al inicio</button>
         </div>
-        {props.onReview && <button type="button" className={styles.reviewButton} onClick={props.onReview} data-testid="repasar">🔎 Repasar la partida: qué la decidió y volver a intentarlo</button>}
-        {props.onWatch && <button className={styles.downloadLog} onClick={props.onWatch} data-testid="ver-partida">🎞 Ver la partida entera, jugada a jugada</button>}
-        {props.onSaveTape && <button className={styles.downloadLog} onClick={props.onSaveTape} data-testid="guardar-partida" title="Un archivo pequeño: quien lo tenga puede verla en Aprender, con «Abrir una partida guardada»">💾 Guardar la partida para enviarla</button>}
-        {!practice && <MatchSurvey seed={props.match.seed} won={won} />}
-        <button
-          className={styles.downloadLog}
-          onClick={props.onDownloadLog}
-          title="Descarga un archivo con el registro de esta partida, útil para reportar un problema"
-        >
-          ⬇ Descargar registro de la partida
-        </button>
       </section>
     </div>
   )

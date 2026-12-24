@@ -11,7 +11,7 @@
 .phase { position: relative; }
 .phase::before { content: ''; position: absolute; left: -36px; top: 21px; width: 17px; height: 17px; background: #0b1019; border: 2px solid #55677c; rotate: 45deg; }
 .phase[data-complete]::before { border-color: #eaf7ff; background: #8fd0ff; box-shadow: 0 0 16px #8fd0ffaa; }
-.phase summary { display: flex; align-items: baseline; gap: 16px; padding: 14px 4px; border-bottom: 1px solid #ffffff17; cursor: pointer; list-style: none; }
+.phase summary { display: flex; align-items: baseline; gap: 16px; padding: 14px 4px; border-bottom: 1px solid #ffffff17; cursor: var(--cursor-press, pointer); list-style: none; }
 .phase summary::-webkit-details-marker { display: none; }
 .phase summary:hover h2 { color: #d9f0ff; }
 .phase summary:focus-visible, .licenses summary:focus-visible, .licenses pre:focus-visible { outline: 2px solid #a9d8ff; outline-offset: 2px; }
@@ -29,7 +29,7 @@
 .page section h2 { margin: 0 0 8px; font: 700 1.4rem/1.2 var(--epic); }
 .licenses { margin: 0; padding: 0; list-style: none; }
 .licenses li { border-bottom: 1px solid #ffffff17; }
-.licenses summary { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 16px; padding: 10px 4px; cursor: pointer; }
+.licenses summary { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 16px; padding: 10px 4px; cursor: var(--cursor-press, pointer); }
 .licenses summary:hover { background: #ffffff0a; }
 .licenses summary strong { overflow-wrap: anywhere; font-weight: 600; }
 .licenses summary span { color: #a7b4c2; overflow-wrap: anywhere; }

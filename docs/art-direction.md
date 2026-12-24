@@ -448,3 +448,8 @@ Los cuatro dorsos salen del dorso del Nexo (`tools/dorsos/estaciones.py`): cada 
 se tiñe por separado y la escarcha, el polen, las ascuas o las hojas entran siempre desde
 los bordes, sin tapar la gema. El rango se cuenta con un laurel alrededor del **retrato**
 del comandante: un par de hojas por escalón, de bronce a luz del Nexo.
+
+## Lo que necesita una carta o un comandante nuevos
+
+- **Carta**: SVG, WebP y miniatura. La miniatura sale de `python tools/arte/miniaturas.py`; sin ella, la mano y las listas cargan la lámina entera.
+- **Comandante**: además del retrato, su llamada en `public/assets/audio/llamadas/<id>.ogg`. Se compone añadiéndolo a `LLAMADAS` en `tools/audio/llamadas.py` y se convierte con `tools/audio/a_ogg.py`; una prueba avisa si falta.

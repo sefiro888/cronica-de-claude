@@ -1,70 +1,24 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { CanvasTexture, Color, DoubleSide, SRGBColorSpace, type ShaderMaterial } from 'three'
+import { CanvasTexture, DoubleSide, SRGBColorSpace, type ShaderMaterial } from 'three'
 import { FACTION_BY_ID, type FactionId } from '../game'
-import { withBase } from '../utils/assets'
-import { essenceArtLarge } from '../utils/essences'
+import { CLOTH_HEIGHT, CLOTH_WIDTH, drawStandard } from '../components/standard/paintStandard'
+import { standardKey, tintHex, type Standard } from '../components/standard/standard'
 
-const WIDTH = 224
-const HEIGHT = 400
-
-/** Paño de la facción: su color oscurecido, orla cosida y su Esencia en el centro. */
-const paintCloth = (ctx: CanvasRenderingContext2D, accent: string, emblem?: HTMLImageElement) => {
-  const dark = new Color(accent).multiplyScalar(0.2).lerp(new Color('#07080c'), 0.25)
-  const field = new Color(accent).multiplyScalar(0.46)
-  ctx.clearRect(0, 0, WIDTH, HEIGHT)
-  // Dos colas: la silueta de un gonfalón, no la de un cartel.
-  const cloth = new Path2D(`M0 0H${WIDTH}V${HEIGHT - 6}L${WIDTH * 0.75} ${HEIGHT - 58}L${WIDTH / 2} ${HEIGHT - 4}L${WIDTH * 0.25} ${HEIGHT - 58}L0 ${HEIGHT - 6}Z`)
-  const fill = ctx.createLinearGradient(0, 0, 0, HEIGHT)
-  fill.addColorStop(0, `#${field.getHexString()}`)
-  fill.addColorStop(1, `#${dark.getHexString()}`)
-  ctx.save()
-  ctx.clip(cloth)
-  ctx.fillStyle = fill
-  ctx.fillRect(0, 0, WIDTH, HEIGHT)
-  ctx.globalAlpha = 0.16
-  ctx.strokeStyle = '#fff'
-  ctx.lineWidth = 1
-  for (let y = 0; y < HEIGHT; y += 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WIDTH, y); ctx.stroke() }
-  ctx.globalAlpha = 1
-  if (emblem) {
-    const size = 178
-    const glow = ctx.createRadialGradient(WIDTH / 2, 160, 10, WIDTH / 2, 160, size * 0.62)
-    glow.addColorStop(0, `${accent}aa`)
-    glow.addColorStop(1, `${accent}00`)
-    ctx.fillStyle = glow
-    ctx.fillRect(0, 0, WIDTH, HEIGHT)
-    ctx.globalCompositeOperation = 'screen'
-    ctx.drawImage(emblem, (WIDTH - size) / 2, 160 - size / 2, size, size)
-    ctx.globalCompositeOperation = 'source-over'
-  }
-  ctx.restore()
-  for (const [width, color] of [[17, `#${dark.getHexString()}`], [9, accent], [2.5, '#fff2cf']] as const) {
-    ctx.lineWidth = width
-    ctx.strokeStyle = color
-    ctx.stroke(cloth)
-  }
-}
-
-const cloths = new Map<FactionId, CanvasTexture>()
-const clothTexture = (faction: FactionId): CanvasTexture => {
-  const known = cloths.get(faction)
+const cloths = new Map<string, CanvasTexture>()
+const clothTexture = (faction: FactionId, standard?: Standard): CanvasTexture => {
+  const key = standardKey(faction, standard)
+  const known = cloths.get(key)
   if (known) return known
   const canvas = document.createElement('canvas')
-  canvas.width = WIDTH
-  canvas.height = HEIGHT
+  canvas.width = CLOTH_WIDTH
+  canvas.height = CLOTH_HEIGHT
   const texture = new CanvasTexture(canvas)
   texture.colorSpace = SRGBColorSpace
   texture.anisotropy = 4
   const ctx = canvas.getContext('2d')
-  if (ctx) {
-    const { accentColor } = FACTION_BY_ID[faction]
-    paintCloth(ctx, accentColor)
-    const emblem = new Image()
-    emblem.onload = () => { paintCloth(ctx, accentColor, emblem); texture.needsUpdate = true }
-    emblem.src = withBase(essenceArtLarge(faction))
-  }
-  cloths.set(faction, texture)
+  if (ctx) drawStandard(ctx, faction, standard, () => { texture.needsUpdate = true })
+  cloths.set(key, texture)
   return texture
 }
 
@@ -92,12 +46,12 @@ void main() {
 }`
 
 /** Estandarte de esquina: asta con punta, travesaño y paño que ondea en la GPU. */
-export function FactionBanner({ faction, seed, reducedMotion }: { faction: FactionId; seed: number; reducedMotion: boolean }) {
+export function FactionBanner({ faction, standard, seed, reducedMotion }: { faction: FactionId; standard?: Standard; seed: number; reducedMotion: boolean }) {
   const cloth = useRef<ShaderMaterial>(null)
   const invalidate = useThree((state) => state.invalidate)
-  const texture = clothTexture(faction)
+  const texture = clothTexture(faction, standard)
   const uniforms = useMemo(() => ({ uTime: { value: 1.2 }, uSeed: { value: seed * 2.1 }, uCloth: { value: texture } }), [seed, texture])
-  const accent = FACTION_BY_ID[faction].accentColor
+  const accent = standard ? tintHex(standard.first, faction) : FACTION_BY_ID[faction].accentColor
   useEffect(() => invalidate(), [invalidate, texture])
   useFrame(({ clock }) => { if (cloth.current && !reducedMotion) cloth.current.uniforms.uTime!.value = clock.elapsedTime })
   return <>

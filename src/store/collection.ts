@@ -67,6 +67,13 @@ const FORMER_STARTER_IDS: readonly string[] = [
   'minotauros-cerrar-el-pasaje', 'minotauros-la-gran-embestida', 'minotauros-salon-de-los-escudos', 'minotauros-gradas-de-los-clanes',
   'minotauros-tumba-de-los-campeones', 'la-estrella-que-cae', 'puesta-de-primavera', 'nidal-de-coll-de-nargo', 'relevo-de-la-guardia',
   'rescate-a-tiempo', 'marcha-del-alba', 'torre-del-alba', 'faro-del-juramento', 'emboscada', 'sin-honor', 'fuga-de-la-prision', 'guarida-de-ladrones',
+  'enanos-veterano-de-las-profundidades', 'enanos-portador-del-gran-escudo', 'enanos-escudero-de-la-puerta', 'enanos-guardian-del-umbral',
+  'enanos-la-puerta-resiste', 'enanos-puerta-de-los-ancestros', 'enanos-bastion-del-umbral', 'hongos-constructor-del-micelio',
+  'hongos-jardinero-de-esporas', 'hongos-maestro-cultivador', 'hongos-espora-protectora', 'hongos-enlace-vivo', 'hongos-la-gran-conexion',
+  'hongos-huerto-de-la-caverna', 'mecanico-de-urgencia', 'rebusca-en-la-chatarra', 'remiendo-rapido', 'minotauros-arquitecto-del-laberinto',
+  'minotauros-guardia-del-pasaje', 'minotauros-el-ultimo-desafio', 'minotauros-arena-de-los-reyes', 'minotauros-puerta-del-laberinto',
+  'aragosaurio-joven', 'mamut-el-viejo-colmillo',
+  'corsarios-cocinero-de-a-bordo', 'corsarios-senal-de-la-campana', 'corsarios-navio-de-la-quilla-negra',
 ]
 
 export const STARTER_KNOWN_IDS: ReadonlySet<string> = new Set([
