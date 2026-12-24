@@ -8,7 +8,7 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | Parcial |
 | 2 · 744 cartas probadas desde su texto (16 facciones) | Parcial |
 | 3 · Escenarios: capturas y losas | Parcial |
-| 4 · Caza de fallos | ⬜ |
+| 4 · Caza de fallos | Parcial |
 | 5 · Retratos de segundos comandantes (19) | ⬜ |
 | 6 · Batería de navegador | ⬜ |
 | 7 · Peso y velocidad de carga | ⬜ |
@@ -16,6 +16,14 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 9 · Textos en inglés | ⬜ |
 | 10 · Guías técnicas | ⬜ |
 | 11 · Ronda continua | ⬜ |
+
+## 24 de diciembre · 4
+
+Caza de 2000 partidas iniciada con 5 de 16 procesadores, semilla 1, todas las facciones y rotación de las 13 reglas y partida base. La IA usa 54 simulaciones sin límite de reloj para repetir cada estado. Se verifican mano oculta, zonas, mesa y elecciones. Dos fallos de Metamorfosis aislados y confirmados con Vitest. Los cortes a 1500 acciones indican partidas largas, no demuestran un bucle. Pendiente el informe completo.
+
+## 24 de diciembre · 3
+
+Las 28 bases locales se generaron en 3,3 min. Segunda ejecución de Caldera contra la referencia correcta superada en 21 s.
 
 ## 24 de diciembre · 3
 
