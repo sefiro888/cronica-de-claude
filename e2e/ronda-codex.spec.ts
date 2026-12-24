@@ -25,8 +25,8 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
       selectedDeckId: deckId, opponentDeckId: 'proscritos-grillete', scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: true,
       animationSpeed: 2, presentationPace: 'fast', aiDelayMs: 50, confirmEndTurn: false,
-    }, version: 7 }))
-  })
+    }, version: 9 }))
+  }, deck.id)
   const storeRequest = matchStoreUrl(page)
   // Cruce y semilla elegidos por cortos: con otros, la misma prueba dura el doble.
   await page.goto('/battle?seed=106')
