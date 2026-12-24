@@ -29,8 +29,8 @@ export interface DecisionView {
   readonly note?: string
   readonly sourceName: string
   readonly sourceArt?: string
-  /** Qué se señala ahora: una pieza, una casilla o una fila o columna entera. */
-  readonly step: 'piece' | 'cell' | 'line'
+  /** Qué se señala ahora: una pieza o carta, una casilla, una fila o columna entera, o el reparto de lo escrutado. */
+  readonly step: 'piece' | 'cell' | 'line' | 'scry'
   readonly candidates: readonly DecisionCandidate[]
   /** La pieza o carta ya elegida, a falta de su casilla. */
   readonly picked?: string
@@ -83,7 +83,7 @@ const KIND_TITLES: Readonly<Record<Decision['kind'], string>> = {
   formation: 'Elige quién gana Formación', move: 'Elige qué unidad mueves', sink: 'Elige a quién hunde el Canto', line: 'Elige la fila o la columna',
   gate: 'Elige dónde construir la puerta', mist: 'Elige dónde extender la Niebla', mycelium: 'Elige una unidad de tu red',
   'mycelium-power': 'Elige la red que florecerá', ally: 'Elige una unidad aliada', enemy: 'Elige una unidad enemiga',
-  spoils: 'Elige qué Despojos quemar', deploy: 'Elige quién entra',
+  spoils: 'Elige qué Despojos quemar', deploy: 'Elige quién entra', scry: '¿Qué dejas arriba y qué mandas al fondo?', discard: 'Elige qué carta descartas',
 }
 
 const REASON_NOTES: Readonly<Record<string, string>> = {
@@ -93,6 +93,11 @@ const REASON_NOTES: Readonly<Record<string, string>> = {
   ambush: 'Podrá moverse este mismo turno.',
   'law-prey': 'La unidad elegida se destruye y el Superdepredador gana su coste en Ataque y Vida, hasta +3.',
 }
+
+/** «Escruta 2 y roba 1» se entiende mejor diciendo qué viene después. */
+const deckNote = ({ kind, remaining, thenDraw = 0 }: Decision): string | undefined =>
+  kind === 'scry' ? thenDraw ? `Al terminar robas ${thenDraw === 1 ? 'la primera' : `las ${thenDraw} primeras`}.` : 'La primera es la próxima que robarás.'
+    : kind === 'discard' ? remaining > 1 ? `Tienes que descartar ${remaining}.` : 'Irá a tu descarte sin jugarse.' : undefined
 
 const PLURALS: Readonly<Partial<Record<Decision['kind'], string>>> = { mist: 'casillas', gate: 'puertas' }
 
@@ -111,7 +116,7 @@ export const decisionView = (match: MatchState | undefined, me: PlayerId, picked
   const needsCell = options.some(({ to }) => to)
   // Con una sola candidata no hay nada que preguntar: se pasa a la casilla.
   const chosen = needsCell ? ids.includes(picked ?? '') ? picked : ids.length === 1 ? ids[0] : undefined : undefined
-  const step = decision.kind === 'line' ? 'line' : needsCell && (chosen || !ids.length) ? 'cell' : 'piece'
+  const step = decision.kind === 'line' || decision.kind === 'scry' ? decision.kind : needsCell && (chosen || !ids.length) ? 'cell' : 'piece'
   const axes = [...new Set(options.flatMap((option) => option.axis ? [option.axis] : []))]
   const cells = step === 'cell' ? options.filter((option) => option.to && option.pieceId === chosen).map(({ to }) => to!) : []
   const source = CARD_BY_ID[decision.sourceCardId] ?? COMMANDER_BY_ID[decision.sourceCardId]
@@ -121,7 +126,7 @@ export const decisionView = (match: MatchState | undefined, me: PlayerId, picked
     axis: axis && axes.includes(axis) ? axis : axes[0] ?? 'row',
     // Tras elegir a la que se mueve, la pregunta ya es otra: a dónde.
     title: step === 'cell' && ids.length ? `¿Dónde ${decision.kind === 'deploy' ? 'aparece' : 'se coloca'}?` : title,
-    note: decision.remaining > 1 ? `Puedes elegir hasta ${decision.remaining} ${PLURALS[decision.kind] ?? 'unidades distintas'}.` : decision.reason && REASON_NOTES[decision.reason],
+    note: deckNote(decision) ?? (decision.remaining > 1 ? `Puedes elegir hasta ${decision.remaining} ${PLURALS[decision.kind] ?? 'unidades distintas'}.` : decision.reason && REASON_NOTES[decision.reason]),
     sourceName: source?.name ?? 'Elección táctica', sourceArt: source?.art.webp,
     targets: candidates.filter(({ position }) => position).map(({ id }) => id),
     source: decision.actorPieceId ?? (chosen && match.board.some(({ instanceId }) => instanceId === chosen) ? chosen : undefined),

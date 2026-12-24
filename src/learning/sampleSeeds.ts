@@ -11,7 +11,7 @@ export const SAMPLE_SEEDS: Readonly<Record<FactionId, readonly [seed: number, ri
   samsara: [34542, 'plaga'],
   goblins: [27371, 'tercios'],
   minotauros: [1818, 'arcane'],
-  arcane: [73232, 'centauros'],
+  arcane: [60001, 'grillete'],
   jade: [12120, 'sol'],
   tercios: [6868, 'arcane'],
   colosos: [15857, 'enanos'],

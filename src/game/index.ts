@@ -10,6 +10,7 @@ export * from './mana';
 export * from './engine';
 export * from './contributions';
 export * from './ai';
+export { settleHandChoices } from './aiChoices';
 export * from './optionalRules';
 export * from './legends';
 export { healthOverPrinted } from './pieceText';

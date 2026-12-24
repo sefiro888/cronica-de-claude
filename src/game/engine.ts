@@ -308,10 +308,15 @@ const refillEmptyHands = (before: MatchState, after: MatchState): MatchState => 
   let next = after;
   for (const playerId of [after.activePlayer, opponentOf(after.activePlayer)]) {
     const player = next.players[playerId];
-    if (next.phase === 'finished' || !ranOutOfCards(before.players[playerId].hand, player.hand)) continue;
+    const owesDraw = (match: MatchState) => match.pendingDecisions?.some((decision) => decision.owner === playerId && Boolean(decision.thenDraw));
+    // «Escruta 2 y roba 1» con la última carta: aún falta el robo, así que la mano no está vacía del todo.
+    if (next.phase === 'finished' || owesDraw(next)
+      || !ranOutOfCards(before.players[playerId].hand, player.hand) && !(owesDraw(before) && usableCards(player.hand) === 0)) continue;
     if (!player.deck.length && (!player.discard.length || hasRule(next, 'fatigue'))) continue;
     // Las fuentes que sobran se van con la mano vieja: guardarlas la hacía crecer hasta veinte cartas.
     if (player.hand.length) next = withPlayer(next, playerId, { ...player, hand: [], discard: [...player.discard, ...player.hand] });
+    // Y con ellas queda pagado el descarte que estuviera pendiente: la mano nueva no se toca.
+    if (next.pendingDecisions?.length) next = { ...next, pendingDecisions: next.pendingDecisions.filter((decision) => decision.kind !== 'discard' || decision.owner !== playerId) };
     for (let drawn = 0; drawn < REFILL_HAND_SIZE; drawn += 1) {
       const { deck, discard } = next.players[playerId];
       if (!deck.length && (!discard.length || hasRule(next, 'fatigue'))) break;
@@ -327,32 +332,6 @@ export const drawCard = (state: MatchState, playerId: PlayerId = state.activePla
   if (state.phase !== 'draw') return fail(state, 'wrong-phase', 'Solo se roba durante la fase de robo.');
   const drawn = drawInternal(state, playerId);
   return success(drawn.phase === 'finished' ? drawn : { ...drawn, phase: 'main' });
-};
-
-/** Applies the ordering chosen after a scry event to the currently revealed top cards. */
-export const reorderTopCards = (
-  state: MatchState,
-  playerId: PlayerId,
-  orderedInstanceIds: readonly string[],
-): ActionResult => {
-  const player = state.players[playerId];
-  const revealed = player.deck.slice(0, orderedInstanceIds.length);
-  const expectedIds = new Set(revealed.map((card) => card.instanceId));
-  const chosenIds = new Set(orderedInstanceIds);
-  if (
-    orderedInstanceIds.length === 0 ||
-    chosenIds.size !== orderedInstanceIds.length ||
-    expectedIds.size !== chosenIds.size ||
-    orderedInstanceIds.some((id) => !expectedIds.has(id))
-  ) {
-    return fail(state, 'card-not-found', 'El orden elegido no coincide con las cartas observadas.');
-  }
-  const byId = new Map(revealed.map((card) => [card.instanceId, card]));
-  const ordered = orderedInstanceIds.map((id) => byId.get(id)).filter((card): card is CardInstance => Boolean(card));
-  return success(withPlayer(state, playerId, {
-    ...player,
-    deck: [...ordered, ...player.deck.slice(ordered.length)],
-  }));
 };
 
 const pieceDefinition = (piece: BoardPiece): CardDefinition | undefined => {
@@ -662,6 +641,9 @@ const applyMistArrival = (state: MatchState, pieceId: string): MatchState => {
 };
 
 export const decisionOptions = (state: MatchState, decision: BoardDecision): readonly DecisionOption[] => {
+  // Escrutar enseña lo alto del mazo TAL COMO ESTÁ al responder: entre medias puede haberse robado.
+  if (decision.kind === 'scry') return state.players[decision.owner].deck.slice(0, decision.amount ?? 1).map(({ instanceId }) => ({ pieceId: instanceId }));
+  if (decision.kind === 'discard') return state.players[decision.owner].hand.map(({ instanceId }) => ({ pieceId: instanceId }));
   if (decision.kind === 'mist') {
     const options: DecisionOption[] = [];
     for (let y = 0; y < BOARD_SIZE; y += 1) for (let x = 0; x < BOARD_SIZE; x += 1) {
@@ -763,6 +745,24 @@ const queueDecision = (state: MatchState, owner: PlayerId, sourceCardId: string,
   if (!decisionOptions(state, queued).length) return state;
   return { ...state, nextId: state.nextId + 1, pendingDecisions: [...(state.pendingDecisions ?? []), queued] };
 };
+
+/** Escrutar es una elección: cada carta se queda arriba, en el orden que quieras, o se va al fondo del mazo. */
+const queueScry = (state: MatchState, owner: PlayerId, sourceCardId: string, amount: number, targetId?: string): MatchState => queueDecision(
+  enqueue(state, { type: 'spell', actorId: owner, targetId, amount, effectId: 'scry-top-cards', durationMs: 300 }),
+  owner, sourceCardId, { kind: 'scry', remaining: 1, optional: true, amount });
+
+/** «Escruta 2 y roba 1»: se roba después de ordenar. Sin nada que escrutar, se roba ya. */
+const drawAfterScry = (state: MatchState, owner: PlayerId, sourceCardId: string, amount: number): MatchState => {
+  const decisions = state.pendingDecisions ?? [];
+  const own = decisions.filter((decision) => decision.kind === 'scry' && decision.owner === owner && decision.sourceCardId === sourceCardId).at(-1);
+  if (!own) return resolveDrawAndDiscard(state, owner, amount, 0);
+  return { ...state, pendingDecisions: decisions.map((decision) => decision === own ? { ...decision, thenDraw: (decision.thenDraw ?? 0) + amount } : decision) };
+};
+
+/** Descartar de la mano propia: elige su dueño. Si no le quedan más cartas que las que debe, se van todas. */
+const queueDiscard = (state: MatchState, owner: PlayerId, sourceCardId: string, amount: number): MatchState =>
+  amount <= 0 || state.players[owner].hand.length <= amount ? resolveDrawAndDiscard(state, owner, 0, amount)
+    : queueDecision(state, owner, sourceCardId, { kind: 'discard', remaining: amount, optional: false });
 
 const queueCentaurRetreat = (state: MatchState, pieceId: string): MatchState => {
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
@@ -1288,8 +1288,7 @@ const damagePieceDetailed = (
           }
           if (ability.id === 'corsair-loot-ally-attack') next = queueDecision(next, sourceOwner, looter.cardId, { kind: 'ally', remaining: 1,
             optional: false, reason: 'ally-attack', amount: ability.value ?? 1, excludePieceId: looter.instanceId });
-          if (ability.id === 'corsair-loot-scry') next = enqueue(next, { type: 'spell', actorId: sourceOwner, targetId: looter.instanceId,
-            amount: ability.value ?? 1, effectId: 'scry-top-cards', durationMs: 300 });
+          if (ability.id === 'corsair-loot-scry') next = queueScry(next, sourceOwner, looter.cardId, ability.value ?? 1, looter.instanceId);
           if (ability.id === 'corsair-loot-nexus') {
             const looterCard = pieceDefinition(looter);
             if (looterCard) next = damageEnemyNexus(next, sourceOwner, 1, looterCard, looter.instanceId);
@@ -1799,6 +1798,7 @@ const resolveSpell = (
   const frozenAtCast = initialTarget ? isFrozen(next, initialTarget) : false;
   let draws = 0;
   let discards = 0;
+  let scried = false;
   let damageDealt = 0;
   const alliedUnitIdsAtCast = state.board.filter((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit').map((piece) => piece.instanceId);
   // Duna: las ramas de Ofrenda y Juicio se podan aquí, así que el bucle no se
@@ -2149,7 +2149,8 @@ const resolveSpell = (
         ],
       };
     } else if (effect.kind === 'draw') {
-      draws += effect.amount;
+      if (scried) next = drawAfterScry(next, caster, card.id, effect.amount);
+      else draws += effect.amount;
     } else if (effect.kind === 'discard') {
       // El descarte de un hechizo puede ser un coste propio o un castigo al
       // rival. Antes se acumulaba todo como coste propio y `target` se
@@ -2354,9 +2355,8 @@ const resolveSpell = (
         });
       }
     } else if (effect.kind === 'scry') {
-      next = enqueue(next, {
-        type: 'spell', actorId: caster, amount: effect.amount, effectId: 'scry-top-cards', durationMs: 300,
-      });
+      next = queueScry(next, caster, card.id, effect.amount);
+      scried = true;
     } else if (effect.kind === 'heal-nexus') {
       next = healNexus(next, caster, effect.amount);
     } else if (effect.kind === 'refresh-move' && targetPiece?.owner === caster) {
@@ -2517,7 +2517,7 @@ const resolveSpell = (
   )) {
     next = healNexus(next, caster, damageDealt);
   }
-  return resolveDrawAndDiscard(next, caster, draws, discards);
+  return queueDiscard(resolveDrawAndDiscard(next, caster, draws, 0), caster, card.id, discards);
 };
 
 /** Las 4 casillas ortogonales adyacentes a una posición, dentro del tablero. */
@@ -2616,10 +2616,7 @@ const resolveEntryEffects = (
     } else if (effect.kind === 'heal-nexus') {
       next = healNexus(next, piece.owner, effect.amount);
     } else if (effect.kind === 'scry') {
-      next = enqueue(next, {
-        type: 'spell', actorId: piece.owner, targetId: piece.instanceId,
-        amount: effect.amount, effectId: 'scry-top-cards', durationMs: 300,
-      });
+      next = queueScry(next, piece.owner, card.id, effect.amount, piece.instanceId);
     } else if (effect.kind === 'passive' && effect.id === 'corsair-entry-mist') {
       next = queueDecision(next, piece.owner, card.id, { kind: 'mist', remaining: effect.value ?? 2, optional: true });
     } else if (effect.kind === 'passive' && effect.id === 'corsair-entry-shift-ally') {
@@ -2628,11 +2625,11 @@ const resolveEntryEffects = (
         adjacent: true, anchor: piece.position, excludePieceId: piece.instanceId, reason: 'ally-shift' });
     } else if (effect.kind === 'passive' && effect.id === 'corsair-entry-scry-mist-draw') {
       // Cartógrafo de Mareas Viejas: escruta 2; si entra en Niebla, roba 1.
-      next = enqueue(next, { type: 'spell', actorId: piece.owner, targetId: piece.instanceId, amount: effect.value ?? 2, effectId: 'scry-top-cards', durationMs: 300 });
-      if (inMist(next, piece.position)) next = resolveDrawAndDiscard(next, piece.owner, 1, 0);
+      next = queueScry(next, piece.owner, card.id, effect.value ?? 2, piece.instanceId);
+      if (inMist(next, piece.position)) next = drawAfterScry(next, piece.owner, card.id, 1);
     } else if (effect.kind === 'passive' && effect.id === 'corsair-entry-scry-if-discard') {
       // Buzo del Naufragio: escruta 1 si hay alguna carta en tu descarte.
-      if (next.players[piece.owner].discard.length > 0) next = enqueue(next, { type: 'spell', actorId: piece.owner, targetId: piece.instanceId, amount: effect.value ?? 1, effectId: 'scry-top-cards', durationMs: 300 });
+      if (next.players[piece.owner].discard.length > 0) next = queueScry(next, piece.owner, card.id, effect.value ?? 1, piece.instanceId);
     } else if (effect.kind === 'passive' && effect.id === 'entry-adjacent-ally-attack') {
       // Grumete de la Campana: una aliada adyacente gana Ataque hasta el final del turno.
       next = queueDecision(next, piece.owner, card.id, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-attack',
@@ -2717,7 +2714,7 @@ const resolveEntryEffects = (
   const discardEffect = resolvedEffects.find((effect) => effect.kind === 'discard');
   if (discardEffect?.kind === 'discard') {
     const target = discardEffect.target === 'enemy-hand' ? opponentOf(piece.owner) : piece.owner;
-    next = resolveDrawAndDiscard(next, target, 0, discardEffect.amount);
+    next = target === piece.owner ? queueDiscard(next, target, card.id, discardEffect.amount) : resolveDrawAndDiscard(next, target, 0, discardEffect.amount);
     // Pesadilla Mortal: además de descartar de la mano enemiga, debilita a las unidades enemigas en juego.
     if (discardEffect.target === 'enemy-hand' && card.effects.some((e) => e.kind === 'passive' && e.id === 'discarded-units-weaken')) {
       const weaken = card.effects.find((e) => e.kind === 'passive' && e.id === 'discarded-units-weaken');
@@ -3663,12 +3660,12 @@ export const playCard = (
     });
     next = resolveSpell(next, playerId, card, target, paysOffering);
     const afterSpell = next.players[playerId];
-    const hasTower = next.board.some(
+    const tower = next.board.find(
       (piece) => piece.owner === playerId && hasPassive(piece, 'loot-after-spell'),
     );
-    if (hasTower && !afterSpell.towerLootUsedThisTurn) {
+    if (tower && !afterSpell.towerLootUsedThisTurn) {
       next = withPlayer(next, playerId, { ...afterSpell, towerLootUsedThisTurn: true });
-      next = resolveDrawAndDiscard(next, playerId, 1, 1);
+      next = queueDiscard(resolveDrawAndDiscard(next, playerId, 1, 0), playerId, tower.cardId, 1);
       next = enqueue(next, {
         type: 'spell', actorId: playerId, effectId: 'horizon-loot', durationMs: 300,
       });
@@ -4928,7 +4925,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
           next = updatePiece(next, ally.instanceId, (piece) => growForever(piece, value));
         }
       } else if (effect.id === 'upkeep-loot') {
-        next = resolveDrawAndDiscard(next, playerId, value, value);
+        next = queueDiscard(resolveDrawAndDiscard(next, playerId, value, 0), playerId, card.id, value);
       } else if (effect.id === 'upkeep-draw-if-low') {
         // Con la mano llena no roba: sin este tope, la Biblioteca convertía
         // cada turno en una carta gratis y ninguna partida larga se decidía
@@ -4962,10 +4959,10 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
         if (deaths > 0) next = healNexus(next, playerId, value * deaths);
       } else if (effect.id === 'upkeep-scry') {
         // Oráculo de Delfos (Olimpo).
-        next = enqueue(next, { type: 'spell', actorId: playerId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+        next = queueScry(next, playerId, card.id, value, structure.instanceId);
       } else if (effect.id === 'upkeep-draw-if-hybris-high') {
         // Oráculo de Delfos: además roba si la Hybris ya está alta.
-        if ((next.players[playerId].hybris ?? 0) >= 6) next = resolveDrawAndDiscard(next, playerId, value, 0);
+        if ((next.players[playerId].hybris ?? 0) >= 6) next = drawAfterScry(next, playerId, card.id, value);
       } else if (effect.id === 'upkeep-heal-half-hybris') {
         // Sacerdotisa de Eleusis (Olimpo): cura la mitad de la Hybris, redondeando abajo.
         const amount = Math.floor((next.players[playerId].hybris ?? 0) / 2);
@@ -5110,7 +5107,7 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
         next = queueDecision(next, owner, source.cardId, { kind: 'mist', remaining: value, optional: true });
       } else if (effect.id === 'dwarf-start-scry-closed-gate') {
         // Sala de las Llaves: escruta si controlas una puerta cerrada.
-        if ((next.gates ?? []).some((gate) => gate.owner === owner && !gate.open)) next = enqueue(next, { type: 'spell', actorId: owner, targetId: source.instanceId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+        if ((next.gates ?? []).some((gate) => gate.owner === owner && !gate.open)) next = queueScry(next, owner, source.cardId, value, source.instanceId);
       } else if (effect.id === 'horde-start-burn-spoils') {
         // Chamana de la Ceniza: puedes quemar unos Despojos de cualquier casilla para curar al Nexo.
         next = queueDecision(next, owner, source.cardId, { kind: 'spoils', remaining: 1, optional: true, amount: value });
@@ -5148,8 +5145,8 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
         if (target) next = healPiece(next, target.instanceId, value);
       } else if (effect.id === 'corsair-start-scry-mist-draw') {
         // Observatorio de las Rocas: escruta 1 y roba si alguna unidad propia está en Niebla.
-        next = enqueue(next, { type: 'spell', actorId: owner, targetId: source.instanceId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
-        if (next.board.some((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit' && inMist(next, piece.position))) next = resolveDrawAndDiscard(next, owner, 1, 0);
+        next = queueScry(next, owner, source.cardId, value, source.instanceId);
+        if (next.board.some((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit' && inMist(next, piece.position))) next = drawAfterScry(next, owner, source.cardId, 1);
       } else if (effect.id === 'start-sampo') {
         const id = `sampo-mana-${next.nextId}`;
         next = { ...next, nextId: next.nextId + 1 };
@@ -5162,7 +5159,7 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'mycelium-start-scry-connected') {
         // Anciano de las Geodas: escruta si comparte red con otra pieza.
         const current = next.board.find((piece) => piece.instanceId === source.instanceId);
-        if (current && myceliumNetwork(next, current).length >= 2) next = enqueue(next, { type: 'spell', actorId: owner, targetId: source.instanceId, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+        if (current && myceliumNetwork(next, current).length >= 2) next = queueScry(next, owner, source.cardId, value, source.instanceId);
       } else if (effect.id === 'start-heal-nexus') {
         next = healNexus(next, owner, value);
       } else if (effect.id === 'grillete-mercado-mana') {
@@ -5199,7 +5196,7 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
         if ((next.players[owner].runo ?? 0) >= value) next = queueDecision(next, owner, source.cardId, { kind: 'sink', remaining: 1, optional: false, adjacent: true, anchor: source.position });
       } else if (effect.id === 'start-choose-move') next = queueDecision(next, owner, source.cardId, { kind: 'move', remaining: 1, optional: true, distance: value });
       else if (effect.id === 'start-gain-runo') next = gainRuno(next, owner, value);
-      else if (effect.id === 'start-scry') next = enqueue(next, { type: 'spell', actorId: owner, amount: value, effectId: 'scry-top-cards', durationMs: 300 });
+      else if (effect.id === 'start-scry') next = queueScry(next, owner, source.cardId, value, source.instanceId);
       else if (effect.id === 'start-draw-if-three-units') {
         if (next.board.filter((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit').length >= 3) next = resolveDrawAndDiscard(next, owner, value, 0);
       } else if (effect.id === 'start-heal-unit' || effect.id === 'start-repair-structure' || effect.id === 'start-heal-and-form') {
@@ -5412,7 +5409,12 @@ export const endTurn = (state: MatchState, playerId: PlayerId): ActionResult => 
   // de tu turno», no «al principio del turno del rival».
   const afterUpkeep = resolveStructureUpkeep(state, playerId);
   if (afterUpkeep.phase === 'finished') return success(afterUpkeep);
-  state = afterUpkeep;
+  // «Al final de tu turno, escruta 1»: se contesta en ese turno, y al contestar pasa solo.
+  return afterUpkeep.pendingDecisions?.length ? success({ ...afterUpkeep, endingTurn: true }) : closeTurn(afterUpkeep, playerId);
+};
+
+/** Segunda mitad del fin de turno, ya sin nada pendiente de quien lo termina. */
+const closeTurn = (state: MatchState, playerId: PlayerId): ActionResult => {
   // Hambre es pérdida de Vida, no daño: no consume escudo ni reducción de daño.
   const hungry = state.board.filter((piece) => piece.owner === playerId
     && piece.predatorAttackedOnTurn !== state.turn
@@ -5602,9 +5604,34 @@ const sinkChosenUnits = (state: MatchState, decision: BoardDecision): MatchState
   return stabilizeFormation(next);
 };
 
-const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { type: 'resolve-choice' }>): ActionResult => {
+type ChoiceAction = Extract<GameAction, { type: 'resolve-choice' }>;
+
+/** Lo escrutado se reparte entero entre lo alto, en el orden elegido, y el fondo del mazo; después se roba lo que diga la carta. */
+const resolveScry = (state: MatchState, decision: BoardDecision, action: ChoiceAction): ActionResult => {
+  const player = state.players[decision.owner];
+  const seen = player.deck.slice(0, decision.amount ?? 1);
+  const settled: MatchState = { ...state, pendingDecisions: state.pendingDecisions!.slice(1) };
+  const place = (ids: readonly string[]) => ids.map((id) => seen.find((card) => card.instanceId === id)).filter((card): card is CardInstance => Boolean(card));
+  const chosen = [...(action.order ?? []), ...(action.bottom ?? [])];
+  if (!action.skip && (chosen.length !== seen.length || new Set(chosen).size !== seen.length || place(chosen).length !== seen.length)) {
+    return fail(state, 'card-not-found', 'El orden elegido no coincide con las cartas observadas.');
+  }
+  const next = action.skip ? settled : withPlayer(settled, decision.owner, {
+    ...player, deck: [...place(action.order ?? []), ...player.deck.slice(seen.length), ...place(action.bottom ?? [])],
+  });
+  return success(resolveDrawAndDiscard(next, decision.owner, decision.thenDraw ?? 0, 0));
+};
+
+/** Quien terminaba el turno ya ha contestado a todo: ahora sí, pasa. */
+const passTurnIfEnding = (result: ActionResult): ActionResult => {
+  if (!result.ok || !result.state.endingTurn || result.state.phase === 'finished' || result.state.pendingDecisions?.length) return result;
+  return closeTurn({ ...result.state, endingTurn: undefined }, result.state.activePlayer);
+};
+
+const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResult => {
   const decision = state.pendingDecisions?.[0];
   if (state.phase === 'finished' || !decision || decision.id !== action.decisionId || decision.owner !== action.playerId) return fail(state, 'wrong-phase', 'La elección ya no está disponible.');
+  if (decision.kind === 'scry') return resolveScry(state, decision, action);
   const rest = state.pendingDecisions!.slice(1);
   const options = decisionOptions(state, decision);
   if (action.skip) {
@@ -5623,7 +5650,11 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     if (updated.remaining > 0 && decisionOptions(state, updated).length) return success({ ...state, pendingDecisions: [updated, ...rest] });
     return success(sinkChosenUnits(next, updated));
   }
-  if (decision.kind === 'mist' && action.to) {
+  if (decision.kind === 'discard') {
+    const player = next.players[decision.owner];
+    next = withPlayer(next, decision.owner, { ...player, hand: player.hand.filter((card) => card.instanceId !== action.pieceId),
+      discard: [...player.discard, ...player.hand.filter((card) => card.instanceId === action.pieceId)] });
+  } else if (decision.kind === 'mist' && action.to) {
     next = { ...next, mist: createMist(next.mist ?? [], action.to, decision.owner) };
     if (decision.reason === 'corsair-leave-mist' && decision.onlyPieceId) next = updatePiece(next, decision.onlyPieceId, (unit) => ({ ...unit, leaveMistUsedTurn: next.turn }));
   } else if (decision.kind === 'ally' && piece) {
@@ -5830,7 +5861,7 @@ const applyActionBase = (state: MatchState, action: GameAction): ActionResult =>
   if (state.pendingSpark && action.type !== 'choose-spark') return fail(state, 'wrong-phase', 'Resuelve la Chispa antes de continuar.');
   if (state.pendingDecisions?.length && action.type !== 'resolve-choice') return fail(state, 'wrong-phase', 'Resuelve la elección pendiente antes de continuar.');
   switch (action.type) {
-    case 'resolve-choice': return resolveBoardChoice(state, action);
+    case 'resolve-choice': return passTurnIfEnding(resolveBoardChoice(state, action));
     case 'choose-spark': {
       const pending = state.pendingSpark;
       if (!pending || pending.owner !== action.playerId || !pending.faces.includes(action.face)) return fail(state, 'wrong-phase', 'La elección no corresponde a esta Chispa.');

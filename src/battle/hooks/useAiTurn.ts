@@ -20,7 +20,7 @@ export interface AiTurnOptions {
   /** Usa lo que recuerda de tus partidas (2.5). */
   learns?: boolean
   delayMs: number
-  /** No pensar mientras se reproducen animaciones o hay un escrutinio abierto. */
+  /** No pensar mientras se reproducen animaciones. */
   blocked: boolean
 }
 

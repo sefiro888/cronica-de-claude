@@ -102,11 +102,6 @@ export interface EventDirector {
   nexusFlash?: 'self' | 'rival'
   /** Carta que el escrutinio acaba de revelar, para el aviso flotante. */
   revealedCardId?: string
-  /** Cuántas cartas hay que ordenar ahora mismo (0 = no hay escrutinio abierto). */
-  scryAmount: number
-  scryOrder: readonly string[]
-  setScryAmount: (amount: number) => void
-  setScryOrder: React.Dispatch<React.SetStateAction<readonly string[]>>
   /** Carta lanzada que se presenta en grande antes de resolverse. */
   spotlight?: Spotlight
   /** Cierra la presentación antes de tiempo (clic, Espacio o Escape). */
@@ -153,8 +148,6 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   const [eventBannerKind, setEventBannerKind] = useState<EventBannerKind>('info')
   const [nexusFlash, setNexusFlash] = useState<'self' | 'rival'>()
   const [revealedCardId, setRevealedCardId] = useState<string>()
-  const [scryAmount, setScryAmount] = useState(0)
-  const [scryOrder, setScryOrder] = useState<readonly string[]>([])
   /** Última referencia de `history` ya anunciada: evita reanunciar entradas viejas al recargar una partida guardada. */
   const lastHistoryRef = useRef(history)
   const [spotlight, setSpotlight] = useState<Spotlight>()
@@ -351,13 +344,6 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
         comboRef.current = { count: 0 }
         setCombo(undefined)
         setBanner(currentEvent.actorId === me ? 'Tu turno' : 'Turno rival')
-      }
-      if (currentEvent.type === 'spell' && currentEvent.effectId === 'scry-top-cards' && currentEvent.actorId === me) {
-        const amount = Math.min(currentEvent.amount ?? 1, state.match?.players[me].deck.length ?? 0)
-        if (amount > 0) {
-          setScryAmount(amount)
-          setScryOrder(state.match?.players[me].deck.slice(0, amount).map((card) => card.instanceId) ?? [])
-        }
       }
       if (currentEvent.type === 'reveal' && currentEvent.actorId === me) {
         const revealed = state.match?.players[me].deck.find((card) => card.instanceId === currentEvent.targetId)
@@ -573,10 +559,6 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
     nexusFlash,
     freshHand,
     revealedCardId,
-    scryAmount,
-    scryOrder,
-    setScryAmount,
-    setScryOrder,
     spotlight,
     dismissSpotlight,
     duelHolding: duelHold?.stage === 'intro',

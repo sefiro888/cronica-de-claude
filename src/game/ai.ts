@@ -25,6 +25,7 @@ import { canAscend, hasRule, hidePreparedReaction, isCenter, WORKS_COST, type As
 import { planManaPayment } from './mana';
 import { attackSinksDefender, runoAttackBonus } from './kalevala';
 import { sparkEffects } from './goblins';
+import { chooseHandAction, settleHandChoices } from './aiChoices';
 import { spendTrophies, spoilsMoveValue } from './horda';
 import { dischargeLine, formationAttackBonus, hasDischarge } from './tercios';
 import { healthOverPrinted, textActive } from './pieceText';
@@ -425,13 +426,13 @@ const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolea
 export const incomingNexusDamage = (state: MatchState, me: PlayerId): number => {
   const ended = applyAction(state, { type: 'end-turn', playerId: me });
   if (!ended.ok || ended.state.phase === 'finished') return 0;
-  return rivalNexusDamage(ended.state, me);
+  return rivalNexusDamage(settleHandChoices(ended.state), me);
 };
 
 const nextNexusThreat = (state: MatchState, me: PlayerId, expired?: () => boolean): number => {
   const ended = applyAction(state, { type: 'end-turn', playerId: me });
   if (!ended.ok) return 0;
-  const next = ended.state;
+  const next = settleHandChoices(ended.state);
   if (next.phase === 'finished') return next.winner === me ? -1000 : 1000;
   const damage = rivalNexusDamage(next, me, expired);
   // Evitar un remate pesa más que todo el material; con Vida de sobra se
@@ -483,7 +484,7 @@ const chooseDisplacement = (
     const action: GameAction = { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, target };
     const result = applyAction(state, action);
     if (!result.ok) continue;
-    const value = positionalValue(result.state, me, expired) - baseline;
+    const value = positionalValue(settleHandChoices(result.state), me, expired) - baseline;
     if (expired?.()) break;
     // No gastar una carta contra un inmune, un borde o una atracción que
     // solo acerca al rival al Nexo. El motor sigue permitiendo esas jugadas.
@@ -895,6 +896,8 @@ const oathValue = (state: MatchState, protectorId: string | undefined, wardId: s
 const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
   const decision = state.pendingDecisions?.[0];
   if (!decision || decision.owner !== me) return undefined;
+  const fromHand = chooseHandAction(state, me, decision);
+  if (fromHand) return fromHand;
   const score = (position: MatchState): number => position.winner ? (position.winner === me ? 1e6 : -1e6) :
     position.board.reduce((sum, piece) => sum + (attackValue(position, piece) + piece.currentHealth
       + formationAttackBonus(position, piece) * 2 - distanceToEnemyNexusRow(piece.owner, piece.position.y) * 0.15) * (piece.owner === me ? 1 : -1), 0)
@@ -1283,5 +1286,6 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
   next = settleDecisions(next, me);
   if (next.phase === 'finished') return next;
   const ended = applyAction(next, { type: 'end-turn', playerId: me });
-  return ended.ok ? ended.state : next;
+  // «Al final de tu turno, escruta 1»: el turno no pasa hasta contestar.
+  return ended.ok ? settleDecisions(ended.state, me) : next;
 };

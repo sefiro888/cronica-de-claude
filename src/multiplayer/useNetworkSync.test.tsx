@@ -84,7 +84,7 @@ describe('presentación de partidas en red', () => {
       { kind: 'action', action: { type: 'move', playerId: 'ai', pieceId: 'p', to: { x: 9, y: 0 } } },
       { kind: 'action', action: { type: 'devour-ally', playerId: 'ai', attackerId: 'p', targetId: 3 } },
       { kind: 'mulligan', ids: null },
-      { kind: 'scry', order: ['carta', 2] },
+      { kind: 'action', action: { type: 'resolve-choice', playerId: 'ai', decisionId: 'd', order: ['carta', 2] } },
       { kind: 'desconocido' },
     ]
     for (const message of invalid) receive('intent', message)

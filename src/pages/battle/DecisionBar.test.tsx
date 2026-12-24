@@ -10,7 +10,7 @@ afterEach(cleanup)
 
 const show = (match: MatchState, picked?: string) => {
   const view = decisionView(match, 'player', picked)!
-  const calls = { onPiece: vi.fn(), onCell: vi.fn(), onAxis: vi.fn(), onAim: vi.fn(), onSkip: vi.fn(), onBack: vi.fn() }
+  const calls = { onPiece: vi.fn(), onCell: vi.fn(), onAxis: vi.fn(), onAim: vi.fn(), onSkip: vi.fn(), onBack: vi.fn(), onScry: vi.fn() }
   render(<DecisionBar view={view} {...calls} />)
   return { view, calls }
 }
@@ -53,6 +53,32 @@ describe('elegir en el tablero lo que pide una carta', () => {
     const done = applyAction(match, resolveChoice(second, chooseAt(second, { x: 3, y: 4 }).choice!))
     expect(done.ok).toBe(true)
     expect(done.state.board.some(({ position }) => position.x === 3 && position.y === 4)).toBe(true)
+  })
+
+  it('escrutar: se reordena, se manda al fondo y se confirma todo junto', () => {
+    const match = cast(field({ faction: 'goblins', deck: ['oso-forestal', 'el-gran-petardo', 'coheteador'], hand: ['rebusca-en-la-chatarra', 'maquina-andante'] }), 'rebusca-en-la-chatarra')
+    const { view, calls } = show(match)
+    expect([view.step, view.note]).toEqual(['scry', 'Al terminar robas la primera.'])
+    const [bear, rocket] = view.candidates.map(({ id }) => id)
+    fireEvent.click(screen.getByRole('button', { name: 'Oso Forestal: robarla después' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Listo' }))
+    expect(calls.onScry).toHaveBeenLastCalledWith([rocket, bear], [])
+    fireEvent.click(screen.getByRole('button', { name: /^Oso Forestal: se queda arriba/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Listo' }))
+    expect(calls.onScry).toHaveBeenLastCalledWith([rocket], [bear])
+    const done = applyAction(match, resolveChoice(view, { order: [rocket!], bottom: [bear!] }))
+    expect(done.ok).toBe(true)
+    expect(done.state.players.player.hand.at(-1)!.cardId).toBe('el-gran-petardo')
+  })
+
+  it('descartar: se elige la carta de la mano, y no se puede rechazar', () => {
+    const match = deploy(field({ faction: 'arcane', deck: ['oso-forestal'], hand: ['duelista-prisma', 'maquina-andante', 'coheteador'] }), 'duelista-prisma', 3)
+    const { view, calls } = show(match)
+    expect(view.title).toBe('Elige qué carta descartas')
+    fireEvent.click(screen.getByRole('button', { name: /Coheteador/ }))
+    expect(calls.onPiece).toHaveBeenCalledWith(view.candidates[1]!.id)
+    expect(choosePiece(view, view.candidates[1]!.id).choice).toEqual({ pieceId: view.candidates[1]!.id })
+    expect(screen.queryByRole('button', { name: 'No, gracias' })).toBeNull()
   })
 
   it('una fila o columna se elige desde cualquiera de sus casillas', () => {

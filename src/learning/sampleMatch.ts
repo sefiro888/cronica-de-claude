@@ -116,7 +116,7 @@ export function* tapeFrames(tape: MatchTape): Generator<SampleFrame, void> {
   const names = { player: COMMANDER_BY_ID[opening.players.player.commanderId]?.name ?? 'Tú', ai: COMMANDER_BY_ID[opening.players.ai.commanderId]?.name ?? 'Rival' }
   yield { title: 'La mesa', caption: `${names.player} (abajo) contra ${names.ai} (arriba).`, pieces: miniPieces(opening), nexus: miniNexus(opening), turn: opening.turn, by: opening.activePlayer }
   for (const { before, move, after } of playTape(tape)) {
-    if (move.type === 'mulligan' || move.type === 'scry' || (QUIET.has(move.type) && !after.winner)) continue
+    if (move.type === 'mulligan' || (QUIET.has(move.type) && !after.winner)) continue
     yield frameOf(before, move, after, names)
   }
 }

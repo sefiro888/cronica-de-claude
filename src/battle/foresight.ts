@@ -1,5 +1,5 @@
 import {
-  CARD_BY_ID, applyAction, type CardDefinition, type MatchState, type PlayerId, type Position,
+  CARD_BY_ID, applyAction, type CardDefinition, type MatchState, type PlayerId, type Position, settleHandChoices,
 } from '../game'
 import { castImpact, type CastImpact, type ImpactTone } from './castImpact'
 import type { PreviewVerdict } from './ui/battleHints'
@@ -69,8 +69,10 @@ export const turnForesight = (match: MatchState, me: PlayerId): TurnForesight =>
   if (match.winner || match.activePlayer !== me) return nothing
   const mine = applyAction({ ...match, animations: [] }, { type: 'end-turn', playerId: me })
   if (!mine.ok) return nothing
-  const closing = describe(castImpact(match, mine.state), me)
-  if (mine.state.winner) return { closing, opening: [] }
-  const theirs = applyAction({ ...mine.state, animations: [] }, { type: 'end-turn', playerId: mine.state.activePlayer })
-  return { closing, opening: theirs.ok ? describe(castImpact(mine.state, theirs.state), me) : [] }
+  // Escrutar o descartar al cerrar no mueve la mesa: se da por contestado para poder seguir mirando.
+  const passed = settleHandChoices(mine.state)
+  const closing = describe(castImpact(match, passed), me)
+  if (passed.winner) return { closing, opening: [] }
+  const theirs = applyAction({ ...passed, animations: [] }, { type: 'end-turn', playerId: passed.activePlayer })
+  return { closing, opening: theirs.ok ? describe(castImpact(passed, settleHandChoices(theirs.state)), me) : [] }
 }

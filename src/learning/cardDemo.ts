@@ -1,5 +1,5 @@
 import {
-  CARD_BY_ID, STARTER_DECKS, applyAction, createMatch, getValidAttacks, getValidDeploymentPositions,
+  CARD_BY_ID, STARTER_DECKS, applyAction, createMatch, decisionOptions, getValidAttacks, getValidDeploymentPositions,
   spellNeedsPiece, validSpellTargets, isAlbaChampion,
   type BoardPiece, type CardDefinition, type GameAction, type MatchState, type PlayerId, type Position,
 } from '../game'
@@ -144,7 +144,8 @@ const settle = (state: MatchState): MatchState => {
   for (let step = 0; step < 6 && (next.pendingSpark || next.pendingDecisions?.length); step += 1) {
     const decision = next.pendingDecisions?.[0]
     const resolved = next.pendingSpark ? play(next, { type: 'choose-spark', playerId: 'player', face: 'cara' })
-      : decision && play(next, { type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id, skip: true })
+      : decision && (play(next, { type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id, skip: true })
+        ?? play(next, { type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id, ...decisionOptions(next, decision)[0] }))
     if (!resolved) break
     next = resolved
   }

@@ -1,3 +1,4 @@
+import { settleHandChoices } from './aiChoices';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, decisionOptions } from './engine';
@@ -73,7 +74,8 @@ export const choose = (state: MatchState, choice: { readonly pieceId?: string; r
 };
 /** Pasa de todas las elecciones opcionales que queden. */
 export const skipAll = (state: MatchState): MatchState => pending(state)?.optional ? skipAll(choose(state, { skip: true })) : state;
-export const endTurn = (state: MatchState): MatchState => act(state, { type: 'end-turn', playerId: state.activePlayer });
+/** Acaba el turno. Lo que quede por escrutar o descartar se contesta sin más: quien lo pruebe, que use `act`. */
+export const endTurn = (state: MatchState): MatchState => settleHandChoices(act(settleHandChoices(state), { type: 'end-turn', playerId: state.activePlayer }));
 /** Turno del jugador, turno del rival, y otra vez al jugador. */
 export const fullRound = (state: MatchState): MatchState => endTurn(endTurn(state));
 export const hit = (state: MatchState, attackerId: string, defenderId: string): MatchState =>

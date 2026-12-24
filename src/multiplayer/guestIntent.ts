@@ -10,7 +10,8 @@ const target = z.discriminatedUnion('kind', [
 ])
 const guest = z.literal('ai')
 const action = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('resolve-choice'), playerId: guest, decisionId: id, pieceId: id.optional(), to: position.optional(), axis: z.enum(['row', 'column']).optional(), index: z.number().int().min(0).max(7).optional(), skip: z.boolean().optional() }).strict(),
+  z.object({ type: z.literal('resolve-choice'), playerId: guest, decisionId: id, pieceId: id.optional(), to: position.optional(), axis: z.enum(['row', 'column']).optional(), index: z.number().int().min(0).max(7).optional(), skip: z.boolean().optional(),
+    order: z.array(id).max(50).optional(), bottom: z.array(id).max(50).optional() }).strict(),
   z.object({ type: z.literal('choose-spark'), playerId: guest, face: z.enum(['cara', 'cruz']), target: target.optional() }).strict(),
   z.object({ type: z.literal('draw'), playerId: guest }).strict(),
   z.object({ type: z.literal('play-resource'), playerId: guest, cardInstanceId: id }).strict(),
@@ -28,5 +29,4 @@ const action = z.discriminatedUnion('type', [
 export const guestIntentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('action'), action }).strict(),
   z.object({ kind: z.literal('mulligan'), ids: z.array(id).max(50) }).strict(),
-  z.object({ kind: z.literal('scry'), order: z.array(id).max(50) }).strict(),
 ])

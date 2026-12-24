@@ -693,6 +693,8 @@ export interface MatchState {
   /** Restos de unidades destruidas; no bloquean la casilla. */
   readonly spoils?: readonly Position[];
   readonly pendingDecisions?: readonly BoardDecision[];
+  /** Fin de turno ya cobrado, a la espera de una elección suya (escrutar, descartar): al resolverla, el turno pasa solo. */
+  readonly endingTurn?: true;
   readonly pendingSpark?: { readonly owner: PlayerId; readonly cardInstanceId: string; readonly position?: Position; readonly offering: boolean; readonly faces: readonly ('cara' | 'cruz')[] };
   readonly seed: number;
   /** Estado aleatorio de Chispa; la semilla original sigue identificando la partida. */
@@ -747,7 +749,9 @@ export type SpellTarget =
   | { readonly kind: 'none' };
 
 export type GameAction =
-  | { readonly type: 'resolve-choice'; readonly playerId: PlayerId; readonly decisionId: string; readonly pieceId?: string; readonly to?: Position; readonly axis?: 'row' | 'column'; readonly index?: number; readonly skip?: boolean }
+  | { readonly type: 'resolve-choice'; readonly playerId: PlayerId; readonly decisionId: string; readonly pieceId?: string; readonly to?: Position; readonly axis?: 'row' | 'column'; readonly index?: number; readonly skip?: boolean;
+    /** Escrutar: las que se quedan arriba, en el orden en que se robarán, y las que van al fondo. */
+    readonly order?: readonly string[]; readonly bottom?: readonly string[] }
   | { readonly type: 'choose-spark'; readonly playerId: PlayerId; readonly face: 'cara' | 'cruz'; readonly target?: SpellTarget }
   | { readonly type: 'draw'; readonly playerId?: PlayerId }
   | { readonly type: 'play-resource'; readonly playerId: PlayerId; readonly cardInstanceId: string }
@@ -796,7 +800,7 @@ export interface BoardDecision {
   readonly id: string;
   readonly owner: PlayerId;
   readonly sourceCardId: string;
-  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist' | 'ally' | 'enemy' | 'spoils' | 'deploy';
+  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist' | 'ally' | 'enemy' | 'spoils' | 'deploy' | 'scry' | 'discard';
   readonly remaining: number;
   readonly chosenIds: readonly string[];
   readonly optional: boolean;
@@ -817,6 +821,8 @@ export interface BoardDecision {
   /** Piezas entre las que se elige (decisión `enemy`) o cartas que pueden salir a la mesa (`deploy`). */
   readonly candidateIds?: readonly string[];
   readonly networkSourceId?: string;
+  /** Escrutar: cartas que se roban después de ordenar («escruta 2 y roba 1»). */
+  readonly thenDraw?: number;
 }
 
 export type GameErrorCode =

@@ -18,7 +18,8 @@ import type { GameAction, MatchState, PlayerId, Position, SpellTarget } from './
  * 1. Una acción rechazada no cambia nada.
  * 2. Una acción aceptada deja un estado legal (tablero, Vida, zonas, cifras).
  * 3. Las cartas de la partida nunca se evaporan ni se duplican.
- * 4. El turno nunca retrocede y solo cambia con «fin de turno».
+ * 4. El turno nunca retrocede y solo cambia con «fin de turno», o al contestar
+ *    lo que ese fin de turno haya dejado pendiente (escrutar, descartar).
  * 5. El motor es determinista: repetir las mismas acciones da el mismo estado.
  *
  * Corre con pocas partidas en el gate; con más a mano al tocar el motor:
@@ -66,7 +67,13 @@ const randomAction = (state: MatchState, random: Rng): GameAction => {
   }
   const decision = state.pendingDecisions?.[0];
   if (decision) {
-    const option = pick(random, decisionOptions(state, decision));
+    const all = decisionOptions(state, decision);
+    if (decision.kind === 'scry' && random() < 0.9) {
+      const shuffled = all.map(({ pieceId }) => ({ id: pieceId!, key: random() })).sort((a, b) => a.key - b.key).map(({ id }) => id);
+      const cut = Math.floor(random() * (shuffled.length + 1));
+      return { type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id, order: shuffled.slice(0, cut), bottom: shuffled.slice(random() < 0.1 ? 0 : cut) };
+    }
+    const option = pick(random, all);
     return { type: 'resolve-choice', playerId: decision.owner, decisionId: decision.id, ...(option ?? {}), ...(!option || random() < 0.1 ? { skip: true } : {}) };
   }
   const roll = random();
@@ -264,7 +271,7 @@ const fuzzGame = (seed: number): GameLog => {
     followRenames(before, state, originals);
     for (const problem of violations(state, originals)) problems.push(`${label}: ${problem} · ${explain(before, state, action)}`);
     if (state.turn < before.turn) problems.push(`${label}: el turno retrocede`);
-    if (action.type !== 'end-turn' && state.turn !== before.turn && state.phase !== 'finished') problems.push(`${label}: el turno avanza sin terminarlo`);
+    if (action.type !== 'end-turn' && !before.endingTurn && state.turn !== before.turn && state.phase !== 'finished') problems.push(`${label}: el turno avanza sin terminarlo`);
     sinceEnd = action.type === 'end-turn' ? 0 : sinceEnd + 1;
   }
   return { seed, start, actions, end: state, accepted, problems };

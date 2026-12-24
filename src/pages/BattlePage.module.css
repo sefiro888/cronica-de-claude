@@ -497,21 +497,6 @@
   .decisionHeader img { width: 60px; height: 84px; }
   .decisionHeader h2 { font-size: 24px; }
 }
-.scryCards { display: flex; justify-content: center; align-items: stretch; gap: 16px; margin: 24px 0; }
-.scryCard { display: grid; justify-items: center; gap: 8px; }
-.scryPosition { color: var(--gold-bright); font: 700 12px var(--display); }
-.scryControls { display: flex; gap: 8px; }
-.scryControls button {
-  width: 34px;
-  height: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: var(--ivory);
-  background: rgba(255, 255, 255, 0.05);
-  cursor: pointer;
-  font-size: 14px;
-}
-.scryControls button:disabled { opacity: 0.3; cursor: default; }
-.scryControls button:not(:disabled):hover { border-color: var(--line-bright); }
 .devPanel {
   position: absolute;
   z-index: 90;

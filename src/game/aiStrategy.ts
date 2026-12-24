@@ -7,6 +7,7 @@ import {
   usableCards,
 } from './engine'
 import { withUnseenRefill } from './unseenDraws'
+import { settleHandChoices } from './aiChoices'
 import { formationAttackBonus } from './tercios'
 import { runoAttackBonus } from './kalevala'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
@@ -343,7 +344,7 @@ export const planStrategicAction = (
   const simulate = (from: MatchState, action: GameAction) => {
     remaining -= 1
     const result = applyAction(from, action)
-    return result.ok ? { ...withUnseenRefill(from, result.state, me), animations: [] } : undefined
+    return result.ok ? { ...withUnseenRefill(from, settleHandChoices(result.state), me), animations: [] } : undefined
   }
   const root: Node = { state: { ...state, animations: [] }, score: strategicValue(state, me, memory, mood) }
   const leaves: Node[] = [root]

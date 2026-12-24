@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { COMMANDER_BY_ID, createMatch, mulliganOpeningHand, reorderTopCards, STARTER_DECKS, type GameAction, type MatchState } from '../game'
+import { COMMANDER_BY_ID, createMatch, mulliganOpeningHand, STARTER_DECKS, type GameAction, type MatchState } from '../game'
 import { deriveSeed } from '../game/random'
 import { useMatchStore } from '../store/match'
 import { useNetworkStore } from '../store/network'
@@ -12,7 +12,6 @@ import { guestIntentSchema } from './guestIntent'
 type NetworkIntent =
   | { kind: 'action'; action: GameAction }
   | { kind: 'mulligan'; ids: readonly string[] }
-  | { kind: 'scry'; order: readonly string[] }
 
 interface StatePayload {
   match: MatchState
@@ -304,14 +303,6 @@ export const useNetworkSync = (
           room.send('error', result.error?.message ?? 'No se pudo completar el mulligan.')
         }
         return
-      }
-      if (safeIntent.kind === 'scry') {
-        const result = reorderTopCards(match, 'ai', safeIntent.order)
-        if (result.ok) {
-          store.replaceMatch(result.state, 'Se resuelve el escrutinio del mazo.')
-        } else {
-          room.send('error', result.error?.message ?? 'No se pudo reordenar el mazo.')
-        }
       }
     })
 

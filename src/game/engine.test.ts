@@ -8,7 +8,6 @@ import {
   getValidAttacks,
   getValidMoves,
   mulliganOpeningHand,
-  reorderTopCards,
   shiftAnimationQueue,
 } from './engine';
 import type {
@@ -288,16 +287,6 @@ describe('inicio, robo y mulligan', () => {
     const result = mulliganOpeningHand(state, 'ai', selected);
     expect(result.ok).toBe(true);
     expect(result.state.players.ai.mulliganTaken).toBe(true);
-  });
-
-  it('aplica el orden elegido a las cartas observadas por escrutinio', () => {
-    const state = freshMatch();
-    const top = state.players.player.deck.slice(0, 2);
-    const reversed = [...top].reverse().map((card) => card.instanceId);
-    const result = reorderTopCards(state, 'player', reversed);
-    expect(result.ok).toBe(true);
-    expect(result.state.players.player.deck.slice(0, 2).map((card) => card.instanceId)).toEqual(reversed);
-    expect(reorderTopCards(state, 'player', ['inventada']).ok).toBe(false);
   });
 });
 
@@ -764,9 +753,10 @@ describe('efectos de cartas principales', () => {
     expect(cast.ok).toBe(true);
     expect(cast.state.players.player.towerLootUsedThisTurn).toBe(true);
     expect(cast.state.players.player.deck).toHaveLength(deckBefore - 1);
-    expect(cast.state.players.player.discard).toHaveLength(2);
-    expect(cast.state.players.player.discard.some((card) => card.instanceId === 'discard-me')).toBe(true);
-    expect(cast.state.players.player.hand).toHaveLength(1);
+    const looted = applyAction(cast.state, { type: 'resolve-choice', playerId: 'player', decisionId: cast.state.pendingDecisions![0]!.id, pieceId: 'discard-me' }).state;
+    expect(looted.players.player.discard).toHaveLength(2);
+    expect(looted.players.player.discard.some((card) => card.instanceId === 'discard-me')).toBe(true);
+    expect(looted.players.player.hand).toHaveLength(1);
     expect(cast.state.animations.some((event) => event.effectId === 'horizon-loot')).toBe(true);
   });
 });

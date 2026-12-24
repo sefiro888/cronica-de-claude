@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { settleHandChoices } from './aiChoices';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, effectiveCost, getValidAttacks, getValidMoves } from './engine';
@@ -66,6 +67,13 @@ const makePiece = (
     statuses: [],
     ...options,
   };
+};
+
+/** Contesta el descarte pendiente con esa carta. */
+const discard = (state: MatchState, owner: PlayerId, pieceId: string): MatchState => {
+  const result = applyAction(state, { type: 'resolve-choice', playerId: owner, decisionId: state.pendingDecisions![0]!.id, pieceId });
+  expect(result.ok).toBe(true);
+  return result.state;
 };
 
 describe('Gólem Azur — reducción del primer daño', () => {
@@ -334,7 +342,7 @@ describe('Pacto de Ascuas — +2 Ataque hasta fin de turno', () => {
 });
 
 describe('Duelista del Prisma — roba una carta y descarta una al entrar', () => {
-  it('roba una carta y descarta la que le precedía en la mano', () => {
+  it('roba una carta y descarta la que elija su dueño', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       hand: [handCard('duelista-prisma', 'duelista'), handCard('fuente-arcana', 'filler')],
@@ -346,10 +354,11 @@ describe('Duelista del Prisma — roba una carta y descarta una al entrar', () =
       type: 'play-card', playerId: 'player', cardInstanceId: 'duelista', position: { x: 2, y: 7 },
     });
     expect(result.ok).toBe(true);
-    // Se juega el duelista (-1), se roba una carta (+1) y se descarta la que quedaba (-1).
-    expect(result.state.players.player.hand).toHaveLength(1);
-    expect(result.state.players.player.hand.some((card) => card.instanceId === 'filler')).toBe(false);
-    expect(result.state.players.player.discard.some((card) => card.instanceId === 'filler')).toBe(true);
+    // Se juega el duelista (-1), se roba una carta (+1) y se descarta la elegida (-1).
+    const after = discard(result.state, 'player', 'filler');
+    expect(after.players.player.hand).toHaveLength(1);
+    expect(after.players.player.hand.some((card) => card.instanceId === 'filler')).toBe(false);
+    expect(after.players.player.discard.some((card) => card.instanceId === 'filler')).toBe(true);
   });
 });
 
@@ -551,7 +560,7 @@ describe('Columna de Luz — 5 de daño a una pieza enemiga', () => {
 });
 
 describe('Sacerdote de la Carroña — roba y descarta al entrar', () => {
-  it('roba una carta y descarta la que le precedía en la mano', () => {
+  it('roba una carta y descarta la que elija su dueño', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       hand: [handCard('sacerdote-carrona', 'sacerdote'), handCard('fuente-sombra', 'filler')],
@@ -563,8 +572,9 @@ describe('Sacerdote de la Carroña — roba y descarta al entrar', () => {
       type: 'play-card', playerId: 'player', cardInstanceId: 'sacerdote', position: { x: 2, y: 7 },
     });
     expect(result.ok).toBe(true);
-    expect(result.state.players.player.hand).toHaveLength(1);
-    expect(result.state.players.player.discard.some((card) => card.instanceId === 'filler')).toBe(true);
+    const after = discard(result.state, 'player', 'filler');
+    expect(after.players.player.hand).toHaveLength(1);
+    expect(after.players.player.discard.some((card) => card.instanceId === 'filler')).toBe(true);
   });
 });
 
@@ -784,15 +794,15 @@ describe('Niebla Espejada y Oriel — observación del mazo', () => {
     expect(result.ok).toBe(true);
     const scry = result.state.animations.find((event) => event.effectId === 'scry-top-cards');
     expect(scry?.amount).toBe(3);
-    // Jugó la carta (-1) y robó una (+1).
-    expect(result.state.players.player.hand).toHaveLength(before);
+    // Jugó la carta (-1); la que se roba (+1) llega cuando ya ha ordenado lo que vio.
+    expect(result.state.players.player.hand).toHaveLength(before - 1);
+    expect(settleHandChoices(result.state).players.player.hand).toHaveLength(before);
   });
 
   it('Oriel revela la primera carta del mazo tras el segundo hechizo del turno', () => {
     let state = freshMatch();
     state = { ...state, activePlayer: 'ai' };
     state = withPlayer(state, 'ai', {
-      // El descarte de Eco Cronomante consume la carta que esté delante en la mano.
       hand: [
         handCard('eco-cronomante', 'eco-1'),
         handCard('eco-cronomante', 'eco-2'),
@@ -805,7 +815,7 @@ describe('Niebla Espejada y Oriel — observación del mazo', () => {
     });
     expect(first.ok).toBe(true);
     expect(first.state.animations.filter((event) => event.type === 'reveal')).toHaveLength(0);
-    const second = applyAction(first.state, {
+    const second = applyAction(discard(first.state, 'ai', 'eco-2'), {
       type: 'play-card', playerId: 'ai', cardInstanceId: 'eco-3', target: { kind: 'none' },
     });
     expect(second.ok).toBe(true);

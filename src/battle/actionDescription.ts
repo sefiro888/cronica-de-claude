@@ -52,6 +52,14 @@ export const actionDescription = (state: MatchState, action: GameAction, events:
   if (action.type === 'resolve-choice') {
     const decision = state.pendingDecisions?.[0]
     const name = decision ? CARD_BY_ID[decision.sourceCardId]?.name ?? COMMANDER_BY_ID[decision.sourceCardId]?.name : undefined
+    if (decision?.kind === 'scry') {
+      const away = action.bottom?.length ?? 0
+      return `${name ?? 'Escrutar'}: ${away ? `${away === 1 ? 'una carta va' : `${away} cartas van`} al fondo del mazo.` : 'se ordena lo alto del mazo.'}`
+    }
+    if (decision?.kind === 'discard') {
+      const dropped = state.players[decision.owner].hand.find(({ instanceId }) => instanceId === action.pieceId)
+      return `${name ?? 'Descarte'}: se descarta ${(dropped && CARD_BY_ID[dropped.cardId]?.name) ?? 'una carta'}.`
+    }
     return action.skip ? `${name ?? 'Elección'}: se continúa sin otra selección.` : `${name ?? 'Elección'}: se confirma la selección.`
   }
   if (action.type === 'choose-spark') {

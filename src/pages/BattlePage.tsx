@@ -34,7 +34,6 @@ import {
   incomingNexusDamage,
   previewAttackPiece,
   healthOverPrinted,
-  reorderTopCards,
   STARTER_DECKS,
   commanderForDeck,
   summarizeMana,
@@ -130,7 +129,6 @@ import { CardsHome, cardsLeavingHand, homeDuration, type CardHome } from './batt
 import { useThreshold } from '../layout/thresholdStore'
 import { rankFromWins } from '../store/factionRank'
 import { Narrator } from './battle/Narrator'
-import { ScryDialog } from './battle/ScryDialog'
 import { SparkDialog } from './battle/SparkDialog'
 import { DecisionBar } from './battle/DecisionBar'
 import decisionStyles from './battle/DecisionBar.module.css'
@@ -378,7 +376,7 @@ export function BattlePage() {
   })
 
   // Reproducción de la cola de animaciones, avisos y canales laterales
-  // (escrutinio, revelaciones): todo eso vive en su propio hook.
+  // (revelaciones, rótulos de combate): todo eso vive en su propio hook.
   const director = useEventDirector(ME, preferences)
   // Mientras el duelo enseña las dos cartas, el tablero señala qué fichas son
   // con los mismos anillos de selección y objetivo del juego: sin esto las
@@ -414,7 +412,6 @@ export function BattlePage() {
   const castTargetOnBoard = store.currentEvent?.cast && store.currentEvent.targetId && store.currentEvent.cast.kind !== 'power'
     ? store.currentEvent.targetId
     : undefined
-  const scryOpen = director.scryAmount > 0
 
   // Escenario efectivo: con «Según tu facción» lo decide el mazo con el que
   // juegas, y si no, manda la elección manual. Se lee del propio MatchState y
@@ -492,7 +489,7 @@ export function BattlePage() {
     delayMs: preferences.aiDelayMs * AI_GAP_SCALE[preferences.presentationPace],
     // Al retomar una partida en su turno, el rival movía mientras la escena aún
     // se compilaba: la jugada y la carta robada pasaban sin que nadie las viera.
-    blocked: queueBusy || scryOpen || Boolean(director.spotlight) || paused || !sceneReady || behindGate,
+    blocked: queueBusy || Boolean(director.spotlight) || paused || !sceneReady || behindGate,
   })
 
   useEffect(() => {
@@ -1204,9 +1201,9 @@ export function BattlePage() {
   })
 
   // ── Cursor de teclado sobre el tablero ────────────────────────────────────
-  // Se apaga solo mientras haya un modal por encima (mulligan, escrutinio,
+  // Se apaga solo mientras haya un modal por encima (mulligan,
   // guía) o en modo foto: ahí las flechas pertenecen a esa otra interfaz.
-  const cursorEnabled = Boolean(match) && !match?.pendingSpark && (!match?.pendingDecisions?.length || Boolean(choice)) && !match?.winner && !photoMode && !scryOpen && !howToOpen && !inspected
+  const cursorEnabled = Boolean(match) && !match?.pendingSpark && (!match?.pendingDecisions?.length || Boolean(choice)) && !match?.winner && !photoMode && !howToOpen && !inspected
     && !(match && canTakeMulligan(match, ME))
   const cursorHome = useMemo(() => {
     const own = match?.board.filter((piece) => piece.owner === ME) ?? []
@@ -1451,34 +1448,6 @@ export function BattlePage() {
     setMulliganIds([])
   }
 
-  const confirmScry = () => {
-    if (role === 'guest') {
-      if (!sendIntent({ kind: 'scry', order: director.scryOrder })) return
-      director.setScryAmount(0)
-      director.setScryOrder([])
-      return
-    }
-    const result = reorderTopCards(match, ME, director.scryOrder)
-    if (result.ok) {
-      store.replaceMatch(result.state, 'Ordenas la parte superior de tu mazo.', { type: 'scry', playerId: ME, order: director.scryOrder })
-      store.setMessage(undefined)
-    }
-    director.setScryAmount(0)
-    director.setScryOrder([])
-  }
-
-  const moveScryCard = (instanceId: string, direction: -1 | 1) => {
-    director.setScryOrder((current) => {
-      const index = current.indexOf(instanceId)
-      const swap = index + direction
-      if (index < 0 || swap < 0 || swap >= current.length) return current
-      const next = [...current]
-      next[index] = next[swap]!
-      next[swap] = instanceId
-      return next
-    })
-  }
-
   const devApply = (mutate: (current: MatchState) => MatchState) => {
     store.replaceMatch(mutate(match))
   }
@@ -1590,7 +1559,7 @@ export function BattlePage() {
   const actionHint = actionHintFor({
     finished: Boolean(match.winner),
     isMyTurn: match.activePlayer === ME,
-    choosing: Boolean(choice),
+    choosing: choice && (['scry', 'discard'].includes(choice.decision.kind) ? 'cards' : true),
     viewedPiece,
     viewingForeign,
     selectedCard,
@@ -1810,7 +1779,7 @@ export function BattlePage() {
             pushPreview={factionPreview?.kind === 'push' ? factionPreview : undefined}
             photoMode={photoMode}
             reducedMotion={preferences.reducedMotion}
-            renderPaused={Boolean(paused || inspected || discardOwner || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || canTakeMulligan(match, ME))}
+            renderPaused={Boolean(paused || inspected || discardOwner || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
             showPerfTelemetry={preferences.showPerfTelemetry}
             effectsIntensity={preferences.effectsIntensity}
@@ -2195,11 +2164,12 @@ export function BattlePage() {
       </div>
 
       <footer ref={handBarRef} className={styles.handBar} data-tucked={!choice && (handTucked || player.hand.length === 0) || undefined} data-deciding={choice ? true : undefined}>
-        {choice && !scryOpen && (
+        {choice && (
           <DecisionBar key={decisionKey} view={choice} forecast={forecast} aimed={aimedChoiceId}
             onPiece={(id) => answer(choosePiece(choice, id))} onCell={(cell) => answer(chooseAt(choice, cell))}
             onAxis={(axis) => setDeciding({ id: decisionKey, axis })} onAim={setDecisionAim}
-            onSkip={() => { setDecisionAim(undefined); doAction(resolveChoice(choice, 'skip')) }} onBack={() => setDeciding({ id: decisionKey })} />
+            onSkip={() => { setDecisionAim(undefined); doAction(resolveChoice(choice, 'skip')) }} onBack={() => setDeciding({ id: decisionKey })}
+            onScry={(order, bottom) => doAction(resolveChoice(choice, { order, bottom }))} />
         )}
         {room && !queueBusy && match.pendingDecisions?.[0]?.owner === RIVAL && <p className={decisionStyles.waiting} role="status">Tu rival está eligiendo…</p>}
         <button
@@ -2343,15 +2313,6 @@ export function BattlePage() {
           <strong>{revealedCard.name}</strong>
           <span>{TYPE_LABELS[revealedCard.type]}{revealedCard.subtype ? ` — ${revealedCard.subtype}` : ''}</span>
         </div>
-      )}
-
-      {scryOpen && (
-        <ScryDialog
-          order={director.scryOrder}
-          deck={player.deck}
-          onMove={moveScryCard}
-          onConfirm={confirmScry}
-        />
       )}
 
       {/* Solo visible en móvil (CSS): tu vida y esencia ya se ven en el tablero y

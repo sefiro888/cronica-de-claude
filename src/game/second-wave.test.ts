@@ -184,9 +184,14 @@ describe('mantenimiento de estructuras: «al final de tu turno»', () => {
     let state = freshMatch();
     state = { ...state, board: [makePiece('faro', 'faro-de-la-fractura', 'player', { x: 1, y: 1 })] };
     state = withPlayer(state, 'player', { hand: [handCard('fuente-furia', 'a'), handCard('fuente-furia', 'b')] });
-    const next = endPlayerTurn(state);
+    const closing = endPlayerTurn(state);
+    // El turno espera a que elijas qué sueltas.
+    expect(closing.activePlayer).toBe('player');
+    const decision = closing.pendingDecisions![0]!;
+    const next = applyAction(closing, { type: 'resolve-choice', playerId: 'player', decisionId: decision.id, pieceId: 'a' }).state;
+    expect(next.activePlayer).toBe('ai');
     expect(next.players.player.hand).toHaveLength(2);
-    expect(next.players.player.discard).toHaveLength(1);
+    expect(next.players.player.discard.map(({ instanceId }) => instanceId)).toEqual(['a']);
   });
 });
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { settleHandChoices } from './aiChoices';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, decisionOptions, getValidDeploymentPositions } from './engine';
@@ -90,8 +91,8 @@ describe('Mejora 41 · Corsarios según su dosier', () => {
     const cell = deployCell(dry);
     const plain = deployAt(dry, cell);
     expect(scries(plain)).toBeGreaterThan(scries(dry));
-    expect(draws(plain)).toBe(draws(dry));
-    const wet = deployAt({ ...dry, mist: mistAt(cell) }, cell);
+    expect(draws(settleHandChoices(plain))).toBe(draws(dry));
+    const wet = settleHandChoices(deployAt({ ...dry, mist: mistAt(cell) }, cell));
     expect(draws(wet)).toBe(draws(dry) + 1);
   });
 
@@ -173,7 +174,9 @@ describe('Mejora 41 · Corsarios según su dosier', () => {
     const state = table(['corsarios-rumbo-desconocido'], []);
     const after = cast(state);
     expect(scries(after)).toBeGreaterThan(scries(state));
-    expect(draws(after)).toBe(draws(state) + 1);
+    // Primero se mira y se ordena; la carta llega después.
+    expect(draws(after)).toBe(draws(state));
+    expect(draws(settleHandChoices(after))).toBe(draws(state) + 1);
   });
 
   it('Emboscada del Faro hace 3 de daño, o 4 si el objetivo está en Niebla', () => {
@@ -257,6 +260,6 @@ describe('Mejora 41 · Corsarios según su dosier', () => {
     // Niebla creada por el rival en su turno: sigue ahí cuando empieza el tuyo.
     const wet = nextOwnTurn(state, (rivalTurn) => ({ ...rivalTurn, mist: [{ position: { x: 3, y: 5 }, creator: 'ai' }] }));
     expect(scries(dry)).toBeGreaterThan(0);
-    expect(wet.players.player.hand.length - dry.players.player.hand.length).toBe(1);
+    expect(settleHandChoices(wet).players.player.hand.length - settleHandChoices(dry).players.player.hand.length).toBe(1);
   });
 });

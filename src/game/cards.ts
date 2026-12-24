@@ -266,7 +266,7 @@ const arcaneCards: readonly CardDefinition[] = [
   defineCard({
     id: 'centinela-cristal', name: 'Centinela de Cristal', faction: 'arcane', type: 'unit', subtype: 'Constructo',
     rarity: 'common', cost: factionCost('arcane', 1, 1), attack: 1, health: 3, range: 1, movement: 1,
-    rules: 'Al entrar en juego, observa las dos primeras cartas de tu mazo y colócalas en el orden que quieras.',
+    rules: 'Al entrar en juego, escruta 2.',
     flavor: 'No piensa, no duerme y jamás olvida una orden.',
     keywords: [], collectorNumber: 14, aiTags: ['defense', 'scry'], unique: false,
     effects: [{ kind: 'scry', amount: 2 }],
@@ -329,7 +329,7 @@ const arcaneCards: readonly CardDefinition[] = [
   defineCard({
     id: 'niebla-espejada', name: 'Niebla Espejada', faction: 'arcane', type: 'instant', subtype: 'Encantamiento',
     rarity: 'rare', cost: factionCost('arcane', 2, 1),
-    rules: 'Observa las tres primeras cartas de tu mazo y colócalas en el orden que quieras. Después, roba una carta.',
+    rules: 'Escruta 3. Después, roba una carta.',
     flavor: 'Cada reflejo oculta a quien lo está mirando.',
     keywords: [], collectorNumber: 21, aiTags: ['scry', 'draw'], unique: false,
     effects: [{ kind: 'scry', amount: 3 }, { kind: 'draw', amount: 1 }],

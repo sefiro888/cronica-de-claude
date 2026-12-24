@@ -6,6 +6,7 @@ import {
   previewAttackNexus, spellNeedsPiece, validSpellTargets,
 } from './engine'
 import { withUnseenRefill } from './unseenDraws'
+import { settleHandChoices } from './aiChoices'
 import { formationAttackBonus } from './tercios'
 import { spoilsMoveValue } from './horda'
 import { textActive } from './pieceText'
@@ -34,7 +35,7 @@ export const replyNexusDamage = (
   from: MatchState, me: PlayerId,
   simulate: (state: MatchState, action: GameAction) => MatchState | undefined = (state, action) => {
     const result = applyAction(state, action)
-    return result.ok ? { ...result.state, animations: [] } : undefined
+    return result.ok ? { ...settleHandChoices(result.state), animations: [] } : undefined
   },
 ): { readonly total: number; readonly winner?: PlayerId; readonly nexusHealth: number } | undefined => {
   const next = simulate(from, { type: 'end-turn', playerId: me })
@@ -162,7 +163,7 @@ export const planTacticalAction = (
     if (exhausted()) return undefined
     remaining -= 1
     const result = applyAction(from, action)
-    return result.ok ? { ...withUnseenRefill(from, result.state, me), animations: [] } : undefined
+    return result.ok ? { ...withUnseenRefill(from, settleHandChoices(result.state), me), animations: [] } : undefined
   }
 
   // Amenazas de tablero tras el cierre real. Los golpes directos son legales

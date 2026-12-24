@@ -195,7 +195,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'descartar',
     terms: ['Descarta', 'Descartar', 'Descartes'],
     label: 'Descartar',
-    definition: 'Mueve una carta de la mano al descarte sin jugarla.',
+    definition: 'Mueve una carta de la mano al descarte sin jugarla. Si descartas tú, eliges cuál; si te obliga el rival, cae la que lleva más tiempo en tu mano.',
   },
   {
     id: 'golpe-veloz',
@@ -387,7 +387,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'escrutar',
     terms: ['Escruta', 'Escrutar'],
     label: 'Escrutar',
-    definition: 'Miras ese número de cartas de lo alto de tu mazo y decides en qué orden las robarás.',
+    definition: 'Miras ese número de cartas de lo alto de tu mazo. Cada una la dejas arriba, en el orden en que quieras robarlas, o la mandas al fondo.',
   },
   {
     id: 'nexo',

@@ -19,7 +19,9 @@ interface TapeStore {
 export const useMatchTape = create<TapeStore>()(persist(
   (): TapeStore => ({ moves: [] }),
   {
-    name: 'cronicas-nexo-cinta', version: 1, storage: unchangedStorage(),
+    name: 'cronicas-nexo-cinta', version: 2, storage: unchangedStorage(),
+    // Una cinta grabada con otras reglas ya no lleva al mismo sitio: se empieza otra.
+    migrate: () => ({ moves: [] }),
     merge: (saved, current) => {
       const tape = saved as Partial<TapeStore> | undefined
       return tape?.opening && Array.isArray(tape.moves) ? { opening: tape.opening, moves: tape.moves } : current

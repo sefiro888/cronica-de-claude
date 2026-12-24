@@ -2,6 +2,32 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Escrutar y descartar son elecciones de verdad, en las 28 facciones (24 de diciembre de 2026, Claude) — VIGENTE
+
+> Salió al revisar Kalevala, Goblins y Corsarios, pero afectaba a un centenar de cartas de todo el
+> juego. También ayuda a lo que pidió el propietario sobre quedarse sin cartas útiles.
+
+- **Qué fallaba**: «Escruta 2 y roba 1» robaba **antes** de escrutar; «Escruta 1» no servía para
+  nada; «descarta 1 carta» tiraba siempre la más vieja sin preguntar; la IA no escrutaba nunca.
+- **Regla**: escrutar deja cada carta **arriba** (en el orden que quieras) o la manda **al fondo**.
+  Lo que se roba «después» espera a que contestes. Tu descarte lo eliges tú; el que te obliga el
+  rival sigue siendo automático (la carta que lleva más tiempo en tu mano) y el glosario lo dice.
+- **Fin de turno**: «al final de tu turno, escruta 1 / roba y descarta» se contesta antes de que el
+  turno pase (`MatchState.endingTurn`); al contestar, pasa solo.
+- **Motor**: `BoardDecision.kind` tiene `scry` y `discard`; `resolve-choice` lleva `order` y
+  `bottom`. Desaparece `reorderTopCards`. La mano nueva de diez espera si aún falta robar.
+- **IA** (`src/game/aiChoices.ts`): manda al fondo las fuentes que le sobran y las cartas que no
+  podrá pagar, y descarta lo que menos le sirve. Al ensayar jugadas no mira el mazo.
+- **Pantalla**: se hace en la barra de abajo, no en una ventana; al pasar por una carta se ve
+  entera sobre el tablero. `ScryDialog.tsx` ha desaparecido.
+- **Red**: el invitado contesta con `resolve-choice`. **Los dos jugadores tienen que estar en la
+  misma versión** cuando esto se publique. Las cintas de repetición antiguas se descartan (v2).
+- **Pruebas**: `src/game/escrutar.test.ts` (10), dos más en `DecisionBar.test.tsx`; vitest entero,
+  tsc, eslint; instantánea de IA actualizada en las 22 facciones que escrutan o descartan; caza de
+  estados imposibles (427 partidas, 254.000 jugadas) limpia; e2e `expansion-decisions` (6). Vista a
+  1920×1080, 1366×768 y 975×810.
+- **Publicado**: no.
+
 ## Colosos y Tercios hacen lo que dicen (24 de diciembre de 2026, Claude) — VIGENTE
 
 - **Pruebas desde el texto**: `src/game/colosos-cartas.test.ts` (49) y
