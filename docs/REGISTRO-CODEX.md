@@ -9,13 +9,17 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 2 · 744 cartas probadas desde su texto (16 facciones) | Parcial |
 | 3 · Escenarios: capturas y losas | Parcial |
 | 4 · Caza de fallos | Parcial |
-| 5 · Retratos de segundos comandantes (19) | ⬜ |
+| 5 · Retratos de segundos comandantes (19) | Parcial |
 | 6 · Batería de navegador | ⬜ |
 | 7 · Peso y velocidad de carga | ⬜ |
 | 8 · Música, tres pruebas | ⬜ |
 | 9 · Textos en inglés | ⬜ |
 | 10 · Guías técnicas | ⬜ |
 | 11 · Ronda continua | ⬜ |
+
+## 24 de diciembre · 5
+
+19 propuestas de historia, pasiva y poder tras comparar las láminas y pasivas originales. Sin conexión al juego. Retratos en generación, se incorporan después de revisar.
 
 ## 24 de diciembre · 4
 
