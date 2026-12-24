@@ -2,8 +2,13 @@
 .faceOff { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 380px; border-radius: 14px; overflow: hidden; background: #0a0d15; }
 .duelist { position: relative; overflow: hidden; }
 .duelist::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(6,8,14,.55) 62%, rgba(6,8,14,.96) 88%); }
-.duelist[data-side='mine'] { clip-path: polygon(0 0, 100% 0, calc(100% - 46px) 100%, 0 100%); margin-right: -23px; }
-.duelist[data-side='theirs'] { clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%); margin-left: -23px; }
+.duelist[data-side='mine'] { clip-path: polygon(0 0, 100% 0, calc(100% - 46px) 100%, 0 100%); margin-right: -20px; }
+.duelist[data-side='theirs'] { clip-path: polygon(46px 0, 100% 0, 100% 100%, 0 100%); margin-left: -20px; }
+/* El corte de luz: se ve en el hueco que dejan los dos retratos. */
+.faceOff::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 40px); width: 80px;
+  background: linear-gradient(180deg, #fff6dc, #ffdf9a);
+}
 .portrait { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
 .duelist[data-side='theirs'] .portrait { transform: scaleX(-1); }
 .back { position: absolute; z-index: 1; top: 16px; width: 58px; border-radius: 5px; box-shadow: 0 8px 20px rgba(0,0,0,.6); }

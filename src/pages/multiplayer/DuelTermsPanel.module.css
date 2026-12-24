@@ -34,7 +34,8 @@
 .rule:hover { border-color: rgba(229,194,112,.45); }
 .rule strong { color: var(--ivory); font-size: 14px; font-weight: 600; }
 .rule span { font-size: 12.5px; line-height: 1.45; }
-.rule em { min-height: 1em; color: #969186; font-size: 12px; font-style: normal; }
+.rule em:empty { display: none; }
+.rule em { color: #969186; font-size: 12px; font-style: normal; }
 .rule[data-state='mine'] { border-color: var(--gold); }
 .rule[data-state='mine'] em { color: var(--gold-bright); }
 .rule[data-state='theirs'] { border-color: #7fb2ff; }
