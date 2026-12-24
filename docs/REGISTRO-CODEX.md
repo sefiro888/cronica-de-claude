@@ -134,3 +134,7 @@ Las pruebas contrastan el pago del motor con el coste impreso vigente. Los seis 
 ## Bloque 8 · empalmes y medición final
 
 Tres propuestas editadas a partir de las grabaciones Sound. Cada bucle dura 69 segundos y mide −18,0 LUFS integrados. Se entrega el guion reproducible. Queda la valoración auditiva del propietario.
+
+## Bloque 9 · Orden
+
+Traducidas las 38 cartas de Orden con sus textos actuales en español. La traducción permanece en los datos.

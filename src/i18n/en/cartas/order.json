@@ -1,0 +1,458 @@
+{
+  "fuente-orden": {
+    "es": {
+      "name": "Fuente Orden",
+      "rules": "Agota esta fuente: genera 1 de Esencia Soberana.",
+      "flavor": "La ley perfecta grabada en cristal."
+    },
+    "en": {
+      "name": "Order Source",
+      "rules": "Exhaust this source to generate 1 Sovereign Essence.",
+      "flavor": "Perfect law etched in crystal."
+    }
+  },
+  "angel-celestial": {
+    "es": {
+      "name": "Ángel Celestial",
+      "rules": "Volador y Vínculo vital. Cuando entra en juego, gana escudo preventivo 1.",
+      "flavor": "Mensajero de la justicia eterna."
+    },
+    "en": {
+      "name": "Celestial Angel",
+      "rules": "Flying and Lifelink. When this enters play, it gains Shield 1.",
+      "flavor": "A messenger of eternal justice."
+    }
+  },
+  "aguila-celestial": {
+    "es": {
+      "name": "Águila Celestial",
+      "rules": "Volador. Puede atacar sin ser tocada por unidades terrestres.",
+      "flavor": "Sus ojos vigilan desde las alturas."
+    },
+    "en": {
+      "name": "Celestial Eagle",
+      "rules": "Flying. It can attack without being struck by ground units.",
+      "flavor": "Its eyes keep watch from on high."
+    }
+  },
+  "pegaso-celestial": {
+    "es": {
+      "name": "Pégaso Celestial",
+      "rules": "Volador e Impulso. Al atacar por primera vez, regenera 2 Vida.",
+      "flavor": "Símbolo de libertad y nobleza sin fin."
+    },
+    "en": {
+      "name": "Celestial Pegasus",
+      "rules": "Flying and Impulse. The first time it attacks, it regenerates 2 Health.",
+      "flavor": "A symbol of freedom and nobility without end."
+    }
+  },
+  "paladin-glorioso": {
+    "es": {
+      "name": "Paladín Glorioso",
+      "rules": "Guardia. Las unidades aliadas adyacentes no pueden ser congeladas.",
+      "flavor": "Campeón de la fe que nunca retrocede."
+    },
+    "en": {
+      "name": "Glorious Paladin",
+      "rules": "Guard. Adjacent allied units cannot be frozen.",
+      "flavor": "A champion of the faith who never yields."
+    }
+  },
+  "clerigo-luz": {
+    "es": {
+      "name": "Clérigo de Luz",
+      "rules": "Las unidades aliadas al entrar en juego ganan +1 Vida.",
+      "flavor": "Su presencia sana las heridas más profundas."
+    },
+    "en": {
+      "name": "Cleric of Light",
+      "rules": "Allied units gain +1 Health when they enter play.",
+      "flavor": "His presence heals the deepest wounds."
+    }
+  },
+  "grifo-orden": {
+    "es": {
+      "name": "Grifo de Orden",
+      "rules": "Guardia. Las unidades enemigas adyacentes tienen -1 Ataque.",
+      "flavor": "Guardián que previene todo caos y desorden."
+    },
+    "en": {
+      "name": "Griffin of Order",
+      "rules": "Guard. Adjacent enemy units have −1 Attack.",
+      "flavor": "A guardian against chaos and disorder."
+    }
+  },
+  "juicio-divino": {
+    "es": {
+      "name": "Juicio Divino",
+      "rules": "Destruye una unidad enemiga con 2 Vida o menos. Gana 2 Vida.",
+      "flavor": "La verdad juzga a todos sin piedad."
+    },
+    "en": {
+      "name": "Divine Judgment",
+      "rules": "Destroy an enemy unit with 2 Health or less. Gain 2 Health.",
+      "flavor": "Truth judges all without mercy."
+    }
+  },
+  "lancero-alba": {
+    "es": {
+      "name": "Lancero del Alba",
+      "rules": "Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.",
+      "flavor": "Aguanta la línea hasta que el sol termine de salir."
+    },
+    "en": {
+      "name": "Dawn Lancer",
+      "rules": "Guard. The first time it takes damage each turn, reduce that damage by 1.",
+      "flavor": "She holds the line until the sun clears the horizon."
+    }
+  },
+  "bastion-marmoreo": {
+    "es": {
+      "name": "Bastión Marmóreo",
+      "rules": "Muro de mármol y oro que no cede terreno.",
+      "flavor": "Han caído tres reinos desde que se puso la primera piedra."
+    },
+    "en": {
+      "name": "Marble Bastion",
+      "rules": "A wall of marble and gold that holds its ground.",
+      "flavor": "Three kingdoms have fallen since its cornerstone was laid."
+    }
+  },
+  "centinela-solar": {
+    "es": {
+      "name": "Centinela Solar",
+      "rules": "Aturdir: la unidad que golpea no podrá atacar en su próximo turno.",
+      "flavor": "No duerme, no parpadea, no pregunta."
+    },
+    "en": {
+      "name": "Solar Sentinel",
+      "rules": "Stun. A unit it hits cannot attack on its next turn.",
+      "flavor": "It never sleeps, blinks or asks questions."
+    }
+  },
+  "bendicion-escudo": {
+    "es": {
+      "name": "Bendición del Escudo",
+      "rules": "Tu Nexo recupera 4 de Vida.",
+      "flavor": "La luz no detiene el golpe: repara lo que el golpe rompió."
+    },
+    "en": {
+      "name": "Blessing of the Shield",
+      "rules": "Restore 4 Health to your Nexus.",
+      "flavor": "The light mends what the blow has broken."
+    }
+  },
+  "heraldo-juicio": {
+    "es": {
+      "name": "Heraldo del Juicio",
+      "rules": "Aturdir. Al entrar en juego, inflige 2 de daño a una unidad enemiga adyacente.",
+      "flavor": "Aterriza una sola vez, y con eso basta."
+    },
+    "en": {
+      "name": "Herald of Judgment",
+      "rules": "Stun. When this enters play, deal 2 damage to an adjacent enemy unit.",
+      "flavor": "It lands once. Once is enough."
+    }
+  },
+  "columna-luz": {
+    "es": {
+      "name": "Columna de Luz",
+      "rules": "Inflige 5 de daño a una pieza enemiga.",
+      "flavor": "El cielo se abre, señala, y cierra."
+    },
+    "en": {
+      "name": "Pillar of Light",
+      "rules": "Deal 5 damage to an enemy piece.",
+      "flavor": "The sky opens, points and closes."
+    }
+  },
+  "arcangel-del-veredicto": {
+    "es": {
+      "name": "Arcángel del Veredicto",
+      "rules": "Volador, Vínculo vital. Al entrar en juego, aturde a la unidad enemiga con más Ataque.",
+      "flavor": "No dicta sentencia. La recuerda."
+    },
+    "en": {
+      "name": "Archangel of the Verdict",
+      "rules": "Flying, Lifelink. When this enters play, stun the enemy unit with the highest Attack.",
+      "flavor": "The sentence was passed long ago. The archangel remembers it."
+    }
+  },
+  "muro-de-plegarias": {
+    "es": {
+      "name": "Muro de Plegarias",
+      "rules": "Guardia. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.",
+      "flavor": "Cada piedra lleva grabado un nombre que todavía reza."
+    },
+    "en": {
+      "name": "Wall of Prayers",
+      "rules": "Guard. At the end of your turn, the allied unit with the lowest Health among those without a shield gains Shield 2.",
+      "flavor": "Each stone bears the name of someone still praying."
+    }
+  },
+  "sentencia-solar": {
+    "es": {
+      "name": "Sentencia Solar",
+      "rules": "Inflige 3 de daño a todas las unidades enemigas. Cura 3 a tu Nexo.",
+      "flavor": "El sol no juzga por bando, solo por sombra."
+    },
+    "en": {
+      "name": "Solar Sentence",
+      "rules": "Deal 3 damage to all enemy units. Heal your Nexus for 3.",
+      "flavor": "The sun judges each by the shadow they cast."
+    }
+  },
+  "escudera-del-alba": {
+    "es": {
+      "name": "Escudera del Alba",
+      "rules": "Guardia. Al entrar en juego, gana un escudo de 2.",
+      "flavor": "Aún no tiene título. Ya tiene turno de guardia."
+    },
+    "en": {
+      "name": "Dawn Squire",
+      "rules": "Guard. When this enters play, it gains Shield 2.",
+      "flavor": "She still awaits her title. Her watch has already begun."
+    }
+  },
+  "abeja-de-cera-guardiana-de-la-fortaleza": {
+    "es": {
+      "name": "Abeja de Cera, Guardiana de la Fortaleza",
+      "rules": "Volador. Al entrar en juego, una unidad aliada gana escudo 1.",
+      "flavor": "Una gota de cera basta para sellar una grieta."
+    },
+    "en": {
+      "name": "Wax Bee, Keeper of the Fortress",
+      "rules": "Flying. When this enters play, an allied unit gains Shield 1.",
+      "flavor": "A drop of wax is enough to seal a crack."
+    }
+  },
+  "buey-de-la-muralla": {
+    "es": {
+      "name": "Buey de la Muralla",
+      "rules": "Guardia. Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.",
+      "flavor": "La carga más pesada es permanecer."
+    },
+    "en": {
+      "name": "Rampart Ox",
+      "rules": "Guard. When this enters play, if you control a structure, it gains +1/+1 permanently.",
+      "flavor": "Standing fast is the heaviest burden."
+    }
+  },
+  "caracol-de-las-almenas": {
+    "es": {
+      "name": "Caracol de las Almenas",
+      "rules": "La primera vez que recibe daño cada turno, reduce ese daño en 1.",
+      "flavor": "Llega tarde a todas partes salvo a su puesto."
+    },
+    "en": {
+      "name": "Battlement Snail",
+      "rules": "The first time it takes damage each turn, reduce that damage by 1.",
+      "flavor": "Always late, except for sentry duty."
+    }
+  },
+  "cisne-guardian-del-puente": {
+    "es": {
+      "name": "Cisne Guardián del Puente",
+      "rules": "Guardia. Al entrar en juego, gana escudo 1.",
+      "flavor": "Ni el agua ni la ceremonia lo apartan de su puesto."
+    },
+    "en": {
+      "name": "Bridge Warden Swan",
+      "rules": "Guard. When this enters play, it gains Shield 1.",
+      "flavor": "Neither current nor ceremony can draw it from its post."
+    }
+  },
+  "elefante-sosteniendo-el-arco-de-piedra": {
+    "es": {
+      "name": "Elefante del Arco de Piedra",
+      "rules": "Guardia. Al entrar en juego, la estructura aliada más dañada recupera 3 de Resistencia.",
+      "flavor": "No sostiene el arco: recuerda a la piedra cómo sostenerse."
+    },
+    "en": {
+      "name": "Elephant of the Stone Arch",
+      "rules": "Guard. When this enters play, restore 3 Durability to the most damaged allied structure.",
+      "flavor": "The elephant reminds the stone how to bear its own weight."
+    }
+  },
+  "geral-guardian-de-las-llaves": {
+    "es": {
+      "name": "Geral, Guardián de las Llaves",
+      "rules": "Guardia. Al entrar en juego, gana escudo 2.",
+      "flavor": "Conoce cada cerradura por el sonido de su silencio."
+    },
+    "en": {
+      "name": "Geral, Keeper of the Keys",
+      "rules": "Guard. When this enters play, it gains Shield 2.",
+      "flavor": "He knows each lock by the sound of its silence."
+    }
+  },
+  "halcon-de-las-campanas": {
+    "es": {
+      "name": "Halcón de las Campanas",
+      "rules": "Volador. Al entrar en juego, otra unidad aliada adyacente gana escudo 1.",
+      "flavor": "Ve la amenaza antes de que la campana la nombre."
+    },
+    "en": {
+      "name": "Bell Tower Falcon",
+      "rules": "Flying. When this enters play, another adjacent allied unit gains Shield 1.",
+      "flavor": "It sees the threat before the bell can name it."
+    }
+  },
+  "hector-el-cantero-del-alba": {
+    "es": {
+      "name": "Héctor, Cantero del Alba",
+      "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia y escruta 1.",
+      "flavor": "Su cincel devuelve al muro el día que perdió."
+    },
+    "en": {
+      "name": "Héctor, Dawn Stonemason",
+      "rules": "When this enters play, restore 2 Durability to the most damaged allied structure and scry 1.",
+      "flavor": "His chisel gives the wall back the day it lost."
+    }
+  },
+  "idris-centinela-de-campanas": {
+    "es": {
+      "name": "Idris, Centinela de Campanas",
+      "rules": "Las unidades enemigas adyacentes tienen -1 de Ataque.",
+      "flavor": "Hace sonar la alarma antes de que el eco encuentre al intruso."
+    },
+    "en": {
+      "name": "Idris, Sentinel of the Bells",
+      "rules": "Adjacent enemy units have −1 Attack.",
+      "flavor": "He sounds the alarm before the echo finds the intruder."
+    }
+  },
+  "juramento-de-bronce-bajo-la-lluvia": {
+    "es": {
+      "name": "Juramento de Bronce bajo la Lluvia",
+      "rules": "Dos unidades aliadas elegidas ganan escudo 2 cada una.",
+      "flavor": "La lluvia borró las firmas; el bronce conservó la promesa."
+    },
+    "en": {
+      "name": "Bronze Oath in the Rain",
+      "rules": "Choose two allied units. Each gains Shield 2.",
+      "flavor": "Rain washed away the signatures. The bronze kept the promise."
+    }
+  },
+  "la-cupula-de-la-tercera-guardia": {
+    "es": {
+      "name": "La Cúpula de la Tercera Guardia",
+      "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.",
+      "flavor": "Tres turnos de vigilia sostienen una sola noche."
+    },
+    "en": {
+      "name": "Dome of the Third Watch",
+      "rules": "At the end of your turn, the allied unit with the lowest Health among those without a shield gains Shield 2.",
+      "flavor": "Three watches hold a single night together."
+    }
+  },
+  "las-puertas-al-amanecer": {
+    "es": {
+      "name": "Las Puertas al Amanecer",
+      "rules": "La primera unidad aliada que entra cada turno gana +1 de Vida permanente.",
+      "flavor": "Se abren a quien vuelve con su palabra intacta."
+    },
+    "en": {
+      "name": "Gates at Daybreak",
+      "rules": "The first allied unit to enter play each turn gains +1 Health permanently.",
+      "flavor": "They open for those who return with their word intact."
+    }
+  },
+  "linea-que-no-cede": {
+    "es": {
+      "name": "Línea que No Cede",
+      "rules": "Tus unidades ganan escudo 1. Roba 1 carta.",
+      "flavor": "Una fila es un acuerdo que aguanta el golpe."
+    },
+    "en": {
+      "name": "Unbroken Line",
+      "rules": "Your units gain Shield 1. Draw 1 card.",
+      "flavor": "A line is a promise that holds under fire."
+    }
+  },
+  "mandato-del-escudo-compartido": {
+    "es": {
+      "name": "Mandato del Escudo Compartido",
+      "rules": "Tus unidades ganan escudo 2.",
+      "flavor": "Un juramento pronunciado entre dos pesa el doble."
+    },
+    "en": {
+      "name": "Mandate of the Shared Shield",
+      "rules": "Your units gain Shield 2.",
+      "flavor": "An oath sworn by two carries twice the weight."
+    }
+  },
+  "mastin-de-las-dos-puertas": {
+    "es": {
+      "name": "Mastín de las Dos Puertas",
+      "rules": "Guardia. Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.",
+      "flavor": "Reconoce a cada vecino por sus pasos."
+    },
+    "en": {
+      "name": "Mastiff of the Twin Gates",
+      "rules": "Guard. When this enters play, if you control a structure, it gains +1/+1 permanently.",
+      "flavor": "It knows every neighbor by their footsteps."
+    }
+  },
+  "maur-el-ingeniero-de-puentes": {
+    "es": {
+      "name": "Maur, Ingeniero de Puentes",
+      "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia; roba 1 carta de estructura si tienes alguna en el mazo.",
+      "flavor": "Mide la distancia que separa a quienes deben protegerse."
+    },
+    "en": {
+      "name": "Maur, Bridge Engineer",
+      "rules": "When this enters play, restore 2 Durability to the most damaged allied structure. Draw a structure card if your deck contains one.",
+      "flavor": "He measures the distance between those who must protect one another."
+    }
+  },
+  "piedra-que-recuerda-el-muro": {
+    "es": {
+      "name": "Piedra que Recuerda el Muro",
+      "rules": "Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.",
+      "flavor": "Cada bloque sabe dónde debía estar."
+    },
+    "en": {
+      "name": "Stone That Remembers the Wall",
+      "rules": "Guard. The first time it takes damage each turn, reduce that damage by 1.",
+      "flavor": "Each block remembers where it belongs."
+    }
+  },
+  "reparacion-del-baluarte": {
+    "es": {
+      "name": "Reparación del Baluarte",
+      "rules": "Repara 3 de Resistencia a una estructura aliada. Cura 2 a tu Nexo.",
+      "flavor": "El polvo de la obra también forma parte del juramento."
+    },
+    "en": {
+      "name": "Bulwark Repairs",
+      "rules": "Restore 3 Durability to an allied structure. Heal your Nexus for 2.",
+      "flavor": "Even the dust from the work is part of the oath."
+    }
+  },
+  "taller-nocturno-de-escudos-vacios": {
+    "es": {
+      "name": "Taller Nocturno de Escudos Vacíos",
+      "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
+      "flavor": "La fragua descansa cuando termina la guardia."
+    },
+    "en": {
+      "name": "Night Workshop of Empty Shields",
+      "rules": "At the end of your turn, the allied unit with the lowest Health among those without a shield gains Shield 1.",
+      "flavor": "The forge rests when the watch ends."
+    }
+  },
+  "tortuga-del-baluarte-bajo-la-lluvia": {
+    "es": {
+      "name": "Tortuga del Baluarte bajo la Lluvia",
+      "rules": "Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.",
+      "flavor": "Lleva una muralla consigo, aunque nadie se lo pidió."
+    },
+    "en": {
+      "name": "Bulwark Tortoise in the Rain",
+      "rules": "Guard. The first time it takes damage each turn, reduce that damage by 1.",
+      "flavor": "It carries a wall wherever it goes. Nobody asked it to."
+    }
+  }
+}
