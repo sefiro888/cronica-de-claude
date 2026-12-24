@@ -42,7 +42,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     }
     await page.getByRole('button', { name: /Bendición de la Luna/ }).first().click()
     await page.getByRole('button', { name: 'Resolver carta' }).click()
-    await expect(page.getByText('TU NEXO · 16', { exact: true })).toBeVisible({ timeout: 15_000 })
+    // Con la marea por rondas, el turno 6 de este guardado es Bajamar y cura 5.\n    await expect(page.getByText('TU NEXO · 13', { exact: true })).toBeVisible({ timeout: 15_000 })
     await expect(page.locator('[data-nexus-form="fury"]')).toHaveAttribute('data-wear', '2')
     await expect(page.locator('[data-integrity="critical"]')).toHaveCount(0)
     await expect(page.locator('[data-integrity="wounded"]')).toHaveCount(2)
