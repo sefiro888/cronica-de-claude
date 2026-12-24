@@ -6,12 +6,23 @@ import styles from './BattleIntro.module.css'
 /** Cuánto dura la presentación antes de cerrarse sola. Debe casar con el CSS. */
 export const BATTLE_INTRO_MS = 3600
 
+interface BattleIntroProps {
+  own: CommanderDefinition
+  rival: CommanderDefinition
+  onDone: () => void
+  ownTitle?: string
+  /** Contra otra persona: cómo se llama cada uno y el título que lleva el rival. */
+  ownName?: string
+  rivalName?: string
+  rivalTitle?: string
+}
+
 /**
  * Presentación al empezar la batalla: los dos comandantes cara a cara, cada
  * uno desde su lado, con su frase y un «VS» que estalla en medio, como en un
  * juego de lucha. Se puede saltar con un clic o con Espacio.
  */
-export function BattleIntro({ own, rival, onDone, ownTitle }: { own: CommanderDefinition; rival: CommanderDefinition; onDone: () => void; ownTitle?: string }) {
+export function BattleIntro({ own, rival, onDone, ownTitle, ownName, rivalName, rivalTitle }: BattleIntroProps) {
   useEffect(() => {
     const timer = window.setTimeout(onDone, BATTLE_INTRO_MS)
     const onKey = (event: KeyboardEvent) => {
@@ -27,14 +38,14 @@ export function BattleIntro({ own, rival, onDone, ownTitle }: { own: CommanderDe
     }
   }, [onDone])
 
-  const side = (commander: CommanderDefinition, which: 'own' | 'rival') => (
+  const side = (commander: CommanderDefinition, which: 'own' | 'rival', name?: string, title?: string) => (
     <div className={styles.side} data-side={which} style={{ '--accent': FACTION_BY_ID[commander.faction].accentColor } as CSSProperties}>
       <img src={withBase(commander.art.webp)} alt="" />
       <div className={styles.plate}>
-        <small>{which === 'own' ? 'Tu comandante' : 'Comandante rival'}</small>
+        <small>{name ? `Comandante de ${name}` : which === 'own' ? 'Tu comandante' : 'Comandante rival'}</small>
         <strong>{commander.name}</strong>
         <span>{commander.title}</span>
-        {which === 'own' && ownTitle && <em className={styles.profileTitle}>«{ownTitle}»</em>}
+        {title && <em className={styles.profileTitle}>«{title}»</em>}
         <q>{commander.flavor}</q>
       </div>
     </div>
@@ -42,8 +53,8 @@ export function BattleIntro({ own, rival, onDone, ownTitle }: { own: CommanderDe
 
   return (
     <div className={styles.intro} onClick={onDone} role="dialog" aria-label={`${own.name} contra ${rival.name}`} data-testid="battle-intro">
-      {side(own, 'own')}
-      {side(rival, 'rival')}
+      {side(own, 'own', ownName, ownTitle)}
+      {side(rival, 'rival', rivalName, rivalTitle)}
       <span className={styles.split} aria-hidden="true" />
       <span className={styles.versus} aria-hidden="true">VS</span>
       <span className={styles.hint}>Clic o Espacio para empezar</span>

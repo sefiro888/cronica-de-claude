@@ -8,10 +8,14 @@ import { saveTicket } from '../multiplayer/ticket'
 import { useMatchStore } from '../store/match'
 import { useNetworkStore } from '../store/network'
 import { usePreferences } from '../store/preferences'
-import { SCENARIO_ATLAS } from '../battle/scenarioEnvironments'
-import { resolveScenario } from '../battle/scenarioForFaction'
+import { agree, MAX_DUELIST_NAME, type DuelTerms } from '../multiplayer/lobby'
+import { useLobbyWish, useRivalWish } from '../multiplayer/useLobbyWish'
+import { useDecks } from '../store/decks'
+import { seriesLine, tallyLine, useDuel } from '../store/duel'
 import { withBase } from '../utils/assets'
 import { FactionSigil } from '../components/FactionSigil'
+import { DuelTermsPanel } from './multiplayer/DuelTermsPanel'
+import { duelistName, FaceOff } from './multiplayer/FaceOff'
 import styles from './MultiplayerPage.module.css'
 
 type Mode = 'idle' | 'hosting' | 'joining'
@@ -22,8 +26,6 @@ export function MultiplayerPage() {
   const preferences = usePreferences()
   const ownDeck = onlineDeck(preferences.selectedDeckId)
   const ownCommander = commanderForDeck(ownDeck, preferences.commanderByDeck[ownDeck.id])
-  const scenario = resolveScenario(preferences.scenario, ownDeck.faction)
-  const sharedScenario = useNetworkStore((state) => state.scenario)
   const [mode, setMode] = useState<Mode>('idle')
   const [room, setRoom] = useState<Room>()
   const [status, setStatus] = useState<RoomStatus>('waiting')
@@ -31,6 +33,16 @@ export function MultiplayerPage() {
   const [error, setError] = useState<string>()
   const [copied, setCopied] = useState<'code' | 'link'>()
   const roomRef = useRef<Room>(undefined)
+  const { wish, ...lobby } = useLobbyWish()
+  const rival = useRivalWish(room, wish)
+  const rivalName = rival ? duelistName(rival.duelist, 'tu rival') : 'tu rival'
+  const name = useDuel((state) => state.name)
+  const rivals = useDuel((state) => state.rivals)
+  const duel = useDuel((state) => state.duel)
+  const lists = useDecks((state) => state.lists)
+  const activeList = useDecks((state) => state.active[ownDeck.id])
+  /** El rival ya ha entrado en el campo: lo pactado no se toca y solo falta seguirle. */
+  const [rivalInside, setRivalInside] = useState<Room>()
 
   useEffect(() => () => roomRef.current?.leave(), [])
 
@@ -43,29 +55,12 @@ export function MultiplayerPage() {
   }, [])
 
   useEffect(() => {
-    if (!room) return
-    const announce = () => room.send('arena', { scenario })
-    const offArena = room.onMessage('arena', (payload) => {
-      if (room.role !== 'guest') return
-      const value = (payload as { scenario?: string })?.scenario
-      const scene = SCENARIO_ATLAS.find((entry) => entry.id === value)
-      if (scene) useNetworkStore.getState().setScenario(scene.id)
-    })
-    const offReady = room.onMessage('arena-ready', () => { if (room.role === 'host') announce() })
-    const offStatus = room.onStatusChange((status) => {
-      if (status === 'connected') {
-        if (room.role === 'host') announce()
-        else room.send('arena-ready', {})
-      }
-    })
-    if (room.role === 'host') announce()
-    else room.send('arena-ready', {})
-    return () => { offArena(); offReady(); offStatus() }
-  }, [room, scenario])
+    if (!room) return undefined
+    return room.onMessage('lobby-go', () => setRivalInside(room))
+  }, [room])
 
   const handleCreate = () => {
     setError(undefined)
-    useNetworkStore.getState().setScenario(scenario)
     setMode('hosting')
     attach(createRoom())
   }
@@ -99,7 +94,12 @@ export function MultiplayerPage() {
     // Billete de vuelta: si la pestaña se recarga en mitad de la batalla,
     // BattlePage sabrá a qué sala y con qué papel tiene que reengancharse.
     saveTicket({ code: room.code, role: room.role })
-    if (room.role === 'host') useNetworkStore.getState().setScenario(scenario)
+    // Lo pactado se congela aquí. Quien lo aplica es el anfitrión, al sembrar la partida.
+    if (rival) {
+      const terms: DuelTerms = agree(wish, rival)
+      useDuel.getState().begin(room.code, rival.duelist, terms)
+    } else useDuel.getState().leave()
+    room.send('lobby-go', {})
     useNetworkStore.getState().setRoom(room, room.role)
     // La sala ya no es responsabilidad de esta pantalla: BattlePage se encarga
     // de salir de ella cuando la partida termine o se abandone.
@@ -173,8 +173,11 @@ export function MultiplayerPage() {
               <span>Las reglas podrían no coincidir y la partida fallar a medias. Salid los dos de la sala, recargad la página con F5 y volved a entrar.</span>
             </div>
           )}
-          <p className={styles.note}>Juegas con <strong>{ownCommander.name}</strong> ({FACTION_BY_ID[ownDeck.faction].name}).</p>
-          {mode === 'joining' && <p className={styles.note}>Campo elegido por el anfitrión · {SCENARIO_ATLAS.find((scene) => scene.id === sharedScenario)?.name ?? 'Esperando selección…'}</p>}
+          {rival ? (
+            <FaceOff mine={wish.duelist} theirs={rival.duelist}
+              tally={duel?.code === room.code && duel.terms.series && duel.wins.some(Boolean) ? seriesLine(duel.wins, rivalName) : tallyLine(rivals[rival.duelist.id])} />
+          ) : <p className={styles.note}>Juegas con <strong>{ownCommander.name}</strong> ({FACTION_BY_ID[ownDeck.faction].name}).</p>}
+          {rivalInside === room && <p className={styles.note} role="status"><strong>{rival?.duelist.name || 'Tu rival'} ya está en el campo de batalla.</strong> Te está esperando.</p>}
           {status === 'connected' && <button className={styles.enterButton} onClick={enterBattle}>{room.hasVersionGap() ? 'Entrar de todos modos' : 'Entrar a la batalla'}</button>}
           <button className={styles.leaveButton} onClick={handleLeave}>Salir de la sala</button>
         </div>
@@ -184,7 +187,7 @@ export function MultiplayerPage() {
         <div className={styles.choices}>
           <button className={styles.choice} onClick={handleCreate}>
             <strong>Crear sala</strong>
-            <span>Te da un enlace para tu amigo. Juegas con {ownCommander.name} en {SCENARIO_ATLAS.find((scene) => scene.id === scenario)?.name}: puedes cambiarlos más abajo.</span>
+            <span>Te da un enlace para tu amigo. Juegas con {ownCommander.name}{wish.duelist.deckName ? ` y tu mazo «${wish.duelist.deckName}»` : ''}: puedes cambiarlo más abajo.</span>
           </button>
           <div className={styles.choice}>
             <strong>Unirse a sala</strong>
@@ -202,6 +205,15 @@ export function MultiplayerPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {mode === 'idle' && (
+        <label className={styles.nameField}>
+          <span className={styles.deckPickerLabel}>Tu nombre en la sala</span>
+          <input value={name} maxLength={MAX_DUELIST_NAME} placeholder="Cómo te verá tu rival" autoComplete="off"
+            onChange={(event) => useDuel.getState().setName(event.target.value)} />
+          <small>Se guarda en este navegador y solo lo ve quien juega contigo.</small>
+        </label>
       )}
 
       {mode === 'idle' && <section className={styles.deckPicker} aria-label="Elige tu mazo para esta escaramuza">
@@ -257,19 +269,24 @@ export function MultiplayerPage() {
             </div>
             <small className={styles.leaderRules}>{chosen.rules}</small>
             <p className={styles.leaderRules}><strong>{chosen.power.name}</strong> · {chosen.power.description}</p>
+            {lists.some((list) => list.deckId === deck.id) && (
+              <label className={styles.listPicker}>
+                <span className={styles.deckPickerLabel}>Con qué lista</span>
+                <select value={activeList ?? ''} onChange={(event) => useDecks.getState().setActive(deck.id, event.target.value || undefined)}>
+                  <option value="">{deck.name} (baraja del juego)</option>
+                  {lists.filter((list) => list.deckId === deck.id).map((list) => <option key={list.id} value={list.id}>{list.name}</option>)}
+                </select>
+                {activeList && !wish.duelist.deckName && <small className={styles.leaderRules}>Esa lista no está completa: jugarás con la baraja del juego hasta que la termines en Mazos.</small>}
+              </label>
+            )}
           </section>
         )
       })()}
 
-      {mode !== 'joining' && <section className={styles.arenaPicker} aria-label="Escenario de la sala">
-        <h2>Elige el campo de batalla</h2>
-        <p>El anfitrión elige el escenario compartido por los dos jugadores.</p>
-        <div className={styles.arenaGrid}>{SCENARIO_ATLAS.map((scene) => <button type="button" key={scene.id} aria-pressed={scenario === scene.id}
-          onClick={() => { preferences.setScenario(scene.id); useNetworkStore.getState().setScenario(scene.id) }}>
-          <img src={withBase(scene.panorama)} alt="" loading="lazy" /><strong>{scene.name}</strong><span>{scene.setting}</span>
-        </button>)}</div>
-      </section>}
-
+      {rivalInside !== room || !room ? (
+        <DuelTermsPanel mine={wish} theirs={rival} rivalName={rivalName}
+          onArena={lobby.toggleArena} onVeto={lobby.toggleVeto} onRule={lobby.toggleRule} onSeries={lobby.toggleSeries} />
+      ) : null}
     </div>
   )
 }

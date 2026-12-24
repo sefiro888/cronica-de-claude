@@ -20,7 +20,12 @@ test.describe('Sala real con presentación del invitado', () => {
       const code = await host.locator('[class*="codeRow"] strong').innerText()
       await guest.getByRole('textbox', { name: 'Código de sala' }).fill(code)
       await guest.getByRole('button', { name: 'Unirse', exact: true }).click()
-      await expect(guest.getByText(/Campo elegido por el anfitrión · Fiordo de Fimbul/)).toBeVisible()
+      // El invitado ve qué propone el otro antes de entrar, y las reglas entran si las marcan los dos.
+      await expect(guest.getByTestId('campos-en-juego')).toHaveText('Fiordo de Fimbul')
+      await expect(guest.getByTestId('cara-a-cara')).toBeVisible()
+      await Promise.all([host, guest].map((page) => page.getByRole('button', { name: /^Fatiga/ }).click()))
+      await Promise.all([host, guest].map((page) => expect(page.getByRole('button', { name: /^Fatiga/ })).toContainText('Acordado')))
+      await Promise.all([host, guest].map((page, index) => page.screenshot({ path: testInfo.outputPath(`sala-${index}.png`), fullPage: true })))
       await host.getByRole('button', { name: 'Entrar a la batalla' }).click()
       await host.waitForURL('**/battle')
       await guest.getByRole('button', { name: 'Entrar a la batalla' }).click()

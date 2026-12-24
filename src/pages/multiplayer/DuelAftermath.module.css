@@ -1,0 +1,6 @@
+.aftermath { display: grid; justify-items: center; gap: 6px; margin: 14px 0; color: #cfc9bd; font-size: 14px; line-height: 1.5; text-align: center; }
+.aftermath strong { color: var(--ivory); font-family: var(--display); font-size: 20px; font-weight: 500; }
+.aftermath label { display: grid; justify-items: center; gap: 6px; }
+.aftermath select {
+  padding: 8px 12px; border: 1px solid var(--line-bright); border-radius: 7px; background: rgba(7,8,12,.7); color: var(--ivory); font: inherit;
+}

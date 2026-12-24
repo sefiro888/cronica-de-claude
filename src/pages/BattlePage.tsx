@@ -121,6 +121,7 @@ import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
 import { FinishingBlow } from './battle/FinishingBlow'
 import { useProfile } from '../components/useProfile'
+import { useDuel } from '../store/duel'
 import { resolvePlayerDeck } from '../store/decks'
 import { StreakEmblem } from '../components/ProfileBadges'
 import { RankLaurel } from '../components/RankLaurel'
@@ -182,6 +183,15 @@ export function BattlePage() {
     const back = rejoinRoom(ticket.code, ticket.role)
     useNetworkStore.getState().setRoom(back, back.role)
   }, [ticket])
+
+  /** Con quién se juega en la sala; en solitario no hay nadie. */
+  const duel = useDuel((state) => (room ? state.duel : undefined))
+  const duelName = useDuel((state) => (room ? state.name.trim() : ''))
+  const finishedSeed = room && store.match?.winner ? store.match.seed : undefined
+  const finishedWon = store.match?.winner === ME
+  useEffect(() => {
+    if (finishedSeed !== undefined) useDuel.getState().recordEnd(finishedSeed, finishedWon)
+  }, [finishedSeed, finishedWon])
 
   const { sendIntent, link, peerLeft, requestRematch, rematchSelf, rematchPeer } = useNetworkSync(
     room,
@@ -2426,6 +2436,9 @@ export function BattlePage() {
         <BattleIntro
           own={COMMANDER_BY_ID[match.players[ME].commanderId]!}
           ownTitle={profile.title.label}
+          ownName={duelName}
+          rivalName={duel?.rival.name}
+          rivalTitle={duel?.rival.title}
           rival={COMMANDER_BY_ID[match.players[ME === 'player' ? 'ai' : 'player'].commanderId]!}
           onDone={finishIntro}
         />

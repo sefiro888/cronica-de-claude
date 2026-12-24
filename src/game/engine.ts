@@ -14,7 +14,7 @@ import { growForever, healthOverPrinted, speaksAs, textActive } from './pieceTex
 import { applyMarekMistArrival } from './corsarios';
 import { recordContributions } from './contributions';
 import { BOARD_SIZE, deploymentRow, frontRow, isInsideBoard, nexusRow } from './board';
-import { CARD_BY_ID } from './cards';
+import { CARDS, CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
 import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf } from './duna';
 import { pushAll, pushOne, resistsPush, tidePhase } from './marea';
@@ -188,6 +188,8 @@ export interface MatchSetup {
   readonly rules?: readonly OptionalRuleId[];
   /** Facción dueña del escenario, para la regla «Campo propio». */
   readonly homeFaction?: FactionId;
+  /** Quién abre la partida. Sin decirlo, el jugador: en las salas se sortea. */
+  readonly startingPlayer?: PlayerId;
 }
 
 /** Sustituye la Vida inicial del Nexo cuando la partida la fija por fuera. */
@@ -210,7 +212,7 @@ export const createMatch = (
     boardLayout: setup.boardLayout ?? 'standard',
     seed: Math.trunc(seed) >>> 0,
     nextId: 1,
-    activePlayer: 'player',
+    activePlayer: setup.startingPlayer ?? 'player',
     turn: 1,
     phase: 'main',
     players: {
@@ -1449,19 +1451,21 @@ const springAmbush = (state: MatchState, pieceId: string): MatchState => {
   return next;
 };
 
+/** Cartas con una pasiva concreta. Se pregunta varias veces por jugada y por ficha: mejor una lista hecha que recorrer efectos. */
+const cardsWithPassive = (id: string): ReadonlySet<string> => new Set(CARDS.filter((card) => card.effects.some(
+  (effect) => effect.kind === 'passive' && effect.id === id)).map((card) => card.id));
+const HERD_CARDS = cardsWithPassive('colosos-herd');
+const HERBIVORE_CARDS = cardsWithPassive('colosos-herbivore');
+const NETWORK_HEALTH_CARDS = cardsWithPassive('mycelium-network-health');
+const HORDE_SCALING_CARDS = cardsWithPassive('horde-threshold-scaling');
+
 /** Los bonos de Vida no pueden quedar grabados al perder apoyos. La caída por
  * pérdida de Vida máxima usa la ruta de muerte habitual para encadenar otras
  * Formaciones y los disparadores de las piezas destruidas. */
 export const stabilizeFormation = (state: MatchState): MatchState => {
-  const hasHerd = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'colosos-herd',
-  ));
-  const hasMyceliumHealth = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'mycelium-network-health',
-  ));
-  const hasHordeScaling = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'horde-threshold-scaling',
-  ));
+  const hasHerd = (piece: BoardPiece): boolean => HERD_CARDS.has(piece.cardId) && textActive(piece);
+  const hasMyceliumHealth = (piece: BoardPiece): boolean => NETWORK_HEALTH_CARDS.has(piece.cardId) && textActive(piece);
+  const hasHordeScaling = (piece: BoardPiece): boolean => HORDE_SCALING_CARDS.has(piece.cardId) && textActive(piece);
   if (!state.board.some((piece) => piece.currentHealth <= 0 || hasFormation(piece) || hasHerd(piece) || hasMyceliumHealth(piece) || hasHordeScaling(piece)
     || (piece.formationHealthApplied ?? 0) !== 0 || (piece.herdHealthApplied ?? 0) !== 0
     || (piece.myceliumHealthApplied ?? 0) !== 0
@@ -1469,15 +1473,12 @@ export const stabilizeFormation = (state: MatchState): MatchState => {
     || ['fragua-de-ilmarinen', 'el-pino-que-llega-al-cielo', 'fuerte-de-estrella', 'faro-del-juramento'].includes(piece.cardId))) return state;
   // La clasificación es intrínseca a la carta: el silencio quita habilidades,
   // pero no convierte un herbívoro en otra clase de criatura.
-  const herbivores = new Set(state.board.filter((piece) => CARD_BY_ID[piece.cardId]?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'colosos-herbivore',
-  )).map((piece) => piece.cardId));
   const collapsing: string[] = [];
   const board = state.board.map((piece) => {
     const applied = piece.formationHealthApplied ?? 0;
     const wanted = continuousHealthBonus(state, piece);
     const herdApplied = piece.herdHealthApplied ?? 0;
-    const herdWanted = hasHerd(piece) ? herdHealthBonus(piece, state.board, herbivores) : 0;
+    const herdWanted = hasHerd(piece) ? herdHealthBonus(piece, state.board, HERBIVORE_CARDS) : 0;
     const myceliumApplied = piece.myceliumHealthApplied ?? 0;
     const myceliumWanted = hasMyceliumHealth(piece) && myceliumNetwork(state, piece).length >= 2 ? 1 : 0;
     const hordeApplied = piece.hordeHealthApplied ?? 0;
