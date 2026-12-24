@@ -79,7 +79,7 @@ Tres temas de 70 s generados con Sound, normalizados y convertidos a Ogg Vorbis.
 
 ## 24 de diciembre · ronda 11, Furia
 
-Primera partida dirigida a 975×810, semilla 106, llegó al turno 40 pero quedó sin progresar con la IA marcada como activa y la pantalla anunciando «Tu turno». Captura y pasos en HALLAZGOS-CODEX.md. La prueba a 1920 se interrumpió después del fallo por límite de tiempo. No se cuenta como partida completa.
+Primera partida dirigida a 975×810, semilla 106, con Furia por defecto, llegó al turno 40 pero quedó sin progresar con la IA marcada como activa y la pantalla anunciando «Tu turno». Captura y pasos en HALLAZGOS-CODEX.md. La prueba a 1920 se interrumpió después del fallo por límite de tiempo. No se cuenta como partida completa.
 
 ## 24 de diciembre · batería 6, curación
 
@@ -87,4 +87,4 @@ La repetición de `nexus-wear` y `scenario-evolution` tras ajustar Bajamar termi
 
 ## 24 de diciembre · ronda 11, Arcano
 
-La ejecución dirigida a 975×810, semilla 106, superó ocho minutos sin terminar el primer test. Se interrumpió para que no impidiera probar otra facción. Se añadió un informe de progreso cada 25 acciones y un límite de cinco minutos. No hay un fallo de reglas confirmado en esta ejecución.
+La ejecución etiquetada como Arcano usó Furia por un error de la prueba: no se pasó `deck.id` a `addInitScript`. Se interrumpió tras ocho minutos. No cuenta como ronda de Arcano. Se corrigió el paso de parámetros y se añadió una comprobación del comandante antes de jugar.
