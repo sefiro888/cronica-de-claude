@@ -8,7 +8,9 @@ import type { DailyChallenge } from '../../store/dailyChallenge'
 import type { BestPlay, HealthSnapshot } from '../../store/match'
 import type { RecordSummary } from '../../store/records'
 import { HealthChart } from './HealthChart'
-import { withBase } from '../../utils/assets'
+import { miniArt, withBase } from '../../utils/assets'
+import { comboDeed } from '../../utils/comboText'
+import { useKeepsakes } from '../../store/keepsakes'
 import { Link } from 'react-router-dom'
 import { FACTION_LABELS } from '../../utils/cardLabels'
 import { useCollection } from '../../store/collection'
@@ -127,6 +129,7 @@ const outcomeLine = (match: MatchState, won: boolean): string => {
 export function MatchResultDialog(props: MatchResultDialogProps) {
   const { streak } = useProfile()
   const rewards = useCollection((state) => state.recentRewards)
+  const combos = useKeepsakes((state) => state.freshCombos)
   const progress = useProgress((state) => state.recent)
   const packTotal = rewards.reduce((sum, reward) => sum + reward.amount, 0)
   const rewardFaction = rewards[0]?.faction
@@ -208,6 +211,12 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           <ul className={heroStyles.rewardList} aria-label="De dónde salen tus sobres">
             {rewards.map((reward, index) => <li key={index}><b>+{reward.amount}</b> {reward.reason}</li>)}
           </ul>
+        )}
+        {combos.length > 0 && !practice && (
+          <Link to="/album#combinaciones" className={heroStyles.combo} data-testid="combinacion-nueva">
+            {combos[0]!.cards.map((id) => CARD_BY_ID[id] && <img key={id} src={miniArt(CARD_BY_ID[id].art.webp)} alt="" />)}
+            <span><b>{combos.length === 1 ? 'Combinación nueva' : `${combos.length} combinaciones nuevas`}</b> {combos[0]!.cards.map((id) => CARD_BY_ID[id]?.name.split(' · ')[0]).join(' + ')}: {comboDeed(combos[0]!)}</span>
+          </Link>
         )}
         {progress.length > 0 && (
           <ul className={heroStyles.progress} aria-label="Lo que has conseguido" data-testid="progreso-partida">

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { cardStoryState } from '../game/cardStories'
 import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, GlossaryPanel } from '../components'
+import { CardDiary } from '../components/CardDiary'
 import { cardStatLine, useCardStats } from '../store/cardStats'
 import { CARDS, CARD_TYPES, FACTION_BY_ID, FACTION_IDS, RARITIES, legendEpithet, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
 import { RarityGem } from '../components/RarityGem'
@@ -236,7 +237,7 @@ export function GalleryPage() {
       ) : <LockedCard key={card.id} card={card} className={styles.lockedCard!} onSelect={() => setInspected(card)} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
       {shown < ordered.length && <div ref={sentinel} className={styles.more}><button type="button" className={styles.headerButton} onClick={showMore}>Ver más cartas</button></div>}
       {shownCard && !isCardDiscovered(shownCard.id, owned) && <ForgeDialog card={shownCard} onClose={closeInspector} />}
-      <CardInspector customizable card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} navigation={cardWalk(knownCards, shownCard, setInspected)} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
+      <CardInspector customizable extra={shownCard && <CardDiary card={shownCard} />} card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} navigation={cardWalk(knownCards, shownCard, setInspected)} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
     </div>
     </>

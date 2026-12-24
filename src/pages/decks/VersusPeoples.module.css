@@ -1,0 +1,20 @@
+.versus { display: grid; gap: 20px; }
+.versus header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+.versus h3 { margin: 0; color: #fff0cc; font: 700 26px/1.15 var(--display); }
+.versus header p { margin: 0; color: #cfc4a8; font-size: 15px; }
+.hard { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.hard li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 18px; background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 24%, #0c0e17), #0c0e17d9 75%); }
+.hard strong { color: #fff3d8; font: 700 18px var(--display); }
+.hard span { margin-left: 10px; white-space: nowrap; color: #ffb59f; font: 700 16px var(--display); font-variant-numeric: tabular-nums; }
+.hard p { margin: 7px 0 12px; color: #dfd5bd; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.hard button { min-height: 38px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--accent) 70%, #fff); background: #0008; color: #fff3d8; font: 700 14px var(--display); cursor: pointer; }
+.hard button:hover { background: color-mix(in srgb, var(--accent) 40%, #0008); }
+.all { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.all button { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 5px 12px 8px 8px; border: 0; background: #ffffff0a; color: #f0e6cf; font: 600 15px var(--display); text-align: left; cursor: pointer; }
+.all button:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.all b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.all span { font-variant-numeric: tabular-nums; }
+.all i { position: absolute; inset: auto 0 0; height: 3px; background: #ffffff17; }
+.all em { display: block; height: 100%; background: var(--accent); }
+.all li[data-untried] button { color: #b7ad97; }
+.versus button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 2px; }

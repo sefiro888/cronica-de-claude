@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FactionAdvisor } from './FactionAdvisor'
 import { rivalSummary } from './rivalSummary'
+import { RIVAL_TIPS } from './rivalTips'
+import { useKeepsakes, versusTally } from '../store/keepsakes'
 import { DECK_DESCRIPTIONS, DECK_SHOWCASE, PERSONALITIES } from './play/playContent'
 import { FactionRoster, type RosterSide } from './play/FactionRoster'
 import { Fighter } from './play/Fighter'
@@ -58,6 +60,9 @@ export function PlayPage() {
     return () => window.clearTimeout(timer)
   }, [deck, preferences.scenario, commander.id, rival])
   const summary = useMemo(() => rival && rivalSummary(rival), [rival])
+  const versus = useKeepsakes((state) => state.versus)
+  const history = useRecords((state) => state.records)
+  const score = rival && versusTally({ versus }, history)[rival.faction]
   const scene = SCENARIO_ATLAS.find((entry) => entry.id === resolveScenario(preferences.scenario, deck.faction))
   const candidates = useMemo(() => STARTER_DECKS.filter((candidate) => candidate.id !== deck.id).map((candidate) => commanderForDeck(candidate, undefined)), [deck.id])
   const difficulty = DIFFICULTY_OPTIONS.find((option) => option.value === preferences.aiDifficulty)
@@ -158,6 +163,7 @@ export function PlayPage() {
               <p className={stage.description}>{DECK_DESCRIPTIONS[rival.faction]}</p>
               {summary && (
                 <div className={stage.scouting} data-testid="rival-summary">
+                  <span data-testid="tanteo-rival"><b>{score?.played ? `Le has ganado ${score.won} de ${score.played}.` : 'Aún no os habéis enfrentado.'}</b> {RIVAL_TIPS[rival.faction]}</span>
                   <span><b>Su poder:</b> {COMMANDER_BY_ID[rival.commanderId]?.power.name}</span>
                   <span><b>A vigilar:</b> {summary.threats.join(', ')}</span>
                   {summary.keywords.length > 0 && <span><b>Palabras clave:</b> {summary.keywords.map((entry) => `${entry.label} ×${entry.count}`).join(' · ')}</span>}

@@ -1,0 +1,9 @@
+.diary { display: grid; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #ffffff1c; }
+.diary ol { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; color: #d8cfbd; font-size: 14.5px; line-height: 1.45; }
+.diary b { color: #ffe2a8; font-weight: 700; }
+.diary b::after { content: ','; }
+.diary button { justify-self: start; min-height: 38px; padding: 0 18px; border: 1px solid #d9b36c99; background: #d9b36c1f; color: #ffe8bd; font: 700 14px var(--display); cursor: pointer; }
+.diary button:hover:not(:disabled) { background: #d9b36c40; }
+.diary button[aria-pressed='true'] { background: #d9b36c; color: #1b130a; }
+.diary button:disabled { opacity: .5; cursor: default; }
+.diary button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }

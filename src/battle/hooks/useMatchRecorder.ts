@@ -11,6 +11,10 @@ import type { AiDifficulty } from '../../store/preferences'
 import type { FallenCount } from '../../progress/fallen'
 import { useProgress } from '../../progress/store'
 import { useRecords, type MatchRecord } from '../../store/records'
+import { useKeepsakes } from '../../store/keepsakes'
+import { currentTape } from '../../store/matchTape'
+import { inSlices } from '../../utils/inSlices'
+import { findCombos } from '../matchCombos'
 
 interface RecordOutcome {
   readonly won: boolean
@@ -111,6 +115,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     if (!inPlay) return
     useCollection.getState().clearRecentRewards()
     useProgress.getState().clearRecent()
+    useKeepsakes.getState().clearFresh()
   }, [inPlay])
 
   // ── Historial: anota la partida una sola vez, al terminar de reproducirse ──
@@ -135,7 +140,14 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     )
     const startedDeck = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[me].commanderId]?.faction)
     // Mejora 121: cada carta jugada desde la mano suma una partida (y una victoria si se ganó).
-    useCardStats.getState().record(cardsPlayedBy(useMatchStore.getState().matchLog, me), match.winner === me)
+    const played = cardsPlayedBy(useMatchStore.getState().matchLog, me)
+    const statsBefore = useCardStats.getState().stats
+    useCardStats.getState().record(played, match.winner === me)
+    const opponent = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[rival].commanderId]?.faction)
+    const against = opponent?.name ?? 'un rival desconocido'
+    useKeepsakes.getState().noteMatch(played, played.filter((id) => !statsBefore[id]?.played), { against, won: match.winner === me, ...(opponent && !isPvp ? { rival: opponent.faction } : {}) })
+    const tape = currentTape()
+    if (tape) inSlices(findCombos(tape, me), (combos) => useKeepsakes.getState().noteCombos(combos, against))
     if (!isPvp) useAiMemory.getState().learn(match, useMatchStore.getState().matchLog, me)
     if (startedDeck) useDecks.getState().recordResult(startedDeck.id, match.winner === me)
     // Los sobres son siempre de la facción con la que se ha jugado (decisión del 23 dic.).

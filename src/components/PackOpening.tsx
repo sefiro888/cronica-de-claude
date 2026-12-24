@@ -8,7 +8,9 @@ import { CARD_BY_ID, FACTION_BY_ID, type FactionId } from '../game'
 import { withBase } from '../utils/assets'
 import { essenceArtLarge } from '../utils/essences'
 import { CardReveal } from './CardReveal'
-import { DUPLICATE_SHARDS, useCollection, type PackCard } from '../store/collection'
+import { CRAFT_COST, DUPLICATE_SHARDS, useCollection, type PackCard } from '../store/collection'
+import { useKeepsakes } from '../store/keepsakes'
+import { PickPack } from './PickPack'
 import { usePreferences } from '../store/preferences'
 import { playSynthCue, resumeAudio } from '../services/audio'
 import styles from './PackOpening.module.css'
@@ -29,6 +31,12 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
   const [inspected, setInspected] = useState<number | null>(null)
   /** Cartas nuevas pendientes de enseñar a pantalla completa. */
   const [revealQueue, setRevealQueue] = useState<readonly number[]>([])
+  /** Los deseos de antes de abrir: al salir, la carta deja la lista y ya no se sabría que se buscaba. */
+  const [sought, setSought] = useState<readonly string[]>([])
+  const pick = useCollection((state) => state.pick)
+  const [picking, setPicking] = useState(false)
+  const craftable = useCollection((state) => state.shards)
+  const wishes = useKeepsakes((state) => state.wishes)
   const dialog = useRef<HTMLDivElement>(null)
   const pending = useRef<number[]>([])
   // Un doble clic nunca debe consumir otro sobre ni repetir un sonido.
@@ -77,6 +85,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
   const tear = (seed: number) => {
     if (openingLock.current) return
     openingLock.current = true
+    setSought(wishes)
     const result = faction ? openFactionPack(faction, seed) : openPack(seed)
     if (!result) {
       openingLock.current = false
@@ -109,7 +118,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
     // nuevas y raras o míticas.
     const highlights = cards.flatMap((entry, index) => {
       const rarity = CARD_BY_ID[entry.cardId]?.rarity
-      return !revealed.current.has(index) && entry.isNew && (rarity === 'rare' || rarity === 'mythic') ? [index] : []
+      return !revealed.current.has(index) && entry.isNew && (sought.includes(entry.cardId) || rarity === 'rare' || rarity === 'mythic') ? [index] : []
     })
     cards.forEach((_, index) => later(() => flip(index), reducedMotion ? 0 : index * 300))
     if (highlights.length > 0) later(() => setRevealQueue(highlights), reducedMotion ? 0 : cards.length * 300 + 500)
@@ -123,7 +132,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
     <>
       <div
         ref={dialog}
-        inert={inspected !== null || showing !== undefined || undefined}
+        inert={inspected !== null || showing !== undefined || picking || undefined}
         style={{ '--pack-accent': faction ? FACTION_BY_ID[faction].accentColor : '#4aaffe' } as CSSProperties}
         data-faction={faction}
         className={styles.overlay}
@@ -242,7 +251,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
                         </span>
                       </span>
                       {isFlipped && <span className={styles.reveal} aria-hidden="true" />}
-                      {isFlipped && entry.isNew && <span className={styles.newTag}>¡Nueva!</span>}
+                      {isFlipped && entry.isNew && <span className={styles.newTag} data-sought={sought.includes(entry.cardId) || undefined}>{sought.includes(entry.cardId) ? '¡La que buscabas!' : '¡Nueva!'}</span>}
                     </button>
                     <div className={styles.caption}>
                       <span>
@@ -267,7 +276,11 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
                   ? `${newCount} ${newCount === 1 ? 'nueva' : 'nuevas'} · ${foilCount} ${foilCount === 1 ? 'dorada' : 'doradas'}${shardCount > 0 ? ` · +${shardCount} Esquirlas por repetidas` : ''} · 5 cartas guardadas en tu álbum`
                   : `${flipped.size} de 5 cartas reveladas`}
               </p>
+              {allFlipped && wishes.some((id) => craftable >= CRAFT_COST[CARD_BY_ID[id]?.rarity ?? 'mythic']) && (
+                <p className={styles.wishReady}>Con tus Esquirlas ya puedes forjar una de las cartas que buscas.</p>
+              )}
               <div>
+                {allFlipped && pick && <button type="button" onClick={() => setPicking(true)}>Elige una de tres</button>}
                 {!allFlipped && (
                   <button type="button" onClick={flipAll} disabled={revealingAll}>
                     Voltear todas
@@ -309,6 +322,7 @@ export function PackOpening({ onClose, faction }: { onClose: () => void; faction
           onSkip={() => advanceReveal(true)}
         />
       )}
+      {picking && <PickPack onClose={() => setPicking(false)} />}
       {inspected !== null && (
         <CardInspector card={CARD_BY_ID[cards[inspected]!.cardId]!} onClose={closeInspection} />
       )}

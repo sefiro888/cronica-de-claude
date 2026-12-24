@@ -50,9 +50,28 @@ export const CRAFT_COST: Readonly<Record<Rarity, number>> = {
 export const PACKS_PER_WIN = 2
 export const PACKS_PER_LOSS = 1
 
-export const STARTER_KNOWN_IDS: ReadonlySet<string> = new Set(
-  STARTER_DECKS.flatMap((deck) => deck.cards.map((entry) => entry.cardId)),
-)
+/**
+ * Cartas que estaban en algún mazo inicial y salieron al equilibrarlos (24 dic.
+ * 2026). Se siguen conociendo desde el principio: nadie pierde una carta que ya
+ * podía usar, ni se le estropea un mazo que la lleve.
+ */
+const FORMER_STARTER_IDS: readonly string[] = [
+  'niebla-espejada', 'eco-cronomante', 'convergencia-astral', 'ritual-sanguino', 'corsarios-rumbo-desconocido', 'corsarios-escape-entre-arrecifes',
+  'corsarios-muelle-de-las-cadenas', 'corsarios-taberna-del-sin-puerto', 'corsarios-astillero-de-niebla', 'corsarios-manto-de-niebla',
+  'corsarios-tesoro-del-naufragio', 'hongos-mensajero-de-la-red', 'hongos-canto-de-los-filamentos', 'hongos-resplandor-subterraneo',
+  'hongos-floracion-del-valle', 'hongos-torre-de-las-raices', 'hongos-puente-de-filamentos', 'hongos-nido-de-luz', 'hongos-sanador-de-la-comunidad',
+  'enanos-tallador-de-runas-de-piedra', 'enanos-abrir-las-puertas', 'enanos-cerco-de-escudos', 'enanos-camino-seguro', 'enanos-sala-de-las-llaves',
+  'enanos-muralla-del-salon', 'enanos-sellar-el-umbral', 'enanos-pasadizo-de-los-clanes', 'centauros-rumbo-al-horizonte',
+  'centauros-vuelta-entre-hierbas', 'centauros-retirada-fingida', 'centauros-tienda-del-sanador', 'centauros-mirador-de-la-llanura',
+  'centauros-refugio-del-horizonte', 'centauros-alarma-de-la-caravana', 'minotauros-carga-del-rey', 'minotauros-grito-de-la-arena',
+  'minotauros-cerrar-el-pasaje', 'minotauros-la-gran-embestida', 'minotauros-salon-de-los-escudos', 'minotauros-gradas-de-los-clanes',
+  'minotauros-tumba-de-los-campeones', 'la-estrella-que-cae', 'puesta-de-primavera', 'nidal-de-coll-de-nargo', 'relevo-de-la-guardia',
+  'rescate-a-tiempo', 'marcha-del-alba', 'torre-del-alba', 'faro-del-juramento', 'emboscada', 'sin-honor', 'fuga-de-la-prision', 'guarida-de-ladrones',
+]
+
+export const STARTER_KNOWN_IDS: ReadonlySet<string> = new Set([
+  ...STARTER_DECKS.flatMap((deck) => deck.cards.map((entry) => entry.cardId)), ...FORMER_STARTER_IDS,
+])
 
 /** Se puede usar en un mazo. Las fuentes de Esencia nunca se bloquean: sin ellas no hay mazo. */
 export const isCardDiscovered = (cardId: string, owned: Readonly<Record<string, OwnedCard>>): boolean =>
@@ -71,6 +90,8 @@ interface CollectionState {
   claimed: readonly string[]
   /** Premios de la última partida. No se guarda: solo alimenta la pantalla final. */
   recentRewards: readonly PackReward[]
+  /** Sobre a elegir que aguarda: tres cartas de las que quedarse con una. */
+  pick?: readonly string[]
   titleId?: string
   frameId?: string
   /** Láminas alternativas conseguidas: `true` si la carta la está luciendo. */
@@ -86,6 +107,8 @@ interface CollectionState {
   openPack: (seed: number) => readonly PackCard[] | undefined
   /** Abre un sobre de facción, con al menos una carta por descubrir mientras quede alguna. */
   openFactionPack: (faction: FactionId, seed: number) => readonly PackCard[] | undefined
+  /** Se queda con una de las tres del sobre a elegir. */
+  takePick: (cardId: string) => boolean
   /** Descubre una carta que falta gastando Esquirlas de Nexo. */
   craftCard: (cardId: string) => boolean
   /** Consigue la lámina alternativa de una carta descubierta gastando Esquirlas, y la estrena. */
@@ -106,6 +129,9 @@ export const FOIL_CHANCE = 0.08
 /** Probabilidad de que la última carta, la rara, sea mítica. */
 export const MYTHIC_CHANCE = 0.22
 export const PACK_SIZE = 5
+/** Cada diez sobres, uno en el que se elige (idea G15). */
+export const PICK_EVERY = 10
+const PICK_OPTIONS = 3
 
 interface RolledCard { readonly cardId: string; readonly foil: boolean }
 
@@ -183,7 +209,34 @@ const collect = (rolled: readonly RolledCard[], current: Readonly<Record<string,
   return { cards, owned, shards }
 }
 
-type SavedCollection = Partial<Pick<CollectionState, 'packs' | 'factionPacks' | 'shards' | 'opened' | 'owned' | 'claimed' | 'titleId' | 'frameId' | 'artVariants'>>
+/**
+ * Las tres del sobre a elegir: raras o míticas del pueblo del sobre que lo ha
+ * traído, y primero las que faltan. Si ya se tienen todas, sirven para juntar
+ * Esquirlas, pero se ofrecen igual: el premio nunca desaparece.
+ */
+export const rollPick = (seed: number, faction: FactionId | undefined, owned: Readonly<Record<string, OwnedCard>>): readonly string[] => {
+  const prized = COLLECTIBLE_CARDS.filter((card) => rarityRank(card.id) >= RARITIES.indexOf('rare') && (!faction || card.faction === faction))
+  const missing = prized.filter((card) => !isCardDiscovered(card.id, owned))
+  let state = seed >>> 0 || 1
+  const draw = (pool: readonly CardDefinition[], amount: number): readonly string[] => {
+    const left = [...pool]
+    const out: string[] = []
+    while (left.length && out.length < amount) {
+      const next = nextRandom(state)
+      state = next.state
+      out.push(left.splice(Math.floor(next.value * left.length), 1)[0]!.id)
+    }
+    return out
+  }
+  const first = draw(missing, PICK_OPTIONS)
+  return [...first, ...draw(prized.filter((card) => !first.includes(card.id)), PICK_OPTIONS - first.length)]
+}
+
+/** Al abrir el décimo sobre aparece el de elegir; si aún espera el anterior, no se pisa. */
+const nextPick = (current: Pick<CollectionState, 'pick' | 'opened'>, seed: number, faction: FactionId | undefined, owned: Readonly<Record<string, OwnedCard>>) =>
+  current.pick || (current.opened + 1) % PICK_EVERY !== 0 ? {} : { pick: rollPick(seed ^ 0x5bd1e995, faction, owned) }
+
+type SavedCollection = Partial<Pick<CollectionState, 'packs' | 'factionPacks' | 'shards' | 'opened' | 'owned' | 'claimed' | 'titleId' | 'frameId' | 'artVariants' | 'pick'>>
 
 /**
  * Las versiones 1 y 2 no bloqueaban cartas: quien se montó un mazo con cartas
@@ -250,7 +303,7 @@ export const useCollection = create<CollectionState>()(
       openPack: (seed) => {
         if (get().packs <= 0) return undefined
         const { cards, owned, shards } = collect(rollPack(seed), get().owned)
-        set((current) => ({ packs: current.packs - 1, opened: current.opened + 1, shards: current.shards + shards, owned }))
+        set((current) => ({ packs: current.packs - 1, opened: current.opened + 1, shards: current.shards + shards, owned, ...nextPick(current, seed, undefined, owned) }))
         return cards
       },
       openFactionPack: (faction, seed) => {
@@ -262,8 +315,16 @@ export const useCollection = create<CollectionState>()(
           opened: current.opened + 1,
           shards: current.shards + shards,
           owned,
+          ...nextPick(current, seed, faction, owned),
         }))
         return cards
+      },
+      takePick: (cardId) => {
+        const { pick, owned: before } = get()
+        if (!pick?.includes(cardId)) return false
+        const { owned, shards } = collect([{ cardId, foil: false }], before)
+        set((current) => ({ pick: undefined, owned, shards: current.shards + shards }))
+        return true
       },
       craftCard: (cardId) => {
         const card = CARD_BY_ID[cardId]
@@ -294,8 +355,8 @@ export const useCollection = create<CollectionState>()(
       version: 3,
       // Sin `migrate`, zustand descarta lo guardado con otra versión: se perdería el álbum entero.
       migrate: (persisted) => migrateCollection(persisted) as CollectionState,
-      partialize: ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId, artVariants }) =>
-        ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId, artVariants }) as CollectionState,
+      partialize: ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId, artVariants, pick }) =>
+        ({ packs, factionPacks, shards, opened, owned, claimed, titleId, frameId, artVariants, pick }) as CollectionState,
     },
   ),
 )
