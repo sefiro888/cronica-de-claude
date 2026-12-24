@@ -5,11 +5,11 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 
 | Bloque | Estado |
 | --- | --- |
-| 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | Parcial |
+| 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | Completo |
 | 2 · 744 cartas probadas desde su texto (16 facciones) | Parcial |
 | 3 · Escenarios: capturas y losas | Parcial |
 | 4 · Caza de fallos | Parcial |
-| 5 · Retratos de segundos comandantes (19) | Parcial |
+| 5 · Retratos de segundos comandantes (19) | Completo |
 | 6 · Batería de navegador | Parcial |
 | 7 · Peso y velocidad de carga | ⬜ |
 | 8 · Música, tres pruebas | ⬜ |
@@ -56,5 +56,9 @@ Build corregido y verificado. Comparativa de 22 láminas con las diez incongruen
 ## 24 de diciembre · 2
 
 16 archivos y 909 pruebas verdes con vitest --no-isolate --maxWorkers=1. Las 744 cartas tienen comprobación básica de pago, despliegue o fuente. Se añaden casos de Guardia, Impulso, daño, robo, silencios, escudos, escrutinio y poderes. Falta cubrir los demás efectos, pasivas, condiciones especiales y extremos. No hay divergencias confirmadas en lo probado.
+
+## 24 de diciembre · cierre del arte
+
+Las 69 láminas fundadoras y los 19 segundos comandantes están en 1024 × 1536 o más. Se compararon las 88 y se regeneraron el Leviatán, el Paladín, el Pegaso, la Dríade, el Centauro, el Elfo y la Savia por escenas o posturas repetidas. La comparativa antes/después muestra las 69 fundadoras. Los segundos comandantes son propuestas, sin conexión al juego. Se conservaron los SVG de respaldo.
 
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
