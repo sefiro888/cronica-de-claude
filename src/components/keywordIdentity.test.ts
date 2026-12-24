@@ -24,7 +24,7 @@ describe('identidad de términos', () => {
     for (const term of ['Petardazo', 'Formación', 'Descarga', 'Canto', 'Golpe veloz', 'Chispa',
       'Gesta', 'Leyenda', 'Juramento', 'Infamia', 'Deserción', 'Niebla', 'Saqueo', 'red', 'puerta', 'En marcha', 'Retirada', 'Carga',
       'Rebaño', 'Manada', 'Depredar', 'Hambre', 'Superdepredador', 'Nido', 'Eclosión', 'Despojos', 'Trofeos', 'Ensamblaje', 'Pleamar', 'Bajamar',
-      'Runo', 'Escruta', 'Silencia', 'empuja']) {
+      'Runo', 'Escruta', 'Silencia', 'empuja', 'drenan']) {
       if (!texts.includes(term)) continue
       const found = glossaryEntriesIn(term).map((entry) => entry.id)
       expect(found.length, term).toBeGreaterThan(0)

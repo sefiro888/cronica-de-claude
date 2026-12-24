@@ -116,6 +116,8 @@ export type CardEffect =
   | { readonly kind: 'buff-all-allies-attack'; readonly amount: number }
   /** Poder de Hildr: devuelve el ataque a TODAS las unidades propias que ya hubieran atacado. */
   | { readonly kind: 'refresh-attack-all' }
+  /** Todas las unidades propias pueden volver a moverse (Dar cuerda, de Torvald). */
+  | { readonly kind: 'refresh-move-all' }
   | { readonly kind: 'splash-weakest-enemy'; readonly amount: number }
   | { readonly kind: 'destroy-all-enemy-structures'; readonly gainEssencePerResistance: boolean }
   /**
@@ -170,7 +172,7 @@ export type CardEffect =
   | { readonly kind: 'damage-all-enemies-by-sun-count'; readonly cap?: number }
   /**
    * Marea — el ciclo: abre una rama que solo cuenta si estamos en esa fase.
-   * Pleamar en los turnos pares, bajamar en los impares. Mismo patrón de rama
+   * Pleamar en las rondas pares, bajamar en las impares. Mismo patrón de rama
    * que la Ofrenda de Duna o el Mandato de Jade.
    */
   | { readonly kind: 'tide'; readonly phase: 'high' | 'low' }

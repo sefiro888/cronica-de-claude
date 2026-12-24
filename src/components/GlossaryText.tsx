@@ -132,6 +132,12 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     definition: 'Si esta unidad destruye a la defensora, el daño que sobra golpea directamente al Nexo enemigo.',
   },
   {
+    id: 'drenar',
+    terms: ['Drenar', 'drena', 'drenan', 'drenado'],
+    label: 'Drenar',
+    definition: 'Quita esa Vida al Nexo rival y se la suma al tuyo. Para quien la pierde cuenta como daño a su Nexo.',
+  },
+  {
     id: 'vinculo-vital',
     terms: ['Vínculo vital'],
     label: 'Vínculo vital',
@@ -363,7 +369,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'marea-fase',
     terms: ['Pleamar', 'Bajamar'],
     label: 'Pleamar / Bajamar',
-    definition: 'Marea. Las dos fases del ciclo, que se alternan en cada turno: los pares son de agua alta y los impares, de agua baja. Cada texto funciona solo en la suya.',
+    definition: 'Marea. Las dos fases del ciclo, que se alternan por rondas: un turno de cada jugador con el agua baja (Bajamar) y el siguiente con el agua alta (Pleamar). Cada texto funciona solo en la suya.',
   },
   {
     id: 'empujar',

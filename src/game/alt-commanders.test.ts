@@ -393,14 +393,13 @@ describe('Zeph, Sin Orilla (Vacío)', () => {
       type: 'play-card', playerId: 'player', cardInstanceId: 'primera', position: { x: 3, y: 7 },
     });
     expect(primera.ok).toBe(true);
-    expect(primera.state.board.find((piece) => piece.instanceId === 'primera')!.enteredOnTurn)
-      .toBe(state.turn - 1);
+    // Se mueve, pero no ataca: eso es Nyxaris.
+    expect(primera.state.board.find((piece) => piece.instanceId === 'primera')!.grantedKeywords).toEqual(['impulse']);
 
     const segunda = applyAction(primera.state, {
       type: 'play-card', playerId: 'player', cardInstanceId: 'segunda', position: { x: 4, y: 7 },
     });
     expect(segunda.ok).toBe(true);
-    expect(segunda.state.board.find((piece) => piece.instanceId === 'segunda')!.enteredOnTurn)
-      .toBe(state.turn);
+    expect(segunda.state.board.find((piece) => piece.instanceId === 'segunda')!.grantedKeywords).toBeUndefined();
   });
 });

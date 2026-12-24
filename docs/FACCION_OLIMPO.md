@@ -82,7 +82,7 @@ partida antes de que el contador te alcance.
 
 - **Nombre**: Némesis · **Título**: La que Mide
 - **Facción**: Olimpo · **Vida del Nexo**: 35
-- **Pasiva**: Mientras tu Hybris sea 5 o menos, tus unidades tienen +1 de Vida.
+- **Pasiva**: Mientras tu Hybris sea 5 o menos, tus unidades entran en juego con +1 de Vida.
 - **Poder (una vez por partida, 2 genérico + 1 bronce)**: «Restitución» — pon
   tu Hybris a cero y cura a tu Nexo tanta Vida como el contador que has
   borrado.

@@ -12,7 +12,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
         currentHealth: 1, attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: 1, statuses: [] }],
       players: { ...base.players, player: { ...base.players.player, nexusHealth: 20, mulliganTaken: true,
         hand: [{ instanceId: 'heal', cardId: 'savia-restauradora' }], deck: [],
-        discard: Array.from({ length: 3 }, (_, index) => ({ instanceId: `used-${index}`, cardId: 'fuente-naturaleza' })),
+        discard: Array.from({ length: 3 }, (_, index) => ({ instanceId: `used-${index}`, cardId: 'oso-forestal' })),
         resources: Array.from({ length: 3 }, (_, index) => ({ instanceId: `source-${index}`, cardId: 'fuente-naturaleza', faction: 'nature' as const, exhausted: false })),
       } },
     }

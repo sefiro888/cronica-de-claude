@@ -2,6 +2,21 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Los comandantes hacen lo que prometen y la marea va por rondas (24 de diciembre de 2026, Claude) — VIGENTE
+
+- **Marea**: la fase iba por la paridad del turno, así que quien empezaba no tenía nunca Pleamar en
+  su turno y el segundo la tenía siempre. Ahora va por rondas (`src/game/marea.ts`).
+- **Comandantes** (`src/game/comandantes.test.ts`, 45 pruebas): Nerith no tenía pasiva en el motor;
+  Torvald no devolvía el movimiento (`refresh-move-all`); Borrán cura también con hechizos o al
+  responder, y no por estructuras; Zeph se mueve pero no ataca al entrar; Kessra no roba por
+  reinfectar; Vaelith cuenta la Guardia prestada; Kaela nota los drenajes y Orén no le gasta la
+  ocasión. Texto de Némesis aclarado: sus unidades «entran» con +1.
+- **Glosario**: «Drenar» explicado.
+- **Salas**: avisan si los dos jugadores tienen versiones distintas (`hasVersionGap` en
+  `src/multiplayer/room.ts`).
+- **Pruebas**: tsc, eslint y vitest enteros; dos instantáneas de IA actualizadas (Fimbul y Marea).
+- **Publicado**: @@
+
 ## El Ataque que ves es el que golpea, y nadie se despliega en campo contrario (24 de diciembre de 2026, Claude) — VIGENTE
 
 - **Una sola cifra de Ataque** (`src/game/attack.ts`: `currentAttack` y `standingAttack`). La que se
@@ -20,7 +35,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   ahora, siete las perdía la facción que se enseñaba o no acababan. Las 28 se ganan otra vez.
 - **Pruebas**: tsc, eslint y vitest enteros (2.481 en verde; 23 instantáneas de IA actualizadas, porque la
   regla de despliegue cambia las partidas); caza de estados imposibles (316 partidas, 194.000 jugadas) limpia.
-- **Publicado**: @@PUBLICADO@@
+- **Publicado**: no. En el commit `4940d80`.
 
 ## Carpeta de Codex, 50 ideas nuevas y listas al día (24 de diciembre de 2026, Claude) — VIGENTE
 
