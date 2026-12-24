@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { RELEASE_NOTES } from './home/releaseNotes'
 import { CARD_BY_ID, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS } from '../game'
@@ -11,6 +11,7 @@ import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { FeatureMedallions, PlayerChronicle } from './home/HomeStats'
 import { ProgressBoard } from './home/ProgressBoard'
 import { TodayCorner } from './home/TodayCorner'
+import { WhatsNew } from './home/WhatsNew'
 import { useProgress } from '../progress/store'
 import { ModeGates, type ModeGate } from './home/ModeGates'
 import { useOpening } from '../intro/openingStore'
@@ -26,6 +27,7 @@ import { completedLessons } from './battle/LessonPanel'
 import { isLeagueStamped } from '../league/battle'
 import { roundCount, standings } from '../league/league'
 import { useLeague } from '../store/league'
+import { playerName, usePlayers } from '../store/players'
 import { withBase } from '../utils/assets'
 import { gameFacts, resumableMatch, summarizeForHome } from './home/homeSummary'
 import { WORLD_CHAPTERS } from './home/worldAtlas'
@@ -46,6 +48,9 @@ export function HomePage() {
   const setSelectedDeck = usePreferences((state) => state.setSelectedDeck)
   const conquered = useProgress((state) => Object.keys(state.conquests).length)
   const [nowMs] = useState(() => Date.now())
+  const notes = useRef<HTMLDetailsElement>(null)
+  // Solo hace falta decirlo si en este ordenador juega alguien más.
+  const playing = usePlayers(({ roster: { active, players } }) => (players.length > 1 ? playerName(players.find(({ id }) => id === active)!, players.findIndex(({ id }) => id === active)) : undefined))
   const activeFaction = FACTION_BY_ID[useLastFaction()]
   const resume = useMemo(() => resumableMatch(match), [match])
   const me = useMemo(() => summarizeForHome(records), [records])
@@ -100,12 +105,20 @@ export function HomePage() {
             <button type="button" className={styles.secondary} onClick={() => useOpening.getState().play()}>Ver la presentación <span aria-hidden="true">▶</span></button>
           </div>
           {resume && <p className={styles.resume}>Turno {resume.turn} contra {resume.rivalCommanderName} · tu Nexo {resume.myNexus} — el suyo {resume.rivalNexus}{resume.myTurn ? ' · te toca mover' : ' · mueve el rival'}</p>}
+          {playing && <p className={styles.resume} data-testid="jugando-como">Juegas como <strong>{playing}</strong>. <Link to="/settings#jugadores">Cambiar de jugador</Link></p>}
         </div>
         <ModeGates modes={modes} />
       </section>
 
       <FeatureMedallions facts={{ board: facts.board, cards: facts.cards, factions: PLAYABLE_FACTIONS.length, cardsPerDeck: facts.cardsPerDeck }} />
 
+      {records[0] && <WhatsNew lastPlayed={records[0].finishedAt} now={nowMs} onSeeAll={() => {
+        const all = notes.current
+        if (!all) return
+        all.open = true
+        all.scrollIntoView({ block: 'start' })
+        all.querySelector('summary')?.focus({ preventScroll: true })
+      }} />}
       <TodayCorner now={nowMs} />
 
       {me.hasHistory && (
@@ -168,7 +181,7 @@ export function HomePage() {
         <Link className={styles.primary} to="/liga">{season ? 'Seguir la temporada' : 'Jugar la Liga'} <span aria-hidden="true">↗</span></Link>
       </section>
       <div className={styles.closing}><span aria-hidden="true">✦</span><p>La próxima crónica empieza con una decisión.</p><Link className={styles.secondary} to="/play">Elige tu comandante <span aria-hidden="true">→</span></Link></div>
-      <details className={styles.releaseNotes} data-testid="release-notes">
+      <details ref={notes} className={styles.releaseNotes} data-testid="release-notes">
         <summary>Novedades · {RELEASE_NOTES[0]!.date}</summary>
         {RELEASE_NOTES.map((note) => (
           <section key={note.title}>

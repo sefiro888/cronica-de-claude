@@ -364,3 +364,7 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 289. 🟢 Sonido de noche, apagado, automático o siempre (G42)
 290. 🟢 Puntero del ratón de tu pueblo (G43)
 291. 🟢 Los estandartes de tu lado quedaban medio tapados por los paneles: ahora se ven enteros
+292. 🟢 Inicio cuenta lo nuevo desde tu última partida (G50)
+293. 🟢 Varios jugadores en el mismo ordenador, cada uno con lo suyo (G48)
+294. 🟢 Mando de consola: menús y partida entera, con vibración (G49)
+295. 🟢 Escape no quitaba la pausa

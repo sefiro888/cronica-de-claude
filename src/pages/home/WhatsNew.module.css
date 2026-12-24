@@ -1,0 +1,12 @@
+.news { display: grid; grid-template-columns: minmax(190px, 260px) minmax(0, 1fr); gap: 18px clamp(24px, 4vw, 60px); padding: 34px max(28px, 7vw) 30px; background: linear-gradient(100deg, #16302f, #0b141d 58%, #080d16); }
+.news h2 { margin: 0; color: #f2fbf4; font: 700 clamp(22px, 2.1vw, 29px)/1.18 var(--epic); text-wrap: balance; }
+.news header p { margin: 8px 0 0; color: #a9c9c0; font-size: 16px; }
+.news ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px clamp(18px, 2.4vw, 38px); margin: 0; padding: 0; list-style: none; }
+.news li { display: grid; align-content: start; gap: 6px; }
+.news strong { color: #fff; font: 700 18px/1.25 var(--display); text-wrap: balance; }
+.news li span { color: #cddcd8; font-size: 15px; line-height: 1.5; }
+.news footer { grid-column: 2; display: flex; flex-wrap: wrap; gap: 10px; }
+.news button { min-height: 40px; padding: 0 18px; border: 1px solid #8fd0bd66; background: #08141180; color: #dff5ec; font: 600 15px var(--display); cursor: var(--cursor-press, pointer); }
+.news button:hover { background: #8fd0bd2e; }
+.news button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+@media (max-width: 1100px) { .news { grid-template-columns: minmax(0, 1fr); padding-block: 26px; } .news header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; } .news header p { margin: 0; } .news footer { grid-column: 1; } }

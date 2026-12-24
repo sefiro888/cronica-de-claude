@@ -88,6 +88,7 @@ import { useYourTurnCall, waitsFor } from '../multiplayer/useYourTurnCall'
 import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
 import { playSynthCue } from '../services/audio'
 import { usePowerCall } from './battle/usePowerCall'
+import { rumble } from '../input/padStore'
 import { useFactionCursor } from '../layout/factionCursor'
 import { REPLAY_MARK } from '../store/match'
 import { threatLinks } from '../battle/threats'
@@ -365,6 +366,12 @@ export function BattlePage() {
     }),
   } : undefined, [currentEvent, preferences.animationSpeed, preferences.reducedMotion, preferences.presentationPace])
 
+  useEffect(() => {
+    if (visualEvent?.type !== 'nexus-damage') return
+    // Se nota más el golpe que recibes que el que das.
+    const mine = visualEvent.targetId === `${ME}-nexus`
+    rumble(mine ? 0.9 : 0.45, mine ? 320 : 160)
+  }, [visualEvent, ME])
   useEffect(() => {
     if (!visualEvent || visualEvent.type !== 'draw' || visualEvent.actorId !== ME || !match || preferences.muted) return
     if (lastDrawCueRef.current === visualEvent.id) return
@@ -1412,7 +1419,7 @@ export function BattlePage() {
       const key = event.key.toLowerCase()
       // Mientras se elige, las flechas y Entrar son del tablero y no hay mano.
       if (choice && key !== 'p') return
-      if (key === 'p' && !room && !match?.winner) {
+      if ((key === 'p' || (key === 'escape' && paused)) && !room && !match?.winner) {
         event.preventDefault()
         setPaused((current) => !current)
         return

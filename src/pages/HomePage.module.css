@@ -16,6 +16,7 @@
 .secondary { cursor: var(--cursor-press, pointer); font-family: inherit; background: #0b142480; color: #eee1c8; border-color: #dec5975e; }
 .secondary:hover { background: #d1ae741c; border-color: #d8b477; transform: translateY(-2px); }
 .resume { font-size: 14.5px; line-height: 1.6; color: #ddc9a7; }
+.resume a { color: #fff0cc; text-underline-offset: 3px; text-decoration: underline; }
 .sectionHeader { padding: 78px max(28px, 7vw) 55px; display: flex; justify-content: space-between; align-items: end; gap: 24px; background: radial-gradient(ellipse at 50% 100%, #20303565, transparent 75%); }
 .sectionHeader h2 { font: 400 clamp(32px, 3.4vw, 52px)/1.1 var(--display); margin: 18px 0 0; letter-spacing: -.025em; }
 .sectionHeader p { color: #aab8bd; font-size: 14.5px; line-height: 1.8; margin: 0; }

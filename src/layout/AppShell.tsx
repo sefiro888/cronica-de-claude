@@ -8,6 +8,11 @@ import { usePreferences } from '../store/preferences'
 import { playSynthCue, subscribeSoundCaptions } from '../services/audio'
 import { useAudioMix, useSoundtrack } from '../services/useAudioMix'
 import { AchievementToast } from '../components/AchievementToast'
+import { PlayerGate } from '../components/players/PlayerGate'
+import { PadLegend } from '../input/PadLegend'
+import { useGamepad } from '../input/useGamepad'
+import { useOpening } from '../intro/openingStore'
+import { watchPlayers } from '../store/players'
 import { CardPalette } from './CardPalette'
 import { FestiveLayer } from './FestiveLayer'
 import { useFactionCursor } from './factionCursor'
@@ -61,6 +66,9 @@ export function AppShell() {
   const { muted, setMuted, uiTextScale, uiHighContrast, soundCaptions } = usePreferences()
   const [caption, setCaption] = useState<string | null>(null)
   const isBattle = location.pathname === '/battle'
+  const opening = useOpening((state) => state.stage)
+  useEffect(() => watchPlayers(() => window.location.assign(import.meta.env.BASE_URL)), [])
+  useGamepad(isBattle)
   useAudioMix()
   useArrivalScroll()
 
@@ -143,7 +151,9 @@ export function AppShell() {
           perdería el registro de qué logros ya se anunciaron en esta sesión. */}
       <AchievementToast />
       <HintLayer />
+      <PadLegend isBattle={isBattle} />
       {!isBattle && <CardPalette />}
+      {!isBattle && opening === 'closed' && <PlayerGate />}
       {isBattle ? (
         <Outlet />
       ) : (

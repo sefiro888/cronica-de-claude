@@ -11,6 +11,7 @@ import type { AiDifficulty } from '../../store/preferences'
 import type { FallenCount } from '../../progress/fallen'
 import { useProgress } from '../../progress/store'
 import { useRecords, type MatchRecord } from '../../store/records'
+import { useWhatsNew } from '../../store/whatsNew'
 import { useKeepsakes, versusTally } from '../../store/keepsakes'
 import { nemesisOf } from '../../progress/rivalMemory'
 import { currentTape } from '../../store/matchTape'
@@ -154,6 +155,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     const tape = currentTape()
     if (tape) inSlices(findCombos(tape, me), (combos) => useKeepsakes.getState().noteCombos(combos, against))
     if (!isPvp) useAiMemory.getState().learn(match, useMatchStore.getState().matchLog, me)
+    useWhatsNew.getState().settle()
     if (startedDeck) useDecks.getState().recordResult(startedDeck.id, match.winner === me)
     // Los sobres son siempre de la facción con la que se ha jugado (decisión del 23 dic.).
     const collection = useCollection.getState()

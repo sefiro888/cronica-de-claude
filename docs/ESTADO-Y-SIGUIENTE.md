@@ -2,6 +2,23 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Comodidad de casa: varios jugadores, mando y novedades (24 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 19 del plan, entera. Con ella quedan hechas las 50 ideas G1–G50 salvo el bestiario (G30), que espera láminas.
+
+- **Varios jugadores en el mismo PC** (G48): quien juega vive en las claves `cronicas-nexo-*` de siempre; los demás
+  esperan en IndexedDB (`src/store/playerVault.ts`), porque en localStorage no cabrían varios con sus fotos. Cambiar es
+  guardar a uno, poner a otro y recargar (`src/store/players.ts`); si algo falla no se toca nada. La lista está en
+  `nexo-jugadores`, **sin** el prefijo del juego a propósito: es del ordenador y no debe ir en la copia de seguridad.
+  Cualquier dato nuevo de un jugador tiene que guardarse en una clave `cronicas-nexo-*` para que viaje con él.
+- **Mando** (G49): `src/input/`. El mando escribe las mismas teclas que ya entiende el juego, así que un atajo nuevo
+  sirve para los dos. En la batalla la cruceta es del tablero y el joystick derecho recorre los botones.
+- **Lo nuevo desde tu última partida** (G50): `src/store/whatsNew.ts` guarda la huella de cada frase de
+  `releaseNotes.ts`; se dan por leídas al jugar, no al verlas.
+- **Pausa**: Escape no la quitaba. Ahora sí.
+- **Pruebas**: PRUEBAS_PENDIENTES
+- **Publicado**: PUBLICADO_PENDIENTE
+
 ## Tu estandarte, la hora de verdad y las llamadas (24 de diciembre de 2026, Claude) — VIGENTE
 
 Fase 18 del plan, entera.

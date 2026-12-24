@@ -79,6 +79,6 @@ Tamaño orientativo de cada una: 🔹 pequeña · 🔷 mediana · 🟦 grande.
 - 🟢 G45 🔷 · **Tú contra cada pueblo.** Tu tanteo contra las 28 facciones y un consejo para las que peor se te dan.
 - 🟢 G46 🔹 · **«Esto está mal».** Un botón en la batalla que guarda la posición exacta y tu comentario, para que yo la abra tal cual y lo arregle.
 - 🟢 G47 🔹 · **Notas de juego.** Mientras juegas marcas una carta como «cara», «floja» o «no se entiende» y sale una lista para repasarla juntos.
-- G48 🔷 · **Varios jugadores en el mismo PC.** Cada persona con su colección, sus mazos y su progreso.
-- G49 🟦 · **Mando de consola.** Jugar entera la partida con un mando, desde el sofá.
-- G50 🔹 · **Lo nuevo desde tu última partida.** Al volver, dos líneas con lo que ha cambiado mientras no estabas.
+- 🟢 G48 🔷 · **Varios jugadores en el mismo PC.** Cada persona con su colección, sus mazos y su progreso.
+- 🟢 G49 🟦 · **Mando de consola.** Jugar entera la partida con un mando, desde el sofá.
+- 🟢 G50 🔹 · **Lo nuevo desde tu última partida.** Al volver, dos líneas con lo que ha cambiado mientras no estabas.

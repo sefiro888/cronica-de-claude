@@ -8,6 +8,8 @@ import { useState } from 'react'
 import { DIFFICULTY_OPTIONS, usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type HintDelay, type ScenarioId, type UiTextScale } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 import { BackupSection } from './settings/BackupSection'
+import { PadSection } from './settings/PadSection'
+import { PlayersSection } from './settings/PlayersSection'
 import { OptionalRulesSection } from './settings/OptionalRulesSection'
 import { downloadCrashReport } from '../services/crashReport'
 import { EFFECTS_OPTIONS, HINT_DELAYS, QUALITY_OPTIONS, SPEED_OPTIONS, VOLUME_CHANNELS } from './settings/options'
@@ -255,6 +257,8 @@ export function SettingsPage() {
           </div>
           <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · {__APP_VERSION__} · <Link to="/hoja-de-ruta" className={styles.inlineAction}>Hoja de ruta</Link> · <Link to="/licencias" className={styles.inlineAction}>Licencias</Link></p>
         </section>
+        <PadSection />
+        <PlayersSection />
         <BackupSection />
       </div>
     </div>

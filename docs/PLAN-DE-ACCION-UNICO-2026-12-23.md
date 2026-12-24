@@ -532,9 +532,9 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 19 · Comodidad de casa
 
-- ⬜ 19.1 (G50) **Lo nuevo desde tu última partida.**
-- ⬜ 19.2 (G48) **Varios jugadores en el mismo PC.**
-- ⬜ 19.3 (G49) **Mando de consola.**
+- 🟢 19.1 (G50) **Lo nuevo desde tu última partida.**
+- 🟢 19.2 (G48) **Varios jugadores en el mismo PC.**
+- 🟢 19.3 (G49) **Mando de consola.**
 
 ---
 
