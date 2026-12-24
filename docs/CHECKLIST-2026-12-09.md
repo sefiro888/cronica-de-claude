@@ -355,3 +355,5 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 280. 🔴 Láminas de cuerpo entero para el bestiario, encargadas a Codex; hasta entonces no se anuncia en el Atlas
 281. 🟢 Un final para cada forma de ganar: ocho desenlaces con su marca, su luz y su frase (G35)
 282. 🟢 Taller de Mazos: la lista ya no se mueve bajo el ratón al quitar o añadir cartas
+283. 🟢 Estructuras con vida: humo, antorchas, banderines y gente en el pedestal, que se apagan con la Vida (G38)
+284. 🟢 El resumen de la partida deja siempre a la vista «Repetir» y «Volver al inicio»

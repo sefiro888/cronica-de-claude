@@ -520,7 +520,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 - 🟢 18.1 (G39) **Vídeo de tu mejor jugada** para mandarlo.
 - 🟢 18.2 (G35) **Un final para cada forma de ganar.**
-- ⬜ 18.3 (G38) **Estructuras con vida**: luces, humo y banderas.
+- 🟢 18.3 (G38) **Estructuras con vida**: luces, humo y banderas.
 - ⬜ 18.4 (G36) **Tu estandarte** junto al Nexo.
 - ⬜ 18.5 (G37) **La hora de verdad** en el tablero.
 - ⬜ 18.6 (G40) **La llamada de cada comandante.**

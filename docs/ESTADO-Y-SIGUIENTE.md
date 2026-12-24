@@ -26,8 +26,13 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   (hay que subir el encuadre en unas catorce que pierden la cabeza en el cuadrado), 909 pruebas de cartas,
   19 segundos comandantes, glosario inglés y guías nuevas. Ojo al juntar: en `nexus-wear` y `scenario-evolution`
   dejó un `\n` escrito dentro de un comentario que se traga la comprobación, y el bestiario usa recortes de cartas que cambian.
-- **Pruebas**: @@PRUEBAS2
-- **Publicado**: @@2
+- **Estructuras con vida** (G38): `src/battle/structureKind.ts` decide qué es cada una (obra, guardia, culto, vivo,
+  cripta, arcano) y `structureRig.ts` dibuja en el pedestal humo, chispas, antorchas, banderines, ánimas, luces y
+  gente trabajando. Con la Vida se apagan. Tres dibujos por estructura como mucho; nada rodea la carta.
+- **El botón que se escapaba**: con la página del Taller arriba del todo la lista aún subía 82 px (se guarda el hueco
+  hasta que sale el ratón) y en el resumen de la partida «Volver al inicio» queda siempre a la vista.
+- **Pruebas**: tipos, estilo y 2.647 unitarias en verde; 48 de navegador de las zonas tocadas; compilación correcta.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`.
 
 ## Partidas más justas, y un mundo que te recuerda (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -74,8 +79,8 @@ Fases 13, 15, 16 y 17 del plan, enteras.
 **Avería vieja arreglada**: la presentación de los dos comandantes salía a la vez que la mano inicial,
 que la tapaba entera. Ahora la mano espera (`introPending` en `BattlePage.tsx`).
 
-- **Pruebas**: @@PRUEBAS
-- **Publicado**: @@
+- **Pruebas**: las mismas de la nota de arriba, pasadas sobre el conjunto.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`.
 
 ## La sala con un amigo se pacta entre los dos (24 de diciembre de 2026, Claude) — VIGENTE
 
