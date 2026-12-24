@@ -63,12 +63,12 @@ exports[`banco de regresión de la IA por facción > colosos 1`] = `
 exports[`banco de regresión de la IA por facción > corsarios 1`] = `
 {
   "nexus": {
-    "corsarios": 9,
-    "grillete": 3,
+    "corsarios": 0,
+    "grillete": 22,
   },
   "rival": "grillete",
-  "turn": 81,
-  "winner": "sin terminar",
+  "turn": 32,
+  "winner": "ai",
 }
 `;
 
@@ -268,7 +268,7 @@ exports[`banco de regresión de la IA por facción > plaga 1`] = `
 {
   "nexus": {
     "corsarios": 0,
-    "plaga": 28,
+    "plaga": 33,
   },
   "rival": "corsarios",
   "turn": 61,

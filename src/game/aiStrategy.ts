@@ -365,6 +365,9 @@ const answerTurn = (from: MatchState, me: PlayerId, simulate: (state: MatchState
   return state
 }
 
+/** Jugadas que se miran siempre, tarde lo que tarde el ordenador: en uno normal son unos pocos milisegundos. */
+const LEAST_STUDIED = 16
+
 interface Node {
   readonly state: MatchState
   readonly first?: GameAction
@@ -389,9 +392,12 @@ export const planStrategicAction = (
   let remaining = budget.maxSimulations
   // Si va a simular respuestas, la búsqueda deja tiempo para ellas.
   let deadline = (budget.maxMs ?? 0) * (budget.replies > 1 ? 0.65 : 1)
-  const exhausted = () => remaining <= 0 || (budget.maxMs !== undefined && performance.now() - start >= deadline)
+  // El reloj solo cuenta después de unas cuantas: con el ordenador ocupado, la IA jugaba a ciegas.
+  let studied = 0
+  const exhausted = () => remaining <= 0 || (budget.maxMs !== undefined && studied >= LEAST_STUDIED && performance.now() - start >= deadline)
   const simulate = (from: MatchState, action: GameAction) => {
     remaining -= 1
+    studied += 1
     const result = applyAction(from, action)
     return result.ok ? { ...withUnseenRefill(from, settleHandChoices(result.state), me), animations: [] } : undefined
   }

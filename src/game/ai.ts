@@ -1122,7 +1122,9 @@ const chooseStrategicAction = (
   const pressure = pressAdvantage(state, me);
   const nerve = standoffNerve(state.turn);
   const mood = { ...temper, push: pressure * (level === 'normal' ? growingHaste(state.turn) : nerve), daring: (1 + (pressure - 1) * 0.5) * nerve };
-  const budget = STRATEGY_BUDGET[level];
+  // Una partida normal dura unos treinta turnos. Si sigue pasado el cincuenta es que hay dos muros
+  // reponiéndose a la par, y mirando poco Normal no encuentra la rendija por la que romperlo.
+  const budget = STRATEGY_BUDGET[level === 'normal' && state.turn > 50 ? 'hard' : level];
   // Lo que hacen estas cartas no se ve en la mesa: las apunta la IA base, cuando ya no hay nada mejor.
   const aimed = state.players[me].hand.filter((instance) => !skipped.has(instance.instanceId) && hasNaturalAim(CARD_BY_ID[instance.cardId]));
   const planned = aimed.length ? new Set([...skipped, ...aimed.map((instance) => instance.instanceId)]) : skipped;

@@ -10,7 +10,7 @@ describe.each(['goblins', 'tercios', 'kalevala'])('%s en partidas completas', (f
       const rival = STARTER_DECKS[seed % 2]!;
       let state = createMatch(goblinsFirst ? goblins : rival, goblinsFirst ? rival : goblins, seed);
       for (let step = 0; step < 3500 && !state.winner; step += 1) {
-        const action = chooseNextAiAction(state, new Set(), 'normal', state.activePlayer);
+        const action = chooseNextAiAction(state, new Set(), 'normal', state.activePlayer, { maxSimulations: 24 });
         const result = applyAction(state, action);
         expect(result.ok, `${JSON.stringify(action)}: ${result.error?.message}`).toBe(true);
         state = { ...result.state, animations: [] };

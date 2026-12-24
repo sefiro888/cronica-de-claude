@@ -21,11 +21,12 @@ porque la IA perdía con ellos. Medido: en el turno 5 tenía 8 criaturas y 72 de
 - **63 cartas de 14 pueblos cambian de coste** (casi todas ±1), y Enanos, Hongos, Goblins, Minotauros y Corsarios estrenan
   mazo inicial: más unidades que se mueven y más hechizos de daño, menos muro quieto. Ningún mazo inicial lleva cartas de
   sobre. Las que salen de los mazos se siguen conociendo (`FORMER_STARTER_IDS`).
-- **Equilibrio** (682 partidas en Difícil, unas 49 por pueblo, ±7): desviación de 10,6 puntos, mediana de 34 turnos, 5 % sin acabar
-  y abrir gana el 52 %. Después se retocaron los dos últimos, sin repetir la medida completa: Tercios (27 → 52 %, 26 partidas
-  sueltas) y Corsarios (23 → 64 %, 45 partidas). El siguiente más bajo es Colosos, 38 %.
+- **Equilibrio** (605 partidas en Difícil con todo puesto, unas 43 por pueblo, ±7): desviación de 9,7 puntos, todos entre el 35 %
+  (Alba) y el 69 % (Corsarios, al que después se le quitó un cazador), Colosos 43 %, mediana de 34 turnos, 3 % sin acabar y
+  abrir gana el 50 %.
 - **Se acaban los atascos**: con dos ejércitos mirándose, desde el turno 28 a la IA le importa cada vez menos perder una criatura
-  (`standoffNerve`). Mismas opciones de ganar; las partidas que llegaban al turno 116–136 acaban entre el 33 y el 70.
+  (`standoffNerve`), y Normal, pasado el turno 50, estudia tanto como Difícil. Mismas opciones de ganar; las partidas que llegaban al turno 116–136 acaban entre el 33 y el 70.
+- **La IA ya no juega a ciegas en un ordenador cargado**: se cortaba solo por tiempo; ahora estudia siempre al menos 16 jugadas.
 - **La IA despliega por el centro** cuando le da igual la casilla; antes se amontonaba en la columna izquierda.
 - **Partidas de ejemplo**: semillas elegidas de nuevo para 27 pueblos (`src/learning/sampleSeeds.ts`).
 - **IA normal**: ya no golpea pieza por pieza en orden fijo; usa el planificador con poca búsqueda y prisa creciente

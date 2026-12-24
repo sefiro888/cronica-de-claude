@@ -73,7 +73,7 @@ const FORMER_STARTER_IDS: readonly string[] = [
   'hongos-huerto-de-la-caverna', 'mecanico-de-urgencia', 'rebusca-en-la-chatarra', 'remiendo-rapido', 'minotauros-arquitecto-del-laberinto',
   'minotauros-guardia-del-pasaje', 'minotauros-el-ultimo-desafio', 'minotauros-arena-de-los-reyes', 'minotauros-puerta-del-laberinto',
   'aragosaurio-joven', 'mamut-el-viejo-colmillo',
-  'corsarios-cocinero-de-a-bordo', 'corsarios-senal-de-la-campana', 'corsarios-observatorio-de-las-rocas', 'corsarios-navio-de-la-quilla-negra',
+  'corsarios-cocinero-de-a-bordo', 'corsarios-senal-de-la-campana', 'corsarios-navio-de-la-quilla-negra',
 ]
 
 export const STARTER_KNOWN_IDS: ReadonlySet<string> = new Set([
