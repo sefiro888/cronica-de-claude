@@ -226,7 +226,12 @@ def import_one(relative: str) -> int:
     card_id, _ = os.path.splitext(filename)
     with Image.open(os.path.join(INBOX, relative)) as source:
         rgb = source.convert("RGB")
-        image = square_crop(rgb)
+        # El centro geométrico corta la frente de Oriel cuando levita sobre el libro.
+        if card_id == "oriel-custodio-septima-runa" and rgb.height > rgb.width:
+            top = (rgb.height - rgb.width) // 4
+            image = rgb.crop((0, top, rgb.width, top + rgb.width))
+        else:
+            image = square_crop(rgb)
         image = image.resize((TARGET, TARGET), Image.Resampling.LANCZOS)
         webp_path = os.path.join(ART_DIR, f"{card_id}.webp")
         image.save(webp_path, "WebP", quality=QUALITY)

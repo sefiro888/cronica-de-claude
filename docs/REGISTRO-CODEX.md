@@ -5,7 +5,7 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 
 | Bloque | Estado |
 | --- | --- |
-| 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | ⬜ |
+| 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | Parcial |
 | 2 · 744 cartas probadas desde su texto (16 facciones) | ⬜ |
 | 3 · Escenarios: capturas y losas | ⬜ |
 | 4 · Caza de fallos | ⬜ |
@@ -16,5 +16,9 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 9 · Textos en inglés | ⬜ |
 | 10 · Guías técnicas | ⬜ |
 | 11 · Ronda continua | ⬜ |
+
+## 24 de diciembre · 1
+
+Seis comandantes a tamaño completo, caras y comparativa (antes a la izquierda). Oriel necesita subir el recorte por la levitación. SVG conservados. Inspección superada en 1920 y 1366. Siguen las cartas.
 
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
