@@ -122,3 +122,7 @@ Kalevala contra Orcos, semilla 18, en escenario automático de lago, terminó en
 ## 24 de diciembre · ronda 11, Marea
 
 Marea contra Orcos, semilla 18, en escenario automático costero, terminó en derrota en turno 26 y 86 acciones propias en ambas resoluciones. Los Nexos finales fueron 0/34. Las dos pruebas pasaron en 5,7 minutos y las capturas tras 25 acciones muestran el tablero completo en 975×810 y 1920×1080. El juego no mostró errores de página. Para evitar repetir siempre el mismo cruce, la ronda dirigida acepta ahora `RONDA_RIVAL`; se usará Furia como rival de Olimpo.
+
+## 24 de diciembre · ronda 11, Olimpo
+
+Olimpo contra Furia, semilla 18, en escenario automático de templos, terminó en derrota en turno 44 tras 186 acciones propias en 975×810 y 1920×1080. Los Nexos finales fueron 0/29. Las dos pruebas pasaron en 14,2 minutos, con pantalla final y reinicio visibles. La captura tras 25 acciones mostró tablero y fichas completos en el nuevo entorno. No se hallaron problemas nuevos de batalla.
