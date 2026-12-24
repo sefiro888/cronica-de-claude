@@ -69,8 +69,10 @@ export function FinaleScene({ finale, match, me, durationMs, muted, reduceFlashe
 
   const accent = commander ? FACTION_BY_ID[commander.faction].accentColor : '#d8cfb8'
   // El fuego es de Furia; el dragón de Jade o la serpiente de Fimbul echan el aliento de su pueblo.
+  // El acento de Fimbul es el oro de sus runas, y lo suyo es hielo.
+  const tone = commander?.faction === 'fimbul' ? '#86cdf0' : accent
   const breath = commander && commander.faction !== 'fury'
-    ? [`color-mix(in srgb, ${accent} 45%, #fff)`, accent, `color-mix(in srgb, ${accent} 65%, #000)`, `color-mix(in srgb, ${accent} 30%, #000)`]
+    ? [`color-mix(in srgb, ${tone} 45%, #fff)`, tone, `color-mix(in srgb, ${tone} 65%, #000)`, `color-mix(in srgb, ${tone} 30%, #000)`]
     : ['#ffd58a', '#ff8a2c', '#d8380f', '#7a1405']
   return (
     <div ref={findFloor} className={styles.scene} data-testid="final-partida" data-kind={finale.kind} data-mark={mark} data-side={finale.winner === me ? 'mine' : 'rival'}
