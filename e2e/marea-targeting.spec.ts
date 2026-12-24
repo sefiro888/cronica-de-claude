@@ -54,7 +54,10 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
         const saved = JSON.parse(localStorage.getItem('cronicas-nexo-match')!) as { state: { match: MatchState } }
         return saved.state.match.board.find((unit) => unit.instanceId === 'enemy')?.position.y
       })).toBe(destination)
-      await expect(page.locator('[class*="fanCard"]')).toHaveCount(0)
+      // Era su única carta: se gasta y llega la mano nueva de diez.
+      const hand = await page.evaluate(() => (JSON.parse(localStorage.getItem('cronicas-nexo-match')!) as { state: { match: MatchState } }).state.match.players.player.hand)
+      expect(hand).toHaveLength(10)
+      expect(hand.map((entry) => entry.instanceId)).not.toContain('spell')
     })
   }
 }

@@ -18,6 +18,8 @@ test('recorre la galería y comienza una partida contra la IA', async ({ page })
           masterVolume: 0, musicVolume: 0, effectsVolume: 0, muted: true,
           reducedMotion: true, aiDelayMs: 200, selectedDeckId: 'furia-caldera',
           graphicsQuality: 'low', scenario: 'aether-citadel', animationSpeed: 2,
+          // Queda alguna carta jugable en la mano: sin el aviso, un clic basta para ceder el turno.
+          confirmEndTurn: false,
         },
         version: 3,
       }),
