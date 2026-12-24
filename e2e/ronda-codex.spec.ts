@@ -64,7 +64,11 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
     if (step.played) actions += 1
     if (step.mark !== last) { last = step.mark; quiet = Date.now() }
     expect(Date.now() - quiet, `La partida se ha quedado parada en ${step.mark}`).toBeLessThan(45_000)
-    if (!step.played) await expect.poll(async () => (await read()).turn, { timeout: 500 }).toBeGreaterThanOrEqual(step.turn)
+    if (!step.played) await expect.poll(async () => {
+      const m = await read()
+      const owner = m.pendingDecisions?.[0]?.owner ?? m.pendingSpark?.owner ?? m.activePlayer
+      return `${m.turn}·${owner}·${m.nextId}·${m.board.length}·${m.players.player.hand.length}·${m.players.ai.hand.length}·${m.players.ai.nexusHealth}·${m.players.player.nexusHealth}`
+    }, { timeout: 45_000 }).not.toBe(step.mark)
   }
 
   const final = await read()
