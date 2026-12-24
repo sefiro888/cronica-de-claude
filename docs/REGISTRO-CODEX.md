@@ -98,3 +98,7 @@ La semilla 18 contra Grillete también llegó al turno 39, con 250 acciones prop
 Contra Orcos, semilla 18, la ronda de Naturaleza a 975×810 sí terminó en 2,3 minutos. La prueba comprobó ganador, pantalla de resultado y el botón «Repetir», que reinició la partida en el turno 1. Falta la misma partida a 1920×1080.
 
 La misma ronda a 1920×1080 acabó en derrota en el turno 24 tras 106 acciones propias, en 2,6 minutos. La pantalla mostró «Derrota» y «Repetir» reinició en turno 1. Ambas resoluciones quedan verificadas. La captura final mostró texto del encabezado tapado por el retrato; se anotó en HALLAZGOS-CODEX.md. La facción siguiente de la ronda será Arcano.
+
+## 24 de diciembre · ronda 11, Arcano
+
+Contra Orcos, semilla 18, a 975×810, Arcano terminó en derrota en turno 28 tras 168 acciones propias, en 3 minutos. La prueba verificó pantalla de resultado y reinicio con «Repetir». El texto largo del comandante deja el pie del panel izquierdo parcialmente tapado por la franja de mano; captura y detalle en HALLAZGOS-CODEX.md. Falta 1920×1080.
