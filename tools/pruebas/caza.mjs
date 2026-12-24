@@ -69,7 +69,7 @@ function inspect(G, state, initial) {
     for (const zone of [p.hand, p.deck, p.discard, p.resources]) zone.forEach(put)
     if (p.preparedReaction) put(p.preparedReaction)
     const mana = G.summarizeMana(p.resources)
-    if (mana.available < 0 || mana.available > mana.total || Object.values(mana.byFaction).some(n => n < 0)) throw Error('Esencia inválida')
+    if (mana.available < 0 || mana.available > mana.total || Object.values(mana.byFaction).some(pool => pool.available < 0 || pool.available > pool.total)) throw Error('Esencia inválida')
   }
   for (const piece of state.board) {
     put(piece)
@@ -84,10 +84,10 @@ function inspect(G, state, initial) {
   if (initial) {
     // Indrayani da otro identificador al devolver una carta del descarte.
     // Una misma alta solo puede justificar una baja del mismo tipo.
-    const returned = [...ids].filter(([id]) => !initial.has(id) && id.startsWith('indrayani-'))
+    const returned = [...ids].filter(([id]) => !initial.has(id) && (id.startsWith('indrayani-') || /-ret-\d+$/.test(id)))
     for (const [id, card] of initial) {
-      if (ids.has(id) || /^(token|guardada|ficha|temp-)/.test(id)) continue
-      const index = returned.findIndex(([, name]) => name === card)
+      if (ids.has(id) || /^(token|guardada|ficha|ventaja-|temp-)/.test(id)) continue
+      const index = returned.findIndex(([newId, name]) => name === card && (newId.startsWith('indrayani-') || newId.replace(/-ret-\d+$/, '') === id))
       if (index < 0) throw Error('Perdida ' + id + ' ' + card)
       returned.splice(index, 1)
     }

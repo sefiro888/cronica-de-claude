@@ -138,3 +138,7 @@ Tres propuestas editadas a partir de las grabaciones Sound. Cada bucle dura 69 s
 ## Bloque 9 · Orden
 
 Traducidas las 38 cartas de Orden con sus textos actuales en español. La traducción permanece en los datos.
+
+## Bloque 4 · identidad de las cartas devueltas
+
+La sonda reconoce la identidad de origen al devolver una carta con Alba, permite que caduque la fuente temporal de ventaja y comprueba la Esencia disponible de cada facción. Alba contra Orcos, semilla 18, terminó en 211 jugadas con cero alertas.
