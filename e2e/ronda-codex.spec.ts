@@ -14,7 +14,7 @@ import { matchStoreUrl } from './helpers/matchStoreUrl'
  * elección sin respuesta, una cola que no se vacía), aquí no se llega al final.
  */
 for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FACCION ?? 'fury')+' a '+width, async ({ page }) => {
-  test.setTimeout(420_000)
+  test.setTimeout(300_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
@@ -63,7 +63,7 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
     }, storeUrl)
     seen.add(step.turn)
     if (step.over) break
-    if (step.played) actions += 1
+    if (step.played) { actions += 1; if (actions % 25 === 0) console.log(`RONDA ${deck.faction} ${width} turno=${step.turn} acciones=${actions}`) }
     if (step.mark !== last) { last = step.mark; quiet = Date.now() }
     expect(Date.now() - quiet, `La partida se ha quedado parada en ${step.mark}`).toBeLessThan(45_000)
     if (!step.played) await page.waitForTimeout(120)
