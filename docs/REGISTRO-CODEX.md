@@ -80,3 +80,7 @@ Tres temas de 70 s generados con Sound, normalizados y convertidos a Ogg Vorbis.
 ## 24 de diciembre · ronda 11, Furia
 
 Primera partida dirigida a 975×810, semilla 106, llegó al turno 40 pero quedó sin progresar con la IA marcada como activa y la pantalla anunciando «Tu turno». Captura y pasos en HALLAZGOS-CODEX.md. La prueba a 1920 se interrumpió después del fallo por límite de tiempo. No se cuenta como partida completa.
+
+## 24 de diciembre · batería 6, curación
+
+La repetición de `nexus-wear` y `scenario-evolution` tras ajustar Bajamar terminó con cuatro pruebas verdes en 1,3 min. El modo foto también pasó en la repetición. Los fallos iniciales de estas pruebas estaban en expectativas antiguas o fueron intermitentes bajo carga.
