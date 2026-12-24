@@ -1831,7 +1831,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
   const striker = activeEvent?.type === 'nexus-damage' ? props.state.board.find((piece) => piece.instanceId === activeEvent.actorId)?.position : undefined
   const strikerAt = useMemo(() => striker && gridToWorld(striker), [striker])
   const winnerFaction = props.state.winner ? COMMANDER_BY_ID[props.state.players[props.state.winner].commanderId]?.faction : undefined
-  const victoryAt = victory?.targetId ? NEXUS_WORLD[victory.targetId] : undefined
+  // Ganar por el centro no derriba ningún Nexo: el emblema se alza sobre lo conquistado.
+  const victoryAt = victory?.effectId === 'center-victory' ? [0, 0] as const : victory?.targetId ? NEXUS_WORLD[victory.targetId] : undefined
   // Conjuntos O(1) precalculados una vez por cambio de estado: evitan el
   // barrido .some() por cada una de las 64 casillas en cada render.
   const breachSet = useMemo(() => new Set(props.breakableObstacles?.map(cellKey)), [props.breakableObstacles])

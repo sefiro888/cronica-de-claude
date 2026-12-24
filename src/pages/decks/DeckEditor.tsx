@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ALLY_ACTION_LIMIT, ALLY_MANA_LIMIT, CARD_BY_ID, COMMANDERS, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, allyFactionOf, cardsForFaction, commanderForDeck, type CardDefinition, type DeckDefinition, type DeckEntry, type FactionId } from '../../game'
 import { CardInspector } from '../../components'
@@ -136,10 +136,21 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
     .sort((a, b) => Number(b.known) - Number(a.known) || costOf(a.card) - costOf(b.card) || a.card.name.localeCompare(b.card.name, 'es'))
 
   const edit = (next: readonly DeckEntry[]) => { setEntries(next); setNotice(undefined) }
+  // Los consejos de encima de la lista cambian de alto al tocar el mazo. Sin
+  // esto la lista se corría bajo el ratón y el segundo clic quitaba otra carta.
+  const columnsRef = useRef<HTMLDivElement>(null)
+  const heldTop = useRef<number | undefined>(undefined)
+  useLayoutEffect(() => {
+    if (heldTop.current === undefined || !columnsRef.current) return
+    const shift = columnsRef.current.getBoundingClientRect().top - heldTop.current
+    heldTop.current = undefined
+    if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, behavior: 'instant' })
+  }, [entries])
   const changeCount = (card: CardDefinition, delta: number) => {
     const current = entries.find((entry) => entry.cardId === card.id)?.count ?? 0
     const count = Math.max(0, Math.min(copyLimit(card), current + delta))
     if (count === current || (delta > 0 && !isCardDiscovered(card.id, owned))) return
+    heldTop.current = columnsRef.current?.getBoundingClientRect().top
     if (current === 0) edit([...entries, { cardId: card.id, count }])
     // Al bajar a 0 la carta sale del mazo y vuelve al catálogo.
     else edit(entries.map((entry) => (entry.cardId === card.id ? { ...entry, count } : entry)).filter((entry) => entry.count > 0))
@@ -356,7 +367,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
             <CardComparison ids={comparing} />
           </div>
         )}
-        <div className={styles.columns}>
+        <div className={styles.columns} ref={columnsRef}>
           <div className={styles.deckColumn}>
             <h3>Tu mazo <span>{validation.totalCards} de 50</span></h3>
             {deckRows.map(({ card, count }) => (

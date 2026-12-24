@@ -1,0 +1,129 @@
+.scene { position: fixed; inset: 0; z-index: 74; overflow: hidden; pointer-events: none; }
+
+/* Se oscurece el lado donde se cuenta la historia; el Nexo, en el centro, queda limpio. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 5, 10, .86), rgba(4, 5, 10, .5) 24%, transparent 46%),
+    linear-gradient(0deg, #05060b calc(var(--floor, 0px) + 2px), rgba(5, 6, 11, .5) calc(var(--floor, 0px) + 8vh), transparent calc(var(--floor, 0px) + 24vh));
+  animation: appear calc(var(--burst) * .8) ease both;
+}
+.scene[data-side='rival'] .shade { background: linear-gradient(270deg, rgba(12, 3, 5, .88), rgba(12, 3, 5, .5) 24%, transparent 46%), linear-gradient(0deg, #0b0406 calc(var(--floor, 0px) + 2px), rgba(12, 3, 5, .5) calc(var(--floor, 0px) + 8vh), transparent calc(var(--floor, 0px) + 24vh)); }
+
+.art {
+  position: absolute;
+  left: -2vw;
+  bottom: 0;
+  width: min(44vw, 96vh);
+  aspect-ratio: 1;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, #000 46%, transparent 96%), linear-gradient(0deg, transparent, #000 34%, #000 78%, transparent);
+  mask-composite: intersect;
+  filter: saturate(1.12) brightness(.92);
+  animation: artIn calc(var(--burst) * 1.15) cubic-bezier(.16, .9, .24, 1) both, artDrift 5s calc(var(--burst) * 1.15) linear forwards;
+}
+.scene[data-side='rival'] .art { left: auto; right: -2vw; --from: 14vw; filter: saturate(.85) brightness(.8); mask-image: linear-gradient(270deg, #000 46%, transparent 96%), linear-gradient(0deg, transparent, #000 34%, #000 78%, transparent); }
+.scene[data-kind='agotamiento'] .art { filter: grayscale(.8) brightness(.6); }
+
+/* Marcas: entran justo antes del estallido, dejan ver el Nexo y se consumen. */
+.marks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marks path {
+  fill: #fffaf0;
+  filter: drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 30px var(--accent));
+  opacity: 0;
+  transform-origin: 800px 430px;
+  animation: cut 1250ms calc(var(--burst) - 130ms + var(--n) * 55ms) cubic-bezier(.2, .8, .3, 1) both;
+}
+.scene[data-mark='crush'] .marks path, .scene[data-mark='shot'] .marks path, .scene[data-mark='cracks'] .marks path {
+  animation-name: shatter;
+  animation-delay: calc(var(--burst) - 30ms + var(--n) * 8ms);
+}
+.scene[data-mark='breath'] .marks path { fill: url(#final-llama); opacity: .8; filter: blur(24px); mix-blend-mode: screen; animation-name: breathe; transform-origin: 120px 760px; }
+.scene[data-mark='breath'] .marks path:nth-child(2) { fill: url(#final-llama); filter: blur(16px); }
+.scene[data-mark='breath'] .marks path:nth-child(3) { fill: url(#final-ascua); filter: blur(10px); }
+.scene[data-mark='spectral'] .marks path { fill: color-mix(in srgb, var(--accent) 50%, #eef4ff); mix-blend-mode: screen; }
+.scene[data-calm] .marks path { fill: var(--accent); filter: none; }
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(78vh, 62vw);
+  translate: -50% -50%;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 60%, #fffaf0);
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 12px var(--accent));
+  animation: sealSpin calc(var(--fall) * 1.1) cubic-bezier(.2, .7, .2, 1) both;
+}
+.seal[data-rings] { animation-name: ringsOut; }
+
+.ash i {
+  position: absolute;
+  top: -3%;
+  border-radius: 50% 40% 55% 45%;
+  background: #b9b3a8;
+  opacity: 0;
+  animation: ashFall 3.4s linear infinite;
+}
+
+/* Por los pelos: dos latidos de quien ha estado a punto de caer. */
+.pulse {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 22vh 4vh rgba(190, 18, 22, .8);
+  animation: heartbeat calc(var(--burst) * 1.04) ease-out both;
+}
+.scene[data-calm] .pulse { box-shadow: inset 0 0 18vh 1vh rgba(130, 20, 24, .5); }
+
+.words {
+  position: absolute;
+  left: clamp(22px, 3.4vw, 68px);
+  bottom: clamp(48px, 11vh, 120px);
+  display: grid;
+  gap: 8px;
+  max-width: min(43vw, 640px);
+  animation: wordsIn 620ms calc(var(--burst) + 90ms) cubic-bezier(.16, 1, .3, 1) both;
+}
+.scene[data-side='rival'] .words { left: auto; right: clamp(22px, 3.4vw, 68px); justify-items: end; text-align: right; }
+.words small { color: color-mix(in srgb, var(--accent) 72%, #fff); font: 700 clamp(12px, 1vw, 15px) var(--display); letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 8px #000; }
+.words strong { color: #fdf8ec; font: 800 clamp(32px, 4.3vw, 74px)/1.02 var(--epic); text-wrap: balance; text-shadow: 0 0 30px var(--accent), 0 3px 14px #000; }
+.words span { color: #e6e0d2; font: 500 clamp(14px, 1.15vw, 19px)/1.4 var(--body, inherit); text-wrap: pretty; text-shadow: 0 1px 8px #000; }
+.scene[data-hair] .words small { color: #ff9c8e; }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes artIn { from { opacity: 0; transform: translateX(var(--from, -14vw)) scale(1.12); } }
+@keyframes artDrift { to { transform: scale(1.05); } }
+@keyframes wordsIn { from { opacity: 0; transform: translateY(26px); filter: blur(7px); } }
+@keyframes cut {
+  0% { opacity: 0; clip-path: inset(-40% 100% -40% -40%); }
+  10% { opacity: 1; }
+  26% { opacity: 1; clip-path: inset(-40%); }
+  48% { opacity: .85; }
+  100% { opacity: 0; clip-path: inset(-40%); transform: scale(1.03); }
+}
+@keyframes breathe {
+  0% { opacity: 0; transform: scale(.12, .5); }
+  22% { opacity: 1; transform: scale(1); }
+  46% { opacity: .9; transform: scale(1.02, .94) rotate(-1.4deg); }
+  100% { opacity: 0; transform: scale(1.12, 1.1) rotate(1deg); }
+}
+@keyframes shatter {
+  0% { opacity: 0; transform: scale(.1); }
+  16% { opacity: 1; transform: scale(1); }
+  45% { opacity: .8; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+@keyframes sealSpin {
+  0% { opacity: 0; transform: scale(1.5) rotate(-80deg); }
+  24% { opacity: .95; transform: scale(1) rotate(-14deg); }
+  34% { opacity: 1; transform: scale(.86) rotate(0); }
+  46% { opacity: .7; transform: scale(1.12) rotate(14deg); }
+  100% { opacity: 0; transform: scale(1.35) rotate(46deg); }
+}
+/* Tumbados: son ondas que corren por el suelo del campo. */
+@keyframes ringsOut { 0% { opacity: 0; transform: perspective(900px) rotateX(56deg) scale(.15); } 30% { opacity: .95; } 100% { opacity: 0; transform: perspective(900px) rotateX(56deg) scale(1.9); } }
+@keyframes ashFall { 0% { opacity: 0; } 14% { opacity: .7; } 80% { opacity: .5; } 100% { opacity: 0; transform: translate(var(--drift), 104vh) rotate(260deg); } }
+@keyframes heartbeat { 0% { opacity: 0; } 9% { opacity: 1; } 34% { opacity: .15; } 52% { opacity: .1; } 61% { opacity: 1; } 100% { opacity: 0; } }

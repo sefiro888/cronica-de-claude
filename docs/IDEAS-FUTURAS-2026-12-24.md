@@ -63,7 +63,7 @@ Tamaño orientativo de cada una: 🔹 pequeña · 🔷 mediana · 🟦 grande.
 
 ## Imagen y sonido
 
-- G35 🔷 · **Un final para cada forma de ganar.** No es igual rematar con una bestia que con un hechizo, por agotamiento o en el último suspiro.
+- 🟢 G35 🔷 · **Un final para cada forma de ganar.** No es igual rematar con una bestia que con un hechizo, por agotamiento o en el último suspiro.
 - G36 🔷 · **Tu estandarte.** Eliges color, forma y símbolo, y ondea al lado de tu Nexo.
 - G37 🔹 · **La hora de verdad.** El tablero amanece si juegas por la mañana y tiene luna si juegas de noche.
 - G38 🔷 · **Estructuras con vida.** Luces en las ventanas, humo, banderas y gente trabajando mientras siguen en pie.

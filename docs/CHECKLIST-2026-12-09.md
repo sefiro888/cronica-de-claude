@@ -353,3 +353,5 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 278. 🟢 Vídeo de la mejor jugada: MP4 de 12 segundos con portada, golpe en el campo y cierre (G39)
 279. 🟢 Hidra de Lerna y Pegaso de Corinto: la Metamorfosis sube también la Vida máxima (hallazgo de Codex)
 280. 🔴 Láminas de cuerpo entero para el bestiario, encargadas a Codex; hasta entonces no se anuncia en el Atlas
+281. 🟢 Un final para cada forma de ganar: ocho desenlaces con su marca, su luz y su frase (G35)
+282. 🟢 Taller de Mazos: la lista ya no se mueve bajo el ratón al quitar o añadir cartas

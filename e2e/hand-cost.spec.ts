@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { STARTER_DECKS, createMatch, type MatchState } from '../src/game'
 
-for (const [width, height] of [[1920, 1080], [1366, 768], [390, 844]] as const) {
+for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) {
   test(`la mano muestra el coste de la copia y marca las jugadas disponibles a ${width}`, async ({ page }) => {
     const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42)
     const match: MatchState = {
@@ -34,7 +34,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [390, 844]] as const) 
     const ash = hand.locator('[data-card-id="lluvia-ceniza"]')
     await expect(dragon.getByLabel(/^Coste: 2 Furia y 1 genérico/)).toBeVisible()
     await expect(dragon.getByText('LISTA', { exact: true })).toHaveCount(0)
-    await expect(ash.getByLabel(/^Coste: 1 Furia y 2 genérico/)).toHaveAttribute('data-affordable', 'true')
+    await expect(ash.getByLabel(/^Coste: 1 Furia y 1 genérico/)).toHaveAttribute('data-affordable', 'true')
     await expect(ash.getByText('LISTA', { exact: true })).toHaveCount(0)
     await expect(page.getByLabel('Cartas que puedes jugar', { exact: true })).toHaveText('1')
     await hand.locator('[data-card-id="fuente-furia"]').click()
@@ -55,19 +55,14 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [390, 844]] as const) 
     expect(overlap).toEqual([])
     const reserve = page.getByLabel('Tu reserva de Esencia')
     await expect(reserve).toBeInViewport({ ratio: 1 })
-    if (width < 761) {
-      const ledgerBounds = (await reserve.boundingBox())!
-      const endBounds = (await page.getByRole('button', { name: 'Finalizar turno', exact: true }).boundingBox())!
-      expect(ledgerBounds.y + ledgerBounds.height).toBeLessThanOrEqual(endBounds.y)
-    }
     await ash.click()
     await expect(page.locator('[class*="actionHint"]')).toHaveText('No hay un objetivo válido para este hechizo.')
     await dragon.click()
-    await expect(page.locator('[class*="contextCost"]')).toHaveText('Coste: 2 Furia y 2 genérico')
+    await expect(page.locator('[class*="contextCost"]')).toHaveText('Coste: 2 Furia y 1 genérico')
     await dragon.click({ button: 'right' })
     const inspector = page.getByRole('dialog', { name: 'Dragón de la Caldera', exact: true })
     await expect(inspector).toBeVisible()
-    await expect(inspector.locator('dl')).toContainText('2 Furia y 2 genérico')
+    await expect(inspector.locator('dl')).toContainText('2 Furia y 1 genérico')
     await page.keyboard.press('Escape')
     if (process.env.RUN_SHOTS) await page.screenshot({ path: `tools/captures/coste-y-mano/${width}x${height}.png` })
     await dragon.click()

@@ -1409,6 +1409,10 @@
 .battle[data-nexus-fall] .rightPanel,
 .battle[data-nexus-fall] .topbar { opacity: 0; pointer-events: none; }
 .battle[data-nexus-fall] .handBar { opacity: 0; transform: translateY(60%); pointer-events: none; }
+/* Las chapas de las fichas también se apartan: cuelgan junto al lienzo. */
+.battle[data-nexus-fall] [data-testid='battle-board'] div:has(> canvas) ~ div { opacity: 0; transition: opacity .3s ease; }
+/* Sin cartas que robar no estalla nada: el mundo entero pierde el color con él. */
+.battle[data-finale='agotamiento'] canvas { filter: grayscale(.9) brightness(.78); transition: filter 1.5s ease; }
 
 /* Mejora 75 · consejo concreto tras una derrota. */
 .defeatAdvice {

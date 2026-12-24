@@ -22,6 +22,7 @@ import {
 } from '../game'
 import { actionDescription } from '../battle/actionDescription'
 import { replayable, updateBestPlay, type BestPlay } from '../battle/bestPlay'
+import { finaleOf, type Finale } from '../battle/finale'
 import { castImpact, type CastImpact } from '../battle/castImpact'
 import { resolvedEffectsFor, type ResolvedEffect } from '../battle/resolvedEffects'
 import { MIRROR_RIVAL, usePreferences } from './preferences'
@@ -165,6 +166,8 @@ interface MatchStore {
   healthHistory: readonly HealthSnapshot[]
   /** El golpe más dañino de la partida hasta ahora, para el resumen final. */
   bestPlay?: BestPlay
+  /** Cómo se ha ganado (G35). No se guarda en disco: la escena se ve una vez. */
+  finale?: Finale
   /** Unidades perdidas por cada bando, para los desafíos y las misiones. */
   fallen: FallenCount
   /** Daño hecho por quien tiene el turno (F22). */
@@ -237,6 +240,7 @@ const initialState = {
   matchLog: [] as readonly MatchLogEntry[],
   healthHistory: [] as readonly HealthSnapshot[],
   bestPlay: undefined as BestPlay | undefined,
+  finale: undefined as Finale | undefined,
   fallen: NO_FALLEN,
   turnDamage: undefined as TurnDamage | undefined,
   lastSpots: {} as Readonly<Partial<Record<PlayerId, Position>>>,
@@ -484,6 +488,7 @@ export const useMatchStore = create<MatchStore>()(
         // Si esta jugada pasa a ser la mejor, se guardan sus eventos.
         bestPlayEvents: best !== current.bestPlay ? replayable(events) ?? current.bestPlayEvents : current.bestPlayEvents,
       }))(updateBestPlay(current.bestPlay, match, cleaned, action, events)),
+      finale: finaleOf(match, cleaned, events, action) ?? current.finale,
       pendingAnimations: [...current.pendingAnimations, ...events],
       ...turnFacts(current, match, cleaned, events),
       castImpacts: withCastImpact(current.castImpacts, match, cleaned, events),
@@ -509,6 +514,7 @@ export const useMatchStore = create<MatchStore>()(
       // pasan por `dispatch`, así que se registran aparte como entradas 'info'.
       matchLog: message ? [...current.matchLog, { turn: cleaned.turn, type: 'info' as const, ok: true, note: message }] : current.matchLog,
       pendingAnimations: [...current.pendingAnimations, ...events],
+      finale: current.match ? finaleOf(current.match, cleaned, events) : undefined,
       ...(current.match ? turnFacts(current, current.match, cleaned, events) : {}),
       lastPlay: replayable(events) ?? current.lastPlay,
       elapsedSeconds: cleaned.winner ? Math.max(1, Math.round((Date.now() - current.startedAtMs) / 1000)) : current.elapsedSeconds,

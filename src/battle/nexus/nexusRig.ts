@@ -21,6 +21,8 @@ export interface NexusFrame {
   readonly agony: number
   /** Segundos de derrumbe; negativo mientras siga en pie. */
   readonly fall: number
+  /** Se apaga y se desmorona, sin explosión: nadie lo ha golpeado. */
+  readonly quiet?: boolean
   readonly reducedMotion: boolean
   readonly reduceFlashes: boolean
   /** Alto del lienzo en píxeles reales. */
@@ -122,13 +124,13 @@ export class NexusRig {
     this.monument.uLado.value.set(point.x, point.z).normalize()
   }
 
-  update({ seconds, delta, damage, agony, fall, reducedMotion, reduceFlashes, pixels }: NexusFrame): void {
+  update({ seconds, delta, damage, agony, fall, quiet, reducedMotion, reduceFlashes, pixels }: NexusFrame): void {
     // Una partida recuperada enseña su daño de golpe; a partir de ahí, cada cambio se ve llegar.
     this.shown = this.shown === undefined || reducedMotion ? damage : this.shown + (damage - this.shown) * (1 - Math.exp(-delta * 5))
     const since = reducedMotion ? 99 : seconds - this.struckAt
     const push = strikePulse(since) * this.force
     const beat = reducedMotion || fall >= 0 ? 0 : heartbeat(seconds, agony)
-    const energy = fallEnergy(fall)
+    const energy = fallEnergy(fall, quiet)
     const time = reducedMotion ? 2 : seconds
     this.now.copy(this.tint).lerp(ALARM, agony * 0.45 + beat * 0.3 * agony)
 
@@ -149,11 +151,11 @@ export class NexusRig {
     shared.uDesde.value = Math.max(0, since)
     shared.uFuerza.value = since < 1.6 ? this.force : 0
     shared.uCaida.value = fall
-    shared.uBrillo.value = reduceFlashes ? 0.25 : 1
+    shared.uBrillo.value = quiet && fall >= 0 ? 0.08 : reduceFlashes ? 0.25 : 1
     shared.uAlto.value = pixels
 
     this.shield.visible = fall < 0 && since >= 0 && since < 1.3
-    this.blast.visible = this.beam.visible = fall >= NEXUS_CHARGE && fall < NEXUS_SETTLED - 2
+    this.blast.visible = this.beam.visible = !quiet && fall >= NEXUS_CHARGE && fall < NEXUS_SETTLED - 2
     const glow = since < 0.9 ? 1 - since / 0.9 : 0
     this.column.material.color.copy(this.now)
     this.column.material.opacity = 0.025 + (1 - this.shown) * 0.03 + glow * 0.22 * (reduceFlashes ? 0.4 : 1)
@@ -161,7 +163,7 @@ export class NexusRig {
     this.light.color.copy(this.now)
     this.light.intensity = fall < 0
       ? 1.5 + (1 - this.shown) * 1.1 + glow * 4.5 * this.force + beat * 2.6 * agony
-      : Math.min(reduceFlashes ? 3 : 15, 2 + energy * 3.4) * (fall > NEXUS_CHARGE ? Math.max(0.12, Math.exp(-(fall - NEXUS_CHARGE) * 1.1)) : 1)
+      : quiet ? energy * 2 : Math.min(reduceFlashes ? 3 : 15, 2 + energy * 3.4) * (fall > NEXUS_CHARGE ? Math.max(0.12, Math.exp(-(fall - NEXUS_CHARGE) * 1.1)) : 1)
   }
 
   dispose(): void {

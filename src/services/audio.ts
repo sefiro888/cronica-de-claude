@@ -58,6 +58,8 @@ export type SoundCue =
   | 'cry-goblin'
   | 'cry-soldier'
   | 'cry-machine'
+  | 'finale-heart'
+  | 'finale-fade'
   | 'shuffle'
   | 'gate'
   | 'rank-up'
@@ -384,6 +386,19 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
       return [
         { wave: 'sine', freq: 392, toFreq: 370, at: 0, duration: 0.42, gain: 0.24, attack: 0.003 },
         { wave: 'sine', freq: 1046.5, at: 0.01, duration: 0.3, gain: 0.12, attack: 0.003 },
+      ]
+    case 'finale-heart':
+      // Un latido oído desde dentro: dos golpes sordos, sin nada agudo.
+      return [
+        { wave: 'sine', freq: 62, toFreq: 41, at: 0, duration: 0.24, gain: 0.62, attack: 0.012 },
+        { wave: 'sine', freq: 52, toFreq: 36, at: 0.2, duration: 0.3, gain: 0.46, attack: 0.014 },
+      ]
+    case 'finale-fade':
+      // Una luz que se va: la misma nota en tres alturas, cada vez más lejos.
+      return [
+        { wave: 'sine', freq: 392, toFreq: 330, at: 0, duration: 1.5, gain: 0.15, attack: 0.2 },
+        { wave: 'sine', freq: 262, toFreq: 220, at: 0.35, duration: 1.7, gain: 0.15, attack: 0.28 },
+        { wave: 'sine', freq: 131, toFreq: 98, at: 0.7, duration: 2, gain: 0.2, attack: 0.35 },
       ]
     // Sin su grabación una criatura calla: un oscilador no sabe rugir.
     case 'cry-beast':

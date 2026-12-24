@@ -129,6 +129,7 @@ import { MulliganDialog } from './battle/MulliganDialog'
 import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
 import { FinishingBlow } from './battle/FinishingBlow'
+import { FinaleScene } from './battle/FinaleScene'
 import { useProfile } from '../components/useProfile'
 import { useDuel } from '../store/duel'
 import { resolvePlayerDeck } from '../store/decks'
@@ -392,6 +393,10 @@ export function BattlePage() {
     }, preferences.reducedMotion ? 400 : wantsBestReplay ? 1400 : 2000)
     return () => window.clearTimeout(timer)
   }, [finishKey, preferences.reducedMotion, wantsBestReplay])
+
+  // G35: la escena del final acompaña a la caída del Nexo y al respiro de después.
+  const finaleOn = Boolean(match?.winner && store.finale && !preferences.reducedMotion
+    && (currentEvent?.type === 'victory' || (finishKey && resultFor !== finishKey && bestReplayedFor !== finishKey)))
 
   // ── Arrastrar una carta de la mano hasta su casilla ───────────────────────
   // La casilla bajo el cursor se guarda además en un ref porque la consultan
@@ -1677,7 +1682,8 @@ export function BattlePage() {
 
   return (
     <div className={styles.battle} data-motion={preferences.reducedMotion ? 'reduced' : 'full'}
-      data-nexus-fall={currentEvent?.type === 'victory' && !preferences.reducedMotion || undefined}
+      data-nexus-fall={finaleOn || (currentEvent?.type === 'victory' && !preferences.reducedMotion) || undefined}
+      data-finale={finaleOn ? store.finale?.kind : undefined}
       data-cinema={(preferences.cinemaRivalTurn && match.activePlayer !== ME && !match.winner) || undefined}
       data-hand-collapsed={!choice && (handTucked || player.hand.length === 0) || undefined}
       data-left-handed={preferences.leftHanded || undefined}
@@ -2009,9 +2015,9 @@ export function BattlePage() {
               {paceHint}
             </div>
           )}
-          {!photoMode && <><RecentPlays plays={director.recentPlays} me={ME} onInspect={inspectCard} /><EffectChronicle effects={store.resolvedEffects} /></>}
+          {!photoMode && !finaleOn && <><RecentPlays plays={director.recentPlays} me={ME} onInspect={inspectCard} /><EffectChronicle effects={store.resolvedEffects} /></>}
           {preferences.narrator && !lesson && !photoMode && (
-            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || Boolean(director.eventBanner) || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
+            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || finaleOn || Boolean(director.eventBanner) || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
           )}
           {/* El comandante habla: poder, golpe fuerte a su Nexo o victoria. */}
           {director.quote && !photoMode && COMMANDER_BY_ID[match.players[director.quote.owner].commanderId] && (
@@ -2020,6 +2026,7 @@ export function BattlePage() {
               commander={COMMANDER_BY_ID[match.players[director.quote.owner].commanderId]!}
               text={director.quote.text}
               duel={Boolean(director.exchange)}
+              aside={finaleOn}
               mine={director.quote.owner === ME}
               rank={director.quote.owner === ME ? rank.name : undefined}
             />
@@ -2536,6 +2543,10 @@ export function BattlePage() {
 
       {homeward.length > 0 && <CardsHome cards={homeward} faction={commander?.faction ?? 'fury'} onDone={landHomeward} />}
 
+      {finaleOn && store.finale && (
+        <FinaleScene finale={store.finale} match={match} me={ME} muted={preferences.muted} reduceFlashes={Boolean(preferences.reduceFlashes)}
+          durationMs={eventDuration({ id: 'final', type: 'victory', durationMs: 900 }, preferences)} />
+      )}
       {finishing && COMMANDER_BY_ID[match.players[ME].commanderId] && (
         <FinishingBlow
           commander={COMMANDER_BY_ID[match.players[ME].commanderId]!}
@@ -2571,6 +2582,7 @@ export function BattlePage() {
           achievements={recorder.achievements}
           healthHistory={store.healthHistory}
           bestPlay={store.bestPlay}
+          finale={store.finale}
           isPvp={Boolean(room)}
           isTower={isTowerMatch}
           isLeague={isLeagueMatch}

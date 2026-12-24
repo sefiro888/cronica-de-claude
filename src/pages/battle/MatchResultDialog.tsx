@@ -6,6 +6,7 @@ import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, contributionScore, matchMvp
 import type { Achievement } from '../../store/achievements'
 import type { DailyChallenge } from '../../store/dailyChallenge'
 import type { BestPlay, HealthSnapshot } from '../../store/match'
+import { finaleLine, type Finale } from '../../battle/finale'
 import type { RecordSummary } from '../../store/records'
 import { HealthChart } from './HealthChart'
 import { miniArt, withBase } from '../../utils/assets'
@@ -36,6 +37,8 @@ interface MatchResultDialogProps {
   achievements: readonly Achievement[]
   healthHistory: readonly HealthSnapshot[]
   bestPlay?: BestPlay
+  /** Cómo se ha ganado; falta si la partida se recuperó ya terminada. */
+  finale?: Finale
   isPvp: boolean
   /** En PvP: si este lado ya pidió la revancha y si la pidió el rival. */
   rematchSelf: boolean
@@ -171,7 +174,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         <ResultHero match={props.match} me={props.me} won={won} reducedMotion={props.reducedMotion} />
         <small>{practice ? `Prueba desde el turno ${props.practiceTurn}` : 'La crónica ha concluido'}</small>
         <h2>{won ? 'Victoria' : 'Derrota'}</h2>
-        <p>{outcomeLine(props.match, won)}</p>
+        <p>{props.finale ? finaleLine(props.finale, props.me) : outcomeLine(props.match, won)}</p>
         {won && !practice && !props.isPvp && rival && <p className={heroStyles.farewell} data-testid="despedida-rival"><b>{rival.name}:</b> «{rivalFarewell(rival.faction, kept)}»</p>}
         {habit && <p className={heroStyles.habit} data-testid="mania-descubierta"><b>Le has pillado la manía.</b> {habit.tell} <em>{habit.answer}</em></p>}
         <div className={styles.resultStats}>

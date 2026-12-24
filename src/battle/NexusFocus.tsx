@@ -18,6 +18,8 @@ interface FocusRun {
   readonly fromTarget: Vector3
   readonly destination: Vector3
   readonly focus: Vector3
+  /** Cuánto tiembla: nada si se apaga solo o si se ha ganado por el centro. */
+  readonly quake: number
   viewport: string
   returning?: { readonly start: number; readonly position: Vector3; readonly target: Vector3 }
 }
@@ -74,7 +76,9 @@ export function NexusFocus({ event, localPlayerId, reducedMotion, photoMode }: {
     const viewport = `${size.width}x${size.height}`
     const player = request?.targetId === 'player-nexus' ? 'player' : request?.targetId === 'ai-nexus' ? 'ai' : undefined
     if (request && player && run.current?.id !== request.id) {
-      const focus = new Vector3(0, 0.85, nexusWorldZ(player) * (localPlayerId === 'ai' ? -1 : 1))
+      // Si se gana por el centro no cae ningún Nexo: la cámara mira lo que se ha conquistado.
+      const center = request.effectId === 'center-victory'
+      const focus = center ? new Vector3(0, 0.3, 0) : new Vector3(0, 0.85, nexusWorldZ(player) * (localPlayerId === 'ai' ? -1 : 1))
       const direction = camera.position.clone().sub(orbit.target).normalize()
       const distance = Math.max(5.4, Math.min(6.2, camera.position.distanceTo(orbit.target) * 0.5))
       run.current = {
@@ -83,7 +87,8 @@ export function NexusFocus({ event, localPlayerId, reducedMotion, photoMode }: {
         originalTarget: run.current?.originalTarget.clone() ?? orbit.target.clone(),
         enabled: run.current?.enabled ?? orbit.enabled,
         from: camera.position.clone(), fromTarget: orbit.target.clone(),
-        destination: focus.clone().addScaledVector(direction, distance), focus, viewport,
+        destination: focus.clone().addScaledVector(direction, center ? distance * 1.35 : distance), focus, viewport,
+        quake: center || request.effectId === 'fatigue-victory' ? 0 : 1,
       }
     }
     const current = run.current
@@ -125,7 +130,7 @@ export function NexusFocus({ event, localPlayerId, reducedMotion, photoMode }: {
       // Nexo caído despacio (hasta ~0,4 rad) en vez de quedarse quieta.
       const orbitAngle = ease((progress - BURST) / (1 - BURST)) * 0.4
       if (orbitAngle > 0) camera.position.sub(current.focus).applyAxisAngle(UP, orbitAngle).add(current.focus)
-      quake(camera, (progress - BURST) * NEXUS_FALL, 1)
+      quake(camera, (progress - BURST) * NEXUS_FALL, current.quake)
     }
     camera.lookAt(orbit.target)
     camera.updateMatrixWorld()

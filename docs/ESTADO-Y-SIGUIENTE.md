@@ -10,6 +10,13 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   `clipPaint.ts` compone portada, golpe y cierre. `clipRecorder.ts` comprime fotograma a fotograma y
   `src/utils/mp4.ts` escribe un MP4 normal: el grabador del navegador perdía los primeros cinco
   segundos mientras arrancaba el codificador, y daba archivos a trozos que no abren todos los programas.
+- **Un final para cada forma de ganar** (G35): `src/battle/finale.ts` lee la última jugada y dice si fue un golpe,
+  un hechizo, una llegada, la orden del comandante, algo que ya estaba en la mesa, el agotamiento, el centro o la
+  Hybris; `src/pages/battle/FinaleScene.tsx` lo cuenta mientras cae el Nexo (marca según el arma, sello, ceniza,
+  grietas; doble latido si gana con 3 de Vida o menos). El Nexo que se agota ya no estalla: se apaga y se deshace.
+  Si se gana por el centro la cámara mira el centro, no un Nexo que sigue en pie. Solo presentación.
+- **Taller de Mazos**: los consejos de encima de la lista cambian de alto al tocar el mazo y la corrían hasta 84 px;
+  el segundo clic quitaba otra carta. `DeckEditor` compensa el desplazamiento.
 - **Dos cartas corregidas**, encontradas por Codex: la Hidra de Lerna crecía sin subir su Vida máxima
   y el Pegaso de Corinto se quedaba en 5/4. Prueba en `olimpo-metamorfosis.test.ts`.
 - **Decisión del propietario**: las imágenes las hace Codex y los vídeos Gemini. Los recortes del bestiario
