@@ -22,8 +22,11 @@ Fase 19 del plan, entera. Con ella quedan hechas las 50 ideas G1–G50 salvo el 
   Oriel cortado y elecciones vacías. `dropSpentDecisions` en `engine.ts` retira del motor la elección que se quedó sin
   opciones antes de tocarle. La partida de Furia contra Grillete (semilla 106) que vio parada llega al final (turno 48,
   7 minutos): lo que fallaba era el piloto de su prueba. «Ambos Nexos en 0» era una mala lectura: la gráfica decía 3 y 0.
-- **Pruebas**: PRUEBAS_PENDIENTES
-- **Publicado**: PUBLICADO_PENDIENTE
+- **Pruebas**: tipos y estilo limpios, 2.684 unitarias en verde y, en navegador, lo tocado: mando, jugadores, portada, resultado,
+  caída del Nexo, historial, batalla, Liga, Torre, lecciones y la sala real con dos jugadores. `partida-completa` se quedó
+  sin tiempo: esa partida (Furia contra Grillete, semilla 106) dura ahora 48 turnos; aparte, llegó al final. El mando se ha
+  probado simulado, no con uno de verdad.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`
 
 ## Tu estandarte, la hora de verdad y las llamadas (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -44,8 +47,9 @@ Fase 18 del plan, entera.
 - **Sonido de noche** (G42): compresor y volumen aparte en `nightSound.ts`; apagado por defecto.
 - **Puntero de tu pueblo** (G43): `src/layout/factionCursor.ts`. En los estilos ya no se escribe `cursor: pointer`, sino
   `var(--cursor-press, pointer)`; en reposo, `var(--cursor-rest, default)`.
-- **Pruebas**: PRUEBAS_PENDIENTES
-- **Publicado**: PUBLICADO_PENDIENTE
+- **Pruebas**: 2.663 unitarias en verde y 26 archivos de navegador; los dos fallos que quedaron eran esperas cortas con el equipo
+  cargado, repetidos después en verde.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main`
 
 ## El vídeo de tu mejor jugada, y las imágenes para Codex (24 de diciembre de 2026, Claude) — VIGENTE
 
