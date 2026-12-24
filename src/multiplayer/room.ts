@@ -18,6 +18,11 @@ export interface Room {
   getStatus: () => RoomStatus
   /** Motivo del fallo cuando el estado es 'error', para poder explicarlo. */
   getError: () => string | undefined
+  /**
+   * El rival está dentro con otra versión del juego. Con reglas distintas a cada
+   * lado, la partida se tuerce a mitad sin que nadie entienda por qué.
+   */
+  hasVersionGap: () => boolean
   /** Se dispara cuando el otro jugador entra o sale de la sala. */
   onStatusChange: (listener: (status: RoomStatus) => void) => () => void
   /** Envía un mensaje arbitrario al otro jugador (para la sincronización de la partida). */
@@ -55,6 +60,7 @@ const connect = (code: string, role: RoomRole): Room => {
   const releaseUpdates = holdUpdates()
   let status: RoomStatus = 'waiting'
   let errorReason: string | undefined
+  let versionGap = false
   const statusListeners = new Set<(status: RoomStatus) => void>()
   const setStatus = (next: RoomStatus) => {
     if (status === next) return
@@ -67,8 +73,10 @@ const connect = (code: string, role: RoomRole): Room => {
   })
 
   channel.on('presence', { event: 'sync' }, () => {
-    const state = channel.presenceState()
+    const state = channel.presenceState<{ readonly version?: string }>()
     const peers = Object.keys(state).filter((key) => key !== selfId)
+    // Las versiones anteriores a este aviso no dicen cuál son: también es otra.
+    versionGap = peers.some((key) => Array.isArray(state[key]) && state[key].some((peer) => peer.version !== __APP_VERSION__))
     setStatus(peers.length > 0 ? 'connected' : 'waiting')
   })
 
@@ -96,7 +104,7 @@ const connect = (code: string, role: RoomRole): Room => {
       subscribed = true
       clearTimeout(timeout)
       errorReason = undefined
-      channel.track({ role })
+      channel.track({ role, version: __APP_VERSION__ })
       return
     }
     if (subscribeStatus === 'CHANNEL_ERROR') {
@@ -115,6 +123,7 @@ const connect = (code: string, role: RoomRole): Room => {
     role,
     getStatus: () => status,
     getError: () => (status === 'error' ? errorReason : undefined),
+    hasVersionGap: () => status === 'connected' && versionGap,
     onStatusChange: (listener) => {
       statusListeners.add(listener)
       return () => statusListeners.delete(listener)

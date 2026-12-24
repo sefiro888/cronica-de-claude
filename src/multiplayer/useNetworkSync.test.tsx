@@ -12,7 +12,7 @@ function fakeRoom(role: RoomRole, status: RoomStatus = 'connected') {
   const send = vi.fn()
   const room: Room = {
     code: 'TESTX', role, send,
-    getStatus: () => status, getError: () => undefined,
+    getStatus: () => status, getError: () => undefined, hasVersionGap: () => false,
     onStatusChange: () => () => undefined,
     onMessage: (event, callback) => { listeners.set(event, callback); return () => { listeners.delete(event) } },
     leave: () => undefined,

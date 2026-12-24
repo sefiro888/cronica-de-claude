@@ -167,9 +167,15 @@ export function MultiplayerPage() {
               <span>Comprueba tu conexión, sal de la sala y vuelve a intentarlo. Si sigue igual, el servidor puede estar en pausa; mientras tanto puedes jugar contra la IA con normalidad.</span>
             </div>
           )}
+          {status === 'connected' && room.hasVersionGap() && (
+            <div className={styles.connectionError} role="alert">
+              <strong>Tu rival y tú tenéis versiones distintas del juego.</strong>
+              <span>Las reglas podrían no coincidir y la partida fallar a medias. Salid los dos de la sala, recargad la página con F5 y volved a entrar.</span>
+            </div>
+          )}
           <p className={styles.note}>Juegas con <strong>{ownCommander.name}</strong> ({FACTION_BY_ID[ownDeck.faction].name}).</p>
           {mode === 'joining' && <p className={styles.note}>Campo elegido por el anfitrión · {SCENARIO_ATLAS.find((scene) => scene.id === sharedScenario)?.name ?? 'Esperando selección…'}</p>}
-          {status === 'connected' && <button className={styles.enterButton} onClick={enterBattle}>Entrar a la batalla</button>}
+          {status === 'connected' && <button className={styles.enterButton} onClick={enterBattle}>{room.hasVersionGap() ? 'Entrar de todos modos' : 'Entrar a la batalla'}</button>}
           <button className={styles.leaveButton} onClick={handleLeave}>Salir de la sala</button>
         </div>
       )}

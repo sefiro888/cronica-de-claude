@@ -92,7 +92,7 @@ describe('sala de multijugador', () => {
     // guardado con espacios o en minúsculas apunte al mismo canal.
     expect(room.code).toBe('ABC9K')
     channelState.onSubscribe?.('SUBSCRIBED')
-    expect(channelState.tracked).toEqual([{ role: 'host' }])
+    expect(channelState.tracked).toEqual([{ role: 'host', version: __APP_VERSION__ }])
   })
 
   it('salir de la sala no deja el aviso de tiempo agotado pendiente', () => {
@@ -101,5 +101,22 @@ describe('sala de multijugador', () => {
     room.leave()
     vi.advanceTimersByTime(60_000)
     expect(room.getStatus()).toBe('closed')
+  })
+
+  it('avisa si el rival juega con otra versión, y también si la suya no lo dice', () => {
+    const room = createRoom()
+    channelState.onSubscribe?.('SUBSCRIBED')
+    expect(channelState.tracked[0]).toMatchObject({ version: __APP_VERSION__ })
+    const enters = (peer: object) => {
+      channelState.presence = { otro: [peer] }
+      channelState.handlers['presence:sync']?.({})
+      return [room.getStatus(), room.hasVersionGap()]
+    }
+    expect(enters({ role: 'guest', version: __APP_VERSION__ })).toEqual(['connected', false])
+    expect(enters({ role: 'guest', version: '2026-12-01 · abc1234' })).toEqual(['connected', true])
+    expect(enters({ role: 'guest' })).toEqual(['connected', true])
+    channelState.presence = {}
+    channelState.handlers['presence:sync']?.({})
+    expect(room.hasVersionGap()).toBe(false)
   })
 })
