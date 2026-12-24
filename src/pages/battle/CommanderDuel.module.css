@@ -16,6 +16,8 @@
 .identity p { margin: 5px 0 8px; color: #c5bba4; font-size: 10px; line-height: 1.3; }
 .faction { color: color-mix(in srgb, var(--commander-accent) 65%, #f3e5bd); font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .wing[data-rival] { text-align: left; }
+.wing[data-veiled] { background: radial-gradient(circle at 76% 45%, #35405e, #141826 48%, #0c1019 80%); }
+.wing[data-veiled] > b { position: absolute; inset: 0 9% 0 auto; display: grid; place-items: center; color: #dfe8ff; font: 400 130px/1 var(--display); text-shadow: 0 0 34px #6f93ea; }
 .wing[data-rival] .art { inset: 0 0 0 auto; }
 .wing[data-rival] .engraving { background: linear-gradient(-90deg, #070a1100 8%, #080d1480 40%, #080d14f7 70%), linear-gradient(0deg, #080b14b3, transparent 45%); }
 .wing[data-rival] .identity { left: 18px; right: auto; }

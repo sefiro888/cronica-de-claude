@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { FactionAdvisor } from './FactionAdvisor'
 import { rivalSummary } from './rivalSummary'
 import { RIVAL_TIPS } from './rivalTips'
+import { nemesisOf } from '../progress/rivalMemory'
 import { useKeepsakes, versusTally } from '../store/keepsakes'
 import { DECK_DESCRIPTIONS, DECK_SHOWCASE, PERSONALITIES } from './play/playContent'
 import { FactionRoster, type RosterSide } from './play/FactionRoster'
@@ -17,7 +18,7 @@ import { preloadBattleAssets } from '../battle/preloadBattleAssets'
 import { CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTION_BY_ID, OPTIONAL_RULES, STARTER_DECKS, commanderForDeck } from '../game'
 import { FACTION_LESSONS, LESSONS } from '../game/tutorialLessons'
 import { adaptiveDifficulty } from '../store/adaptiveDifficulty'
-import { DIFFICULTY_OPTIONS, MIRROR_RIVAL, usePreferences, type RivalPersonality, type ScenarioId } from '../store/preferences'
+import { DIFFICULTY_OPTIONS, HIDDEN_RIVAL, MIRROR_RIVAL, usePreferences, type RivalPersonality, type ScenarioId } from '../store/preferences'
 import { useRecords } from '../store/records'
 import { useProgress } from '../progress/store'
 import { factionRankLine, rankFromWins } from '../store/factionRank'
@@ -48,6 +49,7 @@ export function PlayPage() {
   const commander = commanderForDeck(deck, preferences.commanderByDeck[deck.id])
   const leaders = COMMANDERS.filter((option) => option.faction === deck.faction)
   const mirror = preferences.opponentDeckId === MIRROR_RIVAL
+  const hidden = preferences.opponentDeckId === HIDDEN_RIVAL
   // Elegir para uno mismo la facción que tenía el rival la deja sin dueño al
   // otro lado: la partida sortea otra, y aquí se enseña eso mismo.
   const rival = useMemo(
@@ -62,7 +64,9 @@ export function PlayPage() {
   const summary = useMemo(() => rival && rivalSummary(rival), [rival])
   const versus = useKeepsakes((state) => state.versus)
   const history = useRecords((state) => state.records)
-  const score = rival && versusTally({ versus }, history)[rival.faction]
+  const tally = versusTally({ versus }, history)
+  const score = rival && tally[rival.faction]
+  const nemesis = Boolean(rival) && nemesisOf(tally) === rival?.faction
   const scene = SCENARIO_ATLAS.find((entry) => entry.id === resolveScenario(preferences.scenario, deck.faction))
   const candidates = useMemo(() => STARTER_DECKS.filter((candidate) => candidate.id !== deck.id).map((candidate) => commanderForDeck(candidate, undefined)), [deck.id])
   const difficulty = DIFFICULTY_OPTIONS.find((option) => option.value === preferences.aiDifficulty)
@@ -70,8 +74,9 @@ export function PlayPage() {
   const rivalPicker = (
     <label className={stage.rivalSelect}>
       <span>Rival</span>
-      <select id="rival" value={rival || mirror ? preferences.opponentDeckId : 'random'} onChange={(event) => preferences.setOpponentDeck(event.target.value)}>
+      <select id="rival" value={rival || mirror || hidden ? preferences.opponentDeckId : 'random'} onChange={(event) => preferences.setOpponentDeck(event.target.value)}>
         <option value="random">Al azar</option>
+        <option value={HIDDEN_RIVAL}>Tapado · no sabrás quién es</option>
         <option value={MIRROR_RIVAL}>Espejo · tu propio mazo</option>
         {STARTER_DECKS.filter((candidate) => candidate.id !== deck.id).map((candidate) => (
           <option key={candidate.id} value={candidate.id}>
@@ -159,7 +164,7 @@ export function PlayPage() {
           </div>
 
           {rival
-            ? <Fighter side="rival" label="Tu rival" commander={COMMANDER_BY_ID[rival.commanderId] ?? commander} title={rival.name}>
+            ? <Fighter side="rival" label={nemesis ? 'Tu rival · tu némesis' : 'Tu rival'} commander={COMMANDER_BY_ID[rival.commanderId] ?? commander} title={rival.name}>
               <p className={stage.description}>{DECK_DESCRIPTIONS[rival.faction]}</p>
               {summary && (
                 <div className={stage.scouting} data-testid="rival-summary">
@@ -176,9 +181,9 @@ export function PlayPage() {
                 <p className={stage.description}>Tus mismas cartas y tu mismo comandante, en manos de la IA. Solo cuenta jugar mejor.</p>
                 {rivalPicker}
               </Fighter>
-              : <MysteryRival candidates={candidates}>
+              : <MysteryRival candidates={candidates} hidden={hidden}>
                 {/* El número sale del catálogo para que no se quede viejo. */}
-                <p className={stage.description}>Se sortea entre las otras {STARTER_DECKS.length - 1} facciones al empezar.</p>
+                <p className={stage.description}>{hidden ? 'Eliges tu mano y juegas tu primer turno a ciegas: el rival se descubre cuando le toca jugar.' : `Se sortea entre las otras ${STARTER_DECKS.length - 1} facciones al empezar.`}</p>
                 {rivalPicker}
               </MysteryRival>}
         </div>

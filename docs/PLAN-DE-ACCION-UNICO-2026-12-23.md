@@ -417,7 +417,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 ## FASE 11 · Calidad y entrega
 
 - 🟡 11.1 (F92–F99) Calidad que se comprueba sola:
-  - prueba de una partida completa contra la IA (pendiente: Claude);
+  - prueba de una partida completa contra la IA (hecha: `e2e/partida-completa.spec.ts`);
   - capturas de referencia por escenario (pendiente: encargado a Codex el 24 dic.);
   - versión visible en Ajustes;
   - prueba de accesibilidad;
@@ -448,10 +448,12 @@ esquiva animada mentiría sobre lo que ha pasado.
 > estrategia del jugador» y «que no te quedes sin cartas». Esta fase va **antes** que las
 > ideas G. Se mide con partidas simuladas y se corrige lo que decida la suerte por el jugador.
 
-- ⬜ 13.1 Ventaja de empezar: los dos asientos con las mismas opciones de ganar.
-- ⬜ 13.2 Cartas útiles para los dos: turnos en blanco, y diferencia de cartas entre un bando y el otro.
-- ⬜ 13.3 Partidas que se deciden jugando: que ir perdiendo tenga remedio y ganar no sea una bola de nieve.
-- ⬜ 13.4 Pueblos descolgados: revisar los que ganan mucho más o mucho menos que el resto, primero por fallos y textos y después por cifras.
+- 🟢 13.1 Ventaja de empezar: los dos asientos con las mismas opciones de ganar.
+  Hecho: quien juega segundo tiene 1 Esencia más en sus 4 primeros turnos. Abrir ganaba 60–64 %; ahora 49–54 %.
+- 🟢 13.2 Cartas útiles para los dos: turnos en blanco, y diferencia de cartas entre un bando y el otro.
+- 🟢 13.3 Partidas que se deciden jugando: que ir perdiendo tenga remedio y ganar no sea una bola de nieve.
+- 🟢 13.4 Pueblos descolgados: revisar los que ganan mucho más o mucho menos que el resto, primero por fallos y textos y después por cifras.
+  Hecho: costes de 1 en 1 en pocas cartas por pueblo y diez mazos iniciales retocados. Conviene volver a medir cuando se añadan cartas.
 - ⬜ 13.5 Pensar tiene premio: comprobar que quien juega mejor gana casi siempre, con cualquier pueblo.
 
 ---
@@ -471,46 +473,46 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 15 · Entender y decidir mejor
 
-- ⬜ 15.1 (G44) **Copia de seguridad** de todo tu progreso en un archivo.
-- ⬜ 15.2 (G17) **¿Quién llega aquí?**: qué unidades tuyas alcanzan una casilla o un enemigo.
-- ⬜ 15.3 (G18) **Efectos en marcha** de los dos bandos y cuándo se acaban.
-- ⬜ 15.4 (G19) **Quién ayuda a quién**: hilos de luz entre las unidades que se dan fuerza.
-- ⬜ 15.5 (G23) **Ajustes sin salir** de la batalla.
-- ⬜ 15.6 (G22) **¿Qué venía después?**: las cinco cartas siguientes de cada mazo al terminar.
-- ⬜ 15.7 (G20) **Volver a intentarlo** desde el turno que elijas, contra la IA y sin premios.
-- ⬜ 15.8 (G21) **Los tres momentos de la partida** y qué otra cosa se podía hacer.
-- ⬜ 15.9 (G46) **Botón «Esto está mal»** que guarda la posición exacta.
-- ⬜ 15.10 (G47) **Notas de juego** sobre las cartas mientras juegas.
+- 🟢 15.1 (G44) **Copia de seguridad** de todo tu progreso en un archivo.
+- 🟢 15.2 (G17) **¿Quién llega aquí?**: qué unidades tuyas alcanzan una casilla o un enemigo.
+- 🟢 15.3 (G18) **Efectos en marcha** de los dos bandos y cuándo se acaban.
+- 🟢 15.4 (G19) **Quién ayuda a quién**: hilos de luz entre las unidades que se dan fuerza.
+- 🟢 15.5 (G23) **Ajustes sin salir** de la batalla.
+- 🟢 15.6 (G22) **¿Qué venía después?**: las cinco cartas siguientes de cada mazo al terminar.
+- 🟢 15.7 (G20) **Volver a intentarlo** desde el turno que elijas, contra la IA y sin premios.
+- 🟢 15.8 (G21) **Los tres momentos de la partida** y qué otra cosa se podía hacer.
+- 🟢 15.9 (G46) **Botón «Esto está mal»** que guarda la posición exacta.
+- 🟢 15.10 (G47) **Notas de juego** sobre las cartas mientras juegas.
 
 ---
 
 ## FASE 16 · Mazos y colección con más miga
 
-- ⬜ 16.1 (G11) **Las cuentas del mazo**: con qué empiezas y cuándo ves cada carta.
-- ⬜ 16.2 (G12) **Puntos flacos del mazo**, con un consejo claro.
-- ⬜ 16.3 (G13) **Termínamelo**: completar un mazo empezado con tus cartas.
-- ⬜ 16.4 (G45) **Tú contra cada pueblo**: tu tanteo y un consejo para los difíciles.
-- ⬜ 16.5 (G9) **Cuaderno de combinaciones** que se descubren jugando.
-- ⬜ 16.6 (G10) **Lista de deseos** de tres cartas.
-- ⬜ 16.7 (G15) **Sobre a elegir** cada diez.
-- ⬜ 16.8 (G14) **Tu vitrina** en la portada del Álbum.
-- ⬜ 16.9 (G16) **Diario de hallazgos** de cada carta.
+- 🟢 16.1 (G11) **Las cuentas del mazo**: con qué empiezas y cuándo ves cada carta.
+- 🟢 16.2 (G12) **Puntos flacos del mazo**, con un consejo claro.
+- 🟢 16.3 (G13) **Termínamelo**: completar un mazo empezado con tus cartas.
+- 🟢 16.4 (G45) **Tú contra cada pueblo**: tu tanteo y un consejo para los difíciles.
+- 🟢 16.5 (G9) **Cuaderno de combinaciones** que se descubren jugando.
+- 🟢 16.6 (G10) **Lista de deseos** de tres cartas.
+- 🟢 16.7 (G15) **Sobre a elegir** cada diez.
+- 🟢 16.8 (G14) **Tu vitrina** en la portada del Álbum.
+- 🟢 16.9 (G16) **Diario de hallazgos** de cada carta.
 
 ---
 
 ## FASE 17 · Rivales con memoria y un mundo que contar
 
-- ⬜ 17.1 (G24) **Un rival que se acuerda de ti.**
-- ⬜ 17.2 (G25) **Tu némesis**, con su propia escena al vencerla.
-- ⬜ 17.3 (G26) **Rival tapado** hasta su primera carta.
-- ⬜ 17.4 (G27) **Manías de cada comandante** que se pueden descubrir.
-- ⬜ 17.5 (G28) **El libro de cada pueblo**, cuatro páginas ilustradas.
-- ⬜ 17.6 (G29) **Mapa de alianzas y odios.**
+- 🟢 17.1 (G24) **Un rival que se acuerda de ti.**
+- 🟢 17.2 (G25) **Tu némesis**, con su propia escena al vencerla.
+- 🟢 17.3 (G26) **Rival tapado** hasta su primera carta.
+- 🟢 17.4 (G27) **Manías de cada comandante** que se pueden descubrir.
+- 🟢 17.5 (G28) **El libro de cada pueblo**, cuatro páginas ilustradas.
+- 🟢 17.6 (G29) **Mapa de alianzas y odios.**
 - ⬜ 17.7 (G30) **Bestiario a escala.**
-- ⬜ 17.8 (G31) **Cartas de tu comandante** en los momentos señalados.
-- ⬜ 17.9 (G32) **Personajes que se conocen** y se hablan al enfrentarse.
-- ⬜ 17.10 (G33) **La carta del día** en Inicio.
-- ⬜ 17.11 (G34) **Fiestas del calendario.**
+- 🟢 17.8 (G31) **Cartas de tu comandante** en los momentos señalados.
+- 🟢 17.9 (G32) **Personajes que se conocen** y se hablan al enfrentarse.
+- 🟢 17.10 (G33) **La carta del día** en Inicio.
+- 🟢 17.11 (G34) **Fiestas del calendario.**
 
 ---
 

@@ -1,0 +1,22 @@
+.stage { position: absolute; z-index: 7; inset: 0; display: grid; align-content: center; justify-items: center; gap: 4px; overflow: hidden; pointer-events: none; border-radius: inherit; text-align: center; background: radial-gradient(ellipse 90% 80% at 50% 40%, color-mix(in srgb, var(--theirs) 22%, #090709), #050408 74%); animation: stageLife 4200ms ease both; }
+.light { position: absolute; left: 50%; top: 40%; width: 760px; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(circle, #fffdf6 0 4%, color-mix(in srgb, var(--mine) 78%, #fff) 11%, color-mix(in srgb, var(--mine) 42%, transparent) 30%, transparent 62%); animation: lightThrough 2600ms 1500ms cubic-bezier(.2, .8, .2, 1) both; }
+.portrait { position: relative; width: 230px; height: 300px; margin-bottom: 18px; animation: shake 90ms 700ms 9 linear; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(.75) brightness(.8) contrast(1.1); }
+/* Las dos mitades siguen la misma grieta que dibuja el SVG. */
+.portrait img[data-half='left'] { clip-path: polygon(0 0, 59% 0, 48% 17%, 58% 28.5%, 41% 44.6%, 54% 57.7%, 39% 73%, 48% 84%, 41% 100%, 0 100%); animation: fallLeft 2300ms 1500ms cubic-bezier(.5, 0, .8, .5) both; }
+.portrait img[data-half='right'] { clip-path: polygon(59% 0, 100% 0, 100% 100%, 41% 100%, 48% 84%, 39% 73%, 54% 57.7%, 41% 44.6%, 58% 28.5%, 48% 17%); animation: fallRight 2300ms 1500ms cubic-bezier(.5, 0, .8, .5) both; }
+.portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: crackGone 260ms 1500ms both; }
+.portrait path { fill: none; stroke: #fffaf0; stroke-width: 3; stroke-linejoin: bevel; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px var(--mine)); animation: crack 620ms 560ms cubic-bezier(.7, 0, .3, 1) forwards; }
+.portrait path + path { stroke-width: 1.8; animation-delay: 880ms; animation-duration: 460ms; }
+.stage small { position: relative; color: #efe5cf; font: 600 18px var(--display); animation: lineIn 500ms 1900ms both; }
+.stage strong { position: relative; max-width: 92%; color: #fff8e6; font: 800 clamp(34px, 5vw, 56px)/1.05 var(--epic); text-shadow: 0 0 34px var(--mine), 0 3px 14px #000; animation: lineIn 700ms 2050ms cubic-bezier(.2, .8, .2, 1) both; }
+.debt { position: relative; margin-top: 8px; color: #f4ead2; font: 600 17px var(--display); text-shadow: 0 1px 8px #000; animation: lineIn 500ms 2350ms both; }
+@keyframes stageLife { 0% { opacity: 0; } 6%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes lightThrough { from { opacity: 0; scale: .06 .5; } 25% { opacity: 1; } to { opacity: .55; scale: 1; } }
+@keyframes shake { 0%, 100% { translate: 0; } 30% { translate: -4px 2px; } 70% { translate: 4px -2px; } }
+@keyframes crack { to { stroke-dashoffset: 0; } }
+@keyframes crackGone { to { opacity: 0; } }
+@keyframes fallLeft { 12% { opacity: 1; transform: translateX(-16px) rotate(-3deg); } to { opacity: 0; transform: translate(-190px, 190px) rotate(-38deg); } }
+@keyframes fallRight { 12% { opacity: 1; transform: translateX(16px) rotate(3deg); } to { opacity: 0; transform: translate(190px, 220px) rotate(42deg); } }
+@keyframes lineIn { from { opacity: 0; transform: translateY(10px); } }
+@media (max-height: 820px) { .portrait { width: 190px; height: 248px; } }

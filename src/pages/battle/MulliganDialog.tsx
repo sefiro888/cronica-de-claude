@@ -60,7 +60,7 @@ export function MulliganDialog({ hand, selectedIds, onToggle, onConfirm, ownComm
     <div className={styles.resultBackdrop}>
       <section ref={dialog} className={`${styles.mulligan} ${presentation.prepared}`} role="dialog" aria-modal="true"
         aria-labelledby={titleId} onKeyDown={keepFocus}>
-        {ownCommander && rivalCommander && <CommanderDuel own={ownCommander} opponent={rivalCommander}
+        {ownCommander && <CommanderDuel own={ownCommander} opponent={rivalCommander}
           scenario={scenario} reducedMotion={reducedMotion} />}
         <small>Preparación de la crónica</small>
         <h2 id={titleId}>Tu mano inicial</h2>

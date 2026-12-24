@@ -1,0 +1,47 @@
+/* Va por encima del contenido y por debajo de la cabecera. */
+.layer { position: fixed; inset: 88px 0 0; z-index: 90; overflow: hidden; pointer-events: none; contain: strict; }
+
+.garland { position: absolute; top: -3px; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 5px 5px #0009); }
+.garland path { fill: none; }
+.fir { stroke: #17352a; stroke-width: 6; }
+.needles { stroke: #3d7154; stroke-width: 13; stroke-dasharray: 1.1 2.3; }
+.needles[data-capa='1'] { stroke: #24523b; stroke-width: 9; stroke-dasharray: 1.7 1.9 .8 2.6; stroke-dashoffset: 1.3; }
+.needles[data-capa='2'] { stroke: #6fa583; stroke-width: 16; stroke-dasharray: .8 9.7 .7 13.1; }
+.cord { stroke: #5b4030; stroke-width: 1.6; }
+.bulb { filter: drop-shadow(0 0 5px var(--luz)) drop-shadow(0 0 11px var(--luz)); animation: twinkle 4.2s var(--delay) ease-in-out infinite; }
+.lamp rect { fill: #ff9b4a; filter: drop-shadow(0 0 9px #ff8a3dcc); animation: twinkle 5s var(--delay) ease-in-out infinite; }
+.lampRim { stroke: #4a2c1c; stroke-width: 3; stroke-linecap: round; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+.flake { position: absolute; top: -12px; left: var(--x); width: var(--size); height: var(--size); opacity: var(--shine); animation: fall var(--fall) var(--delay) linear infinite; }
+.flake::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #f4faff; box-shadow: 0 0 5px #dcefff99; filter: blur(var(--soft)); animation: sway calc(var(--fall) / 3) ease-in-out infinite alternate; }
+@keyframes fall { to { transform: translate3d(0, 104vh, 0); } }
+@keyframes sway { from { transform: translateX(calc(var(--sway) * -1)); } to { transform: translateX(var(--sway)); } }
+
+.burst { position: absolute; left: var(--x); top: var(--y); }
+.burst i { position: absolute; width: 26px; height: 3px; margin: -1.5px -13px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--luz) 55%, #fffaf0); box-shadow: 0 0 9px color-mix(in srgb, var(--luz) 60%, transparent); opacity: 0; animation: blast 8.1s var(--delay) cubic-bezier(.1, .7, .3, 1) infinite; }
+@keyframes blast {
+  0% { opacity: 0; transform: rotate(var(--turn)) translateX(0) scale(.6); }
+  2% { opacity: 1; }
+  16% { opacity: .95; transform: rotate(var(--turn)) translateX(var(--reach)) scale(1); }
+  30%, 100% { opacity: 0; transform: rotate(var(--turn)) translateX(calc(var(--reach) * 1.15)) scale(.2); }
+}
+
+.bonfire { position: absolute; bottom: -52px; width: 240px; height: 200px; background: radial-gradient(ellipse 50% 60% at 50% 100%, #ff8a2f66, #ff5a1f22 55%, transparent 72%); }
+.bonfire[data-side='left'] { left: -92px; }
+.bonfire[data-side='right'] { right: -92px; }
+.bonfire i { position: absolute; bottom: 14px; left: calc(50% - 32px + (var(--n) - 2) * 17px); width: 64px; height: calc(130px - (var(--n) - 2) * (var(--n) - 2) * 18px); border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%; background: linear-gradient(0deg, #fff1b8cc, #ffb340b3 26%, #ff6a24a0 58%, transparent 96%); mix-blend-mode: screen; filter: blur(5px); transform-origin: 50% 100%; animation: lick calc(.7s + var(--n) * .13s) ease-in-out infinite alternate; }
+@keyframes lick { from { transform: scale(.88, .82) skewX(-5deg); } to { transform: scale(1.05, 1.12) skewX(6deg); } }
+.spark { position: absolute; bottom: 20px; left: var(--x); width: 3px; height: 3px; border-radius: 50%; background: #ffd489; box-shadow: 0 0 7px 1px #ff8a3d; animation: soar var(--fall) var(--delay) ease-out infinite; }
+@keyframes soar { 0% { opacity: 0; } 8% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--sway), -62vh, 0); } }
+
+.lantern { position: absolute; bottom: -90px; left: var(--x); width: 38px; height: 50px; scale: var(--grow); animation: ascend var(--fall) var(--delay) linear infinite; }
+.lantern::before { content: ''; position: absolute; inset: 0; border-radius: 44% 44% 30% 30% / 40% 40% 16% 16%; background: radial-gradient(ellipse 60% 46% at 50% 82%, #fff3c4, #ffb85a 46%, #d9662a 86%); box-shadow: 0 0 26px 5px #ff9a4766; animation: sway calc(var(--fall) / 5) ease-in-out infinite alternate; }
+@keyframes ascend { 0% { opacity: 0; } 8%, 80% { opacity: .62; } 100% { opacity: 0; transform: translate3d(0, -108vh, 0); } }
+
+/* Sin movimiento queda la decoración quieta: luces encendidas, copos y faroles en el aire. */
+.layer[data-quiet] *, .layer[data-quiet] *::before { animation: none; }
+.layer[data-quiet] .flake { top: calc(var(--shine) * 100%); }
+.layer[data-quiet] .lantern { bottom: calc(var(--grow) * 62%); opacity: .7; }
+.layer[data-quiet] .spark, .layer[data-quiet] .burst { display: none; }
+@media print { .layer { display: none; } }

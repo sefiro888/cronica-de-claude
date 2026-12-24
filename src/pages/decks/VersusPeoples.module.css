@@ -7,6 +7,8 @@
 .hard strong { color: #fff3d8; font: 700 18px var(--display); }
 .hard span { margin-left: 10px; white-space: nowrap; color: #ffb59f; font: 700 16px var(--display); font-variant-numeric: tabular-nums; }
 .hard p { margin: 7px 0 12px; color: #dfd5bd; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.hard .habit { color: #cfe9d8; }
+.hard .habit b { color: #a9efc4; }
 .hard button { min-height: 38px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--accent) 70%, #fff); background: #0008; color: #fff3d8; font: 700 14px var(--display); cursor: pointer; }
 .hard button:hover { background: color-mix(in srgb, var(--accent) 40%, #0008); }
 .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }

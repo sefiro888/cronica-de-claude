@@ -1,5 +1,5 @@
 import { FactionFaces } from '../../components/FactionFaces'
-import { MIRROR_RIVAL, usePreferences } from '../../store/preferences'
+import { HIDDEN_RIVAL, MIRROR_RIVAL, usePreferences } from '../../store/preferences'
 import styles from './FactionRoster.module.css'
 
 export type RosterSide = 'own' | 'rival'
@@ -21,6 +21,7 @@ export function FactionRoster({ side, onSide }: { side: RosterSide; onSide: (sid
         {side === 'rival'
           ? <div className={styles.special}>
             <button type="button" aria-pressed={rivalDeck === 'random'} onClick={() => chooseRival('random')}>Al azar</button>
+            <button type="button" aria-pressed={rivalDeck === HIDDEN_RIVAL} title="No sabrás contra quién juegas hasta su primer turno" onClick={() => chooseRival(HIDDEN_RIVAL)}>Tapado</button>
             <button type="button" aria-pressed={rivalDeck === MIRROR_RIVAL} onClick={() => chooseRival(MIRROR_RIVAL)}>Espejo: tu propio mazo</button>
           </div>
           : <a className={styles.help} href="#antes-de-jugar">¿No sabes cuál elegir?</a>}

@@ -31,7 +31,8 @@ function CommanderWing({ commander, rival }: { readonly commander: CommanderDefi
 
 export function CommanderDuel({ own, opponent, scenario, reducedMotion }: {
   readonly own: CommanderDefinition
-  readonly opponent: CommanderDefinition
+  /** Sin él, el rival va tapado. */
+  readonly opponent?: CommanderDefinition
   readonly scenario: Exclude<ScenarioId, 'auto'>
   readonly reducedMotion: boolean
 }) {
@@ -46,7 +47,10 @@ export function CommanderDuel({ own, opponent, scenario, reducedMotion }: {
     <div className={styles.pair}>
       <CommanderWing commander={own} />
       <div className={styles.versus} aria-hidden="true"><GameIcon name="attack" /><span>Contra</span></div>
-      <CommanderWing commander={opponent} rival />
+      {opponent ? <CommanderWing commander={opponent} rival /> : <div className={styles.wing} data-rival="true" data-veiled="true">
+        <b aria-hidden="true">?</b>
+        <div className={styles.identity}><span className={styles.side}>Comandante rival</span><h3>Rival tapado</h3><p>Se descubre en su primer turno</p></div>
+      </div>}
     </div>
   </section>
 }

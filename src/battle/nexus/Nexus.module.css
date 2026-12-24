@@ -50,3 +50,8 @@
   .nexusLabel, .nexusCard [data-hit], .nexusAlertTag { animation: none !important; }
   .nexusCard [data-collapsed] { animation: none; opacity: 0; }
 }
+
+/* Rival tapado: ni retrato ni color, solo la incógnita. */
+.veiled { display: grid; justify-items: center; pointer-events: none; white-space: nowrap; }
+.veiled b { color: #eef3ff; font: 400 74px/1 var(--display); text-shadow: 0 0 22px #8fb1ff, 0 3px 10px #000; }
+.veiled span { padding: 3px 12px; border-radius: 9px; color: #f6ecd8; background: #0a0d15d6; font: 700 10.5px var(--display); }

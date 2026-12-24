@@ -63,11 +63,26 @@ function Roads({ to }: { to: readonly SceneId[] }) {
   </svg>
 }
 
-export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSelect, roads = [], children }: {
+/** Alianzas y odios del pueblo elegido (G29): un hilo hasta cada uno, con su color. */
+function Bonds({ from, to }: { from: SceneId; to: readonly { readonly id: SceneId; readonly kind: 'amistad' | 'odio' }[] }) {
+  const [x0, y0] = ATLAS_MARKERS[from]
+  return <svg className={styles.roads} viewBox={`0 0 100 ${RATIO}`} preserveAspectRatio="none" aria-hidden="true" key={from}>
+    {to.map(({ id, kind }) => {
+      const [x1, y1] = ATLAS_MARKERS[id]
+      const [ay, by] = [y0 * RATIO / 100, y1 * RATIO / 100]
+      return <path key={id} className={styles.bond} data-kind={kind} pathLength={100}
+        d={`M${x0} ${ay.toFixed(2)} Q${((x0 + x1) / 2 - (by - ay) * 0.18).toFixed(2)} ${((ay + by) / 2 + (x1 - x0) * 0.18 - 2).toFixed(2)} ${x1} ${by.toFixed(2)}`} />
+    })}
+  </svg>
+}
+
+export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSelect, roads = [], bonds = [], children }: {
   label: string
   markers: readonly { readonly id: T; readonly state?: string; readonly statusLabel?: string; readonly medal?: Medal }[]
   /** Territorios unidos al Nexo por un camino de luz. */
   roads?: readonly SceneId[]
+  /** Con quién se lleva bien o mal el territorio elegido. */
+  bonds?: readonly { readonly id: SceneId; readonly kind: 'amistad' | 'odio' }[]
   selected: T
   onSelect: (id: T) => void
   children?: ReactNode
@@ -75,6 +90,7 @@ export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSele
   return <nav className={styles.map} aria-label={label}>
     <img className={styles.mapArt} src={withBase('/assets/scenarios/atlas-del-nexo.webp')} width={1881} height={836} alt="" />
     {roads.length > 0 && <Roads to={roads} />}
+    {bonds.length > 0 && <Bonds from={selected} to={bonds} />}
     {children}
     {markers.map(({ id, state, statusLabel, medal }) => {
       const entry = SCENES.get(id)!
@@ -82,6 +98,7 @@ export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSele
       const name = `${FACTION_LABELS[entry.faction]} ${entry.name}`
       return <button type="button" key={id} className={styles.marker}
         aria-label={statusLabel ? `${name} · ${statusLabel}` : name} aria-pressed={id === selected}
+        data-bond={bonds.find((bond) => bond.id === id)?.kind}
         data-state={state} onClick={() => onSelect(id)}
         style={{ '--map-x': `${x}%`, '--map-y': `${y}%`, '--scene-accent': entry.accent } as CSSProperties}>
         <span className={styles.medallion}><FactionSigil faction={entry.faction} decorative /></span>

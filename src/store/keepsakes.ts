@@ -35,6 +35,8 @@ interface KeepsakesState {
   readonly combos: readonly ComboNote[]
   /** Combinaciones nuevas de la última partida. No se guarda: alimenta la pantalla final. */
   readonly freshCombos: readonly ComboNote[]
+  /** El pueblo que era tu némesis y acabas de vencer, con las veces que te había ganado. No se guarda. */
+  readonly fallenNemesis?: { readonly faction: FactionId; readonly losses: number }
   toggleWish: (cardId: string) => void
   toggleShowcase: (cardId: string) => void
   noteMatch: (played: readonly string[], firstTime: readonly string[], outcome: Omit<Premiere, 'at'> & { readonly rival?: FactionId }) => void
@@ -97,7 +99,7 @@ export const useKeepsakes = create<KeepsakesState>()(
           freshCombos: fresh.sort((a, b) => comboWeight(b) - comboWeight(a)),
         }
       }),
-      clearFresh: () => set((state) => (state.freshCombos.length ? { freshCombos: [] } : state)),
+      clearFresh: () => set((state) => (state.freshCombos.length || state.fallenNemesis ? { freshCombos: [], fallenNemesis: undefined } : state)),
     }),
     {
       name: 'cronicas-nexo-recuerdos',

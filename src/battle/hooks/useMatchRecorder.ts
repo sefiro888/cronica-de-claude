@@ -11,7 +11,8 @@ import type { AiDifficulty } from '../../store/preferences'
 import type { FallenCount } from '../../progress/fallen'
 import { useProgress } from '../../progress/store'
 import { useRecords, type MatchRecord } from '../../store/records'
-import { useKeepsakes } from '../../store/keepsakes'
+import { useKeepsakes, versusTally } from '../../store/keepsakes'
+import { nemesisOf } from '../../progress/rivalMemory'
 import { currentTape } from '../../store/matchTape'
 import { inSlices } from '../../utils/inSlices'
 import { findCombos } from '../matchCombos'
@@ -145,6 +146,10 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     useCardStats.getState().record(played, match.winner === me)
     const opponent = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[rival].commanderId]?.faction)
     const against = opponent?.name ?? 'un rival desconocido'
+    // Antes de anotar: con esta victoria puede dejar de serlo.
+    const versus = versusTally(useKeepsakes.getState(), useRecords.getState().records.slice(1))
+    const beaten = !isPvp && match.winner === me && opponent && nemesisOf(versus) === opponent.faction ? opponent.faction : undefined
+    if (beaten) useKeepsakes.setState({ fallenNemesis: { faction: beaten, losses: versus[beaten]!.played - versus[beaten]!.won } })
     useKeepsakes.getState().noteMatch(played, played.filter((id) => !statsBefore[id]?.played), { against, won: match.winner === me, ...(opponent && !isPvp ? { rival: opponent.faction } : {}) })
     const tape = currentTape()
     if (tape) inSlices(findCombos(tape, me), (combos) => useKeepsakes.getState().noteCombos(combos, against))
@@ -155,6 +160,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     const faction = COMMANDER_BY_ID[match.players[me].commanderId]?.faction ?? PLAYABLE_FACTIONS[0]!.id
     const won = match.winner === me
     collection.grantFactionPack(faction, won ? PACKS_PER_WIN : PACKS_PER_LOSS, won ? 'Victoria' : 'Por luchar hasta el final')
+    if (beaten) collection.grantFactionPack(faction, 1, 'Has vencido a tu némesis')
     const daily = evaluateDailyChallenge(useRecords.getState().records)
     if (daily.done) collection.claimFactionPack(`reto:${daily.id}`, faction, 1, `Reto de hoy: ${daily.title}`)
     useProgress.getState().settle()

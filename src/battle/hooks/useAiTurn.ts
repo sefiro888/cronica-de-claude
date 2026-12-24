@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { chooseNextAiAction, type GameAction } from '../../game'
+import { COMMANDER_BY_ID, chooseNextAiAction, withHabit, type GameAction } from '../../game'
 import { useMatchStore } from '../../store/match'
 import { recallForAi, useAiMemory } from '../../store/aiMemory'
 import type { AiDifficulty, RivalPersonality } from '../../store/preferences'
@@ -19,6 +19,8 @@ export interface AiTurnOptions {
   personality?: RivalPersonality
   /** Usa lo que recuerda de tus partidas (2.5). */
   learns?: boolean
+  /** La IA se deja llevar por la manía de su comandante (idea G27). */
+  habits?: boolean
   delayMs: number
   /** No pensar mientras se reproducen animaciones. */
   blocked: boolean
@@ -32,7 +34,7 @@ export interface AiTurnOptions {
  * el contador de pasos y la lista de cartas descartadas no se arrastren.
  */
 export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
-  const { enabled, difficulty, delayMs, blocked, personality = 'auto', learns = false } = options
+  const { enabled, difficulty, delayMs, blocked, personality = 'auto', learns = false, habits = false } = options
   const activePlayer = useMatchStore((state) => state.match?.activePlayer)
   const turn = useMatchStore((state) => state.match?.turn)
   const winner = useMatchStore((state) => state.match?.winner)
@@ -61,10 +63,12 @@ export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
         ...(personality === 'auto' ? {} : { aiPersonality: personality }),
         ...(memory ? { aiMemory: memory } : {}),
       }
+      const habitual = (state: typeof seen, chosen: GameAction) => habits && difficulty !== 'master'
+        ? withHabit(state, chosen, COMMANDER_BY_ID[state.players.ai.commanderId]?.faction) : chosen
       const action: GameAction =
         steps.current >= MAX_AI_STEPS
           ? { type: 'end-turn', playerId: 'ai' }
-          : chooseNextAiAction(seen, skipped.current, difficulty)
+          : habitual(seen, chooseNextAiAction(seen, skipped.current, difficulty))
       const ok = stateNow.dispatch(action)
       if (!ok) {
         stateNow.setMessage(undefined)
@@ -87,7 +91,7 @@ export const useAiTurn = (options: AiTurnOptions): { reset: () => void } => {
     }
     timer = window.setTimeout(step, delay)
     return () => window.clearTimeout(timer)
-  }, [activePlayer, turn, winner, blocked, delayMs, difficulty, personality, learns, pendingCount, enabled, pendingSpark, pendingDecisions])
+  }, [activePlayer, turn, winner, blocked, delayMs, difficulty, personality, learns, habits, pendingCount, enabled, pendingSpark, pendingDecisions])
 
   const reset = () => {
     steps.current = 0

@@ -129,6 +129,9 @@
 .discardEmpty, .discardFootnote { color: #aaa59d; font-size: 12px; }
 .discardFootnote { margin: 18px 0 0; }
 .essenceNote { margin: 12px 0 0; color: #918e86; font-size: 10px; }
+.habit { margin: 12px 0 0; color: #d8d0bd; font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+.habit strong { color: #a9efc4; }
+.habit em { display: block; margin-top: 4px; color: #cfe9d8; }
 .essenceNote strong { color: var(--gold-bright); font-family: var(--display); font-size: 13px; }
 .dailyBattleNote { display: flex; align-items: center; gap: 9px; }
 .dailyBattleBadge { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 auto; border: 1px solid var(--line-bright); border-radius: 50%; color: var(--gold-bright); font-size: 11px; }

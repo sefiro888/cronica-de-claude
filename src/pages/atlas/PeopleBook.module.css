@@ -1,0 +1,41 @@
+/* Un libro de verdad sobre la mesa: papel claro, lomo hundido y la lámina a sangre. */
+.overlay { position: fixed; inset: 0; z-index: 1200; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 24px; overflow-y: auto; background: radial-gradient(ellipse 80% 70% at 50% 42%, color-mix(in srgb, var(--accent) 24%, #0d0b0df5), #060508fc 78%); perspective: 2200px; animation: enter .3s ease-out both; }
+.overlay:focus { outline: none; }
+.book { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(1120px, 94vw); aspect-ratio: 1.56; max-height: calc(100vh - 130px); padding: 12px 14px; border-radius: 8px; background: linear-gradient(90deg, #3a2417, #5a3a24 3%, #46291a 49%, #23140c 50%, #46291a 51%, #5a3a24 97%, #3a2417); box-shadow: 0 50px 90px -20px #000, 0 0 90px -30px var(--accent); transform-style: preserve-3d; }
+.leaf { position: relative; min-width: 0; min-height: 0; overflow: hidden; color: #33271a; background: radial-gradient(ellipse at 40% 30%, #f9efd8, #ecdcb9 70%, #d8c296); box-shadow: 0 0 0 1px #a88d5d, 0 3px 0 #dccba2, 0 5px 0 #b59d6d; }
+.leaf[data-side='left'] { transform-origin: 100% 50%; border-radius: 4px 0 0 4px; }
+.leaf[data-side='right'] { display: flex; flex-direction: column; padding: clamp(24px, 4.4vw, 58px) clamp(24px, 4.2vw, 60px) clamp(20px, 3vw, 40px); transform-origin: 0 50%; border-radius: 0 4px 4px 0; }
+.leaf[data-side='right'][data-way='1'] { animation: reveal .6s ease-out both; }
+.leaf[data-side='left'][data-way='1'] { animation: landLeft .6s cubic-bezier(.3, .6, .3, 1) both; }
+.leaf[data-side='right'][data-way='-1'] { animation: landRight .6s cubic-bezier(.3, .6, .3, 1) both; }
+.leaf[data-side='left'][data-way='-1'] { animation: reveal .6s ease-out both; }
+/* La sombra del lomo, a los dos lados. */
+.leaf::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, #2a180c99, #2a180c2e 7%, transparent 20%); }
+.leaf[data-side='right']::after { background: linear-gradient(90deg, #2a180c8c, #2a180c26 7%, transparent 20%); }
+.leaf > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.leaf > small { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 44px 24px 16px; color: #fff4dc; background: linear-gradient(transparent, #120a05d9); font: italic 500 16px/1.3 Georgia, serif; }
+.leaf[data-locked] > img { filter: sepia(.8) brightness(.42) blur(9px); transform: scale(1.08); }
+.seal { position: absolute; inset: 0; display: grid; place-items: center; opacity: .85; }
+.seal > * { width: 128px; height: 128px; }
+.people { display: flex; align-items: center; gap: 10px; margin: 0; color: #5d4527; font: 600 15px var(--display); }
+.numeral { position: absolute; top: clamp(16px, 3vw, 40px); right: clamp(20px, 3.4vw, 48px); color: color-mix(in srgb, var(--accent) 45%, #6b4a22); font: 400 clamp(40px, 5vw, 68px)/1 var(--epic); opacity: .55; }
+.leaf h2 { margin: clamp(18px, 5vh, 54px) 0 clamp(10px, 2vh, 20px); padding-right: 12px; color: #2a1c10; font: 700 clamp(25px, 3vw, 40px)/1.1 var(--epic); text-wrap: balance; }
+.text { margin: 0; font: 400 clamp(19px, 1.62vw, 25px)/1.6 Georgia, 'Times New Roman', serif; text-wrap: pretty; hyphens: auto; }
+.text::first-letter { float: left; margin: .06em .1em 0 0; color: color-mix(in srgb, var(--accent) 38%, #6e2f14); font: 700 3.3em/.78 var(--epic); }
+.closed { margin: 0; max-width: 30ch; color: #6a5233; font: italic 400 clamp(19px, 1.6vw, 24px)/1.5 Georgia, serif; }
+.pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.pages button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 4px; color: #f3e6c9; background: #ffffff14; font: 600 15px var(--display); cursor: pointer; }
+.pages button:hover:not(:disabled) { background: #ffffff2b; }
+.pages button:disabled { opacity: .35; cursor: default; }
+.pages .mark { min-width: 44px; padding: 8px; font: 600 18px var(--epic); }
+.pages .mark[data-locked] { color: #a79a80; background: #ffffff08; }
+.pages .mark[aria-pressed='true'] { color: #1d1206; background: #f0dfb8; }
+.pages .close { margin-left: 18px; color: #1d1206; background: #f0dfb8; }
+.pages .close:hover { background: #fff3d6 !important; }
+.pages button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+@keyframes enter { from { opacity: 0; } }
+@keyframes reveal { from { filter: brightness(.55); } }
+@keyframes landLeft { from { transform: rotateY(95deg); filter: brightness(.5); } }
+@keyframes landRight { from { transform: rotateY(-95deg); filter: brightness(.5); } }
+@media (prefers-reduced-motion: reduce) { .overlay, .leaf { animation: none !important; } }
+:global([data-motion='reduced']) .leaf { animation: none !important; }

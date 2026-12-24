@@ -80,6 +80,7 @@ import { REFLECTION_SKIP_CELLS, REFLECTION_SKIP_FALLEN, REFLECTION_SKIP_PIECES }
 import { BOARD_TILE_VARIANTS, boardTileNormal, boardTileRoughness, boardTileTexture, contactShadowTexture, glowTexture, type BoardTileStyle } from './textures'
 import styles from './Board3D.module.css'
 import { BoardDrift } from './BoardDrift'
+import { FestiveBoard } from './FestiveBoard'
 import { TerrainMarks } from './terrain/TerrainMarks'
 import { ObstacleRupture } from './terrain/ObstacleRupture'
 import { CardPlinth, CardSurfaceWear, CardWard } from './CardFinish'
@@ -88,6 +89,7 @@ import { LIVING_ART_CACHE_KEY, LIVING_ART_TIME, livingArtCompiler, livingArtRect
 import { CARD_FACE_HEIGHT, CARD_FACE_WIDTH, CARD_PLAIN_WIDTH, CARD_SCALE, CARD_STAND_RISE, CARD_STAND_TILT } from './cardStandee'
 import { RitualSeal } from './RitualSeal'
 import { Nexus } from './nexus/Nexus'
+import { VeiledNexus } from './nexus/VeiledNexus'
 import { WinnerSigil } from './nexus/WinnerSigil'
 import { NEXUS_CHARGE, NEXUS_FALL } from './nexus/nexusTimeline'
 import { BattleSkies } from './BattleSkies'
@@ -164,6 +166,8 @@ interface Board3DProps {
   state: MatchState
   /** Bando de la partida que controla este navegador: decide qué Nexo queda cerca de la cámara. */
   localPlayerId: PlayerId
+  /** «Rival tapado»: aún no se sabe contra qué pueblo se juega. */
+  rivalVeiled?: boolean
   selectedPieceId?: string
   validCells: readonly Position[]
   breakableObstacles?: readonly Position[]
@@ -2146,11 +2150,11 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       {/* En la Caldera, la costura es un río de lava que parte el tablero. */}
       {props.scenario === 'caldera' ? <Suspense fallback={<Midline terrainStyle={terrainStyle} />}><LavaRiver reducedMotion={props.reducedMotion} /></Suspense> : <Midline terrainStyle={terrainStyle}
         player={COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction}
-        rival={COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction} reducedMotion={props.reducedMotion} />}
+        rival={props.rivalVeiled ? undefined : COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction} reducedMotion={props.reducedMotion} />}
       <FactionFrame
         factions={{
           player: COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction,
-          ai: COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction,
+          ai: props.rivalVeiled ? undefined : COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction,
         }}
         reducedMotion={props.reducedMotion}
       />
@@ -2159,6 +2163,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
           de lado, la hoja baja dando tumbos. `BoardAtmosphere` solo titila en
           el sitio; esto es lo que hace que el aire del sitio se note. */}
       <BoardDrift terrainStyle={terrainStyle} quality={props.quality} reducedMotion={props.reducedMotion} />
+      <FestiveBoard terrainStyle={terrainStyle} quality={props.quality} reducedMotion={props.reducedMotion} />
       <group name={REFLECTION_SKIP_PIECES}>
       <Suspense fallback={null}>
         {props.state.board.map((piece) => (
@@ -2222,7 +2227,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
         reducedMotion={props.reducedMotion}
         terminal={terminal}
       />
-      <Nexus
+      <VeiledNexus key={`velo-${props.state.seed}`} playerId="ai" elevation={props.state.boardLayout === 'dwarven-gate' ? .42 : 0} veiled={Boolean(props.rivalVeiled)} reducedMotion={props.reducedMotion} />
+      {!props.rivalVeiled && <Nexus
         key={`nexus-ai-${props.state.seed}`}
         playerId="ai"
         elevation={props.state.boardLayout === 'dwarven-gate' ? .42 : 0}
@@ -2243,7 +2249,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
         terrainStyle={terrainStyle}
         reducedMotion={props.reducedMotion}
         terminal={terminal}
-      />
+      />}
       {rupture?.to && <ObstacleRupture accent={ruinAccent} key={`derrumbe-${rupture.id}`} event={rupture} position={rupture.to} terrainStyle={terrainStyle} scenario={props.scenario} reducedMotion={props.reducedMotion} />}
       <ArenaReaction event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <BackdropCrumble event={props.activeEvent} reducedMotion={props.reducedMotion} />

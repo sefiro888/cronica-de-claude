@@ -49,6 +49,12 @@
   text-transform: uppercase;
 }
 
+.farewell { max-width: 58ch; margin: 2px auto 0; color: #e9dcc0; font: italic 500 16px/1.4 Georgia, serif; }
+.habit { max-width: 60ch; margin: 8px auto 0; padding: 10px 16px; border-radius: 6px; color: #f3e8cd; background: #7fdba41f; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.habit b { color: #a9efc4; }
+.habit em { color: #cfe9d8; }
+.farewell b { color: #fff3d6; font-style: normal; }
+
 .embers {
   position: absolute;
   inset: -40px -120px 0;
@@ -211,6 +217,8 @@
 .progress li[data-kind='desafio'] { --tone: #ff9d5c; }
 .progress li[data-kind='medalla'] { --tone: #ffe08a; }
 .progress li[data-kind='conquista'] { --tone: #7fdba4; }
+.progress li:is([data-kind='libro'], [data-kind='carta']) { --tone: #f0dfb8; }
+.progress li a { display: block; margin-top: 3px; color: #ffe9b8; font-size: 14px; }
 .progress li[data-kind='rango'] { --tone: #fff0bd; }
 .progress li[data-kind='temporada'] { --tone: #a9dcff; }
 @keyframes progressIn { from { opacity: 0; transform: translateX(-14px); } }

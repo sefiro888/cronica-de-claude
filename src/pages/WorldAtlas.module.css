@@ -70,3 +70,10 @@
 .pulse { stroke: #fff; stroke-width: .8; stroke-dasharray: 3 97; animation: roadPulse 5s linear infinite; filter: drop-shadow(0 0 .8px var(--scene-accent)); }
 @keyframes roadPulse { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+.bond { fill: none; stroke: #8df0b4; stroke-width: 2.6px; vector-effect: non-scaling-stroke; stroke-linecap: round; filter: drop-shadow(0 0 3px #04110a) drop-shadow(0 0 2px #04110a); animation: bondDraw .8s ease-out both; }
+.bond[data-kind='odio'] { stroke: #ff6d5a; stroke-dasharray: 2.2 2.2; animation: bondShow .8s ease-out both; }
+.marker[data-bond] .medallion { box-shadow: 0 0 0 3px #8df0b4, 0 0 18px #8df0b4a6; }
+.marker[data-bond='odio'] .medallion { box-shadow: 0 0 0 3px #ff6d5a, 0 0 18px #ff6d5aa6; }
+@keyframes bondDraw { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 0; } }
+@keyframes bondShow { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bond { animation: none; } }
