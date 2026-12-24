@@ -29,4 +29,8 @@ Lint pasó. Vitest dio 2323 verdes y un tiempo agotado de Maestro (74 s para 60 
 
 Build corregido y verificado. Comparativa de 22 láminas con las diez incongruencias prioritarias corregidas, Dragón, toda Furia y los seis líderes. Usar --lamina-grande para 1536. La generación restante continúa en segundo plano por su duración. No instalar borradores sin revisar.
 
+## 24 de diciembre · 1
+
+38 láminas revisadas en la comparativa. Terminadas Furia y Arcano, Naturaleza en curso.
+
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
