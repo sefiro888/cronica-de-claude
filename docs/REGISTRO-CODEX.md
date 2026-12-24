@@ -6,7 +6,7 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | Bloque | Estado |
 | --- | --- |
 | 1 · Láminas de las fundadoras (6 comandantes y 63 cartas) | Parcial |
-| 2 · 744 cartas probadas desde su texto (16 facciones) | ⬜ |
+| 2 · 744 cartas probadas desde su texto (16 facciones) | Parcial |
 | 3 · Escenarios: capturas y losas | ⬜ |
 | 4 · Caza de fallos | ⬜ |
 | 5 · Retratos de segundos comandantes (19) | ⬜ |
@@ -32,5 +32,9 @@ Build corregido y verificado. Comparativa de 22 láminas con las diez incongruen
 ## 24 de diciembre · 1
 
 38 láminas revisadas en la comparativa. Terminadas Furia y Arcano, Naturaleza en curso.
+
+## 24 de diciembre · 2
+
+16 archivos y 909 pruebas verdes con vitest --no-isolate --maxWorkers=1. Las 744 cartas tienen comprobación básica de pago, despliegue o fuente. Se añaden casos de Guardia, Impulso, daño, robo, silencios, escudos, escrutinio y poderes. Falta cubrir los demás efectos, pasivas, condiciones especiales y extremos. No hay divergencias confirmadas en lo probado.
 
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
