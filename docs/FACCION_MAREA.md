@@ -36,13 +36,14 @@ geometría fría (eso es Arcano).
 
 ## 2. La mecánica propia: el ciclo de marea
 
-**En los turnos impares hay Bajamar; en los pares, Pleamar.** El ciclo cambia
-solo, sin que nadie lo controle, y muchas cartas de Marea hacen una cosa u otra
+**Una ronda (un turno de cada jugador) hay Bajamar y la siguiente, Pleamar**;
+la partida empieza en Bajamar. Hasta el 24 de diciembre de 2026 cambiaba con cada
+turno, y quien empezaba no veía nunca la Pleamar. El ciclo cambia solo, sin que nadie lo controle, y muchas cartas de Marea hacen una cosa u otra
 según el momento:
 
-- **Pleamar** (turnos pares): la facción golpea y cura. El agua está alta y todo
+- **Pleamar** (rondas pares): la facción golpea y cura. El agua está alta y todo
   fluye.
-- **Bajamar** (turnos impares): la facción mueve, roba y coloca. El agua se
+- **Bajamar** (rondas impares): la facción mueve, roba y coloca. El agua se
   retira y deja el fondo al descubierto.
 
 Esto obliga a **planear un turno por delante**, que es exactamente la decisión

@@ -374,7 +374,7 @@ export const COMMANDERS = [
     title: 'La que Mide',
     faction: 'olimpo',
     nexusHealth: 35,
-    rules: 'Mientras tu Hybris sea 5 o menos, tus unidades tienen +1 de Vida.',
+    rules: 'Mientras tu Hybris sea 5 o menos, tus unidades entran en juego con +1 de Vida.',
     flavor: 'No castiga la maldad. Castiga la desproporción, que es más común.',
     art: {
       webp: '/assets/cards/art/nemesis-la-que-mide.webp',
@@ -509,7 +509,7 @@ export const COMMANDERS = [
       cost: { generic: 2, colored: { forja: 1 } },
       effects: [
         { kind: 'buff-all-allies-attack', amount: 2 },
-        { kind: 'refresh-move' },
+        { kind: 'refresh-move-all' },
       ],
       effectId: 'commander-forja-power',
     },

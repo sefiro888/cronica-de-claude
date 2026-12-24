@@ -26,11 +26,8 @@ const piece = (cardId: string, x: number, y: number, owner: 'player' | 'ai' = 'a
 });
 
 describe('el ciclo de marea', () => {
-  it('alterna bajamar en impares y pleamar en pares', () => {
-    const match = baseMatch();
-    expect(tidePhase({ ...match, turn: 1 })).toBe('low');
-    expect(tidePhase({ ...match, turn: 2 })).toBe('high');
-    expect(tidePhase({ ...match, turn: 7 })).toBe('low');
+  it('cambia por rondas: los dos jugadores pasan por las dos mareas', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map((turn) => tidePhase({ turn }))).toEqual(['low', 'low', 'high', 'high', 'low', 'low', 'high', 'high']);
   });
 });
 

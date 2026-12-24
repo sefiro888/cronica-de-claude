@@ -77,6 +77,7 @@ export const CardEffectSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('shield-all-allies'), amount: z.number().int().positive() }),
   z.object({ kind: z.literal('buff-all-allies-attack'), amount: z.number().int().positive() }),
   z.object({ kind: z.literal('refresh-attack-all') }),
+  z.object({ kind: z.literal('refresh-move-all') }),
   z.object({ kind: z.literal('splash-weakest-enemy'), amount: z.number().int().positive() }),
   z.object({ kind: z.literal('destroy-all-enemy-structures'), gainEssencePerResistance: z.boolean() }),
   z.object({ kind: z.literal('offering'), cost: z.number().int().positive() }),

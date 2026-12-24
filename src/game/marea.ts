@@ -9,12 +9,12 @@ import type { BoardPiece, MatchState, PlayerId, Position } from './types';
 /**
  * Marea, «El Ciclo de las Aguas»: su mecánica propia.
  *
- * **El ciclo de marea.** En los turnos impares hay BAJAMAR; en los pares,
- * PLEAMAR. Cambia solo, nadie lo controla, y muchas cartas hacen una cosa u
+ * **El ciclo de marea.** Una ronda (un turno de cada jugador) hay BAJAMAR y
+ * la siguiente, PLEAMAR. Cambia solo, nadie lo controla, y muchas cartas hacen una cosa u
  * otra según el momento:
  *
- * - **Pleamar** (turnos pares): la facción golpea y cura. El agua está alta.
- * - **Bajamar** (turnos impares): mueve, roba y coloca. El agua se retira.
+ * - **Pleamar** (rondas pares): la facción golpea y cura. El agua está alta.
+ * - **Bajamar** (rondas impares): mueve, roba y coloca. El agua se retira.
  *
  * No guarda estado nuevo: se deduce del número de turno que el motor ya lleva.
  * Es deliberado — un ciclo que se calcula no se puede desincronizar, y evita
@@ -44,12 +44,14 @@ const opponentOf = (playerId: PlayerId): PlayerId => (playerId === 'player' ? 'a
 export type TidePhase = 'high' | 'low';
 
 /**
- * Pleamar en los turnos pares, bajamar en los impares.
+ * Va por RONDAS, no por turnos: `turn` sube con cada jugador, así que con la
+ * paridad del turno quien empezaba la partida vivía siempre en Bajamar y su
+ * rival siempre en Pleamar. Así los dos pasan por las dos.
  *
- * `turn` arranca en 1, así que el primer turno de la partida es Bajamar: la
- * facción empieza colocando y moviendo, y no puede rematar hasta el segundo.
+ * La primera ronda es Bajamar: la facción empieza colocando y moviendo, y no
+ * puede rematar hasta la segunda.
  */
-export const tidePhase = (state: MatchState): TidePhase => (state.turn % 2 === 0 ? 'high' : 'low');
+export const tidePhase = (state: Pick<MatchState, 'turn'>): TidePhase => (Math.ceil(state.turn / 2) % 2 === 0 ? 'high' : 'low');
 
 /** ¿Estamos en la fase que pide la carta? */
 export const isTide = (state: MatchState, phase: TidePhase): boolean => tidePhase(state) === phase;

@@ -1233,6 +1233,12 @@ const damagePieceDetailed = (
       next = withPlayer(next, sourceOwner, { ...next.players[sourceOwner], maeraPreyTurn: next.turn });
       next = healNexus({ ...next, mist: createMist(next.mist ?? [], target.position, sourceOwner) }, sourceOwner, 2);
     }
+    // Borrán, Yunque Vivo: la primera unidad que destruye cada turno, sea a golpes, respondiendo o con un hechizo.
+    if (dyingDefinition?.type === 'unit' && sourceOwner && sourceOwner !== target.owner
+      && next.players[sourceOwner].commanderId === 'borran-yunque-vivo' && !next.players[sourceOwner].commanderKillHealUsedThisTurn) {
+      next = withPlayer(next, sourceOwner, { ...next.players[sourceOwner], commanderKillHealUsedThisTurn: true });
+      next = healNexus(next, sourceOwner, 1);
+    }
     // Saqueo solo se dispara en el turno propio por daño atribuible a una
     // carta controlada; cada copia activa su habilidad una vez por turno.
     if (dyingDefinition?.type === 'unit' && sourceOwner && sourceCard
@@ -1455,6 +1461,9 @@ export const stabilizeFormation = (state: MatchState): MatchState => {
   return next;
 };
 
+/** Kaela, Corazón de la Caldera: el primer daño que recibe su Nexo cada turno abarata su siguiente unidad. */
+const kaelaTriggers = (hurt: PlayerState): boolean => hurt.commanderId === 'kaela-corazon-caldera' && !hurt.nexusDamagedThisTurn;
+
 /**
  * Daño al Nexo de un bando, con su contabilidad completa: estadística de daño
  * del atacante, marca de «ya sangró este turno» (pasiva de Kaela) y evento de
@@ -1476,13 +1485,11 @@ const damageNexus = (
   if (amount <= 0) return { state, lethal: false };
   const target = state.players[targetId];
   const source = state.players[sourceId];
-  const kaelaTriggers =
-    COMMANDER_BY_ID[target.commanderId]?.id === 'kaela-corazon-caldera' && !target.nexusDamagedThisTurn;
   let next = withPlayer(state, targetId, {
     ...target,
     nexusHealth: Math.max(0, target.nexusHealth - amount),
     nexusDamagedThisTurn: true,
-    unitDiscountPending: target.unitDiscountPending || kaelaTriggers,
+    unitDiscountPending: target.unitDiscountPending || kaelaTriggers(target),
   });
   next = withPlayer(next, sourceId, {
     ...source,
@@ -1574,7 +1581,8 @@ const applyOrenToll = (state: MatchState, playerId: PlayerId): MatchState => {
     ...player,
     commanderDrainCountThisTurn: (player.commanderDrainCountThisTurn ?? 0) + 1,
   });
-  next = withPlayer(next, enemyId, { ...enemy, nexusHealth: enemy.nexusHealth - 1, nexusDamagedThisTurn: true });
+  // Es una pérdida, no un daño: no gasta «la primera vez que tu Nexo reciba daño» de Kaela.
+  next = withPlayer(next, enemyId, { ...enemy, nexusHealth: enemy.nexusHealth - 1 });
   next = enqueue(next, {
     type: 'nexus-damage', actorId: playerId, targetId: `${enemyId}-nexus`,
     amount: 1, effectId: 'commander-shadow-drain', durationMs: 320,
@@ -2445,12 +2453,11 @@ const resolveSpell = (
           ...target, attackModifier: target.attackModifier + effect.amount,
         }));
       }
-    } else if (effect.kind === 'refresh-attack-all') {
-      // Elección del Campo (Hildr): mismo patrón que refresh-attack, pero
-      // sobre todas las unidades propias a la vez.
-      for (const piece of next.board.filter((candidate) => candidate.owner === caster)) {
-        next = updatePiece(next, piece.instanceId, (target) => ({ ...target, attackedThisTurn: false }));
-      }
+    } else if (effect.kind === 'refresh-attack-all' || effect.kind === 'refresh-move-all') {
+      // Elección del Campo (Hildr) y Dar cuerda (Torvald): como refresh-attack
+      // y refresh-move, pero sobre todas las unidades propias a la vez.
+      const again = effect.kind === 'refresh-attack-all' ? { attackedThisTurn: false } : { movedThisTurn: false };
+      next = { ...next, board: next.board.map((piece) => piece.owner === caster && pieceDefinition(piece)?.type === 'unit' ? { ...piece, ...again } : piece) };
     } else if (effect.kind === 'passive' && effect.id === 'survivors-permanent-attack-buff') {
       // Ocaso de los Dioses: se resuelve DESPUÉS del barrido que lo precede en
       // la misma lista de efectos, así que `next.board` ya solo contiene a
@@ -2696,7 +2703,8 @@ const applyNexusDrain = (state: MatchState, attackerOwner: PlayerId, amount: num
   const enemy = state.players[enemyId];
   if (enemy.nexusHealth <= 0) return state;
   const drained = Math.min(amount, enemy.nexusHealth);
-  let next = withPlayer(state, enemyId, { ...enemy, nexusHealth: enemy.nexusHealth - drained });
+  let next = withPlayer(state, enemyId, { ...enemy, nexusHealth: enemy.nexusHealth - drained, nexusDamagedThisTurn: true,
+    unitDiscountPending: enemy.unitDiscountPending || kaelaTriggers(enemy) });
   next = healNexus(next, attackerOwner, drained);
   next = enqueue(next, {
     type: 'nexus-damage', actorId: attackerOwner, targetId: `${enemyId}-nexus`,
@@ -3219,7 +3227,7 @@ const deployPiece = (
   // Vaelith (Bestiario): mientras controles una unidad con Guardia, sus unidades entran más duras.
   const vaelithBonus =
     commanderId === 'vaelith-la-guardabestias' && card.type === 'unit'
-    && state.board.some((piece) => piece.owner === playerId && pieceDefinition(piece)?.keywords.includes('guard'))
+    && state.board.some((piece) => piece.owner === playerId && hasKeyword(piece, 'guard'))
       ? 1
       : 0;
   // Oso Forestal / Arboleda Sagrada: cada aliada propia en juego con esta aura suma su bono
@@ -3234,19 +3242,23 @@ const deployPiece = (
   // fuentes de escudo no se acumulen sin querer.
   const marnakShield =
     commanderId === 'marnak-raiz-profunda' && card.type === 'unit' && card.keywords.includes('guard') ? 2 : 0;
+  // Nerith (Marea): con el agua alta, la primera unidad del turno entra a cubierto.
+  const nerithShield = commanderId === 'nerith-voz-de-la-resaca' && card.type === 'unit'
+    && !player.firstUnitDeployedThisTurn && tidePhase(state) === 'high' ? 2 : 0;
   const shieldAmount = Math.max(
     commanderId === 'asterin-protector-luz' && card.type === 'unit' ? 1 : 0,
+    nerithShield,
     ownShieldEffect?.kind === 'passive' ? ownShieldEffect.value ?? 1 : 0,
     marnakShield,
   );
   const asterinShield = shieldAmount > 0;
   // Borrán, Yunque Vivo: sus estructuras entran más duras de lo que dice la carta.
   const borranReinforcement = commanderId === 'borran-yunque-vivo' && card.type === 'structure' ? 2 : 0;
-  // Nyxaris y Zeph comparten la misma pasiva de tempo: la primera unidad
-  // del turno entra ya en movimiento.
-  const nyxarisRush =
-    (commanderId === 'nyxaris-heraldo-vacio' || commanderId === 'zeph-sin-orilla')
-    && card.type === 'unit' && !player.firstUnitDeployedThisTurn;
+  // Nyxaris: la primera unidad del turno entra sin mareo y puede mover y
+  // atacar. Zeph solo le da pies: se mueve, pero no ataca hasta el siguiente.
+  const firstOfTurn = card.type === 'unit' && !player.firstUnitDeployedThisTurn;
+  const nyxarisRush = firstOfTurn && commanderId === 'nyxaris-heraldo-vacio';
+  const zephRush = firstOfTurn && commanderId === 'zeph-sin-orilla';
   // Samsara — Renacer/Karma: bonos permanentes que la copia trae de vuelta de la mano.
   const renacerBonusAttack = instance.bonusAttack ?? 0;
   const renacerBonusHealth = instance.bonusHealth ?? 0;
@@ -3308,6 +3320,7 @@ const deployPiece = (
     enteredOnTurn: nyxarisRush ? state.turn - 1 : state.turn,
     statuses: asterinShield ? [{ kind: 'shielded', amount: shieldAmount }] : [],
     ...(eggs !== undefined ? { nestEggs: eggs } : {}),
+    ...(zephRush ? { grantedKeywords: ['impulse' as const] } : {}),
     ...(extraHealth > 0 ? { permanentHealthBonus: extraHealth } : {}),
     ...(permanentBonus > 0 ? { permanentAttackBonus: permanentBonus } : {}),
     ...(instance.renacerSpent ? { renacerSpent: true } : {}),
@@ -3467,7 +3480,7 @@ const deployPiece = (
   if (card.type === 'unit') {
     next = withPlayer(next, playerId, { ...next.players[playerId], firstUnitDeployedThisTurn: true });
   }
-  if (nyxarisRush) {
+  if (nyxarisRush || zephRush) {
     next = enqueue(next, {
       type: 'summon', actorId: playerId, targetId: piece.instanceId, to: position,
       effectId: 'commander-void-aura', faction: card.faction, durationMs: 300,
@@ -4319,16 +4332,6 @@ const resolveAttackOnPiece = (
     next = updatePiece(next, attackerId, grantPredation);
   }
   if (defensoraCayo && defenderCard?.type === 'unit') next = rewardKill(next, attacker, card);
-  // Pasiva de Borrán: la primera pieza que cobra su bando cada turno cura 1.
-  const borran = next.players[playerId];
-  if (
-    defensoraCayo
-    && borran.commanderId === 'borran-yunque-vivo'
-    && !borran.commanderKillHealUsedThisTurn
-  ) {
-    next = withPlayer(next, playerId, { ...borran, commanderKillHealUsedThisTurn: true });
-    next = healNexus(next, playerId, 1);
-  }
   // Aturdir: la superviviente no podrá atacar en su próximo turno (sí moverse).
   if (
     hit.dealt > 0
@@ -4537,7 +4540,9 @@ const addInfection = (state: MatchState, pieceId: string, infectorId: PlayerId):
     statuses: [...piece.statuses.filter((status) => status.kind !== 'infected'), { kind: 'infected' as const, infectorId }],
   }));
   const infector = next.players[infectorId];
-  if (infector.commanderId === 'kessra-paciente-cero' && !infector.firstInfectionDrawUsedThisTurn) {
+  // Volver a infectar a quien ya lo estaba no es una infección nueva, ni cuenta la de una aliada.
+  const fresh = target.owner !== infectorId && !target.statuses.some((status) => status.kind === 'infected');
+  if (fresh && infector.commanderId === 'kessra-paciente-cero' && !infector.firstInfectionDrawUsedThisTurn) {
     next = withPlayer(next, infectorId, { ...infector, firstInfectionDrawUsedThisTurn: true });
     next = resolveDrawAndDiscard(next, infectorId, 1, 0);
   }

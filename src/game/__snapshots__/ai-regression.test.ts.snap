@@ -99,7 +99,7 @@ exports[`banco de regresión de la IA por facción > enanos 1`] = `
 exports[`banco de regresión de la IA por facción > fimbul 1`] = `
 {
   "nexus": {
-    "fimbul": 35,
+    "fimbul": 33,
     "marea": 35,
   },
   "rival": "marea",
@@ -199,7 +199,7 @@ exports[`banco de regresión de la IA por facción > marea 1`] = `
     "marea": 35,
   },
   "rival": "hongos",
-  "turn": 43,
+  "turn": 37,
   "winner": "player",
 }
 `;

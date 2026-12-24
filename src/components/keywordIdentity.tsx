@@ -99,6 +99,7 @@ const IDENTITY: Readonly<Record<string, KeywordIdentity>> = {
   impulso: { glyph: 'bolt', color: '#ffe066', family: 'ataque' },
   congelar: { glyph: 'snow', color: '#9fe8ff', family: 'control' },
   perforar: { glyph: 'spear', color: '#ff9a62', family: 'ataque' },
+  drenar: { glyph: 'heart', color: '#b98cff', family: 'defensa' },
   'vinculo-vital': { glyph: 'heart', color: '#ff7aa8', family: 'defensa' },
   aturdir: { glyph: 'star', color: '#ffd65a', family: 'control' },
   abrasar: { glyph: 'flame', color: '#ff5a2a', family: 'control' },
