@@ -4,6 +4,9 @@ import { factionStageMusic, isFactionStage } from '../battle/scenarios/factionSt
 import { cardFrameFor } from '../presentation/cardFrames'
 import { currentAttack } from '../game/attack'
 import { FactionPowers } from './battle/FactionPowers'
+import { QuickSettings } from './battle/QuickSettings'
+import { CardVerdict } from './battle/CardVerdict'
+import { Notebook } from './battle/Notebook'
 import { tidePhase } from '../game/marea'
 import { EssenceSeal } from './battle/EssenceSeal'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
@@ -53,12 +56,13 @@ import { MovementHazardWarning } from './battle/MovementHazardWarning'
 import { useAiTurn } from '../battle/hooks/useAiTurn'
 import { useCardDrag } from '../battle/hooks/useCardDrag'
 import { cellName, useBoardCursor } from '../battle/hooks/useBoardCursor'
+import { useSettled } from '../battle/hooks/useSettled'
 import { useEventDirector } from '../battle/hooks/useEventDirector'
 import { eventDuration } from '../battle/eventTiming'
 import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
 import { preloadOpponents } from '../battle/preloadBattleAssets'
 import { downloadMatchLog, downloadTape } from '../battle/matchLog'
-import { useMatchTape } from '../store/matchTape'
+import { tapeToReview, useMatchTape } from '../store/matchTape'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
@@ -85,6 +89,8 @@ import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
 import { playSynthCue } from '../services/audio'
 import { REPLAY_MARK } from '../store/match'
 import { threatLinks } from '../battle/threats'
+import { reachSummary, whoReachesCell, whoReachesTarget } from '../battle/reach'
+import { supportsOf } from '../battle/supports'
 import { TRAIT_FX_MS, type TraitFx } from '../battle/TraitFlourish'
 import { gridToWorldX, gridToWorldZ, nexusWorldZ } from '../battle/grid/gridCoordinates'
 import { battleStrain } from '../battle/scenarios/BattleClimate'
@@ -116,6 +122,7 @@ import { EnemyPanel } from './battle/EnemyPanel'
 import { DiscardDialog } from './battle/DiscardDialog'
 import { ESSENCE_LABELS, PHASE_LABELS } from './battle/labels'
 import { MatchResultDialog } from './battle/MatchResultDialog'
+import { MatchReviewDialog } from './battle/MatchReviewDialog'
 import { MulliganDialog } from './battle/MulliganDialog'
 import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
@@ -147,6 +154,8 @@ import { loadSeenFieldTips, loadSeenTips, markFieldTipSeen, markTipSeen, nextFie
 import { useStableCallback } from '../utils/useStableCallback'
 
 const TIP_PREFIX = 'Nueva mecánica · '
+/** Lo que tiene que pararse el ratón para que el tablero conteste «¿quién llega aquí?». */
+const HOVER_REST_MS = 220
 const EMPTY_MARKS: ReadonlySet<string> = new Set()
 const EMPTY_CELLS: readonly Position[] = []
 
@@ -185,6 +194,7 @@ export function BattlePage() {
   }, [ticket])
 
   const hasTape = useMatchTape((state) => Boolean(state.opening) && state.moves.length > 0)
+  const canReview = useMatchTape((state) => Boolean(state.source)) || hasTape
   /** Con quién se juega en la sala; en solitario no hay nadie. */
   const duel = useDuel((state) => (room ? state.duel : undefined))
   const duelName = useDuel((state) => (room ? state.name.trim() : ''))
@@ -205,6 +215,12 @@ export function BattlePage() {
   const isTowerMatch = searchParams.get('tower') === '1'
   /** «?liga=1»: el partido de la jornada (o del cruce de copa) de la Liga. */
   const isLeagueMatch = searchParams.get('liga') === '1'
+  /** Volver a intentarlo desde un turno ya jugado (G20). */
+  const isRetry = searchParams.get('intento') === '1'
+  /** La mesa del intento ya está puesta y la dirección aún no ha cambiado: que nadie reparta otra. */
+  const retryOnItsWay = useRef(false)
+  const [reviewing, setReviewing] = useState(false)
+  const closeReview = useCallback(() => setReviewing(false), [])
   const leagueSeason = useLeague((state) => state.season)
   // Se calcula solo cuando cambia la temporada, no en cada redibujado de la batalla.
   const leagueNote = useMemo(() => (isLeagueMatch ? leagueStandingNote(leagueSeason) : undefined), [isLeagueMatch, leagueSeason])
@@ -268,6 +284,10 @@ export function BattlePage() {
   const finishIntro = useCallback(() => setIntroSeed(useMatchStore.getState().match?.seed), [])
   const [paceHint, setPaceHint] = useState<string>()
   const [paused, setPaused] = useState(false)
+  const [quickSettings, setQuickSettings] = useState(false)
+  const closeQuickSettings = useCallback(() => setQuickSettings(false), [])
+  const [notebook, setNotebook] = useState(false)
+  const closeNotebook = useCallback(() => setNotebook(false), [])
   const [seenPanelOpen, setSeenPanelOpen] = useState(false)
   const [tacticalHint, setTacticalHint] = useState<{ readonly advice: ExpertAdvice; readonly for: MatchState }>()
   const [focusPoint, setFocusPoint] = useState<readonly [number, number]>()
@@ -519,6 +539,12 @@ export function BattlePage() {
       }
       return
     }
+    if (retryOnItsWay.current && !isRetry) return
+    if (isRetry) {
+      retryOnItsWay.current = false
+      if (store.match?.practiceTurn === undefined) navigate('/play', { replace: true })
+      return
+    }
     // Crea partida nueva si no hay ninguna o si la que persiste en el store no
     // corresponde al mazo elegido. Sin la segunda condición, la primera facción
     // con la que se juega quedaba fija al volver a entrar con otra distinta.
@@ -574,6 +600,7 @@ export function BattlePage() {
       store.match
       && selectedDeck
       && !('towerPreparation' in store.match)
+      && store.match.practiceTurn === undefined
       && !isLeagueStamped(store.match)
       && store.match.players.player.commanderId === commanderElegido
       // Cambiar las reglas en Ajustes empieza otra partida, como cambiar de escenario.
@@ -609,7 +636,7 @@ export function BattlePage() {
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, preferences.optionalRules, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, navigate, lesson])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, preferences.optionalRules, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, isRetry, navigate, lesson])
 
   // Lección superada: se recuerda en este navegador para marcarla en «Jugar».
   useEffect(() => {
@@ -963,6 +990,34 @@ export function BattlePage() {
     return { pieceId, ...links }
   }, [match, selectedPiece, selectedCard, hoveredTargetId])
 
+  // Con las manos vacías, señalar pregunta «¿quién llega aquí?» (G17); con el
+  // ratón sobre una unidad, además, quién la ayuda y a quién ayuda (G19). Se
+  // espera a que el ratón se pare: cruzar el tablero no debe encenderlo todo.
+  // Quien ha quitado las ayudas emergentes en Ajustes tampoco quiere estas.
+  const idleHands = preferences.hintDelay !== 'never' && Boolean(match) && !match!.winner && !queueBusy && !selectedCard && !works && !choice && !drag.draggingId
+  const pointedAt = useSettled(idleHands ? aimedTargetId ?? (hoveredCell && `${hoveredCell.x},${hoveredCell.y}`) : undefined, HOVER_REST_MS)
+  const reachFocus = useMemo(() => {
+    if (!match || !pointedAt || !idleHands || selectedPiece || match.activePlayer !== ME) return undefined
+    if (pointedAt === `${RIVAL}-nexus`) {
+      const reachers = whoReachesTarget(match, ME, 'nexus')
+      return { target: { nexus: RIVAL }, reachers, text: reachSummary(reachers, 'nexus') }
+    }
+    const piece = match.board.find(({ instanceId }) => instanceId === pointedAt)
+    if (piece) {
+      if (piece.owner === ME) return undefined
+      const reachers = whoReachesTarget(match, ME, { piece })
+      return { target: piece.position, reachers, text: reachSummary(reachers, 'enemy') }
+    }
+    const [x, y] = pointedAt.split(',').map(Number)
+    if (x === undefined || y === undefined || Number.isNaN(x) || Number.isNaN(y)) return undefined
+    const reachers = whoReachesCell(match, ME, { x, y })
+    return reachers.length ? { target: { x, y }, reachers, text: reachSummary(reachers, 'cell') } : undefined
+  }, [match, pointedAt, idleHands, selectedPiece, ME, RIVAL])
+  const supports = useMemo(() => {
+    if (!match || !pointedAt || !idleHands || !match.board.some(({ instanceId }) => instanceId === pointedAt)) return undefined
+    const links = supportsOf(match, pointedAt)
+    return links.length ? { pieceId: pointedAt, links } : undefined
+  }, [match, pointedAt, idleHands])
 
   // Unidades propias que aún pueden mover o atacar: reciben un anillo de
   // disponibilidad en el tablero. Se recalcula solo cuando cambia la partida.
@@ -1418,8 +1473,7 @@ export function BattlePage() {
     leaveToHome('/play')
   }
 
-  const repeat = () => {
-    store.reset()
+  const clearTable = () => {
     setMulliganIds([])
     setFavoriteHandIds(new Set())
     setUndoState(undefined)
@@ -1427,6 +1481,25 @@ export function BattlePage() {
     ai.reset()
     recorder.reset()
     director.resetBanners()
+  }
+
+  const retryFrom = (state: MatchState) => {
+    const source = tapeToReview()
+    if (!source) return
+    setReviewing(false)
+    clearTable()
+    if (!isRetry) {
+      retryOnItsWay.current = true
+      navigate('/battle?intento=1')
+    }
+    store.startRetry(state, source)
+  }
+
+  const repeat = () => {
+    const attempt = match?.practiceTurn === undefined ? undefined : useMatchTape.getState().opening
+    if (attempt) { retryFrom(attempt); return }
+    store.reset()
+    clearTable()
     if (lesson) {
       store.startFromMatch(lesson.build())
       return
@@ -1613,7 +1686,7 @@ export function BattlePage() {
         </button>
         <div className={styles.turn} data-testid="battle-turn">
           <strong>{match.activePlayer === ME ? 'Tu turno' : 'Turno rival'}</strong>
-          <span>Turno {match.turn} · {PHASE_LABELS[match.phase] ?? match.phase}</span>
+          <span>Turno {match.turn} · {PHASE_LABELS[match.phase] ?? match.phase}{match.practiceTurn !== undefined ? ' · Prueba' : ''}</span>
         </div>
         <div className={styles.headerRight}>
         <button
@@ -1679,6 +1752,18 @@ export function BattlePage() {
         title="Glosario de términos"
       >
         §
+      </button>
+
+      <button
+        className={styles.glossaryButton}
+        type="button"
+        data-active={quickSettings || undefined}
+        onClick={() => { setNotebook(false); setQuickSettings((open) => !open) }}
+        aria-expanded={quickSettings}
+        aria-label="Ajustes rápidos"
+        title="Ajustes rápidos: sonido, ritmo e imagen sin salir de la batalla"
+      >
+        ⚙
       </button>
 
       {!room && !match.winner && (
@@ -1806,7 +1891,10 @@ export function BattlePage() {
             activeEvent={visualEvent}
             waitingSpell={waitingSpell}
             castImpact={visualEvent ? store.castImpacts[visualEvent.id] : undefined}
-            threatFocus={queueBusy ? undefined : threatFocus}
+            // Lo que llega a un enemigo señalado ya lo cuentan los hilos: sin flechas repetidas.
+            threatFocus={queueBusy || (reachFocus && threatFocus?.pieceId === pointedAt) ? undefined : threatFocus}
+            reachFocus={reachFocus}
+            supports={supports}
             traitFx={traitFx}
             pendingEvents={store.pendingAnimations}
             // Casilla que se prepara (V5): el marco que late del cursor de
@@ -2161,6 +2249,7 @@ export function BattlePage() {
             >
               {turnState === 'enemy' ? 'Turno rival…' : turnState === 'busy' ? choice ? 'Te toca elegir' : 'Resolviendo…' : turnState === 'over' ? 'Crónica concluida' : 'Finalizar turno'}
             </button>
+            {!photoMode && <button type="button" className={styles.notebookButton} aria-expanded={notebook} data-testid="abrir-cuaderno" title="Guarda esta posición con tu comentario, o repasa las cartas que has marcado" onClick={() => { setQuickSettings(false); setNotebook((open) => !open) }}>⚑ Esto está mal</button>}
           </div>
         </aside>
         {!photoMode && !director.exchange && currentEvent?.type !== 'victory' && <BattleDeckDock
@@ -2317,9 +2406,12 @@ export function BattlePage() {
             <h2>Partida en pausa</h2>
             <p>Las animaciones y el turno de la IA están detenidos.</p>
             <button type="button" onClick={() => setPaused(false)}>▶ Reanudar partida</button>
+            <button type="button" onClick={() => { setNotebook(false); setQuickSettings(true) }}>⚙ Ajustes rápidos</button>
           </div>
         </div>
       )}
+      {quickSettings && <QuickSettings onClose={closeQuickSettings} />}
+      {notebook && <Notebook match={match} me={ME} recent={store.chronicle.slice(-12).map(({ turn, text }) => `Turno ${turn}: ${text}`)} onClose={closeNotebook} onInspect={(cardId) => store.inspect(cardId)} />}
 
       {revealedCard && (
         <div className={styles.revealToast} role="status">
@@ -2445,7 +2537,7 @@ export function BattlePage() {
         />
       )}
       {discardOwner && <DiscardDialog owner={match.players[discardOwner]} mine={discardOwner === ME} onClose={() => setDiscardOwner(null)} onInspect={(cardId) => inspectCard(cardId)} />}
-      {inspected && <CardInspector card={inspected} statusEffects={inspectionStatuses(inspectedPiece)} combatStats={inspectedStats} cost={inspectedCost} costExplanation={inspectedCostExplanation} onClose={closeInspection} />}
+      {inspected && <CardInspector card={inspected} statusEffects={inspectionStatuses(inspectedPiece)} combatStats={inspectedStats} cost={inspectedCost} costExplanation={inspectedCostExplanation} extra={<CardVerdict cardId={inspected.id} />} onClose={closeInspection} />}
 
       {match.winner && !queueBusy && resultFor === finishKey && !(lesson && match.winner === ME) && (
         <MatchResultDialog
@@ -2470,6 +2562,8 @@ export function BattlePage() {
           onRematch={requestRematch}
           onRepeat={repeat}
           onReplay={store.lastPlay ? () => store.replayLastPlay() : undefined}
+          practiceTurn={match.practiceTurn}
+          onReview={canReview ? () => setReviewing(true) : undefined}
           onWatch={hasTape ? () => leaveToHome('/aprender?partida=ultima') : undefined}
           onSaveTape={hasTape ? () => downloadTape(match) : undefined}
           onHome={() => leaveToHome('/')}
@@ -2485,6 +2579,11 @@ export function BattlePage() {
           })}
         />
       )}
+
+      {reviewing && match.winner && (() => {
+        const tape = tapeToReview()
+        return tape && <MatchReviewDialog tape={tape} me={ME} onClose={closeReview} onRetry={room ? undefined : retryFrom} />
+      })()}
 
       {import.meta.env.DEV && devOpen && !room && (
         <DevPanel

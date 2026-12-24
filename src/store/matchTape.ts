@@ -10,6 +10,8 @@ const LIMIT = 1500
 interface TapeStore {
   opening?: MatchState
   moves: readonly TapeMove[]
+  /** Al volver a intentarlo, la partida de verdad: sin ella no se podría probar desde otro turno. */
+  source?: MatchTape
 }
 
 /**
@@ -19,12 +21,12 @@ interface TapeStore {
 export const useMatchTape = create<TapeStore>()(persist(
   (): TapeStore => ({ moves: [] }),
   {
-    name: 'cronicas-nexo-cinta', version: 2, storage: unchangedStorage(),
+    name: 'cronicas-nexo-cinta', version: 3, storage: unchangedStorage(),
     // Una cinta grabada con otras reglas ya no lleva al mismo sitio: se empieza otra.
     migrate: () => ({ moves: [] }),
     merge: (saved, current) => {
       const tape = saved as Partial<TapeStore> | undefined
-      return tape?.opening && Array.isArray(tape.moves) ? { opening: tape.opening, moves: tape.moves } : current
+      return tape?.opening && Array.isArray(tape.moves) ? { opening: tape.opening, moves: tape.moves, source: tape.source } : current
     },
   },
 ))
@@ -32,9 +34,9 @@ export const useMatchTape = create<TapeStore>()(persist(
 /** En qué punto de la cinta se dio cada estado: así deshacer un movimiento la rebobina. */
 let marks = new WeakMap<MatchState, number>()
 
-export const openTape = (opening: MatchState): void => {
+export const openTape = (opening: MatchState, source?: MatchTape): void => {
   marks = new WeakMap([[opening, 0]])
-  useMatchTape.setState({ opening, moves: [] })
+  useMatchTape.setState({ opening, moves: [], source })
 }
 
 export const recordOnTape = (move: TapeMove, after: MatchState): void => {
@@ -54,9 +56,12 @@ export const rewindTape = (state: MatchState, restored: MatchState): void => {
 }
 
 /** El invitado no lleva la cuenta de las jugadas: al acabar, el anfitrión le manda la cinta entera. */
-export const adoptTape = ({ opening, moves }: MatchTape): void => { useMatchTape.setState({ opening, moves }) }
+export const adoptTape = ({ opening, moves }: MatchTape): void => { useMatchTape.setState({ opening, moves, source: undefined }) }
 
 export const currentTape = (): MatchTape | undefined => {
   const { opening, moves } = useMatchTape.getState()
   return opening && moves.length > 0 ? { opening, moves } : undefined
 }
+
+/** La partida que se repasa: en un intento, la original y no el intento. */
+export const tapeToReview = (): MatchTape | undefined => useMatchTape.getState().source ?? currentTape()

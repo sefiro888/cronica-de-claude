@@ -93,6 +93,7 @@ import { NEXUS_CHARGE, NEXUS_FALL } from './nexus/nexusTimeline'
 import { BattleSkies } from './BattleSkies'
 import type { PreviewVerdict } from './ui/battleHints'
 import { ThreatArrows, type ThreatFocus } from './ThreatOverlay'
+import { BoardLinks, type ReachFocus, type SupportFocus } from './BoardLinks'
 import { TraitFlourishes, type TraitFx } from './TraitFlourish'
 import { FactionFrame } from './FactionFrame'
 import { LavaRiver } from './LavaRiver'
@@ -229,6 +230,10 @@ interface Board3DProps {
   waitingSpell?: CastImpact
   /** Unidad señalada y sus amenazas (flechas). */
   threatFocus?: ThreatFocus
+  /** Qué unidades propias llegan a lo que se señala (G17). */
+  reachFocus?: ReachFocus
+  /** Quién da qué a la unidad señalada, y a quién se lo da ella (G19). */
+  supports?: SupportFocus
   /** Animaciones de palabras clave que acaban de actuar. */
   traitFx?: readonly TraitFx[]
   /** Casilla enfocada con el teclado (flechas). Undefined = se está jugando con ratón. */
@@ -2275,6 +2280,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {!props.photoMode && <ThreatArrows focus={props.threatFocus} board={props.state.board} nexusZ={nexusWorldZ} reducedMotion={props.reducedMotion} />}
+      {!props.photoMode && <BoardLinks reach={props.reachFocus} supports={props.supports} board={props.state.board} nexusZ={nexusWorldZ} reducedMotion={props.reducedMotion} />}
       <TraitFlourishes effects={props.traitFx ?? []} reducedMotion={props.reducedMotion} />
       <RecentHits event={props.activeEvent} reducedMotion={props.reducedMotion} />
       </group>

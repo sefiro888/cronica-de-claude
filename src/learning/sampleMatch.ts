@@ -53,7 +53,7 @@ const purpose = (before: MatchState, action: GameAction, after: MatchState, me: 
 /** Fuentes, pases y manos iniciales no se paran a enseñar: ralentizan sin contar nada. */
 const QUIET: ReadonlySet<GameAction['type']> = new Set<GameAction['type']>(['play-resource', 'end-turn', 'draw', 'resolve-choice'])
 
-const frameOf = (before: MatchState, played: GameAction, state: MatchState, names: Readonly<Record<PlayerId, string>>, taught?: Set<string>): SampleFrame => {
+export const frameOf = (before: MatchState, played: GameAction, state: MatchState, names: Readonly<Record<PlayerId, string>>, taught?: Set<string>): SampleFrame => {
   // Una elección o una reacción puede ser de quien no tiene el turno.
   const me = played.playerId ?? before.activePlayer
   const impact = castImpact(before, state)

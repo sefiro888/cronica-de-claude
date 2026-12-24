@@ -60,7 +60,7 @@ export const actionDescription = (state: MatchState, action: GameAction, events:
       const dropped = state.players[decision.owner].hand.find(({ instanceId }) => instanceId === action.pieceId)
       return `${name ?? 'Descarte'}: se descarta ${(dropped && CARD_BY_ID[dropped.cardId]?.name) ?? 'una carta'}.`
     }
-    return action.skip ? `${name ?? 'Elección'}: se continúa sin otra selección.` : `${name ?? 'Elección'}: se confirma la selección.`
+    return action.skip ? `${name ?? 'Elección'}: se continúa sin otra selección.` : `${name ?? 'Elección'}${action.pieceId ? `: elige a ${pieceName(state, action.pieceId)}.` : ' hace efecto donde se ha elegido.'}`
   }
   if (action.type === 'choose-spark') {
     const pending = state.pendingSpark

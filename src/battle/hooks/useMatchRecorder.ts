@@ -115,7 +115,8 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
 
   // ── Historial: anota la partida una sola vez, al terminar de reproducirse ──
   useEffect(() => {
-    if (!match?.winner || queueBusy) return
+    // Un turno repetido (G20) es para probar: ni historial, ni sobres, ni lo que la IA aprende.
+    if (!match?.winner || queueBusy || match.practiceTurn !== undefined) return
     if (recordedSeed.current === match.seed) return
     recordedSeed.current = match.seed
     const unlockedBefore = new Set(
@@ -178,7 +179,7 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     // Abandonar cuenta como derrota: sin esto se podía esquivar una derrota
     // segura saliendo a mitad de partida, y el historial quedaba mintiendo.
     // Se anota también en PvP, cada jugador en su propio historial local.
-    if (current.winner) return
+    if (current.winner || current.practiceTurn !== undefined) return
     useRecords.getState().addRecord(
       buildMatchRecord(current, me, rival, fallbackDeckId, {
         won: false,

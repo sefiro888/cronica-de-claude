@@ -61,6 +61,14 @@ export function DevPanel({ match, faction, onApply, onForceEndTurn, onRestart }:
       })}>-5 al Nexo rival</button>
       <button onClick={onForceEndTurn}>Forzar fin de turno</button>
       <button onClick={onRestart}>Reiniciar partida</button>
+      {/* Abre la posición exacta de un «Esto está mal» del cuaderno. */}
+      <label>Abrir un aviso <input type="file" accept=".json" onChange={(event) => {
+        void event.target.files?.[0]?.text().then((text) => {
+          const { reports } = JSON.parse(text) as { reports?: readonly { state: MatchState }[] }
+          const state = reports?.at(-1)?.state
+          if (state) onApply(() => state)
+        })
+      }} /></label>
       <button onClick={() => console.info('MatchState', match)}>Volcar estado</button>
     </section>
   )

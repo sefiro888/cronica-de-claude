@@ -9,21 +9,10 @@ import styles from './SettingsPage.module.css'
 import { BackupSection } from './settings/BackupSection'
 import { OptionalRulesSection } from './settings/OptionalRulesSection'
 import { downloadCrashReport } from '../services/crashReport'
+import { EFFECTS_OPTIONS, HINT_DELAYS, QUALITY_OPTIONS, SPEED_OPTIONS, VOLUME_CHANNELS } from './settings/options'
 import { PerfLogPanel } from './settings/PerfLogPanel'
 import { RivalMemory } from './settings/RivalMemory'
 import { Toggle } from './settings/Toggle'
-
-const QUALITY_OPTIONS: readonly { value: GraphicsQuality; label: string; hint: string }[] = [
-  { value: 'low', label: 'Bajo', hint: 'Sin sombras ni partículas; máxima fluidez.' },
-  { value: 'medium', label: 'Medio', hint: 'Equilibrio recomendado para equipos de gama media.' },
-  { value: 'high', label: 'Alto', hint: 'Sombras, partículas y resolución completas.' },
-]
-
-const SPEED_OPTIONS = [
-  { value: 1, label: 'Normal' },
-  { value: 1.5, label: 'Rápida' },
-  { value: 2, label: 'Muy rápida' },
-] as const
 
 /** Mejora 77: atajos que se pueden cambiar, con su nombre visible. */
 const KEY_BINDING_LABELS: readonly { action: BindableAction; label: string }[] = [
@@ -32,13 +21,6 @@ const KEY_BINDING_LABELS: readonly { action: BindableAction; label: string }[] =
   { action: 'overview', label: 'Ver todas tus jugadas' },
   { action: 'inspect', label: 'Ficha de la carta' },
 ]
-
-/** V96: aparte de la calidad gráfica, cuánto se notan partículas y temblores. */
-const EFFECTS_OPTIONS = [
-  { value: 1, label: 'Alta', hint: 'Todas las chispas y sacudidas' },
-  { value: 0.6, label: 'Media', hint: 'Algo más contenidos' },
-  { value: 0.3, label: 'Baja', hint: 'Mínimos, para no distraer' },
-] as const
 
 const TEXT_SCALE_OPTIONS = [
   { value: 1, label: 'Normal' },
@@ -52,21 +34,9 @@ const UI_TEXT_SCALE_OPTIONS: readonly { value: UiTextScale; label: string }[] = 
   { value: 'xlarge', label: 'Muy grande (+25 %)' },
 ]
 
-const HINT_DELAYS: readonly { value: HintDelay; label: string; hint: string }[] = [
-  { value: 'instant', label: 'Al instante', hint: 'Salen nada más pasar por encima.' },
-  { value: 'normal', label: 'Normales', hint: 'Esperan casi medio segundo.' },
-  { value: 'calm', label: 'Tranquilas', hint: 'Esperan más de un segundo: solo salen si te paras.' },
-  { value: 'never', label: 'Nunca', hint: 'No sale ninguna. Las reglas siguen en la ficha y en el glosario.' },
-]
-
 export function SettingsPage() {
   const settings = usePreferences()
   const [keyNotice, setKeyNotice] = useState<string>()
-  const volumes = [
-    ['masterVolume', 'Volumen general'],
-    ['musicVolume', 'Música'],
-    ['effectsVolume', 'Efectos'],
-  ] as const
 
   return (
     <div className={styles.page}>
@@ -74,7 +44,7 @@ export function SettingsPage() {
       <div className={styles.panel}>
         <section className={styles.section}>
           <h2>Sonido</h2><p>Todo el audio se sintetiza en el momento: los efectos de combate y el ambiente del lugar donde peleas —viento y campanillas en la Ciudadela, goteo en el Santuario, brasas en la Caldera—. «Música» controla solo ese fondo; a cero, silencio.</p>
-          {volumes.map(([key, label]) => (
+          {VOLUME_CHANNELS.map(([key, label]) => (
             <div className={styles.control} key={key}>
               <label htmlFor={key}>{label}</label>
               <input id={key} type="range" min="0" max="1" step="0.05" value={settings[key]} onChange={(event) => settings.setVolume(key, Number(event.target.value))} />

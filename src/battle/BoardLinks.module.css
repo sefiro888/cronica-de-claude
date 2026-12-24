@@ -1,0 +1,34 @@
+.anchor { pointer-events: none; user-select: none; }
+
+.reach,
+.help {
+  display: block;
+  white-space: nowrap;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 2px #000;
+}
+
+.reach {
+  padding: 3px 10px;
+  background: linear-gradient(180deg, #14202ce8, #0a1119e8);
+  box-shadow: 0 0 0 1px #7fcfff66, 0 6px 16px #000a;
+  color: #eaf6ff;
+  font-size: 12.5px;
+}
+
+.help {
+  padding: 2px 8px;
+  background: #0b1a13e0;
+  box-shadow: 0 0 0 1px #8dffc155, 0 4px 10px #0009;
+  color: #c9ffe0;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.help[data-given] {
+  background: #1d1608e0;
+  box-shadow: 0 0 0 1px #ffd98a55, 0 4px 10px #0009;
+  color: #ffeac0;
+}

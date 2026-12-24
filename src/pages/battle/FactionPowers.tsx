@@ -3,9 +3,11 @@ import { FACTION_BY_ID, type FactionId, type MatchState, type PlayerId } from '.
 import { FactionBattleArt } from './FactionBattleArt'
 import { factionReadouts, powerAlerts, type PowerReadout } from './factionPowerHints'
 import { ruleReadouts } from './ruleReadouts'
+import { groupOngoing, ongoingEffects } from '../../battle/ongoing'
 import styles from './FactionPowers.module.css'
 
 const ALERT_MS = 3400
+const ONGOING_KEY = 'en-marcha'
 
 const sealOf = (faction: PowerReadout['faction']) => faction === 'horda' ? '#e39562' : faction === 'regla' ? '#b9c4d6' : FACTION_BY_ID[faction].accentColor
 
@@ -24,6 +26,7 @@ export function FactionPowers({ match, me, ownFaction, rivalFaction, hold = fals
   readonly rivalFaction?: FactionId
 }) {
   const readouts = useMemo(() => [...factionReadouts(match, me, ownFaction, rivalFaction), ...ruleReadouts(match, me)], [match, me, ownFaction, rivalFaction])
+  const ongoing = useMemo(() => groupOngoing(ongoingEffects(match, me)), [match, me])
   const [openKey, setOpenKey] = useState<string>()
   const [alert, setAlert] = useState<PowerReadout>()
   const stages = useRef<Map<string, string | undefined>>(new Map())
@@ -57,7 +60,7 @@ export function FactionPowers({ match, me, ownFaction, rivalFaction, hold = fals
     return () => window.removeEventListener('keydown', close)
   }, [openKey])
 
-  if (!readouts.length) return null
+  if (!readouts.length && !ongoing.length) return null
   const open = readouts.find((readout) => readout.key === openKey)
   return (
     <div className={styles.powers} aria-label="Poderes de facción" role="region">
@@ -81,7 +84,41 @@ export function FactionPowers({ match, me, ownFaction, rivalFaction, hold = fals
             <strong key={readout.value}>{readout.value}</strong>
           </button>
         ))}
+        {ongoing.length > 0 && (
+          <button
+            type="button"
+            className={styles.power}
+            title="Lo que está activo ahora y cuándo se acaba"
+            aria-expanded={openKey === ONGOING_KEY}
+            aria-label={`En marcha: ${ongoing.length} ${ongoing.length === 1 ? 'efecto' : 'efectos'}. Pulsa para ver cuáles y cuándo se acaban.`}
+            data-testid="en-marcha"
+            onClick={() => setOpenKey((current) => current === ONGOING_KEY ? undefined : ONGOING_KEY)}
+            style={{ '--seal': '#b9c4d6' } as CSSProperties}
+          >
+            <span aria-hidden="true" className={styles.hourglass}>⧗</span>
+            <span>En marcha</span>
+            <strong key={ongoing.length}>{ongoing.length}</strong>
+          </button>
+        )}
       </div>
+      {openKey === ONGOING_KEY && ongoing.length > 0 && (
+        <div className={styles.detail} data-testid="ongoing-detail" style={{ '--seal': '#b9c4d6' } as CSSProperties}>
+          <header>
+            <span aria-hidden="true" className={styles.hourglass}>⧗</span>
+            <b>Efectos en marcha</b>
+            <button type="button" className={styles.close} onClick={() => setOpenKey(undefined)} aria-label="Cerrar los efectos en marcha">×</button>
+          </header>
+          <ul className={styles.ongoing}>
+            {ongoing.map((effect) => (
+              <li key={effect.key} data-tone={effect.tone}>
+                <b>{effect.what}</b>
+                <small>{effect.until}</small>
+                <span>{effect.where.join(', ')}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {open && (
         <div className={styles.detail} data-testid="faction-power-detail" data-tone={open.tone} style={{ '--seal': sealOf(open.faction) } as CSSProperties}>
           <header>
