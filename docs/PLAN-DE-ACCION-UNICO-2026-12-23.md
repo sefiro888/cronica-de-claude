@@ -518,7 +518,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 18 · Más imagen y más sonido
 
-- ⬜ 18.1 (G39) **Vídeo de tu mejor jugada** para mandarlo.
+- 🟢 18.1 (G39) **Vídeo de tu mejor jugada** para mandarlo.
 - ⬜ 18.2 (G35) **Un final para cada forma de ganar.**
 - ⬜ 18.3 (G38) **Estructuras con vida**: luces, humo y banderas.
 - ⬜ 18.4 (G36) **Tu estandarte** junto al Nexo.

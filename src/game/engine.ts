@@ -5031,12 +5031,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
         // Hidra de Lerna (Olimpo): si sigue en pie herida al final del turno, +N/+N. Se repite cada turno.
         const self = next.board.find((piece) => piece.instanceId === structure.instanceId);
         if (self && self.currentHealth > 0 && self.currentHealth < maximumPieceHealth(self)) {
-          next = updatePiece(next, self.instanceId, (piece) => ({
-            ...piece,
-            attackModifier: piece.attackModifier + value,
-            currentHealth: piece.currentHealth + value,
-            permanentAttackBonus: (piece.permanentAttackBonus ?? 0) + value,
-          }));
+          next = updatePiece(next, self.instanceId, (piece) => growForever(piece, value));
         }
       } else if (effect.id === 'metamorphose-into-constellation' && card.type === 'unit') {
         // Pegaso de Corinto (Olimpo): con Hybris 8+ se transforma una vez, a 5/5 fijos.
@@ -5048,6 +5043,8 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
             attackModifier: targetStat - (card.attack ?? 0),
             permanentAttackBonus: targetStat - (card.attack ?? 0),
             currentHealth: targetStat,
+            // «5/5 fijos»: el máximo también son cinco, por mucho que hubiera crecido o menguado antes.
+            permanentHealthBonus: targetStat - (card.health ?? 0) - healthOverPrinted({ ...piece, permanentHealthBonus: 0 }),
             metamorphosed: true,
           }));
         }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { GlossaryPanel } from '../components'
 import { ModeHero } from '../components/ModeHero'
@@ -15,7 +15,11 @@ import { QUIZ_PASSED } from '../store/achievements'
 import { useCollection } from '../store/collection'
 import { usePreferences } from '../store/preferences'
 import { playSynthCue } from '../services/audio'
+import { canFilm } from './battle/clip/clipRecorder'
 import styles from './LearnPage.module.css'
+
+// Lleva el campo de batalla entero: solo se baja si se va a grabar.
+const ClipStudio = lazy(() => import('./battle/clip/ClipStudio').then((module) => ({ default: module.ClipStudio })))
 
 /** Aprender (fase 4): las lecciones, una partida de ejemplo por facción y el cuestionario. */
 export function LearnPage() {
@@ -116,6 +120,8 @@ function ReplayPanel({ focused }: { readonly focused: boolean }) {
   const last = useMemo(() => currentTape(), [])
   const [tape, setTape] = useState<MatchTape | undefined>(() => (focused ? last : undefined))
   const [notice, setNotice] = useState<string>()
+  const [filming, setFilming] = useState(false)
+  const closeStudio = useCallback(() => setFilming(false), [])
   const panel = useRef<HTMLElement>(null)
   useEffect(() => { if (focused) panel.current?.scrollIntoView({ block: 'start' }) }, [focused])
   const tell = useMemo(() => tape && (() => tapeFrames(tape)), [tape])
@@ -135,6 +141,7 @@ function ReplayPanel({ focused }: { readonly focused: boolean }) {
         </div>
         <div className={styles.replayActions}>
           {last && tape !== last && <button type="button" onClick={() => { setNotice(undefined); setTape(last) }}>Ver la última</button>}
+          {tape && canFilm() && <button type="button" onClick={() => setFilming(true)}>Vídeo de la mejor jugada</button>}
           <label className={styles.fileButton}>
             <input type="file" accept="application/json,.json" onChange={(event) => { void open(event.target.files?.[0]); event.target.value = '' }} />
             <span>Abrir una partida guardada</span>
@@ -142,6 +149,7 @@ function ReplayPanel({ focused }: { readonly focused: boolean }) {
         </div>
       </div>
       {notice && <p role="alert" className={styles.notice}>{notice}</p>}
+      {filming && tape && <Suspense fallback={null}><ClipStudio tape={tape} onClose={closeStudio} /></Suspense>}
       {tape && tell && <StoryReel key={`${tape.opening.seed}-${tape.moves.length}`} tell={tell} label="Repetición de la partida" />}
     </section>
   )

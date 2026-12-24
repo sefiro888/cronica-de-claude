@@ -9,7 +9,7 @@ import { CardVerdict } from './battle/CardVerdict'
 import { Notebook } from './battle/Notebook'
 import { tidePhase } from '../game/marea'
 import { EssenceSeal } from './battle/EssenceSeal'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   BOARD_SIZE,
@@ -62,7 +62,7 @@ import { eventDuration } from '../battle/eventTiming'
 import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
 import { preloadOpponents } from '../battle/preloadBattleAssets'
 import { downloadMatchLog, downloadTape } from '../battle/matchLog'
-import { tapeToReview, useMatchTape } from '../store/matchTape'
+import { currentTape, tapeToReview, useMatchTape } from '../store/matchTape'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
@@ -123,6 +123,8 @@ import { DiscardDialog } from './battle/DiscardDialog'
 import { ESSENCE_LABELS, PHASE_LABELS } from './battle/labels'
 import { MatchResultDialog } from './battle/MatchResultDialog'
 import { MatchReviewDialog } from './battle/MatchReviewDialog'
+import { canFilm } from './battle/clip/clipRecorder'
+import type { MatchTape } from '../game/tape'
 import { MulliganDialog } from './battle/MulliganDialog'
 import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
@@ -158,6 +160,8 @@ const TIP_PREFIX = 'Nueva mecánica · '
 const HOVER_REST_MS = 220
 const EMPTY_MARKS: ReadonlySet<string> = new Set()
 const EMPTY_CELLS: readonly Position[] = []
+
+const ClipStudio = lazy(() => import('./battle/clip/ClipStudio').then((module) => ({ default: module.ClipStudio })))
 
 export function BattlePage() {
   const navigate = useNavigate()
@@ -221,6 +225,9 @@ export function BattlePage() {
   const retryOnItsWay = useRef(false)
   const [reviewing, setReviewing] = useState(false)
   const closeReview = useCallback(() => setReviewing(false), [])
+  /** La cinta con la que se hace el vídeo de la mejor jugada (G39). */
+  const [filming, setFilming] = useState<MatchTape>()
+  const closeStudio = useCallback(() => setFilming(undefined), [])
   const leagueSeason = useLeague((state) => state.season)
   // Se calcula solo cuando cambia la temporada, no en cada redibujado de la batalla.
   const leagueNote = useMemo(() => (isLeagueMatch ? leagueStandingNote(leagueSeason) : undefined), [isLeagueMatch, leagueSeason])
@@ -1887,7 +1894,7 @@ export function BattlePage() {
             pushPreview={factionPreview?.kind === 'push' ? factionPreview : undefined}
             photoMode={photoMode}
             reducedMotion={preferences.reducedMotion}
-            renderPaused={Boolean(paused || inspected || discardOwner || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || canTakeMulligan(match, ME))}
+            renderPaused={Boolean(paused || filming || inspected || discardOwner || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
             showPerfTelemetry={preferences.showPerfTelemetry}
             effectsIntensity={preferences.effectsIntensity}
@@ -2575,6 +2582,7 @@ export function BattlePage() {
           onRematch={requestRematch}
           onRepeat={repeat}
           onReplay={store.lastPlay ? () => store.replayLastPlay() : undefined}
+          onFilm={hasTape && player.stats.damageDealt > 0 && canFilm() ? () => setFilming(currentTape()) : undefined}
           practiceTurn={match.practiceTurn}
           onReview={canReview ? () => setReviewing(true) : undefined}
           onWatch={hasTape ? () => leaveToHome('/aprender?partida=ultima') : undefined}
@@ -2592,6 +2600,8 @@ export function BattlePage() {
           })}
         />
       )}
+
+      {filming && match.winner && <Suspense fallback={null}><ClipStudio tape={filming} me={ME} onClose={closeStudio} /></Suspense>}
 
       {reviewing && match.winner && (() => {
         const tape = tapeToReview()

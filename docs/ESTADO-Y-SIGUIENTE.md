@@ -2,6 +2,26 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## El vídeo de tu mejor jugada, y las imágenes para Codex (24 de diciembre de 2026, Claude) — VIGENTE
+
+- **Vídeo de la mejor jugada** (G39): botón en la pantalla final y en Aprender · «Repasa tus partidas».
+  `src/battle/bestPlay.ts` busca el golpe volviendo a jugar la cinta y da la mesa de justo antes;
+  `src/pages/battle/clip/ClipStudio.tsx` lo rueda otra vez en un `Board3D` aparte de 1280 × 720 y
+  `clipPaint.ts` compone portada, golpe y cierre. `clipRecorder.ts` comprime fotograma a fotograma y
+  `src/utils/mp4.ts` escribe un MP4 normal: el grabador del navegador perdía los primeros cinco
+  segundos mientras arrancaba el codificador, y daba archivos a trozos que no abren todos los programas.
+- **Dos cartas corregidas**, encontradas por Codex: la Hidra de Lerna crecía sin subir su Vida máxima
+  y el Pegaso de Corinto se quedaba en 5/4. Prueba en `olimpo-metamorfosis.test.ts`.
+- **Decisión del propietario**: las imágenes las hace Codex y los vídeos Gemini. Los recortes del bestiario
+  no le gustan: la entrada del Atlas queda apagada (`BESTIARY_READY`) hasta tener láminas de cuerpo entero.
+  Encargo completo en [ENCARGO-IMAGENES-2026-12-24.md](ENCARGO-IMAGENES-2026-12-24.md).
+- **Rama de Codex**: sin terminar, no se ha juntado nada. Vista por encima: 69 láminas fundadoras muy buenas
+  (hay que subir el encuadre en unas catorce que pierden la cabeza en el cuadrado), 909 pruebas de cartas,
+  19 segundos comandantes, glosario inglés y guías nuevas. Ojo al juntar: en `nexus-wear` y `scenario-evolution`
+  dejó un `\n` escrito dentro de un comentario que se traga la comprobación, y el bestiario usa recortes de cartas que cambian.
+- **Pruebas**: @@PRUEBAS2
+- **Publicado**: @@2
+
 ## Partidas más justas, y un mundo que te recuerda (24 de diciembre de 2026, Claude) — VIGENTE
 
 Fases 13, 15, 16 y 17 del plan, enteras.

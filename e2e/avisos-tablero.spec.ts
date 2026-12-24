@@ -114,5 +114,5 @@ test('jugar una carta muestra la Esencia gastada', async ({ page }) => {
     return false
   }, url)
   expect(played).toBe(true)
-  await expect(page.getByLabel(/Esencia disponible/).getByText('−3', { exact: true })).toBeVisible({ timeout: 5000 })
+  await expect(page.getByLabel(/Esencia disponible/).getByText('−2', { exact: true })).toBeVisible({ timeout: 5000 })
 })

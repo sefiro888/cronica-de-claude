@@ -350,3 +350,6 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 275. 🟢 Ayudas en la mesa, repaso y cuaderno (fase 15); mazos y colección con más miga (fase 16)
 276. 🟢 Rivales con memoria, némesis, rival tapado, manías, libros, alianzas, correo, carta del día, fiestas y bestiario a escala (fase 17 entera)
 277. 🟢 La presentación de los comandantes salía tapada por la mano inicial: ahora la mano espera
+278. 🟢 Vídeo de la mejor jugada: MP4 de 12 segundos con portada, golpe en el campo y cierre (G39)
+279. 🟢 Hidra de Lerna y Pegaso de Corinto: la Metamorfosis sube también la Vida máxima (hallazgo de Codex)
+280. 🔴 Láminas de cuerpo entero para el bestiario, encargadas a Codex; hasta entonces no se anuncia en el Atlas

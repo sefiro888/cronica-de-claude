@@ -1,5 +1,12 @@
 import type { FactionId } from '../../game'
 
+/**
+ * El bestiario espera láminas de cuerpo entero hechas a propósito (encargo en
+ * docs/ENCARGO-IMAGENES-2026-12-24.md): los recortes de las cartas no daban la
+ * talla. Hasta entonces no se anuncia en el Atlas; se ve en /atlas?bestiario=1.
+ */
+export const BESTIARY_READY: boolean = false
+
 /** Quien sirve de medida: una persona con armadura. */
 export const PERSON = { id: 'coselete', height: 1.78, ratio: 0.488 } as const
 

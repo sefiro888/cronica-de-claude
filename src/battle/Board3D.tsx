@@ -40,6 +40,7 @@ import { CameraHotkeys } from './CameraHotkeys'
 import { TurnTint } from './TurnTint'
 import { KillStreak } from './KillStreak'
 import { FinalSnapshot } from './FinalSnapshot'
+import { FrameTap, type FrameTapListener } from './FrameTap'
 import { RoutePreview } from './RoutePreview'
 import { EdgeMist } from './EdgeMist'
 import { BoardUnavailable } from './BoardUnavailable'
@@ -254,6 +255,8 @@ interface Board3DProps {
   batterySaver?: boolean
   /** F19: coordenada [x, y] del tablero hacia donde centrar la cámara al pedirlo. */
   focusPoint?: readonly [number, number]
+  /** G39: se está grabando. Recibe cada fotograma recién pintado y dónde cae en él un punto del campo. */
+  onFrame?: FrameTapListener
 }
 
 /** Referencia estable para cuando no hay cola: evita re-renderizar por una lista nueva vacía. */
@@ -2281,7 +2284,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
         />
       )}
       {props.quality !== 'low' && <EdgeMist count={props.quality === 'high' ? 22 : 14} reducedMotion={props.reducedMotion} />}
-      <FinalSnapshot active={terminal} won={props.state.winner === props.localPlayerId} delayMs={props.reducedMotion ? 200 : 1100} />
+      <FinalSnapshot active={terminal && !props.onFrame} won={props.state.winner === props.localPlayerId} delayMs={props.reducedMotion ? 200 : 1100} />
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />
@@ -2467,6 +2470,7 @@ export function Board3D(props: Board3DProps) {
         shadows={props.quality === 'low' || props.batterySaver ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low' && !props.batterySaver, alpha: false }}>
         <ContextWatch onLost={loseContext} />
         {built && <FirstFrame onShown={markShown} />}
+        {built && props.onFrame && <FrameTap onFrame={props.onFrame} />}
         {props.batterySaver && !props.reducedMotion && !props.renderPaused && <ThirtyFrames />}
         {!props.reducedMotion && !props.renderPaused && !props.photoMode && !props.batterySaver && <PerformanceMonitor
           key={props.quality} factor={1} step={.25} ms={300} iterations={10}

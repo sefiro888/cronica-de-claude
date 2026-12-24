@@ -53,6 +53,8 @@ interface MatchResultDialogProps {
   onDownloadLog: () => void
   /** Vuelve a ver el golpe que decidió la partida (la última jugada, a cámara lenta). */
   onReplay?: () => void
+  /** Abre el estudio que hace un vídeo con tu mejor jugada (G39). */
+  onFilm?: () => void
   /** Turno desde el que se estaba probando (G20): el resultado no cuenta. */
   practiceTurn?: number
   /** Abre el repaso: qué la decidió, qué venía después y volver a intentarlo. */
@@ -208,7 +210,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         {/* Recompensas y repetición en una sola fila: apiladas hacían la
             pantalla final muy alta, y el recuento de debajo (con margen
             negativo para pegarse a la gráfica) se montaba sobre el botón. */}
-        {(packTotal > 0 || props.onReplay) && (
+        {(packTotal > 0 || props.onReplay || props.onFilm) && (
           <div className={heroStyles.rewardRow}>
             {packTotal > 0 && rewardFaction && (
               <Link to={`/album?abrir=${rewardFaction}`} className={heroStyles.packReward} data-testid="sobres-ganados"
@@ -222,6 +224,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
                 🎬 <span className={heroStyles.longText}>Ver el golpe decisivo</span><span className={heroStyles.shortText}>Repetir golpe</span>
               </button>
             )}
+            {props.onFilm && <button type="button" className={heroStyles.replayDecisive} onClick={props.onFilm}>🎥 Vídeo de tu mejor jugada</button>}
           </div>
         )}
         {rewards.length > 1 && (
