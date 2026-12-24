@@ -48,7 +48,7 @@ const implementedEffects: Readonly<Record<string, readonly CardEffect[]>> = {
   'sargento-mayor': [{ kind: 'passive', id: 'start-choose-move', value: 1 }],
   'maestre-de-campo': [{ kind: 'passive', id: 'formation' }, { kind: 'choose-formation', count: 2 }],
   'el-ultimo-cuadro': [{ kind: 'passive', id: 'formation' }, { kind: 'passive', id: 'last-square-indestructible' }, { kind: 'passive', id: 'grow-on-adjacent-ally-death' }],
-  'a-la-pica': [{ kind: 'grant-formation' }],
+  'a-la-pica': [{ kind: 'grant-formation', repeatHealth: 2 }],
   'santiago-y-cierra-espana': [{ kind: 'formation-march' }],
   'cuerda-encendida': [{ kind: 'boost-discharge', amount: 2 }],
   'mina-bajo-la-muralla': [{ kind: 'mine-structure', splash: 3 }],

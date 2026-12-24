@@ -321,7 +321,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'depredar',
     terms: ['Depredar', 'Superdepredador'],
     label: 'Depredar / Superdepredador',
-    definition: 'Colosos. Al destruir a una unidad atacando gana +1/+1 para siempre, hasta tres veces. En lugar de atacar puede devorar a un Herbívoro o una Cría aliados adyacentes y recuperar toda su Vida.',
+    definition: 'Colosos. Al destruir a una unidad atacando gana +1/+1 para siempre, hasta tres veces. En lugar de atacar puede devorar a un Herbívoro o una Cría aliados adyacentes y recuperar toda su Vida. Y pasa Hambre: si no ataca en su turno, pierde 1 de Vida.',
   },
   {
     id: 'hambre',

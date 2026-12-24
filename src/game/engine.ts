@@ -18,7 +18,7 @@ import { BOARD_SIZE, deploymentRow, isInsideBoard, nexusRow } from './board';
 import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
 import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf, judgementAttackBonus } from './duna';
-import { pushAll, pushOne, tidePhase } from './marea';
+import { pushAll, pushOne, resistsPush, tidePhase } from './marea';
 import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structureEntryBonus, windUpAutomata } from './forja';
 import { isChallenge, isFurious } from './fimbul';
 import { attackSinksDefender, gainRuno, returnSunkenUnits, runoAttackBonus, runoFromSpell, sinkUnit } from './kalevala';
@@ -362,6 +362,9 @@ const pieceDefinition = (piece: BoardPiece): CardDefinition | undefined => {
   if (card && !textActive(piece)) return { ...card, effects: [], keywords: [] };
   return card && piece.sparkFace ? { ...card, effects: sparkEffects(card.effects, piece.sparkFace) } : card;
 };
+/** Es una Cría de Colosos: lo dice su carta, y un silencio no la hace mayor. */
+const isHatchling = (piece: BoardPiece): boolean =>
+  Boolean(CARD_BY_ID[piece.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'));
 /** Si la pieza lleva ese efecto pasivo, venga de la carta que venga: así una carta nueva puede compartirlo. */
 const hasPassive = (piece: BoardPiece, id: string): boolean =>
   pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === id) ?? false;
@@ -586,10 +589,9 @@ const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boole
   const movementAura = state.board.filter((ally) => ally.owner === piece.owner && textActive(ally) &&
     (ally.cardId === 'tobogan-de-tubos' || ally.cardId === 'camino-espanol' ||
       (ally.cardId === 'tambor-del-tercio' && distance(ally.position, piece.position) === 1))).length;
-  const tracks = state.board.some((ally) => ally.owner === piece.owner && hasPassive(ally, 'colosos-tracks')
-    && distance(ally.position, piece.position) === 1 && piece.enteredOnTurn !== state.turn) ? 1 : 0;
+  const tracks = piece.tracksOnTurn === state.turn ? 1 : 0;
   const woundedMove = definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-wounded-move')
-    && state.board.some((enemy) => enemy.owner !== piece.owner && enemy.currentHealth < maximumPieceHealth(enemy)
+    && state.board.some((enemy) => enemy.owner !== piece.owner && pieceDefinition(enemy)?.type === 'unit' && enemy.currentHealth < maximumPieceHealth(enemy)
       && distance(enemy.position, to) === 1) ? 1 : 0;
   const swamp = state.board.some((enemy) => enemy.owner !== piece.owner && speaksAs(enemy, 'cienaga-de-cicadas')
     && distance(enemy.position, piece.position) === 1) ? 1 : 0;
@@ -597,7 +599,7 @@ const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boole
   const baseMovement = Math.max(0, (definition.movement ?? 1) - (piece.movementModifier ?? 0) + movementAura + tracks + woundedMove + gale);
   const flies = hasKeyword(piece, 'flying');
   const held = !flies && hasRule(state, 'guard-zones') && adjacentEnemyGuards(state, piece).size > 0;
-  const movement = held ? Math.min(1, baseMovement) : piece.colososAfterAttackMove ? 1 : piece.formationMarch ? 1 : swamp ? Math.max(1, baseMovement - 1) : baseMovement;
+  const movement = held ? Math.min(1, baseMovement) : piece.colososAfterAttackMove ? 1 : piece.formationMarch ? 1 : swamp ? Math.max(Math.min(1, baseMovement), baseMovement - 1) : baseMovement;
   const travel = distance(piece.position, to);
   if (travel <= 0 || travel > movement) return false;
   // Volador: ignora las piezas del camino (pero no puede aterrizar en casilla
@@ -674,6 +676,7 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
     // Elección de una pieza aliada (Corsarios): +Ataque, curar o cubrir su casilla de Niebla.
     return state.board.filter((piece) => piece.owner === decision.owner && piece.instanceId !== decision.excludePieceId
       && !decision.chosenIds.includes(piece.instanceId)
+      && (!decision.candidateIds || decision.candidateIds.includes(piece.instanceId))
       && (decision.reason === 'ally-mist' || pieceDefinition(piece)?.type === 'unit')
       && (!decision.adjacent || !decision.anchor || distance(piece.position, decision.anchor) === 1)
       && (decision.reason !== 'ally-heal' || piece.currentHealth < maximumPieceHealth(piece))
@@ -731,9 +734,13 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
       if (spellImmune(piece)) continue;
       if (decision.adjacent && decision.anchor && distance(piece.position, decision.anchor) !== 1) continue;
       options.push({ pieceId: piece.instanceId });
-    } else if (decision.kind === 'formation') options.push({ pieceId: piece.instanceId });
+    } else if (decision.kind === 'formation') {
+      // Quien ya forma no gana nada: ofrecerla sería regalar la elección.
+      if (!hasFormation(piece)) options.push({ pieceId: piece.instanceId });
+    }
     else if (!card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'cannot-move')
-      && (decision.reason !== 'centaur-retreat' || !isFrozen(state, piece))) {
+      // Quien está congelada o en ámbar no aprovecha las marchas de todo el ejército ni la Retirada.
+      && (decision.onlyPieceId !== undefined && decision.reason !== 'centaur-retreat' || !isFrozen(state, piece))) {
       if (decision.adjacent && decision.anchor && distance(piece.position, decision.anchor) !== 1) continue;
       const bridge = state.board.some((ally) => ally.owner === piece.owner && speaksAs(ally, 'puente-sobre-el-escalda'));
       for (let y = 0; y < BOARD_SIZE; y += 1) for (let x = 0; x < BOARD_SIZE; x += 1) {
@@ -741,7 +748,8 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
         const travel = distance(piece.position, to);
         const occupant = pieceAt(state, to);
         if (travel <= 0 || travel > (decision.distance ?? 1) || isBlocked(state, to)) continue;
-        if (occupant && !(decision.reason === 'colosos-stampede' && occupant.owner !== piece.owner)) continue;
+        // La Estampida solo embiste a unidades: una estructura la frena, no la hiere.
+        if (occupant && !(decision.reason === 'colosos-stampede' && occupant.owner !== piece.owner && pieceDefinition(occupant)?.type === 'unit')) continue;
         if (decision.reason === 'colosos-stampede' && piece.position.x !== to.x && piece.position.y !== to.y) continue;
         if (hasKeyword(piece, 'flying') || pathIsClear(state, piece.position, to, piece.instanceId, bridge ? piece.owner : undefined)) options.push({ pieceId: piece.instanceId, to });
       }
@@ -797,10 +805,10 @@ const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: Board
   if (attacker.owner === defender.owner || !canSpendAttack(state, attacker)) return false;
   if (defender.statuses.some((status) => (status.kind === 'hidden' || status.kind === 'ambered') && status.expiresOnTurn > state.turn)) return false;
   const definition = pieceDefinition(attacker)!;
-  if (state.board.some((ally) => ally.owner === defender.owner && distance(ally.position, defender.position) === 1
+  if (pieceDefinition(defender)?.type === 'unit' && state.board.some((ally) => ally.owner === defender.owner && distance(ally.position, defender.position) === 1
     && pieceDefinition(ally)?.effects.some((effect) => effect.kind === 'passive'
-      && ((effect.id === 'colosos-shelter' && definition.cost.generic + Object.values(definition.cost.colored).reduce((sum, n) => sum + (n ?? 0), 0) <= 2)
-        || (effect.id === 'colosos-ferns' && (definition.range ?? 1) >= 2))))) return false;
+      && ((effect.id === 'colosos-shelter' && totalCardCost(definition) <= 2)
+        || (effect.id === 'colosos-ferns' && effectiveAttackRange(state, attacker, definition) >= 2))))) return false;
   // Guardia: si hay Guardias enemigos adyacentes, el objetivo debe ser uno de ellos (salvo incorpóreos).
   const guards = adjacentEnemyGuards(state, attacker);
   if (guards.size > 0 && !guards.has(defender.instanceId) && !ignoresGuards(definition)) return false;
@@ -811,17 +819,16 @@ const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: Board
     && !hasKeyword(attacker, 'flying') && !goblinRouteConnected(attacker.position, defender.position)) return false;
   if (definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-sky-hunter')
     && pieceDefinition(defender)?.type === 'unit'
-    && (pieceDefinition(defender)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling')
-      || (pieceDefinition(defender)?.cost.generic ?? 0) + Object.values(pieceDefinition(defender)?.cost.colored ?? {}).reduce((sum, n) => sum + (n ?? 0), 0) <= 2)) return true;
+    && (isHatchling(defender) || totalCardCost(CARD_BY_ID[defender.cardId]!) <= 2)) return true;
   // Forja — la Artillera de Riel no dispara a bocajarro: tiene alcance MÍNIMO
   // además de máximo, que es lo que la obliga a mantener las distancias.
   const minRange = definition.effects.find(
     (effect) => effect.kind === 'passive' && effect.id === 'min-range',
   );
   if (minRange?.kind === 'passive' && targetDistance < (minRange.value ?? 2)) return false;
-  return targetDistance > 0 && targetDistance <= range && (hasDischarge(state, attacker)
-    ? dischargeLine(state, attacker, defender.position).clear
-    : pathIsClear(state, attacker.position, defender.position, attacker.instanceId, undefined, true));
+  // Descarga añade una línea de tiro (por encima de los suyos), no quita la normal: sin esto, ganarla impedía disparar sobre el agua.
+  return targetDistance > 0 && targetDistance <= range && (pathIsClear(state, attacker.position, defender.position, attacker.instanceId, undefined, true)
+    || (hasDischarge(state, attacker) && dischargeLine(state, attacker, defender.position).clear));
 };
 
 const canAttackEnemyNexus = (state: MatchState, attacker: BoardPiece): boolean => {
@@ -1004,7 +1011,7 @@ const damagePieceDetailed = (
   if (!loseHealthDirectly && reduction?.kind === 'passive' && target.reductionUsedOnTurn !== state.turn) {
     reducedBy = Math.min(amount, reduction.value ?? 1);
   }
-  const guardian = !loseHealthDirectly && sourceCard?.type === 'unit' && targetDefinition?.type === 'unit'
+  const guardian = !loseHealthDirectly && amount > reducedBy && targetDefinition?.type === 'unit'
     ? state.board.find((piece) => piece.owner === target.owner && piece.instanceId !== target.instanceId
       && piece.colososTriggeredOnTurn !== state.turn && distance(piece.position, target.position) === 1
       && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-guard-ally')) : undefined;
@@ -1017,7 +1024,7 @@ const damagePieceDetailed = (
   const protectedFormation = state.players[target.owner].formationInvulnerableTurn === state.turn && hasFormation(target) && formationActive(state, target);
   if (lastSquare || protectedFormation) finalAmount = Math.min(finalAmount, Math.max(0, target.currentHealth - 1));
   let next: MatchState =
-    reducedBy > 0
+    reducedBy > (guardian ? 1 : 0)
       ? updatePiece(state, pieceId, (piece) => ({ ...piece, reductionUsedOnTurn: state.turn }))
       : state;
   if (guardian) next = updatePiece(next, guardian.instanceId, (piece) => ({ ...piece, colososTriggeredOnTurn: state.turn }));
@@ -1131,6 +1138,8 @@ const damagePieceDetailed = (
         },
       );
     }
+    // La Estrella que Cae: sin ella no hay cuenta atrás, y se nota en el momento.
+    if (next.extinction?.sourceId === pieceId) next = { ...next, extinction: undefined };
     const destructionIndex = next.animations.length;
     next = enqueue(next, {
       type: 'destroy', targetId: pieceId, to: target.position, effectId: dyingDefinition?.vfx.deathEffect ?? 'card-destroy',
@@ -1406,6 +1415,21 @@ const damagePiece = (
   origin?: Position,
   sourceCard?: CardDefinition,
 ): MatchState => damagePieceDetailed(state, pieceId, amount, sourceOwner, effectId, origin, sourceCard).state;
+
+/** Lohuecosuco: la primera enemiga que termina su movimiento a su lado, cada turno, recibe 2 y queda Aturdida. */
+const springAmbush = (state: MatchState, pieceId: string): MatchState => {
+  let next = state;
+  for (const ambusher of state.board) {
+    const intruder = next.board.find((piece) => piece.instanceId === pieceId);
+    if (!intruder || pieceDefinition(intruder)?.type !== 'unit') return next;
+    if (ambusher.owner === intruder.owner || distance(ambusher.position, intruder.position) !== 1 || ambusher.colososTriggeredOnTurn === next.turn
+      || !hasPassive(ambusher, 'colosos-ambush')) continue;
+    next = updatePiece(next, ambusher.instanceId, (piece) => ({ ...piece, colososTriggeredOnTurn: next.turn }));
+    next = damagePiece(next, pieceId, 2, ambusher.owner, 'colosos-ambush', ambusher.position);
+    next = stunPiece(next, pieceId);
+  }
+  return next;
+};
 
 /** Los bonos de Vida no pueden quedar grabados al perder apoyos. La caída por
  * pérdida de Vida máxima usa la ruta de muerte habitual para encadenar otras
@@ -1807,7 +1831,7 @@ const resolveSpell = (
       for (const hunter of hunters) {
         const victim = next.board.find((piece) => piece.instanceId === targetPiece.instanceId);
         if (!victim) break;
-        next = damagePiece(next, victim.instanceId, (pieceDefinition(hunter)?.attack ?? 0) + hunter.attackModifier, caster, 'colosos-pack-hunt', hunter.position, card);
+        next = damagePiece(next, victim.instanceId, Math.max(0, (pieceDefinition(hunter)?.attack ?? 0) + hunter.attackModifier), caster, 'colosos-pack-hunt', hunter.position, card);
       }
     } else if (effect.kind === 'passive' && effect.id === 'colosos-hide' && targetPiece?.owner === caster) {
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, statuses: [...piece.statuses, { kind: 'hidden', expiresOnTurn: next.turn + 2 }] }));
@@ -1818,15 +1842,10 @@ const resolveSpell = (
       if ([0, BOARD_SIZE - 1].includes(targetPiece.position.x) || [0, BOARD_SIZE - 1].includes(targetPiece.position.y))
         next = destroyPiece(next, targetPiece.instanceId, caster, 'colosos-mosasaur', undefined, card);
     } else if (effect.kind === 'passive' && effect.id === 'colosos-sacrifice-buff' && targetPiece?.owner === caster) {
-      const prey = next.board.find((piece) => piece.owner === caster && piece.instanceId !== targetPiece.instanceId
-        && distance(piece.position, targetPiece.position) === 1 && pieceDefinition(piece)?.type === 'unit');
-      if (prey) {
-        const size = Math.min(3, (pieceDefinition(prey)?.cost.generic ?? 0) + Object.values(pieceDefinition(prey)?.cost.colored ?? {}).reduce((a, b) => a + (b ?? 0), 0));
-        next = destroyPiece(next, prey.instanceId, caster, 'colosos-cannibal', targetPiece.position, card);
-        next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, currentHealth: piece.currentHealth + size,
-          permanentHealthBonus: (piece.permanentHealthBonus ?? 0) + size, attackModifier: piece.attackModifier + size,
-          permanentAttackBonus: (piece.permanentAttackBonus ?? 0) + size }));
-      }
+      const prey = alliesBeside(next, targetPiece);
+      next = prey.length === 1 ? feedPredator(next, targetPiece.instanceId, prey[0]!)
+        : queueDecision(next, caster, card.id, { kind: 'ally', remaining: 1, optional: false, reason: 'law-prey',
+          candidateIds: prey.map((piece) => piece.instanceId), actorPieceId: targetPiece.instanceId });
     } else if (effect.kind === 'passive' && effect.id === 'colosos-extinction') {
       next = { ...next, extinction: next.extinction
         ? { ...next.extinction, remaining: Math.max(1, next.extinction.remaining - 1) }
@@ -1933,9 +1952,10 @@ const resolveSpell = (
     } else if (effect.kind === 'passive' && (effect.id === 'dwarf-spell-gate' || effect.id === 'dwarf-spell-gates-optional')) {
       next = queueDecision(next, caster, card.id, { kind: 'gate', remaining: effect.value ?? 1, optional: effect.id === 'dwarf-spell-gates-optional' });
     } else if (effect.kind === 'grant-formation' && targetPiece) {
-      const already = hasFormation(targetPiece);
+      // A la Pica premia a quien ya formaba; el Tambor del Último Relevo, no.
+      const extra = hasFormation(targetPiece) ? effect.repeatHealth ?? 0 : 0;
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, grantedFormation: true,
-        currentHealth: piece.currentHealth + (already ? 2 : 0), permanentHealthBonus: (piece.permanentHealthBonus ?? 0) + (already ? 2 : 0),
+        currentHealth: piece.currentHealth + extra, permanentHealthBonus: (piece.permanentHealthBonus ?? 0) + extra,
       }));
       next = stabilizeFormation(next);
     } else if (effect.kind === 'heal-unit' && targetPiece) {
@@ -3156,6 +3176,10 @@ const resolveEnemyChoice = (state: MatchState, owner: PlayerId, card: CardDefini
   return damagePiece(state, piece.instanceId, amount, owner, effectId, undefined, card);
 };
 
+/** Placerias: la Cría elegida gana +0/+2 permanente. */
+const feedHatchling = (state: MatchState, pieceId: string): MatchState => updatePiece(state, pieceId, (ally) => ({ ...ally,
+  currentHealth: ally.currentHealth + 2, permanentHealthBonus: (ally.permanentHealthBonus ?? 0) + 2 }));
+
 /** Una pieza enemiga que elige el jugador; con una sola candidata no se pregunta. */
 const chooseEnemy = (state: MatchState, owner: PlayerId, card: CardDefinition, reason: NonNullable<BoardDecision['reason']>, valid: (piece: BoardPiece) => boolean, amount = 1): MatchState => {
   const foes = state.board.filter((piece) => piece.owner !== owner && valid(piece));
@@ -3173,6 +3197,14 @@ const putIntoPlay = (state: MatchState, owner: PlayerId, instanceId: string, pos
   const deployed = deployPiece(state, next, owner, card, instance, position, {});
   return deployed ? updatePiece(deployed, instanceId, (piece) => ({ ...piece, ...extra })) : state;
 };
+
+/** Vida de más con la que entran las unidades de un bando por sus cartas en juego. */
+const entryHealthAura = (state: MatchState, owner: PlayerId): number => state.board.reduce((sum, ally) => {
+  if (ally.owner !== owner) return sum;
+  const aura = pieceDefinition(ally)?.effects.find((effect) => effect.kind === 'passive'
+    && (effect.id === 'buff-allied-units-health' || effect.id === 'entry-allied-units-gain-health'));
+  return aura?.kind === 'passive' ? sum + (aura.value ?? 1) : sum;
+}, 0);
 
 /**
  * Meter una pieza en el tablero con todo lo que eso dispara. `state` es la
@@ -3205,15 +3237,7 @@ const deployPiece = (
       : 0;
   // Oso Forestal / Arboleda Sagrada: cada aliada propia en juego con esta aura suma su bono
   // a toda unidad nueva que entra (no a estructuras, el texto dice "unidades aliadas").
-  const alliedAuraBonus = card.type === 'unit'
-    ? state.board.reduce((sum, ally) => {
-        if (ally.owner !== playerId) return sum;
-        const auraEffect = CARD_BY_ID[ally.cardId]?.effects.find(
-          (effect) => effect.kind === 'passive' && (effect.id === 'buff-allied-units-health' || effect.id === 'entry-allied-units-gain-health'),
-        );
-        return auraEffect?.kind === 'passive' ? sum + (auraEffect.value ?? 1) : sum;
-      }, 0)
-    : 0;
+  const alliedAuraBonus = card.type === 'unit' ? entryHealthAura(state, playerId) : 0;
   // El escudo preventivo al entrar lo concede la aura de Asterin o la propia carta (Ángel Celestial).
   const ownShieldEffect = card.type === 'unit'
     ? card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'entry-shield-gain')
@@ -3283,6 +3307,7 @@ const deployPiece = (
   const extraHealth = verdaniaBonus + nemesisBonus + vaelithBonus + alliedAuraBonus + borranReinforcement + renacerBonusHealth + elementBonus + hordaPermanentBonus + forjaAssembly + forjaStructureBonus
     + (commanderId === 'turia-la-madre-de-la-manada' && (card.subtype === 'Herbívoro' || card.subtype === 'Nido') ? (card.subtype === 'Nido' ? 2 : 1) : 0);
   const permanentBonus = renacerBonusAttack + elementBonus + hordaPermanentBonus + forjaAssembly + forjaAnvilBonus;
+  const eggs = nestCycle(state, playerId, card);
   const piece: BoardPiece = {
     sparkFace,
     instanceId: instance.instanceId,
@@ -3295,7 +3320,7 @@ const deployPiece = (
     attackedThisTurn: false,
     enteredOnTurn: nyxarisRush ? state.turn - 1 : state.turn,
     statuses: asterinShield ? [{ kind: 'shielded', amount: shieldAmount }] : [],
-    ...(card.subtype === 'Nido' ? { nestEggs: (card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'colosos-nest') as Extract<CardDefinition['effects'][number], { kind: 'passive' }> | undefined)?.value ?? 2 } : {}),
+    ...(eggs !== undefined ? { nestEggs: eggs } : {}),
     ...(extraHealth > 0 ? { permanentHealthBonus: extraHealth } : {}),
     ...(permanentBonus > 0 ? { permanentAttackBonus: permanentBonus } : {}),
     ...(instance.renacerSpent ? { renacerSpent: true } : {}),
@@ -3350,10 +3375,9 @@ const deployPiece = (
     next = drawInternal(next, playerId);
   }
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-entry-hatchling-health')) {
-    const hatchling = next.board.find((ally) => ally.owner === playerId && ally.instanceId !== piece.instanceId
-      && distance(ally.position, position) === 1 && pieceDefinition(ally)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'));
-    if (hatchling) next = updatePiece(next, hatchling.instanceId, (ally) => ({ ...ally, currentHealth: ally.currentHealth + 2,
-      permanentHealthBonus: (ally.permanentHealthBonus ?? 0) + 2 }));
+    const young = alliesBeside(next, piece).filter(isHatchling);
+    next = young.length === 1 ? feedHatchling(next, young[0]!.instanceId)
+      : queueDecision(next, playerId, card.id, { kind: 'ally', remaining: 1, optional: false, reason: 'hatchling-health', candidateIds: young.map((ally) => ally.instanceId) });
   }
   const entryGate = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'dwarf-entry-gate');
   if (entryGate?.kind === 'passive' && next.board.some((candidate) => candidate.instanceId === piece.instanceId)) {
@@ -3444,7 +3468,7 @@ const deployPiece = (
       .filter((item) => {
         if (item.owner !== playerId) return false;
         const definition = pieceDefinition(item);
-        return definition?.type === 'structure' && item.currentHealth < (definition.resistance ?? 0);
+        return definition?.type === 'structure' && item.currentHealth < maximumPieceHealth(item);
       })
       .slice()
       .sort((a, b) => a.currentHealth - b.currentHealth)[0];
@@ -3706,14 +3730,7 @@ export const movePiece = (
   next = enqueue(next, {
     type: 'move', actorId: pieceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360,
   });
-  for (const ambusher of next.board.filter((enemy) => enemy.owner !== playerId
-    && distance(enemy.position, to) === 1 && enemy.colososTriggeredOnTurn !== next.turn
-    && pieceDefinition(enemy)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-ambush'))) {
-    next = updatePiece(next, ambusher.instanceId, (candidate) => ({ ...candidate, colososTriggeredOnTurn: next.turn }));
-    next = damagePiece(next, pieceId, 2, ambusher.owner, 'colosos-ambush', ambusher.position);
-    next = stunPiece(next, pieceId);
-  }
-  return success(next);
+  return success(springAmbush(next, pieceId));
 };
 
 /**
@@ -3731,7 +3748,7 @@ const attackBonus = (state: MatchState, attacker: BoardPiece, card: CardDefiniti
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-weak-prey')
       && pieceDefinition(defender)?.type === 'unit' && defender.currentHealth < (card.attack ?? 0) + attacker.attackModifier) bonus += 1;
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-wounded-prey')
-      && defender.damagedOnTurn === state.turn) bonus += 2;
+      && pieceDefinition(defender)?.type === 'unit' && defender.damagedOnTurn === state.turn) bonus += 2;
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-double-vs-nest')
       && (pieceDefinition(defender)?.type === 'structure'
         || pieceDefinition(defender)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'))) bonus += (card.attack ?? 0) + attacker.attackModifier;
@@ -3907,7 +3924,7 @@ const applyOnAttackExtras = (
         const dx = Math.sign(target.position.x - attackerPiece.position.x);
         const dy = Math.sign(target.position.y - attackerPiece.position.y);
         const destination = { x: target.position.x + dx, y: target.position.y + dy };
-        if (isInsideBoard(destination) && !pieceAt(next, destination)) {
+        if (isInsideBoard(destination) && !pieceAt(next, destination) && !isBlocked(next, destination) && !resistsPush(next, target)) {
           next = updatePiece(next, target.instanceId, (piece) => ({ ...piece, position: destination }));
           next = consumeSpoilsOnArrival(next, target.instanceId, pieceDefinition(target));
     next = applyMistArrival(next, target.instanceId);
@@ -3926,7 +3943,7 @@ const applyOnAttackExtras = (
       next = {
         ...next,
         board: next.board.map((piece) =>
-          piece.owner === playerId && piece.instanceId !== attackerId && distance(piece.position, attackerPiece.position) === 1
+          piece.owner === playerId && piece.instanceId !== attackerId && pieceDefinition(piece)?.type === 'unit' && distance(piece.position, attackerPiece.position) === 1
             ? { ...piece, attackModifier: piece.attackModifier + (nearbyAllyBuff.value ?? 1) }
             : piece,
         ),
@@ -4169,7 +4186,43 @@ export const getValidDevourTargets = (state: MatchState, attackerId: string): re
     .map((target) => target.instanceId);
 };
 
-export const attackPiece = (
+/** Lo que hiere a la atacante antes de que su golpe llegue: las placas del Estegosaurio y la Proa de Teruel. */
+const strikeFirst = (state: MatchState, attacker: BoardPiece, defender: BoardPiece, melee: boolean): MatchState => {
+  let next = state;
+  if (melee && hasPassive(defender, 'colosos-spikes') && defender.colososTriggeredOnTurn !== state.turn) {
+    next = updatePiece(next, defender.instanceId, (piece) => ({ ...piece, colososTriggeredOnTurn: state.turn }));
+    next = damagePiece(next, attacker.instanceId, 1, defender.owner, 'colosos-spikes', defender.position);
+  }
+  if (!hasPassive(defender, 'colosos-herbivore')) return next;
+  for (const protector of alliesBeside(state, defender).filter((piece) => hasPassive(piece, 'colosos-protect-herbivore'))) {
+    next = damagePiece(next, attacker.instanceId, 1, defender.owner, 'colosos-herd-defense', protector.position);
+  }
+  return next;
+};
+
+/** Casilla a la que salta quien esquiva el primer golpe del turno, si le queda alguna libre al lado. */
+const evasionCell = (state: MatchState, defender: BoardPiece): Position | undefined => {
+  if (!hasPassive(defender, 'colosos-evade') || defender.colososTriggeredOnTurn === state.turn || isFrozen(state, defender)) return undefined;
+  const { x, y } = defender.position;
+  return [{ x: x + 1, y }, { x: x - 1, y }, { x, y: y + 1 }, { x, y: y - 1 }]
+    .find((position) => isInsideBoard(position) && !pieceAt(state, position) && !isBlocked(state, position));
+};
+
+/** «Después de atacar»: vale para cualquier ataque, también si el objetivo se escapa o es el Nexo. */
+const afterAttacking = (state: MatchState, attackerId: string): MatchState => {
+  const attacker = state.board.find((piece) => piece.instanceId === attackerId);
+  if (!attacker || state.phase === 'finished' || attacker.owner !== state.activePlayer) return state;
+  const next = queueCentaurRetreat(state, attackerId);
+  return hasPassive(attacker, 'colosos-after-attack-move')
+    ? updatePiece(next, attackerId, (piece) => ({ ...piece, movedThisTurn: false, colososAfterAttackMove: true })) : next;
+};
+
+export const attackPiece = (state: MatchState, playerId: PlayerId, attackerId: string, defenderId: string): ActionResult => {
+  const result = resolveAttackOnPiece(state, playerId, attackerId, defenderId);
+  return result.ok ? success(afterAttacking(result.state, attackerId)) : result;
+};
+
+const resolveAttackOnPiece = (
   state: MatchState,
   playerId: PlayerId,
   attackerId: string,
@@ -4198,29 +4251,14 @@ export const attackPiece = (
   const fromMist = inMist(state, attacker.position);
   next = applyMistRaid(next, playerId, attackerId, card, fromMist);
   if (next.phase === 'finished') return success(next);
-  const defenderEffects = pieceDefinition(defender)?.effects ?? [];
   const melee = effectiveAttackRange(state, attacker, card) === 1;
-  if (melee && defenderEffects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-spikes')
-    && defender.colososTriggeredOnTurn !== state.turn) {
-    next = updatePiece(next, defenderId, (piece) => ({ ...piece, colososTriggeredOnTurn: state.turn }));
-    next = damagePiece(next, attackerId, 1, defender.owner, 'colosos-spikes', defender.position);
-  }
-  if (melee && defenderEffects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-herbivore')) {
-    const protector = next.board.find((piece) => piece.owner === defender.owner && distance(piece.position, defender.position) === 1
-      && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-protect-herbivore'));
-    if (protector) next = damagePiece(next, attackerId, 1, defender.owner, 'colosos-herd-defense', protector.position);
-  }
+  next = strikeFirst(next, attacker, defender, melee);
   if (!next.board.some((piece) => piece.instanceId === attackerId)) return success(next);
-  if (defenderEffects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-evade')
-    && defender.colososTriggeredOnTurn !== state.turn) {
-    const escape = [{ x: defender.position.x + 1, y: defender.position.y }, { x: defender.position.x - 1, y: defender.position.y },
-      { x: defender.position.x, y: defender.position.y + 1 }, { x: defender.position.x, y: defender.position.y - 1 }]
-      .find((position) => isInsideBoard(position) && !pieceAt(next, position) && !isBlocked(next, position));
-    if (escape) {
-      next = updatePiece(next, defenderId, (piece) => ({ ...piece, position: escape, colososTriggeredOnTurn: state.turn }));
-      return success(enqueue(next, { type: 'move', actorId: defenderId, from: defender.position, to: escape,
-        effectId: 'colosos-evade', durationMs: 320 }));
-    }
+  const escape = evasionCell(next, defender);
+  if (escape) {
+    next = updatePiece(next, defenderId, (piece) => ({ ...piece, position: escape, colososTriggeredOnTurn: state.turn }));
+    return success(enqueue(next, { type: 'move', actorId: defenderId, from: defender.position, to: escape,
+      effectId: 'colosos-evade', durationMs: 320 }));
   }
   // Artillero de la Bruma: desde Niebla, 1 de daño antes del daño de combate.
   const mistVolley = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'corsair-mist-precombat-damage');
@@ -4314,16 +4352,6 @@ export const attackPiece = (
     && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-predation')) {
     next = updatePiece(next, attackerId, grantPredation);
   }
-  if (defensoraCayo && defenderCard?.type === 'unit' && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-heal-on-kill')) {
-    next = healPiece(next, attackerId, 2);
-  }
-  if (defensoraCayo && defenderCard?.type === 'unit' && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-small-prey')
-    && (defenderCard.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling')
-      || defenderCard.cost.generic + Object.values(defenderCard.cost.colored).reduce((sum, n) => sum + (n ?? 0), 0) <= 1)) {
-    next = updatePiece(next, attackerId, (piece) => ({ ...piece, currentHealth: maximumPieceHealth(piece) + 1,
-      permanentHealthBonus: (piece.permanentHealthBonus ?? 0) + 1, attackModifier: piece.attackModifier + 1,
-      permanentAttackBonus: (piece.permanentAttackBonus ?? 0) + 1 }));
-  }
   if (defensoraCayo && defenderCard?.type === 'unit' && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'kill-random-ally-damage')) {
     const allies = next.board.filter((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit').sort((a, b) => a.instanceId.localeCompare(b.instanceId));
     if (allies.length) {
@@ -4367,6 +4395,14 @@ export const attackPiece = (
   // Combate cuerpo a cuerpo: la defensora devuelve daño igual a su propio
   // Ataque. Con iniciativa a favor de la atacante solo si sigue en pie.
   if (initiative === 0 || (initiative > 0 && next.board.some((piece) => piece.instanceId === defenderId))) next = strikeBack(next);
+  // La presa alimenta DESPUÉS del intercambio: si curase antes, el golpe de vuelta se comería lo recuperado.
+  if (defensoraCayo && defenderCard?.type === 'unit') {
+    if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-heal-on-kill')) next = healPiece(next, attackerId, 2);
+    if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-small-prey')
+      && (isHatchling(defender) || totalCardCost(CARD_BY_ID[defender.cardId]!) <= 1)) {
+      next = updatePiece(next, attackerId, (piece) => growForever({ ...piece, currentHealth: maximumPieceHealth(piece) }, 1));
+    }
+  }
   next = applyOnAttackExtras(next, playerId, attackerId, card, amount, defenderId, defenderPosition);
   next = applyMalacharDrain(next, playerId);
   const executioner = next.board.find((piece) => piece.instanceId === attackerId);
@@ -4374,10 +4410,6 @@ export const attackPiece = (
     && executioner.hordeExecutionUsedTurn !== state.turn
     && pieceDefinition(executioner)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-execution-refresh')) {
     next = updatePiece(next, attackerId, (piece) => ({ ...piece, attackedThisTurn: false, hordeExecutionUsedTurn: state.turn }));
-  }
-  next = queueCentaurRetreat(next, attackerId);
-  if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-after-attack-move')) {
-    next = updatePiece(next, attackerId, (piece) => ({ ...piece, movedThisTurn: false, colososAfterAttackMove: true }));
   }
   return success(next);
 };
@@ -4633,12 +4665,13 @@ export const attackNexus = (
     return success(next);
   }
   next = applyMalacharDrain(next, playerId);
-  next = queueCentaurRetreat(next, attackerId);
-  return success(next);
+  return success(afterAttacking(next, attackerId));
 };
 
 export interface AttackPiecePreview {
   readonly sinksDefender?: boolean;
+  /** La defensora saltará a otra casilla y el golpe se perderá. */
+  readonly evades?: boolean;
   readonly damageToDefender: number;
   readonly defenderHealthAfter: number;
   readonly defenderDies: boolean;
@@ -4665,15 +4698,24 @@ export const previewAttackPiece = (
   attackerId: string,
   defenderId: string,
 ): AttackPiecePreview | undefined => {
-  const attacker = state.board.find((piece) => piece.instanceId === attackerId);
+  const origin = state.board.find((piece) => piece.instanceId === attackerId);
   const defender = state.board.find((piece) => piece.instanceId === defenderId);
-  if (!attacker || !defender) return undefined;
-  const card = pieceDefinition(attacker);
+  if (!origin || !defender) return undefined;
+  const card = pieceDefinition(origin);
   const defenderCard = pieceDefinition(defender);
   if (!card || card.attack === undefined) return undefined;
+  // Las placas y la Proa hieren antes del golpe: el resto se calcula con lo que quede de la atacante.
+  const melee = effectiveAttackRange(state, origin, card) === 1;
+  state = strikeFirst(state, origin, defender, melee);
+  const attacker = state.board.find((piece) => piece.instanceId === attackerId);
+  const pricked = origin.currentHealth - (attacker?.currentHealth ?? 0);
+  if (!attacker || evasionCell(state, defender)) return {
+    ...(attacker ? { evades: true } : {}), damageToDefender: 0, defenderHealthAfter: defender.currentHealth, defenderDies: false,
+    retaliationToAttacker: pricked, attackerHealthAfter: attacker?.currentHealth ?? 0, attackerDies: !attacker, pierceOverkill: 0,
+  };
   if (attackSinksDefender(state, attacker, defender)) return {
     sinksDefender: true, damageToDefender: 0, defenderHealthAfter: defender.currentHealth,
-    defenderDies: false, retaliationToAttacker: 0, attackerHealthAfter: attacker.currentHealth,
+    defenderDies: false, retaliationToAttacker: pricked, attackerHealthAfter: attacker.currentHealth,
     attackerDies: false, pierceOverkill: 0,
   };
   const amount = computeAttackAmount(state, attacker, card, defender);
@@ -4685,13 +4727,13 @@ export const previewAttackPiece = (
     if (!answers || defenderCard?.attack === undefined) return 0;
     const raw = Math.max(0, defenderCard.attack + defender.attackModifier +
       (defenderCard.type === 'unit' ? runoAttackBonus(state.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(state, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender) + judgementAttackBonus(state, defender.owner, defenderCard));
-    return damagePieceDetailed(current, attackerId, raw, defender.owner, defenderCard.vfx.impactEffect, defender.position, defenderCard).dealt;
+    return damagePieceDetailed(current, attackerId, Math.max(0, raw - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defender.position, defenderCard).dealt;
   };
   if (initiative < 0) {
     const first = strikeBack(state);
     if (first >= attacker.currentHealth) return {
       damageToDefender: 0, defenderHealthAfter: defender.currentHealth, defenderDies: false,
-      retaliationToAttacker: first, attackerHealthAfter: 0, attackerDies: true, pierceOverkill: 0,
+      retaliationToAttacker: first + pricked, attackerHealthAfter: 0, attackerDies: true, pierceOverkill: 0,
     };
   }
   const hit = damagePieceDetailed(state, defenderId, amount, attacker.owner, card.vfx.impactEffect, attacker.position, card);
@@ -4709,7 +4751,7 @@ export const previewAttackPiece = (
     damageToDefender: hit.dealt,
     defenderHealthAfter,
     defenderDies,
-    retaliationToAttacker,
+    retaliationToAttacker: retaliationToAttacker + pricked,
     attackerHealthAfter,
     attackerDies: attackerHealthAfter <= 0,
     pierceOverkill,
@@ -4803,14 +4845,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
         }
       } else if (effect.id === 'upkeep-heal-wounded-ally') {
         // Forja — el Taller Ambulante repara a la más maltrecha.
-        const herida = next.board
-          .filter((piece) => {
-            if (piece.owner !== playerId) return false;
-            const definition = pieceDefinition(piece);
-            return definition?.type === 'unit' && piece.currentHealth < maximumPieceHealth(piece);
-          })
-          .slice()
-          .sort((a, b) => a.currentHealth - b.currentHealth)[0];
+        const herida = mostWounded(next.board.filter((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit'));
         if (herida) {
           next = healPiece(next, herida.instanceId, value);
         }
@@ -5203,15 +5238,32 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
   return next;
 };
 
+/** La Ley del Más Grande: el Superdepredador se come a la aliada elegida y crece según lo que costaba. */
+const feedPredator = (state: MatchState, predatorId: string, prey: BoardPiece): MatchState => {
+  const predator = state.board.find((piece) => piece.instanceId === predatorId);
+  if (!predator) return state;
+  const next = destroyPiece(state, prey.instanceId, predator.owner, 'colosos-cannibal', predator.position, CARD_BY_ID['la-ley-del-mas-grande']);
+  // Lo que no se puede destruir no alimenta.
+  if (next.board.some((piece) => piece.instanceId === prey.instanceId)) return next;
+  return updatePiece(next, predatorId, (piece) => growForever(piece, Math.min(3, totalCardCost(CARD_BY_ID[prey.cardId]!))));
+};
+
+/** Huevos con los que un Nido empieza cada tanda: su Eclosión, menos uno si el Nidal de Coll de Nargo lo acompaña. */
+const nestCycle = (state: MatchState, owner: PlayerId, card: CardDefinition): number | undefined => {
+  const nest = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'colosos-nest');
+  if (nest?.kind !== 'passive') return undefined;
+  const nursery = state.board.some((piece) => piece.owner === owner && hasPassive(piece, 'colosos-nest-acceleration'));
+  return Math.max(1, (nest.value ?? 2) - (nursery ? 1 : 0));
+};
+
 const hatchNest = (state: MatchState, nestId: string, force = false): MatchState => {
   const nest = state.board.find((piece) => piece.instanceId === nestId);
   if (!nest) return state;
   const card = pieceDefinition(nest);
-  const base = card?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'colosos-nest');
-  if (!card || base?.kind !== 'passive') return state;
-  const accelerated = state.board.some((piece) => piece.owner === nest.owner && piece.cardId === 'nidal-de-coll-de-nargo');
-  const cycle = Math.max(1, (base.value ?? 2) - (accelerated ? 1 : 0));
-  const remaining = force ? 0 : Math.max(0, (nest.nestEggs ?? cycle) - 1);
+  const cycle = card && nestCycle(state, nest.owner, card);
+  if (!card || cycle === undefined) return state;
+  // Si el Nidal llega después, el Nido que ya estaba también se ajusta a su nueva Eclosión.
+  const remaining = force ? 0 : Math.max(0, Math.min(nest.nestEggs ?? cycle, cycle) - 1);
   if (remaining > 0) return updatePiece(state, nestId, (piece) => ({ ...piece, nestEggs: remaining }));
   const adjacent = [{ x: nest.position.x + 1, y: nest.position.y }, { x: nest.position.x - 1, y: nest.position.y },
     { x: nest.position.x, y: nest.position.y + 1 }, { x: nest.position.x, y: nest.position.y - 1 }];
@@ -5221,9 +5273,11 @@ const hatchNest = (state: MatchState, nestId: string, force = false): MatchState
   const hatchling = CARD_BY_ID[hatchlingId];
   if (!hatchling) return state;
   const turia = state.players[nest.owner].commanderId === 'turia-la-madre-de-la-manada' && hatchlingId === 'cria-de-herbivoro';
+  // Una Cría también entra en juego: le alcanzan las auras de «tus unidades entran con más Vida».
+  const born = (turia ? 1 : 0) + entryHealthAura(state, nest.owner);
   const child: BoardPiece = { instanceId: `colosos-cria-${state.nextId}`, cardId: hatchlingId, owner: nest.owner, position,
-    currentHealth: (hatchling.health ?? 1) + (turia ? 1 : 0), attackModifier: 0,
-    ...(turia ? { permanentHealthBonus: 1 } : {}), movedThisTurn: false, attackedThisTurn: false,
+    currentHealth: (hatchling.health ?? 1) + born, attackModifier: 0,
+    ...(born ? { permanentHealthBonus: born } : {}), movedThisTurn: false, attackedThisTurn: false,
     enteredOnTurn: state.turn, statuses: [] };
   let next = stabilizeFormation({ ...state, nextId: state.nextId + 1,
     board: [...state.board.map((piece) => piece.instanceId === nestId ? { ...piece, nestEggs: cycle } : piece), child] });
@@ -5257,26 +5311,26 @@ const advanceColososTurn = (state: MatchState, playerId: PlayerId): MatchState =
     if (forcedHatches.has(nest.instanceId)) continue;
     next = hatchNest(next, nest.instanceId);
   }
-  for (const hunter of next.board.filter((piece) => piece.owner === playerId && piece.cardId === 'sanajeh-la-que-espera-en-el-nido')) {
-    for (const victim of next.board.filter((piece) => piece.owner !== playerId && distance(piece.position, hunter.position) === 1
-      && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'))) {
+  for (const hunter of next.board.filter((piece) => piece.owner === playerId && hasPassive(piece, 'colosos-nest-hunter'))) {
+    for (const victim of next.board.filter((piece) => piece.owner !== playerId && distance(piece.position, hunter.position) === 1 && isHatchling(piece))) {
       next = destroyPiece(next, victim.instanceId, playerId, 'colosos-nest-hunter', hunter.position);
     }
-    const structure = next.board.find((piece) => piece.owner !== playerId && distance(piece.position, hunter.position) === 1
-      && pieceDefinition(piece)?.type === 'structure');
-    if (structure) next = damagePiece(next, structure.instanceId, 2, playerId, 'colosos-nest-hunter', hunter.position);
+    next = chooseEnemy(next, playerId, CARD_BY_ID[hunter.cardId]!, 'enemy-damage', (foe) => pieceDefinition(foe)?.type === 'structure'
+      && distance(foe.position, hunter.position) === 1, 2);
   }
-  for (const creature of next.board.filter((piece) => piece.owner === playerId && piece.cardId === 'dimetrodon-vela-del-permico'
+  for (const creature of next.board.filter((piece) => piece.owner === playerId && hasPassive(piece, 'colosos-solitary')
     && !next.board.some((ally) => ally.owner === playerId && ally.instanceId !== piece.instanceId
       && pieceDefinition(ally)?.type === 'unit' && distance(ally.position, piece.position) === 1))) {
     next = updatePiece(next, creature.instanceId, (piece) => ({ ...piece, attackModifier: piece.attackModifier + 1 }));
   }
-  for (const swamp of next.board.filter((piece) => piece.owner === playerId && piece.cardId === 'cienaga-de-cicadas')) {
-    const herbivore = next.board.find((piece) => piece.owner === playerId && distance(piece.position, swamp.position) === 1
-      && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-herbivore'));
+  for (const swamp of next.board.filter((piece) => piece.owner === playerId && hasPassive(piece, 'colosos-swamp'))) {
+    const herbivore = mostWounded(alliesBeside(next, swamp).filter((piece) => hasPassive(piece, 'colosos-herbivore')));
     if (herbivore) next = healPiece(next, herbivore.instanceId, 2);
   }
-  return next;
+  // Las sendas premian a quien EMPIEZA el turno a su lado: se anota ahora y vale todo el turno.
+  const tracks = next.board.filter((piece) => piece.owner === playerId && hasPassive(piece, 'colosos-tracks'));
+  return tracks.length ? { ...next, board: next.board.map((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit'
+    && tracks.some((track) => distance(track.position, piece.position) === 1) ? { ...piece, tracksOnTurn: next.turn } : piece) } : next;
 };
 
 const savedFrom = (player: PlayerState): PlayerState['savedEssence'] => {
@@ -5591,6 +5645,8 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
       attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,
       currentHealth: unit.currentHealth + amount, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + amount }));
     if (decision.reason === 'ally-move') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, movementModifier: (unit.movementModifier ?? 0) - amount }));
+    if (decision.reason === 'hatchling-health') next = feedHatchling(next, piece.instanceId);
+    if (decision.reason === 'law-prey' && decision.actorPieceId) next = feedPredator(next, decision.actorPieceId, piece);
   } else if (decision.kind === 'spoils' && action.to) {
     const burnt = action.to;
     next = { ...next, spoils: (next.spoils ?? []).filter((position) => position.x !== burnt.x || position.y !== burnt.y) };
@@ -5645,6 +5701,7 @@ const resolveBoardChoice = (state: MatchState, action: Extract<GameAction, { typ
     // Escape entre Arrecifes: Niebla en la casilla final.
     if (decision.reason === 'corsair-escape') next = { ...next, mist: createMist(next.mist ?? [], to, decision.owner) };
     next = enqueue(next, { type: 'move', actorId: piece.instanceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360 });
+    if (piece.owner === decision.owner) next = springAmbush(next, piece.instanceId);
   } else if (decision.kind === 'line' && source) {
     const victims = next.board.filter((unit) => (action.axis === 'row' ? unit.position.y : unit.position.x) === action.index
       && (!decision.enemiesOnly || unit.owner !== decision.owner) && (!decision.unitsOnly || pieceDefinition(unit)?.type === 'unit'));

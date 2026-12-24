@@ -1373,7 +1373,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       {/* Contadores 3D (V44): escudo en fichas azules a un lado y huevos del
           Nido en fichas de hueso al otro. */}
       <CounterStack count={shielded} color="#5fb6ff" rim="#d8eeff" x={0.46} z={-0.02} />
-      {card.subtype === 'Nido' && <CounterStack count={piece.nestEggs ?? 2} color="#efe4c8" rim="#c9b48a" x={-0.46} z={-0.02} />}
+      {piece.nestEggs !== undefined && <CounterStack count={piece.nestEggs} color="#efe4c8" rim="#c9b48a" x={-0.46} z={-0.02} />}
       <StatusSigils kinds={sigils} height={CARD_STAND_RISE * 2 + .26} reducedMotion={reducedMotion} phase={idlePhase} />
       {/* Aturdida: chispas orbitando por encima de la ficha. */}
       {stunned && !reducedMotion && (
@@ -1426,9 +1426,9 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
         {/* Estados: solo aparecen cuando los hay, en su propia fila para que no
             empujen a las estadísticas. «Aturdida» faltaba desde que se añadió
             la palabra clave: la unidad no podía atacar y nada lo indicaba. */}
-        {(frozen || stunned || shielded > 0 || cursed || infected || spent || trophy || card.subtype === 'Nido') && (
+        {(frozen || stunned || shielded > 0 || cursed || infected || spent || trophy || piece.nestEggs !== undefined) && (
           <div className={styles.cardStatuses}>
-            {card.subtype === 'Nido' && <span className={styles.nestStat} aria-label={piece.nestEggs === 0 ? 'Cría lista; necesita una casilla libre' : `Cría en ${piece.nestEggs ?? 2} turnos`} title={piece.nestEggs === 0 ? 'La cría saldrá cuando haya una casilla adyacente libre' : `Faltan ${piece.nestEggs ?? 2} turnos propios para la eclosión`}>🥚 {piece.nestEggs === 0 ? 'lista' : piece.nestEggs ?? 2}</span>}
+            {piece.nestEggs !== undefined && <span className={styles.nestStat} aria-label={piece.nestEggs === 0 ? 'Cría lista; necesita una casilla libre' : `Cría en ${piece.nestEggs} turnos`} title={piece.nestEggs === 0 ? 'La cría saldrá cuando haya una casilla adyacente libre' : `Faltan ${piece.nestEggs} turnos propios para la eclosión`}>🥚 {piece.nestEggs === 0 ? 'lista' : piece.nestEggs}</span>}
             {frozen && <span className={styles.frozenStat} aria-label={`Congelada · ${frostTurns} ${frostTurns === 1 ? 'turno' : 'turnos'}`} title="Congelada: no puede mover ni atacar">❄ {frostTurns} t</span>}
             {stunned && <span className={styles.stunnedStat} title="Aturdida: no puede atacar este turno (sí moverse)">✷</span>}
             {shielded > 0 && <span className={styles.shieldStat} title={`Escudo: absorbe ${shielded} de daño`}>⛨ {shielded}</span>}

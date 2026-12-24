@@ -76,7 +76,8 @@ export type CardEffect =
   | { readonly kind: 'choose-moves'; readonly count: number; readonly distance: number }
   | { readonly kind: 'choose-sinks'; readonly count: number; readonly adjacent: boolean }
   | { readonly kind: 'choose-line'; readonly amount: number; readonly enemiesOnly: boolean; readonly unitsOnly: boolean; readonly rowsOnly: boolean }
-  | { readonly kind: 'grant-formation' }
+  /** `repeatHealth`: Vida permanente si la unidad ya tenía Formación (A la Pica). */
+  | { readonly kind: 'grant-formation'; readonly repeatHealth?: number }
   | { readonly kind: 'formation-march' }
   | { readonly kind: 'boost-discharge'; readonly amount: number }
   | { readonly kind: 'forbid-own-attacks' }
@@ -399,6 +400,8 @@ export interface BoardPiece {
   readonly colososMigrationTurn?: number;
   /** Huevos restantes antes de la próxima eclosión del Nido. */
   readonly nestEggs?: number;
+  /** Turno en el que empezó junto a una Senda propia: vale +1 de Movimiento mientras dure. */
+  readonly tracksOnTurn?: number;
   /** Turno de su último movimiento propio, incluidos movimientos por efecto. */
   readonly ownMoveOnTurn?: number;
   readonly chargeOnTurn?: number;
@@ -806,7 +809,7 @@ export interface BoardDecision {
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
   readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'ally-buff' | 'orc-buff' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede'
-    | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call';
+    | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call' | 'hatchling-health' | 'law-prey';
   /** Pieza propia que actúa en la elección: la que jura o la que cambia de sitio. */
   readonly actorPieceId?: string;
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */

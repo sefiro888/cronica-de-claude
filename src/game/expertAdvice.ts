@@ -83,6 +83,7 @@ export const expertAdvice = (match: MatchState, action: GameAction, me: PlayerId
         play: `Ataca a ${nameOf(defender)} con ${nameOf(find(action.attackerId))}`,
         reason: gained ? `${gained}${preview && preview.retaliationToAttacker === 0 ? ', sin contragolpe' : ''}`
           : preview?.sinksDefender ? 'la saca de la mesa hasta su próximo turno'
+          : preview?.evades ? 'le gasta la esquiva de este turno'
           : preview ? `la deja con ${preview.defenderHealthAfter} de Vida, a tiro de otra unidad` : 'la desgasta antes de rematarla',
         pieceId: action.attackerId,
       }

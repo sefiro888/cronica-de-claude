@@ -14,6 +14,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     title: 'El despertar del Nexo',
     items: [
       'Elegir es mirar la mesa: cuando una carta te pide un objetivo o una casilla, los señalas en el propio tablero y lees qué va a pasar antes de pulsar. Se acabó el cuadro que lo tapaba todo.',
+      'Colosos y Tercios, también repasados carta a carta: nidos, sendas, emboscadas, esquivas, Formación y Descarga hacen justo lo que se lee, y la previsión del golpe avisa cuando el rival va a esquivar.',
       'Alba y Grillete, repasadas carta a carta: Juramentos, Gestas, Leyendas, Infamia y Deserciones funcionan tal como se leen, y con su explicación en el glosario.',
       'Reparto sin rachas: fuentes y cartas baratas, medias y caras salen mezcladas durante toda la partida. Se acabó quedarse sin fuentes, o con la mano llena de ellas y nada que jugar.',
       'Mano nueva: si te quedas sin cartas que usar, o solo con fuentes, robas otras diez al momento, sea tu turno o el del rival. La regla vale igual para los dos.',

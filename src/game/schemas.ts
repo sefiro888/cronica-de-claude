@@ -48,7 +48,7 @@ export const CardEffectSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('choose-moves'), count: z.number().int().positive(), distance: z.number().int().positive() }),
   z.object({ kind: z.literal('choose-sinks'), count: z.number().int().positive(), adjacent: z.boolean() }),
   z.object({ kind: z.literal('choose-line'), amount: z.number().int().positive(), enemiesOnly: z.boolean(), unitsOnly: z.boolean(), rowsOnly: z.boolean() }),
-  z.object({ kind: z.literal('grant-formation') }),
+  z.object({ kind: z.literal('grant-formation'), repeatHealth: z.number().int().positive().optional() }),
   z.object({ kind: z.literal('formation-march') }),
   z.object({ kind: z.literal('boost-discharge'), amount: z.number().int().positive() }),
   z.object({ kind: z.literal('forbid-own-attacks') }),

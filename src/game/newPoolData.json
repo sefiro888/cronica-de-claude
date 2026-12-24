@@ -1183,7 +1183,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "La primera vez por turno que la atacan, se desplaza a una casilla libre adyacente si puede.",
+    "rules": "La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.",
     "flavor": "Sus huellas aparecen un instante antes que sus patas.",
     "unique": false,
     "effects": [
@@ -1393,7 +1393,7 @@
     },
     "resistance": 4,
     "keywords": [],
-    "rules": "Al final de tu turno, cura 1 a tu Nexo. Al comienzo de tu turno, una estructura aliada dañada recupera 1 de Resistencia.",
+    "rules": "Al final de tu turno, cura 1 a tu Nexo. Al comienzo de tu turno, la estructura aliada más dañada recupera 1 de Resistencia.",
     "flavor": "La piedra cedió espacio a las raíces.",
     "unique": false,
     "effects": [
@@ -1512,7 +1512,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 2 de Resistencia.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "Trabaja antes de que el río recuerde la grieta.",
     "unique": false,
     "effects": [
@@ -1940,7 +1940,7 @@
     "keywords": [
       "guard"
     ],
-    "rules": "Guardia. Al entrar en juego, una estructura aliada recupera 3 de Resistencia.",
+    "rules": "Guardia. Al entrar en juego, la estructura aliada más dañada recupera 3 de Resistencia.",
     "flavor": "No sostiene el arco: recuerda a la piedra cómo sostenerse.",
     "unique": false,
     "effects": [
@@ -2034,7 +2034,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 2 de Resistencia y escruta 1.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia y escruta 1.",
     "flavor": "Su cincel devuelve al muro el día que perdió.",
     "unique": false,
     "effects": [
@@ -2267,7 +2267,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 2 de Resistencia; roba 1 carta de estructura si tienes alguna en el mazo.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia; roba 1 carta de estructura si tienes alguna en el mazo.",
     "flavor": "Mide la distancia que separa a quienes deben protegerse.",
     "unique": false,
     "effects": [
@@ -3093,7 +3093,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "La primera vez por turno que la atacan, se desplaza a una casilla libre adyacente si puede.",
+    "rules": "La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.",
     "flavor": "Una pinza llegó; la otra aún busca la salida.",
     "unique": false,
     "effects": [
@@ -6614,7 +6614,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 2 de Resistencia.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "«Forjada en las crónicas de Olimpo.»",
     "unique": false,
     "effects": [
@@ -9227,7 +9227,7 @@
     "range": 1,
     "movement": 1,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 3 de Resistencia.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 3 de Resistencia.",
     "flavor": "Levanta una viga, después la fábrica que la necesitaba.",
     "unique": false,
     "effects": [
@@ -10800,7 +10800,7 @@
     },
     "resistance": 5,
     "keywords": [],
-    "rules": "Al comienzo de tu turno, una unidad aliada dañada recupera 2 de Vida y gana Formación.",
+    "rules": "Al comienzo de tu turno, la unidad aliada más herida recupera 2 de Vida y gana Formación.",
     "flavor": "«Forjada en las crónicas de Tercios.»",
     "unique": false,
     "effects": [
@@ -10883,7 +10883,7 @@
       }
     },
     "keywords": [],
-    "rules": "Inflige 2 de daño a una pieza enemiga. Además, pierde 1 de Movimiento en su próximo turno.",
+    "rules": "Inflige 2 de daño a una unidad enemiga. Además, pierde 1 de Movimiento en su próximo turno.",
     "flavor": "«Forjada en las crónicas de Tercios.»",
     "unique": false,
     "effects": [
@@ -11034,7 +11034,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 2 de Resistencia.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "«Forjada en las crónicas de Kalevala.»",
     "unique": false,
     "effects": [
@@ -12548,7 +12548,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 2 de Resistencia y crea Niebla en su casilla.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia y crea Niebla en su casilla.",
     "flavor": "Un puerto se conserva tabla a tabla.",
     "unique": false,
     "effects": [
@@ -13764,7 +13764,7 @@
     "range": 1,
     "movement": 1,
     "keywords": [],
-    "rules": "Al comienzo de tu turno, una estructura aliada dañada recupera 2 de Resistencia.",
+    "rules": "Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "Cada golpe corrige una promesa antigua.",
     "unique": false,
     "effects": [
@@ -13933,7 +13933,7 @@
     },
     "resistance": 4,
     "keywords": [],
-    "rules": "Al comienzo de tu turno, una estructura aliada dañada recupera 2 de Resistencia.",
+    "rules": "Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "El oficio termina cuando termina la montaña.",
     "unique": false,
     "effects": [
@@ -15021,7 +15021,7 @@
     "range": 1,
     "movement": 1,
     "keywords": [],
-    "rules": "Al comienzo de tu turno, una estructura aliada dañada recupera 1 de Resistencia.",
+    "rules": "Al comienzo de tu turno, la estructura aliada más dañada recupera 1 de Resistencia.",
     "flavor": "Cada muro conserva la marca de su mano.",
     "unique": false,
     "effects": [
@@ -15112,7 +15112,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una estructura aliada recupera 2 de Resistencia.",
+    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "Mide dos veces; abre una sola ruta.",
     "unique": false,
     "effects": [
@@ -15589,7 +15589,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "La primera vez por turno que la atacan, se desplaza a una casilla libre adyacente si puede.",
+    "rules": "La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.",
     "flavor": "Aprendió a vivir donde no cabían los gigantes.",
     "unique": false,
     "effects": [
@@ -15708,6 +15708,10 @@
     "effects": [
       {
         "kind": "passive",
+        "id": "colosos-hunter"
+      },
+      {
+        "kind": "passive",
         "id": "entry-ally-shield",
         "value": 2
       }
@@ -15736,6 +15740,10 @@
     "flavor": "Ve el paso seguro desde donde nadie puede seguirlo.",
     "unique": false,
     "effects": [
+      {
+        "kind": "passive",
+        "id": "colosos-hunter"
+      },
       {
         "kind": "scry",
         "amount": 1
@@ -17368,7 +17376,7 @@
       }
     },
     "keywords": [],
-    "rules": "Una pieza enemiga pierde 1 de Vida al final de cada turno. Además, pierde 1 de Movimiento en su próximo turno.",
+    "rules": "Una unidad enemiga pierde 1 de Vida al final de cada turno. Además, pierde 1 de Movimiento en su próximo turno.",
     "flavor": "«Se paga en monedas o en eslabones.»",
     "unique": false,
     "effects": [

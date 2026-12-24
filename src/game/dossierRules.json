@@ -504,7 +504,7 @@
       "effects": []
     },
     "enanos-tallador-de-runas-de-piedra": {
-      "rules": "Al entrar, una estructura aliada recupera 2 de Resistencia.",
+      "rules": "Al entrar, la estructura aliada más dañada recupera 2 de Resistencia.",
       "effects": [
         {
           "kind": "passive",
@@ -909,7 +909,7 @@
       ]
     },
     "minotauros-arquitecto-del-laberinto": {
-      "rules": "Al entrar, una estructura aliada recupera 2 de Resistencia.",
+      "rules": "Al entrar, la estructura aliada más dañada recupera 2 de Resistencia.",
       "effects": [
         {
           "kind": "passive",

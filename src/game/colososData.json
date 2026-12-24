@@ -433,7 +433,7 @@
     "rarity": "mythic",
     "generic": 2,
     "amber": 2,
-    "rules": "Al entrar, empieza La Extinción con una cuenta atrás de 4 turnos. Si ya hay una cuenta atrás en marcha, la adelanta 1 turno. Si esta estructura es destruida antes de llegar a cero, la cuenta atrás se detiene.",
+    "rules": "Al entrar, empieza La Extinción con una cuenta atrás de 4 turnos. Si ya hay una cuenta atrás en marcha, la adelanta 1 turno. Si la empezó esta estructura y la destruyen antes de llegar a cero, la cuenta atrás se detiene.",
     "flavor": "Todos miraron arriba. Fue la última vez que lo hicieron juntos.",
     "collectorNumber": 624,
     "resistance": 6
@@ -514,7 +514,7 @@
     "health": 6,
     "range": 1,
     "movement": 2,
-    "rules": "Depredar. Hambre. +1 de Ataque al atacar a una unidad con menos Vida que su Ataque.",
+    "rules": "Superdepredador. +1 de Ataque al atacar a una unidad con menos Vida que su Ataque.",
     "flavor": "No necesitaba rugir. El bosque callaba antes de verlo.",
     "collectorNumber": 629
   },
@@ -562,7 +562,7 @@
     "health": 4,
     "range": 2,
     "movement": 1,
-    "rules": "Ataca a dos casillas en línea recta si no hay obstáculo entre ambas.",
+    "rules": "Ataca hasta a dos casillas en línea recta si no hay obstáculo entre ambas.",
     "flavor": "Lo último que vio el pez fue una cabeza demasiado pequeña para semejante sombra.",
     "collectorNumber": 632
   },
@@ -610,7 +610,7 @@
     "health": 5,
     "range": 1,
     "movement": 1,
-    "rules": "La primera vez por turno que sea atacada, se desplaza a una casilla libre adyacente si puede.",
+    "rules": "La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.",
     "flavor": "Su concha guardó cien mares antes de que cayera la estrella.",
     "collectorNumber": 635
   },
@@ -626,7 +626,7 @@
     "health": 7,
     "range": 1,
     "movement": 1,
-    "rules": "Depredar. Hambre. Al atacar, inflige 1 de daño a las demás piezas enemigas adyacentes al objetivo.",
+    "rules": "Superdepredador. Al atacar, inflige 1 de daño a las demás piezas enemigas adyacentes al objetivo.",
     "flavor": "No se veía llegar. El océano entero parecía hundirse.",
     "collectorNumber": 636
   },

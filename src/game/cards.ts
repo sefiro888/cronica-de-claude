@@ -3908,7 +3908,7 @@ const mareaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'oraculo-de-las-mareas', name: 'Oráculo de las Mareas', faction: 'marea', type: 'unit', subtype: 'Místico',
     rarity: 'mythic', cost: factionCost('marea', 2, 3), attack: 4, health: 6, range: 2, movement: 1,
-    rules: 'Al comienzo de tu turno, escruta 1. En Pleamar, además cura 2 a tu Nexo.',
+    rules: 'Al final de tu turno, escruta 1. En Pleamar, además cura 2 a tu Nexo.',
     flavor: 'Leyó la próxima marea en la anterior.',
     keywords: [], collectorNumber: 379, aiTags: ['value', 'tide'], unique: true,
     effects: [
@@ -4031,7 +4031,7 @@ const mareaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'pozo-de-sal', name: 'Pozo de Sal', faction: 'marea', type: 'structure', subtype: 'Pozo',
     rarity: 'uncommon', cost: factionCost('marea', 1, 1), resistance: 4,
-    rules: 'Al comienzo de tu turno, escruta 1.',
+    rules: 'Al final de tu turno, escruta 1.',
     flavor: 'El agua se va, la sal se queda, la verdad también.',
     keywords: [], collectorNumber: 390, aiTags: ['value'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-scry', value: 1 }],
@@ -4049,7 +4049,7 @@ const mareaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'dique-de-nacar', name: 'Dique de Nácar', faction: 'marea', type: 'structure', subtype: 'Dique',
     rarity: 'rare', cost: factionCost('marea', 1, 2), resistance: 8,
-    rules: 'Guardia. En Pleamar, al comienzo de tu turno cura 2 a tu Nexo.',
+    rules: 'Guardia. En Pleamar, al final de tu turno cura 2 a tu Nexo.',
     flavor: 'Contiene el mar por acuerdo, no por fuerza.',
     keywords: ['guard'], collectorNumber: 392, aiTags: ['defender', 'tide'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-heal-if-high-tide', value: 2 }],
@@ -4058,7 +4058,7 @@ const mareaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'altar-de-la-resaca', name: 'Altar de la Resaca', faction: 'marea', type: 'structure', subtype: 'Altar',
     rarity: 'mythic', cost: factionCost('marea', 2, 2), resistance: 6,
-    rules: 'Al comienzo de tu turno, empuja 1 casilla hacia atrás a la unidad enemiga más cercana a tu Nexo.',
+    rules: 'Al final de tu turno, empuja 1 casilla hacia atrás a la unidad enemiga más cercana a tu Nexo.',
     flavor: 'Se le ofrece lo que ya se había llevado.',
     keywords: [], collectorNumber: 393, aiTags: ['control'], unique: true,
     effects: [{ kind: 'passive', id: 'upkeep-push-nearest', value: 1 }],
@@ -4111,7 +4111,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'remachadora', name: 'Remachadora', faction: 'forja', type: 'unit', subtype: 'Autómata',
     rarity: 'common', cost: factionCost('forja', 1, 1), attack: 2, health: 3, range: 1, movement: 1,
-    rules: 'Al entrar en juego, una estructura aliada recupera 2 de Resistencia.',
+    rules: 'Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.',
     flavor: 'Repara más rápido de lo que el enemigo rompe. Casi siempre.',
     keywords: [], collectorNumber: 396, aiTags: ['support'], unique: false,
     effects: [{ kind: 'passive', id: 'entry-heal-structure', value: 2 }],
@@ -4208,7 +4208,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'cronista-de-laton', name: 'Cronista de Latón', faction: 'forja', type: 'unit', subtype: 'Autómata',
     rarity: 'mythic', cost: factionCost('forja', 2, 3), attack: 4, health: 6, range: 2, movement: 1,
-    rules: 'Al comienzo de tu turno, si controlas dos estructuras o más, roba 1 carta.',
+    rules: 'Al final de tu turno, si controlas dos estructuras o más, roba 1 carta.',
     flavor: 'Lo apunta todo. Algún día alguien lo leerá.',
     keywords: [], collectorNumber: 407, aiTags: ['value'], unique: true,
     effects: [{ kind: 'passive', id: 'upkeep-draw-if-structures', value: 2 }],
@@ -4325,7 +4325,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'torre-de-vapor', name: 'Torre de Vapor', faction: 'forja', type: 'structure', subtype: 'Torre',
     rarity: 'common', cost: factionCost('forja', 1, 1), resistance: 5,
-    rules: 'Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.',
+    rules: 'Al final de tu turno, inflige 1 de daño a la unidad enemiga más cercana.',
     flavor: 'Suelta presión cada minuto, tenga o no a quién.',
     keywords: [], collectorNumber: 418, aiTags: ['control'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-damage-nearest', value: 1 }],
@@ -4334,7 +4334,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'taller-ambulante', name: 'Taller Ambulante', faction: 'forja', type: 'structure', subtype: 'Taller',
     rarity: 'uncommon', cost: factionCost('forja', 1, 1), resistance: 4,
-    rules: 'Al comienzo de tu turno, una unidad aliada dañada recupera 1 de Vida.',
+    rules: 'Al final de tu turno, la unidad aliada más herida recupera 1 de Vida.',
     flavor: 'Llega hasta donde está el problema.',
     keywords: [], collectorNumber: 419, aiTags: ['sustain'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-heal-wounded-ally', value: 1 }],
@@ -4352,7 +4352,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'deposito-de-piezas', name: 'Depósito de Piezas', faction: 'forja', type: 'structure', subtype: 'Depósito',
     rarity: 'uncommon', cost: factionCost('forja', 1, 1), resistance: 5,
-    rules: 'Al comienzo de tu turno, escruta 1.',
+    rules: 'Al final de tu turno, escruta 1.',
     flavor: 'Ordenado por tamaño, por uso y por rencor.',
     keywords: [], collectorNumber: 421, aiTags: ['value'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-scry', value: 1 }],
@@ -4369,7 +4369,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'reloj-del-gremio', name: 'Reloj del Gremio', faction: 'forja', type: 'structure', subtype: 'Reloj',
     rarity: 'mythic', cost: factionCost('forja', 2, 2), resistance: 6,
-    rules: 'Al comienzo de tu turno, tus autómatas ganan +1 de Ataque permanente.',
+    rules: 'Al final de tu turno, tus autómatas ganan +1 de Ataque permanente.',
     flavor: 'Marca la hora a la que todo estará listo.',
     keywords: [], collectorNumber: 423, aiTags: ['growth'], unique: true,
     effects: [{ kind: 'passive', id: 'upkeep-buff-automata', value: 1 }],
@@ -4492,7 +4492,7 @@ const colososCards: readonly CardDefinition[] = colososData.map((entry) => {
   if (entry.subtype === 'Cazador') effects.push({ kind: 'passive', id: 'colosos-hunter' });
   if (rules.includes('Rebaño')) effects.push({ kind: 'passive', id: 'colosos-herd' });
   if (rules.includes('Manada')) effects.push({ kind: 'passive', id: 'colosos-pack' });
-  if (rules.includes('Superdepredador') || rules.includes('Depredar')) effects.push({ kind: 'passive', id: 'colosos-predation' }, { kind: 'passive', id: 'colosos-hunger' });
+  if (entry.type === 'unit' && rules.includes('Superdepredador')) effects.push({ kind: 'passive', id: 'colosos-predation' }, { kind: 'passive', id: 'colosos-hunger' });
   if (entry.id.startsWith('cria-')) effects.push({ kind: 'passive', id: 'colosos-hatchling' });
   if (entry.id === 'nido-de-raptores') effects.push({ kind: 'passive', id: 'colosos-nest', value: 2 });
   if (entry.id === 'nido-de-la-manada') effects.push({ kind: 'passive', id: 'colosos-nest', value: 3 });

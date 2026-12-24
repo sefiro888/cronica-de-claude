@@ -12,11 +12,11 @@ export const formationActive = (state: MatchState, piece: BoardPiece, threshold 
     && other.owner === piece.owner
     && CARD_BY_ID[other.cardId]?.type === 'unit'
     && Math.abs(other.position.x - piece.position.x) + Math.abs(other.position.y - piece.position.y) === 1);
-  const hasTrench = state.board.some((other) => other.owner === piece.owner
+  const trenches = state.board.filter((other) => other.owner === piece.owner
     && speaksAs(other, 'trinchera')
-    && Math.abs(other.position.x - piece.position.x) + Math.abs(other.position.y - piece.position.y) === 1);
+    && Math.abs(other.position.x - piece.position.x) + Math.abs(other.position.y - piece.position.y) === 1).length;
   const required = state.players[piece.owner].commanderId === 'farnesio-duque-de-parma' ? 1 : threshold;
-  return allies.length + (hasTrench ? 1 : 0) >= required;
+  return allies.length + trenches >= required;
 };
 
 export const hasFormation = (piece: BoardPiece): boolean => textActive(piece) && Boolean(piece.grantedFormation ||

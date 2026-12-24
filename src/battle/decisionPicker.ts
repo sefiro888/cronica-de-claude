@@ -70,6 +70,8 @@ const REASON_TITLES: Readonly<Record<string, string>> = {
   'enemy-freeze': 'Elige a qué unidad congelar',
   'enemy-damage': 'Elige quién recibe el daño',
   ambush: 'Elige quién salta',
+  'hatchling-health': 'Elige qué Cría gana +0/+2',
+  'law-prey': 'Elige a quién devora',
   'champion-call': 'Elige a qué Campeón llamas',
   'dwarf-safe-path': 'Elige la casilla del camino seguro',
   'corsair-boarding': 'Puedes mover una casilla a la unidad',
@@ -89,6 +91,7 @@ const REASON_NOTES: Readonly<Record<string, string>> = {
   'enemy-silence': 'Perderá su texto hasta el final del próximo turno del rival.',
   'enemy-pick-lock': 'Si tiene 3 de Resistencia o menos, la destruyes; si no, queda silenciada.',
   ambush: 'Podrá moverse este mismo turno.',
+  'law-prey': 'La unidad elegida se destruye y el Superdepredador gana su coste en Ataque y Vida, hasta +3.',
 }
 
 const PLURALS: Readonly<Partial<Record<Decision['kind'], string>>> = { mist: 'casillas', gate: 'puertas' }

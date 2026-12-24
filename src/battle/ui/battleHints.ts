@@ -105,6 +105,7 @@ export const actionHintFor = (context: ActionHintContext): string | undefined =>
 /** Líneas de la vista previa de daño al pasar el cursor sobre una ficha objetivo. */
 export const attackPiecePreviewLines = (preview: AttackPiecePreview): readonly string[] => {
   if (preview.sinksDefender) return ['Canto: hunde la unidad temporalmente', 'Sin daño ni contragolpe'];
+  if (preview.evades) return ['Esquiva: salta a otra casilla', 'El golpe se pierde']
   const lines: string[] = []
   lines.push(preview.defenderDies ? `💀 Destruye (−${preview.damageToDefender})` : `−${preview.damageToDefender} → ${preview.defenderHealthAfter} Vida`)
   if (preview.retaliationToAttacker > 0) {
@@ -136,7 +137,7 @@ export const attackPieceVerdicts = (preview: AttackPiecePreview): { readonly tar
   if (preview.sinksDefender) {
     return { target: [{ tone: 'sink', title: 'Hundida', detail: 'Vuelve en su próximo turno' }], attacker: [{ tone: 'safe', title: 'Sin contragolpe' }] }
   }
-  const target: PreviewVerdict[] = [preview.defenderDies
+  const target: PreviewVerdict[] = [preview.evades ? { tone: 'freeze', title: 'Esquiva', detail: 'Salta a otra casilla' } : preview.defenderDies
     ? { tone: 'kill', title: 'Muere', detail: `−${preview.damageToDefender}` }
     : { tone: 'hurt', title: `Sobrevive con ${preview.defenderHealthAfter}`, detail: `−${preview.damageToDefender}` }]
   if (preview.pierceOverkill > 0) target.push({ tone: 'pierce', title: `+${preview.pierceOverkill} al Nexo`, detail: 'Perforar' })
@@ -177,9 +178,10 @@ export const clashNotes = (input: {
   const notes: ClashNote[] = []
   const keywords = [...input.attackerCard.keywords, ...(input.attacker.grantedKeywords ?? [])]
   const { preview, defender } = input
+  if (preview?.evades) notes.push({ label: 'Esquiva', detail: 'El primer golpe del turno no la alcanza; el segundo, sí', tone: 'bad' })
   if (input.nexus) {
     notes.push({ label: 'Sin contragolpe', detail: 'El Nexo no devuelve los golpes', tone: 'good' })
-  } else if (preview && !preview.sinksDefender && preview.retaliationToAttacker === 0 && defender) {
+  } else if (preview && !preview.sinksDefender && !preview.evades && preview.retaliationToAttacker === 0 && defender) {
     const distance = Math.max(Math.abs(defender.position.x - input.attacker.position.x), Math.abs(defender.position.y - input.attacker.position.y))
     const defenderAttack = (input.defenderCard?.attack ?? 0) + defender.attackModifier
     const detail = distance > 1 ? 'Ataca a distancia: solo hay contragolpe cuerpo a cuerpo'

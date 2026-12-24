@@ -2,6 +2,33 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Colosos y Tercios hacen lo que dicen (24 de diciembre de 2026, Claude) — VIGENTE
+
+- **Pruebas desde el texto**: `src/game/colosos-cartas.test.ts` (49) y
+  `src/game/tercios-cartas.test.ts` (21), con la mesa de `cardTestKit.ts`.
+- **Colosos, corregido**: Proa de Teruel responde también a los disparos; Lohuecosuco embosca a
+  quien llega con una marcha de hechizo; Europejara se mueve tras golpear el Nexo o a quien
+  esquiva; Rana y Xiphactinus se curan después del intercambio y no antes; Arquelón y los suyos
+  amortiguan cualquier daño; Pterosaurio y Pastor cuentan como Cazadores; los Nidos notan el Nidal
+  al llegar y al estar; las Crías reciben la Vida de Nido sobre la Caliza; las sendas premian a
+  quien **empieza** el turno al lado; la Ciénaga cura al más herido y no regala movimiento; la
+  Estrella que Cae se apaga en cuanto la destruyen; Placerias, Sanajeh y La Ley del Más Grande
+  dejan elegir; la Estampida no hiere estructuras; en ámbar o congelada no se aprovecha una marcha
+  de todo el ejército.
+- **Palabras**: Superdepredador incluye siempre Depredar, Hambre y devorar a un aliado (T. rex y
+  Megalodón lo dicen igual que los demás y el glosario lo cuenta entero).
+- **Tercios, corregido**: Descarga ya no quita la línea de tiro sobre el agua; el Tambor del Último
+  Relevo no regala +2 de Vida; dos Trincheras cuentan como dos; al repartir Formación no se ofrece
+  a quien ya la tiene.
+- **Otras facciones**: nueve cartas de Marea y Forja decían «al comienzo de tu turno» y actúan al
+  final (texto corregido); «una unidad/estructura dañada recupera» pasa a «la más herida / la más
+  dañada», que es lo que hace; las auras que curan a «la más herida» miran la Vida perdida.
+- **Previsión del golpe**: cuenta las placas, la Proa y la Arena de Desafíos, y avisa de «Esquiva».
+- **Pruebas**: tsc, eslint, vitest (1100 + 1130). Instantánea de IA de Kalevala contra Colosos
+  actualizada (cambia la partida, no la IA).
+- **Sigue**: Kalevala, Goblins y Corsarios.
+- **Publicado**: no.
+
 ## Alba y Grillete hacen lo que dicen, y las elecciones se hacen en el tablero (24 de diciembre de 2026, Claude) — VIGENTE
 
 > Pedido del propietario: «tienes que revisar que todas las nuevas facciones hacen lo que

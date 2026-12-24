@@ -116,7 +116,7 @@
         "goblins": 1
       }
     },
-    "rules": "Al comienzo de tu turno, una estructura aliada recupera 2 de Resistencia.",
+    "rules": "Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "No lo arregla. Lo deja funcionando, que no es lo mismo.",
     "keywords": [],
     "unique": false,
@@ -519,7 +519,7 @@
         "goblins": 1
       }
     },
-    "rules": "Al comienzo de tu turno, una unidad aliada dañada recupera 1 de Vida.",
+    "rules": "Al comienzo de tu turno, la unidad aliada más herida recupera 1 de Vida.",
     "flavor": "Aquí se arregla todo. Peor, pero se arregla.",
     "keywords": [],
     "unique": false,
@@ -1021,7 +1021,7 @@
         "tercios": 1
       }
     },
-    "rules": "Tus unidades en Formación pueden moverse 1 casilla y atacar este turno.",
+    "rules": "Este turno, tus unidades en Formación pueden moverse 1 casilla y atacar, aunque ya lo hubieran hecho o acaben de entrar.",
     "flavor": "El grito no sirve de nada. Lo que sirve es que lo grite todo el mundo.",
     "keywords": [],
     "unique": false
@@ -1129,7 +1129,7 @@
         "tercios": 1
       }
     },
-    "rules": "Tus unidades adyacentes cuentan como una aliada adicional para Formación.",
+    "rules": "Tus unidades adyacentes cuentan con una aliada más para Formación.",
     "flavor": "Se gana más terreno con la pala que con la pica.",
     "keywords": [],
     "unique": false,
@@ -1245,7 +1245,7 @@
         "tercios": 2
       }
     },
-    "rules": "Al comienzo de tu turno, una unidad aliada dañada recupera 2 de Vida y, si no la tenía, gana Formación.",
+    "rules": "Al comienzo de tu turno, la unidad aliada más herida recupera 2 de Vida y, si no la tenía, gana Formación.",
     "flavor": "Seis meses sin pelear. Es cuando se hace el tercio.",
     "keywords": [],
     "unique": true,
@@ -1766,7 +1766,7 @@
         "kalevala": 1
       }
     },
-    "rules": "Al comienzo de tu turno, una unidad aliada dañada recupera 1 de Vida.",
+    "rules": "Al comienzo de tu turno, la unidad aliada más herida recupera 1 de Vida.",
     "flavor": "Troncos sin un clavo, tejado de hierba viva. Dura más que quien la hizo.",
     "keywords": [],
     "unique": false,

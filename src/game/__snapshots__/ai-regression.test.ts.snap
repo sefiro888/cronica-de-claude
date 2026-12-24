@@ -184,10 +184,10 @@ exports[`banco de regresión de la IA por facción > kalevala 1`] = `
 {
   "nexus": {
     "colosos": 0,
-    "kalevala": 32,
+    "kalevala": 30,
   },
   "rival": "colosos",
-  "turn": 23,
+  "turn": 31,
   "winner": "player",
 }
 `;

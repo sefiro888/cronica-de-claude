@@ -40,7 +40,8 @@ export function ClashForecast(props: ClashForecastProps) {
     ? { tone: 'safe', text: 'Sale ileso' }
     : piece.attackerDies ? { tone: 'dead', text: `Cae en el contragolpe (−${piece.retaliationToAttacker})` }
     : { tone: 'hurt', text: `Recibe ${piece.retaliationToAttacker} · queda con ${piece.attackerHealthAfter}` }
-  const defenderVerdict = piece?.sinksDefender ? { tone: 'hurt', text: 'Hundida hasta su próximo turno' }
+  const defenderVerdict = piece?.evades ? { tone: 'hurt', text: 'Esquiva el golpe' }
+    : piece?.sinksDefender ? { tone: 'hurt', text: 'Hundida hasta su próximo turno' }
     : defenderFalls ? { tone: 'dead', text: nexus ? '¡Nexo derribado!' : 'Destruida' }
     : { tone: 'hurt', text: `Queda con ${defenderAfter} de Vida` }
 
@@ -56,9 +57,9 @@ export function ClashForecast(props: ClashForecastProps) {
         </div>
       </div>
       <div className={styles.blow} data-lethal={defenderFalls || undefined}>
-        <span className={styles.amount}>{piece?.sinksDefender ? '—' : damage}</span>
+        <span className={styles.amount}>{piece?.sinksDefender || piece?.evades ? '—' : damage}</span>
         <span className={styles.arrow} aria-hidden="true" />
-        <small>{piece?.sinksDefender ? 'sin daño' : 'de daño'}</small>
+        <small>{piece?.evades ? 'esquiva' : piece?.sinksDefender ? 'sin daño' : 'de daño'}</small>
       </div>
       <div className={styles.side} style={accent(defenderCard?.faction ?? commander?.faction)} data-verdict={defenderVerdict.tone} data-defender>
         {(defenderCard ?? commander) && <img src={withBase((defenderCard ?? commander)!.art.webp)} alt="" />}
@@ -67,7 +68,7 @@ export function ClashForecast(props: ClashForecastProps) {
           <strong>{defenderCard?.name ?? commander?.name ?? 'Nexo'}</strong>
           <span className={styles.stats}>
             {defenderCard && <b>⚔ {(defenderCard.attack ?? 0) + (props.defender?.attackModifier ?? 0)}</b>}
-            <b>♥ {defenderHealth}{!piece?.sinksDefender && <i> → {Math.max(0, defenderAfter)}</i>}</b>
+            <b>♥ {defenderHealth}{!piece?.sinksDefender && !piece?.evades && <i> → {Math.max(0, defenderAfter)}</i>}</b>
           </span>
           <em>{defenderVerdict.text}</em>
         </div>

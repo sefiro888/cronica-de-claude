@@ -283,8 +283,8 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
     });
 
     it('Puesta de primavera quita un huevo de cada Nido propio', () => {
-      const { after } = cast('puesta-de-primavera', [{ ...piece('nido', 'nido-de-raptores', 'player', 3, 6, 3), nestEggs: 3 }, piece('enemiga', ENEMY, 'ai', 3, 2, 6)]);
-      expect(after.board.find((unit) => unit.instanceId === 'nido')?.nestEggs).toBe(2);
+      const { after } = cast('puesta-de-primavera', [{ ...piece('nido', 'nido-de-raptores', 'player', 3, 6, 3), nestEggs: 2 }, piece('enemiga', ENEMY, 'ai', 3, 2, 6)]);
+      expect(after.board.find((unit) => unit.instanceId === 'nido')?.nestEggs).toBe(1);
     });
 
     it('Banquete tras la batalla quema los Despojos y cura 2 por cada uno', () => {
