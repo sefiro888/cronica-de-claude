@@ -110,3 +110,7 @@ A 1920×1080 el mismo cruce acabó también en derrota, turno 28 y 168 acciones 
 A 975×810, semilla 18, Furia ganó en turno 45 tras 398 acciones propias, en 6,7 minutos. La prueba comprobó la pantalla «Victoria» y el reinicio con «Repetir». La gráfica final muestra ambos Nexos en 0; queda apuntado como resumen confuso, sin adjudicar todavía un fallo de reglas. La ejecución a 1920×1080 sigue en curso.
 
 A 1920×1080 también se observó «Victoria» en turno 45 tras 398 acciones propias; la captura final muestra Nexo propio 3 y rival 0. La prueba alcanzó el resultado y la captura, pero terminó por límite de 420 s en la comprobación posterior del reinicio; por eso figura como un aprobado y un fallo en el lote. El contexto del fallo muestra de nuevo el turno 1, lo que apunta a la comprobación de la prueba. Amplié el límite a 900 s y cambié la condición final para verificar la mano inicial visible. No cuento el fallo del lote como fallo confirmado del juego. Continúa otra facción.
+
+## 24 de diciembre · ronda 11, Minotauros
+
+Minotauros contra Orcos, semilla 18, terminó en derrota en turno 26 y 129 acciones propias en ambas resoluciones. Los Nexos finales fueron 0/31. El lote tardó 5,8 minutos y pasó las dos pruebas, incluido el reinicio visible. No se hallaron problemas nuevos de batalla. La prueba dirigida admite ahora `RONDA_ESCENARIO` y usa «auto» por defecto para variar entornos en las siguientes facciones; este lote se inició aún con Caldera.

@@ -20,13 +20,13 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
   await page.setViewportSize({ width, height: width === 975 ? 810 : 1080 })
   const deck = STARTER_DECKS.find(entry => entry.faction === (process.env.RONDA_FACCION ?? 'fury'))!
-  await page.addInitScript((deckId) => {
+  await page.addInitScript(({ deckId, scenario }) => {
     localStorage.setItem('cronicas-nexo-howto-visto', '1')
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
-      selectedDeckId: deckId, opponentDeckId: 'horda-ceniza-prueba', scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: true,
+      selectedDeckId: deckId, opponentDeckId: 'horda-ceniza-prueba', scenario, graphicsQuality: 'low', muted: true, reducedMotion: true,
       animationSpeed: 2, presentationPace: 'fast', aiDelayMs: 50, confirmEndTurn: false,
     }, version: 9 }))
-  }, deck.id)
+  }, { deckId: deck.id, scenario: process.env.RONDA_ESCENARIO ?? 'auto' })
   const storeRequest = matchStoreUrl(page)
   // Cruce y semilla elegidos por cortos: con otros, la misma prueba dura el doble.
   await page.goto(`/battle?seed=${process.env.RONDA_SEMILLA ?? '18'}`)
