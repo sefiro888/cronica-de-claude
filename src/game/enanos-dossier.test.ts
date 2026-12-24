@@ -82,9 +82,9 @@ describe('Mejora 41 · Enanos según su dosier', () => {
     expect(find(choose(entered, { pieceId: 'aliada' }), 'aliada').attackModifier).toBe(1);
   });
 
-  it('Veterano de las Profundidades es solo Guardián', () => {
+  it('Veterano de las Profundidades es solo Guardia', () => {
     const card = CARD_BY_ID['enanos-veterano-de-las-profundidades']!;
-    expect(card.rules).toBe('Guardián.');
+    expect(card.rules).toBe('Guardia.');
     expect(card.keywords).toContain('guard');
     expect(card.effects).toEqual([]);
   });

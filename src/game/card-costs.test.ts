@@ -35,6 +35,8 @@ const BOARDS: readonly (readonly BoardPiece[])[] = [
     piece('enemiga', 'torre-horizonte', 'ai', 3, 2), piece('vecina', 'oso-forestal', 'ai', 4, 2)],
   // Estructura propia dañada: La Puerta Resiste solo apunta a una estructura aliada.
   [piece('muro', 'torre-horizonte', 'player', 3, 6, { currentHealth: 1 }), piece('enemiga', 'oso-forestal', 'ai', 3, 2)],
+  // Un Campeón aliado y una enemiga barata y sin Guardia, que es lo que piden los hechizos de Alba y Grillete.
+  [piece('campeona', 'nefru-la-escriba-justa', 'player', 3, 5), piece('enemiga', 'escudero-del-alba', 'ai', 3, 2)],
 ];
 
 const totalCost = (card: CardDefinition) =>
@@ -62,7 +64,8 @@ const setup = (card: CardDefinition, essence: number, board: readonly BoardPiece
       ...base.players,
       player: {
         ...player,
-        hand: [{ instanceId: 'probada', cardId: card.id }],
+        // Emboscada saca un Secuaz de la mano: sin él no hay nada que jugar.
+        hand: [{ instanceId: 'probada', cardId: card.id }, ...(card.id === 'emboscada' ? [{ instanceId: 'secuaz', cardId: 'ratero-del-muelle' }] : [])],
         resources,
         unitDiscountPending: false,
         firstCardDiscountUsedThisTurn: true,

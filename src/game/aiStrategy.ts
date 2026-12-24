@@ -11,6 +11,7 @@ import { formationAttackBonus } from './tercios'
 import { runoAttackBonus } from './kalevala'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
 import { isBlocked } from './terrain'
+import { textActive } from './pieceText'
 import type { AiMemory, BoardPiece, GameAction, MatchState, PlayerId, Position } from './types'
 
 /**
@@ -74,7 +75,7 @@ interface Read {
 const readPiece = (state: MatchState, piece: BoardPiece, me: PlayerId, memory: AiMemory | undefined): Read | undefined => {
   const card = CARD_BY_ID[piece.cardId]
   if (!card) return undefined
-  const silenced = piece.statuses.some((status) => status.kind === 'silenced')
+  const silenced = !textActive(piece)
   const shield = piece.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0
   const power = strikePower(state, piece)
   const drain = drainOf(piece)

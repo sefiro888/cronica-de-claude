@@ -1,4 +1,4 @@
-import type { BoardPiece, Keyword, MatchState, PieceStatus, PlayerId, Position } from '../game'
+import { isLegend, type BoardPiece, type Keyword, type MatchState, type PieceStatus, type PlayerId, type Position } from '../game'
 
 /**
  * Qué ha cambiado en el tablero por una jugada: a quién afectó y cómo.
@@ -54,7 +54,7 @@ const statusChange = (status: PieceStatus): ImpactChange => {
     case 'frozen': return { label: 'Congelada', tone: 'control', glossaryId: 'congelar' }
     case 'stunned': return { label: 'Aturdida', tone: 'control', glossaryId: 'aturdir' }
     case 'shielded': return { label: `Escudo ${status.amount}`, tone: 'boon', glossaryId: 'escudo' }
-    case 'silenced': return { label: 'Silenciada', tone: 'control' }
+    case 'silenced': return { label: 'Silenciada', tone: 'control', glossaryId: 'silencio' }
     case 'anchored': return { label: 'Anclada', tone: 'control' }
     case 'cursed': return { label: 'Maldita', tone: 'harm' }
     case 'infected': return { label: 'Infectada', tone: 'harm', glossaryId: 'contagio' }
@@ -84,6 +84,10 @@ const pieceChanges = (before: BoardPiece, after: BoardPiece): ImpactChange[] => 
   if (after.grantedPetardazo && !before.grantedPetardazo) changes.push({ label: '+Petardazo', tone: 'boon', glossaryId: 'petardazo' })
   if (after.grantedFormation && !before.grantedFormation) changes.push({ label: '+Formación', tone: 'boon', glossaryId: 'formacion' })
   if (after.grantedDischarge && !before.grantedDischarge) changes.push({ label: '+Descarga', tone: 'boon', glossaryId: 'descarga' })
+  if (after.oathTo && after.oathTo !== before.oathTo) changes.push({ label: 'Juramento', tone: 'boon', glossaryId: 'juramento' })
+  const gestas = (after.gestaCount ?? 0) - (before.gestaCount ?? 0)
+  if (gestas > 0) changes.push({ label: isLegend(after) && !isLegend(before) ? '¡Leyenda!' : `+${gestas} Gesta`, tone: 'boon', glossaryId: isLegend(after) ? 'leyenda' : 'gesta' })
+  if (after.owner !== before.owner) changes.push({ label: 'Cambia de bando', tone: 'control', glossaryId: 'desercion' })
   const shieldAmount = (piece: BoardPiece) => piece.statuses.reduce((total, status) => total + (status.kind === 'shielded' ? status.amount : 0), 0)
   const shieldLost = shieldAmount(before) - shieldAmount(after)
   if (shieldLost > 0) changes.push({ label: `−${shieldLost} Escudo`, tone: 'control', glossaryId: 'escudo' })

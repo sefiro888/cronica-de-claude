@@ -3,6 +3,7 @@ import { isInsideBoard } from './board';
 import { CARD_BY_ID } from './cards';
 import { consumeSpoilsOnArrival } from './horda';
 import { isBlocked } from './terrain';
+import { textActive } from './pieceText';
 import type { BoardPiece, MatchState, PlayerId, Position } from './types';
 
 /**
@@ -66,7 +67,7 @@ const isPushablePiece = (piece: BoardPiece): boolean => CARD_BY_ID[piece.cardId]
  */
 export const isPushImmune = (piece: BoardPiece): boolean => {
   if (piece.statuses.some((status) => status.kind === 'anchored')) return true;
-  if (piece.statuses.some((status) => status.kind === 'silenced')) return false;
+  if (!textActive(piece)) return false;
   const card = CARD_BY_ID[piece.cardId];
   if (!card) return false;
   return card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'push-immune');

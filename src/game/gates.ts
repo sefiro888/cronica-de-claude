@@ -1,6 +1,7 @@
 import { BOARD_SIZE, isInsideBoard } from './board';
 import { isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
+import { textActive } from './pieceText';
 import type { MatchState, PlayerId, Position } from './types';
 
 /** Solo los efectos autorizados llaman a esta operación; no es una acción gratuita del jugador. */
@@ -17,7 +18,7 @@ export const createGate = (state: MatchState, owner: PlayerId, position: Positio
 /** Cada Maestro disponible permite un cambio adicional durante su turno. */
 export const extraGateSource = (state: MatchState, owner: PlayerId): string | undefined =>
   state.board.find((piece) => piece.owner === owner && piece.dwarfExtraGateUsedTurn !== state.turn
-    && !piece.statuses.some((status) => status.kind === 'silenced')
+    && textActive(piece)
     && CARD_BY_ID[piece.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'dwarf-extra-gate-toggle'))?.instanceId;
 
 export const hasGateSpace = (state: MatchState, owner: PlayerId): boolean => {

@@ -2,6 +2,8 @@ import type { FactionId, MatchState, PlayerId } from '../../game'
 import { tidePhase } from '../../game/marea'
 import { runoAttackBonus } from '../../game/kalevala'
 import { hordeThresholdCount, isHordeCommander } from '../../game/horda'
+import { BOUNTY_INFAMIA_THRESHOLD, MAX_GESTA, isAlbaChampion, isLegend } from '../../game/albaGrillete'
+import { CARD_BY_ID } from '../../game/cards'
 
 /**
  * Lectura de un poder de facción: el contador breve de la barra y, al
@@ -113,6 +115,37 @@ export function factionReadouts(match: MatchState, me: PlayerId, ownFaction?: Fa
         tone: bonus ? mine ? 'good' : 'warn' : 'neutral',
         stage: String(bonus),
         alert: bonus ? `Runo ${runo}: ${mine ? 'tus' : 'sus'} unidades, +${bonus} de Ataque` : undefined,
+      })
+    }
+    if (faction === 'alba') {
+      const champions = match.board.filter((piece) => piece.owner === (mine ? me : rival) && isAlbaChampion(CARD_BY_ID[piece.cardId]))
+      const legends = champions.filter(isLegend)
+      const closest = champions.filter((piece) => !isLegend(piece)).sort((a, b) => (b.gestaCount ?? 0) - (a.gestaCount ?? 0))[0]
+      const missing = closest ? MAX_GESTA - (closest.gestaCount ?? 0) : 0
+      out.push({
+        key: `alba-${side}`, faction: 'alba', label: 'Leyendas', value: legends.length ? String(legends.length) : closest ? `${closest.gestaCount ?? 0}/${MAX_GESTA} Gestas` : '0', side,
+        what: 'Un Campeón gana 1 Gesta al destruir una unidad enemiga, al dañar el Nexo rival o al aguantar un golpe por Juramento, como mucho una por turno. Con 3 se hace Leyenda: +1/+1 y un texto nuevo.',
+        now: legends.length ? `${mine ? 'Tienes' : 'El rival tiene'} ${legends.length} ${legends.length === 1 ? 'Leyenda' : 'Leyendas'}: ${legends.map((piece) => CARD_BY_ID[piece.cardId]?.name.split(',')[0]).join(', ')}.`
+          : champions.length ? `${champions.length} ${champions.length === 1 ? 'Campeón' : 'Campeones'} en juego, ninguna Leyenda todavía.` : 'Sin Campeones en juego.',
+        next: closest ? `A ${CARD_BY_ID[closest.cardId]?.name.split(',')[0]} ${missing === 1 ? 'le falta 1 Gesta' : `le faltan ${missing} Gestas`}.` : undefined,
+        tone: legends.length ? mine ? 'good' : 'warn' : 'neutral',
+        stage: String(legends.length),
+        alert: legends.length ? mine ? '¡Nace una Leyenda del Alba!' : 'El rival tiene una Leyenda del Alba' : undefined,
+      })
+    }
+    if (faction === 'grillete' || player.infamia) {
+      const infamia = player.infamia ?? 0
+      const hunted = infamia >= BOUNTY_INFAMIA_THRESHOLD
+      const nextStep = [3, 6, 9].find((stepAt) => stepAt > infamia)
+      out.push({
+        key: `grillete-${side}`, faction: 'grillete', label: 'Infamia', value: `${infamia}/9`, side,
+        what: 'Sube 1 al destruir a una enemiga que ya estaba herida y 1, una vez por turno, al dañar el Nexo rival con una Proscrita. Muchas cartas mejoran con 3, 6 o 9.',
+        now: hunted ? `Precio por ${mine ? 'tu' : 'su'} cabeza: cada vez que cae una unidad ${mine ? 'tuya, el rival roba' : 'suya, tú robas'} 1 carta.`
+          : `${mine ? 'Tus' : 'Sus'} cartas con Infamia ${infamia >= 3 ? 'ya dan su primer extra' : 'aún no dan su extra'}.`,
+        next: nextStep === undefined ? 'Infamia al máximo.' : `${mine ? 'Te faltan' : 'Le faltan'} ${nextStep - infamia} para el umbral de ${nextStep}.${nextStep === 6 ? ` Desde ahí, ${mine ? 'tu' : 'su'} cabeza tiene precio.` : ''}`,
+        tone: hunted ? mine ? 'warn' : 'good' : infamia >= 3 ? mine ? 'good' : 'warn' : 'neutral',
+        stage: hunted ? 'precio' : infamia >= 3 ? 'temida' : 'nadie',
+        alert: hunted ? mine ? 'Infamia 6: tu cabeza tiene precio' : 'La cabeza del rival tiene precio: robas al derribar a los suyos' : infamia >= 3 ? `Infamia 3${mine ? ': tus cartas mejoran' : ' del rival'}` : undefined,
       })
     }
     if (faction === 'duna') {

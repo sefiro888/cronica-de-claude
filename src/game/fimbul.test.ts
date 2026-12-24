@@ -80,7 +80,7 @@ describe('Desafío e Furor: las condiciones puras', () => {
     expect(isFurious(malherida, gigante)).toBe(true);
     // Un bono permanente sube también el umbral de Furor, no solo la Vida.
     const reforzada = makePiece('reforzada', 'gigante-de-la-escarcha', 'player', { x: 0, y: 0 }, {
-      currentHealth: 4, permanentAttackBonus: 2,
+      currentHealth: 4, permanentAttackBonus: 2, permanentHealthBonus: 2,
     });
     expect(isFurious(reforzada, gigante)).toBe(true);
   });

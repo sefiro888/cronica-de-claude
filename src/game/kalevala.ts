@@ -1,6 +1,7 @@
 import { BOARD_SIZE } from './board';
 import { isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
+import { textActive } from './pieceText';
 import type { BoardPiece, MatchState, PlayerId, Position } from './types';
 
 /** Runo no se gasta: el bono se deriva del contador del dueño y afecta
@@ -12,7 +13,7 @@ export const runoAttackBonus = (counters: number): number => Math.floor(Math.max
 export const attackSinksDefender = (state: MatchState, attacker: BoardPiece, defender: BoardPiece): boolean =>
   (state.players[attacker.owner].runo ?? 0) >= 9
   && CARD_BY_ID[defender.cardId]?.type === 'unit'
-  && !attacker.statuses.some((status) => status.kind === 'silenced')
+  && textActive(attacker)
   && Boolean(CARD_BY_ID[attacker.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'attack-canto-at-nine'));
 
 /** Väinämöinen suma un contador adicional solo al primer hechizo del turno;
@@ -71,7 +72,7 @@ export const returnSunkenUnits = (state: MatchState, owner: PlayerId): MatchStat
       pending.push(sunk);
       continue;
     }
-    if (!sunk.cantoDelayApplied && state.board.some((piece) => piece.owner !== owner && piece.cardId === 'cisne-de-tuonela' && !piece.statuses.some((status) => status.kind === 'silenced'))) {
+    if (!sunk.cantoDelayApplied && state.board.some((piece) => piece.owner !== owner && piece.cardId === 'cisne-de-tuonela' && textActive(piece))) {
       pending.push({ ...sunk, returnTurn: state.turn + 2, cantoDelayApplied: true });
       continue;
     }

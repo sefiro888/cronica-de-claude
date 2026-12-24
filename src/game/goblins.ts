@@ -1,5 +1,6 @@
 import { deriveSeed, nextRandom } from './random';
 import { CARD_BY_ID } from './cards';
+import { textActive } from './pieceText';
 import type { CardEffect, MatchState, PlayerId } from './types';
 
 export type SparkFace = 'cara' | 'cruz';
@@ -42,7 +43,7 @@ export const chooseSparkFace = (roll: SparkRoll, choice: number): SparkFace | un
 export const startSpark = (state: MatchState, owner: PlayerId): { readonly state: MatchState; readonly roll: SparkRoll } => {
   const player = state.players[owner];
   const commanderBonus = player.commanderId === 'bromuro-el-afortunado' && !player.sparkRolledThisTurn;
-  const doubleAura = state.board.some((piece) => piece.owner === owner && !piece.statuses.some((status) => status.kind === 'silenced')
+  const doubleAura = state.board.some((piece) => piece.owner === owner && textActive(piece)
     && (piece.cardId === 'ingeniera-jefa' || piece.cardId === 'maquina-de-la-suerte'));
   const roll = rollSpark(state.sparkRandomState ?? deriveSeed(state.seed, 911), commanderBonus || doubleAura);
   return {

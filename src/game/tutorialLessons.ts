@@ -222,7 +222,9 @@ export const factionLessonMatch = (faction: FactionId): MatchState => {
         ...base.players.player,
         mulliganTaken: true,
         hand: cards('leccion-mano', [mana.id, ...units.slice(0, 2).map((card) => card.id), ...(spell ? [spell.id] : [])]),
-        deck: cards('leccion-mazo', deck.cards.flatMap(({ cardId, count }) => Array.from({ length: count }, () => cardId)).slice(0, 12)),
+        // Mitad fuentes y mitad cartas de la facción: con solo fuentes, robar no
+        // enseñaba nada y poderes como el de Ysolde no tenían a quién llamar.
+        deck: cards('leccion-mazo', cardsOf.filter((card) => card.type !== 'mana').slice(0, 6).flatMap((card) => [mana.id, card.id])),
         resources: fuentes('leccion-fuente', 5, mana.id, faction),
         resourcePlayedThisTurn: false,
         commanderPowerUsed: false,

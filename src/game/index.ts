@@ -12,3 +12,5 @@ export * from './contributions';
 export * from './ai';
 export * from './optionalRules';
 export * from './legends';
+export { healthOverPrinted } from './pieceText';
+export { MAX_GESTA, isAlbaChampion, isLegend } from './albaGrillete';

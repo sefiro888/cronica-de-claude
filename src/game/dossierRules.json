@@ -57,7 +57,7 @@
       ]
     },
     "hongos-defensor-de-las-laminas": {
-      "rules": "Guardián. Al entrar, gana escudo 1 si comparte red con otra pieza.",
+      "rules": "Guardia. Al entrar, gana escudo 1 si comparte red con otra pieza.",
       "effects": [
         {
           "kind": "passive",
@@ -500,7 +500,7 @@
       ]
     },
     "enanos-veterano-de-las-profundidades": {
-      "rules": "Guardián.",
+      "rules": "Guardia.",
       "effects": []
     },
     "enanos-tallador-de-runas-de-piedra": {
@@ -534,7 +534,7 @@
       ]
     },
     "enanos-portador-del-gran-escudo": {
-      "rules": "Guardián. Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "rules": "Guardia. Al entrar, otra unidad aliada adyacente gana escudo 1.",
       "effects": [
         {
           "kind": "passive",
@@ -583,7 +583,7 @@
       ]
     },
     "enanos-ultima-linea": {
-      "rules": "Una unidad aliada gana +2/+2 permanente y Guardián.",
+      "rules": "Una unidad aliada gana +2/+2 permanente y Guardia.",
       "effects": [
         {
           "kind": "passive",
@@ -694,7 +694,7 @@
       ]
     },
     "centauros-guardian-de-las-tiendas": {
-      "rules": "Guardián. Al entrar, otra unidad aliada adyacente gana escudo 1.",
+      "rules": "Guardia. Al entrar, otra unidad aliada adyacente gana escudo 1.",
       "effects": [
         {
           "kind": "passive",
@@ -929,7 +929,7 @@
       ]
     },
     "minotauros-defensor-de-las-puertas": {
-      "rules": "Guardián. Al entrar, gana escudo 1.",
+      "rules": "Guardia. Al entrar, gana escudo 1.",
       "effects": [
         {
           "kind": "passive",

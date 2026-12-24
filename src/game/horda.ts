@@ -1,4 +1,5 @@
 import { CARD_BY_ID } from './cards';
+import { textActive } from './pieceText';
 import type { BoardPiece, CardDefinition, MatchState, PlayerId, Position } from './types';
 
 const samePosition = (a: Position, b: Position): boolean => a.x === b.x && a.y === b.y;
@@ -21,7 +22,7 @@ export const trophyThresholds = (trophies: number, virtualBonus = 0): number => 
 };
 
 export const hordeThresholdCount = (state: MatchState, owner: PlayerId): number => {
-  const virtual = state.board.filter((piece) => piece.owner === owner && !piece.statuses.some((status) => status.kind === 'silenced')).reduce((sum, piece) => {
+  const virtual = state.board.filter((piece) => piece.owner === owner && textActive(piece)).reduce((sum, piece) => {
     const standard = CARD_BY_ID[piece.cardId]?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-virtual-trophies');
     return sum + (standard?.kind === 'passive' ? standard.value ?? 2 : 0);
   }, 0);
@@ -32,7 +33,7 @@ export const hordeThresholdCount = (state: MatchState, owner: PlayerId): number 
 const adjacentDrummers = (state: MatchState, piece: BoardPiece): BoardPiece[] => {
   if (CARD_BY_ID[piece.cardId]?.type !== 'unit') return [];
   return state.board.filter((ally) => ally.owner === piece.owner && ally.instanceId !== piece.instanceId
-    && !ally.statuses.some((status) => status.kind === 'silenced')
+    && textActive(ally)
     && Math.abs(ally.position.x - piece.position.x) + Math.abs(ally.position.y - piece.position.y) === 1
     && CARD_BY_ID[ally.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-drummer-aura'));
 };
@@ -42,7 +43,7 @@ const hordeCampDrums = (state: MatchState, piece: BoardPiece): number => {
   const card = CARD_BY_ID[piece.cardId];
   if (card?.type !== 'unit' || card.subtype !== 'Orco') return 0;
   return state.board.filter((source) => source.owner === piece.owner
-    && !source.statuses.some((status) => status.kind === 'silenced')
+    && textActive(source)
     && CARD_BY_ID[source.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-camp-drum')).length;
 };
 
@@ -55,7 +56,7 @@ export const hordeContinuousAttackBonus = (state: MatchState, piece: BoardPiece)
   const player = state.players[piece.owner];
   const warCry = CARD_BY_ID[piece.cardId]?.type === 'unit' && player.hordeWarCryTurn === state.turn ? player.hordeWarCryBonus ?? 0 : 0;
   const aura = adjacentDrummers(state, piece).length + warCry;
-  const effects = piece.statuses.some((status) => status.kind === 'silenced') ? [] : CARD_BY_ID[piece.cardId]?.effects ?? [];
+  const effects = !textActive(piece) ? [] : CARD_BY_ID[piece.cardId]?.effects ?? [];
   const attack = effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-threshold-attack');
   const scaling = effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-threshold-scaling');
   const campDrums = hordeCampDrums(state, piece);
@@ -145,7 +146,7 @@ export const consumeSpoilsOnArrival = (
 ): MatchState => {
   if (card?.type !== 'unit' || card.subtype !== 'Orco') return state;
   const next = consumeSpoils(state, pieceId, card.id === 'cachorro-de-la-horda' ? 2 : 1);
-  const silenced = next.board.find((piece) => piece.instanceId === pieceId)?.statuses.some((status) => status.kind === 'silenced');
-  return !silenced && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-devour-adjacent')
+  const arrived = next.board.find((piece) => piece.instanceId === pieceId);
+  return (!arrived || textActive(arrived)) && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-devour-adjacent')
     ? consumeAdjacentSpoils(next, pieceId) : next;
 };

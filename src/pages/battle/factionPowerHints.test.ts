@@ -29,6 +29,27 @@ describe('factionReadouts', () => {
     expect(on.tone).toBe('good')
   })
 
+  it('avisa del precio por tu cabeza y dice cuánto falta para el siguiente umbral de Infamia', () => {
+    const base = createMatch(deck('grillete'), deck('alba'), 16)
+    const at = (infamia: number) => factionReadouts(withPlayers(base, { infamia }), 'player', 'grillete', 'alba').find((r) => r.key === 'grillete-Tú')!
+    expect(at(2).next).toContain('Te faltan 1 para el umbral de 3')
+    expect(at(6).now).toContain('el rival roba')
+    expect(at(6).tone).toBe('warn')
+    expect(powerAlerts(stagesOf([at(5)]), [at(6)])).toHaveLength(1)
+    expect(powerAlerts(stagesOf([at(6)]), [at(7)])).toHaveLength(0)
+  })
+
+  it('cuenta Leyendas y señala al Campeón que está más cerca', () => {
+    const base = createMatch(deck('alba'), deck('fury'), 17)
+    const champion = (id: string, cardId: string, gestaCount: number) => ({ instanceId: id, cardId, owner: 'player' as const, position: { x: 1, y: 6 }, currentHealth: 3, attackModifier: 0,
+      movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: 1, statuses: [], gestaCount })
+    const read = (counts: readonly [number, number]) => factionReadouts({ ...base, board: [champion('a', 'nefru-la-escriba-justa', counts[0]), champion('b', 'kyros-el-que-salio-del-laberinto', counts[1])] }, 'player', 'alba', 'fury').find((r) => r.key === 'alba-Tú')!
+    expect(read([2, 0]).value).toBe('2/3 Gestas')
+    expect(read([2, 0]).next).toBe('A Nefru le falta 1 Gesta.')
+    expect(read([3, 0]).now).toContain('Nefru')
+    expect(read([3, 0]).alert).toBeTruthy()
+  })
+
   it('cuenta el Runo que falta para el siguiente bono', () => {
     const base = createMatch(deck('kalevala'), deck('fury'), 13)
     const runo = factionReadouts(withPlayers(base, { runo: 4 }), 'player', 'kalevala', 'fury').find((r) => r.key === 'kalevala-Tú')!

@@ -15,7 +15,7 @@ const recorded = (first: number, second: number, seed: number) => {
   moves.push({ type: 'mulligan', playerId: 'player', ids })
   let state = quiet(start.state)
   let skipped = new Set<string>()
-  for (let step = 0; step < 900 && !state.winner; step += 1) {
+  for (let step = 0; step < 1500 && !state.winner; step += 1) {
     const me = state.activePlayer
     const action = chooseNextAiAction(state, skipped, 'normal', me, { maxSimulations: 16 })
     const result = applyAction(state, action)

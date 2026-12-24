@@ -81,7 +81,7 @@ const ALBA_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'vesna-la-que-apaga-velas', name: 'Vesna, la que Apaga Velas', faction: 'alba', type: 'unit', subtype: 'Campeón', rarity: 'rare',
     generic: 1, colored: 1, attack: 3, health: 2, range: 1, movement: 3, unique: true,
-    rules: 'Gesta y Juramento. Mientras no haya atacado este turno, no puede ser objetivo de hechizos enemigos. Leyenda: al destruir una unidad, recupera su movimiento.',
+    rules: 'Gesta y Juramento. Si no atacó en tu último turno, no puede ser objetivo de hechizos enemigos. Leyenda: al destruir una unidad, recupera su movimiento.',
     flavor: 'Conoce la oscuridad mejor que quienes viven en ella. Por eso la apaga.',
     effects: [{ kind: 'passive', id: 'alba-vesna' }],
   },
@@ -95,7 +95,7 @@ const ALBA_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'bran-pastor-de-robles', name: 'Bran, Pastor de Robles', faction: 'alba', type: 'unit', subtype: 'Campeón', rarity: 'rare',
     generic: 3, colored: 1, attack: 3, health: 6, range: 1, movement: 1, keywords: ['guard'], unique: true,
-    rules: 'Guardia. Gesta y Juramento. Al final de tu turno, cura 1 a una unidad aliada adyacente. Leyenda: cura 2, y también a sí mismo.',
+    rules: 'Guardia. Gesta y Juramento. Al final de tu turno, cura 1 a la unidad aliada adyacente más herida. Leyenda: cura 2, y también a sí mismo.',
     flavor: 'Los robles tardan cien años. Él tiene paciencia para los dos.',
     effects: [{ kind: 'passive', id: 'alba-bran-heal' }],
   },
@@ -130,13 +130,13 @@ const ALBA_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'garran-domador-sin-latigo', name: 'Garran, Domador sin Látigo', faction: 'alba', type: 'unit', subtype: 'Campeón', rarity: 'rare',
     generic: 3, colored: 1, attack: 3, health: 5, range: 1, movement: 2, unique: true,
-    rules: 'Gesta y Juramento. Al entrar en juego, otra unidad aliada adyacente gana +1/+1 permanente. Leyenda: tus unidades adyacentes tienen Impulso.',
+    rules: 'Gesta y Juramento. Al entrar en juego, otra unidad aliada adyacente gana +1/+1 permanente. Leyenda: las unidades aliadas adyacentes tienen Impulso.',
     flavor: 'A las bestias no se les manda. Se les acompaña.',
     effects: [{ kind: 'passive', id: 'alba-garran-bond' }],
   },
   {
     id: 'pip-la-que-desactiva', name: 'Pip, la que Desactiva', faction: 'alba', type: 'unit', subtype: 'Campeón', rarity: 'uncommon',
-    generic: 1, colored: 1, attack: 1, health: 2, range: 1, movement: 3, keywords: ['pierce'], unique: true,
+    generic: 1, colored: 1, attack: 1, health: 2, range: 1, movement: 3, unique: true,
     rules: 'Gesta y Juramento. Al entrar en juego, destruye una estructura enemiga de coste 2 o menos. Leyenda: Perforar.',
     flavor: 'Todos los goblins saben hacer que algo explote. Ella aprendió lo otro.',
     effects: [{ kind: 'passive', id: 'alba-pip-disarm' }],
@@ -150,7 +150,7 @@ const ALBA_SEEDS: readonly SimpleSeed[] = [
   },
   {
     id: 'torvi-la-que-abrio-la-montana', name: 'Torvi, la que Abrió la Montaña', faction: 'alba', type: 'unit', subtype: 'Campeón', rarity: 'rare',
-    generic: 3, colored: 1, attack: 4, health: 5, range: 1, movement: 1, keywords: ['pierce'], unique: true,
+    generic: 3, colored: 1, attack: 4, health: 5, range: 1, movement: 1, unique: true,
     rules: 'Gesta y Juramento. Sus ataques contra estructuras infligen +2 de daño. Leyenda: Perforar.',
     flavor: 'Los suyos sellaron la mina con los mineros dentro. Ella la abrió con un pico.',
     effects: [{ kind: 'passive', id: 'alba-torvi-siege' }],
@@ -160,7 +160,7 @@ const ALBA_SEEDS: readonly SimpleSeed[] = [
     generic: 4, colored: 1, attack: 6, health: 5, range: 1, movement: 1, keywords: ['guard'], unique: true,
     rules: 'Guardia. Gesta y Juramento. No puede ser empujado por efectos enemigos. Leyenda: +1 de Ataque.',
     flavor: 'Encontró la salida. Volvió a entrar a buscar a los demás.',
-    effects: [{ kind: 'passive', id: 'alba-kyros-steadfast' }],
+    effects: [{ kind: 'passive', id: 'push-immune' }],
   },
   // Compañeros (3 tipos × 2 copias en el mazo)
   {
@@ -202,7 +202,7 @@ const ALBA_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'relevo-de-la-guardia', name: 'Relevo de la Guardia', faction: 'alba', type: 'instant', subtype: 'Táctica', rarity: 'common',
     generic: 0, colored: 1,
-    rules: 'Dos unidades aliadas adyacentes intercambian sus casillas. La más adelantada gana Escudo 1.',
+    rules: 'Dos unidades aliadas adyacentes intercambian sus casillas. La que queda más adelantada gana Escudo 1.',
     flavor: 'Un paso atrás para que el escudo siga en pie.',
     effects: [{ kind: 'alba-swap-guard' }],
   },
@@ -284,20 +284,20 @@ const GRILLETE_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'brasen-el-que-prendio-su-aldea', name: 'Brasen, el que Prendió su Aldea', faction: 'grillete', type: 'unit', subtype: 'Villano', rarity: 'rare',
     generic: 2, colored: 1, attack: 4, health: 3, range: 1, movement: 2, unique: true,
-    rules: 'Infamia y Deserción. Al entrar en juego, inflige 1 de daño a cada unidad adyacente. Con 6 Infamia: 2 de daño solo a enemigas.',
+    rules: 'Infamia y Deserción. Al entrar en juego, inflige 1 de daño a cada unidad adyacente. Con 6 Infamia: 2 de daño, y solo a las enemigas.',
     flavor: 'Dicen que fue un accidente. Él nunca lo ha dicho.',
     effects: [{ kind: 'passive', id: 'grillete-brasen-entry' }],
   },
   {
     id: 'espino-el-que-envenena-raices', name: 'Espino, el que Envenena Raíces', faction: 'grillete', type: 'unit', subtype: 'Villano', rarity: 'uncommon',
     generic: 2, colored: 1, attack: 2, health: 4, range: 1, movement: 1, unique: true,
-    rules: 'Infamia y Deserción. Las unidades enemigas adyacentes no pueden curarse. Con 6 Infamia: pierden 1 de Vida al final de tu turno.',
+    rules: 'Infamia y Deserción. Las unidades enemigas adyacentes no pueden curarse. Con 6 Infamia: además, pierden 1 de Vida al final de tu turno.',
     flavor: 'El bosque lo echó. Ahora el bosque no crece donde pisa.',
     effects: [{ kind: 'passive', id: 'grillete-espino-aura' }],
   },
   {
     id: 'sir-edmar-el-perjuro', name: 'Sir Edmar, el Perjuro', faction: 'grillete', type: 'unit', subtype: 'Villano', rarity: 'rare',
-    generic: 3, colored: 1, attack: 4, health: 5, range: 1, movement: 1, keywords: ['guard', 'pierce'], unique: true,
+    generic: 3, colored: 1, attack: 4, health: 5, range: 1, movement: 1, keywords: ['guard'], unique: true,
     rules: 'Guardia. Perforar con 3 Infamia. Tiene +2 de Ataque si hay una unidad enemiga con Guardia o Escudo adyacente.',
     flavor: 'Juró defender la puerta. Luego vendió la llave.',
     effects: [{ kind: 'passive', id: 'grillete-edmar-aura' }],
@@ -314,7 +314,7 @@ const GRILLETE_SEEDS: readonly SimpleSeed[] = [
     generic: 2, colored: 1, attack: 1, health: 4, range: 2, movement: 1, unique: true,
     rules: 'Infamia y Deserción. Al entrar en juego, aturde a una unidad enemiga.',
     flavor: 'Siempre fue justo. Lo que cambió fue el precio.',
-    effects: [{ kind: 'stun' }],
+    effects: [{ kind: 'stun', aim: 'choose' }],
   },
   {
     id: 'el-desterrado-del-monte', name: 'El Desterrado del Monte', faction: 'grillete', type: 'unit', subtype: 'Villano', rarity: 'mythic',
@@ -326,14 +326,14 @@ const GRILLETE_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'el-boticario-de-la-fosa', name: 'El Boticario de la Fosa', faction: 'grillete', type: 'unit', subtype: 'Villano', rarity: 'uncommon',
     generic: 1, colored: 1, attack: 1, health: 3, range: 2, movement: 1, unique: true,
-    rules: 'Al final de tu turno, inflige 1 de daño a una unidad enemiga sin daño a 2 casillas o menos.',
+    rules: 'Al final de tu turno, inflige 1 de daño a la unidad enemiga sin heridas con más Ataque a 2 casillas o menos.',
     flavor: 'No contagia a nadie. Solo los deja débiles. Lo demás lo hacen otros.',
     effects: [{ kind: 'passive', id: 'grillete-boticario-end' }],
   },
   {
     id: 'ferro-el-de-las-llaves-falsas', name: 'Ferro, el de las Llaves Falsas', faction: 'grillete', type: 'unit', subtype: 'Villano', rarity: 'uncommon',
     generic: 2, colored: 1, attack: 2, health: 4, range: 1, movement: 2, unique: true,
-    rules: 'Al entrar en juego, silencia una estructura enemiga o la destruye si tienes 6 Infamia y tiene 3 o menos de Resistencia.',
+    rules: 'Al entrar en juego, silencia una estructura enemiga hasta el final del próximo turno del rival. Con 6 Infamia: si le quedan 3 de Resistencia o menos, la destruye.',
     flavor: 'Hizo la cerradura del tesoro del gremio. Y otra llave.',
     effects: [{ kind: 'passive', id: 'grillete-ferro-entry' }],
   },
@@ -398,7 +398,7 @@ const GRILLETE_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'soborno', name: 'Soborno', faction: 'grillete', type: 'instant', subtype: 'Corrupción', rarity: 'uncommon',
     generic: 2, colored: 1,
-    rules: 'Una unidad enemiga de coste 2 o menos deserta a tu bando, aunque no esté dañada ni rodeada.',
+    rules: 'Una unidad enemiga de coste 2 o menos deserta a tu bando, aunque no esté herida ni rodeada.',
     flavor: 'Todo juramento tiene un precio en plata fría.',
     effects: [{ kind: 'grillete-bribe', maxCost: 2 }],
   },
@@ -426,21 +426,21 @@ const GRILLETE_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'marca-de-la-presa', name: 'Marca de la Presa', faction: 'grillete', type: 'instant', subtype: 'Infamia', rarity: 'common',
     generic: 0, colored: 1,
-    rules: 'Inflige 1 de daño a una unidad enemiga. Tus unidades infligen +1 de daño contra ella este turno.',
+    rules: 'Inflige 1 de daño a una unidad enemiga. Los ataques de tus unidades le hacen 1 de daño más este turno.',
     flavor: 'Una cruz de ceniza en la puerta basta para condenarla.',
     effects: [{ kind: 'grillete-mark' }],
   },
   {
     id: 'sin-honor', name: 'Sin Honor', faction: 'grillete', type: 'instant', subtype: 'Infamia', rarity: 'uncommon',
     generic: 1, colored: 1,
-    rules: 'Una unidad tuya gana Golpe veloz y Perforar este turno.',
+    rules: 'Una unidad aliada gana Golpe veloz y Perforar este turno.',
     flavor: 'Patea arena a los ojos antes de que suene la trompeta.',
     effects: [{ kind: 'grillete-no-honor' }],
   },
   {
     id: 'fuga-de-la-prision', name: 'Fuga de la Prisión', faction: 'grillete', type: 'instant', subtype: 'Infamia', rarity: 'rare',
     generic: 3, colored: 1,
-    rules: 'Vuelve a tu mano hasta dos Villanos destruidos esta partida. Ganas 1 Infamia.',
+    rules: 'Vuelven a tu mano hasta dos Villanos de tu descarte, los de mayor coste. Ganas 1 Infamia.',
     flavor: 'Ningún muro aguanta cuando todos empujan desde dentro.',
     effects: [{ kind: 'grillete-prison-break' }],
   },
@@ -455,14 +455,14 @@ const GRILLETE_SEEDS: readonly SimpleSeed[] = [
   {
     id: 'tablon-de-recompensas', name: 'Tablón de Recompensas', faction: 'grillete', type: 'structure', subtype: 'Mercado negro', rarity: 'uncommon',
     generic: 2, colored: 1, resistance: 3,
-    rules: 'Cuando destruyes una unidad enemiga dañada, ganas 1 Esencia genérica temporal este turno.',
+    rules: 'Cuando destruyes una unidad enemiga que ya estaba herida, ganas 1 Esencia del Grillete hasta el final del turno.',
     flavor: 'Carteles clavados con cuchillos en el cruce de caminos.',
     effects: [{ kind: 'passive', id: 'grillete-tablon-bounty' }],
   },
   {
     id: 'mercado-negro', name: 'Mercado Negro', faction: 'grillete', type: 'structure', subtype: 'Mercado negro', rarity: 'uncommon',
     generic: 2, colored: 1, resistance: 4,
-    rules: 'Al comienzo de tu turno, si tienes 3 Infamia o más, ganas 1 Esencia genérica temporal este turno.',
+    rules: 'Al comienzo de tu turno, si tienes 3 Infamia o más, ganas 1 Esencia del Grillete hasta el final del turno.',
     flavor: 'Todo se compra a medianoche si no preguntas su origen.',
     effects: [{ kind: 'passive', id: 'grillete-mercado-mana' }],
   },

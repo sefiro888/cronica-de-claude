@@ -1016,7 +1016,7 @@
         "hongos": 1
       }
     },
-    "rules": "Guardián. Si comparte red con otra pieza, tiene +1 Vida máxima.",
+    "rules": "Guardia. Si comparte red con otra pieza, tiene +1 Vida máxima.",
     "flavor": "La caverna respira con todos sus habitantes.",
     "keywords": [
       "guard"
@@ -1709,7 +1709,7 @@
         "enanos": 1
       }
     },
-    "rules": "Guardián. Puedes cambiar el estado de una puerta propia adicional durante tu turno.",
+    "rules": "Guardia. Puedes cambiar el estado de una puerta propia adicional durante tu turno.",
     "flavor": "El eco anuncia a quien llega antes que sus pasos.",
     "keywords": [
       "guard"
@@ -1869,7 +1869,7 @@
         "enanos": 1
       }
     },
-    "rules": "Guardián. Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
+    "rules": "Guardia. Al entrar, crea una puerta cerrada en una casilla vacía adyacente.",
     "flavor": "La piedra guarda mejor los juramentos que la memoria.",
     "keywords": [
       "guard"
@@ -2424,7 +2424,7 @@
         "centauros": 1
       }
     },
-    "rules": "Guardián. Retirada: tras atacar, puede retroceder una casilla.",
+    "rules": "Guardia. Retirada: tras atacar, puede retroceder una casilla.",
     "flavor": "La hierba se cierra tras el paso de la caravana.",
     "keywords": [
       "guard"
@@ -3245,7 +3245,7 @@
         "minotauros": 1
       }
     },
-    "rules": "Guardián. La primera unidad aliada que carga cada turno gana +1 Ataque.",
+    "rules": "Guardia. La primera unidad aliada que carga cada turno gana +1 Ataque.",
     "flavor": "En la arena, cada paso puede ser el último.",
     "keywords": [
       "guard"

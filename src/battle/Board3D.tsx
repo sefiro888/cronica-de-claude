@@ -14,7 +14,7 @@ import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState
 import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, Texture } from 'three'
-import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID, isCenter } from '../game'
+import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID, healthOverPrinted, isCenter, isLegend } from '../game'
 import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid, isMyceliumChasm, isNewFactionVoid, NEW_FACTION_ROUTE_ROWS } from '../game/terrain'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
 import { runoAttackBonus } from '../game/kalevala'
@@ -107,6 +107,7 @@ import { battleStrain, BattleClimateProvider } from './scenarios/BattleClimate'
 import { ScenarioAtmosphere } from './scenarios/ScenarioAtmosphere'
 import { NexusFocus } from './NexusFocus'
 import { FactionMidline } from './FactionMidline'
+import { TargetMark } from './TargetMark'
 
 const FactionStage = lazy(() => import('./scenarios/FactionStage'))
 const AetherCitadel = lazy(() =>
@@ -186,6 +187,8 @@ interface Board3DProps {
   /** Alto contraste en las etiquetas de las fichas (Ajustes). */
   highContrast?: boolean
   validTargets: readonly string[]
+  /** Señala los objetivos con una flecha: al lanzar un hechizo o responder a una elección. */
+  pointTargets?: boolean
   /** Unidades propias con acciones disponibles: reciben el anillo de listas. */
   readyPieceIds: ReadonlySet<string>
   /** Preferencia «Reducir destellos»: sin fogonazos de pantalla (V97). */
@@ -888,7 +891,7 @@ const GLARE_MS = 1100
 /** Cuánto dura el bamboleo de las vecinas al aterrizar una carta pesada. */
 const TREMOR_MS = 700
 
-const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, runo, formationBonus, hordeBonus, selected, targetable, pointed, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; runo: number; formationBonus: number; hordeBonus: number; selected: boolean; targetable: boolean; pointed: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const card = CARD_BY_ID[piece.cardId]
   const displayedAttack = Math.max(0, (card?.attack ?? 0) + piece.attackModifier + (card?.type === 'unit' ? runoAttackBonus(runo) : 0) + formationBonus + hordeBonus)
   const factionFrame = cardFrameFor(card?.faction)
@@ -980,8 +983,9 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   const sigils = useMemo(() => activeSigils(piece, turn), [piece, turn])
   const spent = active && piece.attackedThisTurn
   const hasGesta = (piece.gestaCount ?? 0) > 0
-  const isLegendPiece = (piece.gestaCount ?? 0) >= 2
-  const isHunted = piece.huntedOnTurn !== undefined
+  const isLegendPiece = isLegend(piece)
+  // La Marca de la Presa dura un turno: sin mirar cuál, la mirilla se quedaba para siempre.
+  const isHunted = piece.huntedOnTurn === turn
   const glowColor = targetable ? '#ffd257' : hasGesta ? '#ffe280' : mine ? '#f1c15f' : '#ff6b65'
   const artMaterial = useRef<MeshStandardMaterial>(null)
   // Luz propia del arte: sube de 0,6 a 0,72 para que la ilustración no se
@@ -1226,7 +1230,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
     event.stopPropagation()
     onInspect?.(piece.cardId, piece.instanceId)
   }
-  const maxHealth = Math.max(1, (card.health ?? card.resistance ?? 1) + (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0) + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0) + (piece.permanentHealthBonus ?? 0) - (piece.permanentHealthPenalty ?? 0))
+  const maxHealth = Math.max(1, (card.health ?? card.resistance ?? 1) + healthOverPrinted(piece))
   const damaged = piece.currentHealth < maxHealth
   // Propia o rival se distinguía por el color del marco (a petición del
   // usuario: costaba distinguirlas). Sin marco, lo dice el resplandor del
@@ -1244,6 +1248,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
         <meshBasicMaterial map={glowTexture(mine ? 'gold' : 'ember')} color={glowColor} transparent opacity={isLegendPiece ? 0.62 : 0.42}
           blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
+      {pointed && <TargetMark follow={underglow} mine={mine} reducedMotion={reducedMotion} />}
       {selected && !reducedMotion && <FactionTrail color={FACTION_BY_ID[card.faction].accentColor} anchor={group} />}
       {isHunted && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[target.x, 0.112 + cellElevation, target.z]} raycast={() => null}>
@@ -2166,6 +2171,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
             hordeBonus={hordeContinuousAttackBonus(props.state, piece)}
             selected={piece.instanceId === props.selectedPieceId}
             targetable={targetSet.has(piece.instanceId)}
+            pointed={Boolean(props.pointTargets) && targetSet.has(piece.instanceId)}
             ready={props.readyPieceIds.has(piece.instanceId)}
             trophy={(props.state.turn - (trophies.get(piece.instanceId) ?? -9)) < 2}
             glareKey={vengeance?.ids.has(piece.instanceId) ? vengeance.key : undefined}

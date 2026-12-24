@@ -623,7 +623,7 @@ export const COMMANDERS = [
     flavor: 'No les pido que olviden de dónde vienen. Les pido que vengan.',
     art: { webp: '/assets/cards/art/ysolde-la-que-reune-pueblos.webp', fallback: '/assets/cards/art/ysolde-la-que-reune-pueblos.svg', alt: 'Ysolde en lo alto de la colina al amanecer' },
     vfx: { impactEffect: 'order-hit' },
-    power: { name: 'El Llamamiento', description: 'Busca en tu mazo un Campeón de coste 4 o menos y ponlo en juego junto a tu Nexo con 1 Gesta.', cost: { generic: 2, colored: { alba: 1 } }, effects: [{ kind: 'commander-ysolde-call' }], effectId: 'order-power' },
+    power: { name: 'El Llamamiento', description: 'Elige un Campeón de coste 4 o menos de tu mazo y ponlo en juego junto a tu Nexo con 1 Gesta.', cost: { generic: 2, colored: { alba: 1 } }, effects: [{ kind: 'commander-ysolde-call' }], effectId: 'order-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'el-hombre-de-las-mil-marcas', name: 'Corvan', title: 'El Hombre de las Mil Marcas', faction: 'grillete', nexusHealth: 30,
@@ -631,7 +631,7 @@ export const COMMANDERS = [
     flavor: 'Cada pueblo le marcó la piel al echarlo. Ya no queda sitio.',
     art: { webp: '/assets/cards/art/el-hombre-de-las-mil-marcas.webp', fallback: '/assets/cards/art/el-hombre-de-las-mil-marcas.svg', alt: 'Corvan en el cruce de caminos bajo la luna' },
     vfx: { impactEffect: 'shadow-hit' },
-    power: { name: 'Saldar cuentas', description: 'Gasta toda tu Infamia para infligir ese daño a la unidad enemiga más dañada o peligrosa.', cost: { generic: 3, colored: { grillete: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'commander-corvan-reckoning' }], effectId: 'shadow-power' },
+    power: { name: 'Saldar cuentas', description: 'Gasta toda tu Infamia e inflige ese mismo daño a la unidad enemiga que elijas.', cost: { generic: 3, colored: { grillete: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'commander-corvan-reckoning' }], effectId: 'shadow-power' },
   }) as CommanderDefinition,
 ] as const;
 

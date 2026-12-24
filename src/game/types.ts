@@ -66,7 +66,8 @@ export interface CardSfx {
 
 export type CardEffect =
   | { readonly kind: 'spark'; readonly face: 'cara' | 'cruz' }
-  | { readonly kind: 'damage'; readonly amount: number; readonly target: 'enemy-piece' | 'any-piece' }
+  /** En una unidad, `trigger` dice cuándo: al entrar en juego (por defecto) o en cada ataque. */
+  | { readonly kind: 'damage'; readonly amount: number; readonly target: 'enemy-piece' | 'any-piece'; readonly trigger?: 'entry' | 'attack' }
   | { readonly kind: 'sink' }
   | { readonly kind: 'gain-runo'; readonly amount: number }
   | { readonly kind: 'damage-enemy-nexus'; readonly amount: number }
@@ -86,9 +87,10 @@ export type CardEffect =
   | { readonly kind: 'heal-unit'; readonly amount: number; readonly nexusRunoThreshold?: number }
   | { readonly kind: 'grant-petardazo-all' }
   | { readonly kind: 'damage-all-enemies'; readonly amount: number; readonly scorch?: boolean; readonly includeAllies?: boolean }
-  | { readonly kind: 'freeze'; readonly duration: number }
+  | { readonly kind: 'freeze'; readonly duration: number; readonly trigger?: 'entry' | 'attack'; readonly aim?: 'choose' }
   /** Aturde a la unidad señalada: no podrá atacar en su próximo turno, pero sí moverse. */
-  | { readonly kind: 'stun' }
+  /** Al entrar en juego va a la enemiga con más Ataque, salvo que `aim` deje elegirla. */
+  | { readonly kind: 'stun'; readonly aim?: 'choose' }
   /** Presta una palabra clave a una unidad aliada hasta el final del turno. */
   | { readonly kind: 'grant-keyword'; readonly keyword: Keyword }
   | { readonly kind: 'draw'; readonly amount: number }
@@ -482,6 +484,8 @@ export interface BoardPiece {
   readonly oathTo?: string;
   /** Proscritos del Grillete: si desertó de su dueño original, cuenta como Proscrita y pierde su texto previo. */
   readonly desertedFrom?: PlayerId;
+  /** Aprendiz de Héroe: cuántas veces ha crecido ya por Gestas ajenas (como mucho 2). */
+  readonly apprenticeGrowth?: number;
   /** Marca de la Presa: turno hasta el que recibe +1 de daño de tus unidades. */
   readonly huntedOnTurn?: number;
   readonly statuses: readonly PieceStatus[];
@@ -789,7 +793,7 @@ export interface BoardDecision {
   readonly id: string;
   readonly owner: PlayerId;
   readonly sourceCardId: string;
-  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist' | 'ally' | 'enemy' | 'spoils';
+  readonly kind: 'formation' | 'move' | 'sink' | 'line' | 'gate' | 'mycelium' | 'mycelium-power' | 'mist' | 'ally' | 'enemy' | 'spoils' | 'deploy';
   readonly remaining: number;
   readonly chosenIds: readonly string[];
   readonly optional: boolean;
@@ -801,10 +805,13 @@ export interface BoardDecision {
   readonly unitsOnly?: boolean;
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
-  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'ally-buff' | 'orc-buff' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede';
+  readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'ally-buff' | 'orc-buff' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede'
+    | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call';
+  /** Pieza propia que actúa en la elección: la que jura o la que cambia de sitio. */
+  readonly actorPieceId?: string;
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */
   readonly excludePieceId?: string;
-  /** Piezas entre las que se elige (decisión `enemy`). */
+  /** Piezas entre las que se elige (decisión `enemy`) o cartas que pueden salir a la mesa (`deploy`). */
   readonly candidateIds?: readonly string[];
   readonly networkSourceId?: string;
 }

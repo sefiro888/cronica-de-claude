@@ -39,6 +39,8 @@ export const cardStatLine = (card: CardDefinition): string => {
 export interface ActionHintContext {
   readonly finished: boolean
   readonly isMyTurn: boolean
+  /** Una carta ha dejado una elección pendiente y le toca responder. */
+  readonly choosing?: boolean
   /** Ficha consultada con un clic normal: solo información, sin acción asociada. */
   readonly viewedPiece?: BoardPiece
   readonly viewingForeign: boolean
@@ -70,6 +72,7 @@ export const actionHintFor = (context: ActionHintContext): string | undefined =>
       ? 'Consultando una unidad rival: solo información, no puedes actuar sobre ella.'
       : 'Consultando esta unidad.'
   }
+  if (context.choosing) return 'Te toca elegir: pulsa en el tablero o en la barra de abajo.'
   if (!context.isMyTurn) return 'Turno rival: observa sus movimientos.'
   if (context.selectedCard) {
       if (context.selectedBlockReason) return context.selectedBlockReason

@@ -1,6 +1,6 @@
 import {
   CARD_BY_ID, STARTER_DECKS, applyAction, createMatch, getValidAttacks, getValidDeploymentPositions,
-  spellNeedsPiece, validSpellTargets,
+  spellNeedsPiece, validSpellTargets, isAlbaChampion,
   type BoardPiece, type CardDefinition, type GameAction, type MatchState, type PlayerId, type Position,
 } from '../game'
 import { castImpact, type CastImpact } from '../battle/castImpact'
@@ -24,7 +24,7 @@ const plain = (faction: string, health: number, avoid?: string): CardDefinition 
 /** La unidad más grande de la facción, con sus habilidades: algunas cartas la necesitan. */
 const biggest = (card: CardDefinition): CardDefinition | undefined => CARDS
   .filter((entry) => entry.type === 'unit' && entry.faction === card.faction && entry.id !== card.id)
-  .sort((a, b) => Number(isPredator(b)) - Number(isPredator(a)) || (b.health ?? 0) - (a.health ?? 0) || a.id.localeCompare(b.id))[0]
+  .sort((a, b) => Number(isPredator(b)) - Number(isPredator(a)) || Number(isAlbaChampion(b)) - Number(isAlbaChampion(a)) || (b.health ?? 0) - (a.health ?? 0) || a.id.localeCompare(b.id))[0]
 const isPredator = (card: CardDefinition) => card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-predation')
 
 const put = (id: string, card: CardDefinition | undefined, owner: PlayerId, x: number, y: number, extra: Partial<BoardPiece> = {}): readonly BoardPiece[] => card ? [{
@@ -53,6 +53,8 @@ const stage = (card: CardDefinition, setup: Setup): MatchState | undefined => {
   const foe = theirs.faction
   const front = setup.near ? 4 : 2
   const ally = plain(card.faction, 4, card.id)
+  // Emboscada saca un Secuaz de la mano: sin uno, no hay nada que enseñar.
+  const helper = setup.rare && card.faction === 'grillete' ? CARDS.find((entry) => entry.type === 'unit' && entry.faction === 'grillete' && /Secuaz/.test(entry.subtype ?? '')) : undefined
   const building = CARDS.find((entry) => entry.type === 'structure' && entry.faction === card.faction && entry.id !== card.id && !entry.unique)
   return {
     ...base, phase: 'main', activePlayer: 'player', turn: setup.turn, terrain: [], animations: [],
@@ -69,7 +71,7 @@ const stage = (card: CardDefinition, setup: Setup): MatchState | undefined => {
       ai: { ...base.players.ai, mulliganTaken: true, nexusHealth: 26 },
       player: {
         ...base.players.player, mulliganTaken: true, nexusHealth: 20,
-        hand: [{ instanceId: HAND_ID, cardId: card.id }, ...base.players.player.hand.slice(0, 3)],
+        hand: [{ instanceId: HAND_ID, cardId: card.id }, ...(helper ? [{ instanceId: 'secuaz', cardId: helper.id }] : []), ...base.players.player.hand.slice(0, 3)],
         discard: ally ? [{ instanceId: 'caida-1', cardId: ally.id }, { instanceId: 'caida-2', cardId: ally.id }] : [],
         resources: Array.from({ length: 12 }, (_, index) => ({ instanceId: `fuente-${index}`, cardId: source.id, faction: source.faction, exhausted: false })),
         ...(setup.favoured ? { runo: 6, trophies: 5, sunCount: 3, hybris: 3 } : {}),

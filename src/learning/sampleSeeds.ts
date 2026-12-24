@@ -18,7 +18,7 @@ export const SAMPLE_SEEDS: Readonly<Record<FactionId, readonly [seed: number, ri
   nature: [9898, 'arcane'],
   olimpo: [4444, 'jade'],
   kalevala: [13938, 'arcane'],
-  alba: [119389, 'corsarios'],
+  alba: [122924, 'arcane'],
   order: [137468, 'sol'],
   sol: [10807, 'arcane'],
   orcos: [2424, 'grillete'],

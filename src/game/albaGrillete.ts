@@ -1,3 +1,4 @@
+import { growForever, healthOverPrinted, speaksAs } from './pieceText';
 import type { BoardPiece, CardDefinition, MatchState, PlayerId, Position } from './types';
 
 export const MAX_GESTA = 3;
@@ -70,17 +71,7 @@ export const awardGesta = (
   if (!ignoreTurnLimit && piece.gestaTurn === turn) return { piece, becameLegend: false, gained: false };
   const nextCount = Math.min(MAX_GESTA, current + 1);
   const becameLegend = current < MAX_GESTA && nextCount >= MAX_GESTA;
-  const nextPiece: BoardPiece = becameLegend
-    ? {
-        ...piece,
-        gestaCount: nextCount,
-        gestaTurn: turn,
-        attackModifier: piece.attackModifier + 1,
-        permanentAttackBonus: (piece.permanentAttackBonus ?? 0) + 1,
-        currentHealth: piece.currentHealth + 1,
-        permanentHealthBonus: (piece.permanentHealthBonus ?? 0) + 1,
-      }
-    : { ...piece, gestaCount: nextCount, gestaTurn: turn };
+  const nextPiece: BoardPiece = { ...(becameLegend ? growForever(piece, 1) : piece), gestaCount: nextCount, gestaTurn: turn };
   return { piece: nextPiece, becameLegend, gained: true };
 };
 
@@ -102,7 +93,7 @@ export const addInfamia = (state: MatchState, owner: PlayerId, delta: number): M
 
 /** Peso de una unidad Proscrita para el requisito de Deserción. */
 export const deserterWeight = (piece: BoardPiece): number =>
-  piece.cardId === 'el-sargento-que-huyo' ? 2 : 1;
+  speaksAs(piece, 'el-sargento-que-huyo') ? 2 : 1;
 
 /** Busca la mejor candidata enemiga para Deserción al final del turno de `owner`. */
 export const findDesertionTarget = (
@@ -121,8 +112,9 @@ export const findDesertionTarget = (
     const card = cardById[target.cardId];
     if (!card || card.type !== 'unit') return false;
     if (totalCardCost(card) > 4) return false;
-    const maxHealth = (card.health ?? 0) + (target.permanentHealthBonus ?? 0) - (target.permanentHealthPenalty ?? 0);
-    if (target.currentHealth >= maxHealth) return false;
+    // Con las auras de Vida incluidas: sin ellas, una unidad en Formación
+    // herida pasaba por sana y no desertaba nunca.
+    if (target.currentHealth >= (card.health ?? 0) + healthOverPrinted(target)) return false;
     // Las unidades juradas de Campeones del Alba no pueden desertar.
     if (isUnderOath(target, state.board)) return false;
     if (ignoreAdjacency) return true;
@@ -140,31 +132,34 @@ export const findDesertionTarget = (
   })[0];
 };
 
-/** Bonos continuos de ataque de Campeones del Alba y Proscritos del Grillete. */
+/** ¿Lleva Juramento? Los Campeones lo traen de serie; a los demás se lo da «Juramento Solemne». */
+export const carriesOath = (piece: BoardPiece, card: CardDefinition | undefined): boolean =>
+  isAlbaChampion(card) || piece.oathTo !== undefined;
+
+/**
+ * Bonos continuos de ataque de Campeones del Alba y Proscritos del Grillete.
+ * `guards` dice si una ficha tiene Guardia ahora mismo (propia o prestada); lo
+ * sabe el motor, no la carta impresa.
+ */
 export const albaGrilleteAttackBonus = (
   state: MatchState,
   attacker: BoardPiece,
   card: CardDefinition,
   defender: BoardPiece | undefined,
   cardById: Readonly<Record<string, CardDefinition>>,
+  guards: (piece: BoardPiece) => boolean,
 ): number => {
+  const nearby = state.board.filter((piece) => adjacent(piece.position, attacker.position));
+  const mine = nearby.filter((piece) => piece.owner === attacker.owner);
+  const foes = nearby.filter((piece) => piece.owner !== attacker.owner);
   let bonus = 0;
-  if (isAlbaChampion(card)) {
-    bonus += state.board.filter((p) => p.owner === attacker.owner && p.cardId === 'escudero-del-alba' && adjacent(p.position, attacker.position)).length;
-  }
-  if (attacker.cardId === 'kyros-el-que-salio-del-laberinto' && isLegend(attacker)) bonus += 1;
-  if (attacker.cardId === 'torvi-la-que-abrio-la-montana' && defender && cardById[defender.cardId]?.type === 'structure') bonus += 2;
-  if (attacker.cardId === 'ghul-mak-el-desertor-de-la-horda' && (state.players[attacker.owner].infamia ?? 0) >= 6) bonus += 1;
-  if (attacker.cardId === 'sir-edmar-el-perjuro') {
-    const hasGuardOrShield = state.board.some((e) => e.owner !== attacker.owner && adjacent(e.position, attacker.position)
-      && (cardById[e.cardId]?.keywords.includes('guard') || e.statuses.some((s) => s.kind === 'shielded')));
-    if (hasGuardOrShield) bonus += 2;
-  }
-  bonus += state.board.filter((ally) => ally.owner === attacker.owner && ally.instanceId !== attacker.instanceId
-    && ally.cardId === 'hjordis-portadora-del-fuego-de-invierno' && isLegend(ally)
-    && adjacent(ally.position, attacker.position)).length;
-  bonus -= state.board.filter((enemy) => enemy.owner !== attacker.owner
-    && (enemy.cardId === 'el-sin-cuernos' || enemy.cardId === 'horca-del-cruce')
-    && adjacent(enemy.position, attacker.position)).length;
+  if (isAlbaChampion(card)) bonus += mine.filter((ally) => speaksAs(ally, 'escudero-del-alba')).length;
+  if (speaksAs(attacker, 'kyros-el-que-salio-del-laberinto') && isLegend(attacker)) bonus += 1;
+  if (speaksAs(attacker, 'torvi-la-que-abrio-la-montana') && defender && cardById[defender.cardId]?.type === 'structure') bonus += 2;
+  if (speaksAs(attacker, 'ghul-mak-el-desertor-de-la-horda') && (state.players[attacker.owner].infamia ?? 0) >= 6) bonus += 1;
+  if (speaksAs(attacker, 'sir-edmar-el-perjuro')
+    && foes.some((foe) => cardById[foe.cardId]?.type === 'unit' && (guards(foe) || foe.statuses.some((status) => status.kind === 'shielded')))) bonus += 2;
+  bonus += mine.filter((ally) => speaksAs(ally, 'hjordis-portadora-del-fuego-de-invierno') && isLegend(ally)).length;
+  bonus -= foes.filter((foe) => speaksAs(foe, 'el-sin-cuernos') || speaksAs(foe, 'horca-del-cruce')).length;
   return bonus;
 };

@@ -956,6 +956,7 @@
 .endTurn[data-state='ready'] { background: linear-gradient(135deg, #f0d99a, #b58a3d 65%, #d6b568); }
 .handBar { background: linear-gradient(180deg, #161922ed, #080b12fa); }
 .handToggle:disabled { color: #b8ad95; cursor: default; }
+.handBar[data-deciding] > .handToggle { visibility: hidden; }
 .battle[data-hand-collapsed] .arena { bottom: 56px; }
 .handToggle, .endTurn, .commanderPower { -webkit-tap-highlight-color: transparent; }
 .battle[data-motion='reduced'] .handBar, .battle[data-motion='reduced'] .handBar > [data-testid='hand-scroll-rail'] { transition: none; }

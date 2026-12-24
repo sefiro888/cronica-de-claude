@@ -2,6 +2,39 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Alba y Grillete hacen lo que dicen, y las elecciones se hacen en el tablero (24 de diciembre de 2026, Claude) — VIGENTE
+
+> Pedido del propietario: «tienes que revisar que todas las nuevas facciones hacen lo que
+> dicen, y todo ese tipo de cosas».
+
+- **Cómo se revisa**: cada carta se prueba **desde su texto**, no desde su código, en una mesa
+  vacía (`src/game/cardTestKit.ts`). Pruebas en `alba-grillete-cartas.test.ts` (67) y
+  `alba-grillete-ia.test.ts` (4).
+- **Corregido en el motor**, entre otras: Juramento es una elección al entrar (y se rompe al
+  separarse), Gestas una por turno y Leyenda a las 3, Deserción con sus condiciones, Precio por
+  su cabeza, Emboscada, Ysolde, Corvan, Relevo, Rescate, Saldar cuentas, descuento de Lysandre,
+  Mercado Negro, Ilyan y Campamento al empezar el turno.
+- **En todo el juego**: «al entrar» y «cuando ataca» estaban mezclados (Dragón de Escarcha,
+  Basilisco, Elemental, Sirena, Envenenador, Custodio…: hacían las dos cosas). Ahora cada carta
+  hace solo la suya. Curar no pasa del máximo. Silencio y Deserción callan todos los textos.
+- **Regla de lectura**: si la carta dice «una unidad enemiga», elige el jugador; si dice «la de
+  más Ataque», es automático.
+- **Elecciones en el tablero** (`src/battle/decisionPicker.ts`, `src/pages/battle/DecisionBar.tsx`):
+  sustituyen al cuadro que tapaba la mesa con desplegables de «casilla 5, 3». La barra ocupa el
+  sitio de la mano, las candidatas llevan una flecha encima, las casillas se iluminan y se lee qué
+  pasaría antes de pulsar. Vale con ratón, con las fichas de la barra o con flechas y Entrar.
+- **Glosario**: 26 términos nuevos (Gesta, Leyenda, Juramento, Infamia, Deserción, Niebla,
+  Saqueo, Red, Puerta, Retirada, Carga, Rebaño, Hambre, Nido, Trofeos, Runo…). «Guardián» y
+  «Vigilancia» pasan a «Guardia», y «Vuelo» a «Volador»: una sola palabra para cada cosa.
+- **Lecturas de poder**: Leyendas (con el Campeón al que menos le falta) e Infamia (con aviso
+  cuando tu cabeza tiene precio).
+- **IA**: apunta bien los hechizos de Alba y Grillete, usa a Ysolde en cuanto puede y guarda a
+  Corvan para una pieza que lo valga.
+- **Pruebas**: tsc, eslint, vitest, caza de estados imposibles limpia, e2e de elecciones a
+  1920×1080, 1366×768 y 975×810.
+- **Sigue**: la misma revisión con Colosos, Tercios, Kalevala, Goblins y Corsarios.
+- **Publicado**: no.
+
 ## Reparto sin rachas y mano llena de fuentes (24 de diciembre de 2026, Claude) — VIGENTE
 
 > Pedido del propietario: «la mayoría de las partidas o mi amigo o yo nos quedamos sin

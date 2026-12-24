@@ -9,6 +9,7 @@ import { EssenceSeal } from './battle/EssenceSeal'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
+  BOARD_SIZE,
   CARD_BY_ID,
   applyAction,
   getWorksPositions,
@@ -32,6 +33,7 @@ import {
   previewAttackNexus,
   incomingNexusDamage,
   previewAttackPiece,
+  healthOverPrinted,
   reorderTopCards,
   STARTER_DECKS,
   commanderForDeck,
@@ -130,7 +132,9 @@ import { rankFromWins } from '../store/factionRank'
 import { Narrator } from './battle/Narrator'
 import { ScryDialog } from './battle/ScryDialog'
 import { SparkDialog } from './battle/SparkDialog'
-import { TacticalDialog } from './battle/TacticalDialog'
+import { DecisionBar } from './battle/DecisionBar'
+import decisionStyles from './battle/DecisionBar.module.css'
+import { chooseAt, choosePiece, choiceForecast, decisionView, resolveChoice, type DecisionAxis } from '../battle/decisionPicker'
 import { TurnBanner } from './battle/TurnBanner'
 import { FreshHand } from './battle/FreshHand'
 import { RecentPlays } from './battle/RecentPlays'
@@ -144,6 +148,7 @@ import { useStableCallback } from '../utils/useStableCallback'
 
 const TIP_PREFIX = 'Nueva mecánica · '
 const EMPTY_MARKS: ReadonlySet<string> = new Set()
+const EMPTY_CELLS: readonly Position[] = []
 
 export function BattlePage() {
   const navigate = useNavigate()
@@ -716,6 +721,18 @@ export function BattlePage() {
   const [playsOverview, setPlaysOverview] = useState(false)
   // Mejora 81: marcas de planificación con clic derecho; se borran al empezar otra partida.
   const [marks, setMarks] = useState<{ seed?: number; cells: ReadonlySet<string> }>({ cells: new Set() })
+  // ── Elección pendiente de una carta: se responde en el propio tablero ─────
+  // La respuesta a medias (a quién muevo, antes de decir adónde) lleva el id de
+  // la decisión: al llegar otra, se olvida sola sin necesidad de un efecto.
+  const [deciding, setDeciding] = useState<{ readonly id?: string; readonly picked?: string; readonly axis?: DecisionAxis }>({})
+  const [decisionAim, setDecisionAim] = useState<{ readonly id?: string; readonly cell?: Position }>()
+  const decisionKey = match?.pendingDecisions?.[0] ? `${match.pendingDecisions[0].id}-${match.pendingDecisions[0].remaining}` : undefined
+  const choice = useMemo(() => {
+    // Con la entrada de la carta aún en escena, la mesa no se puede leer.
+    if (!match || queueBusy || match.winner) return undefined
+    const partial = deciding.id === decisionKey ? deciding : {}
+    return decisionView(match, ME, partial.picked, partial.axis)
+  }, [match, queueBusy, ME, deciding, decisionKey])
   const markedCells = marks.seed === match?.seed ? marks.cells : EMPTY_MARKS
   const toggleCellMark = useCallback((position: Position) => {
     const key = `${position.x},${position.y}`
@@ -803,7 +820,7 @@ export function BattlePage() {
     ? handCardCostDetails(match, ME, inspected, inspectedHand).reasons.join(' · ') : undefined
   const inspectedPiece = match?.board.find((piece) => piece.instanceId === store.inspectedPieceId)
   const inspectedStats = inspected && cardFrameFor(inspected.faction) && inspectedPiece && match ? {
-    maxHealth: Math.max(1, (inspected.health ?? inspected.resistance ?? 1) + (inspectedPiece.formationHealthApplied ?? 0) + (inspectedPiece.herdHealthApplied ?? 0) + (inspectedPiece.myceliumHealthApplied ?? 0) + (inspectedPiece.hordeHealthApplied ?? 0) + (inspectedPiece.permanentHealthBonus ?? 0) - (inspectedPiece.permanentHealthPenalty ?? 0)),
+    maxHealth: Math.max(1, (inspected.health ?? inspected.resistance ?? 1) + healthOverPrinted(inspectedPiece)),
     attack: inspected.attack === undefined ? undefined : effectiveAttack(inspectedPiece, inspected, match),
     health: inspected.health === undefined ? undefined : inspectedPiece.currentHealth,
     resistance: inspected.resistance === undefined ? undefined : inspectedPiece.currentHealth,
@@ -1102,8 +1119,18 @@ export function BattlePage() {
     if (doAction({ type: 'commander-power', playerId: ME, target })) finishSelection()
   }
 
+  const answer = useStableCallback((picked: ReturnType<typeof chooseAt>) => {
+    if (!choice) return
+    if (picked.pick) setDeciding({ id: decisionKey, picked: picked.pick, axis: choice.axis })
+    if (picked.choice) doAction(resolveChoice(choice, picked.choice))
+    if (picked.pick || picked.choice) setDecisionAim(undefined)
+  })
   const onCell = useStableCallback((position: Position) => {
     if (photoMode) return
+    if (choice) {
+      answer(chooseAt(choice, position))
+      return
+    }
     // Pulsar la losa de un objetivo es pulsar el objetivo (ver hoveredOccupantId).
     const occupant = match?.board.find((piece) => piece.position.x === position.x && piece.position.y === position.y)
     if (occupant && match?.activePlayer === ME) {
@@ -1142,7 +1169,13 @@ export function BattlePage() {
     if (photoMode || !match) return
     const piece = match.board.find((candidate) => candidate.instanceId === pieceId)
     if (!piece) return
-    if (match.activePlayer === ME) {
+    if (choice) {
+      const picked = chooseAt(choice, piece.position)
+      if (picked.choice || picked.pick) {
+        answer(picked)
+        return
+      }
+    } else if (match.activePlayer === ME) {
       if (selectedInstance && selectedCard && !isBoardCard(selectedCard)) {
         if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'piece', pieceId }, offering })) finishSelection()
         return
@@ -1173,12 +1206,12 @@ export function BattlePage() {
   // ── Cursor de teclado sobre el tablero ────────────────────────────────────
   // Se apaga solo mientras haya un modal por encima (mulligan, escrutinio,
   // guía) o en modo foto: ahí las flechas pertenecen a esa otra interfaz.
-  const cursorEnabled = Boolean(match) && !match?.pendingSpark && !match?.pendingDecisions?.length && !match?.winner && !photoMode && !scryOpen && !howToOpen && !inspected
+  const cursorEnabled = Boolean(match) && !match?.pendingSpark && (!match?.pendingDecisions?.length || Boolean(choice)) && !match?.winner && !photoMode && !scryOpen && !howToOpen && !inspected
     && !(match && canTakeMulligan(match, ME))
   const cursorHome = useMemo(() => {
     const own = match?.board.filter((piece) => piece.owner === ME) ?? []
-    return own[0]?.position
-  }, [match?.board, ME])
+    return choice?.cells[0] ?? choice?.candidates.find(({ position }) => position)?.position ?? own[0]?.position
+  }, [match?.board, ME, choice])
   const boardCursor = useBoardCursor({
     enabled: cursorEnabled,
     me: ME,
@@ -1190,6 +1223,26 @@ export function BattlePage() {
   })
 
   const focusedCell = hoveredCell ?? boardCursor.cell
+  // Lo que se señala, en el tablero o en la barra, y lo que haría elegirlo.
+  const aimedChoice = useMemo(() => {
+    if (!choice) return undefined
+    const cell = decisionAim?.cell ?? (decisionAim?.id ? undefined : match?.board.find(({ instanceId }) => instanceId === hoveredTargetId)?.position ?? focusedCell)
+    const picked = decisionAim?.id ? choosePiece(choice, decisionAim.id) : cell ? chooseAt(choice, cell) : {}
+    return picked.choice || picked.pick ? { ...picked, cell } : undefined
+  }, [choice, decisionAim, focusedCell, hoveredTargetId, match?.board])
+  const aimedChoiceId = aimedChoice?.pick ?? aimedChoice?.choice?.pieceId
+  const forecast = useMemo(() => (match && choice && aimedChoice?.choice ? choiceForecast(match, choice, aimedChoice.choice) : undefined), [match, choice, aimedChoice])
+  const choiceCells = useMemo(() => {
+    if (!choice) return undefined
+    if (choice.step !== 'line') return choice.cells
+    const line = aimedChoice?.choice
+    return line?.index === undefined ? EMPTY_CELLS : Array.from({ length: BOARD_SIZE }, (_, step) => line.axis === 'row' ? { x: step, y: line.index! } : { x: line.index!, y: step })
+  }, [choice, aimedChoice])
+  const choiceTargets = useMemo(() => {
+    if (!choice) return undefined
+    // Pasar por la ficha de una candidata deja solo su anillo: así se ve cuál es.
+    return decisionAim?.id && choice.targets.includes(decisionAim.id) ? [decisionAim.id] : choice.step === 'cell' && choice.picked ? [] : choice.targets
+  }, [choice, decisionAim])
   const spellAim = aimedTargetId ?? (boardCursor.cell && match?.board.find(
     ({ position }) => position.x === boardCursor.cell?.x && position.y === boardCursor.cell.y,
   )?.instanceId)
@@ -1262,6 +1315,8 @@ export function BattlePage() {
       if (inspected) return
       if (event.altKey || event.ctrlKey || event.metaKey) return
       const key = event.key.toLowerCase()
+      // Mientras se elige, las flechas y Entrar son del tablero y no hay mano.
+      if (choice && key !== 'p') return
       if (key === 'p' && !room && !match?.winner) {
         event.preventDefault()
         setPaused((current) => !current)
@@ -1307,7 +1362,7 @@ export function BattlePage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect, preferences.keyBindings, readyPieceIds, store.selectedPieceId, onPiece, paused, room])
+  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect, preferences.keyBindings, readyPieceIds, store.selectedPieceId, onPiece, paused, room, choice])
 
   const closeHowTo = useCallback(() => {
     const firstTime = !hasSeenHowTo()
@@ -1441,7 +1496,8 @@ export function BattlePage() {
   const revealedCard = director.revealedCardId ? CARD_BY_ID[director.revealedCardId] : undefined
 
   /** Estado visual del botón de turno: listo, resolviendo, turno rival o fin. */
-  const turnState = match.winner ? 'over' : match.activePlayer !== ME ? 'enemy' : queueBusy ? 'busy' : 'ready'
+  // Con una elección pendiente el turno no se puede acabar: el botón lo dice.
+  const turnState = match.winner ? 'over' : match.activePlayer !== ME ? 'enemy' : queueBusy || match.pendingDecisions?.length ? 'busy' : 'ready'
 
   const addSeen = (seen: Map<string, number>, cardId: string) => seen.set(cardId, (seen.get(cardId) ?? 0) + 1)
   const inPlay = new Map<string, number>()
@@ -1534,6 +1590,7 @@ export function BattlePage() {
   const actionHint = actionHintFor({
     finished: Boolean(match.winner),
     isMyTurn: match.activePlayer === ME,
+    choosing: Boolean(choice),
     viewedPiece,
     viewingForeign,
     selectedCard,
@@ -1551,7 +1608,7 @@ export function BattlePage() {
     <div className={styles.battle} data-motion={preferences.reducedMotion ? 'reduced' : 'full'}
       data-nexus-fall={currentEvent?.type === 'victory' && !preferences.reducedMotion || undefined}
       data-cinema={(preferences.cinemaRivalTurn && match.activePlayer !== ME && !match.winner) || undefined}
-      data-hand-collapsed={handTucked || player.hand.length === 0 || undefined}
+      data-hand-collapsed={!choice && (handTucked || player.hand.length === 0) || undefined}
       data-left-handed={preferences.leftHanded || undefined}
       style={{ '--battle-accent': FACTION_BY_ID[commander?.faction ?? 'fury'].accentColor } as CSSProperties}>
       <header className={styles.topbar}>
@@ -1724,18 +1781,19 @@ export function BattlePage() {
             displayedNexusHealth={displayedNexusHealth}
             nexusMaxHealth={nexusMaxHealth}
             localPlayerId={ME}
-            selectedPieceId={duelOnBoard?.attacker ?? store.selectedPieceId}
-            validCells={validCells}
+            selectedPieceId={duelOnBoard?.attacker ?? (choice ? choice.source : store.selectedPieceId)}
+            validCells={choiceCells ?? validCells}
             breakableObstacles={breakableObstacles}
             movementHazards={movementHazards}
             focusedHazard={hoveredCell ?? boardCursor.cell}
-            cellIntent={selectedCard || works ? 'deploy' : 'move'}
+            cellIntent={selectedCard || works || (choice && choice.decision.kind !== 'move') ? 'deploy' : 'move'}
             colorblindMode={preferences.colorblindMode}
             boardTextScale={preferences.boardTextScale}
             highContrast={preferences.highContrastPieces}
             markedCells={markedCells}
             onCellMark={toggleCellMark}
-            validTargets={duelOnBoard ? [duelOnBoard.defender] : castTargetOnBoard ? [castTargetOnBoard] : boardTargets}
+            validTargets={duelOnBoard ? [duelOnBoard.defender] : castTargetOnBoard ? [castTargetOnBoard] : choiceTargets ?? boardTargets}
+            pointTargets={Boolean(choice || (selectedCard && !isBoardCard(selectedCard)))}
             readyPieceIds={readyPieceIds}
             nexusAlert={nexusAlert}
             reduceFlashes={preferences.reduceFlashes}
@@ -1752,7 +1810,7 @@ export function BattlePage() {
             pushPreview={factionPreview?.kind === 'push' ? factionPreview : undefined}
             photoMode={photoMode}
             reducedMotion={preferences.reducedMotion}
-            renderPaused={Boolean(paused || inspected || discardOwner || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || match.pendingDecisions?.length || canTakeMulligan(match, ME))}
+            renderPaused={Boolean(paused || inspected || discardOwner || scryOpen || howToOpen || glossaryOpen || confirmAbandon || match.pendingSpark || canTakeMulligan(match, ME))}
             quality={preferences.graphicsQuality}
             showPerfTelemetry={preferences.showPerfTelemetry}
             effectsIntensity={preferences.effectsIntensity}
@@ -1770,7 +1828,7 @@ export function BattlePage() {
             pendingEvents={store.pendingAnimations}
             // Casilla que se prepara (V5): el marco que late del cursor de
             // teclado aparece también bajo el ratón sobre un destino válido.
-            cursorCell={boardCursor.cell ?? (hoveredCell && validCells.some((cell) => cell.x === hoveredCell.x && cell.y === hoveredCell.y) ? hoveredCell : undefined)}
+            cursorCell={decisionAim?.cell ?? boardCursor.cell ?? (hoveredCell && (choiceCells ?? validCells).some((cell) => cell.x === hoveredCell.x && cell.y === hoveredCell.y) ? hoveredCell : undefined)}
           />
           {/* Voz del cursor de teclado para lectores de pantalla: el tablero 3D
               es un lienzo WebGL, así que su contenido no existe como texto. */}
@@ -2113,12 +2171,12 @@ export function BattlePage() {
               aria-label="Finalizar turno"
               title={
                 turnState === 'enemy' ? 'Espera: la IA está jugando su turno.'
-                  : turnState === 'busy' ? 'Espera a que terminen las animaciones en curso.'
+                  : turnState === 'busy' ? choice ? 'Antes tienes que responder a la elección de la carta.' : 'Espera a que terminen las animaciones en curso.'
                   : turnState === 'over' ? 'La partida ha terminado.'
                   : 'Cede el turno al rival (tecla E). Tus fuentes se recargan al empezar tu próximo turno.'
               }
             >
-              {turnState === 'enemy' ? 'Turno rival…' : turnState === 'busy' ? 'Resolviendo…' : turnState === 'over' ? 'Crónica concluida' : 'Finalizar turno'}
+              {turnState === 'enemy' ? 'Turno rival…' : turnState === 'busy' ? choice ? 'Te toca elegir' : 'Resolviendo…' : turnState === 'over' ? 'Crónica concluida' : 'Finalizar turno'}
             </button>
           </div>
         </aside>
@@ -2136,7 +2194,14 @@ export function BattlePage() {
         />}
       </div>
 
-      <footer ref={handBarRef} className={styles.handBar} data-tucked={handTucked || player.hand.length === 0 || undefined}>
+      <footer ref={handBarRef} className={styles.handBar} data-tucked={!choice && (handTucked || player.hand.length === 0) || undefined} data-deciding={choice ? true : undefined}>
+        {choice && !scryOpen && (
+          <DecisionBar key={decisionKey} view={choice} forecast={forecast} aimed={aimedChoiceId}
+            onPiece={(id) => answer(choosePiece(choice, id))} onCell={(cell) => answer(chooseAt(choice, cell))}
+            onAxis={(axis) => setDeciding({ id: decisionKey, axis })} onAim={setDecisionAim}
+            onSkip={() => { setDecisionAim(undefined); doAction(resolveChoice(choice, 'skip')) }} onBack={() => setDeciding({ id: decisionKey })} />
+        )}
+        {room && !queueBusy && match.pendingDecisions?.[0]?.owner === RIVAL && <p className={decisionStyles.waiting} role="status">Tu rival está eligiendo…</p>}
         <button
           className={styles.handToggle}
           type="button"
@@ -2367,7 +2432,6 @@ export function BattlePage() {
       )}
 
       {match.pendingSpark?.owner === ME && <SparkDialog key={match.pendingSpark.cardInstanceId} match={match} onChoose={doAction} />}
-      {match.pendingDecisions?.[0]?.owner === ME && !scryOpen && <TacticalDialog key={`${match.pendingDecisions[0].id}-${match.pendingDecisions[0].remaining}`} match={match} onChoose={doAction} />}
       {canTakeMulligan(match, ME) && !match.pendingSpark && !match.pendingDecisions?.length && !match.winner && !howToOpen && (
         <MulliganDialog
           ownCommander={commander}

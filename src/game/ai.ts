@@ -27,6 +27,8 @@ import { attackSinksDefender, runoAttackBonus } from './kalevala';
 import { sparkEffects } from './goblins';
 import { spendTrophies, spoilsMoveValue } from './horda';
 import { dischargeLine, formationAttackBonus, hasDischarge } from './tercios';
+import { healthOverPrinted, textActive } from './pieceText';
+import { isAlbaChampion, isLegend } from './albaGrillete';
 import type {
   BoardPiece,
   CardDefinition,
@@ -136,6 +138,28 @@ const chooseEnemyTarget = (state: MatchState, card: CardDefinition, me: PlayerId
   })[0];
 };
 
+const enemiesBeside = (state: MatchState, piece: BoardPiece): number => state.board.filter((foe) => foe.owner !== piece.owner && textActive(foe)
+  && Math.abs(foe.position.x - piece.position.x) + Math.abs(foe.position.y - piece.position.y) === 1).length;
+const attackOf = (piece: BoardPiece): number => (CARD_BY_ID[piece.cardId]?.attack ?? 0) + piece.attackModifier;
+
+/** A quién señala la IA con los hechizos de Alba y Grillete sobre una unidad propia; con 0, mejor guardarlo. */
+const ALLY_AIMS: Readonly<Record<string, (state: MatchState, piece: BoardPiece) => number>> = {
+  // Al que esté más cerca de ser Leyenda.
+  'alba-gesta': (_, piece) => 1 + (piece.gestaCount ?? 0) * 10 + attackOf(piece),
+  // Jura quien más aguanta.
+  'alba-oath': (_, piece) => piece.oathTo ? 0 : piece.currentHealth - 2,
+  // Pasa delante quien más Vida tiene, y solo si hay enemigas cerca de alguna.
+  'alba-swap-guard': (state, piece) => state.board.some((ally) => ally.owner === piece.owner && ally.currentHealth * 2 <= piece.currentHealth
+    && enemiesBeside(state, ally) > 0 && Math.abs(ally.position.x - piece.position.x) + Math.abs(ally.position.y - piece.position.y) === 1) ? piece.currentHealth : 0,
+  // Se rescata a la que está a punto de caer, no a una Leyenda ni a una sana.
+  'alba-bounce-draw': (_, piece) => {
+    const full = (CARD_BY_ID[piece.cardId]?.health ?? 1) + healthOverPrinted(piece);
+    return isLegend(piece) || piece.currentHealth * 2 > full ? 0 : 1 + full;
+  },
+  // Golpe veloz solo rinde en una recién llegada que ya tenga a quién pegar.
+  'grillete-no-honor': (state, piece) => piece.enteredOnTurn === state.turn && !piece.attackedThisTurn && enemiesBeside(state, piece) ? 1 + attackOf(piece) : 0,
+};
+
 const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): SpellTarget | undefined => {
   // Carne para la Horda sacrifica a la aliada elegida: la IA entrega a la más débil.
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-sacrifice-buff-orcs')) {
@@ -148,6 +172,14 @@ const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): S
     const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
       .sort((a, b) => (CARD_BY_ID[b.cardId]?.attack ?? 0) - (CARD_BY_ID[a.cardId]?.attack ?? 0))[0];
     return ally ? { kind: 'piece', pieceId: ally.instanceId } : undefined;
+  }
+  // Alba y Grillete: cada hechizo sobre una propia tiene su candidata natural.
+  const allyAim = card.effects.map((effect) => ALLY_AIMS[effect.kind]).find(Boolean);
+  if (allyAim) {
+    const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
+      .map((piece) => ({ piece, value: allyAim(state, piece) })).filter(({ value }) => value > 0)
+      .sort((a, b) => b.value - a.value || a.piece.instanceId.localeCompare(b.piece.instanceId))[0];
+    return ally ? { kind: 'piece', pieceId: ally.piece.instanceId } : undefined;
   }
   const refreshMove = card.effects.some((effect) => effect.kind === 'refresh-move');
   if (refreshMove) {
@@ -315,7 +347,7 @@ const pieceValue = (piece: BoardPiece): number => {
 /** Daño que reparte `piece` al atacar, con sus modificadores ya aplicados. */
 const attackPower = (state: MatchState, piece: BoardPiece, target?: Position): number => {
   const source = CARD_BY_ID[piece.cardId];
-  const definition = source && piece.statuses.some((status) => status.kind === 'silenced')
+  const definition = source && !textActive(piece)
     ? { ...source, effects: [] }
     : source && piece.sparkFace ? { ...source, effects: sparkEffects(source.effects, piece.sparkFace) } : source;
   if (!definition || definition.attack === undefined) return 0;
@@ -589,8 +621,8 @@ const chooseBestAttack = (state: MatchState, me: PlayerId): GameAction | undefin
  */
 export type AiPersonality = 'aggressive' | 'guarded' | 'opportunist';
 
-const GUARDED: ReadonlySet<FactionId> = new Set(['order', 'nature', 'arcane', 'enanos', 'jade', 'fimbul', 'kalevala', 'colosos']);
-const OPPORTUNIST: ReadonlySet<FactionId> = new Set(['shadow', 'void', 'marea', 'plaga', 'corsarios', 'hongos', 'bestiario']);
+const GUARDED: ReadonlySet<FactionId> = new Set(['order', 'nature', 'arcane', 'enanos', 'jade', 'fimbul', 'kalevala', 'colosos', 'alba']);
+const OPPORTUNIST: ReadonlySet<FactionId> = new Set(['shadow', 'void', 'marea', 'plaga', 'corsarios', 'hongos', 'bestiario', 'grillete']);
 
 export const aiPersonality = (faction: FactionId | undefined): AiPersonality =>
   !faction ? 'aggressive' : GUARDED.has(faction) ? 'guarded' : OPPORTUNIST.has(faction) ? 'opportunist' : 'aggressive';
@@ -787,6 +819,18 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
   if (efecto('choose-sinks') && enemyUnits.length >= 2) return { type: 'commander-power', playerId: me };
   if (efecto('formation-protection') && enemyUnits.length && ownUnits.filter((piece) => formationAttackBonus(state, piece) > 0).length >= 2) return { type: 'commander-power', playerId: me };
   if (efecto('grant-petardazo-all') && ownUnits.length >= 2 && ownUnits.some((own) => enemyUnits.some((enemy) => Math.abs(own.position.x - enemy.position.x) + Math.abs(own.position.y - enemy.position.y) === 1))) return { type: 'commander-power', playerId: me };
+  // Ysolde: un Campeón gratis de coste 4 o menos con una Gesta; cuanto antes, mejor.
+  if (efecto('commander-ysolde-call')) {
+    const action: GameAction = { type: 'commander-power', playerId: me };
+    return applyAction(state, action).ok ? action : undefined;
+  }
+  // Corvan: se cobra una pieza que valga la pena, o descarga antes de seguir pagando su propio precio.
+  if (efecto('commander-corvan-reckoning')) {
+    const infamia = player.infamia ?? 0;
+    const prey = [...enemyUnits].filter((piece) => powerTargetValue(piece) >= 4 && (piece.currentHealth <= infamia || infamia >= 8))
+      .sort((a, b) => powerTargetValue(b) - powerTargetValue(a))[0];
+    return prey && infamia >= 3 ? { type: 'commander-power', playerId: me, target: { kind: 'piece', pieceId: prey.instanceId } } : undefined;
+  }
   const barrido = efecto('damage-all-enemies');
   const cura = efecto('heal-nexus');
   const golpe = efecto('damage');
@@ -835,11 +879,24 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
   return undefined;
 };
 
+/** Lo que vale el Ataque de una ficha al comparar mesas: parada por hielo o aturdimiento, bastante menos. */
+const attackValue = (state: MatchState, piece: BoardPiece): number => {
+  const held = piece.statuses.some((status) => (status.kind === 'stunned' || status.kind === 'frozen') && status.expiresOnTurn > state.turn);
+  return (CARD_BY_ID[piece.cardId]?.attack ?? 0) * (held ? 1 : 2);
+};
+
+/** Jurar compensa cuando el Campeón aguanta más que la que protege, o cuando le queda Vida de sobra para sumar Gestas. */
+const oathValue = (state: MatchState, protectorId: string | undefined, wardId: string): number => {
+  const protector = state.board.find((piece) => piece.instanceId === protectorId);
+  const ward = state.board.find((piece) => piece.instanceId === wardId);
+  return protector && ward && isAlbaChampion(CARD_BY_ID[protector.cardId]) ? (protector.currentHealth - ward.currentHealth) * .5 + (protector.currentHealth >= 4 ? 1 : -1) : 0;
+};
+
 const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
   const decision = state.pendingDecisions?.[0];
   if (!decision || decision.owner !== me) return undefined;
   const score = (position: MatchState): number => position.winner ? (position.winner === me ? 1e6 : -1e6) :
-    position.board.reduce((sum, piece) => sum + ((CARD_BY_ID[piece.cardId]?.attack ?? 0) * 2 + piece.currentHealth
+    position.board.reduce((sum, piece) => sum + (attackValue(position, piece) + piece.currentHealth
       + formationAttackBonus(position, piece) * 2 - distanceToEnemyNexusRow(piece.owner, piece.position.y) * 0.15) * (piece.owner === me ? 1 : -1), 0)
     + (position.players[me].nexusHealth - position.players[rivalOf(me)].nexusHealth) * 3;
   const skip: GameAction = { type: 'resolve-choice', playerId: me, decisionId: decision.id, skip: true };
@@ -852,7 +909,7 @@ const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefi
       if (CARD_BY_ID[piece.cardId]?.type !== 'unit' || !result.state.mist?.some((marker) => marker.position.x === piece.position.x && marker.position.y === piece.position.y)) return sum;
       return sum + (piece.owner === me ? .5 : -.5);
     }, 0) : 0;
-    const value = score(result.state) + mistValue;
+    const value = score(result.state) + mistValue + (decision.reason === 'oath' && option.pieceId ? oathValue(state, decision.actorPieceId, option.pieceId) : 0);
     if (!best || value > best.value) best = { action, value };
   }
   return best?.action ?? skip;
@@ -950,9 +1007,7 @@ export const chooseBaselineAiAction = (
   for (const predator of pieces) {
     const card = CARD_BY_ID[predator.cardId];
     if (!card || predator.currentHealth > 2) continue;
-    const maxHealth = (card.health ?? 0) + (predator.permanentHealthBonus ?? 0)
-      + (predator.formationHealthApplied ?? 0) + (predator.herdHealthApplied ?? 0) + (predator.myceliumHealthApplied ?? 0) + (predator.hordeHealthApplied ?? 0)
-      - (predator.permanentHealthPenalty ?? 0);
+    const maxHealth = (card.health ?? 0) + healthOverPrinted(predator);
     const recovered = maxHealth - predator.currentHealth;
     // Comer no cuenta como ataque: todavía perderá 1 Vida por Hambre.
     if (recovered < 3 && !(predator.currentHealth === 1 && recovered >= 2)) continue;

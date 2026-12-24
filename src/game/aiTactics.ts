@@ -8,6 +8,7 @@ import {
 import { withUnseenRefill } from './unseenDraws'
 import { formationAttackBonus } from './tercios'
 import { spoilsMoveValue } from './horda'
+import { textActive } from './pieceText'
 import type { FactionId, GameAction, MatchState, PlayerId } from './types'
 
 export interface TacticalBudget {
@@ -74,7 +75,7 @@ export const tacticalValue = (state: MatchState, me: PlayerId): number => {
     if (!card) continue
     const distance = distanceToEnemyNexusRow(piece.owner, piece.position.y)
     const blast = piece.grantedPetardazo || card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'petardazo')
-    const silenced = piece.statuses.some((status) => status.kind === 'silenced')
+    const silenced = !textActive(piece)
     const blastValue = blast && !silenced ? state.board.filter((target) => target.owner !== piece.owner
       && Math.abs(target.position.x - piece.position.x) + Math.abs(target.position.y - piece.position.y) === 1).length * 1.6 : 0
     const shield = piece.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0

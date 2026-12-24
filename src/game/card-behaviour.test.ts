@@ -227,8 +227,8 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
       'corsarios-abordaje-entre-brumas',
       // Exige una estructura aliada: tiene su propia prueba en enanos-dossier.test.ts.
       'enanos-la-puerta-resiste',
-      // Exigen Campeón aliado, enemigo de coste ≤ 2 o Secuaz en mano.
-      'primera-gesta', 'estocada-justa', 'soborno', 'emboscada',
+      // Exigen Campeón aliado, enemigo de coste ≤ 2 o sin Guardia, o Secuaz en mano: van en alba-grillete-cartas.test.ts.
+      'primera-gesta', 'estocada-justa', 'soborno', 'emboscada', 'cuchillo-en-la-espalda',
       // Cartas nuevas con su propio escenario en newPool.test.ts.
       'reparacion-del-baluarte', 'renacer-entre-humo-ambar', 'orden-del-cuadro-cerrado', 'cazadores-tras-la-niebla', 'memoria-de-los-caidos']);
     for (const card of CARDS.filter((candidate) => candidate.type === 'instant' && !SITUATIONAL.has(candidate.id))) {

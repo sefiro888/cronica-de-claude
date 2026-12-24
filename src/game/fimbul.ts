@@ -3,6 +3,7 @@ import { runoAttackBonus } from './kalevala';
 import { formationAttackBonus } from './tercios';
 import { hordeContinuousAttackBonus } from './horda';
 import { judgementAttackBonus } from './duna';
+import { healthOverPrinted } from './pieceText';
 import type { BoardPiece, CardDefinition, MatchState } from './types';
 
 /**
@@ -41,7 +42,6 @@ export const isChallenge = (
  */
 export const isFurious = (piece: BoardPiece, card: CardDefinition): boolean => {
   const max = (card.type === 'unit' ? card.health : card.resistance) ?? 0;
-  const bonus = (piece.permanentHealthBonus ?? piece.permanentAttackBonus ?? 0) + (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0) + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0) - (piece.permanentHealthPenalty ?? 0);
   if (max <= 0) return false;
-  return piece.currentHealth * 2 <= max + bonus;
+  return piece.currentHealth * 2 <= max + healthOverPrinted(piece);
 };

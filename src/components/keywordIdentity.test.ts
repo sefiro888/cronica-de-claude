@@ -21,7 +21,10 @@ describe('identidad de términos', () => {
   it('las palabras clave de facción que usan las cartas están en el glosario', () => {
     const texts = [...Object.values(CARD_BY_ID).map((card) => card.rules), ...COMMANDERS.map((commander) => commander.power.description)].join('\n')
     const known = new Set(CARD_GLOSSARY.map((entry) => entry.id))
-    for (const term of ['Petardazo', 'Formación', 'Descarga', 'Canto', 'Golpe veloz', 'Chispa']) {
+    for (const term of ['Petardazo', 'Formación', 'Descarga', 'Canto', 'Golpe veloz', 'Chispa',
+      'Gesta', 'Leyenda', 'Juramento', 'Infamia', 'Deserción', 'Niebla', 'Saqueo', 'red', 'puerta', 'En marcha', 'Retirada', 'Carga',
+      'Rebaño', 'Manada', 'Depredar', 'Hambre', 'Superdepredador', 'Nido', 'Eclosión', 'Despojos', 'Trofeos', 'Ensamblaje', 'Pleamar', 'Bajamar',
+      'Runo', 'Escruta', 'Silencia', 'empuja']) {
       if (!texts.includes(term)) continue
       const found = glossaryEntriesIn(term).map((entry) => entry.id)
       expect(found.length, term).toBeGreaterThan(0)

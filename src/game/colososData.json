@@ -626,7 +626,7 @@
     "health": 7,
     "range": 1,
     "movement": 1,
-    "rules": "Depredar. Hambre. Al atacar, inflige 1 de daño a otra unidad enemiga adyacente al objetivo.",
+    "rules": "Depredar. Hambre. Al atacar, inflige 1 de daño a las demás piezas enemigas adyacentes al objetivo.",
     "flavor": "No se veía llegar. El océano entero parecía hundirse.",
     "collectorNumber": 636
   },

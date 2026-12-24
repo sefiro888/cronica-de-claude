@@ -57,6 +57,10 @@ const statusEffects: Readonly<Record<string, readonly [string, string]>> = {
   'goblins-spark-roll': ['Chispa · tirada', 'chispa'],
   'scry-top-cards': ['Escrutinio', 'escrutar'],
   'astral-refresh': ['Unidad reactivada', 'agotar'],
+  'alba-gesta': ['Gesta', 'gesta'],
+  'alba-leyenda': ['¡Se convierte en Leyenda!', 'leyenda'],
+  'alba-juramento': ['Juramento', 'juramento'],
+  'grillete-desercion': ['Deserción', 'desercion'],
 }
 
 const eventResult = (event: AnimationEvent): PlateResult | undefined => {
