@@ -6,6 +6,7 @@ import { unchangedStorage } from './unchangedStorage'
 import {
   applyAction,
   REFILL_EFFECT,
+  REFILL_HAND_SIZE,
   clearAnimationQueue,
   COMMANDER_BY_ID,
   createMatch,
@@ -29,7 +30,7 @@ import { generateTerrain } from '../game/terrain'
 import { recordTurnBoard, type TurnBoard } from '../battle/ui/turnBoards'
 import { actionSpot, tallyTurnDamage, type TurnDamage } from './turnTally'
 import { rivalryOpening } from '../game/rivalries'
-import type { TapeMove } from '../game/tape'
+import type { MatchTape, TapeMove } from '../game/tape'
 import { openTape, recordOnTape, rewindTape } from './matchTape'
 import { NO_FALLEN, countFallen, type FallenCount } from '../progress/fallen'
 
@@ -88,7 +89,10 @@ const withFreshHands = (entries: readonly ChronicleEntry[], turn: number, events
   (['player', 'ai'] as const).reduce((list, owner) => {
     const amount = events.filter((event) => event.effectId === REFILL_EFFECT && event.actorId === owner).length
     if (!amount) return list
-    return chronicled(list, { turn, by: owner, text: owner === 'player' ? `Te quedas sin cartas en la mano y robas ${amount}.` : `Se queda sin cartas en la mano y roba ${amount}.` })
+    const text = amount < REFILL_HAND_SIZE
+      ? owner === 'player' ? `Te quedaban muy pocas cartas que usar y robas ${amount}.` : `Le quedaban muy pocas cartas que usar y roba ${amount}.`
+      : owner === 'player' ? `Te quedas sin cartas en la mano y robas ${amount}.` : `Se queda sin cartas en la mano y roba ${amount}.`
+    return chronicled(list, { turn, by: owner, text })
   }, entries)
 
 /** Una lectura de la Vida de los dos Nexos en un momento dado, para la gráfica del resumen final. */
@@ -209,6 +213,8 @@ interface MatchStore {
   startMatch: (playerDeckId: string, seed?: number, opponentDeckId?: string, setup?: MatchSetup) => void
   /** Arranca la partida a partir de un MatchState ya construido (multijugador: lo crea el anfitrión y lo recibe el invitado). */
   startFromMatch: (match: MatchState, mode?: 'skirmish' | 'adventure') => void
+  /** Vuelve a jugar desde un turno ya jugado (G20). `source` es la partida de verdad, para poder elegir otro. */
+  startRetry: (state: MatchState, source: MatchTape) => void
   dispatch: (action: GameAction) => boolean
   /** `move` es la jugada que ha llevado hasta aquí; sin ella se entiende que se vuelve atrás. */
   replaceMatch: (match: MatchState, message?: string, move?: TapeMove) => void
@@ -463,6 +469,25 @@ export const useMatchStore = create<MatchStore>()(
       mode,
       history: ['La escaramuza comienza. Robas diez cartas.'],
       chronicle: openingChronicle(cleaned),
+      healthHistory: [healthSnapshot(cleaned)],
+      selectedHandId: undefined,
+      selectedPieceId: undefined,
+      viewedPieceId: undefined,
+      inspectedCardId: undefined,
+      inspectedPieceId: undefined,
+      message: undefined,
+      startedAtMs: Date.now(),
+    })
+  },
+  startRetry: (state, source) => {
+    const cleaned: MatchState = { ...clearAnimationQueue(restoreThreeDimensionalBoard(state)), practiceTurn: state.turn }
+    openTape(cleaned, source)
+    const line = `Vuelves al turno ${state.turn}. Es una prueba: no cuenta ni da premios.`
+    set({
+      ...initialState,
+      match: cleaned,
+      history: [line],
+      chronicle: [{ turn: state.turn, text: line }],
       healthHistory: [healthSnapshot(cleaned)],
       selectedHandId: undefined,
       selectedPieceId: undefined,

@@ -72,7 +72,7 @@ test('una partida contra la IA se juega entera, enseña el resultado y se puede 
   await expect(again).toBeVisible({ timeout: 60_000 })
   await expect(page.getByRole('heading', { name: final.winner === 'player' ? 'Victoria' : 'Derrota', exact: true })).toBeVisible()
   await again.click()
-  await expect.poll(async () => (await read())?.seed, { timeout: 20_000 }).not.toBe(final.seed)
-  expect((await read()).winner).toBeUndefined()
+  // La semilla viene en la dirección y se repite: lo que cambia es que la partida vuelve a estar sin decidir.
+  await expect.poll(async () => { const match = await read(); return Boolean(match) && !match.winner && match.turn === 1 }, { timeout: 20_000 }).toBe(true)
   expect(errors).toEqual([])
 })

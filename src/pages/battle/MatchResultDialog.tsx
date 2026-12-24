@@ -48,6 +48,10 @@ interface MatchResultDialogProps {
   onDownloadLog: () => void
   /** Vuelve a ver el golpe que decidió la partida (la última jugada, a cámara lenta). */
   onReplay?: () => void
+  /** Turno desde el que se estaba probando (G20): el resultado no cuenta. */
+  practiceTurn?: number
+  /** Abre el repaso: qué la decidió, qué venía después y volver a intentarlo. */
+  onReview?: () => void
   /** Va a ver la partida entera, viñeta a viñeta. */
   onWatch?: () => void
   /** Guarda la partida en un archivo para mandársela a alguien. */
@@ -128,6 +132,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   const rewardFaction = rewards[0]?.faction
   const ascent = progress.find((note) => note.kind === 'rango')
   const won = props.match.winner === props.me
+  const practice = props.practiceTurn !== undefined
   const mvp = matchMvp(props.match)
   const advice = won ? undefined : defeatAdvice(props.match, props.me, props.healthHistory)
   const mvpCard = mvp && CARD_BY_ID[mvp.cardId]
@@ -144,7 +149,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         {photo && <img className={styles.finalPhoto} src={photo.image} alt="El tablero en el desenlace" />}
         {photo && <a className={styles.finalPhotoLink} href={photo.image} download={`cronicas-nexo-${won ? 'victoria' : 'derrota'}-${photo.takenAt}.jpg`}>📷 Descargar foto</a>}
         <ResultHero match={props.match} me={props.me} won={won} reducedMotion={props.reducedMotion} />
-        <small>La crónica ha concluido</small>
+        <small>{practice ? `Prueba desde el turno ${props.practiceTurn}` : 'La crónica ha concluido'}</small>
         <h2>{won ? 'Victoria' : 'Derrota'}</h2>
         <p>{outcomeLine(props.match, won)}</p>
         <div className={styles.resultStats}>
@@ -191,7 +196,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
                 🎁 +{packTotal} {packTotal === 1 ? 'sobre' : 'sobres'} de {FACTION_LABELS[rewardFaction]}<span className={heroStyles.longText}> · ábrelos ahora</span>
               </Link>
             )}
-            {won && !props.isPvp && <StreakEmblem streak={streak} />}
+            {won && !props.isPvp && !practice && <StreakEmblem streak={streak} />}
             {props.onReplay && (
               <button type="button" className={heroStyles.replayDecisive} onClick={props.onReplay}>
                 🎬 <span className={heroStyles.longText}>Ver el golpe decisivo</span><span className={heroStyles.shortText}>Repetir golpe</span>
@@ -209,13 +214,13 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             {progress.map((note, index) => <li key={index} data-kind={note.kind}><strong>{note.title}</strong><span>{note.detail}</span></li>)}
           </ul>
         )}
-        {props.tally.played > 1 && (
+        {!practice && props.tally.played > 1 && (
           <p className={styles.resultTally}>
             Llevas <strong>{props.tally.won}</strong> {props.tally.won === 1 ? 'victoria' : 'victorias'} de{' '}
             <strong>{props.tally.played}</strong> escaramuzas · {props.tally.winRate}%
           </p>
         )}
-        {won && props.daily.done && (
+        {!practice && won && props.daily.done && (
           <p className={styles.dailyResultNote}>✓ Reto de hoy completado: {props.daily.title}</p>
         )}
         {props.achievements.length > 0 && (
@@ -228,7 +233,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             ))}
           </div>
         )}
-        {props.leagueNote && <p className={styles.leagueNote} data-testid="nota-liga">{props.leagueNote}</p>}
+        {!practice && props.leagueNote && <p className={styles.leagueNote} data-testid="nota-liga">{props.leagueNote}</p>}
         {/* En PvP la revancha exige que los dos lados la pidan: uno solo
             repitiendo no basta, sería jugar contra un rival que no lo sabe. */}
         {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={props.rematchSelf} />}
@@ -239,7 +244,9 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           {/* En la Torre no hay revancha ni repetición: el piso ya está
               resuelto y lo que toca es volver a la escalera, donde se elige
               bendición o se ve hasta dónde se llegó. */}
-          {props.isTower
+          {practice
+            ? <button onClick={props.onRepeat}>Otra vez desde el turno {props.practiceTurn}</button>
+            : props.isTower
             ? <button onClick={props.onTower}>Volver a la Torre</button>
             : props.isLeague
               ? <button onClick={props.onLeague} data-testid="volver-liga">Volver a la Liga</button>
@@ -251,9 +258,10 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
               con ganador) en vez de empezar una nueva. */}
           <button onClick={props.onHome}>Volver al inicio</button>
         </div>
+        {props.onReview && <button type="button" className={styles.reviewButton} onClick={props.onReview} data-testid="repasar">🔎 Repasar la partida: qué la decidió y volver a intentarlo</button>}
         {props.onWatch && <button className={styles.downloadLog} onClick={props.onWatch} data-testid="ver-partida">🎞 Ver la partida entera, jugada a jugada</button>}
         {props.onSaveTape && <button className={styles.downloadLog} onClick={props.onSaveTape} data-testid="guardar-partida" title="Un archivo pequeño: quien lo tenga puede verla en Aprender, con «Abrir una partida guardada»">💾 Guardar la partida para enviarla</button>}
-        <MatchSurvey seed={props.match.seed} won={won} />
+        {!practice && <MatchSurvey seed={props.match.seed} won={won} />}
         <button
           className={styles.downloadLog}
           onClick={props.onDownloadLog}

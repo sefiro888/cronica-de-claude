@@ -20,6 +20,48 @@ export interface MiniReelProps {
   readonly note?: (frame: MiniFrame) => ReactNode
 }
 
+// Entrar en juego ya se ve en la propia ficha: el rótulo taparía a sus vecinas.
+const labels = (piece: MiniFrame['pieces'][number]) => (piece.changes ?? []).filter(({ label: text }) => text !== 'Entra en juego').slice(0, 2)
+
+/** Solo la mesa de una viñeta, con los dos Nexos. */
+export function MiniBoard({ frame, moment = 0 }: { readonly frame: MiniFrame; readonly moment?: number }) {
+  // Orden fijo por identidad: si React recolocase los nodos, no habría deslizamiento.
+  const pieces = useMemo(() => [...frame.pieces].sort((a, b) => a.id.localeCompare(b.id)), [frame])
+  return (
+    <div className={styles.table}>
+      <div className={styles.nexus} data-owner="ai"><span>Nexo rival</span><strong key={frame.nexus.ai}>{Math.max(0, frame.nexus.ai)}</strong></div>
+      <div className={styles.board} role="img" aria-label={`${frame.title}. ${frame.caption}`}>
+        {CELLS.map(({ x, y }) => <i key={`${x}-${y}`} data-odd={(x + y) % 2 === 1 || undefined} />)}
+        {pieces.map((piece) => {
+          const card = CARD_BY_ID[piece.cardId]
+          return (
+            <span
+              key={piece.id}
+              className={styles.piece}
+              data-owner={piece.owner}
+              data-fallen={piece.health <= 0 || undefined}
+              data-changed={labels(piece).length > 0 || undefined}
+              data-focus={piece.id === frame.focus || undefined}
+              data-structure={card?.type === 'structure' || undefined}
+              title={card?.name}
+              style={{ left: percent(piece.x), top: percent(piece.y), '--tint': card && FACTION_BY_ID[card.faction].accentColor } as CSSProperties}
+            >
+              {card && <img src={miniArt(card.art.webp)} alt="" loading="lazy" draggable={false} />}
+              {piece.health > 0 && <b>{piece.health}</b>}
+              {labels(piece).length > 0 && (
+                <span className={styles.changes} key={`${moment}-${piece.id}`}>
+                  {labels(piece).map((change) => <em key={change.label} data-tone={change.tone}>{change.label}</em>)}
+                </span>
+              )}
+            </span>
+          )
+        })}
+      </div>
+      <div className={styles.nexus} data-owner="player"><span>Tu Nexo</span><strong key={frame.nexus.player}>{Math.max(0, frame.nexus.player)}</strong></div>
+    </div>
+  )
+}
+
 /**
  * Minitablero animado: viñetas que se pueden pasar a mano o dejar correr. Las
  * fichas se deslizan solas entre una y otra porque conservan su identidad.
@@ -39,48 +81,13 @@ export function MiniReel({ frames, label, loading = false, autoPlay = false, com
     return () => window.clearTimeout(timer)
   }, [playing, last, shown])
 
-  // Orden fijo por identidad: si React recolocase los nodos, no habría deslizamiento.
-  const pieces = useMemo(() => [...(frame?.pieces ?? [])].sort((a, b) => a.id.localeCompare(b.id)), [frame])
   if (!frame) return <p className={styles.waiting} role="status">Preparando la mesa…</p>
 
   const go = (next: number) => { setPlaying(false); setIndex(Math.max(0, Math.min(frames.length - 1, next))) }
   const running = playing && !last
-  // Entrar en juego ya se ve en la propia ficha: el rótulo taparía a sus vecinas.
-  const labels = (piece: MiniFrame['pieces'][number]) => (piece.changes ?? []).filter(({ label: text }) => text !== 'Entra en juego').slice(0, 2)
-
   return (
     <section className={styles.reel} aria-label={label} data-compact={compact || undefined} data-still={reducedMotion || undefined}>
-      <div className={styles.table}>
-        <div className={styles.nexus} data-owner="ai"><span>Nexo rival</span><strong key={frame.nexus.ai}>{Math.max(0, frame.nexus.ai)}</strong></div>
-        <div className={styles.board} role="img" aria-label={`${frame.title}. ${frame.caption}`}>
-          {CELLS.map(({ x, y }) => <i key={`${x}-${y}`} data-odd={(x + y) % 2 === 1 || undefined} />)}
-          {pieces.map((piece) => {
-            const card = CARD_BY_ID[piece.cardId]
-            return (
-              <span
-                key={piece.id}
-                className={styles.piece}
-                data-owner={piece.owner}
-                data-fallen={piece.health <= 0 || undefined}
-                data-changed={labels(piece).length > 0 || undefined}
-                data-focus={piece.id === frame.focus || undefined}
-                data-structure={card?.type === 'structure' || undefined}
-                title={card?.name}
-                style={{ left: percent(piece.x), top: percent(piece.y), '--tint': card && FACTION_BY_ID[card.faction].accentColor } as CSSProperties}
-              >
-                {card && <img src={miniArt(card.art.webp)} alt="" loading="lazy" draggable={false} />}
-                {piece.health > 0 && <b>{piece.health}</b>}
-                {labels(piece).length > 0 && (
-                  <span className={styles.changes} key={`${shown}-${piece.id}`}>
-                    {labels(piece).map((change) => <em key={change.label} data-tone={change.tone}>{change.label}</em>)}
-                  </span>
-                )}
-              </span>
-            )
-          })}
-        </div>
-        <div className={styles.nexus} data-owner="player"><span>Tu Nexo</span><strong key={frame.nexus.player}>{Math.max(0, frame.nexus.player)}</strong></div>
-      </div>
+      <MiniBoard frame={frame} moment={shown} />
       <div className={styles.story}>
         <div className={styles.text} aria-live={running ? 'off' : 'polite'}>
           <h3>{frame.title}</h3>

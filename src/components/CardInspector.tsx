@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent } from 'react';
+import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent, ReactNode } from 'react';
 
 import type { CardDefinition, ManaCost } from '../game/types';
 import { Card, CARD_TYPE_LABELS, formatManaCost } from './Card';
@@ -44,6 +44,8 @@ export interface CardInspectorProps {
   readonly navigation?: CardInspectorNavigation;
   /** Fuera de la partida se puede conseguir y elegir la lámina alternativa. */
   readonly customizable?: boolean;
+  /** Lo que añada la pantalla que abre la ficha (en la batalla, marcar la carta en el cuaderno). */
+  readonly extra?: ReactNode;
   readonly onClose: () => void;
 }
 
@@ -119,6 +121,7 @@ export function CardInspector({
   className,
   navigation,
   customizable = false,
+  extra,
   onClose,
 }: CardInspectorProps) {
   const visible = (open ?? isOpen ?? true) && card !== null;
@@ -327,6 +330,8 @@ export function CardInspector({
               {customizable && <ArtVariantPanel card={card} />}
 
               <blockquote className={styles.flavor}>«{card.flavor}»</blockquote>
+
+              {extra}
 
               {story && (
                 <section className={styles.story} data-testid="historia-carta" data-status={story.status}>

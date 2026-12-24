@@ -681,6 +681,8 @@ export interface MatchState {
   readonly highGround?: readonly Position[];
   /** Dominio del centro: puntos de cada bando. */
   readonly centerPoints?: Readonly<Record<PlayerId, number>>;
+  /** Partida de prueba retomada desde este turno (G20): no se anota ni da premios. */
+  readonly practiceTurn?: number;
   /** Forma del campo: se conserva en guardados y en la partida compartida. */
   readonly boardLayout?: BoardLayoutId;
   /** Aportación acumulada de cada ejemplar de carta. Viaja con el estado en partidas online. */
