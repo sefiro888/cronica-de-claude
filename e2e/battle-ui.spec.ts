@@ -44,8 +44,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     expect(await page.locator('[data-motion]').first().evaluate((node) => node.scrollTop)).toBe(0)
     await expect(page.getByRole('button', { name: 'Finalizar turno', exact: true })).toBeInViewport()
     if (process.env.RUN_SHOTS) {
-      await page.waitForTimeout(1000)
-      await page.screenshot({ path: `e2e/__shots__/interfaz-batalla-${width}x${height}.png` })
+      await page.screenshot({ animations: 'disabled', path: `e2e/__shots__/interfaz-batalla-${width}x${height}.png` })
     }
     expect(errors).toEqual([])
   })

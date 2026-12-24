@@ -7,12 +7,13 @@ import sharp from 'sharp'
 // Crear la referencia local con RUN_REFERENCIAS=1 y --update-snapshots.
 // Comparar en la misma GPU sin esa opción. El sombreado depende del controlador.
 test.skip(process.env.RUN_REFERENCIAS !== '1', 'Comparación visual local')
-test.use({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' })
+test.use({ viewport: { width: 1366, height: 768 } })
 
 for (const faction of FACTION_IDS) {
   const scenario = resolveScenario('auto', faction)
   test(`referencia de ${scenario}`, async ({ page }) => {
     test.setTimeout(120_000)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.addInitScript((scenario) => {
       localStorage.setItem('cronicas-nexo-howto-visto', '1')
       localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({

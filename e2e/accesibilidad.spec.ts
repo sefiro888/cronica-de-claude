@@ -20,7 +20,7 @@ for (const path of PAGES) {
     await page.goto(path)
     if (path.startsWith('/battle')) await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
     else await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible({ timeout: 25000 })
-    await page.waitForTimeout(400)
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
 
     const faults = await page.evaluate(() => {
       const found: string[] = []

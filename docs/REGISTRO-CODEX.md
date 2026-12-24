@@ -10,12 +10,16 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 3 · Escenarios: capturas y losas | Parcial |
 | 4 · Caza de fallos | Parcial |
 | 5 · Retratos de segundos comandantes (19) | Parcial |
-| 6 · Batería de navegador | ⬜ |
+| 6 · Batería de navegador | Parcial |
 | 7 · Peso y velocidad de carga | ⬜ |
 | 8 · Música, tres pruebas | ⬜ |
 | 9 · Textos en inglés | ⬜ |
 | 10 · Guías técnicas | ⬜ |
 | 11 · Ronda continua | ⬜ |
+
+## 24 de diciembre · 6
+
+Primera tanda de batalla en 4,7 min, 26 verdes, cuatro omitidas y un fallo de la sonda de Caldera. El observador lee el fotograma tras renderizar, conserva el umbral 0,51 y pasa la repetición en 24,1 s. Tres esperas fijas sustituidas por fuentes listas o capturas con animaciones detenidas. Batería de PC en cuatro lotes en curso. Faltan duración global y revisión de incidencias.
 
 ## 24 de diciembre · 5
 

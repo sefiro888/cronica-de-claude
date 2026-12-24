@@ -40,8 +40,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     await expect(page.getByText('¡En peligro!')).toBeVisible()
     await expect(page.getByText('¡Puedes rematarlo!')).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Finalizar turno' })).toHaveAttribute('data-idle', 'true')
-    await page.waitForTimeout(1200)
-    if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/avisos-${width}.png` })
+    if (process.env.SHOTS_DIR) await page.screenshot({ animations: 'disabled', path: `${process.env.SHOTS_DIR}/avisos-${width}.png` })
   })
 }
 
