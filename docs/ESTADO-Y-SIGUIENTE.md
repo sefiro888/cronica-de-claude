@@ -2,6 +2,31 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Kalevala, Goblins y Corsarios hacen lo que dicen (24 de diciembre de 2026, Claude) — VIGENTE
+
+- **Pruebas desde el texto**: `corsarios-cartas.test.ts` (35), `goblins-cartas.test.ts` (22) y
+  `kalevala-cartas.test.ts` (25), en `src/game`, con la mesa de `cardTestKit.ts`.
+- **Corsarios, corregido**: todos los astilleros y muelles responden a la primera unidad del turno,
+  cada uno con su cifra (el Puerto que Desaparece da escudo 2); Navegante y Gato dejan Niebla
+  también si los mueve un hechizo; Nora repara la estructura que más Resistencia ha perdido.
+- **Goblins, corregido**: La Fábrica y la Trampa preguntan a quién dan Petardazo; el Artillero hiere
+  a su vecina con más Vida; en empate de «la más cercana», torretas y cañones preguntan; el punto al
+  Nexo de la Bomba que Vuelve cae salga lo que salga.
+- **Kalevala, corregido**: Sauna y Trono preguntan a quién alivian y quitan lo que más estorba;
+  Louhi puede hundir a quien evita hechizos (no es un hechizo); el Río de Tuonela no actúa en
+  silencio y quien volvería sin Vida va al descarte de su dueño.
+- **«Cuando destruye una unidad»** (Chatarrero, Carroñero, Cazador, Snik, Kullervo…): cuenta también
+  al defenderse y ya no cuenta las estructuras.
+- **«Al entrar, escruta y roba»** roba después de escrutar, igual que los hechizos.
+- **Textos aclarados** (sin tocar la fuerza): «con menos Vida» en vez de «más débil» o de «una
+  unidad aliada» cuando la elige el juego; «hasta el final del turno» donde faltaba. El Laboratorio
+  Clandestino hiere a la Infectada con menos Vida, no a la primera que encontraba.
+- **IA**: escoge con criterio a quién alivia, escuda o carga de pólvora.
+- **Pruebas**: tsc, eslint y vitest enteros; instantánea de IA de Enanos, Jade, Samsara y Tercios
+  actualizada (cambia el desempate de curas); caza de estados imposibles (395 partidas, 247.000
+  jugadas) limpia.
+- **Publicado**: no.
+
 ## Escrutar y descartar son elecciones de verdad, en las 28 facciones (24 de diciembre de 2026, Claude) — VIGENTE
 
 > Salió al revisar Kalevala, Goblins y Corsarios, pero afectaba a un centenar de cartas de todo el

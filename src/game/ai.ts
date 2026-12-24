@@ -25,7 +25,7 @@ import { canAscend, hasRule, hidePreparedReaction, isCenter, WORKS_COST, type As
 import { planManaPayment } from './mana';
 import { attackSinksDefender, runoAttackBonus } from './kalevala';
 import { sparkEffects } from './goblins';
-import { chooseHandAction, settleHandChoices } from './aiChoices';
+import { allyFavour, chooseHandAction, settleHandChoices } from './aiChoices';
 import { spendTrophies, spoilsMoveValue } from './horda';
 import { dischargeLine, formationAttackBonus, hasDischarge } from './tercios';
 import { healthOverPrinted, textActive } from './pieceText';
@@ -912,7 +912,8 @@ const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefi
       if (CARD_BY_ID[piece.cardId]?.type !== 'unit' || !result.state.mist?.some((marker) => marker.position.x === piece.position.x && marker.position.y === piece.position.y)) return sum;
       return sum + (piece.owner === me ? .5 : -.5);
     }, 0) : 0;
-    const value = score(result.state) + mistValue + (decision.reason === 'oath' && option.pieceId ? oathValue(state, decision.actorPieceId, option.pieceId) : 0);
+    const favoured = decision.kind === 'ally' ? state.board.find((piece) => piece.instanceId === option.pieceId) : undefined;
+    const value = score(result.state) + mistValue + (favoured ? allyFavour(state, decision, favoured) * 0.01 : 0) + (decision.reason === 'oath' && option.pieceId ? oathValue(state, decision.actorPieceId, option.pieceId) : 0);
     if (!best || value > best.value) best = { action, value };
   }
   return best?.action ?? skip;

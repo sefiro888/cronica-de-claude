@@ -91,7 +91,7 @@ exports[`banco de regresión de la IA por facción > enanos 1`] = `
     "enanos": 0,
   },
   "rival": "arcane",
-  "turn": 74,
+  "turn": 80,
   "winner": "ai",
 }
 `;
@@ -171,11 +171,11 @@ exports[`banco de regresión de la IA por facción > hongos 1`] = `
 exports[`banco de regresión de la IA por facción > jade 1`] = `
 {
   "nexus": {
-    "goblins": 32,
+    "goblins": 29,
     "jade": 0,
   },
   "rival": "goblins",
-  "turn": 74,
+  "turn": 54,
   "winner": "ai",
 }
 `;
@@ -283,7 +283,7 @@ exports[`banco de regresión de la IA por facción > samsara 1`] = `
     "samsara": 35,
   },
   "rival": "forja",
-  "turn": 63,
+  "turn": 71,
   "winner": "player",
 }
 `;
@@ -319,7 +319,7 @@ exports[`banco de regresión de la IA por facción > tercios 1`] = `
     "tercios": 34,
   },
   "rival": "minotauros",
-  "turn": 33,
+  "turn": 35,
   "winner": "player",
 }
 `;

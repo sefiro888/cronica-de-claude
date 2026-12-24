@@ -1,6 +1,6 @@
 import { CARD_BY_ID } from './cards'
 import { applyAction, decisionOptions } from './engine'
-import type { BoardDecision, CardInstance, GameAction, MatchState, PlayerId } from './types'
+import type { BoardDecision, BoardPiece, CardInstance, GameAction, MatchState, PlayerId } from './types'
 
 /**
  * Lo que la IA decide mirando sus cartas y no la mesa: qué deja arriba al
@@ -29,6 +29,20 @@ const cardWorth = (state: MatchState, me: PlayerId, instance: CardInstance): num
   const wait = Math.max(0, totalCost(instance) - inPlay - 1)
   const repeated = others.filter((card) => card.cardId === instance.cardId).length
   return 5 + Math.min(4, totalCost(instance)) * 0.5 - wait * 2 - repeated
+}
+
+/**
+ * Desempate al elegir a una aliada cuando el favor no cambia ni su Ataque ni su
+ * Vida: a quién aliviar, a quién escudar, a quién cargar de pólvora.
+ */
+export const allyFavour = (state: MatchState, decision: BoardDecision, piece: BoardPiece): number => {
+  const attack = (CARD_BY_ID[piece.cardId]?.attack ?? 0) + piece.attackModifier
+  const beside = state.board.filter(({ position: { x, y } }) => Math.abs(x - piece.position.x) + Math.abs(y - piece.position.y) === 1)
+  const foes = beside.filter(({ owner }) => owner !== piece.owner).length
+  if (decision.reason === 'ally-cleanse') return attack + (piece.statuses.some(({ kind }) => kind === 'frozen' || kind === 'stunned') ? 20 : 0)
+  if (decision.reason === 'ally-shield') return attack + foes * 2 - (piece.statuses.some(({ kind }) => kind === 'shielded') ? 20 : 0)
+  if (decision.reason === 'ally-petardazo') return foes * 4 - (beside.length - foes) * 3 - piece.currentHealth
+  return 0
 }
 
 const choiceFor = (decision: BoardDecision) => ({ type: 'resolve-choice' as const, playerId: decision.owner, decisionId: decision.id })

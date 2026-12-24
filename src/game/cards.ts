@@ -201,7 +201,7 @@ const furyCards: readonly CardDefinition[] = [
   defineCard({
     id: 'temblor-rojo', name: 'Temblor Rojo', faction: 'fury', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('fury', 2, 2),
-    rules: 'Inflige 3 de daño a una unidad. Después, la réplica inflige 1 de daño a la unidad enemiga más debilitada restante.',
+    rules: 'Inflige 3 de daño a una unidad. Después, la réplica inflige 1 de daño a otra unidad enemiga, la de menos Vida.',
     flavor: 'La tierra aprende a rugir antes de abrirse.',
     keywords: [], collectorNumber: 12, aiTags: ['removal', 'damage'], unique: false,
     effects: [{ kind: 'damage', amount: 3, target: 'enemy-piece' }, { kind: 'splash-weakest-enemy', amount: 1 }],
@@ -467,7 +467,7 @@ const natureCards: readonly CardDefinition[] = [
   defineCard({
     id: 'centauro-cazador', name: 'Centauro Cazador', faction: 'nature', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('nature', 1, 2), attack: 3, health: 2, range: 2, movement: 2,
-    rules: 'Perforar. Cuando ataca, todas las unidades aliadas adyacentes ganan +1 Ataque.',
+    rules: 'Perforar. Cuando ataca, las demás unidades aliadas adyacentes ganan +1 Ataque hasta el final del turno.',
     flavor: 'Corredor veloz de los prados dorados.',
     keywords: ['pierce'], collectorNumber: 41, aiTags: ['ranged', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'attack-buff-nearby-allies', value: 1 }],
@@ -776,7 +776,7 @@ const shadowCards: readonly CardDefinition[] = [
   defineCard({
     id: 'guadana-espectral', name: 'Guadaña Espectral', faction: 'shadow', type: 'instant', subtype: 'Conjuro',
     rarity: 'rare', cost: factionCost('shadow', 2, 2),
-    rules: 'Inflige 4 de daño a una pieza enemiga y 2 a la unidad enemiga más débil.',
+    rules: 'Inflige 4 de daño a una pieza enemiga y 2 a otra unidad enemiga, la de menos Vida.',
     flavor: 'El primer corte se ve venir. El segundo ya está dado.',
     keywords: [], collectorNumber: 83, aiTags: ['removal', 'damage'], unique: false,
     effects: [
@@ -898,7 +898,7 @@ const voidCards: readonly CardDefinition[] = [
   defineCard({
     id: 'colapso-dimensional', name: 'Colapso Dimensional', faction: 'void', type: 'instant', subtype: 'Conjuro',
     rarity: 'rare', cost: factionCost('void', 2, 2),
-    rules: 'Inflige 3 de daño a una pieza y 3 a la unidad enemiga más débil.',
+    rules: 'Inflige 3 de daño a una pieza y 3 a otra unidad enemiga, la de menos Vida.',
     flavor: 'El espacio se arruga como papel y arrastra lo que había encima.',
     keywords: [], collectorNumber: 88, aiTags: ['removal', 'damage'], unique: false,
     effects: [
@@ -961,7 +961,7 @@ const secondWaveCards: readonly CardDefinition[] = [
   defineCard({
     id: 'pira-de-los-caidos', name: 'Pira de los Caídos', faction: 'fury', type: 'structure', subtype: 'Pira',
     rarity: 'rare', cost: factionCost('fury', 1, 2), resistance: 5,
-    rules: 'Al final de tu turno, inflige 1 de daño a la unidad enemiga más débil.',
+    rules: 'Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.',
     flavor: 'Arde por los que ya no pueden arder.',
     keywords: [], collectorNumber: 93, aiTags: ['structure', 'damage'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-splash-weakest-enemy', value: 1 }],
@@ -1079,7 +1079,7 @@ const secondWaveCards: readonly CardDefinition[] = [
   defineCard({
     id: 'muro-de-plegarias', name: 'Muro de Plegarias', faction: 'order', type: 'structure', subtype: 'Fortaleza',
     rarity: 'rare', cost: factionCost('order', 1, 2), resistance: 8,
-    rules: 'Guardia. Al final de tu turno, la unidad aliada más herida gana un escudo de 2.',
+    rules: 'Guardia. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Cada piedra lleva grabado un nombre que todavía reza.',
     keywords: ['guard'], collectorNumber: 104, aiTags: ['structure', 'defense'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-shield-ally', value: 2 }],
@@ -1542,7 +1542,7 @@ const dunaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'necropolis', name: 'Necrópolis', faction: 'duna', type: 'structure', subtype: 'Necrópolis',
     rarity: 'mythic', cost: factionCost('duna', 2, 2), resistance: 7,
-    rules: 'Juicio: al final de tu turno, una unidad aliada gana +1 de Ataque y +1 de Vida permanentes.',
+    rules: 'Juicio: al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.',
     flavor: 'La ciudad de los que ya no discuten.',
     keywords: [], collectorNumber: 145, aiTags: ['structure', 'judgement', 'buff'], unique: true,
     effects: [{ kind: 'judgement' }, { kind: 'passive', id: 'upkeep-grow-ally', value: 1 }],
@@ -1661,7 +1661,7 @@ const fimbulCards: readonly CardDefinition[] = [
   defineCard({
     id: 'herrero-de-los-enanos', name: 'Herrero de los Enanos', faction: 'fimbul', type: 'unit', subtype: 'Humanoide',
     rarity: 'rare', cost: factionCost('fimbul', 2, 1), attack: 2, health: 6, range: 1, movement: 1,
-    rules: 'Al final de tu turno, una unidad aliada herida gana +1 de Ataque y +1 de Vida permanentes.',
+    rules: 'Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.',
     flavor: 'Le pidieron tres regalos imposibles y entregó cuatro.',
     keywords: [], collectorNumber: 157, aiTags: ['support', 'durable'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-grow-ally', value: 1 }],
@@ -1847,7 +1847,7 @@ const fimbulCards: readonly CardDefinition[] = [
   defineCard({
     id: 'fragua-de-los-enanos', name: 'Fragua de los Enanos', faction: 'fimbul', type: 'structure', subtype: 'Fragua',
     rarity: 'uncommon', cost: factionCost('fimbul', 1, 1), resistance: 4,
-    rules: 'Al final de tu turno, una unidad aliada gana un escudo de 2.',
+    rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Trabajan a oscuras. Dicen que así se ve mejor el metal.',
     keywords: [], collectorNumber: 175, aiTags: ['structure', 'protection'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-shield-ally', value: 2 }],
@@ -2169,7 +2169,7 @@ const samsaraCards: readonly CardDefinition[] = [
   defineCard({
     id: 'montana-batida', name: 'Montaña Batida', faction: 'samsara', type: 'structure', subtype: 'Montaña',
     rarity: 'mythic', cost: factionCost('samsara', 2, 2), resistance: 7,
-    rules: 'Al final de tu turno, una unidad aliada gana +1 de Ataque y +1 de Vida permanentes.',
+    rules: 'Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.',
     flavor: 'La usaron de batidor para sacarle néctar al mar. Sigue mareada.',
     keywords: [], collectorNumber: 207, aiTags: ['structure', 'buff'], unique: true,
     effects: [{ kind: 'passive', id: 'upkeep-grow-ally', value: 1 }],
@@ -2467,7 +2467,7 @@ const jadeCards: readonly CardDefinition[] = [
   defineCard({
     id: 'horno-de-porcelana', name: 'Horno de Porcelana', faction: 'jade', type: 'structure', subtype: 'Horno',
     rarity: 'uncommon', cost: factionCost('jade', 1, 1), resistance: 4,
-    rules: 'Al final de tu turno, una unidad aliada gana un escudo de 2.',
+    rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Mil piezas entran. Salen nueve.',
     keywords: [], collectorNumber: 236, aiTags: ['structure', 'protection'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-shield-ally', value: 2 }],
@@ -2487,7 +2487,7 @@ const jadeCards: readonly CardDefinition[] = [
   defineCard({
     id: 'palacio-de-jade', name: 'Palacio de Jade', faction: 'jade', type: 'structure', subtype: 'Palacio',
     rarity: 'mythic', cost: factionCost('jade', 2, 2), resistance: 7,
-    rules: 'Mandato: al final de tu turno, una unidad aliada gana +1 de Ataque y +1 de Vida permanentes. Si no tienes el Mandato, esta estructura lo reclama.',
+    rules: 'Mandato: al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes. Si no tienes el Mandato, esta estructura lo reclama.',
     flavor: 'El Emperador de Jade no gobierna desde aquí. Gobierna esto.',
     keywords: [], collectorNumber: 238, aiTags: ['structure', 'mandate'], unique: true,
     effects: [
@@ -2551,7 +2551,7 @@ const olimpoCards: readonly CardDefinition[] = [
   defineCard({
     id: 'escultor-de-marmol', name: 'Escultor de Mármol', faction: 'olimpo', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('olimpo', 1, 1), attack: 1, health: 5, range: 1, movement: 1,
-    rules: 'Al final de tu turno, una unidad aliada gana un escudo de 2.',
+    rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Dice que la figura ya estaba dentro. Él solo quita lo que sobra.',
     keywords: [], collectorNumber: 244, aiTags: ['protection'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-shield-ally', value: 2 }],
@@ -2803,7 +2803,7 @@ const olimpoCards: readonly CardDefinition[] = [
   defineCard({
     id: 'altar-de-los-doce', name: 'Altar de los Doce', faction: 'olimpo', type: 'structure', subtype: 'Altar',
     rarity: 'mythic', cost: factionCost('olimpo', 2, 2), resistance: 7,
-    rules: 'Al final de tu turno, una unidad aliada gana +1 de Ataque y +1 de Vida permanentes. Tu Hybris sube en 1.',
+    rules: 'Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes. Tu Hybris sube en 1.',
     flavor: 'Se les ofrece a los doce a la vez, por si acaso alguno se ofende.',
     keywords: [], collectorNumber: 269, aiTags: ['structure', 'hybris'], unique: true,
     effects: [{ kind: 'passive', id: 'upkeep-grow-ally', value: 1 }, { kind: 'passive', id: 'upkeep-gain-hybris', value: 1 }],
@@ -2884,7 +2884,7 @@ const solCards: readonly CardDefinition[] = [
   defineCard({
     id: 'tejedora-de-plumas', name: 'Tejedora de Plumas', faction: 'sol', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('sol', 1, 1), attack: 1, health: 4, range: 1, movement: 1,
-    rules: 'Al final de tu turno, una unidad aliada gana un escudo de 2.',
+    rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Cada pluma va en su sitio. Tarda un año en hacer un escudo.',
     keywords: [], collectorNumber: 277, aiTags: ['protection'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-shield-ally', value: 2 }],
@@ -3407,7 +3407,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   defineCard({
     id: 'cueva-de-cria', name: 'Cueva de Cría', faction: 'bestiario', type: 'structure', subtype: 'Cueva',
     rarity: 'uncommon', cost: factionCost('bestiario', 1, 1), resistance: 4,
-    rules: 'Al final de tu turno, una unidad aliada gana un escudo de 2.',
+    rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Nadie se acerca. Ni siquiera quien la vigila desde fuera.',
     keywords: [], collectorNumber: 330, aiTags: ['structure', 'protection'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-shield-ally', value: 2 }],
@@ -3417,7 +3417,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   defineCard({
     id: 'osamenta-ancestral', name: 'Osamenta Ancestral', faction: 'bestiario', type: 'structure', subtype: 'Monumento',
     rarity: 'mythic', cost: factionCost('bestiario', 2, 2), resistance: 7,
-    rules: 'Al final de tu turno, una unidad aliada gana +1 de Ataque y +1 de Vida permanentes.',
+    rules: 'Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.',
     flavor: 'El esqueleto entero, expuesto entero, para que nadie olvide el tamaño real.',
     keywords: [], collectorNumber: 331, aiTags: ['structure', 'buff'], unique: true,
     effects: [{ kind: 'passive', id: 'upkeep-grow-ally', value: 1 }],
@@ -3690,7 +3690,7 @@ const plagaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'laboratorio-clandestino', name: 'Laboratorio Clandestino', faction: 'plaga', type: 'structure', subtype: 'Laboratorio',
     rarity: 'uncommon', cost: factionCost('plaga', 1, 1), resistance: 4,
-    rules: 'Al final de tu turno, una unidad enemiga Infectada pierde 1 de Vida adicional.',
+    rules: 'Al final de tu turno, la unidad enemiga Infectada con menos Vida pierde 1 adicional.',
     flavor: 'Buscaban la cura. Encontraron algo que se defiende solo.',
     keywords: [], collectorNumber: 358, aiTags: ['structure', 'contagio'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-burn-infected-enemy', value: 1 }],
@@ -3720,7 +3720,7 @@ const plagaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'criadero-de-horda', name: 'Criadero de Horda', faction: 'plaga', type: 'structure', subtype: 'Criadero',
     rarity: 'uncommon', cost: factionCost('plaga', 1, 1), resistance: 4,
-    rules: 'Al final de tu turno, una unidad aliada gana un escudo de 2.',
+    rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'No cría nada. Solo espera a que algo más se una.',
     keywords: [], collectorNumber: 361, aiTags: ['structure', 'protection'], unique: false,
     effects: [{ kind: 'passive', id: 'upkeep-shield-ally', value: 2 }],
@@ -4120,7 +4120,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'capataz-del-gremio', name: 'Capataz del Gremio', faction: 'forja', type: 'unit', subtype: 'Humanoide',
     rarity: 'uncommon', cost: factionCost('forja', 1, 1), attack: 2, health: 4, range: 1, movement: 1,
-    rules: 'Cuando ataca, tus otras unidades adyacentes ganan +1 de Ataque.',
+    rules: 'Cuando ataca, tus otras unidades adyacentes ganan +1 de Ataque hasta el final del turno.',
     flavor: 'No fabrica nada. Consigue que los demás fabriquen mejor.',
     keywords: [], collectorNumber: 397, aiTags: ['support'], unique: false,
     effects: [{ kind: 'passive', id: 'attack-buff-nearby-allies', value: 1 }],

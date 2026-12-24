@@ -55,6 +55,7 @@ import type {
   Keyword,
   MatchState,
   PlayerId,
+  PieceStatus,
   PlayerState,
   Position,
   SpellTarget,
@@ -622,23 +623,30 @@ const grantShield = (state: MatchState, pieceId: string, amount: number): MatchS
 const silencePiece = (state: MatchState, pieceId: string, turns = 2): MatchState => stabilizeFormation(updatePiece(state, pieceId, (piece) => ({ ...piece,
   statuses: [...piece.statuses.filter((status) => status.kind !== 'silenced'), { kind: 'silenced', expiresOnTurn: state.turn + turns }] })));
 
-/** Entrar en Niebla: favor de Marek y escudo del Astillero de Niebla (una vez por turno y astillero). */
 /** Movimiento extra hasta el final del turno para todas tus unidades (salvo `except`). */
 const addAlliesMovement = (state: MatchState, owner: PlayerId, amount: number, except?: string): MatchState => ({
   ...state, board: state.board.map((piece) => piece.owner === owner && piece.instanceId !== except && pieceDefinition(piece)?.type === 'unit'
     ? { ...piece, movementModifier: (piece.movementModifier ?? 0) - amount } : piece),
 });
 
+/** Entrar en Niebla: favor de Marek y escudo de los astilleros. Todos responden a la misma primera unidad del turno. */
 const applyMistArrival = (state: MatchState, pieceId: string): MatchState => {
   let next = applyMarekMistArrival(state, pieceId);
   const piece = next.board.find((entry) => entry.instanceId === pieceId);
   if (!piece || pieceDefinition(piece)?.type !== 'unit' || !inMist(next, piece.position)) return next;
-  const shipyard = next.board.find((entry) => entry.owner === piece.owner && entry.firstEntryUsedTurn !== next.turn
-    && pieceDefinition(entry)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-mist-entry-shield'));
-  if (!shipyard) return next;
-  next = updatePiece(next, shipyard.instanceId, (entry) => ({ ...entry, firstEntryUsedTurn: next.turn }));
-  return grantShield(next, pieceId, 1);
+  for (const shipyard of next.board.filter((entry) => entry.owner === piece.owner && entry.firstEntryUsedTurn !== next.turn)) {
+    const shield = pieceDefinition(shipyard)?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'corsair-mist-entry-shield');
+    if (shield?.kind !== 'passive') continue;
+    next = updatePiece(next, shipyard.instanceId, (entry) => ({ ...entry, firstEntryUsedTurn: next.turn }));
+    next = grantShield(next, pieceId, shield.value ?? 1);
+  }
+  return next;
 };
+
+/** Efectos negativos que siguen activos, del que más estorba al que menos. */
+const ailmentsOf = (state: MatchState, piece: BoardPiece): readonly PieceStatus[] =>
+  (['frozen', 'stunned', 'silenced', 'infected', 'cursed'] as const).flatMap((kind) => piece.statuses.filter((status) => status.kind === kind
+    && (!('expiresOnTurn' in status) || status.expiresOnTurn > state.turn)));
 
 export const decisionOptions = (state: MatchState, decision: BoardDecision): readonly DecisionOption[] => {
   // Escrutar enseña lo alto del mazo TAL COMO ESTÁ al responder: entre medias puede haberse robado.
@@ -713,7 +721,8 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
   for (const piece of units) {
     const card = pieceDefinition(piece)!;
     if (decision.kind === 'sink') {
-      if (spellImmune(piece)) continue;
+      // «No puede ser objetivo de hechizos» no la libra del Canto de Louhi, que es una unidad.
+      if (CARD_BY_ID[decision.sourceCardId]?.type === 'instant' && spellImmune(piece)) continue;
       if (decision.adjacent && decision.anchor && distance(piece.position, decision.anchor) !== 1) continue;
       options.push({ pieceId: piece.instanceId });
     } else if (decision.kind === 'formation') {
@@ -2588,7 +2597,7 @@ const resolveEntryEffects = (
       if (effect.aim === 'choose') next = chooseEnemy(next, piece.owner, card, reason, isUnitPiece, amount);
       else if (victim) next = resolveEnemyChoice(next, piece.owner, card, reason, victim, amount);
     } else if (effect.kind === 'draw') {
-      next = resolveDrawAndDiscard(next, piece.owner, effect.amount, 0);
+      next = drawAfterScry(next, piece.owner, card.id, effect.amount);
     } else if (effect.kind === 'push-all-enemies') {
       // Leviatán de las Simas: el empuje al entrar no se resolvía, solo el de los hechizos.
       next = announcePushes(next, pushAll(next, piece.owner, effect.amount, effect.toward, stabilizeFormation).state, card.faction);
@@ -3448,14 +3457,14 @@ const deployPiece = (
   }
   // Muelle de las Cadenas: la primera unidad aliada que entra cada turno gana +1 Vida permanente.
   const docked = card.type === 'unit' ? next.board.find((candidate) => candidate.instanceId === piece.instanceId) : undefined;
-  const dock = docked && next.board.find((candidate) => candidate.owner === playerId && candidate.firstEntryUsedTurn !== next.turn
-    && pieceDefinition(candidate)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'first-entry-health'));
-  if (docked && dock) {
+  if (docked) for (const dock of next.board.filter((candidate) => candidate.owner === playerId && candidate.firstEntryUsedTurn !== next.turn)) {
+    const welcome = pieceDefinition(dock)?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'first-entry-health');
+    if (welcome?.kind !== 'passive') continue;
     next = updatePiece(next, dock.instanceId, (candidate) => ({ ...candidate, firstEntryUsedTurn: next.turn }));
-    next = updatePiece(next, docked.instanceId, (candidate) => ({ ...candidate, currentHealth: candidate.currentHealth + 1, permanentHealthBonus: (candidate.permanentHealthBonus ?? 0) + 1 }));
+    next = updatePiece(next, docked.instanceId, (candidate) => growForever(candidate, 0, welcome.value ?? 1));
   }
   // Forja — la Remachadora repara al entrar: la estructura aliada más
-  // maltrecha recupera Resistencia.
+  // dañada (la que más Resistencia ha perdido, no la que menos tiene).
   const rivetHeal = card.effects.find(
     (effect) => effect.kind === 'passive' && effect.id === 'entry-heal-structure',
   );
@@ -3467,8 +3476,7 @@ const deployPiece = (
         const definition = pieceDefinition(item);
         return definition?.type === 'structure' && item.currentHealth < maximumPieceHealth(item);
       })
-      .slice()
-      .sort((a, b) => a.currentHealth - b.currentHealth)[0];
+      .sort((a, b) => (maximumPieceHealth(b) - b.currentHealth) - (maximumPieceHealth(a) - a.currentHealth) || a.instanceId.localeCompare(b.instanceId))[0];
     if (maltrecha) {
       next = healPiece(next, maltrecha.instanceId, cantidad);
     }
@@ -3698,11 +3706,40 @@ const arenaOfChallenges = (state: MatchState, attacker: BoardPiece, defender: Bo
     && ringDistance(arena.position, attacker.position) === 1 && ringDistance(arena.position, defender.position) === 1
     && pieceDefinition(arena)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-arena')) ? 1 : 0;
 
+/** «Cuando destruye una unidad…»: lo que cobra quien la derriba en combate, ataque o se defienda. */
+const rewardKill = (state: MatchState, killer: BoardPiece, card: CardDefinition): MatchState => {
+  let next = state;
+  for (const effect of card.effects) {
+    if (next.phase === 'finished') return next;
+    if (effect.kind !== 'passive') continue;
+    const standing = next.board.find((piece) => piece.instanceId === killer.instanceId);
+    // Cazador de Recompensas: solo la primera de cada turno.
+    if (effect.id === 'corsair-kill-draw' && standing && standing.killDrawUsedTurn !== next.turn) {
+      next = updatePiece(next, killer.instanceId, (piece) => ({ ...piece, killDrawUsedTurn: next.turn }));
+      next = resolveDrawAndDiscard(next, killer.owner, 1, 0);
+    } else if (effect.id === 'kill-random-ally-damage') {
+      const allies = next.board.filter((piece) => piece.owner === killer.owner && pieceDefinition(piece)?.type === 'unit').sort((a, b) => a.instanceId.localeCompare(b.instanceId));
+      if (!allies.length) continue;
+      const random = nextRandom(next.combatRandomState ?? deriveSeed(next.seed, 733));
+      const victim = allies[Math.floor(random.value * allies.length)]!;
+      next = damagePiece({ ...next, combatRandomState: random.state }, victim.instanceId, 2, killer.owner, card.vfx.impactEffect, killer.position, card);
+    } else if (effect.id === 'on-kill-self-attack-buff') next = updatePiece(next, killer.instanceId, (piece) => growForever(piece, effect.value ?? 1, 0));
+    else if (effect.id === 'on-kill-heal-nexus') next = healNexus(next, killer.owner, effect.value ?? 1);
+  }
+  return next;
+};
+
 /** Corsario de las Mil Tormentas: atacar desde Niebla daña también al Nexo enemigo. */
 const applyMistRaid = (state: MatchState, playerId: PlayerId, attackerId: string, card: CardDefinition, fromMist: boolean): MatchState => {
   const raid = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'corsair-mist-nexus-damage');
   return fromMist && raid?.kind === 'passive' ? damageEnemyNexus(state, playerId, raid.value ?? 2, card, attackerId) : state;
 };
+
+/** Navegante del Faro Roto: una vez por turno, al moverse (también si lo mueve un hechizo suyo), puede dejar Niebla en la casilla que abandona. */
+const offerLeaveMist = (state: MatchState, before: BoardPiece): MatchState =>
+  before.leaveMistUsedTurn !== state.turn && pieceDefinition(before)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-leave-mist')
+    ? queueDecision(state, before.owner, before.cardId, { kind: 'mist', remaining: 1, optional: true, anchor: before.position, onlyPieceId: before.instanceId, reason: 'corsair-leave-mist' })
+    : state;
 
 export const movePiece = (
   state: MatchState,
@@ -3719,11 +3756,8 @@ export const movePiece = (
   let next = updatePiece(state, pieceId, (candidate) => ({ ...candidate, position: to, movedThisTurn: true, colososAfterAttackMove: false }));
   next = recordOwnMovement(next, pieceId, piece.position);
   next = consumeSpoilsOnArrival(next, pieceId, pieceDefinition(piece));
-  // Navegante del Faro Roto: una vez por turno puede dejar Niebla en la casilla que abandona.
-  if (piece.leaveMistUsedTurn !== state.turn && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-leave-mist')) {
-    next = queueDecision(next, playerId, piece.cardId, { kind: 'mist', remaining: 1, optional: true, anchor: piece.position, onlyPieceId: pieceId, reason: 'corsair-leave-mist' });
-  }
-    next = applyMistArrival(next, pieceId);
+  next = offerLeaveMist(next, piece);
+  next = applyMistArrival(next, pieceId);
   next = enqueue(next, {
     type: 'move', actorId: pieceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360,
   });
@@ -3801,7 +3835,7 @@ const applyOnAttackExtras = (
     if (effect.kind !== 'passive' || !sourcePiece) continue;
     if (effect.id === 'spark-ally-backfire') {
       const ally = next.board.filter((piece) => piece.owner === playerId && piece.instanceId !== attackerId && pieceDefinition(piece)?.type === 'unit' && distance(piece.position, sourcePiece.position) === 1)
-        .sort((a, b) => a.instanceId.localeCompare(b.instanceId))[0];
+        .sort((a, b) => b.currentHealth - a.currentHealth || a.instanceId.localeCompare(b.instanceId))[0];
       if (ally) next = damagePiece(next, ally.instanceId, effect.value ?? 1, playerId, 'goblins-backfire', sourcePiece.position, card);
     } else if (effect.id === 'spark-target-splash' || effect.id === 'spark-self-splash') {
       const center = effect.id === 'spark-self-splash' ? sourcePiece.position : defenderPosition;
@@ -4277,7 +4311,10 @@ const resolveAttackOnPiece = (
     if (!answers || defenderCard?.attack === undefined) return current;
     const retaliation = Math.max(0, defenderCard.attack + defender.attackModifier +
       (defenderCard.type === 'unit' ? runoAttackBonus(current.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(current, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender) + judgementAttackBonus(state, defender.owner, defenderCard));
-    return damagePieceDetailed(current, attackerId, Math.max(0, retaliation - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
+    const answered = damagePieceDetailed(current, attackerId, Math.max(0, retaliation - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
+    // «Cuando destruye una unidad» vale también para quien la destruye al defenderse y sigue en pie.
+    return answered.phase !== 'finished' && !answered.board.some((piece) => piece.instanceId === attackerId)
+      && answered.board.some((piece) => piece.instanceId === defenderId) ? rewardKill(answered, defender, defenderCard) : answered;
   };
   if (initiative < 0) {
     next = strikeBack(next);
@@ -4338,41 +4375,11 @@ const resolveAttackOnPiece = (
       }
     }
   }
-  // Cazador de Recompensas: la primera unidad enemiga que destruye cada turno le hace robar.
-  const hunter = next.board.find((piece) => piece.instanceId === attackerId);
-  if (defensoraCayo && defenderCard?.type === 'unit' && hunter && hunter.killDrawUsedTurn !== state.turn
-    && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'corsair-kill-draw')) {
-    next = updatePiece(next, attackerId, (piece) => ({ ...piece, killDrawUsedTurn: state.turn }));
-    next = resolveDrawAndDiscard(next, playerId, 1, 0);
-  }
   if (defensoraCayo && defenderCard?.type === 'unit' && hit.dealt >= hit.healthBefore
     && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-predation')) {
     next = updatePiece(next, attackerId, grantPredation);
   }
-  if (defensoraCayo && defenderCard?.type === 'unit' && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'kill-random-ally-damage')) {
-    const allies = next.board.filter((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit').sort((a, b) => a.instanceId.localeCompare(b.instanceId));
-    if (allies.length) {
-      const random = nextRandom(next.combatRandomState ?? deriveSeed(next.seed, 733));
-      const victim = allies[Math.floor(random.value * allies.length)]!;
-      next = { ...next, combatRandomState: random.state };
-      next = damagePiece(next, victim.instanceId, 2, playerId, card.vfx.impactEffect, attacker.position, card);
-    }
-  }
-  const scrapper = card.effects.find(
-    (effect) => effect.kind === 'passive' && effect.id === 'on-kill-self-attack-buff',
-  );
-  if (scrapper?.kind === 'passive' && defensoraCayo) {
-    const ganancia = scrapper.value ?? 1;
-    next = updatePiece(next, attackerId, (piece) => ({
-      ...piece,
-      attackModifier: piece.attackModifier + ganancia,
-      permanentAttackBonus: (piece.permanentAttackBonus ?? 0) + ganancia,
-    }));
-  }
-  const killReward = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'on-kill-heal-nexus');
-  if (killReward?.kind === 'passive' && defensoraCayo) {
-    next = healNexus(next, playerId, killReward.value ?? 1);
-  }
+  if (defensoraCayo && defenderCard?.type === 'unit') next = rewardKill(next, attacker, card);
   // Pasiva de Borrán: la primera pieza que cobra su bando cada turno cura 1.
   const borran = next.players[playerId];
   if (
@@ -4987,10 +4994,10 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
           return next;
         }
       } else if (effect.id === 'upkeep-burn-infected-enemy') {
-        // Laboratorio Clandestino (Plaga): una unidad enemiga Infectada, la que sea, pierde 1 de Vida extra.
-        const victim = next.board.find(
+        // Laboratorio Clandestino (Plaga): la enemiga Infectada con menos Vida pierde 1 extra.
+        const victim = next.board.filter(
           (piece) => piece.owner === enemyId && piece.statuses.some((status) => status.kind === 'infected'),
-        );
+        ).sort((left, right) => left.currentHealth - right.currentHealth || left.instanceId.localeCompare(right.instanceId))[0];
         if (victim) next = damagePiece(next, victim.instanceId, value, playerId, card.vfx.impactEffect, undefined, card);
       } else if (effect.id === 'upkeep-draw-and-grow-if-infected-death' && next.players[playerId].infectedEnemyDiedThisTurn) {
         // Monumento a la Plaga (Plaga).
@@ -5120,8 +5127,8 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
       } else if (effect.id === 'start-repair-self') {
         // Gran Puerta Profunda: se repara a sí misma.
         next = healPiece(next, source.instanceId, value);
-      } else if (effect.id === 'start-strike-nearest-enemy') {
-        // Atalaya de Piedra: 1 de daño a la unidad enemiga más cercana; en empate, eliges.
+      } else if (effect.id === 'start-strike-nearest-enemy' || effect.id === 'start-damage-nearest') {
+        // Atalaya de Piedra, Torreta de Chatarra: daño a la unidad enemiga más cercana; en empate, eliges.
         const current = next.board.find((piece) => piece.instanceId === source.instanceId);
         const enemies = current ? next.board.filter((piece) => piece.owner !== owner && pieceDefinition(piece)?.type === 'unit') : [];
         const closest = Math.min(...enemies.map((piece) => distance(piece.position, current!.position)));
@@ -5210,24 +5217,13 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
           next = stabilizeFormation(next);
         }
       } else if (effect.id === 'start-cleanse-unit') {
-        const negative = new Set(['frozen', 'stunned', 'cursed', 'infected', 'silenced']);
-        const target = next.board.filter((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit' && piece.statuses.some((status) => negative.has(status.kind)))
-          .sort((a, b) => a.instanceId.localeCompare(b.instanceId))[0];
-        if (target) {
-          let removed = false;
-          next = updatePiece(next, target.instanceId, (piece) => ({ ...piece, statuses: piece.statuses.filter((status) => {
-            if (!removed && negative.has(status.kind)) { removed = true; return false; }
-            return true;
-          }) }));
-        }
+        // Sauna de Humo: eliges a quién alivias; se le quita lo que más le estorbe.
+        next = queueDecision(next, owner, source.cardId, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-cleanse',
+          candidateIds: next.board.filter((piece) => ailmentsOf(next, piece).length > 0).map((piece) => piece.instanceId) });
       } else if (effect.id === 'start-grant-petardazo') {
-        const target = next.board.filter((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit' && !piece.grantedPetardazo && !pieceDefinition(piece)?.effects.some((candidate) => candidate.kind === 'passive' && candidate.id === 'petardazo'))
-          .sort((a, b) => (pieceDefinition(b)?.attack ?? 0) - (pieceDefinition(a)?.attack ?? 0) || a.instanceId.localeCompare(b.instanceId))[0];
-        if (target) next = updatePiece(next, target.instanceId, (piece) => ({ ...piece, grantedPetardazo: 'permanent' }));
-      } else if (effect.id === 'start-damage-nearest') {
-        const target = next.board.filter((piece) => piece.owner !== owner && pieceDefinition(piece)?.type === 'unit')
-          .sort((a, b) => distance(a.position, source.position) - distance(b.position, source.position) || a.instanceId.localeCompare(b.instanceId))[0];
-        if (target) next = damagePiece(next, target.instanceId, value, owner, 'goblins-start-shot', source.position, pieceDefinition(source));
+        // La Fábrica: eliges quién se vuelve explosiva, entre las que aún no lo son.
+        next = queueDecision(next, owner, source.cardId, { kind: 'ally', remaining: 1, optional: false, reason: 'ally-petardazo',
+          candidateIds: next.board.filter((piece) => piece.grantedPetardazo !== 'permanent' && !hasPassive(piece, 'petardazo')).map((piece) => piece.instanceId) });
       }
     }
     if (next.phase === 'finished') break;
@@ -5664,6 +5660,11 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
     if (decision.reason === 'ally-heal') next = healPiece(next, piece.instanceId, amount);
     if (decision.reason === 'ally-mist') next = { ...next, mist: createMist(next.mist ?? [], piece.position, decision.owner) };
     if (decision.reason === 'ally-shield') next = grantShield(next, piece.instanceId, amount);
+    if (decision.reason === 'ally-petardazo') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, grantedPetardazo: 'permanent' }));
+    if (decision.reason === 'ally-cleanse') {
+      const worst = ailmentsOf(next, piece)[0];
+      next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, statuses: unit.statuses.filter((status) => status !== worst) }));
+    }
     if (decision.reason === 'oath' && decision.actorPieceId) {
       next = swearOath(next, decision.actorPieceId, piece.instanceId);
       // Ilyan, el que Cierra Portales: quien queda a su cargo recibe Escudo.
@@ -5728,6 +5729,7 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
         currentHealth: unit.currentHealth + 1, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + 1 }));
     }
     next = consumeSpoilsOnArrival(next, piece.instanceId, pieceDefinition(piece));
+    if (piece.owner === decision.owner && (to.x !== piece.position.x || to.y !== piece.position.y)) next = offerLeaveMist(next, piece);
     next = applyMistArrival(next, piece.instanceId);
     // Escape entre Arrecifes: Niebla en la casilla final.
     if (decision.reason === 'corsair-escape') next = { ...next, mist: createMist(next.mist ?? [], to, decision.owner) };

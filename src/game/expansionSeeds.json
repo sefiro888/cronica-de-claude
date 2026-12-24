@@ -72,7 +72,7 @@
         "goblins": 1
       }
     },
-    "rules": "Chispa — cara: inflige 1 de daño adicional al atacar. Cruz: tu unidad adyacente recibe 1.",
+    "rules": "Chispa — cara: inflige 1 de daño adicional al atacar. Cruz: al atacar, tu unidad adyacente con más Vida recibe 1.",
     "flavor": "Dispara. Luego mira dónde ha dado.",
     "keywords": [],
     "unique": false,
@@ -250,7 +250,7 @@
         "goblins": 2
       }
     },
-    "rules": "Cuando ataca, tus otras unidades adyacentes ganan +1 de Ataque.",
+    "rules": "Cuando ataca, tus otras unidades adyacentes ganan +1 de Ataque hasta el final del turno.",
     "flavor": "No sabe arreglar nada. Sabe gritar, que a veces basta.",
     "keywords": [],
     "unique": false,
@@ -1506,7 +1506,7 @@
         "kalevala": 2
       }
     },
-    "rules": "Cuando destruye una unidad, inflige 2 de daño a una unidad aliada aleatoria.",
+    "rules": "Cuando destruye una unidad, inflige 2 de daño a una unidad aliada al azar, quizá a sí mismo.",
     "flavor": "Todo lo que toca sale mal. Lo sabe. Sigue tocando cosas.",
     "keywords": [],
     "unique": false,
@@ -1730,7 +1730,7 @@
         "kalevala": 1
       }
     },
-    "rules": "Ganas 1 contador de Runo por cada hechizo que hayas lanzado este turno, y después robas 2 cartas.",
+    "rules": "Ganas 1 contador de Runo por cada hechizo que hayas lanzado este turno, incluido este, y después robas 2 cartas.",
     "flavor": "Empezaron por el origen del fuego. Tres días después iban por el origen del hierro.",
     "keywords": [],
     "unique": false
@@ -1863,7 +1863,7 @@
         "kalevala": 2
       }
     },
-    "rules": "Las unidades enemigas hundidas por Canto vuelven con 1 de Vida menos de forma permanente.",
+    "rules": "Las unidades enemigas hundidas por Canto vuelven con 1 de Vida menos de forma permanente; si se quedan sin Vida, no vuelven.",
     "flavor": "Tiene dos orillas y una barquera. Solo cobra la vuelta.",
     "keywords": [],
     "unique": false,

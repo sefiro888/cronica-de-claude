@@ -333,7 +333,7 @@
       }
     },
     "keywords": [],
-    "rules": "Inflige 3 de daño a una pieza enemiga. Inflige 2 de daño a la unidad enemiga más débil restante.",
+    "rules": "Inflige 3 de daño a una pieza enemiga. Inflige 2 de daño a otra unidad enemiga, la de menos Vida.",
     "flavor": "Cae brillante y corta incluso al silencio.",
     "unique": false,
     "effects": [
@@ -817,7 +817,7 @@
     },
     "resistance": 4,
     "keywords": [],
-    "rules": "Al entrar en juego, aturde a la unidad enemiga con más Ataque. Al final de tu turno, inflige 1 de daño a la unidad enemiga más débil.",
+    "rules": "Al entrar en juego, aturde a la unidad enemiga con más Ataque. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.",
     "flavor": "No encierra cuerpos. Encierra la certeza de avanzar.",
     "unique": true,
     "effects": [
@@ -1303,7 +1303,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque.",
+    "rules": "Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.",
     "flavor": "Sigue el brote más reciente, no el sendero más ancho.",
     "unique": false,
     "effects": [
@@ -2121,7 +2121,7 @@
     },
     "resistance": 7,
     "keywords": [],
-    "rules": "Al final de tu turno, la unidad aliada con menos Vida gana escudo 2.",
+    "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.",
     "flavor": "Tres turnos de vigilia sostienen una sola noche.",
     "unique": false,
     "effects": [
@@ -2357,7 +2357,7 @@
     },
     "resistance": 5,
     "keywords": [],
-    "rules": "Al final de tu turno, la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "La fragua descansa cuando termina la guardia.",
     "unique": false,
     "effects": [
@@ -2446,7 +2446,7 @@
     },
     "resistance": 4,
     "keywords": [],
-    "rules": "La primera vez cada turno que muere una unidad aliada, cura 1 a tu Nexo. Al final de tu turno, inflige 1 de daño a la unidad enemiga más débil.",
+    "rules": "La primera vez cada turno que muere una unidad aliada, cura 1 a tu Nexo. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.",
     "flavor": "Las lápidas guardan nombres; la tierra guarda respuestas.",
     "unique": false,
     "effects": [
@@ -3303,7 +3303,7 @@
     "keywords": [
       "pierce"
     ],
-    "rules": "Perforar. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque.",
+    "rules": "Perforar. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.",
     "flavor": "Corta justo donde termina una realidad.",
     "unique": false,
     "effects": [
@@ -3863,7 +3863,7 @@
     },
     "resistance": 6,
     "keywords": [],
-    "rules": "Al final de tu turno, cura 1 a tu Nexo. Juicio: al final de tu turno, inflige 1 de daño a la unidad enemiga más débil.",
+    "rules": "Al final de tu turno, cura 1 a tu Nexo. Juicio: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.",
     "flavor": "Cada sala espera un caso que aún no ha llegado.",
     "unique": false,
     "effects": [
@@ -5932,7 +5932,7 @@
     "keywords": [
       "guard"
     ],
-    "rules": "Guardia. Mandato: al final de tu turno, la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Guardia. Mandato: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "Lleva una orden tan antigua que la tierra aprendió a custodiarla.",
     "unique": false,
     "effects": [
@@ -7269,7 +7269,7 @@
     },
     "resistance": 7,
     "keywords": [],
-    "rules": "Al final de tu turno, cura 1 a tu Nexo por cada unidad tuya sacrificada este turno e inflige 1 de daño a la unidad enemiga más débil.",
+    "rules": "Al final de tu turno, cura 1 a tu Nexo por cada unidad tuya sacrificada este turno e inflige 1 de daño a la unidad enemiga con menos Vida.",
     "flavor": "«Forjada en las crónicas de Sol.»",
     "unique": false,
     "effects": [
@@ -7709,7 +7709,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque.",
+    "rules": "Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.",
     "flavor": "«Forjada en las crónicas de Bestiario.»",
     "unique": false,
     "effects": [
@@ -8435,7 +8435,7 @@
     },
     "resistance": 6,
     "keywords": [],
-    "rules": "Al final de tu turno, inflige 1 de daño a la unidad enemiga más débil y una unidad enemiga Infectada pierde 1 de Vida adicional.",
+    "rules": "Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida y la unidad enemiga Infectada con menos Vida pierde 1 adicional.",
     "flavor": "«Forjada en las crónicas de Plaga.»",
     "unique": false,
     "effects": [
@@ -9781,7 +9781,7 @@
       }
     },
     "keywords": [],
-    "rules": "Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a todas las unidades enemigas. Inflige 1 de daño al Nexo enemigo.",
+    "rules": "Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a todas las unidades enemigas. Salga lo que salga, inflige 1 de daño al Nexo enemigo.",
     "flavor": "«Forjada en las crónicas de Goblins.»",
     "unique": false,
     "effects": [
@@ -9801,6 +9801,9 @@
       {
         "kind": "damage-all-enemies",
         "amount": 1
+      },
+      {
+        "kind": "always"
       },
       {
         "kind": "damage-enemy-nexus",
@@ -9883,7 +9886,7 @@
       }
     },
     "keywords": [],
-    "rules": "Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a la unidad enemiga más débil.",
+    "rules": "Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a la unidad enemiga con menos Vida.",
     "flavor": "«Forjada en las crónicas de Goblins.»",
     "unique": false,
     "effects": [
@@ -10504,7 +10507,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, una unidad aliada gana Formación. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque.",
+    "rules": "Al entrar en juego, una unidad aliada gana Formación. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.",
     "flavor": "«Forjada en las crónicas de Tercios.»",
     "unique": false,
     "effects": [
@@ -10537,7 +10540,7 @@
     "keywords": [
       "guard"
     ],
-    "rules": "Guardia. Al final de tu turno, la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Guardia. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "«Forjada en las crónicas de Tercios.»",
     "unique": false,
     "effects": [
@@ -11414,7 +11417,7 @@
     },
     "resistance": 6,
     "keywords": [],
-    "rules": "Al final de tu turno, la unidad aliada con menos Vida gana escudo 1. Al comienzo de tu turno, retira 1 efecto negativo de una unidad aliada.",
+    "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1. Al comienzo de tu turno, retira 1 efecto negativo de una unidad aliada.",
     "flavor": "«Forjada en las crónicas de Kalevala.»",
     "unique": false,
     "effects": [
@@ -12367,7 +12370,7 @@
     },
     "resistance": 4,
     "keywords": [],
-    "rules": "Al entrar en juego, crea Niebla en una casilla. Al final de tu turno, la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Al entrar en juego, crea Niebla en una casilla. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "Toda luz promete un puerto; algunas mienten.",
     "unique": false,
     "effects": [
@@ -12548,7 +12551,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia y crea Niebla en su casilla.",
+    "rules": "Al entrar en juego, crea Niebla en su casilla y la estructura aliada más dañada recupera 2 de Resistencia.",
     "flavor": "Un puerto se conserva tabla a tabla.",
     "unique": false,
     "effects": [
@@ -12801,7 +12804,7 @@
     "range": 1,
     "movement": 2,
     "keywords": [],
-    "rules": "Al comienzo de tu turno, cura 1 a otra unidad aliada adyacente dañada.",
+    "rules": "Al comienzo de tu turno, cura 1 a la unidad aliada adyacente más herida.",
     "flavor": "«Forjada en las crónicas de Corsarios.»",
     "unique": false,
     "effects": [
@@ -13191,7 +13194,7 @@
       }
     },
     "keywords": [],
-    "rules": "Inflige 3 de daño a una pieza enemiga. Inflige 1 de daño a la unidad enemiga más débil restante.",
+    "rules": "Inflige 3 de daño a una pieza enemiga. Inflige 1 de daño a otra unidad enemiga, la de menos Vida.",
     "flavor": "Hasta la comunidad debe saber cuándo soltar.",
     "unique": false,
     "effects": [
@@ -14313,7 +14316,7 @@
     },
     "resistance": 8,
     "keywords": [],
-    "rules": "Al final de tu turno, cura 2 a la unidad aliada más herida y la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Al final de tu turno, cura 2 a la unidad aliada más herida y la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "Siempre hay sitio para otro viajero.",
     "unique": true,
     "effects": [
@@ -14820,7 +14823,7 @@
     },
     "resistance": 4,
     "keywords": [],
-    "rules": "Al final de tu turno, la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "Un acuerdo roto también deja monumentos.",
     "unique": false,
     "effects": [
@@ -14964,7 +14967,7 @@
     },
     "resistance": 4,
     "keywords": [],
-    "rules": "Al final de tu turno, la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "Sirvió a más veredictos que guerras.",
     "unique": false,
     "effects": [
@@ -15461,7 +15464,7 @@
     },
     "resistance": 7,
     "keywords": [],
-    "rules": "Al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque. Al final de tu turno, inflige 1 de daño a la unidad enemiga más débil.",
+    "rules": "Al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.",
     "flavor": "La estrella ya tiene nombre en los ojos de quienes la miran.",
     "unique": true,
     "effects": [
@@ -16280,7 +16283,7 @@
     },
     "resistance": 5,
     "keywords": [],
-    "rules": "Al final de tu turno, la unidad aliada con menos Vida gana escudo 1.",
+    "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
     "flavor": "«Nadie sabe de quién era. Todos saben para qué sirvió.»",
     "unique": false,
     "effects": [
@@ -17112,7 +17115,7 @@
     },
     "resistance": 6,
     "keywords": [],
-    "rules": "Al final de tu turno, inflige 1 de daño a la unidad enemiga más débil.",
+    "rules": "Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.",
     "flavor": "«Diecisiete condenas. Ningún preso.»",
     "unique": true,
     "effects": [

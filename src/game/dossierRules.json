@@ -302,7 +302,7 @@
       ]
     },
     "corsarios-cocinero-de-a-bordo": {
-      "rules": "Al comienzo de tu turno, cura 1 de Vida a otra unidad aliada adyacente dañada.",
+      "rules": "Al comienzo de tu turno, cura 1 de Vida a la unidad aliada adyacente más herida.",
       "effects": [
         {
           "kind": "passive",
@@ -1162,7 +1162,7 @@
       ]
     },
     "hoguera-del-campamento": {
-      "rules": "Al comienzo de tu turno, una unidad aliada adyacente recupera 2 de Vida.",
+      "rules": "Al comienzo de tu turno, la unidad aliada adyacente más herida recupera 2 de Vida.",
       "effects": [
         {
           "kind": "passive",

@@ -2,7 +2,7 @@ import { BOARD_SIZE } from './board';
 import { isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
 import { textActive } from './pieceText';
-import type { BoardPiece, MatchState, PlayerId, Position } from './types';
+import type { BoardPiece, CardInstance, MatchState, PlayerId, Position } from './types';
 
 /** Runo no se gasta: el bono se deriva del contador del dueño y afecta
  * también a las unidades que entren después de lanzar los hechizos. */
@@ -66,6 +66,7 @@ export const returnSunkenUnits = (state: MatchState, owner: PlayerId): MatchStat
   if (!state.sunkenUnits?.length) return state;
   let board = state.board;
   const pending = [] as NonNullable<MatchState['sunkenUnits']>[number][];
+  const drowned: CardInstance[] = [];
   for (const sunk of state.sunkenUnits) {
     const card = CARD_BY_ID[sunk.cardId];
     if (sunk.owner !== owner || sunk.returnTurn > state.turn || card?.type !== 'unit' || card.health === undefined) {
@@ -81,7 +82,12 @@ export const returnSunkenUnits = (state: MatchState, owner: PlayerId): MatchStat
       pending.push(sunk);
       continue;
     }
-    const penalty = (sunk.permanentHealthPenalty ?? 0) + state.board.filter((piece) => piece.owner !== owner && piece.cardId === 'el-rio-de-tuonela').length;
+    const penalty = (sunk.permanentHealthPenalty ?? 0) + state.board.filter((piece) => piece.owner !== owner && piece.cardId === 'el-rio-de-tuonela' && textActive(piece)).length;
+    // A quien el Río le quita la última Vida no lo devuelve: su carta va al descarte.
+    if (penalty >= card.health) {
+      drowned.push({ instanceId: sunk.instanceId, cardId: sunk.cardId });
+      continue;
+    }
     board = [...board, {
       instanceId: sunk.instanceId, cardId: sunk.cardId, owner: sunk.owner, position,
       currentHealth: card.health - penalty, permanentHealthPenalty: penalty, attackModifier: 0, movedThisTurn: true,
@@ -90,5 +96,7 @@ export const returnSunkenUnits = (state: MatchState, owner: PlayerId): MatchStat
       firstAttackHealUsed: sunk.firstAttackHealUsed,
     }];
   }
-  return { ...state, board, sunkenUnits: pending };
+  const player = state.players[owner];
+  return { ...state, board, sunkenUnits: pending,
+    ...(drowned.length ? { players: { ...state.players, [owner]: { ...player, discard: [...player.discard, ...drowned] } } } : {}) };
 };
