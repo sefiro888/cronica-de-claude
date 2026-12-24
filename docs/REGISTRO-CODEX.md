@@ -11,11 +11,11 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 4 · Caza de fallos | Parcial |
 | 5 · Retratos de segundos comandantes (19) | Completo |
 | 6 · Batería de navegador | Parcial |
-| 7 · Peso y velocidad de carga | ⬜ |
+| 7 · Peso y velocidad de carga | Parcial |
 | 8 · Música, tres pruebas | Parcial |
-| 9 · Textos en inglés | ⬜ |
-| 10 · Guías técnicas | ⬜ |
-| 11 · Ronda continua | ⬜ |
+| 9 · Textos en inglés | Parcial |
+| 10 · Guías técnicas | Completo |
+| 11 · Ronda continua | En curso |
 
 ## 24 de diciembre · 6
 
@@ -64,5 +64,15 @@ Las 69 láminas fundadoras y los 19 segundos comandantes están en 1024 × 1536 
 ## 24 de diciembre · 8
 
 Tres temas de 70 s generados con Sound, normalizados y convertidos a Ogg Vorbis. Falta escuchar el empalme y confirmar continuidad perfecta. Se ha guardado el procedimiento en tools/audio/temas.
+
+## 24 de diciembre · continuación
+
+- Bloque 3. Las 28 referencias locales se generaron y Caldera pasó la comparación. La medición base fue 239 llamadas. No se agruparon losas porque no se demostró equivalencia de selección, resaltado y despliegue.
+- Bloque 4. La caza recorrió 2000 partidas y 1 063 886 jugadas con cinco procesos, todas las facciones y rotación de reglas. Marcó 378 alertas. Hidra y Pegaso tienen pruebas de fallo confirmado. Las alertas de carta perdida incluyen cambios de identificador al devolver a mano y requieren depuración. Las partidas que llegaron a 1500 acciones necesitan distinguirse de un atasco real.
+- Bloque 6. Primera tanda dirigida, 26 verdes, un fallo intermitente corregido en captura de impacto. Cuatro lotes posteriores dieron 110, 16, 79 y 51 verdes respectivamente, con fallos en dos lotes. La repetición de los casos fallidos está en marcha. Los tiempos de cada lote fueron 15,6, 4,3, 15,1 y 7,6 minutos.
+- Bloque 7. Build medido en docs/PESO-CODEX.md. No se borraron archivos ni se cambió el reparto porque faltan mediciones de red y portada.
+- Bloque 9. Glosario con 65 entradas y traducción revisada de 10 cartas. Las demás cartas siguen pendientes.
+- Bloque 10. Se actualizaron seis guías con enlaces al código vigente.
+- Bloque 11. Preparada prueba de partidas completas para 975×810 y 1920×1080.
 
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
