@@ -88,3 +88,7 @@ La repetición de `nexus-wear` y `scenario-evolution` tras ajustar Bajamar termi
 ## 24 de diciembre · ronda 11, Arcano
 
 La ejecución etiquetada como Arcano usó Furia por un error de la prueba: no se pasó `deck.id` a `addInitScript`. Se interrumpió tras ocho minutos. No cuenta como ronda de Arcano. Se corrigió el paso de parámetros y se añadió una comprobación del comandante antes de jugar.
+
+## 24 de diciembre · ronda 11, Naturaleza
+
+La partida correcta de Naturaleza contra Grillete a 975×810, semilla 106, alcanzó el turno 39 y 275 acciones propias antes de agotar el límite de tiempo de la prueba. No se observó un fallo de reglas. Una búsqueda de semillas mediante el motor encontró que la 18 termina en 209 acciones totales con el mismo cruce. Se probará en el navegador para obtener una partida entera dentro del tiempo razonable.

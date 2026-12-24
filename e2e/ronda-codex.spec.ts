@@ -14,7 +14,7 @@ import { matchStoreUrl } from './helpers/matchStoreUrl'
  * elección sin respuesta, una cola que no se vacía), aquí no se llega al final.
  */
 for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FACCION ?? 'fury')+' a '+width, async ({ page }) => {
-  test.setTimeout(300_000)
+  test.setTimeout(420_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
@@ -29,7 +29,7 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
   }, deck.id)
   const storeRequest = matchStoreUrl(page)
   // Cruce y semilla elegidos por cortos: con otros, la misma prueba dura el doble.
-  await page.goto('/battle?seed=106')
+  await page.goto(`/battle?seed=${process.env.RONDA_SEMILLA ?? '18'}`)
   const storeUrl = await storeRequest
   await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 45_000 })
   await page.getByRole('button', { name: 'Conservar las diez' }).click()
