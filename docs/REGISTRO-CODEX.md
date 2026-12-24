@@ -84,3 +84,7 @@ Primera partida dirigida a 975×810, semilla 106, llegó al turno 40 pero quedó
 ## 24 de diciembre · batería 6, curación
 
 La repetición de `nexus-wear` y `scenario-evolution` tras ajustar Bajamar terminó con cuatro pruebas verdes en 1,3 min. El modo foto también pasó en la repetición. Los fallos iniciales de estas pruebas estaban en expectativas antiguas o fueron intermitentes bajo carga.
+
+## 24 de diciembre · ronda 11, Arcano
+
+La ejecución dirigida a 975×810, semilla 106, superó ocho minutos sin terminar el primer test. Se interrumpió para que no impidiera probar otra facción. Se añadió un informe de progreso cada 25 acciones y un límite de cinco minutos. No hay un fallo de reglas confirmado en esta ejecución.
