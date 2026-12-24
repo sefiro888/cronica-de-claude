@@ -25,4 +25,8 @@ Seis comandantes a tamaño completo, caras y comparativa (antes a la izquierda).
 
 Lint pasó. Vitest dio 2323 verdes y un tiempo agotado de Maestro (74 s para 60 s). Aislado pasó en 22 s. El proyecto Node omitía la declaración de versión de Vite al importar la sala desde Playwright. Incluida en tsconfig.node sin editar multijugador. Pasaron Galería, ficha y batalla (51 s). El archivo inspector-art también ejecutó un caso de 375 px sin que lo pretendiera. Excluirlo por título en las próximas tandas.
 
+## 24 de diciembre · 1
+
+Build corregido y verificado. Comparativa de 22 láminas con las diez incongruencias prioritarias corregidas, Dragón, toda Furia y los seis líderes. Usar --lamina-grande para 1536. La generación restante continúa en segundo plano por su duración. No instalar borradores sin revisar.
+
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->

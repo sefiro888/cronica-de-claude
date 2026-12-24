@@ -34,7 +34,8 @@ ART_DIR = os.path.join(ROOT, "public", "assets", "cards", "art")
 ART_FULL_DIR = os.path.join(ROOT, "public", "assets", "cards", "art-full")
 TARGET = 640
 QUALITY = 82
-FULL_MAX_EDGE = 1280
+# Las fundadoras se amplían a 1024 × 1536. El resto conserva su presupuesto habitual.
+FULL_MAX_EDGE = 1536 if "--lamina-grande" in sys.argv else 1280
 FULL_QUALITY = 85
 SOURCE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
 os.makedirs(ART_FULL_DIR, exist_ok=True)
