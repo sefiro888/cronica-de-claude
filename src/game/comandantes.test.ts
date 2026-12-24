@@ -19,14 +19,14 @@ const table = (faction: FactionId, commanderId: string, options: Partial<Paramet
 const nexusHit = (state: MatchState, attackerId: string) => act(state, { type: 'attack-nexus', playerId: state.activePlayer, attackerId });
 
 describe('Kaela', () => {
-  const base = () => table('fury', 'kaela-corazon-caldera', { hand: ['lancera-magma', 'lancera-magma'], state: { activePlayer: 'ai' },
+  const base = () => table('fury', 'kaela-corazon-caldera', { hand: ['fenix-pavesa', 'fenix-pavesa'], state: { activePlayer: 'ai' },
     board: [unit('uno', LISA, 'ai', 3, 7), unit('dos', LISA, 'ai', 4, 7)] });
   it('el primer daño al Nexo abarata una sola unidad', () => {
-    const calm = deploy(endTurn(base()), 'lancera-magma', 0);
+    const calm = deploy(endTurn(base()), 'fenix-pavesa', 0);
     const hurt = endTurn(nexusHit(nexusHit(base(), 'uno'), 'dos'));
-    const first = deploy(hurt, 'lancera-magma', 0);
+    const first = deploy(hurt, 'fenix-pavesa', 0);
     expect(spent(first)).toBe(spent(calm) - 1);
-    expect(spent(deploy(first, 'lancera-magma', 1))).toBe(spent(first) + spent(calm));
+    expect(spent(deploy(first, 'fenix-pavesa', 1))).toBe(spent(first) + spent(calm));
   });
   it('que el rival le drene Vida también es daño', () => {
     const state = field({ faction: 'fury', rival: 'shadow', state: { activePlayer: 'ai' }, player: { commanderId: 'kaela-corazon-caldera' },

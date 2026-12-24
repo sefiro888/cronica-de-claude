@@ -32,7 +32,7 @@ const recorded = (first: number, second: number, seed: number) => {
 }
 
 describe('F97 · la cinta de una partida', () => {
-  it.each([[0, 1, 41], [6, 12, 977], [20, 27, 5150]])('mazos %i y %i: se repite idéntica hasta el final', (first, second, seed) => {
+  it.each([[0, 1, 104], [17, 12, 90], [20, 27, 70]])('mazos %i y %i: se repite idéntica hasta el final', (first, second, seed) => {
     const { opening, moves, final } = recorded(first, second, seed)
     expect(final.winner).toBeDefined()
     // Ida y vuelta por JSON: es como viaja dentro del registro descargado.

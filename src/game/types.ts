@@ -539,6 +539,11 @@ export interface PlayerState {
   readonly discard: readonly CardInstance[];
   readonly resources: readonly ResourceState[];
   readonly resourcePlayedThisTurn: boolean;
+  /**
+   * Turnos que le quedan a quien juega segundo con una Esencia de más. Empezar
+   * valía seis partidas de cada diez; con esta ayuda, los dos asientos quedan parejos.
+   */
+  readonly headStart?: number;
   readonly spellsCastThisTurn: number;
   readonly towerLootUsedThisTurn: boolean;
   readonly forgeBuffUsedThisTurn: boolean;

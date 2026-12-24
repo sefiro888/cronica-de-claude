@@ -31,7 +31,7 @@ const STEPS: readonly Step[] = [
   {
     n: '1',
     title: 'Canaliza Esencia',
-    body: 'Empiezas con 10 cartas y robas una al comenzar tu turno. Si te quedas sin cartas que usar, o solo te quedan fuentes, robas una mano nueva de 10 al momento; y si empiezas tu turno con una o dos, las conservas y robas hasta tener 10. Si el mazo se agota, se baraja tu cementerio para seguir robando. Cada turno puedes jugar una fuente de Esencia: es el maná que paga tus cartas.',
+    body: 'Empiezas con 10 cartas y robas una al comenzar tu turno. Si te quedas sin cartas que usar, o solo te quedan fuentes, robas una mano nueva de 10 al momento; y si empiezas tu turno con una o dos, las conservas y robas hasta tener 10. Si el mazo se agota, se baraja tu cementerio para seguir robando. Cada turno puedes jugar una fuente de Esencia: es el maná que paga tus cartas. Quien juega segundo tiene 1 de Esencia más en cada uno de sus cuatro primeros turnos, para que empezar no sea una ventaja.',
   },
   {
     n: '2',

@@ -120,7 +120,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'berserker-ignivoro', name: 'Berserker Ignívoro', faction: 'fury', type: 'unit', subtype: 'Guerrero',
-    rarity: 'uncommon', cost: factionCost('fury', 2, 1), attack: 3, health: 3, range: 1, movement: 2,
+    rarity: 'uncommon', cost: factionCost('fury', 2), attack: 3, health: 3, range: 1, movement: 2,
     rules: 'Cuando ataque por primera vez cada turno, obtiene +1 Ataque durante ese combate.',
     flavor: 'Cada cicatriz es una puerta por la que vuelve a entrar el fuego.',
     keywords: [], collectorNumber: 3, aiTags: ['aggressive', 'combat'], unique: false,
@@ -129,7 +129,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'dragon-caldera', name: 'Dragón de la Caldera', faction: 'fury', type: 'unit', subtype: 'Dragón',
-    rarity: 'mythic', cost: factionCost('fury', 2, 5), attack: 7, health: 6, range: 1, movement: 2,
+    rarity: 'mythic', cost: factionCost('fury', 2, 4), attack: 7, health: 6, range: 1, movement: 2,
     rules: 'Al entrar en juego, inflige 2 de daño a todas las demás cartas de las casillas adyacentes.',
     flavor: 'La Caldera no entró en erupción. Simplemente abrió los ojos.',
     keywords: [], collectorNumber: 4, aiTags: ['finisher', 'area-damage'], unique: true,
@@ -138,7 +138,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'lluvia-ceniza', name: 'Lluvia de Ceniza', faction: 'fury', type: 'instant', subtype: 'Conjuro',
-    rarity: 'uncommon', cost: factionCost('fury', 1, 2),
+    rarity: 'uncommon', cost: factionCost('fury', 1, 1),
     rules: 'Inflige 2 de daño a una unidad. Su casilla queda abrasada hasta el final del siguiente turno.',
     flavor: 'Cuando el cielo se vuelve gris, hasta las sombras buscan refugio.',
     keywords: [], collectorNumber: 5, aiTags: ['removal', 'damage'], unique: false,
@@ -147,7 +147,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'forja-carmesi', name: 'Forja Carmesí', faction: 'fury', type: 'structure', subtype: 'Forja',
-    rarity: 'rare', cost: factionCost('fury', 1, 2), resistance: 5,
+    rarity: 'rare', cost: factionCost('fury', 1, 1), resistance: 5,
     rules: 'La primera unidad de Furia que juegues cada turno obtiene +1 Ataque hasta el final del turno.',
     flavor: 'Aquí no se fabrican armas. Se despierta su hambre.',
     keywords: [], collectorNumber: 6, aiTags: ['structure', 'buff'], unique: false,
@@ -156,7 +156,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'lancera-magma', name: 'Lancera de Magma', faction: 'fury', type: 'unit', subtype: 'Guerrera',
-    rarity: 'common', cost: factionCost('fury', 1, 1), attack: 2, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('fury', 1), attack: 2, health: 2, range: 1, movement: 2,
     rules: 'Impulso. Puede avanzar hasta 2 casillas si ambas están libres.',
     flavor: 'La lava siempre encuentra una grieta; su lanza también.',
     keywords: ['impulse'], collectorNumber: 7, aiTags: ['fast', 'flanker'], unique: false, effects: [],
@@ -164,7 +164,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'fenix-pavesa', name: 'Fénix de Pavesa', faction: 'fury', type: 'unit', subtype: 'Ave ígnea',
-    rarity: 'uncommon', cost: factionCost('fury', 1, 2), attack: 2, health: 3, range: 2, movement: 2,
+    rarity: 'uncommon', cost: factionCost('fury', 1, 1), attack: 2, health: 3, range: 2, movement: 2,
     rules: 'Volador. Al entrar en juego, inflige 1 de daño a una carta enemiga adyacente.',
     flavor: 'Cada una de sus plumas recuerda un incendio distinto.',
     keywords: ['flying'], collectorNumber: 8, aiTags: ['ranged', 'damage'], unique: false,
@@ -173,7 +173,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'ariete-volcanico', name: 'Ariete Volcánico', faction: 'fury', type: 'unit', subtype: 'Constructo',
-    rarity: 'rare', cost: factionCost('fury', 2, 2), attack: 4, health: 5, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('fury', 2, 1), attack: 4, health: 5, range: 1, movement: 1,
     rules: 'Perforar. Cuando daña una estructura, inflige 2 de daño adicional.',
     flavor: 'La puerta cede mucho antes que la piedra se canse.',
     keywords: ['pierce'], collectorNumber: 9, aiTags: ['siege', 'durable'], unique: false,
@@ -200,7 +200,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'temblor-rojo', name: 'Temblor Rojo', faction: 'fury', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('fury', 2, 2),
+    rarity: 'rare', cost: factionCost('fury', 2, 1),
     rules: 'Inflige 3 de daño a una unidad. Después, la réplica inflige 1 de daño a otra unidad enemiga, la de menos Vida.',
     flavor: 'La tierra aprende a rugir antes de abrirse.',
     keywords: [], collectorNumber: 12, aiTags: ['removal', 'damage'], unique: false,
@@ -218,7 +218,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'gigante-magma', name: 'Gigante de Magma', faction: 'fury', type: 'unit', subtype: 'Gigante',
-    rarity: 'rare', cost: factionCost('fury', 3, 2), attack: 5, health: 6, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('fury', 3, 1), attack: 5, health: 6, range: 1, movement: 1,
     rules: 'Perforar. Las casillas adyacentes permanecen abrasadas.',
     flavor: 'Cada paso deja un valle de fuego donde antes había tierra fértil.',
     keywords: ['pierce'], collectorNumber: 26, aiTags: ['durable', 'area-control'], unique: false,
@@ -227,7 +227,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'draco-magma', name: 'Draco de Magma', faction: 'fury', type: 'unit', subtype: 'Dragón',
-    rarity: 'mythic', cost: factionCost('fury', 2, 4), attack: 6, health: 5, range: 2, movement: 2,
+    rarity: 'mythic', cost: factionCost('fury', 2, 3), attack: 6, health: 5, range: 2, movement: 2,
     rules: 'Impulso. Cuando ataca, las casillas adyacentes al objetivo reciben daño de fuego.',
     flavor: 'Su aliento convierte arena en cristal, en un instante.',
     keywords: ['impulse'], collectorNumber: 27, aiTags: ['finisher', 'ranged'], unique: false,
@@ -245,7 +245,7 @@ const furyCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'elemental-tormenta', name: 'Elemental de Tormenta', faction: 'fury', type: 'unit', subtype: 'Elemental',
-    rarity: 'uncommon', cost: factionCost('fury', 1, 2), attack: 2, health: 4, range: 2, movement: 2,
+    rarity: 'uncommon', cost: factionCost('fury', 1, 1), attack: 2, health: 4, range: 2, movement: 2,
     rules: 'Rango 2. Cuando ataca, inflige 1 de daño adicional a la unidad objetivo.',
     flavor: 'Nubes ardientes que gritan en lengua de trueno y ceniza.',
     keywords: [], collectorNumber: 34, aiTags: ['ranged', 'damage'], unique: false,
@@ -265,7 +265,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'centinela-cristal', name: 'Centinela de Cristal', faction: 'arcane', type: 'unit', subtype: 'Constructo',
-    rarity: 'common', cost: factionCost('arcane', 1, 1), attack: 1, health: 3, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('arcane', 1), attack: 1, health: 3, range: 1, movement: 1,
     rules: 'Al entrar en juego, escruta 2.',
     flavor: 'No piensa, no duerme y jamás olvida una orden.',
     keywords: [], collectorNumber: 14, aiTags: ['defense', 'scry'], unique: false,
@@ -274,7 +274,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'tejedora-escarcha', name: 'Tejedora de Escarcha', faction: 'arcane', type: 'unit', subtype: 'Hechicera',
-    rarity: 'uncommon', cost: factionCost('arcane', 2, 1), attack: 2, health: 3, range: 2, movement: 2,
+    rarity: 'uncommon', cost: factionCost('arcane', 2), attack: 2, health: 3, range: 2, movement: 2,
     rules: 'Cuando dañe a una unidad, esa unidad no podrá moverse durante su próximo turno.',
     flavor: 'Con un gesto detiene el agua. Con una palabra, detiene ejércitos.',
     keywords: [], collectorNumber: 15, aiTags: ['ranged', 'control'], unique: false,
@@ -292,7 +292,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'cometa-arcano', name: 'Cometa Arcano', faction: 'arcane', type: 'instant', subtype: 'Evocación',
-    rarity: 'rare', cost: factionCost('arcane', 2, 3),
+    rarity: 'rare', cost: factionCost('arcane', 2, 2),
     rules: 'Inflige 4 de daño a una unidad o estructura. Si el objetivo estaba congelado, inflige 2 de daño adicional.',
     flavor: 'Los sabios estudian las estrellas. Los necios esperan a que caigan.',
     keywords: [], collectorNumber: 17, aiTags: ['removal', 'damage'], unique: false,
@@ -301,7 +301,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'torre-horizonte', name: 'Torre del Horizonte', faction: 'arcane', type: 'structure', subtype: 'Observatorio',
-    rarity: 'rare', cost: factionCost('arcane', 1, 3), resistance: 5,
+    rarity: 'rare', cost: factionCost('arcane', 1, 2), resistance: 5,
     rules: 'Una vez por turno, después de lanzar un hechizo, puedes robar una carta y descartar otra.',
     flavor: 'Desde lo alto puede verse el futuro, pero nunca el precio de alcanzarlo.',
     keywords: [], collectorNumber: 18, aiTags: ['structure', 'draw'], unique: false,
@@ -319,7 +319,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'golem-azur', name: 'Gólem Azur', faction: 'arcane', type: 'unit', subtype: 'Constructo',
-    rarity: 'uncommon', cost: factionCost('arcane', 1, 2), attack: 2, health: 5, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('arcane', 1, 1), attack: 2, health: 5, range: 1, movement: 1,
     rules: 'Guardia. La primera vez que reciba daño cada turno, reduce ese daño en 1.',
     flavor: 'Su núcleo contiene un mar que jamás conoció orillas.',
     keywords: ['guard'], collectorNumber: 20, aiTags: ['defense', 'durable'], unique: false,
@@ -346,7 +346,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'archivo-viviente', name: 'Archivo Viviente', faction: 'arcane', type: 'unit', subtype: 'Místico',
-    rarity: 'mythic', cost: factionCost('arcane', 2, 4), attack: 4, health: 6, range: 2, movement: 1,
+    rarity: 'mythic', cost: factionCost('arcane', 2, 3), attack: 4, health: 6, range: 2, movement: 1,
     rules: 'Al entrar en juego, roba 2 cartas. Tus hechizos cuestan 1 genérico menos, hasta un mínimo de 0.',
     flavor: 'Ha catalogado cada final salvo el suyo.',
     keywords: [], collectorNumber: 23, aiTags: ['finisher', 'draw'], unique: true,
@@ -382,7 +382,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'guardian-escarchado', name: 'Guardián Escarchado', faction: 'arcane', type: 'unit', subtype: 'Constructo',
-    rarity: 'uncommon', cost: factionCost('arcane', 1, 2), attack: 1, health: 5, range: 1, movement: 1, resistance: 3,
+    rarity: 'uncommon', cost: factionCost('arcane', 1, 1), attack: 1, health: 5, range: 1, movement: 1, resistance: 3,
     rules: 'Guardia. Las unidades enemigas adyacentes no pueden atacar.',
     flavor: 'Ni se mueve ni cede. Simplemente espera a que todo se paralice.',
     keywords: ['guard'], collectorNumber: 31, aiTags: ['defense', 'freeze'], unique: false,
@@ -400,7 +400,7 @@ const arcaneCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'mago-celestial', name: 'Mago Celestial', faction: 'arcane', type: 'unit', subtype: 'Mago',
-    rarity: 'rare', cost: factionCost('arcane', 1, 3), attack: 3, health: 3, range: 3, movement: 1,
+    rarity: 'rare', cost: factionCost('arcane', 1, 2), attack: 3, health: 3, range: 3, movement: 1,
     rules: 'Rango 3. Gana +1 Ataque cuando ataca desde casillas no adyacentes.',
     flavor: 'Ve más allá de las nubes, donde habita el lenguaje de los dioses.',
     keywords: [], collectorNumber: 33, aiTags: ['ranged', 'spell-synergy'], unique: false,
@@ -445,7 +445,7 @@ const natureCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'arboleda-sagrada', name: 'Arboleda Sagrada', faction: 'nature', type: 'structure', subtype: 'Arboleda',
-    rarity: 'rare', cost: factionCost('nature', 2, 1), resistance: 5,
+    rarity: 'rare', cost: factionCost('nature', 2), resistance: 5,
     rules: 'Las unidades aliadas al entrar en juego ganan +1 Vida.',
     flavor: 'Tierra virgen donde todo florece con propósito.',
     keywords: [], collectorNumber: 39, aiTags: ['structure', 'buff'], unique: false,
@@ -454,7 +454,7 @@ const natureCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'crecimiento-salvaje', name: 'Crecimiento Salvaje', faction: 'nature', type: 'instant', subtype: 'Conjuro',
-    rarity: 'uncommon', cost: factionCost('nature', 1, 2),
+    rarity: 'uncommon', cost: factionCost('nature', 1, 1),
     rules: 'Una unidad aliada gana +2 Vida y +1 Ataque hasta fin de turno.',
     flavor: 'La naturaleza siempre encuentra la forma de crecer.',
     keywords: [], collectorNumber: 40, aiTags: ['buff', 'combat'], unique: false,
@@ -475,7 +475,7 @@ const natureCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'elfo-ancestral', name: 'Elfo Ancestral', faction: 'nature', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('nature', 2, 3), attack: 4, health: 3, range: 2, movement: 2,
+    rarity: 'rare', cost: factionCost('nature', 2, 2), attack: 4, health: 3, range: 2, movement: 2,
     rules: 'Roba una carta cuando entra en juego. Tus instantes cuestan 1 genérico menos.',
     flavor: 'Antigua memoria viviente del primer bosque.',
     keywords: [], collectorNumber: 42, aiTags: ['finisher', 'draw'], unique: false,
@@ -484,7 +484,7 @@ const natureCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'guardian-robledal', name: 'Guardián del Robledal', faction: 'nature', type: 'unit', subtype: 'Árbol viviente',
-    rarity: 'uncommon', cost: factionCost('nature', 2, 2), attack: 2, health: 5, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('nature', 2, 1), attack: 2, health: 5, range: 1, movement: 1,
     rules: 'Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.',
     flavor: 'Lleva tanto tiempo en pie que el bosque creció a su alrededor.',
     keywords: ['guard'], collectorNumber: 67, aiTags: ['durable', 'defense'], unique: false,
@@ -502,7 +502,7 @@ const natureCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'jabali-embestida', name: 'Jabalí de Embestida', faction: 'nature', type: 'unit', subtype: 'Bestia',
-    rarity: 'uncommon', cost: factionCost('nature', 2, 2), attack: 4, health: 3, range: 1, movement: 2,
+    rarity: 'uncommon', cost: factionCost('nature', 2, 1), attack: 4, health: 3, range: 1, movement: 2,
     rules: 'Impulso y Golpe Veloz: puede moverse y atacar el turno en que entra en juego.',
     flavor: 'No rodea los obstáculos. Los convierte en astillas.',
     keywords: ['impulse', 'swift-strike'], collectorNumber: 69, aiTags: ['aggressive', 'fast'], unique: false,
@@ -511,7 +511,7 @@ const natureCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'savia-restauradora', name: 'Savia Restauradora', faction: 'nature', type: 'instant', subtype: 'Conjuro',
-    rarity: 'uncommon', cost: factionCost('nature', 2, 1),
+    rarity: 'uncommon', cost: factionCost('nature', 2),
     rules: 'Tu Nexo recupera 5 de Vida y robas una carta.',
     flavor: 'La herida se cierra, pero el árbol recuerda el corte.',
     keywords: [], collectorNumber: 70, aiTags: ['heal', 'draw'], unique: false,
@@ -529,7 +529,7 @@ const natureCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'aliento-primavera', name: 'Aliento de Primavera', faction: 'nature', type: 'instant', subtype: 'Conjuro',
-    rarity: 'rare', cost: factionCost('nature', 2, 2),
+    rarity: 'rare', cost: factionCost('nature', 2, 1),
     rules: 'Una unidad aliada gana +3 de Ataque este turno y recupera su movimiento.',
     flavor: 'Basta un soplo tibio para que la rama muerta vuelva a empujar.',
     keywords: [], collectorNumber: 72, aiTags: ['buff', 'tempo'], unique: false,
@@ -558,7 +558,7 @@ const orderCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'aguila-celestial', name: 'Águila Celestial', faction: 'order', type: 'unit', subtype: 'Ave',
-    rarity: 'common', cost: factionCost('order', 1, 2), attack: 2, health: 2, range: 2, movement: 2,
+    rarity: 'common', cost: factionCost('order', 1, 1), attack: 2, health: 2, range: 2, movement: 2,
     rules: 'Volador. Puede atacar sin ser tocada por unidades terrestres.',
     flavor: 'Sus ojos vigilan desde las alturas.',
     keywords: ['flying'], collectorNumber: 45, aiTags: ['ranged', 'evasion'], unique: false, effects: [],
@@ -566,7 +566,7 @@ const orderCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'pegaso-celestial', name: 'Pégaso Celestial', faction: 'order', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('order', 2, 2), attack: 3, health: 3, range: 2, movement: 2,
+    rarity: 'rare', cost: factionCost('order', 2, 1), attack: 3, health: 3, range: 2, movement: 2,
     rules: 'Volador e Impulso. Al atacar por primera vez, regenera 2 Vida.',
     flavor: 'Símbolo de libertad y nobleza sin fin.',
     keywords: ['flying', 'impulse'], collectorNumber: 46, aiTags: ['ranged', 'durable'], unique: false,
@@ -575,7 +575,7 @@ const orderCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'paladin-glorioso', name: 'Paladín Glorioso', faction: 'order', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('order', 2, 3), attack: 4, health: 3, range: 1, movement: 1, resistance: 3,
+    rarity: 'rare', cost: factionCost('order', 2, 2), attack: 4, health: 3, range: 1, movement: 1, resistance: 3,
     rules: 'Guardia. Las unidades aliadas adyacentes no pueden ser congeladas.',
     flavor: 'Campeón de la fe que nunca retrocede.',
     keywords: ['guard'], collectorNumber: 47, aiTags: ['defense', 'protection'], unique: false,
@@ -602,7 +602,7 @@ const orderCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'juicio-divino', name: 'Juicio Divino', faction: 'order', type: 'instant', subtype: 'Conjuro',
-    rarity: 'rare', cost: factionCost('order', 1, 3),
+    rarity: 'rare', cost: factionCost('order', 1, 2),
     rules: 'Destruye una unidad enemiga con 2 Vida o menos. Gana 2 Vida.',
     flavor: 'La verdad juzga a todos sin piedad.',
     keywords: [], collectorNumber: 50, aiTags: ['removal', 'healing'], unique: false,
@@ -647,7 +647,7 @@ const orderCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'heraldo-juicio', name: 'Heraldo del Juicio', faction: 'order', type: 'unit', subtype: 'Celestial',
-    rarity: 'rare', cost: factionCost('order', 2, 3), attack: 4, health: 3, range: 1, movement: 2,
+    rarity: 'rare', cost: factionCost('order', 2, 1), attack: 4, health: 3, range: 1, movement: 2,
     rules: 'Aturdir. Al entrar en juego, inflige 2 de daño a una unidad enemiga adyacente.',
     flavor: 'Aterriza una sola vez, y con eso basta.',
     keywords: ['stun'], collectorNumber: 77, aiTags: ['removal', 'finisher'], unique: false,
@@ -656,7 +656,7 @@ const orderCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'columna-luz', name: 'Columna de Luz', faction: 'order', type: 'instant', subtype: 'Conjuro',
-    rarity: 'uncommon', cost: factionCost('order', 2, 2),
+    rarity: 'uncommon', cost: factionCost('order', 2, 1),
     rules: 'Inflige 5 de daño a una pieza enemiga.',
     flavor: 'El cielo se abre, señala, y cierra.',
     keywords: [], collectorNumber: 78, aiTags: ['removal', 'damage'], unique: false,
@@ -676,7 +676,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'murcielago-sombra', name: 'Murciélago Sombra', faction: 'shadow', type: 'unit', subtype: 'Bestia',
-    rarity: 'common', cost: factionCost('shadow', 1, 1), attack: 1, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('shadow', 1), attack: 1, health: 2, range: 1, movement: 2,
     rules: 'Volador. Cuando ataca, drena 1 Vida al enemigo para ti.',
     flavor: 'Drenador silencioso de la noche profunda.',
     keywords: ['flying'], collectorNumber: 52, aiTags: ['lifedrain', 'evasion'], unique: false,
@@ -703,7 +703,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'nigromante-oscuro', name: 'Nigromante Oscuro', faction: 'shadow', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('shadow', 2, 2), attack: 3, health: 2, range: 2, movement: 1,
+    rarity: 'rare', cost: factionCost('shadow', 2, 1), attack: 3, health: 2, range: 2, movement: 1,
     rules: 'Cuando una unidad aliada muere, roba una carta. Tus hechizos drenan Vida.',
     flavor: 'Maestro que reescribe el destino de los muertos.',
     keywords: [], collectorNumber: 55, aiTags: ['finisher', 'draw'], unique: false,
@@ -712,7 +712,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'maldicion-sombra', name: 'Maldición Sombra', faction: 'shadow', type: 'instant', subtype: 'Encantamiento',
-    rarity: 'uncommon', cost: factionCost('shadow', 1, 2),
+    rarity: 'uncommon', cost: factionCost('shadow', 1, 1),
     rules: 'Una unidad enemiga pierde 1 Vida al final de cada turno.',
     flavor: 'Marca invisible que consume vitalidad.',
     keywords: [], collectorNumber: 56, aiTags: ['control', 'damage'], unique: false,
@@ -721,7 +721,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'vampiro-siniestro', name: 'Vampiro Siniestro', faction: 'shadow', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('shadow', 2, 1), attack: 3, health: 2, range: 1, movement: 2,
+    rarity: 'uncommon', cost: factionCost('shadow', 2), attack: 3, health: 2, range: 1, movement: 2,
     rules: 'Vínculo vital: el daño que reparte cura tu Nexo en la misma cantidad.',
     flavor: 'Inmortal que se alimenta de desesperación.',
     keywords: ['lifelink'], collectorNumber: 57, aiTags: ['lifedrain', 'aggressive'], unique: false,
@@ -730,7 +730,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'pesadilla-mortal', name: 'Pesadilla Mortal', faction: 'shadow', type: 'unit', subtype: 'Horror',
-    rarity: 'rare', cost: factionCost('shadow', 2, 3), attack: 4, health: 3, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('shadow', 2, 2), attack: 4, health: 3, range: 1, movement: 1,
     rules: 'Al entrar en juego, el rival descarta 2 cartas y cada unidad enemiga recibe 1 de daño.',
     flavor: 'Terror que consume cordura y esperanza.',
     keywords: [], collectorNumber: 58, aiTags: ['finisher', 'discard'], unique: false,
@@ -748,7 +748,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'sacerdote-carrona', name: 'Sacerdote de la Carroña', faction: 'shadow', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('shadow', 1, 2), attack: 2, health: 3, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('shadow', 1, 1), attack: 2, health: 3, range: 1, movement: 1,
     rules: 'Al entrar en juego, descartas una carta y robas una carta.',
     flavor: 'Cambia lo que ya no sirve por lo que aún puede doler.',
     keywords: [], collectorNumber: 80, aiTags: ['draw', 'discard'], unique: false,
@@ -766,7 +766,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'cripta-olvidada', name: 'Cripta Olvidada', faction: 'shadow', type: 'structure', subtype: 'Mausoleo',
-    rarity: 'rare', cost: factionCost('shadow', 2, 1), resistance: 5,
+    rarity: 'rare', cost: factionCost('shadow', 2), resistance: 5,
     rules: 'Tus hechizos cuestan 1 genérico menos.',
     flavor: 'Nadie recuerda quién yace dentro. Ella sí recuerda a todos.',
     keywords: [], collectorNumber: 82, aiTags: ['ramp', 'defense'], unique: false,
@@ -775,7 +775,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'guadana-espectral', name: 'Guadaña Espectral', faction: 'shadow', type: 'instant', subtype: 'Conjuro',
-    rarity: 'rare', cost: factionCost('shadow', 2, 2),
+    rarity: 'rare', cost: factionCost('shadow', 2, 1),
     rules: 'Inflige 4 de daño a una pieza enemiga y 2 a otra unidad enemiga, la de menos Vida.',
     flavor: 'El primer corte se ve venir. El segundo ya está dado.',
     keywords: [], collectorNumber: 83, aiTags: ['removal', 'damage'], unique: false,
@@ -787,7 +787,7 @@ const shadowCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'senor-osario', name: 'Señor del Osario', faction: 'shadow', type: 'unit', subtype: 'No muerto',
-    rarity: 'mythic', cost: factionCost('shadow', 3, 3), attack: 5, health: 4, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('shadow', 3, 2), attack: 5, health: 4, range: 1, movement: 1,
     rules: 'Vínculo vital. Al entrar en juego, inflige 2 de daño a todas las unidades enemigas adyacentes.',
     flavor: 'Su trono creció solo, hueso a hueso, mientras él esperaba sentado.',
     keywords: ['lifelink'], collectorNumber: 84, aiTags: ['finisher', 'removal'], unique: false,
@@ -960,7 +960,7 @@ const secondWaveCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'pira-de-los-caidos', name: 'Pira de los Caídos', faction: 'fury', type: 'structure', subtype: 'Pira',
-    rarity: 'rare', cost: factionCost('fury', 1, 2), resistance: 5,
+    rarity: 'rare', cost: factionCost('fury', 1, 1), resistance: 5,
     rules: 'Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.',
     flavor: 'Arde por los que ya no pueden arder.',
     keywords: [], collectorNumber: 93, aiTags: ['structure', 'damage'], unique: false,
@@ -970,7 +970,7 @@ const secondWaveCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'heraldo-de-la-ruina', name: 'Heraldo de la Ruina', faction: 'fury', type: 'unit', subtype: 'Guerrero',
-    rarity: 'rare', cost: factionCost('fury', 1, 2), attack: 4, health: 3, range: 1, movement: 2,
+    rarity: 'rare', cost: factionCost('fury', 1, 1), attack: 4, health: 3, range: 1, movement: 2,
     rules: 'Golpe veloz. Cuando ataca, gana +1 de Ataque hasta el final del turno.',
     flavor: 'Cada golpe le enseña dónde duele el siguiente.',
     keywords: ['swift-strike'], collectorNumber: 94, aiTags: ['aggressive', 'combat'], unique: false,
@@ -1152,7 +1152,7 @@ const secondWaveCards: readonly CardDefinition[] = [
   // --- Vacío ---
   defineCard({
     id: 'arquitecta-del-vacio', name: 'Arquitecta del Vacío', faction: 'void', type: 'unit', subtype: 'Humanoide',
-    rarity: 'mythic', cost: factionCost('void', 2, 3), attack: 4, health: 6, range: 2, movement: 2,
+    rarity: 'mythic', cost: factionCost('void', 2, 4), attack: 4, health: 6, range: 2, movement: 2,
     rules: 'Golpe veloz. Al entrar en juego, una unidad aliada que ya se haya movido puede volver a moverse.',
     flavor: 'Dibuja la puerta y después la pared que la sostiene.',
     keywords: ['swift-strike'], collectorNumber: 111, aiTags: ['tempo', 'ranged'], unique: true,
@@ -1182,7 +1182,7 @@ const secondWaveCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'devorador-de-ecos', name: 'Devorador de Ecos', faction: 'void', type: 'unit', subtype: 'Horror',
-    rarity: 'uncommon', cost: factionCost('void', 1, 1), attack: 3, health: 3, range: 1, movement: 2,
+    rarity: 'uncommon', cost: factionCost('void', 1, 2), attack: 3, health: 3, range: 1, movement: 2,
     rules: 'Cuando ataca, el rival descarta 1 carta.',
     flavor: 'Se alimenta de lo que ibas a decir.',
     keywords: [], collectorNumber: 114, aiTags: ['aggressive', 'disruption'], unique: false,
@@ -1229,7 +1229,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'lancero-de-arena', name: 'Lancero de Arena', faction: 'duna', type: 'unit', subtype: 'Soldado',
-    rarity: 'common', cost: factionCost('duna', 1, 1), attack: 2, health: 3, range: 2, movement: 1,
+    rarity: 'common', cost: factionCost('duna', 1), attack: 2, health: 3, range: 2, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'La formación aguanta porque nadie recuerda cómo se rompe.',
     keywords: ['guard'], collectorNumber: 117, aiTags: ['defense', 'ranged'], unique: false, effects: [],
@@ -1247,7 +1247,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'portadora-de-ofrendas', name: 'Portadora de Ofrendas', faction: 'duna', type: 'unit', subtype: 'Humanoide',
-    rarity: 'common', cost: factionCost('duna', 1, 1), attack: 2, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('duna', 1), attack: 2, health: 2, range: 1, movement: 2,
     rules: 'Ofrenda 2: al entrar en juego, robas 1 carta.',
     flavor: 'Lleva en la cabeza más de lo que pesa el cesto.',
     keywords: [], collectorNumber: 119, aiTags: ['offering', 'draw'], unique: false,
@@ -1281,7 +1281,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'sacerdote-solar', name: 'Sacerdote Solar', faction: 'duna', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('duna', 1, 2), attack: 3, health: 3, range: 2, movement: 1,
+    rarity: 'uncommon', cost: factionCost('duna', 1, 1), attack: 3, health: 3, range: 2, movement: 1,
     rules: 'Ofrenda 3: al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque.',
     flavor: 'El sol no negocia; solo se le puede pagar.',
     keywords: [], collectorNumber: 122, aiTags: ['offering', 'removal'], unique: false,
@@ -1339,7 +1339,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'devoradora-del-inframundo', name: 'Devoradora del Inframundo', faction: 'duna', type: 'unit', subtype: 'Horror',
-    rarity: 'mythic', cost: factionCost('duna', 2, 3), attack: 5, health: 5, range: 1, movement: 2,
+    rarity: 'mythic', cost: factionCost('duna', 2, 2), attack: 5, health: 5, range: 1, movement: 2,
     rules: 'Vínculo vital. Juicio: al final de tu turno, el Nexo rival pierde 2 de Vida.',
     flavor: 'Espera bajo la balanza a que el veredicto le dé de comer.',
     keywords: ['lifelink'], collectorNumber: 128, aiTags: ['finisher', 'judgement'], unique: true,
@@ -1349,7 +1349,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'visir-de-la-arena', name: 'Visir de la Arena', faction: 'duna', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('duna', 1, 2), attack: 3, health: 4, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('duna', 1, 1), attack: 3, health: 4, range: 1, movement: 1,
     rules: 'Tus Ofrendas cuestan 1 de Vida menos.',
     flavor: 'Administra el precio de todo, empezando por el suyo.',
     keywords: [], collectorNumber: 129, aiTags: ['offering', 'support'], unique: false,
@@ -1359,7 +1359,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'leon-de-la-sequia', name: 'León de la Sequía', faction: 'duna', type: 'unit', subtype: 'Bestia',
-    rarity: 'uncommon', cost: factionCost('duna', 1, 2), attack: 4, health: 3, range: 1, movement: 2,
+    rarity: 'uncommon', cost: factionCost('duna', 1, 1), attack: 4, health: 3, range: 1, movement: 2,
     rules: 'Golpe veloz: puede atacar el turno en que entra en juego.',
     flavor: 'Cuando el río no sube, baja él.',
     keywords: ['swift-strike'], collectorNumber: 130, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -1394,7 +1394,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'balanza-de-maat', name: 'Balanza de Maat', faction: 'duna', type: 'instant', subtype: 'Ritual',
-    rarity: 'mythic', cost: factionCost('duna', 2, 2),
+    rarity: 'mythic', cost: factionCost('duna', 2, 1),
     rules: 'Juicio: destruye la unidad enemiga con más Ataque. Si no, inflige 4 de daño a una unidad enemiga.',
     flavor: 'La pluma no pesa nada y aun así gana casi siempre.',
     keywords: [], collectorNumber: 133, aiTags: ['removal', 'judgement'], unique: true,
@@ -1531,7 +1531,7 @@ const dunaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'templo-del-veredicto', name: 'Templo del Veredicto', faction: 'duna', type: 'structure', subtype: 'Templo',
-    rarity: 'rare', cost: factionCost('duna', 1, 2), resistance: 6,
+    rarity: 'rare', cost: factionCost('duna', 1, 1), resistance: 6,
     rules: 'Juicio: al final de tu turno, robas 1 carta.',
     flavor: 'Se llena cuando las cosas van mal. Por eso está tan cuidado.',
     keywords: [], collectorNumber: 144, aiTags: ['structure', 'draw', 'judgement'], unique: false,
@@ -1565,7 +1565,7 @@ const fimbulCards: readonly CardDefinition[] = [
   // --- Unidades ---
   defineCard({
     id: 'escudero-del-thing', name: 'Escudero del Thing', faction: 'fimbul', type: 'unit', subtype: 'Soldado',
-    rarity: 'common', cost: factionCost('fimbul', 1, 1), attack: 2, health: 4, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('fimbul', 1, 2), attack: 2, health: 4, range: 1, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'En la asamblea sujeta el escudo del que habla. Fuera también.',
     keywords: ['guard'], collectorNumber: 147, aiTags: ['defense'], unique: false, effects: [],
@@ -1574,7 +1574,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'doncella-escudo', name: 'Doncella Escudo', faction: 'fimbul', type: 'unit', subtype: 'Soldado',
-    rarity: 'common', cost: factionCost('fimbul', 1, 1), attack: 3, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('fimbul', 1, 2), attack: 3, health: 2, range: 1, movement: 2,
     rules: 'Impulso: puede moverse el turno en que entra en juego.',
     flavor: 'Se ganó el sitio en la primera fila y no piensa devolverlo.',
     keywords: ['impulse'], collectorNumber: 148, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -1583,7 +1583,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'cuervo-de-la-horca', name: 'Cuervo de la Horca', faction: 'fimbul', type: 'unit', subtype: 'Ave',
-    rarity: 'common', cost: factionCost('fimbul', 1), attack: 1, health: 2, range: 1, movement: 3,
+    rarity: 'common', cost: factionCost('fimbul', 1, 1), attack: 1, health: 2, range: 1, movement: 3,
     rules: 'Volador. Al entrar en juego, escruta 1.',
     flavor: 'Uno se llama Pensamiento y el otro Memoria. Este no dice cuál es.',
     keywords: ['flying'], collectorNumber: 149, aiTags: ['utility', 'fast'], unique: false,
@@ -1593,7 +1593,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'berserker-de-piel-de-oso', name: 'Berserker de Piel de Oso', faction: 'fimbul', type: 'unit', subtype: 'Guerrero',
-    rarity: 'uncommon', cost: factionCost('fimbul', 1, 1), attack: 3, health: 4, range: 1, movement: 2,
+    rarity: 'uncommon', cost: factionCost('fimbul', 1, 2), attack: 3, health: 4, range: 1, movement: 2,
     rules: 'Furor: gana +3 de Ataque.',
     flavor: 'Entró en la batalla tranquilo. Eso fue hace un rato.',
     keywords: [], collectorNumber: 150, aiTags: ['aggressive', 'furor'], unique: false,
@@ -1603,7 +1603,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'skald-de-las-sagas', name: 'Skald de las Sagas', faction: 'fimbul', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('fimbul', 1, 1), attack: 1, health: 4, range: 2, movement: 1,
+    rarity: 'uncommon', cost: factionCost('fimbul', 1, 2), attack: 1, health: 4, range: 2, movement: 1,
     rules: 'Al final de tu turno, si alguna unidad tuya atacó a otra con más Ataque, robas 1 carta.',
     flavor: 'No canta lo que pasó. Canta lo que va a merecer la pena contar.',
     keywords: [], collectorNumber: 151, aiTags: ['value', 'challenge'], unique: false,
@@ -1613,7 +1613,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'arquera-de-hielo', name: 'Arquera de Hielo', faction: 'fimbul', type: 'unit', subtype: 'Soldado',
-    rarity: 'uncommon', cost: factionCost('fimbul', 1, 1), attack: 2, health: 3, range: 3, movement: 1,
+    rarity: 'uncommon', cost: factionCost('fimbul', 1, 2), attack: 2, health: 3, range: 3, movement: 1,
     rules: 'Sin reglas especiales: solo un buen alcance y buena puntería.',
     flavor: 'Espera a que el reno se pare. Siempre se para.',
     keywords: [], collectorNumber: 152, aiTags: ['ranged'], unique: false, effects: [],
@@ -1622,7 +1622,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'huscarle-del-rey', name: 'Húscarle del Rey', faction: 'fimbul', type: 'unit', subtype: 'Soldado',
-    rarity: 'uncommon', cost: factionCost('fimbul', 2, 1), attack: 4, health: 4, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('fimbul', 2, 2), attack: 4, health: 4, range: 1, movement: 1,
     rules: 'Desafío: gana un escudo de 2.',
     flavor: 'Cobra por defenderlo. Se quedaría igual sin cobrar.',
     keywords: [], collectorNumber: 153, aiTags: ['defense', 'challenge'], unique: false,
@@ -1632,7 +1632,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'jinete-del-drakkar', name: 'Jinete del Drakkar', faction: 'fimbul', type: 'unit', subtype: 'Soldado',
-    rarity: 'uncommon', cost: factionCost('fimbul', 1, 1), attack: 3, health: 3, range: 1, movement: 3,
+    rarity: 'uncommon', cost: factionCost('fimbul', 1, 2), attack: 3, health: 3, range: 1, movement: 3,
     rules: 'Golpe veloz: puede atacar el turno en que entra en juego.',
     flavor: 'Del barco a la orilla sin mojarse el cinturón.',
     keywords: ['swift-strike'], collectorNumber: 154, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -1641,7 +1641,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'draugr-del-tumulo', name: 'Draugr del Túmulo', faction: 'fimbul', type: 'unit', subtype: 'No muerto',
-    rarity: 'rare', cost: factionCost('fimbul', 2, 1), attack: 4, health: 5, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('fimbul', 2, 2), attack: 4, health: 5, range: 1, movement: 1,
     rules: 'No puede ser aturdido. Furor: gana Perforar.',
     flavor: 'Se quedó a cuidar el oro. Nadie le ha dicho que ya puede parar.',
     keywords: [], collectorNumber: 155, aiTags: ['durable', 'furor'], unique: false,
@@ -1651,7 +1651,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'jarl-de-la-costa', name: 'Jarl de la Costa', faction: 'fimbul', type: 'unit', subtype: 'Soldado',
-    rarity: 'rare', cost: factionCost('fimbul', 1, 2), attack: 4, health: 4, range: 1, movement: 2,
+    rarity: 'rare', cost: factionCost('fimbul', 1, 3), attack: 4, health: 4, range: 1, movement: 2,
     rules: 'Tus otras unidades tienen Desafío: ganan +1 de Ataque en ese combate.',
     flavor: 'Reparte el botín delante de todos. Por eso le siguen.',
     keywords: [], collectorNumber: 156, aiTags: ['support', 'challenge'], unique: true, effects: [],
@@ -1660,7 +1660,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'herrero-de-los-enanos', name: 'Herrero de los Enanos', faction: 'fimbul', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('fimbul', 2, 1), attack: 2, health: 6, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('fimbul', 2, 2), attack: 2, health: 6, range: 1, movement: 1,
     rules: 'Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.',
     flavor: 'Le pidieron tres regalos imposibles y entregó cuatro.',
     keywords: [], collectorNumber: 157, aiTags: ['support', 'durable'], unique: false,
@@ -1670,7 +1670,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'lobo-de-fenrir', name: 'Lobo de Fenrir', faction: 'fimbul', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('fimbul', 1, 2), attack: 5, health: 3, range: 1, movement: 3,
+    rarity: 'rare', cost: factionCost('fimbul', 1, 3), attack: 5, health: 3, range: 1, movement: 3,
     rules: 'Impulso. Desafío: destruye a la defensora si sobrevive al combate.',
     flavor: 'Hijo del que va a romper la cadena. Practica.',
     keywords: ['impulse'], collectorNumber: 158, aiTags: ['finisher', 'challenge'], unique: true,
@@ -1680,17 +1680,17 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'gigante-de-la-escarcha', name: 'Gigante de la Escarcha', faction: 'fimbul', type: 'unit', subtype: 'Gigante',
-    rarity: 'mythic', cost: factionCost('fimbul', 2, 3), attack: 7, health: 7, range: 1, movement: 1,
-    rules: 'Perforar. Furor: al final de tu turno, inflige 2 de daño a todas las unidades enemigas.',
+    rarity: 'mythic', cost: factionCost('fimbul', 2, 4), attack: 7, health: 7, range: 1, movement: 1,
+    rules: 'Perforar. Furor: al final de tu turno, inflige 1 de daño a todas las unidades enemigas.',
     flavor: 'Vino del norte del norte, donde ya no hay nombres para los sitios.',
     keywords: ['pierce'], collectorNumber: 159, aiTags: ['finisher', 'furor'], unique: true,
-    effects: [{ kind: 'passive', id: 'furor-upkeep-damage-all-enemies', value: 2 }],
+    effects: [{ kind: 'passive', id: 'furor-upkeep-damage-all-enemies', value: 1 }],
     vfx: { summonEffect: 'frost-giant-stomp', impactEffect: 'glacial-slam' },
     set: FIMBUL_SET,
   }),
   defineCard({
     id: 'valquiria-de-la-eleccion', name: 'Valquiria de la Elección', faction: 'fimbul', type: 'unit', subtype: 'Celestial',
-    rarity: 'rare', cost: factionCost('fimbul', 1, 2), attack: 4, health: 4, range: 1, movement: 3,
+    rarity: 'rare', cost: factionCost('fimbul', 1, 3), attack: 4, health: 4, range: 1, movement: 3,
     rules: 'Volador. Desafío: cura 3 a tu Nexo.',
     flavor: 'Baja al final, cuando ya está claro quién ha merecido qué.',
     keywords: ['flying'], collectorNumber: 160, aiTags: ['support', 'challenge'], unique: false,
@@ -1700,7 +1700,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'serpiente-del-mundo', name: 'Serpiente del Mundo', faction: 'fimbul', type: 'unit', subtype: 'Dragón',
-    rarity: 'mythic', cost: factionCost('fimbul', 2, 4), attack: 8, health: 6, range: 2, movement: 1,
+    rarity: 'mythic', cost: factionCost('fimbul', 2, 5), attack: 8, health: 6, range: 2, movement: 1,
     rules: 'Al entrar en juego, inflige 3 de daño a todas las demás unidades, aliadas y enemigas.',
     flavor: 'Rodea el mundo y se muerde la cola. El día que suelte, se acaba.',
     keywords: [], collectorNumber: 161, aiTags: ['finisher', 'area-damage'], unique: true,
@@ -1752,7 +1752,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'invierno-de-fimbul', name: 'Invierno de Fimbul', faction: 'fimbul', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('fimbul', 1, 2),
+    rarity: 'rare', cost: factionCost('fimbul', 2, 2),
     rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
     flavor: 'El tercer invierno seguido. Ya nadie cuenta los días.',
     keywords: [], collectorNumber: 166, aiTags: ['area-damage', 'control'], unique: false,
@@ -1762,7 +1762,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'lanza-que-no-falla', name: 'Lanza que no Falla', faction: 'fimbul', type: 'instant', subtype: 'Conjuro',
-    rarity: 'rare', cost: factionCost('fimbul', 2, 1),
+    rarity: 'rare', cost: factionCost('fimbul', 2, 2),
     rules: 'Destruye la unidad enemiga con más Ataque.',
     flavor: 'Se arroja sobre el ejército enemigo antes de empezar. Ya están todos muertos.',
     keywords: [], collectorNumber: 167, aiTags: ['removal'], unique: false,
@@ -1807,7 +1807,7 @@ const fimbulCards: readonly CardDefinition[] = [
   // --- Estructuras ---
   defineCard({
     id: 'muro-de-escudos', name: 'Muro de Escudos', faction: 'fimbul', type: 'structure', subtype: 'Fortaleza',
-    rarity: 'rare', cost: factionCost('fimbul', 1, 2), resistance: 8,
+    rarity: 'rare', cost: factionCost('fimbul', 1, 3), resistance: 8,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a ella.',
     flavor: 'No es una pared. Son cuarenta personas de acuerdo en algo.',
     keywords: ['guard'], collectorNumber: 171, aiTags: ['structure', 'defense'], unique: false, effects: [],
@@ -1816,7 +1816,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'salon-de-los-caidos', name: 'Salón de los Caídos', faction: 'fimbul', type: 'structure', subtype: 'Salón',
-    rarity: 'mythic', cost: factionCost('fimbul', 2, 2), resistance: 7,
+    rarity: 'mythic', cost: factionCost('fimbul', 2, 3), resistance: 7,
     rules: 'Al final de tu turno, si alguna unidad tuya murió este turno, robas 1 carta y curas 2 a tu Nexo.',
     flavor: 'Quinientas cuarenta puertas. Salen ochocientos por cada una.',
     keywords: [], collectorNumber: 172, aiTags: ['structure', 'value'], unique: true,
@@ -1826,7 +1826,7 @@ const fimbulCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'fresno-del-mundo', name: 'Fresno del Mundo', faction: 'fimbul', type: 'structure', subtype: 'Árbol',
-    rarity: 'rare', cost: factionCost('fimbul', 2, 1), resistance: 6,
+    rarity: 'rare', cost: factionCost('fimbul', 2, 2), resistance: 6,
     rules: 'Al final de tu turno, cura 2 a tu Nexo.',
     flavor: 'Tres raíces en tres mundos. Y un ciervo comiéndose las hojas.',
     keywords: [], collectorNumber: 173, aiTags: ['structure', 'heal'], unique: true,
@@ -1927,7 +1927,7 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'asceta-de-la-ceniza', name: 'Asceta de la Ceniza', faction: 'samsara', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('samsara', 2, 1), attack: 1, health: 5, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('samsara', 2), attack: 1, health: 5, range: 1, movement: 1,
     rules: 'Al final de tu turno, cura 2 a tu Nexo por cada unidad tuya destruida este turno.',
     flavor: 'Se sienta donde arden las piras porque allí no le molesta nadie.',
     keywords: [], collectorNumber: 183, aiTags: ['sustain', 'durable'], unique: false,
@@ -1966,7 +1966,7 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'rakshasa-de-la-noche', name: 'Rakshasa de la Noche', faction: 'samsara', type: 'unit', subtype: 'Horror',
-    rarity: 'rare', cost: factionCost('samsara', 2, 2), attack: 5, health: 4, range: 1, movement: 2,
+    rarity: 'rare', cost: factionCost('samsara', 2, 1), attack: 5, health: 4, range: 1, movement: 2,
     rules: 'Vínculo vital. Avatar: si ya murió una unidad tuya este turno, el rival descarta 1 carta al entrar.',
     flavor: 'De día es un consejero cortés. De noche cambia de opinión.',
     keywords: ['lifelink'], collectorNumber: 187, aiTags: ['avatar', 'disruption'], unique: false,
@@ -2005,7 +2005,7 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'danzante-de-la-destruccion', name: 'Danzante de la Destrucción', faction: 'samsara', type: 'unit', subtype: 'Celestial',
-    rarity: 'mythic', cost: factionCost('samsara', 2, 4), attack: 7, health: 7, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('samsara', 2, 3), attack: 7, health: 7, range: 1, movement: 1,
     rules: 'Al entrar en juego, destruye TODAS las unidades con 3 o menos de Vida, incluidas las tuyas.',
     flavor: 'El baile no es un final. Es lo que hay que hacer antes de empezar otra vez.',
     keywords: [], collectorNumber: 191, aiTags: ['finisher', 'area-damage'], unique: true,
@@ -2015,7 +2015,7 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'nino-de-la-flauta', name: 'Niño de la Flauta', faction: 'samsara', type: 'unit', subtype: 'Celestial',
-    rarity: 'rare', cost: factionCost('samsara', 1, 2), attack: 2, health: 4, range: 2, movement: 2,
+    rarity: 'rare', cost: factionCost('samsara', 1, 1), attack: 2, health: 4, range: 2, movement: 2,
     rules: 'Tus unidades con Renacer vuelven con +1/+1 adicional.',
     flavor: 'Toca. Y todo el mundo hace lo que ya iba a hacer, pero mejor.',
     keywords: [], collectorNumber: 192, aiTags: ['support', 'renacer'], unique: false,
@@ -2037,7 +2037,7 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'rueda-que-gira', name: 'Rueda que Gira', faction: 'samsara', type: 'instant', subtype: 'Ritual',
-    rarity: 'rare', cost: factionCost('samsara', 1, 2),
+    rarity: 'rare', cost: factionCost('samsara', 1, 1),
     rules: 'Destruye una unidad aliada. Devuélvela a tu mano con +2/+2 permanentes y roba 1 carta.',
     flavor: 'Se rompe para que pueda volver a empezar.',
     keywords: [], collectorNumber: 194, aiTags: ['value', 'sacrifice'], unique: false,
@@ -2068,10 +2068,10 @@ const samsaraCards: readonly CardDefinition[] = [
   defineCard({
     id: 'ofrenda-de-fuego', name: 'Ofrenda de Fuego', faction: 'samsara', type: 'instant', subtype: 'Ritual',
     rarity: 'uncommon', cost: factionCost('samsara', 1, 1),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas. Si alguna unidad tuya ha muerto este turno, inflige 4 en su lugar.',
+    rules: 'Inflige 1 de daño a todas las unidades enemigas. Si alguna unidad tuya ha muerto este turno, inflige 3 en su lugar.',
     flavor: 'Al fuego se le da algo antes de pedirle nada.',
     keywords: [], collectorNumber: 197, aiTags: ['area-damage'], unique: false,
-    effects: [{ kind: 'conditional-damage-all-enemies', baseAmount: 2, deathAmount: 4 }],
+    effects: [{ kind: 'conditional-damage-all-enemies', baseAmount: 1, deathAmount: 3 }],
     vfx: { impactEffect: 'fire-offering' },
     set: SAMSARA_SET,
   }),
@@ -2087,7 +2087,7 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'karma', name: 'Karma', faction: 'samsara', type: 'instant', subtype: 'Ritual',
-    rarity: 'mythic', cost: factionCost('samsara', 2, 2),
+    rarity: 'mythic', cost: factionCost('samsara', 2, 1),
     rules: 'Devuelve a tu mano todas tus unidades destruidas este turno, con +1/+1 permanentes.',
     flavor: 'No es castigo ni recompensa. Es contabilidad.',
     keywords: [], collectorNumber: 199, aiTags: ['value', 'renacer'], unique: true,
@@ -2107,11 +2107,11 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'monzon', name: 'Monzón', faction: 'samsara', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('samsara', 1, 2),
-    rules: 'Inflige 3 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rarity: 'rare', cost: factionCost('samsara', 2, 2),
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
     flavor: 'Se espera todo el año. Y aun así llega de golpe.',
     keywords: [], collectorNumber: 201, aiTags: ['area-damage', 'control'], unique: false,
-    effects: [{ kind: 'damage-all-enemies', amount: 3 }, { kind: 'slow-all-enemies', amount: 1 }],
+    effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
     vfx: { impactEffect: 'monsoon-wall' },
     set: SAMSARA_SET,
   }),
@@ -2119,7 +2119,7 @@ const samsaraCards: readonly CardDefinition[] = [
   // --- Estructuras ---
   defineCard({
     id: 'templo-de-la-rueda', name: 'Templo de la Rueda', faction: 'samsara', type: 'structure', subtype: 'Templo',
-    rarity: 'rare', cost: factionCost('samsara', 1, 2), resistance: 6,
+    rarity: 'rare', cost: factionCost('samsara', 1, 1), resistance: 6,
     rules: 'Al final de tu turno, si alguna unidad tuya ha muerto este turno, robas 1 carta.',
     flavor: 'Cada carro tallado en la fachada es una vuelta que ya se dio.',
     keywords: [], collectorNumber: 202, aiTags: ['structure', 'draw'], unique: false,
@@ -2168,7 +2168,7 @@ const samsaraCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'montana-batida', name: 'Montaña Batida', faction: 'samsara', type: 'structure', subtype: 'Montaña',
-    rarity: 'mythic', cost: factionCost('samsara', 2, 2), resistance: 7,
+    rarity: 'mythic', cost: factionCost('samsara', 2, 1), resistance: 7,
     rules: 'Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.',
     flavor: 'La usaron de batidor para sacarle néctar al mar. Sigue mareada.',
     keywords: [], collectorNumber: 207, aiTags: ['structure', 'buff'], unique: true,
@@ -2192,7 +2192,7 @@ const jadeCards: readonly CardDefinition[] = [
   // --- Unidades ---
   defineCard({
     id: 'guardia-de-terracota', name: 'Guardia de Terracota', faction: 'jade', type: 'unit', subtype: 'Constructo',
-    rarity: 'common', cost: factionCost('jade', 1, 1), attack: 2, health: 4, range: 1, movement: 1, element: 'tierra',
+    rarity: 'common', cost: factionCost('jade', 1, 2), attack: 2, health: 4, range: 1, movement: 1, element: 'tierra',
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'Lleva dos mil años en formación. No ha roto filas.',
     keywords: ['guard'], collectorNumber: 209, aiTags: ['defense'], unique: false, effects: [],
@@ -2201,7 +2201,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'grulla-mensajera', name: 'Grulla Mensajera', faction: 'jade', type: 'unit', subtype: 'Ave',
-    rarity: 'common', cost: factionCost('jade', 1, 1), attack: 2, health: 2, range: 1, movement: 3, element: 'metal',
+    rarity: 'common', cost: factionCost('jade', 1, 2), attack: 2, health: 2, range: 1, movement: 3, element: 'metal',
     rules: 'Volador. Al entrar en juego, escruta 1.',
     flavor: 'Lleva la respuesta antes de que termines la pregunta.',
     keywords: ['flying'], collectorNumber: 210, aiTags: ['utility', 'fast'], unique: false,
@@ -2211,7 +2211,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'jinete-de-la-estepa', name: 'Jinete de la Estepa', faction: 'jade', type: 'unit', subtype: 'Soldado',
-    rarity: 'common', cost: factionCost('jade', 1, 1), attack: 3, health: 2, range: 1, movement: 3, element: 'madera',
+    rarity: 'common', cost: factionCost('jade', 1, 2), attack: 3, health: 2, range: 1, movement: 3, element: 'madera',
     rules: 'Impulso: puede moverse el turno en que entra en juego.',
     flavor: 'Llegó desde el norte y no piensa explicar cómo.',
     keywords: ['impulse'], collectorNumber: 211, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -2220,7 +2220,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'funcionario-del-censo', name: 'Funcionario del Censo', faction: 'jade', type: 'unit', subtype: 'Humanoide',
-    rarity: 'common', cost: factionCost('jade', 1), attack: 1, health: 3, range: 1, movement: 1, element: 'agua',
+    rarity: 'common', cost: factionCost('jade', 1, 1), attack: 1, health: 3, range: 1, movement: 1, element: 'agua',
     rules: 'Al entrar en juego, robas 1 carta y descartas 1.',
     flavor: 'Anota a los vivos, a los muertos y a los que están en ello.',
     keywords: [], collectorNumber: 212, aiTags: ['utility', 'draw'], unique: false,
@@ -2230,7 +2230,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'arquero-de-la-muralla', name: 'Arquero de la Muralla', faction: 'jade', type: 'unit', subtype: 'Soldado',
-    rarity: 'uncommon', cost: factionCost('jade', 1, 1), attack: 2, health: 3, range: 3, movement: 1, element: 'metal',
+    rarity: 'uncommon', cost: factionCost('jade', 1, 2), attack: 2, health: 3, range: 3, movement: 1, element: 'metal',
     rules: 'Sin reglas especiales: solo alcance y vigilancia.',
     flavor: 'Ve venir el problema con dos días de antelación.',
     keywords: [], collectorNumber: 213, aiTags: ['ranged'], unique: false, effects: [],
@@ -2239,7 +2239,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'alquimista-del-cinabrio', name: 'Alquimista del Cinabrio', faction: 'jade', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('jade', 1, 1), attack: 2, health: 3, range: 2, movement: 1, element: 'fuego',
+    rarity: 'uncommon', cost: factionCost('jade', 1, 2), attack: 2, health: 3, range: 2, movement: 1, element: 'fuego',
     rules: 'Mandato: al final de tu turno, cura 2 a tu Nexo.',
     flavor: 'Busca la vida eterna. De momento ha encontrado la pólvora.',
     keywords: [], collectorNumber: 214, aiTags: ['mandate', 'heal'], unique: false,
@@ -2249,7 +2249,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'tigre-blanco-del-oeste', name: 'Tigre Blanco del Oeste', faction: 'jade', type: 'unit', subtype: 'Bestia',
-    rarity: 'uncommon', cost: factionCost('jade', 1, 2), attack: 4, health: 3, range: 1, movement: 2, element: 'metal',
+    rarity: 'uncommon', cost: factionCost('jade', 1, 3), attack: 4, health: 3, range: 1, movement: 2, element: 'metal',
     rules: 'Golpe veloz: puede atacar el turno en que entra en juego.',
     flavor: 'Uno de los cuatro. El que no espera su turno.',
     keywords: ['swift-strike'], collectorNumber: 215, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -2258,7 +2258,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'tortuga-negra-del-norte', name: 'Tortuga Negra del Norte', faction: 'jade', type: 'unit', subtype: 'Bestia',
-    rarity: 'uncommon', cost: factionCost('jade', 1, 2), attack: 1, health: 7, range: 1, movement: 1, element: 'agua',
+    rarity: 'uncommon', cost: factionCost('jade', 1, 3), attack: 1, health: 7, range: 1, movement: 1, element: 'agua',
     rules: 'Guardia. No puede ser aturdida.',
     flavor: 'Otro de los cuatro. Este sí espera.',
     keywords: ['guard'], collectorNumber: 216, aiTags: ['defense', 'durable'], unique: false,
@@ -2268,17 +2268,17 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'ave-bermeja-del-sur', name: 'Ave Bermeja del Sur', faction: 'jade', type: 'unit', subtype: 'Ave',
-    rarity: 'rare', cost: factionCost('jade', 1, 2), attack: 3, health: 4, range: 1, movement: 3, element: 'fuego',
-    rules: 'Volador. Al entrar en juego, inflige 2 de daño a todas las unidades enemigas.',
+    rarity: 'rare', cost: factionCost('jade', 1, 3), attack: 3, health: 4, range: 1, movement: 3, element: 'fuego',
+    rules: 'Volador. Al entrar en juego, inflige 1 de daño a todas las unidades enemigas.',
     flavor: 'El tercero de los cuatro. Trae el verano de golpe.',
     keywords: ['flying'], collectorNumber: 217, aiTags: ['area-damage'], unique: false,
-    effects: [{ kind: 'damage-all-enemies', amount: 2 }],
+    effects: [{ kind: 'damage-all-enemies', amount: 1 }],
     vfx: { summonEffect: 'vermilion-bird-rise', impactEffect: 'phoenix-flare' },
     set: JADE_SET,
   }),
   defineCard({
     id: 'qilin-de-buen-augurio', name: 'Qilin de Buen Augurio', faction: 'jade', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('jade', 2, 1), attack: 3, health: 4, range: 1, movement: 2, element: 'madera',
+    rarity: 'rare', cost: factionCost('jade', 2, 2), attack: 3, health: 4, range: 1, movement: 2, element: 'madera',
     rules: 'Al entrar en juego, reclama el Mandato Celestial.',
     flavor: 'Solo aparece cuando el que gobierna lo merece. Lleva siglos sin salir.',
     keywords: [], collectorNumber: 218, aiTags: ['mandate'], unique: true,
@@ -2288,7 +2288,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'monje-de-la-montana', name: 'Monje de la Montaña', faction: 'jade', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('jade', 1, 1), attack: 3, health: 3, range: 1, movement: 2, element: 'tierra',
+    rarity: 'uncommon', cost: factionCost('jade', 1, 2), attack: 3, health: 3, range: 1, movement: 2, element: 'tierra',
     rules: 'Mandato: gana +2 de Ataque.',
     flavor: 'Baja del monasterio una vez al año, y nunca por gusto.',
     keywords: [], collectorNumber: 219, aiTags: ['mandate', 'combat'], unique: false,
@@ -2298,7 +2298,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'zorra-de-nueve-colas', name: 'Zorra de Nueve Colas', faction: 'jade', type: 'unit', subtype: 'Horror',
-    rarity: 'rare', cost: factionCost('jade', 2, 1), attack: 4, health: 3, range: 1, movement: 2, element: 'fuego',
+    rarity: 'rare', cost: factionCost('jade', 2, 2), attack: 4, health: 3, range: 1, movement: 2, element: 'fuego',
     rules: 'Al entrar en juego, el rival descarta 1 carta. Mandato: descarta 2 en su lugar.',
     flavor: 'Entró en palacio como concubina. Salió como dinastía.',
     keywords: [], collectorNumber: 220, aiTags: ['mandate', 'disruption'], unique: true,
@@ -2311,7 +2311,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'leon-guardian-de-bronce', name: 'León Guardián de Bronce', faction: 'jade', type: 'unit', subtype: 'Constructo',
-    rarity: 'rare', cost: factionCost('jade', 2, 2), attack: 4, health: 6, range: 1, movement: 1, element: 'metal',
+    rarity: 'rare', cost: factionCost('jade', 2, 3), attack: 4, health: 6, range: 1, movement: 1, element: 'metal',
     rules: 'Guardia. Perforar.',
     flavor: 'Uno a cada lado de la puerta. Nadie ha comprobado si se mueven.',
     keywords: ['guard', 'pierce'], collectorNumber: 221, aiTags: ['defense', 'combat'], unique: false, effects: [],
@@ -2320,7 +2320,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'dragon-del-rio-amarillo', name: 'Dragón del Río Amarillo', faction: 'jade', type: 'unit', subtype: 'Dragón',
-    rarity: 'mythic', cost: factionCost('jade', 2, 3), attack: 6, health: 6, range: 2, movement: 2, element: 'agua',
+    rarity: 'mythic', cost: factionCost('jade', 2, 4), attack: 6, health: 6, range: 2, movement: 2, element: 'agua',
     rules: 'Volador. Mandato: además, al entrar, congela 2 turnos a la unidad enemiga con más Ataque.',
     flavor: 'El río lleva su nombre porque él llegó primero.',
     keywords: ['flying'], collectorNumber: 222, aiTags: ['finisher', 'mandate'], unique: true,
@@ -2330,7 +2330,7 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'general-de-los-mil-estandartes', name: 'General de los Mil Estandartes', faction: 'jade', type: 'unit', subtype: 'Soldado',
-    rarity: 'mythic', cost: factionCost('jade', 4, 2), attack: 6, health: 7, range: 1, movement: 2, element: 'tierra',
+    rarity: 'mythic', cost: factionCost('jade', 4, 3), attack: 6, health: 7, range: 1, movement: 2, element: 'tierra',
     rules: 'Al entrar en juego, reclama el Mandato. Mandato: tus otras unidades ganan +1 de Ataque.',
     flavor: 'No pierde batallas. Las aplaza hasta que las gana.',
     keywords: [], collectorNumber: 223, aiTags: ['finisher', 'mandate'], unique: true,
@@ -2392,11 +2392,11 @@ const jadeCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'inundacion-del-rio', name: 'Inundación del Río', faction: 'jade', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('jade', 2, 1),
-    rules: 'Inflige 3 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rarity: 'rare', cost: factionCost('jade', 2, 2),
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
     flavor: 'Se le puso nombre de dolor: el Pesar de China.',
     keywords: [], collectorNumber: 229, aiTags: ['area-damage', 'control'], unique: false,
-    effects: [{ kind: 'damage-all-enemies', amount: 3 }, { kind: 'slow-all-enemies', amount: 1 }],
+    effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
     vfx: { impactEffect: 'river-flood-wall' },
     set: JADE_SET,
   }),
@@ -2437,7 +2437,7 @@ const jadeCards: readonly CardDefinition[] = [
   // --- Estructuras ---
   defineCard({
     id: 'gran-muralla', name: 'Gran Muralla', faction: 'jade', type: 'structure', subtype: 'Fortaleza',
-    rarity: 'rare', cost: factionCost('jade', 1, 2), resistance: 9,
+    rarity: 'rare', cost: factionCost('jade', 1, 3), resistance: 9,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a ella.',
     flavor: 'No se construyó para detener ejércitos, sino para que costara explicarlos.',
     keywords: ['guard'], collectorNumber: 233, aiTags: ['structure', 'defense'], unique: false, effects: [],
@@ -2513,7 +2513,7 @@ const olimpoCards: readonly CardDefinition[] = [
   // --- Unidades ---
   defineCard({
     id: 'hoplita-de-la-falange', name: 'Hoplita de la Falange', faction: 'olimpo', type: 'unit', subtype: 'Soldado',
-    rarity: 'common', cost: factionCost('olimpo', 1, 1), attack: 2, health: 4, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('olimpo', 1, 2), attack: 2, health: 4, range: 1, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'Su escudo cubre el costado del de al lado. Por eso funciona.',
     keywords: ['guard'], collectorNumber: 240, aiTags: ['defense'], unique: false, effects: [],
@@ -2522,7 +2522,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'corredor-de-maraton', name: 'Corredor de Maratón', faction: 'olimpo', type: 'unit', subtype: 'Humanoide',
-    rarity: 'common', cost: factionCost('olimpo', 1), attack: 2, health: 2, range: 1, movement: 3,
+    rarity: 'common', cost: factionCost('olimpo', 1, 1), attack: 2, health: 2, range: 1, movement: 3,
     rules: 'Impulso: puede moverse el turno en que entra en juego.',
     flavor: 'Llegó, dio la noticia y se cayó redondo. Nadie discutió el mensaje.',
     keywords: ['impulse'], collectorNumber: 241, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -2531,7 +2531,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'arquera-de-creta', name: 'Arquera de Creta', faction: 'olimpo', type: 'unit', subtype: 'Soldado',
-    rarity: 'uncommon', cost: factionCost('olimpo', 1, 1), attack: 2, health: 3, range: 3, movement: 1,
+    rarity: 'uncommon', cost: factionCost('olimpo', 1, 2), attack: 2, health: 3, range: 3, movement: 1,
     rules: 'Sin reglas especiales: solo un buen alcance.',
     flavor: 'En su isla se aprende antes a tensar que a leer.',
     keywords: [], collectorNumber: 242, aiTags: ['ranged'], unique: false, effects: [],
@@ -2540,7 +2540,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'oraculo-de-delfos', name: 'Oráculo de Delfos', faction: 'olimpo', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('olimpo', 1, 1), attack: 1, health: 4, range: 2, movement: 1,
+    rarity: 'uncommon', cost: factionCost('olimpo', 1, 2), attack: 1, health: 4, range: 2, movement: 1,
     rules: 'Al final de tu turno, escruta 1. Si tu Hybris es 6 o más, además robas 1 carta.',
     flavor: 'Responde siempre. Entenderla es cosa tuya.',
     keywords: [], collectorNumber: 243, aiTags: ['utility', 'hybris'], unique: false,
@@ -2550,7 +2550,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'escultor-de-marmol', name: 'Escultor de Mármol', faction: 'olimpo', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('olimpo', 1, 1), attack: 1, health: 5, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('olimpo', 1, 2), attack: 1, health: 5, range: 1, movement: 1,
     rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Dice que la figura ya estaba dentro. Él solo quita lo que sobra.',
     keywords: [], collectorNumber: 244, aiTags: ['protection'], unique: false,
@@ -2560,7 +2560,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'centauro-del-pelion', name: 'Centauro del Pelión', faction: 'olimpo', type: 'unit', subtype: 'Bestia',
-    rarity: 'uncommon', cost: factionCost('olimpo', 1, 2), attack: 4, health: 4, range: 2, movement: 2,
+    rarity: 'uncommon', cost: factionCost('olimpo', 1, 3), attack: 4, health: 4, range: 2, movement: 2,
     rules: 'Sin reglas especiales: cuerpo sólido y buen alcance.',
     flavor: 'Enseñó a media docena de héroes. Se arrepiente de la mitad.',
     keywords: [], collectorNumber: 245, aiTags: ['ranged', 'combat'], unique: false, effects: [],
@@ -2569,7 +2569,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'pegaso-de-corinto', name: 'Pegaso de Corinto', faction: 'olimpo', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('olimpo', 1, 2), attack: 3, health: 4, range: 1, movement: 3,
+    rarity: 'rare', cost: factionCost('olimpo', 1, 3), attack: 3, health: 4, range: 1, movement: 3,
     rules: 'Volador. Metamorfosis: si tu Hybris es 8 o más, se convierte en constelación — 5/5 fijos.',
     flavor: 'Lo montaron una vez de más. Ahora está donde no le alcanzan.',
     keywords: ['flying'], collectorNumber: 246, aiTags: ['metamorphosis'], unique: false,
@@ -2579,7 +2579,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'sirena-de-las-rocas', name: 'Sirena de las Rocas', faction: 'olimpo', type: 'unit', subtype: 'Horror',
-    rarity: 'uncommon', cost: factionCost('olimpo', 1, 1), attack: 2, health: 3, range: 2, movement: 1,
+    rarity: 'uncommon', cost: factionCost('olimpo', 1, 2), attack: 2, health: 3, range: 2, movement: 1,
     rules: 'Al entrar en juego, congela una unidad enemiga 1 turno.',
     flavor: 'No canta bonito. Canta lo que cada uno necesita oír.',
     keywords: [], collectorNumber: 247, aiTags: ['control'], unique: false,
@@ -2589,7 +2589,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'medusa-de-mirada-fija', name: 'Medusa de Mirada Fija', faction: 'olimpo', type: 'unit', subtype: 'Horror',
-    rarity: 'rare', cost: factionCost('olimpo', 2, 1), attack: 3, health: 4, range: 2, movement: 1,
+    rarity: 'rare', cost: factionCost('olimpo', 2, 2), attack: 3, health: 4, range: 2, movement: 1,
     rules: 'Cuando ataca, congela al objetivo 1 turno.',
     flavor: 'Fue castigada por algo que le hicieron a ella. Así fue siempre.',
     keywords: [], collectorNumber: 248, aiTags: ['control'], unique: true,
@@ -2599,7 +2599,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'minotauro-del-laberinto', name: 'Minotauro del Laberinto', faction: 'olimpo', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('olimpo', 2, 2), attack: 5, health: 5, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('olimpo', 2, 3), attack: 5, health: 5, range: 1, movement: 1,
     rules: 'Perforar. No puede ser aturdido.',
     flavor: 'Encerrado desde que nació por algo que hizo su madre.',
     keywords: ['pierce'], collectorNumber: 249, aiTags: ['combat', 'durable'], unique: true,
@@ -2609,17 +2609,17 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'quimera-de-licia', name: 'Quimera de Licia', faction: 'olimpo', type: 'unit', subtype: 'Horror',
-    rarity: 'rare', cost: factionCost('olimpo', 2, 2), attack: 5, health: 4, range: 1, movement: 2,
-    rules: 'Al entrar en juego, inflige 2 de daño a todas las unidades enemigas.',
+    rarity: 'rare', cost: factionCost('olimpo', 2, 3), attack: 5, health: 4, range: 1, movement: 2,
+    rules: 'Al entrar en juego, inflige 1 de daño a todas las unidades enemigas.',
     flavor: 'Tres animales que no se ponen de acuerdo en nada salvo en esto.',
     keywords: [], collectorNumber: 250, aiTags: ['area-damage'], unique: true,
-    effects: [{ kind: 'damage-all-enemies', amount: 2 }],
+    effects: [{ kind: 'damage-all-enemies', amount: 1 }],
     vfx: { summonEffect: 'chimera-roar', impactEffect: 'chimera-flame' },
     set: OLIMPO_SET,
   }),
   defineCard({
     id: 'heroe-de-los-doce-trabajos', name: 'Héroe de los Doce Trabajos', faction: 'olimpo', type: 'unit', subtype: 'Soldado',
-    rarity: 'mythic', cost: factionCost('olimpo', 2, 3), attack: 6, health: 6, range: 1, movement: 2,
+    rarity: 'mythic', cost: factionCost('olimpo', 2, 4), attack: 6, health: 6, range: 1, movement: 2,
     rules: 'Golpe veloz. Cada vez que daña al Nexo enemigo, gana +2/+2 permanentes en lugar de +1/+1.',
     flavor: 'Le pusieron doce tareas imposibles para que aprendiera humildad. No funcionó.',
     keywords: ['swift-strike'], collectorNumber: 251, aiTags: ['finisher', 'hybris'], unique: true,
@@ -2629,7 +2629,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'hidra-de-lerna', name: 'Hidra de Lerna', faction: 'olimpo', type: 'unit', subtype: 'Horror',
-    rarity: 'mythic', cost: factionCost('olimpo', 2, 3), attack: 4, health: 7, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('olimpo', 2, 4), attack: 4, health: 7, range: 1, movement: 1,
     rules: 'Metamorfosis: si sobrevive a un turno herida, gana +2/+2 permanentes. Puede repetirse.',
     flavor: 'Por cada cabeza que le quitas le salen dos. Nadie trae suficiente fuego.',
     keywords: [], collectorNumber: 252, aiTags: ['metamorphosis', 'durable'], unique: true,
@@ -2639,7 +2639,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'sacerdotisa-de-eleusis', name: 'Sacerdotisa de Eleusis', faction: 'olimpo', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('olimpo', 1, 2), attack: 2, health: 5, range: 2, movement: 1,
+    rarity: 'rare', cost: factionCost('olimpo', 1, 3), attack: 2, health: 5, range: 2, movement: 1,
     rules: 'Al final de tu turno, cura a tu Nexo tanta Vida como la mitad de tu Hybris, redondeando hacia abajo.',
     flavor: 'Lo que se ve dentro no se cuenta fuera. Por eso no sabemos nada.',
     keywords: [], collectorNumber: 253, aiTags: ['hybris', 'heal'], unique: false,
@@ -2649,7 +2649,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'titan-encadenado', name: 'Titán Encadenado', faction: 'olimpo', type: 'unit', subtype: 'Gigante',
-    rarity: 'mythic', cost: factionCost('olimpo', 4, 2), attack: 8, health: 8, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('olimpo', 4, 3), attack: 8, health: 8, range: 1, movement: 1,
     rules: 'No puede atacar mientras tu Hybris sea 3 o menos.',
     flavor: 'Le dio el fuego a la gente. Lleva pagándolo desde entonces.',
     keywords: [], collectorNumber: 254, aiTags: ['finisher', 'hybris'], unique: true,
@@ -2721,11 +2721,11 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'tempestad-del-egeo', name: 'Tempestad del Egeo', faction: 'olimpo', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('olimpo', 2, 1),
-    rules: 'Inflige 3 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rarity: 'rare', cost: factionCost('olimpo', 2, 2),
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
     flavor: 'Diez años para volver a casa. Casi todos fueron por esto.',
     keywords: [], collectorNumber: 261, aiTags: ['area-damage', 'control'], unique: false,
-    effects: [{ kind: 'damage-all-enemies', amount: 3 }, { kind: 'slow-all-enemies', amount: 1 }],
+    effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
     vfx: { impactEffect: 'aegean-storm' },
     set: OLIMPO_SET,
   }),
@@ -2753,7 +2753,7 @@ const olimpoCards: readonly CardDefinition[] = [
   // --- Estructuras ---
   defineCard({
     id: 'templo-de-columnas', name: 'Templo de Columnas', faction: 'olimpo', type: 'structure', subtype: 'Templo',
-    rarity: 'rare', cost: factionCost('olimpo', 1, 2), resistance: 6,
+    rarity: 'rare', cost: factionCost('olimpo', 1, 3), resistance: 6,
     rules: 'Al final de tu turno, si tu Hybris es 6 o más, tu Nexo pierde 1 de Vida menos por la desmesura.',
     flavor: 'Se paga un templo cuando ya se ha ofendido a alguien.',
     keywords: [], collectorNumber: 264, aiTags: ['structure', 'hybris'], unique: false,
@@ -2763,7 +2763,7 @@ const olimpoCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'muralla-ciclopea', name: 'Muralla Ciclópea', faction: 'olimpo', type: 'structure', subtype: 'Fortaleza',
-    rarity: 'rare', cost: factionCost('olimpo', 1, 2), resistance: 8,
+    rarity: 'rare', cost: factionCost('olimpo', 1, 3), resistance: 8,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a ella.',
     flavor: 'Nadie recuerda quién movió esas piedras. De ahí el nombre.',
     keywords: ['guard'], collectorNumber: 265, aiTags: ['structure', 'defense'], unique: false, effects: [],
@@ -2826,7 +2826,7 @@ const solCards: readonly CardDefinition[] = [
   // --- Unidades ---
   defineCard({
     id: 'cargador-de-tributo', name: 'Cargador de Tributo', faction: 'sol', type: 'unit', subtype: 'Humanoide',
-    rarity: 'common', cost: factionCost('sol', 1), attack: 1, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('sol', 1, 1), attack: 1, health: 2, range: 1, movement: 2,
     rules: 'Cuando esta unidad es sacrificada, robas 1 carta.',
     flavor: 'Trae cacao, plumas y sal desde la costa. Y algo más, si hace falta.',
     keywords: [], collectorNumber: 271, aiTags: ['sacrifice-fuel'], unique: false,
@@ -2836,7 +2836,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'guerrero-aguila', name: 'Guerrero Águila', faction: 'sol', type: 'unit', subtype: 'Soldado',
-    rarity: 'common', cost: factionCost('sol', 1, 1), attack: 3, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('sol', 1, 2), attack: 3, health: 2, range: 1, movement: 2,
     rules: 'Impulso: puede moverse el turno en que entra en juego.',
     flavor: 'El sol lo eligió por la mañana. Por la tarde ya había cumplido.',
     keywords: ['impulse'], collectorNumber: 272, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -2854,7 +2854,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'perro-guia-del-inframundo', name: 'Perro Guía del Inframundo', faction: 'sol', type: 'unit', subtype: 'Bestia',
-    rarity: 'common', cost: factionCost('sol', 1), attack: 2, health: 1, range: 1, movement: 3,
+    rarity: 'common', cost: factionCost('sol', 1, 1), attack: 2, health: 1, range: 1, movement: 3,
     rules: 'Impulso. Cuando esta unidad es sacrificada, cura 2 a tu Nexo.',
     flavor: 'Cruza el río con quien sea. Solo hay que caerle bien.',
     keywords: ['impulse'], collectorNumber: 274, aiTags: ['sacrifice-fuel', 'fast'], unique: false,
@@ -2864,7 +2864,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'arquero-de-chinampa', name: 'Arquero de Chinampa', faction: 'sol', type: 'unit', subtype: 'Soldado',
-    rarity: 'uncommon', cost: factionCost('sol', 1, 1), attack: 2, health: 3, range: 3, movement: 1,
+    rarity: 'uncommon', cost: factionCost('sol', 1, 2), attack: 2, health: 3, range: 3, movement: 1,
     rules: 'Sin reglas especiales: solo un buen alcance.',
     flavor: 'Dispara desde el maíz, y el maíz no se mueve de sitio.',
     keywords: [], collectorNumber: 275, aiTags: ['ranged'], unique: false, effects: [],
@@ -2883,7 +2883,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'tejedora-de-plumas', name: 'Tejedora de Plumas', faction: 'sol', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('sol', 1, 1), attack: 1, health: 4, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('sol', 1, 2), attack: 1, health: 4, range: 1, movement: 1,
     rules: 'Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.',
     flavor: 'Cada pluma va en su sitio. Tarda un año en hacer un escudo.',
     keywords: [], collectorNumber: 277, aiTags: ['protection'], unique: false,
@@ -2893,7 +2893,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'mensajero-de-obsidiana', name: 'Mensajero de Obsidiana', faction: 'sol', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('sol', 1, 1), attack: 3, health: 2, range: 1, movement: 3,
+    rarity: 'uncommon', cost: factionCost('sol', 1, 2), attack: 3, health: 2, range: 1, movement: 3,
     rules: 'Golpe veloz.',
     flavor: 'De la costa a la ciudad en un día. Se reparten el camino.',
     keywords: ['swift-strike'], collectorNumber: 278, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -2902,7 +2902,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'sacerdote-del-templo-mayor', name: 'Sacerdote del Templo Mayor', faction: 'sol', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('sol', 2, 1), attack: 2, health: 5, range: 2, movement: 1,
+    rarity: 'rare', cost: factionCost('sol', 2, 2), attack: 2, health: 5, range: 2, movement: 1,
     rules: 'Tus Sacrificios cuentan doble para la Cuenta del Sol.',
     flavor: 'Lleva la cuenta de todo. Sobre todo de lo que falta.',
     keywords: [], collectorNumber: 279, aiTags: ['sun-count', 'support'], unique: true,
@@ -2912,7 +2912,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'danzante-del-fuego-nuevo', name: 'Danzante del Fuego Nuevo', faction: 'sol', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('sol', 2, 1), attack: 4, health: 3, range: 1, movement: 2,
+    rarity: 'rare', cost: factionCost('sol', 2, 2), attack: 4, health: 3, range: 1, movement: 2,
     rules: 'Cuando ataca, gana +1 de Ataque hasta el final del turno por cada punto de Cuenta del Sol por encima de 5.',
     flavor: 'Baila cada cincuenta y dos años. Se prepara los otros cincuenta y uno.',
     keywords: [], collectorNumber: 280, aiTags: ['sun-count', 'combat'], unique: true,
@@ -2922,7 +2922,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'colibri-del-sur', name: 'Colibrí del Sur', faction: 'sol', type: 'unit', subtype: 'Ave',
-    rarity: 'rare', cost: factionCost('sol', 1, 2), attack: 4, health: 2, range: 1, movement: 3,
+    rarity: 'rare', cost: factionCost('sol', 1, 3), attack: 4, health: 2, range: 1, movement: 3,
     rules: 'Volador. Sacrificio: al entrar en juego, gana +2/+2 permanentes.',
     flavor: 'Los guerreros muertos vuelven así. Pequeños y furiosos.',
     keywords: ['flying'], collectorNumber: 281, aiTags: ['sacrifice', 'aggressive'], unique: true,
@@ -2932,7 +2932,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'monolito-viviente', name: 'Monolito Viviente', faction: 'sol', type: 'unit', subtype: 'Constructo',
-    rarity: 'rare', cost: factionCost('sol', 2, 2), attack: 5, health: 6, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('sol', 2, 3), attack: 5, health: 6, range: 1, movement: 1,
     rules: 'Guardia. Perforar.',
     flavor: 'Lo tallaron tumbado. Nadie recuerda haberlo puesto de pie.',
     keywords: ['guard', 'pierce'], collectorNumber: 282, aiTags: ['defense', 'combat'], unique: false, effects: [],
@@ -2941,7 +2941,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'senora-de-la-falda-de-jade', name: 'Señora de la Falda de Jade', faction: 'sol', type: 'unit', subtype: 'Celestial',
-    rarity: 'rare', cost: factionCost('sol', 1, 2), attack: 2, health: 5, range: 2, movement: 1,
+    rarity: 'rare', cost: factionCost('sol', 1, 3), attack: 2, health: 5, range: 2, movement: 1,
     rules: 'Al final de tu turno, cura 2 a tu Nexo por cada unidad tuya sacrificada este turno.',
     flavor: 'Los canales de la ciudad son suyos. Los presta.',
     keywords: [], collectorNumber: 283, aiTags: ['sacrifice', 'heal'], unique: true,
@@ -2951,7 +2951,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'serpiente-emplumada', name: 'Serpiente Emplumada', faction: 'sol', type: 'unit', subtype: 'Dragón',
-    rarity: 'mythic', cost: factionCost('sol', 2, 3), attack: 6, health: 6, range: 2, movement: 2,
+    rarity: 'mythic', cost: factionCost('sol', 2, 4), attack: 6, health: 6, range: 2, movement: 2,
     rules: 'Volador. Al entrar en juego, robas 1 carta por cada 3 puntos de Cuenta del Sol.',
     flavor: 'Se fue prometiendo que volvería. Lo dijo en serio.',
     keywords: ['flying'], collectorNumber: 284, aiTags: ['finisher', 'sun-count'], unique: true,
@@ -2961,7 +2961,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'tzitzimitl-estrella-caida', name: 'Tzitzimitl, Estrella Caída', faction: 'sol', type: 'unit', subtype: 'Horror',
-    rarity: 'mythic', cost: factionCost('sol', 4, 2), attack: 7, health: 5, range: 1, movement: 2,
+    rarity: 'mythic', cost: factionCost('sol', 4, 3), attack: 7, health: 5, range: 1, movement: 2,
     rules: 'Sacrificio: al entrar en juego, destruye la unidad enemiga con más Ataque.',
     flavor: 'Baja cuando el sol se apaga. A comprobar si vuelve.',
     keywords: [], collectorNumber: 285, aiTags: ['sacrifice', 'finisher'], unique: true,
@@ -2983,11 +2983,11 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'lluvia-de-obsidiana', name: 'Lluvia de Obsidiana', faction: 'sol', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('sol', 2, 1),
-    rules: 'Inflige 3 de daño a todas las unidades enemigas.',
+    rarity: 'rare', cost: factionCost('sol', 1, 2),
+    rules: 'Inflige 2 de daño a todas las unidades enemigas.',
     flavor: 'Cae del cielo y corta al caer. Después hay que barrerla.',
     keywords: [], collectorNumber: 287, aiTags: ['area-damage'], unique: false,
-    effects: [{ kind: 'damage-all-enemies', amount: 3 }],
+    effects: [{ kind: 'damage-all-enemies', amount: 2 }],
     vfx: { impactEffect: 'obsidian-rain' },
     set: SOL_SET,
   }),
@@ -3053,11 +3053,11 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'cuenta-de-los-dias', name: 'Cuenta de los Días', faction: 'sol', type: 'instant', subtype: 'Ritual',
-    rarity: 'mythic', cost: factionCost('sol', 2, 2),
-    rules: 'Inflige a cada unidad enemiga daño igual a tu Cuenta del Sol, hasta un máximo de 6.',
+    rarity: 'mythic', cost: factionCost('sol', 2, 3),
+    rules: 'Inflige a cada unidad enemiga daño igual a tu Cuenta del Sol, hasta un máximo de 4.',
     flavor: 'Todos los días están contados desde antes de empezar.',
     keywords: [], collectorNumber: 294, aiTags: ['sun-count', 'finisher'], unique: true,
-    effects: [{ kind: 'damage-all-enemies-by-sun-count', cap: 6 }],
+    effects: [{ kind: 'damage-all-enemies-by-sun-count', cap: 4 }],
     vfx: { impactEffect: 'calendar-stone-glow' },
     set: SOL_SET,
   }),
@@ -3075,7 +3075,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'piedra-del-sol', name: 'Piedra del Sol', faction: 'sol', type: 'structure', subtype: 'Monolito',
-    rarity: 'rare', cost: factionCost('sol', 2, 1), resistance: 6,
+    rarity: 'rare', cost: factionCost('sol', 2, 2), resistance: 6,
     rules: 'Tu Cuenta del Sol empieza en 2. Al final de tu turno, escruta 1.',
     flavor: 'No es un calendario. Es un recibo.',
     keywords: [], collectorNumber: 296, aiTags: ['structure', 'sun-count'], unique: true,
@@ -3095,7 +3095,7 @@ const solCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'muro-de-craneos', name: 'Muro de Cráneos', faction: 'sol', type: 'structure', subtype: 'Fortaleza',
-    rarity: 'rare', cost: factionCost('sol', 2, 1), resistance: 8,
+    rarity: 'rare', cost: factionCost('sol', 2, 2), resistance: 8,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a ella.',
     flavor: 'Cada uno tuvo un nombre. La pared entera es una lista.',
     keywords: ['guard'], collectorNumber: 298, aiTags: ['structure', 'defense'], unique: false, effects: [],
@@ -3138,7 +3138,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   // --- Unidades ---
   defineCard({
     id: 'chupacabras', name: 'Chupacabras', faction: 'bestiario', type: 'unit', subtype: 'Horror',
-    rarity: 'common', cost: factionCost('bestiario', 1), attack: 2, health: 1, range: 1, movement: 3,
+    rarity: 'common', cost: factionCost('bestiario', 1, 1), attack: 2, health: 1, range: 1, movement: 3,
     rules: 'Impulso: puede moverse el turno en que entra en juego.',
     flavor: 'Los rebaños lo notan antes que los perros.',
     keywords: ['impulse'], collectorNumber: 302, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -3147,7 +3147,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'yeti-de-la-cumbre', name: 'Yeti de la Cumbre', faction: 'bestiario', type: 'unit', subtype: 'Bestia',
-    rarity: 'common', cost: factionCost('bestiario', 1, 1), attack: 2, health: 5, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('bestiario', 1, 2), attack: 2, health: 5, range: 1, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'Las huellas siempre van hacia arriba. Nunca hacia abajo.',
     keywords: ['guard'], collectorNumber: 303, aiTags: ['defense'], unique: false, effects: [],
@@ -3156,7 +3156,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'viborno-alado', name: 'Viborno Alado', faction: 'bestiario', type: 'unit', subtype: 'Dragón',
-    rarity: 'uncommon', cost: factionCost('bestiario', 1, 1), attack: 3, health: 3, range: 1, movement: 3,
+    rarity: 'uncommon', cost: factionCost('bestiario', 1, 2), attack: 3, health: 3, range: 1, movement: 3,
     rules: 'Volador: puede moverse y atacar ignorando otras unidades.',
     flavor: 'No escupe fuego. No le hace falta.',
     keywords: ['flying'], collectorNumber: 304, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
@@ -3165,7 +3165,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'manticora-del-desfiladero', name: 'Mantícora del Desfiladero', faction: 'bestiario', type: 'unit', subtype: 'Horror',
-    rarity: 'uncommon', cost: factionCost('bestiario', 1, 1), attack: 3, health: 3, range: 1, movement: 2,
+    rarity: 'uncommon', cost: factionCost('bestiario', 1, 2), attack: 3, health: 3, range: 1, movement: 2,
     rules: 'Aturdir: la unidad que golpea no podrá atacar en su próximo turno.',
     flavor: 'Cara casi humana. Es lo primero que dejas de notar.',
     keywords: ['stun'], collectorNumber: 305, aiTags: ['control', 'combat'], unique: false, effects: [],
@@ -3174,7 +3174,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'esfinge-del-umbral', name: 'Esfinge del Umbral', faction: 'bestiario', type: 'unit', subtype: 'Horror',
-    rarity: 'uncommon', cost: factionCost('bestiario', 1, 1), attack: 2, health: 5, range: 2, movement: 1,
+    rarity: 'uncommon', cost: factionCost('bestiario', 1, 3), attack: 2, health: 5, range: 2, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a ella.',
     flavor: 'Hace una sola pregunta. La segunda ya no la respondes tú.',
     keywords: ['guard'], collectorNumber: 306, aiTags: ['defense', 'ranged'], unique: false, effects: [],
@@ -3183,7 +3183,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'cancerbero', name: 'Cancerbero', faction: 'bestiario', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('bestiario', 2, 1), attack: 4, health: 5, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('bestiario', 2, 2), attack: 4, health: 5, range: 1, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'Tres cabezas, un solo trabajo: que nadie vuelva a salir.',
     keywords: ['guard'], collectorNumber: 307, aiTags: ['defense', 'combat'], unique: true, effects: [],
@@ -3192,7 +3192,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'anzu-tormenta', name: 'Anzu Tormenta', faction: 'bestiario', type: 'unit', subtype: 'Ave',
-    rarity: 'rare', cost: factionCost('bestiario', 2, 1), attack: 3, health: 4, range: 1, movement: 3,
+    rarity: 'rare', cost: factionCost('bestiario', 2, 2), attack: 3, health: 4, range: 1, movement: 3,
     rules: 'Volador: puede moverse y atacar ignorando otras unidades.',
     flavor: 'Robó las Tablas del Destino. Las devolvió tarde y de mala gana.',
     keywords: ['flying'], collectorNumber: 308, aiTags: ['aggressive', 'fast'], unique: true, effects: [],
@@ -3201,7 +3201,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'roc-de-las-cumbres', name: 'Roc de las Cumbres', faction: 'bestiario', type: 'unit', subtype: 'Ave',
-    rarity: 'rare', cost: factionCost('bestiario', 1, 2), attack: 5, health: 5, range: 1, movement: 3,
+    rarity: 'rare', cost: factionCost('bestiario', 1, 3), attack: 5, health: 5, range: 1, movement: 3,
     rules: 'Volador: puede moverse y atacar ignorando otras unidades.',
     flavor: 'Se lleva elefantes a los polluelos. No exagera nadie al contarlo.',
     keywords: ['flying'], collectorNumber: 309, aiTags: ['aggressive', 'finisher'], unique: true, effects: [],
@@ -3210,7 +3210,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'simurgh-de-plumas-de-cobre', name: 'Simurgh de Plumas de Cobre', faction: 'bestiario', type: 'unit', subtype: 'Celestial',
-    rarity: 'rare', cost: factionCost('bestiario', 2, 1), attack: 3, health: 5, range: 1, movement: 3,
+    rarity: 'rare', cost: factionCost('bestiario', 2, 2), attack: 3, health: 5, range: 1, movement: 3,
     rules: 'Volador. Vínculo vital.',
     flavor: 'Llorar le cuesta una pluma. Sigue teniendo de sobra.',
     keywords: ['flying', 'lifelink'], collectorNumber: 310, aiTags: ['sustain', 'combat'], unique: true, effects: [],
@@ -3219,7 +3219,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'leon-de-piel-de-hierro', name: 'León de Piel de Hierro', faction: 'bestiario', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('bestiario', 1, 2), attack: 5, health: 3, range: 1, movement: 2,
+    rarity: 'rare', cost: factionCost('bestiario', 1, 3), attack: 5, health: 3, range: 1, movement: 2,
     rules: 'Golpe veloz: puede atacar el turno en que entra en juego.',
     flavor: 'Ninguna hoja le ha encontrado nunca el sitio blando.',
     keywords: ['swift-strike'], collectorNumber: 311, aiTags: ['aggressive', 'fast'], unique: true, effects: [],
@@ -3228,7 +3228,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'tarasca-del-rio', name: 'Tarasca del Río', faction: 'bestiario', type: 'unit', subtype: 'Bestia',
-    rarity: 'rare', cost: factionCost('bestiario', 2, 2), attack: 5, health: 6, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('bestiario', 2, 3), attack: 5, health: 6, range: 1, movement: 1,
     rules: 'Guardia. Perforar.',
     flavor: 'Seis patas de oso, caparazón de tortuga y cola de escorpión. Nadie se pone de acuerdo en el resto.',
     keywords: ['guard', 'pierce'], collectorNumber: 312, aiTags: ['defense', 'combat'], unique: true, effects: [],
@@ -3237,7 +3237,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'bakunawa', name: 'Bakunawa', faction: 'bestiario', type: 'unit', subtype: 'Dragón',
-    rarity: 'mythic', cost: factionCost('bestiario', 2, 2), attack: 6, health: 5, range: 2, movement: 2,
+    rarity: 'mythic', cost: factionCost('bestiario', 2, 3), attack: 6, health: 5, range: 2, movement: 2,
     rules: 'Volador. Perforar.',
     flavor: 'Se come la luna despacio. Siempre la devuelve, siempre tarde.',
     keywords: ['flying', 'pierce'], collectorNumber: 313, aiTags: ['finisher', 'ranged'], unique: true, effects: [],
@@ -3246,7 +3246,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'aspidoquelone', name: 'Aspidoquelone', faction: 'bestiario', type: 'unit', subtype: 'Bestia',
-    rarity: 'mythic', cost: factionCost('bestiario', 2, 2), attack: 3, health: 8, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('bestiario', 2, 3), attack: 3, health: 8, range: 1, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'Los marineros la confunden con una isla. Solo se equivocan una vez.',
     keywords: ['guard'], collectorNumber: 314, aiTags: ['defense', 'durable'], unique: true, effects: [],
@@ -3255,7 +3255,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'kraken-del-abismo', name: 'Kraken del Abismo', faction: 'bestiario', type: 'unit', subtype: 'Horror',
-    rarity: 'mythic', cost: factionCost('bestiario', 2, 3), attack: 8, health: 7, range: 2, movement: 1,
+    rarity: 'mythic', cost: factionCost('bestiario', 2, 5), attack: 8, health: 7, range: 2, movement: 1,
     rules: 'Perforar: el exceso de daño que sobrevive pasa al Nexo enemigo.',
     flavor: 'No hunde barcos. Los toma prestados un momento y se olvida de devolverlos.',
     keywords: ['pierce'], collectorNumber: 315, aiTags: ['finisher', 'ranged'], unique: true, effects: [],
@@ -3264,7 +3264,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'behemot', name: 'Behemot', faction: 'bestiario', type: 'unit', subtype: 'Gigante',
-    rarity: 'mythic', cost: factionCost('bestiario', 2, 4), attack: 8, health: 9, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('bestiario', 2, 5), attack: 8, health: 9, range: 1, movement: 1,
     rules: 'Perforar: el exceso de daño que sobrevive pasa al Nexo enemigo.',
     flavor: 'Come el heno de mil colinas y ninguna se nota más vacía.',
     keywords: ['pierce'], collectorNumber: 316, aiTags: ['finisher', 'durable'], unique: true, effects: [],
@@ -3325,7 +3325,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'estampida', name: 'Estampida', faction: 'bestiario', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('bestiario', 1, 2),
+    rarity: 'rare', cost: factionCost('bestiario', 2, 2),
     rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
     flavor: 'No decide adónde va. Decide que nada se quede quieto.',
     keywords: [], collectorNumber: 322, aiTags: ['area-damage', 'control'], unique: false,
@@ -3440,7 +3440,7 @@ const plagaCards: readonly CardDefinition[] = [
   // --- Unidades ---
   defineCard({
     id: 'mordedor-recien-alzado', name: 'Mordedor Recién Alzado', faction: 'plaga', type: 'unit', subtype: 'No muerto',
-    rarity: 'common', cost: factionCost('plaga', 1, 1), attack: 2, health: 3, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('plaga', 1, 2), attack: 2, health: 3, range: 1, movement: 1,
     rules: 'Contagio: si daña a una unidad enemiga y sobrevive al golpe, queda Infectada.',
     flavor: 'Ayer enterraba a los suyos. Hoy es de los suyos que enterró.',
     keywords: [], collectorNumber: 333, aiTags: ['contagio'], unique: false,
@@ -3450,7 +3450,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'zombi-contagiado', name: 'Zombi Contagiado', faction: 'plaga', type: 'unit', subtype: 'No muerto',
-    rarity: 'common', cost: factionCost('plaga', 1), attack: 2, health: 2, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('plaga', 1, 1), attack: 2, health: 2, range: 1, movement: 1,
     rules: 'Impulso: puede moverse el turno en que entra en juego.',
     flavor: 'No pidió unirse. Ya no es una pregunta que pueda hacerse.',
     keywords: ['impulse'], collectorNumber: 334, aiTags: ['aggressive'], unique: false, effects: [],
@@ -3459,7 +3459,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'enjambre-de-moscas', name: 'Enjambre de Moscas', faction: 'plaga', type: 'unit', subtype: 'Horror',
-    rarity: 'common', cost: factionCost('plaga', 1, 1), attack: 1, health: 2, range: 1, movement: 3,
+    rarity: 'common', cost: factionCost('plaga', 1, 2), attack: 1, health: 2, range: 1, movement: 3,
     rules: 'Volador. Al entrar en juego, escruta 1.',
     flavor: 'Llegan antes que el olor. Siempre llegan antes.',
     keywords: ['flying'], collectorNumber: 335, aiTags: ['utility', 'fast'], unique: false,
@@ -3469,7 +3469,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'paciente-en-cuarentena', name: 'Paciente en Cuarentena', faction: 'plaga', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('plaga', 1, 1), attack: 1, health: 5, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('plaga', 1, 2), attack: 1, health: 5, range: 1, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'La puerta se cerró desde fuera. Nunca ha vuelto a abrirse.',
     keywords: ['guard'], collectorNumber: 336, aiTags: ['defense'], unique: false, effects: [],
@@ -3478,7 +3478,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'enterrador-ciego', name: 'Enterrador Ciego', faction: 'plaga', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('plaga', 1), attack: 1, health: 4, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('plaga', 1, 1), attack: 1, health: 4, range: 1, movement: 1,
     rules: 'Al entrar en juego, escruta 2.',
     flavor: 'Ya no necesita ver para saber dónde cavar.',
     keywords: [], collectorNumber: 337, aiTags: ['utility'], unique: false,
@@ -3488,7 +3488,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'verdugo-podrido', name: 'Verdugo Podrido', faction: 'plaga', type: 'unit', subtype: 'No muerto',
-    rarity: 'uncommon', cost: factionCost('plaga', 1, 1), attack: 3, health: 3, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('plaga', 1, 2), attack: 3, health: 3, range: 1, movement: 1,
     rules: 'Contagio: si daña a una unidad enemiga y sobrevive al golpe, queda Infectada.',
     flavor: 'Ejecutaba en nombre de la ley. Ahora ejecuta sin motivo, y no nota la diferencia.',
     keywords: [], collectorNumber: 338, aiTags: ['contagio', 'combat'], unique: false,
@@ -3498,7 +3498,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'fosa-comun-andante', name: 'Fosa Común Andante', faction: 'plaga', type: 'unit', subtype: 'Horror',
-    rarity: 'uncommon', cost: factionCost('plaga', 2, 1), attack: 3, health: 4, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('plaga', 2, 2), attack: 3, health: 4, range: 1, movement: 1,
     rules: 'Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.',
     flavor: 'Nadie sabe cuántos son ahí dentro. Ella tampoco.',
     keywords: [], collectorNumber: 339, aiTags: ['horda'], unique: false,
@@ -3518,7 +3518,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'alguacil-reanimado', name: 'Alguacil Reanimado', faction: 'plaga', type: 'unit', subtype: 'No muerto',
-    rarity: 'rare', cost: factionCost('plaga', 1, 2), attack: 4, health: 4, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('plaga', 1, 3), attack: 4, health: 4, range: 1, movement: 1,
     rules: 'Golpe veloz: puede atacar el turno en que entra en juego.',
     flavor: 'Sigue llevando la estrella. Ya no representa a nadie.',
     keywords: ['swift-strike'], collectorNumber: 341, aiTags: ['aggressive'], unique: true, effects: [],
@@ -3527,7 +3527,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'medica-de-la-peste', name: 'Médica de la Peste', faction: 'plaga', type: 'unit', subtype: 'Humanoide',
-    rarity: 'rare', cost: factionCost('plaga', 1, 2), attack: 2, health: 4, range: 2, movement: 1,
+    rarity: 'rare', cost: factionCost('plaga', 1, 3), attack: 2, health: 4, range: 2, movement: 1,
     rules: 'Tus otras unidades tienen Contagio mientras esta siga en juego.',
     flavor: 'Llegó a curar. Se quedó a entender por qué no podía.',
     keywords: [], collectorNumber: 342, aiTags: ['contagio', 'support'], unique: true,
@@ -3537,7 +3537,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'golem-de-carne-cosida', name: 'Gólem de Carne Cosida', faction: 'plaga', type: 'unit', subtype: 'Constructo',
-    rarity: 'rare', cost: factionCost('plaga', 2, 2), attack: 5, health: 6, range: 1, movement: 1,
+    rarity: 'rare', cost: factionCost('plaga', 2, 3), attack: 5, health: 6, range: 1, movement: 1,
     rules: 'Guardia. Perforar.',
     flavor: 'Ninguna de las partes lo eligió. El conjunto tampoco pregunta.',
     keywords: ['guard', 'pierce'], collectorNumber: 343, aiTags: ['defense', 'combat'], unique: true, effects: [],
@@ -3546,7 +3546,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'turba-devoradora', name: 'Turba Devoradora', faction: 'plaga', type: 'unit', subtype: 'Horror',
-    rarity: 'rare', cost: factionCost('plaga', 2, 1), attack: 4, health: 4, range: 1, movement: 2,
+    rarity: 'rare', cost: factionCost('plaga', 2, 2), attack: 4, health: 4, range: 1, movement: 2,
     rules: 'Horda: al entrar en juego, gana +1/+1 permanentes por cada otra unidad tuya con Horda en el tablero.',
     flavor: 'No se detiene a contar cuántos quedan. Nunca son los últimos.',
     keywords: [], collectorNumber: 344, aiTags: ['horda'], unique: true,
@@ -3556,7 +3556,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'alcalde-caido', name: 'Alcalde Caído', faction: 'plaga', type: 'unit', subtype: 'No muerto',
-    rarity: 'mythic', cost: factionCost('plaga', 3, 2), attack: 6, health: 6, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('plaga', 3, 3), attack: 6, health: 6, range: 1, movement: 1,
     rules: 'Al entrar en juego, infecta a todas las unidades enemigas.',
     flavor: 'Prometió protegerlos a todos. Técnicamente, cumplió.',
     keywords: [], collectorNumber: 345, aiTags: ['contagio', 'finisher'], unique: true,
@@ -3566,7 +3566,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'horda-sin-fin', name: 'Horda sin Fin', faction: 'plaga', type: 'unit', subtype: 'Horror',
-    rarity: 'mythic', cost: factionCost('plaga', 3, 2), attack: 5, health: 7, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('plaga', 3, 3), attack: 5, health: 7, range: 1, movement: 1,
     rules: 'Cuando una unidad Infectada enemiga muere, esta unidad gana +1/+1 permanentes.',
     flavor: 'Cuenta cada uno que cae. Nunca en voz alta.',
     keywords: [], collectorNumber: 346, aiTags: ['contagio', 'scaling'], unique: true,
@@ -3576,7 +3576,7 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'titan-de-la-plaga', name: 'Titán de la Plaga', faction: 'plaga', type: 'unit', subtype: 'Horror',
-    rarity: 'mythic', cost: factionCost('plaga', 4, 2), attack: 8, health: 8, range: 1, movement: 1,
+    rarity: 'mythic', cost: factionCost('plaga', 4, 3), attack: 8, health: 8, range: 1, movement: 1,
     rules: 'Perforar. Contagio: si daña a una unidad enemiga y sobrevive al golpe, queda Infectada.',
     flavor: 'Ya no es una persona. Es lo que queda cuando la enfermedad gana del todo.',
     keywords: ['pierce'], collectorNumber: 347, aiTags: ['finisher', 'contagio'], unique: true,
@@ -3648,11 +3648,11 @@ const plagaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'avalancha-podrida', name: 'Avalancha Podrida', faction: 'plaga', type: 'instant', subtype: 'Cataclismo',
-    rarity: 'rare', cost: factionCost('plaga', 2, 1),
-    rules: 'Inflige 3 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rarity: 'rare', cost: factionCost('plaga', 2, 2),
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
     flavor: 'No corren. No hace falta correr cuando sois tantos.',
     keywords: [], collectorNumber: 354, aiTags: ['area-damage', 'control'], unique: false,
-    effects: [{ kind: 'damage-all-enemies', amount: 3 }, { kind: 'slow-all-enemies', amount: 1 }],
+    effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
     vfx: { impactEffect: 'rotten-landslide' },
     set: PLAGA_SET,
   }),
@@ -3780,7 +3780,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'nadadora-de-arrecife', name: 'Nadadora de Arrecife', faction: 'marea', type: 'unit', subtype: 'Humanoide',
-    rarity: 'common', cost: factionCost('marea', 1, 1), attack: 2, health: 3, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('marea', 1, 2), attack: 2, health: 3, range: 1, movement: 2,
     rules: 'Impulso: puede atacar el turno en que entra en juego.',
     flavor: 'Llega antes que la ola que la empuja.',
     keywords: ['impulse'], collectorNumber: 365, aiTags: ['aggro'], unique: false, effects: [],
@@ -3796,7 +3796,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'lanzarredes', name: 'Lanzarredes', faction: 'marea', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('marea', 1, 1), attack: 2, health: 3, range: 2, movement: 1,
+    rarity: 'uncommon', cost: factionCost('marea', 1, 2), attack: 2, health: 3, range: 2, movement: 1,
     rules: 'Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.',
     flavor: 'No hace falta matarlo. Basta con que esté en otro sitio.',
     keywords: [], collectorNumber: 367, aiTags: ['ranged', 'control'], unique: false,
@@ -3805,7 +3805,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'remora-oportunista', name: 'Rémora Oportunista', faction: 'marea', type: 'unit', subtype: 'Bestia',
-    rarity: 'common', cost: factionCost('marea', 1, 0), attack: 2, health: 1, range: 1, movement: 3,
+    rarity: 'common', cost: factionCost('marea', 1, 1), attack: 2, health: 1, range: 1, movement: 3,
     rules: 'Golpe veloz: hiere antes que su objetivo cuando ataca.',
     flavor: 'Come de lo que otros matan y nunca da las gracias.',
     keywords: ['swift-strike'], collectorNumber: 368, aiTags: ['aggro'], unique: false, effects: [],
@@ -3813,7 +3813,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'crustaceo-acorazado', name: 'Crustáceo Acorazado', faction: 'marea', type: 'unit', subtype: 'Bestia',
-    rarity: 'common', cost: factionCost('marea', 1, 1), attack: 2, health: 4, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('marea', 1, 2), attack: 2, health: 4, range: 1, movement: 1,
     rules: 'Guardia. No puede ser empujado.',
     flavor: 'Se agarra al fondo y deja que el mar se canse primero.',
     keywords: ['guard'], collectorNumber: 369, aiTags: ['defender'], unique: false,
@@ -3840,7 +3840,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'nautilo-blindado', name: 'Nautilo Blindado', faction: 'marea', type: 'unit', subtype: 'Bestia',
-    rarity: 'uncommon', cost: factionCost('marea', 1, 2), attack: 2, health: 6, range: 1, movement: 1,
+    rarity: 'uncommon', cost: factionCost('marea', 1, 3), attack: 2, health: 6, range: 1, movement: 1,
     rules: 'Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.',
     flavor: 'La espiral es la forma que el mar aprueba.',
     keywords: ['guard'], collectorNumber: 372, aiTags: ['defender'], unique: false,
@@ -3849,7 +3849,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'ahogado-rencoroso', name: 'Ahogado Rencoroso', faction: 'marea', type: 'unit', subtype: 'No muerto',
-    rarity: 'common', cost: factionCost('marea', 1, 1), attack: 3, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('marea', 1, 2), attack: 3, health: 2, range: 1, movement: 2,
     rules: 'En Bajamar, entra en juego con Impulso.',
     flavor: 'La marea baja siempre devuelve lo que se llevó.',
     keywords: [], collectorNumber: 373, aiTags: ['aggro', 'tide'], unique: false,
@@ -3858,7 +3858,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'mensajera-de-espuma', name: 'Mensajera de Espuma', faction: 'marea', type: 'unit', subtype: 'Ave',
-    rarity: 'uncommon', cost: factionCost('marea', 1, 1), attack: 2, health: 2, range: 1, movement: 3,
+    rarity: 'uncommon', cost: factionCost('marea', 1, 2), attack: 2, health: 2, range: 1, movement: 3,
     rules: 'Volador. Cuando ataca, si es Bajamar robas 1 carta.',
     flavor: 'Trae noticias que nadie pidió.',
     keywords: ['flying'], collectorNumber: 374, aiTags: ['tempo', 'tide'], unique: false,
@@ -3867,7 +3867,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'arponera-de-la-fosa', name: 'Arponera de la Fosa', faction: 'marea', type: 'unit', subtype: 'Guerrera',
-    rarity: 'rare', cost: factionCost('marea', 1, 2), attack: 3, health: 4, range: 2, movement: 1,
+    rarity: 'rare', cost: factionCost('marea', 1, 3), attack: 3, health: 4, range: 2, movement: 1,
     rules: 'Sus ataques a distancia infligen 1 de daño adicional.',
     flavor: 'Aprendió a apuntar donde el agua deforma.',
     keywords: [], collectorNumber: 375, aiTags: ['ranged'], unique: false,
@@ -3894,7 +3894,7 @@ const mareaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'leviatan-de-las-simas', name: 'Leviatán de las Simas', faction: 'marea', type: 'unit', subtype: 'Bestia',
-    rarity: 'mythic', cost: factionCost('marea', 2, 4), attack: 7, health: 7, range: 1, movement: 2,
+    rarity: 'mythic', cost: factionCost('marea', 2, 5), attack: 7, health: 7, range: 1, movement: 2,
     rules: 'Al entrar en juego, empuja 2 casillas hacia atrás a todas las unidades enemigas. En Pleamar, además inflige 1 de daño a cada una.',
     flavor: 'Sube una vez por generación, y nadie cuenta lo mismo.',
     keywords: [], collectorNumber: 378, aiTags: ['finisher', 'control', 'tide'], unique: true,
@@ -4128,7 +4128,7 @@ const forjaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'carguero-oxidado', name: 'Carguero Oxidado', faction: 'forja', type: 'unit', subtype: 'Autómata',
-    rarity: 'common', cost: factionCost('forja', 1, 1), attack: 1, health: 6, range: 1, movement: 1,
+    rarity: 'common', cost: factionCost('forja', 1, 2), attack: 1, health: 6, range: 1, movement: 1,
     rules: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a él.',
     flavor: 'Lleva cuarenta años cargando y aún no se ha quejado.',
     keywords: ['guard'], collectorNumber: 398, aiTags: ['defender'], unique: false, effects: [],
@@ -4144,7 +4144,7 @@ const forjaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'ingeniera-de-campo', name: 'Ingeniera de Campo', faction: 'forja', type: 'unit', subtype: 'Humanoide',
-    rarity: 'uncommon', cost: factionCost('forja', 1, 1), attack: 2, health: 3, range: 2, movement: 2,
+    rarity: 'uncommon', cost: factionCost('forja', 1, 2), attack: 2, health: 3, range: 2, movement: 2,
     rules: 'Al entrar en juego, escruta 1. Si controlas una estructura, roba 1 carta.',
     flavor: 'Los planos siempre estaban bien. Era el mundo el que venía torcido.',
     keywords: [], collectorNumber: 400, aiTags: ['value'], unique: false,
@@ -4171,7 +4171,7 @@ const forjaCards: readonly CardDefinition[] = [
   }),
   defineCard({
     id: 'chatarrero', name: 'Chatarrero', faction: 'forja', type: 'unit', subtype: 'Humanoide',
-    rarity: 'common', cost: factionCost('forja', 1, 0), attack: 2, health: 2, range: 1, movement: 2,
+    rarity: 'common', cost: factionCost('forja', 1, 1), attack: 2, health: 2, range: 1, movement: 2,
     rules: 'Cuando destruye una unidad, gana +1 de Ataque permanente.',
     flavor: 'Todo lo que cae vuelve al taller.',
     keywords: [], collectorNumber: 403, aiTags: ['aggro', 'growth'], unique: false,
@@ -4389,19 +4389,19 @@ const forjaCards: readonly CardDefinition[] = [
 // Mazo inicial de prueba: solo cartas con efectos implementados.
 const orcosCards: readonly CardDefinition[] = [
   defineCard({"id": "fuente-orcos", "name": "Esencia de Ceniza", "faction": "orcos", "type": "mana", "subtype": "Fuente", "rarity": "common", "cost": {"generic": 0, "colored": {}}, "rules": "Agota esta fuente: genera 1 de Esencia de Ceniza.", "flavor": "Lo que queda de la hoguera se lleva puesto.", "keywords": [], "collectorNumber": 518, "aiTags": [], "unique": false, "effects": [], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
-  defineCard({"id": "rufian-de-primera-linea", "name": "Rufián de primera línea", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "common", "cost": {"generic": 0, "colored": {"orcos": 1}}, "rules": "Cuando esta unidad es destruida, ganas 1 Trofeo adicional.", "flavor": "Nadie recuerda su nombre. Todos recuerdan dónde cayó.", "keywords": [], "collectorNumber": 519, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-extra-trophy-on-death", "value": 1}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 1, "movement": 2, "range": 1}),
+  defineCard({"id": "rufian-de-primera-linea", "name": "Rufián de primera línea", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "common", "cost": { generic: 1, colored: { orcos: 1 } }, "rules": "Cuando esta unidad es destruida, ganas 1 Trofeo adicional.", "flavor": "Nadie recuerda su nombre. Todos recuerdan dónde cayó.", "keywords": [], "collectorNumber": 519, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-extra-trophy-on-death", "value": 1}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 1, "movement": 2, "range": 1}),
   defineCard({"id": "cachorro-de-la-horda", "name": "Cachorro de la horda", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "common", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Cuando devora Despojos, gana +2/+2 en vez de +1/+1.", "flavor": "Come de todo. Crece a ojos vista.", "keywords": [], "collectorNumber": 520, "aiTags": [], "unique": false, "effects": [], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 1, "health": 3, "movement": 2, "range": 1}),
-  defineCard({"id": "arquera-de-colmillo", "name": "Arquera de colmillo", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "common", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Con 3 Trofeos: +1 de Ataque.", "flavor": "Cada flecha lleva un diente. Dice que así vuelven.", "keywords": [], "collectorNumber": 521, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-threshold-attack", "value": 1}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 2, "movement": 2, "range": 2}),
-  defineCard({"id": "jinete-de-hiena-gris", "name": "Jinete de hiena gris", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "common", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Impulso: puede moverse el turno en que entra en juego.", "flavor": "La hiena llega antes. La hiena siempre llega antes.", "keywords": ["impulse"], "collectorNumber": 522, "aiTags": [], "unique": false, "effects": [], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 3, "health": 2, "movement": 3, "range": 1}),
+  defineCard({"id": "arquera-de-colmillo", "name": "Arquera de colmillo", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "common", "cost": { generic: 2, colored: { orcos: 1 } }, "rules": "Con 3 Trofeos: +1 de Ataque.", "flavor": "Cada flecha lleva un diente. Dice que así vuelven.", "keywords": [], "collectorNumber": 521, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-threshold-attack", "value": 1}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 2, "movement": 2, "range": 2}),
+  defineCard({"id": "jinete-de-hiena-gris", "name": "Jinete de hiena gris", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "common", "cost": { generic: 2, colored: { orcos: 1 } }, "rules": "Impulso: puede moverse el turno en que entra en juego.", "flavor": "La hiena llega antes. La hiena siempre llega antes.", "keywords": ["impulse"], "collectorNumber": 522, "aiTags": [], "unique": false, "effects": [], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 3, "health": 2, "movement": 3, "range": 1}),
   defineCard({"id": "tamborilero-de-guerra", "name": "Tamborilero de guerra", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Las unidades aliadas adyacentes tienen +1 de Ataque. Con 6 Trofeos: también tienen Impulso.", "flavor": "El tambor no anima a nadie. Les dice cuándo.", "keywords": [], "collectorNumber": 523, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-drummer-aura"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 1, "health": 4, "movement": 1, "range": 1}),
-  defineCard({"id": "comedor-de-despojos", "name": "Comedor de despojos", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Devora también los Despojos de las casillas adyacentes.", "flavor": "Después de la batalla pasa él. Después de él no queda nada.", "keywords": [], "collectorNumber": 524, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-devour-adjacent"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 4, "movement": 2, "range": 1}),
+  defineCard({"id": "comedor-de-despojos", "name": "Comedor de despojos", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": { generic: 2, colored: { orcos: 1 } }, "rules": "Devora también los Despojos de las casillas adyacentes.", "flavor": "Después de la batalla pasa él. Después de él no queda nada.", "keywords": [], "collectorNumber": 524, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-devour-adjacent"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 4, "movement": 2, "range": 1}),
   defineCard({"id": "portador-de-cascos", "name": "Portador de cascos", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": {"generic": 2, "colored": {"orcos": 1}}, "rules": "+1/+1 por cada umbral de Trofeos alcanzado (3, 6 y 10).", "flavor": "Cada casco pesa. Cada casco es otro brazo.", "keywords": [], "collectorNumber": 525, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-threshold-scaling"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 3, "movement": 2, "range": 1}),
-  defineCard({"id": "bruto-de-hierro-viejo", "name": "Bruto de hierro viejo", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": {"generic": 2, "colored": {"orcos": 1}}, "rules": "Guardia: protege a los aliados cercanos.", "flavor": "Su armadura es de tres guerras distintas. Ninguna de las tres la ganó otro.", "keywords": ["guard"], "collectorNumber": 526, "aiTags": [], "unique": false, "effects": [], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 3, "health": 6, "movement": 1, "range": 1}),
-  defineCard({"id": "rastreadora-de-sangre", "name": "Rastreadora de sangre", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Inflige 2 de daño adicional al atacar a una unidad que ya esté dañada.", "flavor": "No persigue al más fuerte. Persigue al que cojea.", "keywords": [], "collectorNumber": 527, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-wounded-bonus", "value": 2}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 3, "movement": 3, "range": 1}),
+  defineCard({"id": "bruto-de-hierro-viejo", "name": "Bruto de hierro viejo", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": { generic: 3, colored: { orcos: 1 } }, "rules": "Guardia: protege a los aliados cercanos.", "flavor": "Su armadura es de tres guerras distintas. Ninguna de las tres la ganó otro.", "keywords": ["guard"], "collectorNumber": 526, "aiTags": [], "unique": false, "effects": [], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 3, "health": 6, "movement": 1, "range": 1}),
+  defineCard({"id": "rastreadora-de-sangre", "name": "Rastreadora de sangre", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "uncommon", "cost": { generic: 2, colored: { orcos: 1 } }, "rules": "Inflige 2 de daño adicional al atacar a una unidad que ya esté dañada.", "flavor": "No persigue al más fuerte. Persigue al que cojea.", "keywords": [], "collectorNumber": 527, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-wounded-bonus", "value": 2}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 3, "movement": 3, "range": 1}),
   defineCard({"id": "berserker-de-la-pira", "name": "Berserker de la pira", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "rare", "cost": {"generic": 2, "colored": {"orcos": 1}}, "rules": "Golpe veloz. Con 6 Trofeos: también tiene Perforar.", "flavor": "Salta a la pira antes de cada batalla. Sale de ella.", "keywords": ["swift-strike"], "collectorNumber": 528, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-pierce-at-six"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 3, "health": 3, "movement": 2, "range": 1}),
-  defineCard({"id": "matriarca-del-hueso", "name": "Matriarca del hueso", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "rare", "cost": {"generic": 2, "colored": {"orcos": 1}}, "rules": "La primera vez en cada turno que una unidad enemiga es destruida, roba 1 carta.", "flavor": "Ha enterrado a cuatro jefes. Ha elegido a cinco.", "keywords": [], "collectorNumber": 529, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-first-enemy-death-draw"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 5, "movement": 1, "range": 2}),
+  defineCard({"id": "matriarca-del-hueso", "name": "Matriarca del hueso", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "rare", "cost": { generic: 3, colored: { orcos: 1 } }, "rules": "La primera vez en cada turno que una unidad enemiga es destruida, roba 1 carta.", "flavor": "Ha enterrado a cuatro jefes. Ha elegido a cinco.", "keywords": [], "collectorNumber": 529, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-first-enemy-death-draw"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 2, "health": 5, "movement": 1, "range": 2}),
   defineCard({"id": "verdugo-de-la-horda", "name": "Verdugo de la horda", "faction": "orcos", "type": "unit", "subtype": "Orco", "rarity": "rare", "cost": {"generic": 2, "colored": {"orcos": 2}}, "rules": "Una vez por turno, cuando esta unidad destruye a otra al atacar, puede atacar de nuevo.", "flavor": "No grita. Ya gritan los demás.", "keywords": [], "collectorNumber": 530, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-execution-refresh"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 4, "health": 4, "movement": 2, "range": 1}),
-  defineCard({"id": "rinoceronte-de-guerra", "name": "Rinoceronte de guerra", "faction": "orcos", "type": "unit", "subtype": "Bestia", "rarity": "mythic", "cost": {"generic": 3, "colored": {"orcos": 2}}, "rules": "Perforar. Cuesta 1 genérico menos por cada umbral de Trofeos alcanzado.", "flavor": "Lo trajeron para derribar puertas. Ha decidido que todo es una puerta.", "keywords": ["pierce"], "collectorNumber": 531, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-threshold-discount"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 6, "health": 6, "movement": 2, "range": 1}),
+  defineCard({"id": "rinoceronte-de-guerra", "name": "Rinoceronte de guerra", "faction": "orcos", "type": "unit", "subtype": "Bestia", "rarity": "mythic", "cost": { generic: 4, colored: { orcos: 2 } }, "rules": "Perforar. Cuesta 1 genérico menos por cada umbral de Trofeos alcanzado.", "flavor": "Lo trajeron para derribar puertas. Ha decidido que todo es una puerta.", "keywords": ["pierce"], "collectorNumber": 531, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-threshold-discount"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "attack": 6, "health": 6, "movement": 2, "range": 1}),
   defineCard({"id": "grito-de-guerra", "name": "Grito de guerra", "faction": "orcos", "type": "instant", "subtype": "Grito", "rarity": "common", "cost": {"generic": 0, "colored": {"orcos": 1}}, "rules": "Tus unidades tienen +1 de Ataque este turno. Con 6 Trofeos, +2.", "flavor": "Primero el grito. El miedo llega solo.", "keywords": [], "collectorNumber": 532, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-war-cry"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
   defineCard({"id": "reparto-del-botin", "name": "Reparto del botín", "faction": "orcos", "type": "instant", "subtype": "Ritual", "rarity": "uncommon", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Roba 1 carta por cada umbral de Trofeos alcanzado (3, 6 y 10). Mínimo 1.", "flavor": "Cada uno coge lo que ganó. Ghorza lo apunta.", "keywords": [], "collectorNumber": 533, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-draw-per-threshold"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
   defineCard({"id": "banquete-tras-la-batalla", "name": "Banquete tras la batalla", "faction": "orcos", "type": "instant", "subtype": "Ritual", "rarity": "rare", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Quema todos los Despojos del tablero. Tu Nexo recupera 2 de Vida por cada uno.", "flavor": "Se come en silencio. Luego se canta.", "keywords": [], "collectorNumber": 534, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-burn-spoils-heal", "value": 2}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
@@ -4418,38 +4418,38 @@ const corsariosCards: readonly CardDefinition[] = [
   defineCard({"id": "corsarios-vigia-de-la-niebla", "name": "Vigía de la Niebla", "type": "unit", "rarity": "common", "attack": 1, "health": 2, "range": 2, "movement": 2, "rules": "Al entrar, crea Niebla en su casilla.", "flavor": "«La costa no desapareció; aprendió a esconderse».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 0, "colored": {"corsarios": 1}}, "keywords": [], "effects": [{"kind": "passive", "id": "entry-mist-self"}], "collectorNumber": 542, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
   defineCard({"id": "corsarios-abordador-del-velo", "name": "Abordador del Velo", "type": "unit", "rarity": "common", "attack": 3, "health": 2, "range": 1, "movement": 2, "rules": "Impulso. Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque.", "flavor": "«Cuando ven el garfio, ya es tarde».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 1, "colored": {"corsarios": 1}}, "keywords": ["impulse"], "effects": [{"kind": "passive", "id": "corsair-mist-attack", "value": 1}], "collectorNumber": 543, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
   defineCard({"id": "corsarios-espadachin-del-muelle", "name": "Espadachín del Muelle", "type": "unit", "rarity": "common", "attack": 3, "health": 2, "range": 1, "movement": 2, "rules": "Golpe veloz: puede atacar el turno en que entra.", "flavor": "«La cubierta mojada decide quién sigue en pie».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 1, "colored": {"corsarios": 1}}, "keywords": ["swift-strike"], "effects": [], "collectorNumber": 544, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
-  defineCard({"id": "corsarios-guardian-del-botin", "name": "Guardián del Botín", "type": "unit", "rarity": "uncommon", "attack": 2, "health": 5, "range": 1, "movement": 1, "rules": "Guardia. Saqueo: gana escudo 1.", "flavor": "«La llave duerme debajo de su almohada».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 2, "colored": {"corsarios": 1}}, "keywords": ["guard"], "effects": [{"kind": "passive", "id": "corsair-loot-shield"}], "collectorNumber": 545, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
-  defineCard({"id": "corsarios-capitan-de-la-quilla-negra", "name": "Capitán de la Quilla Negra", "type": "unit", "rarity": "rare", "attack": 4, "health": 4, "range": 1, "movement": 2, "rules": "Al entrar, crea Niebla en hasta dos casillas. Saqueo: roba 1 carta.", "flavor": "«No hay puerto capaz de encadenar su barco».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 3, "colored": {"corsarios": 1}}, "keywords": [], "effects": [{"kind": "passive", "id": "corsair-entry-mist", "value": 2}, {"kind": "passive", "id": "corsair-loot-draw"}], "collectorNumber": 546, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
+  defineCard({"id": "corsarios-guardian-del-botin", "name": "Guardián del Botín", "type": "unit", "rarity": "uncommon", "attack": 2, "health": 5, "range": 1, "movement": 1, "rules": "Guardia. Saqueo: gana escudo 1.", "flavor": "«La llave duerme debajo de su almohada».", "faction": "corsarios", "subtype": "Corsario", "cost": { generic: 1, colored: { corsarios: 1 } }, "keywords": ["guard"], "effects": [{"kind": "passive", "id": "corsair-loot-shield"}], "collectorNumber": 545, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
+  defineCard({"id": "corsarios-capitan-de-la-quilla-negra", "name": "Capitán de la Quilla Negra", "type": "unit", "rarity": "rare", "attack": 4, "health": 4, "range": 1, "movement": 2, "rules": "Al entrar, crea Niebla en hasta dos casillas. Saqueo: roba 1 carta.", "flavor": "«No hay puerto capaz de encadenar su barco».", "faction": "corsarios", "subtype": "Corsario", "cost": { generic: 2, colored: { corsarios: 1 } }, "keywords": [], "effects": [{"kind": "passive", "id": "corsair-entry-mist", "value": 2}, {"kind": "passive", "id": "corsair-loot-draw"}], "collectorNumber": 546, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
   defineCard({"id": "corsarios-manto-de-niebla", "name": "Manto de Niebla", "type": "instant", "rarity": "common", "rules": "Crea Niebla en hasta dos casillas elegidas.", "flavor": "«El mar borró los testigos».", "faction": "corsarios", "subtype": "Conjuro", "cost": {"generic": 0, "colored": {"corsarios": 1}}, "keywords": [], "effects": [{"kind": "passive", "id": "corsair-choose-mist", "value": 2}], "collectorNumber": 547, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
   defineCard({"id": "corsarios-tesoro-del-naufragio", "name": "Tesoro del Naufragio", "type": "instant", "rarity": "uncommon", "rules": "Roba 2 cartas. Si activaste Saqueo este turno, cura 2 de Vida a tu Nexo.", "flavor": "«El fondo del mar cobra por guardar secretos».", "faction": "corsarios", "subtype": "Conjuro", "cost": {"generic": 2, "colored": {"corsarios": 1}}, "keywords": [], "effects": [{"kind": "draw", "amount": 2}, {"kind": "passive", "id": "corsair-heal-if-looted", "value": 2}], "collectorNumber": 548, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
-  defineCard({"id": "corsarios-navio-de-la-quilla-negra", "name": "Navío de la Quilla Negra", "type": "structure", "rarity": "mythic", "resistance": 6, "rules": "Al comienzo de tu turno, crea Niebla en hasta dos casillas elegidas. Saqueo: inflige 1 de daño al Nexo enemigo.", "flavor": "«Su sombra llega al puerto antes que su tripulación».", "faction": "corsarios", "subtype": "Puerto", "cost": {"generic": 4, "colored": {"corsarios": 2}}, "keywords": [], "effects": [{"kind": "passive", "id": "corsair-start-mist", "value": 2}, {"kind": "passive", "id": "corsair-loot-nexus"}], "collectorNumber": 549, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
+  defineCard({"id": "corsarios-navio-de-la-quilla-negra", "name": "Navío de la Quilla Negra", "type": "structure", "rarity": "mythic", "resistance": 6, "rules": "Al comienzo de tu turno, crea Niebla en hasta dos casillas elegidas. Saqueo: inflige 1 de daño al Nexo enemigo.", "flavor": "«Su sombra llega al puerto antes que su tripulación».", "faction": "corsarios", "subtype": "Puerto", "cost": { generic: 3, colored: { corsarios: 2 } }, "keywords": [], "effects": [{"kind": "passive", "id": "corsair-start-mist", "value": 2}, {"kind": "passive", "id": "corsair-loot-nexus"}], "collectorNumber": 549, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
 ];
 
 const hongosCards: readonly CardDefinition[] = [
   defineCard({ id: 'hongos-fuente-de-micelio', name: 'Fuente de Micelio', faction: 'hongos', type: 'mana', subtype: 'Fuente', rarity: 'common', cost: factionCost('hongos', 0), rules: 'Agota esta fuente: genera 1 de Esencia de Micelio.', flavor: 'Bajo cada raíz, la comunidad escucha.', keywords: [], collectorNumber: 550, aiTags: ['resource'], unique: false, effects: [], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
   defineCard({ id: 'hongos-jardinero-de-esporas', name: 'Jardinero de Esporas', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'common', cost: factionCost('hongos', 1), attack: 1, health: 3, range: 1, movement: 2, rules: 'Al entrar, cura 1 a otra unidad aliada de su red.', flavor: 'Cultiva luz donde nadie miraba.', keywords: [], collectorNumber: 551, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-entry-heal', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-guardian-del-micelio', name: 'Guardián del Micelio', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'common', cost: factionCost('hongos', 1, 1), attack: 2, health: 4, range: 1, movement: 1, rules: 'Guardia. Mientras comparta red con otra pieza, tiene +1 Vida máxima.', flavor: 'Sus raíces llegan antes que sus pasos.', keywords: ['guard'], collectorNumber: 552, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-network-health' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-vigia-del-puente-vivo', name: 'Vigía del Puente Vivo', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'uncommon', cost: factionCost('hongos', 1, 2), attack: 2, health: 4, range: 2, movement: 1, rules: 'Mientras comparta red con otra pieza, tiene +1 Alcance.', flavor: 'Observa donde terminan las raíces.', keywords: [], collectorNumber: 553, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-network-range', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-maestro-cultivador', name: 'Maestro Cultivador', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'uncommon', cost: factionCost('hongos', 1, 2), attack: 2, health: 4, range: 1, movement: 1, rules: 'Al comienzo de tu turno, cura 1 a la otra unidad aliada más herida de su red.', flavor: 'Crecer también es una forma de cuidar.', keywords: [], collectorNumber: 554, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-start-heal-network', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-caminante-de-raices', name: 'Caminante de Raíces', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'common', cost: factionCost('hongos', 1, 1), attack: 2, health: 3, range: 1, movement: 3, rules: 'Impulso: puede moverse el turno en que entra en juego.', flavor: 'Ningún sendero permanece quieto.', keywords: ['impulse'], collectorNumber: 555, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-guardian-del-micelio', name: 'Guardián del Micelio', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'common', cost: factionCost('hongos', 1), attack: 2, health: 4, range: 1, movement: 1, rules: 'Guardia. Mientras comparta red con otra pieza, tiene +1 Vida máxima.', flavor: 'Sus raíces llegan antes que sus pasos.', keywords: ['guard'], collectorNumber: 552, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-network-health' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-vigia-del-puente-vivo', name: 'Vigía del Puente Vivo', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'uncommon', cost: factionCost('hongos', 1, 1), attack: 2, health: 4, range: 2, movement: 1, rules: 'Mientras comparta red con otra pieza, tiene +1 Alcance.', flavor: 'Observa donde terminan las raíces.', keywords: [], collectorNumber: 553, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-network-range', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-maestro-cultivador', name: 'Maestro Cultivador', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'uncommon', cost: factionCost('hongos', 1, 1), attack: 2, health: 4, range: 1, movement: 1, rules: 'Al comienzo de tu turno, cura 1 a la otra unidad aliada más herida de su red.', flavor: 'Crecer también es una forma de cuidar.', keywords: [], collectorNumber: 554, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-start-heal-network', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-caminante-de-raices', name: 'Caminante de Raíces', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'common', cost: factionCost('hongos', 1), attack: 2, health: 3, range: 1, movement: 3, rules: 'Impulso: puede moverse el turno en que entra en juego.', flavor: 'Ningún sendero permanece quieto.', keywords: ['impulse'], collectorNumber: 555, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
   defineCard({ id: 'hongos-sanador-de-la-comunidad', name: 'Sanador de la Comunidad', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'uncommon', cost: factionCost('hongos', 1, 2), attack: 1, health: 4, range: 1, movement: 2, rules: 'Al entrar, cura 2 a otra unidad aliada de su red.', flavor: 'Una herida de uno preocupa a todos.', keywords: [], collectorNumber: 556, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-entry-heal', value: 2 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-corredor-del-estanque', name: 'Corredor del Estanque', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'common', cost: factionCost('hongos', 1, 1), attack: 3, health: 2, range: 1, movement: 3, rules: 'Si comparte red con otra pieza al atacar, gana +1 Ataque durante ese ataque.', flavor: 'La superficie apenas llega a tocarlo.', keywords: [], collectorNumber: 557, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-network-attack', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-tejedor-de-filamentos', name: 'Tejedor de Filamentos', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'rare', cost: factionCost('hongos', 1, 2), attack: 2, health: 3, range: 2, movement: 2, rules: 'Al entrar, otra unidad aliada de su red gana +1/+1 permanente.', flavor: 'Anuda fuerzas, no destinos.', keywords: [], collectorNumber: 558, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-entry-buff', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-coloso-de-la-caverna', name: 'Coloso de la Caverna', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'mythic', cost: factionCost('hongos', 2, 4), attack: 5, health: 6, range: 1, movement: 1, rules: 'Guardia. Si comparte red con al menos otras dos piezas aliadas, tiene +2 Ataque.', flavor: 'El techo tiembla cuando protege a los suyos.', keywords: ['guard'], collectorNumber: 559, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-large-network-attack', value: 2 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
-  defineCard({ id: 'hongos-santuario-de-esporas', name: 'Santuario de Esporas', faction: 'hongos', type: 'structure', subtype: 'Santuario', rarity: 'uncommon', cost: factionCost('hongos', 1, 2), resistance: 4, rules: 'La primera unidad aliada que entra en su red cada turno gana escudo 1.', flavor: 'Cada recién llegado encuentra refugio.', keywords: [], collectorNumber: 560, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-entry-shield' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-corredor-del-estanque', name: 'Corredor del Estanque', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'common', cost: factionCost('hongos', 1), attack: 3, health: 2, range: 1, movement: 3, rules: 'Si comparte red con otra pieza al atacar, gana +1 Ataque durante ese ataque.', flavor: 'La superficie apenas llega a tocarlo.', keywords: [], collectorNumber: 557, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-network-attack', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-tejedor-de-filamentos', name: 'Tejedor de Filamentos', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'rare', cost: factionCost('hongos', 1, 1), attack: 2, health: 3, range: 2, movement: 2, rules: 'Al entrar, otra unidad aliada de su red gana +1/+1 permanente.', flavor: 'Anuda fuerzas, no destinos.', keywords: [], collectorNumber: 558, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-entry-buff', value: 1 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-coloso-de-la-caverna', name: 'Coloso de la Caverna', faction: 'hongos', type: 'unit', subtype: 'Micelio', rarity: 'mythic', cost: factionCost('hongos', 2, 3), attack: 5, health: 6, range: 1, movement: 1, rules: 'Guardia. Si comparte red con al menos otras dos piezas aliadas, tiene +2 Ataque.', flavor: 'El techo tiembla cuando protege a los suyos.', keywords: ['guard'], collectorNumber: 559, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-large-network-attack', value: 2 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
+  defineCard({ id: 'hongos-santuario-de-esporas', name: 'Santuario de Esporas', faction: 'hongos', type: 'structure', subtype: 'Santuario', rarity: 'uncommon', cost: factionCost('hongos', 1, 1), resistance: 4, rules: 'La primera unidad aliada que entra en su red cada turno gana escudo 1.', flavor: 'Cada recién llegado encuentra refugio.', keywords: [], collectorNumber: 560, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'mycelium-node' }, { kind: 'passive', id: 'mycelium-entry-shield' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'vine-growth', deathEffect: 'card-destroy' }, set: 'NEX-22 · Pueblo de los Hongos Luminosos' }),
 ];
 
 const enanosCards: readonly CardDefinition[] = [
   defineCard({ id: 'enanos-fuente-del-umbral', name: 'Fuente del Umbral', faction: 'enanos', type: 'mana', subtype: 'Fuente', rarity: 'common', cost: factionCost('enanos', 0), rules: 'Agota esta fuente: genera 1 de Esencia del Umbral.', flavor: 'Hasta la piedra guarda una llave.', keywords: [], collectorNumber: 561, aiTags: ['resource'], unique: false, effects: [], vfx: { persistentEffect: 'forge-source-sparks' }, set: 'NEX-23 · Puertas Profundas' }),
   defineCard({ id: 'enanos-cantero-del-porton', name: 'Cantero del Portón', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'common', cost: factionCost('enanos', 1), attack: 1, health: 3, range: 1, movement: 2, rules: 'Al entrar, crea una puerta cerrada en una casilla vacía adyacente.', flavor: 'La primera defensa es una piedra bien colocada.', keywords: [], collectorNumber: 562, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-entry-gate', value: 1 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
   defineCard({ id: 'enanos-escudero-de-la-puerta', name: 'Escudero de la Puerta', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'common', cost: factionCost('enanos', 1), attack: 2, health: 2, range: 1, movement: 2, rules: 'Guardia: debe ser atacado antes que las demás unidades a su alcance.', flavor: 'Su escudo es mayor que sus dudas.', keywords: ['guard'], collectorNumber: 563, aiTags: [], unique: false, effects: [], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
-  defineCard({ id: 'enanos-maestro-de-llaves', name: 'Maestro de Llaves', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'uncommon', cost: factionCost('enanos', 1, 2), attack: 2, health: 3, range: 1, movement: 2, rules: 'Una vez durante tu turno puedes cambiar el estado de una puerta propia adicional.', flavor: 'Cada llave tiene su historia.', keywords: [], collectorNumber: 564, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-extra-gate-toggle' }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
-  defineCard({ id: 'enanos-vigia-de-las-murallas', name: 'Vigía de las Murallas', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'common', cost: factionCost('enanos', 1, 1), attack: 2, health: 3, range: 2, movement: 1, rules: 'Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.', flavor: 'Ve la amenaza antes que el horizonte.', keywords: [], collectorNumber: 565, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-adjacent-gate-attack', value: 1 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
-  defineCard({ id: 'enanos-guardian-del-umbral', name: 'Guardián del Umbral', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'uncommon', cost: factionCost('enanos', 1, 2), attack: 2, health: 5, range: 1, movement: 1, rules: 'Guardia. Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.', flavor: 'Nadie cruza sin dar su nombre.', keywords: ['guard'], collectorNumber: 566, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-adjacent-gate-attack', value: 1 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
-  defineCard({ id: 'enanos-lancero-del-pasadizo', name: 'Lancero del Pasadizo', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'common', cost: factionCost('enanos', 1, 1), attack: 3, health: 2, range: 2, movement: 1, rules: 'Si está adyacente a una puerta propia cerrada, tiene +1 Ataque.', flavor: 'El pasillo estrecho favorece su lanza.', keywords: [], collectorNumber: 567, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-adjacent-gate-attack', value: 1 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
-  defineCard({ id: 'enanos-coloso-de-las-puertas', name: 'Coloso de las Puertas', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'mythic', cost: factionCost('enanos', 2, 4), attack: 5, health: 7, range: 1, movement: 1, rules: 'Guardia. Al entrar, crea hasta dos puertas cerradas en casillas vacías adyacentes.', flavor: 'Las puertas lo reconocen como hermano.', keywords: ['guard'], collectorNumber: 568, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-entry-gate', value: 2 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
+  defineCard({ id: 'enanos-maestro-de-llaves', name: 'Maestro de Llaves', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'uncommon', cost: factionCost('enanos', 1, 1), attack: 3, health: 4, range: 1, movement: 2, rules: 'Una vez durante tu turno puedes cambiar el estado de una puerta propia adicional.', flavor: 'Cada llave tiene su historia.', keywords: [], collectorNumber: 564, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-extra-gate-toggle' }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
+  defineCard({ id: 'enanos-vigia-de-las-murallas', name: 'Vigía de las Murallas', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'common', cost: factionCost('enanos', 1), attack: 2, health: 3, range: 2, movement: 1, rules: 'Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.', flavor: 'Ve la amenaza antes que el horizonte.', keywords: [], collectorNumber: 565, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-adjacent-gate-attack', value: 1 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
+  defineCard({ id: 'enanos-guardian-del-umbral', name: 'Guardián del Umbral', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'uncommon', cost: factionCost('enanos', 1, 1), attack: 2, health: 5, range: 1, movement: 1, rules: 'Guardia. Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.', flavor: 'Nadie cruza sin dar su nombre.', keywords: ['guard'], collectorNumber: 566, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-adjacent-gate-attack', value: 1 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
+  defineCard({ id: 'enanos-lancero-del-pasadizo', name: 'Lancero del Pasadizo', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'common', cost: factionCost('enanos', 1), attack: 3, health: 2, range: 2, movement: 1, rules: 'Si está adyacente a una puerta propia cerrada, tiene +1 Ataque.', flavor: 'El pasillo estrecho favorece su lanza.', keywords: [], collectorNumber: 567, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-adjacent-gate-attack', value: 1 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
+  defineCard({ id: 'enanos-coloso-de-las-puertas', name: 'Coloso de las Puertas', faction: 'enanos', type: 'unit', subtype: 'Enano', rarity: 'mythic', cost: factionCost('enanos', 2, 3), attack: 5, health: 7, range: 1, movement: 1, rules: 'Guardia. Al entrar, crea hasta dos puertas cerradas en casillas vacías adyacentes.', flavor: 'Las puertas lo reconocen como hermano.', keywords: ['guard'], collectorNumber: 568, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-entry-gate', value: 2 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
   defineCard({ id: 'enanos-sellar-el-umbral', name: 'Sellar el Umbral', faction: 'enanos', type: 'instant', subtype: 'Conjuro', rarity: 'common', cost: factionCost('enanos', 1), rules: 'Crea una puerta cerrada en una casilla vacía.', flavor: 'Esta noche no.', keywords: [], collectorNumber: 569, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-spell-gate', value: 1 }], vfx: { impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
-  defineCard({ id: 'enanos-bastion-del-umbral', name: 'Bastión del Umbral', faction: 'enanos', type: 'structure', subtype: 'Bastión', rarity: 'rare', cost: factionCost('enanos', 1, 3), resistance: 5, rules: 'Al comienzo de tu turno, cura 1 de Vida a tu Nexo por cada puerta propia cerrada, máximo 2.', flavor: 'Cada cierre compra un amanecer.', keywords: [], collectorNumber: 570, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-start-heal-closed-gates', value: 2 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
+  defineCard({ id: 'enanos-bastion-del-umbral', name: 'Bastión del Umbral', faction: 'enanos', type: 'structure', subtype: 'Bastión', rarity: 'rare', cost: factionCost('enanos', 1, 2), resistance: 5, rules: 'Al comienzo de tu turno, cura 1 de Vida a tu Nexo por cada puerta propia cerrada, máximo 2.', flavor: 'Cada cierre compra un amanecer.', keywords: [], collectorNumber: 570, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-start-heal-closed-gates', value: 2 }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
   defineCard({ id: 'enanos-pasadizo-de-los-clanes', name: 'Pasadizo de los Clanes', faction: 'enanos', type: 'structure', subtype: 'Pasadizo', rarity: 'uncommon', cost: factionCost('enanos', 1, 2), resistance: 4, rules: 'La primera unidad aliada que muevas cada turno gana escudo 1 al finalizar el movimiento.', flavor: 'Todos los clanes encuentran su camino.', keywords: [], collectorNumber: 571, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'dwarf-first-move-shield' }], vfx: { summonEffect: 'forge-anvil', impactEffect: 'heavy-impact' }, set: 'NEX-23 · Puertas Profundas' }),
 ];
 
@@ -4462,21 +4462,21 @@ const centaurosCards: readonly CardDefinition[] = [
   defineCard({ id: 'centauros-jinete-de-la-tormenta', name: 'Jinete de la Tormenta', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'rare', cost: factionCost('centauros', 1, 3), attack: 4, health: 3, range: 1, movement: 3, rules: 'En marcha: +2 Ataque durante su ataque.', flavor: 'Galopa con el trueno a la zaga.', keywords: [], collectorNumber: 577, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-marching-attack', value: 2 }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
   defineCard({ id: 'centauros-arquero-de-la-luna', name: 'Arquero de la Luna', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'uncommon', cost: factionCost('centauros', 1, 2), attack: 3, health: 2, range: 2, movement: 3, rules: 'Retirada: después de atacar puede moverse una casilla legal.', flavor: 'Sus flechas llegan antes que la luz.', keywords: [], collectorNumber: 578, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-retreat' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
   defineCard({ id: 'centauros-defensor-de-la-caravana', name: 'Defensor de la Caravana', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'uncommon', cost: factionCost('centauros', 1, 2), attack: 2, health: 5, range: 1, movement: 2, rules: 'Guardia. En marcha: gana escudo 1 tras moverse.', flavor: 'Su escudo viaja al final de la fila.', keywords: ['guard'], collectorNumber: 579, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-move-shield' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
-  defineCard({ id: 'centauros-senor-de-las-grandes-llanuras', name: 'Señor de las Grandes Llanuras', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'mythic', cost: factionCost('centauros', 2, 4), attack: 5, health: 5, range: 2, movement: 3, rules: 'Impulso. Tus otras unidades en marcha tienen +1 Ataque.', flavor: 'Su reino no tiene muros.', keywords: ['impulse'], collectorNumber: 580, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-marching-aura' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
-  defineCard({ id: 'centauros-estandarte-del-viento', name: 'Estandarte del Viento', faction: 'centauros', type: 'structure', subtype: 'Campamento', rarity: 'uncommon', cost: factionCost('centauros', 1, 2), resistance: 3, rules: 'La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.', flavor: 'Nadie pierde de vista a su tribu.', keywords: [], collectorNumber: 581, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-first-move-buff' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
+  defineCard({ id: 'centauros-senor-de-las-grandes-llanuras', name: 'Señor de las Grandes Llanuras', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'mythic', cost: factionCost('centauros', 2, 3), attack: 5, health: 5, range: 2, movement: 3, rules: 'Impulso. Tus otras unidades en marcha tienen +1 Ataque.', flavor: 'Su reino no tiene muros.', keywords: ['impulse'], collectorNumber: 580, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-marching-aura' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
+  defineCard({ id: 'centauros-estandarte-del-viento', name: 'Estandarte del Viento', faction: 'centauros', type: 'structure', subtype: 'Campamento', rarity: 'uncommon', cost: factionCost('centauros', 1, 1), resistance: 3, rules: 'La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.', flavor: 'Nadie pierde de vista a su tribu.', keywords: [], collectorNumber: 581, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-first-move-buff' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
   defineCard({ id: 'centauros-alarma-de-la-caravana', name: 'Alarma de la Caravana', faction: 'centauros', type: 'instant', subtype: 'Conjuro', rarity: 'uncommon', cost: factionCost('centauros', 1, 1), rules: 'Tus unidades ganan escudo 1.', flavor: 'El cuerno reúne a la familia.', keywords: [], collectorNumber: 582, aiTags: [], unique: false, effects: [{ kind: 'shield-all-allies', amount: 1 }], vfx: { impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
 ];
 
 const minotaurosCards: readonly CardDefinition[] = [
   defineCard({ id: 'minotauros-fuente-del-laberinto', name: 'Fuente del Laberinto', faction: 'minotauros', type: 'mana', subtype: 'Fuente', rarity: 'common', cost: factionCost('minotauros', 0), rules: 'Agota esta fuente: genera 1 de Esencia del Laberinto.', flavor: 'Toda senda empieza en el corazón de la piedra.', keywords: [], collectorNumber: 583, aiTags: ['resource'], unique: false, effects: [], vfx: { persistentEffect: 'forge-source' }, set: 'NEX-25 · Reyes Minotauro' }),
   defineCard({ id: 'minotauros-guerrero-del-umbral', name: 'Guerrero del Umbral', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'common', cost: factionCost('minotauros', 1), attack: 2, health: 2, range: 1, movement: 2, rules: 'Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'El primer paso ya es un desafío.', keywords: [], collectorNumber: 584, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 1 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
-  defineCard({ id: 'minotauros-veterano-de-la-arena', name: 'Veterano de la Arena', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'common', cost: factionCost('minotauros', 1, 2), attack: 3, health: 4, range: 1, movement: 2, rules: 'Guardia: protege a las demás unidades a su alcance.', flavor: 'Las cicatrices recuerdan todos sus nombres.', keywords: ['guard'], collectorNumber: 585, aiTags: [], unique: false, effects: [], vfx: { summonEffect: 'heavy-impact', impactEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
-  defineCard({ id: 'minotauros-campeon-de-bronce', name: 'Campeón de Bronce', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'rare', cost: factionCost('minotauros', 1, 3), attack: 4, health: 4, range: 1, movement: 2, rules: 'Carga: +2 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'El bronce conoce su forma.', keywords: [], collectorNumber: 586, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 2 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
+  defineCard({ id: 'minotauros-veterano-de-la-arena', name: 'Veterano de la Arena', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'common', cost: factionCost('minotauros', 1, 1), attack: 3, health: 4, range: 1, movement: 2, rules: 'Guardia: protege a las demás unidades a su alcance.', flavor: 'Las cicatrices recuerdan todos sus nombres.', keywords: ['guard'], collectorNumber: 585, aiTags: [], unique: false, effects: [], vfx: { summonEffect: 'heavy-impact', impactEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
+  defineCard({ id: 'minotauros-campeon-de-bronce', name: 'Campeón de Bronce', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'rare', cost: factionCost('minotauros', 1, 2), attack: 4, health: 4, range: 1, movement: 2, rules: 'Carga: +2 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'El bronce conoce su forma.', keywords: [], collectorNumber: 586, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 2 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
   defineCard({ id: 'minotauros-lancero-del-corredor', name: 'Lancero del Corredor', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'common', cost: factionCost('minotauros', 1, 1), attack: 3, health: 2, range: 2, movement: 2, rules: 'Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'Una línea libre es una invitación.', keywords: [], collectorNumber: 587, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 1 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
   defineCard({ id: 'minotauros-caminante-del-laberinto', name: 'Caminante del Laberinto', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'common', cost: factionCost('minotauros', 1, 1), attack: 2, health: 3, range: 1, movement: 3, rules: 'Impulso: puede moverse el turno en que entra en juego.', flavor: 'Conoce hasta las vueltas olvidadas.', keywords: ['impulse'], collectorNumber: 588, aiTags: [], unique: false, effects: [], vfx: { summonEffect: 'heavy-impact', impactEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
-  defineCard({ id: 'minotauros-guardia-del-pasaje', name: 'Guardia del Pasaje', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'common', cost: factionCost('minotauros', 1, 1), attack: 2, health: 4, range: 1, movement: 1, rules: 'Guardia: protege a las demás unidades a su alcance.', flavor: 'Una puerta, un juramento.', keywords: ['guard'], collectorNumber: 589, aiTags: [], unique: false, effects: [], vfx: { summonEffect: 'heavy-impact', impactEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
-  defineCard({ id: 'minotauros-senor-de-la-puerta', name: 'Señor de la Puerta', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'rare', cost: factionCost('minotauros', 1, 3), attack: 4, health: 5, range: 1, movement: 2, rules: 'Guardia. Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'Abre sus puertas a quien se atreve.', keywords: ['guard'], collectorNumber: 590, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 1 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
-  defineCard({ id: 'minotauros-titan-de-los-pasajes', name: 'Titán de los Pasajes', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'mythic', cost: factionCost('minotauros', 2, 4), attack: 6, health: 6, range: 1, movement: 2, rules: 'Perforar. Carga: +2 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'Cuando avanza, hasta la piedra escucha.', keywords: ['pierce'], collectorNumber: 591, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 2 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
+  defineCard({ id: 'minotauros-guardia-del-pasaje', name: 'Guardia del Pasaje', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'common', cost: factionCost('minotauros', 1), attack: 2, health: 4, range: 1, movement: 1, rules: 'Guardia: protege a las demás unidades a su alcance.', flavor: 'Una puerta, un juramento.', keywords: ['guard'], collectorNumber: 589, aiTags: [], unique: false, effects: [], vfx: { summonEffect: 'heavy-impact', impactEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
+  defineCard({ id: 'minotauros-senor-de-la-puerta', name: 'Señor de la Puerta', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'rare', cost: factionCost('minotauros', 1, 2), attack: 4, health: 5, range: 1, movement: 2, rules: 'Guardia. Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'Abre sus puertas a quien se atreve.', keywords: ['guard'], collectorNumber: 590, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 1 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
+  defineCard({ id: 'minotauros-titan-de-los-pasajes', name: 'Titán de los Pasajes', faction: 'minotauros', type: 'unit', subtype: 'Minotauro', rarity: 'mythic', cost: factionCost('minotauros', 2, 3), attack: 6, health: 6, range: 1, movement: 2, rules: 'Perforar. Carga: +2 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.', flavor: 'Cuando avanza, hasta la piedra escucha.', keywords: ['pierce'], collectorNumber: 591, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'minotaur-charge-attack', value: 2 }], vfx: { summonEffect: 'heavy-impact', attackEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
   defineCard({ id: 'minotauros-desafio-de-honor', name: 'Desafío de Honor', faction: 'minotauros', type: 'instant', subtype: 'Conjuro', rarity: 'uncommon', cost: factionCost('minotauros', 1, 1), rules: 'Inflige 3 de daño a una unidad enemiga; 4 si una unidad aliada ha cargado este turno.', flavor: 'Que la arena decida.', keywords: [], collectorNumber: 592, aiTags: ['removal'], unique: false, effects: [{ kind: 'damage', amount: 3, target: 'enemy-piece' }, { kind: 'passive', id: 'minotaur-spell-charge-bonus', value: 1 }], vfx: { impactEffect: 'heavy-impact' }, set: 'NEX-25 · Reyes Minotauro' }),
   defineCard({ id: 'minotauros-arena-de-los-reyes', name: 'Arena de los Reyes', faction: 'minotauros', type: 'structure', subtype: 'Arena', rarity: 'common', cost: factionCost('minotauros', 1, 1), resistance: 4, rules: 'La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.', flavor: 'Cada casa tiene un lugar en las gradas.', keywords: [], collectorNumber: 593, aiTags: ['support'], unique: false, effects: [{ kind: 'passive', id: 'minotaur-first-charge-buff' }], vfx: { persistentEffect: 'forge-anvil' }, set: 'NEX-25 · Reyes Minotauro' }),
 ];

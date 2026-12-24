@@ -12,6 +12,7 @@ export * from './contributions';
 export * from './ai';
 export { settleHandChoices } from './aiChoices';
 export * from './optionalRules';
+export { FACTION_HABITS, HABIT_ANSWERS, withHabit } from './aiHabits';
 export * from './legends';
 export { healthOverPrinted } from './pieceText';
 export { MAX_GESTA, isAlbaChampion, isLegend } from './albaGrillete';

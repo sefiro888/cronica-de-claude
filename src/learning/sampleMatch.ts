@@ -21,7 +21,7 @@ const TERMS = CARD_GLOSSARY.map((entry) => ({
   entry, pattern: new RegExp(`(?<!\\p{L})(${entry.terms.join('|')})(?!\\p{L})`, 'iu'),
 })).filter(({ entry }) => !['nexo', 'esencia', 'adyacencia', 'robar'].includes(entry.id))
 
-const SAMPLE_NEXUS = 14
+const SAMPLE_NEXUS = 12
 
 const cardOf = (state: MatchState, action: GameAction, me: PlayerId) => {
   if (action.type !== 'play-card' && action.type !== 'play-resource') return undefined
@@ -84,16 +84,18 @@ export function* sampleMatch(faction: FactionId, seed = SAMPLE_SEEDS[faction][0]
   const mine = STARTER_DECKS.find((deck) => deck.faction === faction)
   const theirs = STARTER_DECKS.find((deck) => deck.faction === rivalFaction)
   if (!mine || !theirs) return
-  // Nexos a 14 en vez de 35: la misma partida, pero que se ve entera en un par de minutos.
+  // Nexos a 12 en vez de 35: la misma partida, pero que se ve entera en un par de minutos.
   let state = createMatch(mine, theirs, seed, { playerNexusHealth: SAMPLE_NEXUS, aiNexusHealth: SAMPLE_NEXUS })
   const taught = new Set<string>()
   let skipped = new Set<string>()
   const names = { player: COMMANDER_BY_ID[mine.commanderId]?.name ?? 'Tú', ai: COMMANDER_BY_ID[theirs.commanderId]?.name ?? 'Rival' }
+  /** Los pasos seguidos de un mismo turno se cuentan en una sola viñeta: uno a uno aburren y no enseñan nada. */
+  let march: { readonly from: MatchState; readonly steps: readonly GameAction[]; readonly last: SampleFrame } | undefined
   yield { title: 'La mesa', caption: `${names.player} (abajo) contra ${names.ai} (arriba). Gana quien deje sin Vida el Nexo contrario.`, pieces: miniPieces(state), nexus: miniNexus(state), turn: state.turn, by: state.activePlayer }
 
   for (let step = 0; step < 700 && !state.winner && state.turn < 60; step += 1) {
     const me = state.activePlayer
-    const action = chooseNextAiAction(state, skipped, 'normal', me, { maxSimulations: 24 })
+    const action = chooseNextAiAction(state, skipped, 'hard', me, { maxSimulations: 24 })
     let played = action
     let result = applyAction({ ...state, animations: [] }, action)
     if (!result.ok) {
@@ -105,9 +107,25 @@ export function* sampleMatch(faction: FactionId, seed = SAMPLE_SEEDS[faction][0]
     const before = state
     state = result.state
     if (state.activePlayer !== me) skipped = new Set()
+    if (played.type === 'move' && !state.winner) {
+      march = { from: march?.from ?? before, steps: [...(march?.steps ?? []), played], last: frameOf(before, played, state, names, taught) }
+      continue
+    }
+    if (march) {
+      yield marchFrame(march.from, march.steps, march.last)
+      march = undefined
+    }
     if (QUIET.has(played.type) && !state.winner) continue
     yield frameOf(before, played, state, names, taught)
   }
+}
+
+/** La viñeta de una marcha: el tablero de llegada y quiénes se han movido. */
+const marchFrame = (from: MatchState, steps: readonly GameAction[], last: SampleFrame): SampleFrame => {
+  const movers = [...new Set(steps.flatMap((step) => (step.type === 'move' ? [step.pieceId] : [])))]
+  if (movers.length < 2) return last
+  const names = movers.flatMap((id) => CARD_BY_ID[from.board.find(({ instanceId }) => instanceId === id)?.cardId ?? '']?.name.split(' · ')[0] ?? [])
+  return { ...last, caption: `Se recolocan ${names.slice(0, -1).join(', ')} y ${names.at(-1)}. ${last.caption}` }
 }
 
 /** Una partida propia vuelta a jugar desde su cinta (F97), con las mismas viñetas. */

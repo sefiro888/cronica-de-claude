@@ -308,12 +308,17 @@ describe('Campeones del Alba · compañeros, hechizos y estructuras', () => {
   it('El Llamamiento: eliges Campeón de coste 4 o menos del mazo, entra junto al Nexo con 1 Gesta y con su efecto', () => {
     const state = alba({ deck: ['kyros-el-que-salio-del-laberinto', 'nefru-la-escriba-justa', 'bran-pastor-de-robles', 'lancero-voluntario'], player: { nexusHealth: 20 } });
     const asked = act(state, { type: 'commander-power', playerId: 'player' });
-    expect(new Set(options(asked))).toEqual(new Set(['mazo-1', 'mazo-2']));
+    const reach = ['kyros-el-que-salio-del-laberinto', 'nefru-la-escriba-justa', 'bran-pastor-de-robles'].flatMap((id, index) => {
+      const { generic, colored } = CARD_BY_ID[id]!.cost;
+      return generic + (colored.alba ?? 0) <= 4 ? [`mazo-${index}`] : [];
+    });
+    expect(reach.length).toBeGreaterThan(0);
+    expect(new Set(options(asked))).toEqual(new Set(reach));
     const after = choose(asked, { pieceId: 'mazo-1', to: { x: 4, y: 7 } });
     expect(byCard(after, 'nefru-la-escriba-justa')).toMatchObject({ gestaCount: 1, position: { x: 4, y: 7 } });
     expect(after.players.player.nexusHealth).toBe(22);
     expect(after.players.player.deck).toHaveLength(3);
-    expect(refusal(alba({ deck: ['kyros-el-que-salio-del-laberinto'] }), { type: 'commander-power', playerId: 'player' })).toMatch(/Campeón/);
+    expect(refusal(alba({ deck: ['lancero-voluntario'] }), { type: 'commander-power', playerId: 'player' })).toMatch(/Campeón/);
   });
 });
 

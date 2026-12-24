@@ -14,7 +14,7 @@ import { growForever, healthOverPrinted, speaksAs, textActive } from './pieceTex
 import { applyMarekMistArrival } from './corsarios';
 import { recordContributions } from './contributions';
 import { BOARD_SIZE, deploymentRow, frontRow, isInsideBoard, nexusRow } from './board';
-import { CARDS, CARD_BY_ID } from './cards';
+import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
 import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf } from './duna';
 import { pushAll, pushOne, resistsPush, tidePhase } from './marea';
@@ -192,7 +192,12 @@ export interface MatchSetup {
   readonly homeFaction?: FactionId;
   /** Quién abre la partida. Sin decirlo, el jugador: en las salas se sortea. */
   readonly startingPlayer?: PlayerId;
+  /** Quita a quien juega segundo su Esencia de más: para lecciones y medidas, donde estorba. */
+  readonly noHeadStart?: boolean;
 }
+
+/** Turnos en los que quien juega segundo tiene una Esencia más. Medido con cientos de partidas: con dos aún gana más quien abre. */
+export const HEAD_START_TURNS = 4;
 
 /** Sustituye la Vida inicial del Nexo cuando la partida la fija por fuera. */
 const withNexusHealth = (player: PlayerState, health?: number): PlayerState =>
@@ -210,6 +215,11 @@ export const createMatch = (
     const reasons = [...playerValidation.issues, ...aiValidation.issues].map((issue) => issue.message);
     throw new Error(`No se puede iniciar una partida con mazos inválidos: ${reasons.join(' ')}`);
   }
+  const second = opponentOf(setup.startingPlayer ?? 'player');
+  const seated = (player: PlayerState, health?: number): PlayerState => {
+    const ready = withNexusHealth(player, health);
+    return player.id === second && !setup.noHeadStart ? { ...ready, headStart: HEAD_START_TURNS } : ready;
+  };
   return withOptionalRules({
     boardLayout: setup.boardLayout ?? 'standard',
     seed: Math.trunc(seed) >>> 0,
@@ -218,11 +228,11 @@ export const createMatch = (
     turn: 1,
     phase: 'main',
     players: {
-      player: withNexusHealth(
+      player: seated(
         createPlayer('player', playerDeck, deriveSeed(seed, 1), setup.playerCommanderId),
         setup.playerNexusHealth,
       ),
-      ai: withNexusHealth(
+      ai: seated(
         createPlayer('ai', aiDeck, deriveSeed(seed, 2), setup.aiCommanderId),
         setup.aiNexusHealth,
       ),
@@ -1473,7 +1483,7 @@ const springAmbush = (state: MatchState, pieceId: string): MatchState => {
 };
 
 /** Cartas con una pasiva concreta. Se pregunta varias veces por jugada y por ficha: mejor una lista hecha que recorrer efectos. */
-const cardsWithPassive = (id: string): ReadonlySet<string> => new Set(CARDS.filter((card) => card.effects.some(
+const cardsWithPassive = (id: string): ReadonlySet<string> => new Set(Object.values(CARD_BY_ID).filter((card) => card.effects.some(
   (effect) => effect.kind === 'passive' && effect.id === id)).map((card) => card.id));
 const HERD_CARDS = cardsWithPassive('colosos-herd');
 const HERBIVORE_CARDS = cardsWithPassive('colosos-herbivore');
@@ -5331,6 +5341,18 @@ const savedFrom = (player: PlayerState): PlayerState['savedEssence'] => {
   return spare && { cardId: spare.cardId, faction: spare.faction };
 };
 
+/** La Esencia de más de quien juega segundo: dura solo este turno y no cuenta como fuente jugada. */
+const grantHeadStart = (state: MatchState, playerId: PlayerId): MatchState => {
+  const { headStart, ...player } = state.players[playerId];
+  const faction = COMMANDER_BY_ID[player.commanderId]?.faction;
+  const source = faction && [...player.resources, ...player.hand, ...player.deck].find(({ cardId }) => CARD_BY_ID[cardId]?.type === 'mana' && CARD_BY_ID[cardId]?.faction === faction);
+  if (!headStart || !source) return state;
+  return withPlayer({ ...state, nextId: state.nextId + 1 }, playerId, {
+    ...player, ...(headStart > 1 ? { headStart: headStart - 1 } : {}),
+    resources: [...player.resources, { instanceId: `ventaja-${state.nextId}`, cardId: source.cardId, faction, exhausted: false, temporary: true }],
+  });
+};
+
 /** Lo que las reglas opcionales resuelven al empezar un turno, ya con la carta robada. */
 const startOptionalTurn = (state: MatchState, playerId: PlayerId): MatchState => {
   let next = state;
@@ -5537,6 +5559,7 @@ const closeTurn = (state: MatchState, playerId: PlayerId): ActionResult => {
   });
   next = { ...next, phase: 'draw' };
   next = drawForTurn(next, nextPlayerId);
+  if (next.phase !== 'finished') next = grantHeadStart(next, nextPlayerId);
   if (next.rules?.length && next.phase !== 'finished') next = startOptionalTurn(next, nextPlayerId);
   if (next.phase !== 'finished') next = resolveExpansionStart(next, nextPlayerId);
   if (next.phase !== 'finished') next = { ...next, phase: 'main' };

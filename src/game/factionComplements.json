@@ -46,7 +46,7 @@
     "subtype": "Corsario",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "corsarios": 1
       }
@@ -85,7 +85,7 @@
     "subtype": "Corsario",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "corsarios": 1
       }
@@ -125,7 +125,7 @@
     "subtype": "Corsario",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "corsarios": 1
       }
@@ -204,7 +204,7 @@
     "subtype": "Corsario",
     "rarity": "common",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "corsarios": 1
       }
@@ -243,7 +243,7 @@
     "subtype": "Corsario",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "corsarios": 1
       }
@@ -362,7 +362,7 @@
     "subtype": "Corsario",
     "rarity": "mythic",
     "cost": {
-      "generic": 4,
+      "generic": 3,
       "colored": {
         "corsarios": 2
       }
@@ -581,7 +581,7 @@
     "subtype": "Conjuro",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "corsarios": 2
       }
@@ -689,7 +689,7 @@
     "subtype": "Lugar",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "corsarios": 1
       }
@@ -798,7 +798,7 @@
     "subtype": "Lugar",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "corsarios": 1
       }
@@ -879,7 +879,7 @@
     "subtype": "Micelio",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "hongos": 1
       }
@@ -923,7 +923,7 @@
     "subtype": "Micelio",
     "rarity": "common",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "hongos": 1
       }
@@ -967,7 +967,7 @@
     "subtype": "Micelio",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "hongos": 1
       }
@@ -1011,7 +1011,7 @@
     "subtype": "Micelio",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "hongos": 1
       }
@@ -1240,7 +1240,7 @@
     "subtype": "Conjuro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "hongos": 1
       }
@@ -1345,7 +1345,7 @@
     "subtype": "Conjuro",
     "rarity": "mythic",
     "cost": {
-      "generic": 4,
+      "generic": 3,
       "colored": {
         "hongos": 2
       }
@@ -1502,7 +1502,7 @@
     "subtype": "Lugar",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "hongos": 1
       }
@@ -1583,7 +1583,7 @@
     "subtype": "Lugar",
     "rarity": "mythic",
     "cost": {
-      "generic": 4,
+      "generic": 3,
       "colored": {
         "hongos": 2
       }
@@ -1624,7 +1624,7 @@
     "subtype": "Enano",
     "rarity": "common",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "enanos": 1
       }
@@ -1664,7 +1664,7 @@
     "subtype": "Enano",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "enanos": 1
       }
@@ -1704,7 +1704,7 @@
     "subtype": "Enano",
     "rarity": "common",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "enanos": 1
       }
@@ -1785,7 +1785,7 @@
     "subtype": "Enano",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "enanos": 1
       }
@@ -1812,8 +1812,8 @@
       "deathEffect": "card-destroy"
     },
     "set": "NEX-23 · Puertas Profundas",
-    "attack": 2,
-    "health": 4,
+    "attack": 3,
+    "health": 5,
     "range": 1,
     "movement": 1
   },
@@ -1825,7 +1825,7 @@
     "subtype": "Enano",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "enanos": 1
       }
@@ -1864,7 +1864,7 @@
     "subtype": "Enano",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "enanos": 1
       }
@@ -1906,7 +1906,7 @@
     "subtype": "Enano",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "enanos": 1
       }
@@ -1982,7 +1982,7 @@
     "subtype": "Conjuro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "enanos": 1
       }
@@ -2053,7 +2053,7 @@
     "subtype": "Conjuro",
     "rarity": "rare",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "enanos": 1
       }
@@ -2125,7 +2125,7 @@
     "subtype": "Conjuro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "enanos": 1
       }
@@ -2160,7 +2160,7 @@
     "subtype": "Conjuro",
     "rarity": "rare",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "enanos": 1
       }
@@ -2196,7 +2196,7 @@
     "subtype": "Lugar",
     "rarity": "common",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "enanos": 1
       }
@@ -2306,7 +2306,7 @@
     "subtype": "Lugar",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "enanos": 1
       }
@@ -2343,7 +2343,7 @@
     "subtype": "Lugar",
     "rarity": "mythic",
     "cost": {
-      "generic": 4,
+      "generic": 3,
       "colored": {
         "enanos": 2
       }
@@ -2460,7 +2460,7 @@
     "subtype": "Centauro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "centauros": 1
       }
@@ -2538,7 +2538,7 @@
     "subtype": "Centauro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "centauros": 1
       }
@@ -2796,7 +2796,7 @@
     "subtype": "Conjuro",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "centauros": 1
       }
@@ -2866,7 +2866,7 @@
     "subtype": "Conjuro",
     "rarity": "mythic",
     "cost": {
-      "generic": 4,
+      "generic": 3,
       "colored": {
         "centauros": 2
       }
@@ -3011,7 +3011,7 @@
     "subtype": "Lugar",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "centauros": 1
       }
@@ -3048,7 +3048,7 @@
     "subtype": "Lugar",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "centauros": 1
       }
@@ -3121,7 +3121,7 @@
     "subtype": "Minotauro",
     "rarity": "common",
     "cost": {
-      "generic": 1,
+      "generic": 0,
       "colored": {
         "minotauros": 1
       }
@@ -3161,7 +3161,7 @@
     "subtype": "Minotauro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "minotauros": 1
       }
@@ -3200,7 +3200,7 @@
     "subtype": "Minotauro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "minotauros": 1
       }
@@ -3240,7 +3240,7 @@
     "subtype": "Minotauro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "minotauros": 1
       }
@@ -3281,7 +3281,7 @@
     "subtype": "Minotauro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "minotauros": 1
       }
@@ -3321,7 +3321,7 @@
     "subtype": "Minotauro",
     "rarity": "rare",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "minotauros": 1
       }
@@ -3400,7 +3400,7 @@
     "subtype": "Conjuro",
     "rarity": "rare",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "minotauros": 1
       }
@@ -3576,7 +3576,7 @@
     "subtype": "Conjuro",
     "rarity": "rare",
     "cost": {
-      "generic": 3,
+      "generic": 2,
       "colored": {
         "minotauros": 1
       }
@@ -3721,7 +3721,7 @@
     "subtype": "Lugar",
     "rarity": "uncommon",
     "cost": {
-      "generic": 2,
+      "generic": 1,
       "colored": {
         "minotauros": 1
       }
@@ -3832,7 +3832,7 @@
     "subtype": "Lugar",
     "rarity": "mythic",
     "cost": {
-      "generic": 4,
+      "generic": 3,
       "colored": {
         "minotauros": 2
       }
@@ -3909,7 +3909,7 @@
     "subtype": "Orco",
     "rarity": "mythic",
     "cost": {
-      "generic": 2,
+      "generic": 3,
       "colored": {
         "orcos": 2
       }

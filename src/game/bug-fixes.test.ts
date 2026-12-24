@@ -270,8 +270,8 @@ describe('Bug #13 — Elfo Ancestral reduce en 1 el coste genérico de los insta
   it('aplica el descuento a los instantes, no a las unidades', () => {
     let state = freshMatch();
     state = { ...state, board: [makePiece('elfo', 'elfo-ancestral', 'player', { x: 2, y: 6 })] };
-    const savia = CARD_BY_ID['savia-restauradora']!;
-    expect(effectiveCost(state, 'player', savia).generic).toBe(savia.cost.generic - 1);
+    const spell = CARD_BY_ID['aliento-primavera']!;
+    expect(effectiveCost(state, 'player', spell).generic).toBe(spell.cost.generic - 1);
     const oso = CARD_BY_ID['oso-forestal']!;
     expect(effectiveCost(state, 'player', oso).generic).toBe(oso.cost.generic);
   });
