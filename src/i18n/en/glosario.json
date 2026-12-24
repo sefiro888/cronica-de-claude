@@ -47,5 +47,21 @@
   "red": "Network",
   "puerta": "Gate",
   "en-marcha": "On the March",
-  "retirada": "Retreat"
+  "retirada": "Retreat",
+  "carga": "Charge",
+  "rebano": "Herd",
+  "manada": "Pack",
+  "depredar": "Devour",
+  "hambre": "Hunger",
+  "nido": "Nest",
+  "extincion": "Extinction",
+  "despojos": "Spoils",
+  "trofeos": "Trophies",
+  "ensamblaje": "Assembly",
+  "marea-fase": "Tide Phase",
+  "empujar": "Push",
+  "runo": "Runo",
+  "silencio": "Silence",
+  "escrutar": "Scry",
+  "nexo": "Nexus"
 }
