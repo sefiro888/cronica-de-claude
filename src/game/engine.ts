@@ -1,6 +1,5 @@
 import {
   addInfamia,
-  albaGrilleteAttackBonus,
   awardGesta,
   BOUNTY_INFAMIA_THRESHOLD,
   findDesertionTarget,
@@ -12,23 +11,25 @@ import {
   totalCardCost,
 } from './albaGrillete';
 import { growForever, healthOverPrinted, speaksAs, textActive } from './pieceText';
-import { applyMarekMistArrival, corsairContinuousAttackBonus } from './corsarios';
+import { applyMarekMistArrival } from './corsarios';
 import { recordContributions } from './contributions';
-import { BOARD_SIZE, deploymentRow, isInsideBoard, nexusRow } from './board';
+import { BOARD_SIZE, deploymentRow, frontRow, isInsideBoard, nexusRow } from './board';
 import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
-import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf, judgementAttackBonus } from './duna';
+import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf } from './duna';
 import { pushAll, pushOne, resistsPush, tidePhase } from './marea';
 import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structureEntryBonus, windUpAutomata } from './forja';
-import { isChallenge, isFurious } from './fimbul';
-import { attackSinksDefender, gainRuno, returnSunkenUnits, runoAttackBonus, runoFromSpell, sinkUnit } from './kalevala';
-import { consumeAdjacentSpoils, consumeSpoilsOnArrival, hordeContinuousAttackBonus, hordeDrummerImpulse, hordeThresholdCount, isHordeCommander, registerHordeUnitDeath, spendTrophies } from './horda';
+import { currentAttack, isChallenge, standingAttack } from './attack';
+import { isFurious } from './fimbul';
+import { attackSinksDefender, gainRuno, returnSunkenUnits, runoFromSpell, sinkUnit } from './kalevala';
+import { consumeAdjacentSpoils, consumeSpoilsOnArrival, hordeDrummerImpulse, hordeThresholdCount, isHordeCommander, registerHordeUnitDeath, spendTrophies } from './horda';
 import { applyEntryMist, createMist, expireMistAtTurnStart, mistRangedReduction } from './newFactionMechanics';
 import { extinctionVictimIds, grantPredation, herdHealthBonus, packAttackBonus } from './colosos';
 import { myceliumNetwork } from './mycelium';
 import { createGate, extraGateSource, hasGateSpace } from './gates';
 import { grantPetardazoAll, sparkEffects, startSpark, type SparkFace } from './goblins';
-import { continuousHealthBonus, dischargeLine, formationActive, formationAttackBonus, hasDischarge, hasFormation } from './tercios';
+import { besideLegend, hasGuard, hasKeyword, pieceDefinition } from './pieceRules';
+import { continuousHealthBonus, dischargeLine, formationActive, hasDischarge, hasFormation } from './tercios';
 import { payMana, planManaPayment, restoreMana } from './mana';
 import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
 import { ELEMENTS } from './types';
@@ -52,7 +53,6 @@ import type {
   FactionId,
   GameAction,
   GameErrorCode,
-  Keyword,
   MatchState,
   PlayerId,
   PieceStatus,
@@ -335,13 +335,6 @@ export const drawCard = (state: MatchState, playerId: PlayerId = state.activePla
   return success(drawn.phase === 'finished' ? drawn : { ...drawn, phase: 'main' });
 };
 
-const pieceDefinition = (piece: BoardPiece): CardDefinition | undefined => {
-  const card = CARD_BY_ID[piece.cardId];
-  // Desertar es perder lo que daba el antiguo pueblo y pasar a ser Proscrita.
-  if (card && piece.desertedFrom !== undefined) return { ...card, faction: 'grillete', effects: [], keywords: [] };
-  if (card && !textActive(piece)) return { ...card, effects: [], keywords: [] };
-  return card && piece.sparkFace ? { ...card, effects: sparkEffects(card.effects, piece.sparkFace) } : card;
-};
 /** Es una Cría de Colosos: lo dice su carta, y un silencio no la hace mayor. */
 const isHatchling = (piece: BoardPiece): boolean =>
   Boolean(CARD_BY_ID[piece.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'));
@@ -408,43 +401,6 @@ const pathIsClear = (
   if (!allowWater && state.boardLayout === 'goblin-illustrated' && !goblinRouteConnected(previous, to)) return false;
   return true;
 };
-
-/**
- * Palabras clave efectivas de una pieza: las suyas de siempre más las que le
- * haya prestado un hechizo este turno. Todo lo que dependa de una palabra
- * clave en combate debe pasar por aquí, no por `card.keywords`, o los
- * préstamos temporales no se notarían.
- */
-const hasKeyword = (piece: BoardPiece, keyword: Keyword): boolean => {
-  if (piece.statuses.some((status) => status.kind === 'silenced')) return false;
-  if (piece.grantedKeywords?.includes(keyword)) return true;
-  const card = pieceDefinition(piece);
-  if (card?.keywords.includes(keyword)) return true;
-  if (keyword === 'pierce' && isLegend(piece) && (speaksAs(piece, 'pip-la-que-desactiva') || speaksAs(piece, 'torvi-la-que-abrio-la-montana'))) {
-    return true;
-  }
-  // Furor de Fimbul: el Draugr del Túmulo presta Perforar mientras esté
-  // malherido. Es un préstamo condicionado a su propia Vida, no a un turno,
-  // así que va aparte de `grantedKeywords` (que caduca con el turno).
-  if (
-    keyword === 'pierce'
-    && card
-    && isFurious(piece, card)
-    && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'furor-grant-pierce')
-  ) {
-    return true;
-  }
-  return false;
-};
-
-/** Leyenda de Campeones que se reparte a las unidades aliadas de al lado. */
-const besideLegend = (state: MatchState, piece: BoardPiece, cardId: string): boolean => pieceDefinition(piece)?.type === 'unit'
-  && !piece.statuses.some((status) => status.kind === 'silenced')
-  && state.board.some((ally) => ally.owner === piece.owner && speaksAs(ally, cardId) && isLegend(ally) && distance(ally.position, piece.position) === 1);
-
-/** Guardia propia, prestada o contagiada por Don Rodrigo hecho Leyenda. */
-export const hasGuard = (state: MatchState, piece: BoardPiece): boolean =>
-  hasKeyword(piece, 'guard') || besideLegend(state, piece, 'don-rodrigo-alferez-sin-bandera');
 
 /** Impulso propio, prestado o contagiado por Garran hecho Leyenda. */
 const hasImpulse = (state: MatchState, piece: BoardPiece): boolean =>
@@ -670,14 +626,16 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
       && (decision.reason === 'ally-mist' || pieceDefinition(piece)?.type === 'unit')
       && (!decision.adjacent || !decision.anchor || distance(piece.position, decision.anchor) === 1)
       && (decision.reason !== 'ally-heal' || piece.currentHealth < maximumPieceHealth(piece))
-      && (decision.reason !== 'orc-buff' || pieceDefinition(piece)?.faction === 'orcos'))
+      && (decision.reason !== 'orc-buff' || pieceDefinition(piece)?.subtype === 'Orco'))
       .map((piece) => ({ pieceId: piece.instanceId }));
   }
-  // Sacar una carta de la mano o del mazo a una casilla concreta.
+  // Sacar una carta de la mano, del mazo o del descarte a una casilla concreta.
   if (decision.kind === 'deploy') {
-    const cells = decision.reason === 'ambush' ? ambushCells(state, decision.owner) : homeCells(state, decision.owner);
-    const { hand, deck } = state.players[decision.owner];
-    return (decision.candidateIds ?? []).filter((id) => hand.some((entry) => entry.instanceId === id) || deck.some((entry) => entry.instanceId === id))
+    const cells = decision.reason === 'pile-return' ? (state.spoils ?? []).filter((position) => !pieceAt(state, position) && !isBlocked(state, position))
+      : decision.reason === 'ambush' ? ambushCells(state, decision.owner) : homeCells(state, decision.owner);
+    const { hand, deck, discard } = state.players[decision.owner];
+    const stock = decision.reason === 'pile-return' ? discard : [...hand, ...deck];
+    return (decision.candidateIds ?? []).filter((id) => stock.some((entry) => entry.instanceId === id))
       .flatMap((pieceId) => cells.map((to) => ({ pieceId, to })));
   }
   // Despojos que se pueden quemar (Chamana de la Ceniza).
@@ -697,8 +655,7 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
       .map((piece) => ({ pieceId: piece.instanceId }));
   }
   if (decision.kind === 'mycelium-power') return state.board.filter((piece) => piece.owner === decision.owner
-    && pieceDefinition(piece)?.type === 'unit' && pieceDefinition(piece)?.faction === 'hongos'
-    && myceliumNetwork(state, piece).length > 0).map((piece) => ({ pieceId: piece.instanceId }));
+    && pieceDefinition(piece)?.type === 'unit').map((piece) => ({ pieceId: piece.instanceId }));
   if (decision.kind === 'gate') {
     const options: DecisionOption[] = [];
     for (let y = 0; y < BOARD_SIZE; y += 1) for (let x = 0; x < BOARD_SIZE; x += 1) {
@@ -865,8 +822,11 @@ export const getValidAttacks = (state: MatchState, pieceId: string): ValidAttack
 
 /**
  * Una unidad propia "veterana" habilita las 8 casillas a su alrededor como
- * despliegue adicional (más allá de la fila inicial) — así se puede reforzar
- * una posición avanzada sin mandar refuerzos a pie desde atrás cada vez. Debe
+ * despliegue adicional (más allá de la fila inicial), pero nunca pasada la
+ * línea central: decisión del propietario del 24 de diciembre de 2026, porque
+ * bastaba con colar una unidad para amontonar cartas delante del Nexo rival.
+ * Si la unidad ya ha cruzado, lo que abre es la última fila del campo propio a
+ * su altura, y desde ahí los refuerzos llegan andando. Debe
  * llevar al menos un turno en el tablero (`enteredOnTurn < state.turn`) o
  * haber actuado ya este turno (mover/atacar, p. ej. con Impulso): a propósito
  * para que no se pueda desplegar una unidad y usarla de ancla en el mismo
@@ -881,6 +841,7 @@ export const getValidDeploymentPositions = (
   playerId: PlayerId,
 ): readonly Position[] => {
   const row = deploymentRow(playerId);
+  const front = frontRow(playerId);
   const positions = new Map<string, Position>();
   const add = (position: Position): void => {
     if (!isInsideBoard(position) || pieceAt(state, position)) return;
@@ -893,7 +854,9 @@ export const getValidDeploymentPositions = (
     if (piece.owner !== playerId || !isVeteranAlly(state, piece)) continue;
     for (let dx = -1; dx <= 1; dx += 1) {
       for (let dy = -1; dy <= 1; dy += 1) {
-        if (dx !== 0 || dy !== 0) add({ x: piece.position.x + dx, y: piece.position.y + dy });
+        if (dx === 0 && dy === 0) continue;
+        const y = piece.position.y + dy;
+        add({ x: piece.position.x + dx, y: playerId === 'player' ? Math.max(y, front) : Math.min(y, front) });
       }
     }
   }
@@ -1840,7 +1803,7 @@ const resolveSpell = (
       for (const hunter of hunters) {
         const victim = next.board.find((piece) => piece.instanceId === targetPiece.instanceId);
         if (!victim) break;
-        next = damagePiece(next, victim.instanceId, Math.max(0, (pieceDefinition(hunter)?.attack ?? 0) + hunter.attackModifier), caster, 'colosos-pack-hunt', hunter.position, card);
+        next = damagePiece(next, victim.instanceId, currentAttack(next, hunter), caster, 'colosos-pack-hunt', hunter.position, card);
       }
     } else if (effect.kind === 'passive' && effect.id === 'colosos-hide' && targetPiece?.owner === caster) {
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, statuses: [...piece.statuses, { kind: 'hidden', expiresOnTurn: next.turn + 2 }] }));
@@ -2183,13 +2146,7 @@ const resolveSpell = (
     } else if (effect.kind === 'destroy-strongest-enemy') {
       // La más peligrosa, no la primera: el Ataque manda, y el id desempata
       // para que la misma partida se resuelva siempre igual.
-      const victim = next.board
-        .filter((piece) => piece.owner !== caster && pieceDefinition(piece)?.type === 'unit')
-        .sort((left, right) => {
-          const l = (pieceDefinition(left)?.attack ?? 0) + left.attackModifier;
-          const r = (pieceDefinition(right)?.attack ?? 0) + right.attackModifier;
-          return r - l || left.instanceId.localeCompare(right.instanceId);
-        })[0];
+      const victim = strongestEnemy(next, caster);
       if (victim) {
         next = destroyPiece(next, victim.instanceId, caster, card.vfx.impactEffect, undefined, card);
       }
@@ -2409,13 +2366,7 @@ const resolveSpell = (
     } else if (effect.kind === 'passive' && effect.id === 'entry-damage-strongest') {
       // Poder de Vaelith (Bestiario): mismo id que el disparador de entrada
       // de unidad, cableado también al contexto de hechizo/poder de comandante.
-      const victim = next.board
-        .filter((piece) => piece.owner !== caster && pieceDefinition(piece)?.type === 'unit')
-        .sort((left, right) => {
-          const l = (pieceDefinition(left)?.attack ?? 0) + left.attackModifier;
-          const r = (pieceDefinition(right)?.attack ?? 0) + right.attackModifier;
-          return r - l || left.instanceId.localeCompare(right.instanceId);
-        })[0];
+      const victim = strongestEnemy(next, caster);
       if (victim) next = damagePiece(next, victim.instanceId, effect.value ?? 1, caster, card.vfx.impactEffect, undefined, card);
     } else if (effect.kind === 'passive' && effect.id === 'target-petardazo' && targetPiece?.owner === caster) {
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, grantedPetardazo: 'permanent' }));
@@ -2539,9 +2490,8 @@ const isUnitPiece = (piece: BoardPiece): boolean => pieceDefinition(piece)?.type
 
 /** «La unidad enemiga con más Ataque»: la misma para todas las cartas que la nombran. */
 const strongestEnemy = (state: MatchState, owner: PlayerId): BoardPiece | undefined => {
-  const attack = (piece: BoardPiece) => (pieceDefinition(piece)?.attack ?? 0) + piece.attackModifier;
-  return state.board.filter((piece) => piece.owner !== owner && isUnitPiece(piece))
-    .sort((left, right) => attack(right) - attack(left) || left.instanceId.localeCompare(right.instanceId))[0];
+  return state.board.filter((piece) => piece.owner !== owner && isUnitPiece(piece)).map((piece) => ({ piece, attack: currentAttack(state, piece) }))
+    .sort((left, right) => right.attack - left.attack || left.piece.instanceId.localeCompare(right.piece.instanceId))[0]?.piece;
 };
 
 const resolveEntryEffects = (
@@ -2848,7 +2798,7 @@ const alliesBeside = (state: MatchState, piece: BoardPiece): readonly BoardPiece
 /** Campeón con más Gestas: el que presta su Ataque a «Estocada Justa». En empate, el de más Ataque. */
 const mostRenowned = (state: MatchState, owner: PlayerId): { readonly piece: BoardPiece; readonly attack: number } | undefined => state.board
   .filter((piece) => piece.owner === owner && isAlbaChampion(pieceDefinition(piece)))
-  .map((piece) => ({ piece, attack: Math.max(0, (pieceDefinition(piece)?.attack ?? 0) + piece.attackModifier) }))
+  .map((piece) => ({ piece, attack: currentAttack(state, piece) }))
   .sort((a, b) => (b.piece.gestaCount ?? 0) - (a.piece.gestaCount ?? 0) || b.attack - a.attack || a.piece.instanceId.localeCompare(b.piece.instanceId))[0];
 
 const albaGrilleteRejection = (state: MatchState, playerId: PlayerId, card: CardDefinition, piece: BoardPiece): string | undefined => {
@@ -3013,9 +2963,35 @@ export const validSpellTargets = (
 };
 
 /**
- * Coste efectivo de una carta tras aplicar descuentos activos:
- * Archivo Viviente (hechizos) y la pasiva de Kaela (unidades).
+ * «La primera unidad aliada que entra en su red cada turno»: vale igual para
+ * quien se despliega conectado que para quien llega andando. `origin` es la
+ * casilla de la que viene; las piezas con las que ya compartía red no le dan
+ * la bienvenida otra vez.
  */
+const welcomeToNetwork = (state: MatchState, pieceId: string, origin?: Position): MatchState => {
+  const guest = state.board.find((piece) => piece.instanceId === pieceId);
+  if (!guest || pieceDefinition(guest)?.type !== 'unit') return state;
+  const network = myceliumNetwork(state, guest);
+  if (network.length < 2) return state;
+  const past = origin && { ...guest, position: origin };
+  const known = new Set(past ? myceliumNetwork({ ...state, board: state.board.map((piece) => piece.instanceId === pieceId ? past : piece) }, past)
+    .map((piece) => piece.instanceId) : []);
+  let next = state;
+  for (const source of network) {
+    if (source.instanceId === pieceId || known.has(source.instanceId) || source.myceliumEntryUsedTurn === next.turn) continue;
+    const effect = pieceDefinition(source)?.effects.find((candidate) => candidate.kind === 'passive'
+      && (candidate.id === 'mycelium-entry-shield' || candidate.id === 'mycelium-entry-health'));
+    if (effect?.kind !== 'passive') continue;
+    next = updatePiece(next, source.instanceId, (current) => ({ ...current, myceliumEntryUsedTurn: next.turn }));
+    if (effect.id === 'mycelium-entry-health') next = updatePiece(next, pieceId, (current) => ({
+      ...current, currentHealth: current.currentHealth + 1, permanentHealthBonus: (current.permanentHealthBonus ?? 0) + 1,
+    }));
+    else next = grantShield(next, pieceId, effect.value ?? 1);
+  }
+  return next;
+};
+
+/** Lo que deja apuntado un movimiento propio de este turno: Carga, En marcha y la bienvenida de la red a la que llega. */
 const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position): MatchState => {
   const moved = state.board.find((piece) => piece.instanceId === pieceId);
   if (!moved || moved.owner !== state.activePlayer || pieceDefinition(moved)?.type !== 'unit') return state;
@@ -3069,13 +3045,17 @@ const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position)
       next = enqueue(next, { type: 'shield', actorId: pieceId, targetId: pieceId, amount: 1, effectId: 'commander-order-shield', durationMs: 260 });
     }
   }
-  return next;
+  return welcomeToNetwork(next, pieceId, origin);
 };
 
 const hasHordePierce = (state: MatchState, piece: BoardPiece): boolean =>
   Boolean(pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-pierce-at-six'))
   && hordeThresholdCount(state, piece.owner) >= 2;
 
+/**
+ * Coste efectivo de una carta tras aplicar descuentos activos:
+ * Archivo Viviente (hechizos) y la pasiva de Kaela (unidades).
+ */
 const effectiveCostWithReasons = (state: MatchState, playerId: PlayerId, card: CardDefinition) => {
   let generic = card.cost.generic;
   const reasons: string[] = [];
@@ -3196,10 +3176,11 @@ const chooseEnemy = (state: MatchState, owner: PlayerId, card: CardDefinition, r
 /** Pone en juego una carta de la mano o del mazo sin pagarla: entra como cualquier otra, con sus efectos de entrada. */
 const putIntoPlay = (state: MatchState, owner: PlayerId, instanceId: string, position: Position, extra: Partial<BoardPiece>): MatchState => {
   const player = state.players[owner];
-  const instance = [...player.hand, ...player.deck].find((entry) => entry.instanceId === instanceId);
+  const instance = [...player.hand, ...player.deck, ...player.discard].find((entry) => entry.instanceId === instanceId);
   const card = instance && CARD_BY_ID[instance.cardId];
   if (!instance || !card) return state;
-  const next = withPlayer(state, owner, { ...player, hand: player.hand.filter((entry) => entry.instanceId !== instanceId), deck: player.deck.filter((entry) => entry.instanceId !== instanceId) });
+  const others = (entry: CardInstance) => entry.instanceId !== instanceId;
+  const next = withPlayer(state, owner, { ...player, hand: player.hand.filter(others), deck: player.deck.filter(others), discard: player.discard.filter(others) });
   const deployed = deployPiece(state, next, owner, card, instance, position, {});
   return deployed ? updatePiece(deployed, instanceId, (piece) => ({ ...piece, ...extra })) : state;
 };
@@ -3423,20 +3404,7 @@ const deployPiece = (
         next = withPlayer(next, playerId, { ...next.players[playerId], luminoNetworkTurn: next.turn });
         next = healNexus(next, playerId, 1);
       }
-      for (const source of network) {
-        if (source.instanceId === arriving.instanceId || source.myceliumEntryUsedTurn === next.turn) continue;
-        const effect = pieceDefinition(source)?.effects.find((candidate) => candidate.kind === 'passive'
-          && (candidate.id === 'mycelium-entry-shield' || candidate.id === 'mycelium-entry-health'));
-        if (effect?.kind !== 'passive') continue;
-        next = updatePiece(next, source.instanceId, (current) => ({ ...current, myceliumEntryUsedTurn: next.turn }));
-        if (effect.id === 'mycelium-entry-health') next = updatePiece(next, arriving.instanceId, (current) => ({
-          ...current, currentHealth: current.currentHealth + 1, permanentHealthBonus: (current.permanentHealthBonus ?? 0) + 1,
-        }));
-        if (effect.id === 'mycelium-entry-shield') next = updatePiece(next, arriving.instanceId, (current) => ({
-          ...current, statuses: [...current.statuses.filter((status) => status.kind !== 'shielded'),
-            { kind: 'shielded', amount: Math.max(1, current.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0) }],
-        }));
-      }
+      next = welcomeToNetwork(next, arriving.instanceId);
     }
     const ENTRY_REASONS: Readonly<Record<string, NonNullable<BoardDecision['reason']>>> = {
       'mycelium-entry-heal': 'mycelium-heal', 'mycelium-entry-buff': 'mycelium-buff', 'mycelium-entry-attack': 'mycelium-attack',
@@ -3571,7 +3539,7 @@ export const playCard = (
       (candidate) => candidate.x === position.x && candidate.y === position.y,
     );
     if (!isValidDeployment) {
-      return fail(state, 'out-of-bounds', 'Solo puedes desplegar en tu fila inicial o junto a una unidad propia que ya haya actuado.');
+      return fail(state, 'out-of-bounds', 'Las cartas aparecen en tu fila inicial o junto a una unidad tuya que ya haya actuado, sin pasar de la mitad del tablero.');
     }
   } else {
     const rejection = cardTargetRejectionReason(state, playerId, card, target);
@@ -3777,12 +3745,12 @@ const attackBonus = (state: MatchState, attacker: BoardPiece, card: CardDefiniti
   if (flatDamage?.kind === 'damage') bonus += flatDamage.amount;
   if (defender) {
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-weak-prey')
-      && pieceDefinition(defender)?.type === 'unit' && defender.currentHealth < (card.attack ?? 0) + attacker.attackModifier) bonus += 1;
+      && pieceDefinition(defender)?.type === 'unit' && defender.currentHealth < currentAttack(state, attacker)) bonus += 1;
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-wounded-prey')
       && pieceDefinition(defender)?.type === 'unit' && defender.damagedOnTurn === state.turn) bonus += 2;
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-double-vs-nest')
       && (pieceDefinition(defender)?.type === 'structure'
-        || pieceDefinition(defender)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'))) bonus += (card.attack ?? 0) + attacker.attackModifier;
+        || pieceDefinition(defender)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'))) bonus += currentAttack(state, attacker);
     const woundedBonus = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-wounded-bonus');
     if (woundedBonus?.kind === 'passive' && pieceDefinition(defender)?.type === 'unit'
       && defender.currentHealth < maximumPieceHealth(defender)) bonus += woundedBonus.value ?? 2;
@@ -3796,6 +3764,7 @@ const attackBonus = (state: MatchState, attacker: BoardPiece, card: CardDefiniti
     if (pieceDefinition(defender)?.type === 'structure') {
       const structureBonus = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'structure-bonus-damage');
       if (structureBonus?.kind === 'passive') bonus += structureBonus.value ?? 0;
+      if (speaksAs(attacker, 'torvi-la-que-abrio-la-montana')) bonus += 2;
     }
     const isolatedBonus = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'bonus-damage-isolated-target');
     if (isolatedBonus?.kind === 'passive') {
@@ -3810,13 +3779,7 @@ const attackBonus = (state: MatchState, attacker: BoardPiece, card: CardDefiniti
     const rangedBonus = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'ranged-attack-bonus');
     if (rangedBonus?.kind === 'passive' && distance(attacker.position, defender.position) > 1) bonus += rangedBonus.value ?? 1;
   }
-  let weaken = 0;
-  for (const piece of state.board) {
-    if (piece.owner === attacker.owner || distance(piece.position, attacker.position) !== 1) continue;
-    const effect = pieceDefinition(piece)?.effects.find((candidate) => candidate.kind === 'passive' && candidate.id === 'weaken-adjacent-enemies');
-    if (effect?.kind === 'passive') weaken += effect.value ?? 1;
-  }
-  return bonus - weaken;
+  return bonus;
 };
 
 /** Efectos secundarios que se disparan al atacar (drenar, congelar, ralentizar, descartar…). */
@@ -3856,7 +3819,7 @@ const applyOnAttackExtras = (
   const attackerPiece = next.board.find((piece) => piece.instanceId === attackerId);
   const challenged = Boolean(
     attackerPiece && defender && defenderIsUnit
-    && isChallenge(attackerPiece, card, defender, pieceDefinition(defender)!, next),
+    && isChallenge(next, attackerPiece, defender),
   );
   if (challenged) {
     // El Skald mira si ALGUNA unidad propia ganó un Desafío este turno, no
@@ -3995,10 +3958,21 @@ const applyOnAttackExtras = (
 };
 
 /**
- * Daño base que haría `attacker` golpeando (opcionalmente) a `defender`, con
- * todos sus modificadores: Ataque impreso, `attackModifier`, el bonus de
- * `buff-self-on-attack` y el resto de bonificadores contextuales de
- * `attackBonus` (estructuras, aislamiento, alcance, debilitar...).
+ * Ataque con el que responde quien defiende. En un intercambio simultáneo es
+ * el que tenía ANTES del golpe; si el atacante pega primero (Golpe veloz), la
+ * que sigue en pie responde tal como ha quedado: una fimbul malherida, con su
+ * Furor.
+ */
+const retaliationAttack = (before: MatchState, current: MatchState, defender: BoardPiece, initiative: number): number => {
+  const standing = initiative > 0 ? current.board.find((piece) => piece.instanceId === defender.instanceId) : undefined;
+  return standing ? currentAttack(current, standing) : currentAttack(before, defender);
+};
+
+/**
+ * Daño base que haría `attacker` golpeando (opcionalmente) a `defender`: su
+ * Ataque de ahora (`standingAttack`, el que se ve en la ficha) y lo que solo
+ * vale en este golpe (`buff-self-on-attack`, Carga, Descarga, estructuras,
+ * aislamiento, alcance...).
  *
  * Única fuente de este cálculo: antes vivía duplicado, idéntico, dentro de
  * `attackPiece` y `attackNexus`. Ahora también lo usan `previewAttackPiece` y
@@ -4021,9 +3995,6 @@ const computeAttackAmount = (
     && givesCover(state, defender.position)
     ? COVER_REDUCTION
     : 0;
-  // Furor de Fimbul: el Berserker de Piel de Oso pega más cuanto peor está.
-  const furorBuff = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'furor-attack-bonus');
-  const furorBonus = furorBuff?.kind === 'passive' && isFurious(attacker, card) ? furorBuff.value ?? 0 : 0;
   // Jarl de la Costa: da Desafío a cualquier otra unidad propia (+1 en ese
   // combate) mientras esté en el tablero. Es una aura, así que se comprueba
   // aparte de las cartas que llevan su propio Desafío escrito.
@@ -4031,20 +4002,8 @@ const computeAttackAmount = (
   const jarlBonus =
     defender
     && defenderCardForJarl
-    && card.id !== 'jarl-de-la-costa'
-    && isChallenge(attacker, card, defender, defenderCardForJarl, state)
-    && state.board.some((piece) => piece.owner === attacker.owner && piece.cardId === 'jarl-de-la-costa')
-      ? 1
-      : 0;
-  // Monje de la Montaña (Jade): +2 de Ataque mientras tengas el Mandato.
-  const mandateBuff = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'mandate-attack-bonus');
-  const mandateBonus = mandateBuff?.kind === 'passive' && state.mandate === attacker.owner ? mandateBuff.value ?? 0 : 0;
-  // General de los Mil Estandartes: da +1 de Ataque a sus OTRAS unidades
-  // mientras tenga el Mandato. Aura, igual que la del Jarl de la Costa.
-  const generalBonus =
-    card.id !== 'general-de-los-mil-estandartes'
-    && state.mandate === attacker.owner
-    && state.board.some((piece) => piece.owner === attacker.owner && piece.cardId === 'general-de-los-mil-estandartes')
+    && isChallenge(state, attacker, defender)
+    && state.board.some((piece) => piece.owner === attacker.owner && piece.instanceId !== attacker.instanceId && speaksAs(piece, 'jarl-de-la-costa'))
       ? 1
       : 0;
   // Danzante del Fuego Nuevo (Quinto Sol): +1 de Ataque por cada punto de
@@ -4053,28 +4012,9 @@ const computeAttackAmount = (
   const danzanteBonus = danzanteBuff?.kind === 'passive'
     ? Math.max(0, (state.players[attacker.owner].sunCount ?? 0) - 5)
     : 0;
-  // Horda (Plaga): +N de Ataque por cada OTRA unidad propia con Horda en el
-  // tablero. Es un cálculo dinámico, igual que la Furia de Fimbul.
-  const hordaBuff = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horda-attack-bonus');
-  const hordaBonus = hordaBuff?.kind === 'passive'
-    ? (hordaBuff.value ?? 1) * state.board.filter(
-        (piece) => piece.owner === attacker.owner && piece.instanceId !== attacker.instanceId
-          && pieceDefinition(piece)?.effects.some(
-            (effect) => effect.kind === 'passive' && (effect.id === 'horda-attack-bonus' || effect.id === 'horda-permanent-buff'),
-          ),
-      ).length
-    : 0;
-  const hordeThresholdAttackBonus = hordeContinuousAttackBonus(state, attacker) + corsairContinuousAttackBonus(state, attacker);
+  // Corredor del Estanque: solo «al atacar», así que no está en su Ataque de siempre.
   const myceliumAttack = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'mycelium-network-attack');
-  const myceliumLargeAttack = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'mycelium-large-network-attack');
-  const networkSize = myceliumAttack || myceliumLargeAttack ? myceliumNetwork(state, attacker).length : 0;
-  const myceliumBonus = (myceliumAttack?.kind === 'passive' && networkSize >= 2 ? myceliumAttack.value ?? 1 : 0)
-    + (myceliumLargeAttack?.kind === 'passive' && networkSize >= 3 ? myceliumLargeAttack.value ?? 2 : 0);
-  const adjacentGate = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'dwarf-adjacent-gate-attack');
-  const anyGate = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'dwarf-closed-gate-attack');
-  const ownClosedGates = adjacentGate || anyGate ? (state.gates ?? []).filter((gate) => gate.owner === attacker.owner && !gate.open) : [];
-  const gateBonus = (adjacentGate?.kind === 'passive' && ownClosedGates.some((gate) => distance(gate.position, attacker.position) === 1) ? adjacentGate.value ?? 1 : 0)
-    + (anyGate?.kind === 'passive' && ownClosedGates.length ? anyGate.value ?? 1 : 0);
+  const myceliumBonus = myceliumAttack?.kind === 'passive' && myceliumNetwork(state, attacker).length >= 2 ? myceliumAttack.value ?? 1 : 0;
   const arenaBonus = defender ? arenaOfChallenges(state, attacker, defender) : 0;
   const dischargeTarget = defender?.position ?? { x: attacker.position.x, y: nexusRow(opponentOf(attacker.owner)) };
   const dischargeBonus = hasDischarge(state, attacker) && dischargeLine(state, attacker, dischargeTarget).throughAlly
@@ -4094,10 +4034,9 @@ const computeAttackAmount = (
   const marchAura = attacker.ownMoveOnTurn === state.turn ? state.board.filter((ally) =>
     ally.owner === attacker.owner && ally.instanceId !== attacker.instanceId
     && pieceDefinition(ally)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-marching-aura')).length : 0;
-  const total = Math.max(0, (card.attack ?? 0) + attacker.attackModifier +
+  const total = Math.max(0, standingAttack(state, attacker) +
     (attackBuff?.kind === 'buff-self-on-attack' ? attackBuff.attack : 0) +
-    attackBonus(state, attacker, card, defender) + furorBonus + jarlBonus + mandateBonus + generalBonus + danzanteBonus + hordaBonus + mistAttackBonus + hordeThresholdAttackBonus + marchBonus + marchAura + chargeBonus + myceliumBonus + gateBonus + arenaBonus +
-    (card.type === 'unit' ? runoAttackBonus(state.players[attacker.owner].runo ?? 0) : 0) + formationAttackBonus(state, attacker) + judgementAttackBonus(state, attacker.owner, card) + albaGrilleteAttackBonus(state, attacker, card, defender, CARD_BY_ID, (piece) => hasGuard(state, piece))
+    attackBonus(state, attacker, card, defender) + jarlBonus + danzanteBonus + mistAttackBonus + marchBonus + marchAura + chargeBonus + myceliumBonus + arenaBonus
       // Marca de la Presa: tus unidades le pegan 1 más mientras dura el turno.
       + (defender?.huntedOnTurn === state.turn ? 1 : 0) + dischargeBonus + dischargeSpellBonus - shielded - mistReduction);
   const dealt = defender && pieceDefinition(defender)?.type === 'structure' && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'double-structure-damage') ? total * 2 : total;
@@ -4274,9 +4213,10 @@ const resolveAttackOnPiece = (
     type: 'attack', actorId: attackerId, targetId: defenderId,
     cardId: card.id, faction: card.faction, targetCardId: defender.cardId,
     openingHealth: { attacker: attacker.currentHealth, defender: defender.currentHealth },
+    openingAttack: { attacker: currentAttack(state, attacker), defender: currentAttack(state, defender) },
     attackAbility: card.faction === 'fimbul' && card.effects.some((effect) =>
       effect.kind === 'passive' && effect.id.startsWith('challenge-'))
-      && isChallenge(attacker, card, defender, pieceDefinition(defender)!, state) ? 'desafio' : undefined,
+      && isChallenge(state, attacker, defender) ? 'desafio' : undefined,
     from: attacker.position, to: defender.position, effectId: card.vfx.attackEffect, durationMs: 380,
   });
   const fromMist = inMist(state, attacker.position);
@@ -4309,8 +4249,7 @@ const resolveAttackOnPiece = (
   const initiative = answers ? initiativeOf(state, attacker, defender) : 0;
   const strikeBack = (current: MatchState): MatchState => {
     if (!answers || defenderCard?.attack === undefined) return current;
-    const retaliation = Math.max(0, defenderCard.attack + defender.attackModifier +
-      (defenderCard.type === 'unit' ? runoAttackBonus(current.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(current, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender) + judgementAttackBonus(state, defender.owner, defenderCard));
+    const retaliation = retaliationAttack(state, current, defender, initiative);
     const answered = damagePieceDetailed(current, attackerId, Math.max(0, retaliation - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
     // «Cuando destruye una unidad» vale también para quien la destruye al defenderse y sigue en pie.
     return answered.phase !== 'finished' && !answered.board.some((piece) => piece.instanceId === attackerId)
@@ -4649,6 +4588,7 @@ export const attackNexus = (
     type: 'attack', actorId: attackerId, targetId: `${enemyId}-nexus`,
     from: attacker.position, cardId: card.id, faction: card.faction,
     openingHealth: { attacker: attacker.currentHealth, defender: state.players[enemyId].nexusHealth },
+    openingAttack: { attacker: currentAttack(state, attacker) },
     effectId: card.vfx.attackEffect, durationMs: 380,
   });
   next = applyMistRaid(next, playerId, attackerId, card, inMist(state, attacker.position));
@@ -4729,8 +4669,7 @@ export const previewAttackPiece = (
   const initiative = answers ? initiativeOf(state, attacker, defender) : 0;
   const strikeBack = (current: MatchState): number => {
     if (!answers || defenderCard?.attack === undefined) return 0;
-    const raw = Math.max(0, defenderCard.attack + defender.attackModifier +
-      (defenderCard.type === 'unit' ? runoAttackBonus(state.players[defender.owner].runo ?? 0) : 0) + formationAttackBonus(state, defender) + hordeContinuousAttackBonus(state, defender) + corsairContinuousAttackBonus(state, defender) + judgementAttackBonus(state, defender.owner, defenderCard));
+    const raw = retaliationAttack(state, current, defender, initiative);
     return damagePieceDetailed(current, attackerId, Math.max(0, raw - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defender.position, defenderCard).dealt;
   };
   if (initiative < 0) {
@@ -4748,7 +4687,9 @@ export const previewAttackPiece = (
     : 0;
   const grows = defenderDies && defenderCard?.type === 'unit'
     && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-predation');
-  const previewState = grows ? updatePiece(state, attackerId, grantPredation) : state;
+  // Quien pega primero encuentra enfrente a una defensora ya tocada: puede responder con Furor.
+  const answered = initiative > 0 && !defenderDies ? hit.state : state;
+  const previewState = grows ? updatePiece(answered, attackerId, grantPredation) : answered;
   const retaliationToAttacker = initiative > 0 && defenderDies ? 0 : strikeBack(previewState);
   const attackerHealthAfter = Math.max(0, (previewState.board.find((piece) => piece.instanceId === attackerId)?.currentHealth ?? attacker.currentHealth) - retaliationToAttacker);
   return {
@@ -5081,25 +5022,16 @@ const elementGeneratorOf = (element: (typeof ELEMENTS)[number]): (typeof ELEMENT
  * robo y antes de dar control al jugador, independientemente del mantenimiento
  * histórico que se cobra al terminar el turno. */
 /**
- * El Que Vuelve de la Pila: con 10 Trofeos, al comienzo de tu turno vuelve
- * desde tu descarte a una casilla libre con Despojos, y los devora.
+ * El Que Vuelve de la Pila: con 10 Trofeos (los del Estandarte cuentan, es un
+ * umbral), al comienzo de tu turno vuelve desde tu descarte a unos Despojos
+ * libres, que eliges tú, y al llegar los devora como cualquier Orco.
  */
 const returnFromThePile = (state: MatchState, owner: PlayerId): MatchState => {
-  let next = state;
-  if ((next.players[owner].trophies ?? 0) < 10) return next;
-  for (const entry of next.players[owner].discard.filter((candidate) => CARD_BY_ID[candidate.cardId]?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'horde-return-from-pile'))) {
-    const card = CARD_BY_ID[entry.cardId]!;
-    const spot = (next.spoils ?? []).find((position) => !pieceAt(next, position) && !isBlocked(next, position));
-    if (!spot) break;
-    const risen: BoardPiece = { instanceId: `${entry.instanceId}-vuelve-${next.turn}`, cardId: entry.cardId, owner, position: spot,
-      currentHealth: card.health ?? 1, attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: next.turn, statuses: [] };
-    next = withPlayer(next, owner, { ...next.players[owner], discard: next.players[owner].discard.filter((candidate) => candidate.instanceId !== entry.instanceId) });
-    next = { ...next, board: [...next.board, risen],
-      spoils: (next.spoils ?? []).filter((position) => position.x !== spot.x || position.y !== spot.y) };
-    next = enqueue(next, { type: 'summon', actorId: owner, targetId: risen.instanceId, cardId: card.id, faction: card.faction, to: spot, effectId: 'ash-burst', durationMs: 420 });
-  }
-  return next;
+  if (hordeThresholdCount(state, owner) < 3) return state;
+  return state.players[owner].discard.filter((entry) => CARD_BY_ID[entry.cardId]?.effects.some(
+    (effect) => effect.kind === 'passive' && effect.id === 'horde-return-from-pile'))
+    .reduce((next, entry) => queueDecision(next, owner, entry.cardId,
+      { kind: 'deploy', remaining: 1, optional: false, reason: 'pile-return', candidateIds: [entry.instanceId] }), state);
 };
 
 const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState => {
@@ -5684,7 +5616,8 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
     next = { ...next, spoils: (next.spoils ?? []).filter((position) => position.x !== burnt.x || position.y !== burnt.y) };
     next = healNexus(next, decision.owner, decision.amount ?? 2);
   } else if (decision.kind === 'deploy' && action.pieceId && action.to) {
-    next = putIntoPlay(next, decision.owner, action.pieceId, action.to, decision.reason === 'ambush' ? { grantedKeywords: ['impulse'] } : { gestaCount: 1, gestaTurn: next.turn });
+    next = putIntoPlay(next, decision.owner, action.pieceId, action.to, decision.reason === 'ambush' ? { grantedKeywords: ['impulse'] }
+      : decision.reason === 'pile-return' ? {} : { gestaCount: 1, gestaTurn: next.turn });
   } else if (decision.kind === 'enemy' && piece) {
     next = resolveEnemyChoice(next, decision.owner, source, decision.reason, piece, decision.amount);
   } else if (decision.kind === 'gate' && action.to) {
@@ -5705,7 +5638,9 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
       attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,
       currentHealth: unit.currentHealth + amount, permanentHealthBonus: (unit.permanentHealthBonus ?? 0) + amount }));
   } else if (decision.kind === 'mycelium-power' && piece) {
-    for (const ally of myceliumNetwork(next, piece).filter((unit) => pieceDefinition(unit)?.type === 'unit')) {
+    // Quien no es de Hongos no tiene red: la Gran Conexión le llega solo a ella.
+    const network = myceliumNetwork(next, piece);
+    for (const ally of network.length ? network.filter((unit) => pieceDefinition(unit)?.type === 'unit') : [piece]) {
       const amount = decision.amount ?? 1;
       next = updatePiece(next, ally.instanceId, (unit) => ({ ...unit,
         attackModifier: unit.attackModifier + amount, permanentAttackBonus: (unit.permanentAttackBonus ?? 0) + amount,

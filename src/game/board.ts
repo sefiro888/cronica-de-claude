@@ -20,6 +20,13 @@ export const BOARD_CENTER = (BOARD_SIZE - 1) / 2;
 export const deploymentRow = (playerId: PlayerId): number =>
   playerId === 'player' ? BOARD_MAX : BOARD_MIN;
 
+/**
+ * Fila más avanzada del campo propio, la que toca la línea central: hasta ahí,
+ * y no más allá, aparecen las cartas de la mano.
+ */
+export const frontRow = (playerId: PlayerId): number =>
+  playerId === 'player' ? BOARD_SIZE / 2 : BOARD_SIZE / 2 - 1;
+
 /** Fila lógica del Nexo, justo detrás de la fila de despliegue de su dueño. */
 export const nexusRow = (playerId: PlayerId): number =>
   playerId === 'player' ? BOARD_SIZE : -1;

@@ -1,4 +1,9 @@
-import { spellNeedsPiece, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece, type CardDefinition } from '../../game'
+import { spellNeedsPiece, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece, type CardDefinition, type MatchState } from '../../game'
+import { currentAttack } from '../../game/attack'
+
+/** El Ataque que enseña la ficha: con la mesa delante, el de ahora; sin ella, el que lleva puesto. */
+const attackShown = (piece: BoardPiece, card: CardDefinition | undefined, match?: MatchState): number =>
+  match ? currentAttack(match, piece) : Math.max(0, (card?.attack ?? 0) + piece.attackModifier)
 
 /**
  * Hechizos que exigen señalar una ficha concreta del tablero antes de
@@ -16,9 +21,9 @@ export const isBoardCard = (card: CardDefinition): boolean => card.type === 'uni
  * Línea compacta de estadísticas de una ficha ya desplegada. Usa la vida y el
  * ataque reales (con modificadores aplicados), no los impresos en la carta.
  */
-export const pieceStatLine = (piece: BoardPiece, card: CardDefinition): string => {
+export const pieceStatLine = (piece: BoardPiece, card: CardDefinition, match?: MatchState): string => {
   const parts: string[] = []
-  if (card.attack !== undefined) parts.push(`ATQ ${Math.max(0, card.attack + piece.attackModifier)}`)
+  if (card.attack !== undefined) parts.push(`ATQ ${attackShown(piece, card, match)}`)
   parts.push(`VID ${piece.currentHealth}`)
   if (card.range !== undefined) parts.push(`ALC ${card.range}`)
   if (card.movement !== undefined) parts.push(`MOV ${card.movement}`)
@@ -168,6 +173,7 @@ export interface ClashNote {
  * describen reglas que el motor ya aplica en `previewAttackPiece`.
  */
 export const clashNotes = (input: {
+  readonly match?: MatchState
   readonly attacker: BoardPiece
   readonly attackerCard: CardDefinition
   readonly defender?: BoardPiece
@@ -184,7 +190,7 @@ export const clashNotes = (input: {
     notes.push({ label: 'Sin contragolpe', detail: 'El Nexo no devuelve los golpes', tone: 'good' })
   } else if (preview && !preview.sinksDefender && !preview.evades && preview.retaliationToAttacker === 0 && defender) {
     const distance = Math.max(Math.abs(defender.position.x - input.attacker.position.x), Math.abs(defender.position.y - input.attacker.position.y))
-    const defenderAttack = (input.defenderCard?.attack ?? 0) + defender.attackModifier
+    const defenderAttack = attackShown(defender, input.defenderCard, input.match)
     const detail = distance > 1 ? 'Ataca a distancia: solo hay contragolpe cuerpo a cuerpo'
       : defenderAttack <= 0 ? 'El defensor no tiene Ataque para devolverlo'
       : 'El defensor no puede devolver este golpe'
@@ -197,6 +203,7 @@ export const clashNotes = (input: {
   if (preview && preview.pierceOverkill > 0) notes.push({ label: 'Perforar', detail: `${preview.pierceOverkill} de daño sobrante pasa al Nexo rival`, tone: 'good' })
   if (keywords.includes('lifelink')) notes.push({ label: 'Vínculo vital', detail: 'Su daño cura su Nexo', tone: 'good' })
   if (keywords.includes('stun') && !input.nexus && !preview?.defenderDies) notes.push({ label: 'Aturdir', detail: 'El golpeado no ataca su próximo turno', tone: 'good' })
-  if (input.attacker.attackModifier > 0) notes.push({ label: `+${input.attacker.attackModifier} de Ataque`, detail: 'Potenciado por efectos', tone: 'good' })
+  const boost = attackShown(input.attacker, input.attackerCard, input.match) - (input.attackerCard.attack ?? 0)
+  if (boost > 0) notes.push({ label: `+${boost} de Ataque`, detail: 'Potenciado por efectos', tone: 'good' })
   return notes
 }

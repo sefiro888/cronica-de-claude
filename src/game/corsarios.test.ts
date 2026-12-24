@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, createMatch } from './engine';
 import { STARTER_DECKS } from './decks';
-import { CARD_BY_ID } from './cards';
-import { effectiveAttack } from './fimbul';
+import { currentAttack } from './attack';
 import { applyMarekMistArrival, corsairContinuousAttackBonus } from './corsarios';
 
 describe('Marek y el mazo real de Corsarios', () => {
@@ -16,7 +15,7 @@ describe('Marek y el mazo real de Corsarios', () => {
     const played = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'vigia', position: { x: 0, y: 7 } });
     expect(played.ok).toBe(true);
     const unit = played.state.board[0]!;
-    expect(effectiveAttack(unit, CARD_BY_ID[unit.cardId]!, played.state)).toBe(2);
+    expect(currentAttack(played.state, unit)).toBe(2);
     const second = { ...unit, instanceId: 'otro', marekAttackTurn: undefined, position: { x: 1, y: 7 } };
     const both = { ...played.state, board: [unit, second], mist: [...played.state.mist!, { creator: 'player' as const, position: second.position }] };
     expect(applyMarekMistArrival(both, 'otro')).toBe(both);

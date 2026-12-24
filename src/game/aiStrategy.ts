@@ -8,8 +8,7 @@ import {
 } from './engine'
 import { withUnseenRefill } from './unseenDraws'
 import { settleHandChoices } from './aiChoices'
-import { formationAttackBonus } from './tercios'
-import { runoAttackBonus } from './kalevala'
+import { currentAttack } from './attack'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
 import { isBlocked } from './terrain'
 import { textActive } from './pieceText'
@@ -51,10 +50,7 @@ export const STRATEGY = {
 const nexusWorth = (health: number): number => health * STRATEGY.nexus + STRATEGY.nexusLast * (1 - Math.exp(-health / 6))
 
 const strikePower = (state: MatchState, piece: BoardPiece): number => {
-  const card = CARD_BY_ID[piece.cardId]
-  if (card?.attack === undefined) return 0
-  return Math.max(0, card.attack + piece.attackModifier + formationAttackBonus(state, piece)
-    + (card.type === 'unit' ? runoAttackBonus(state.players[piece.owner].runo ?? 0) : 0))
+  return CARD_BY_ID[piece.cardId]?.attack === undefined ? 0 : currentAttack(state, piece)
 }
 
 /** Vida que pierde sola antes de volver a servirle a su dueño. */

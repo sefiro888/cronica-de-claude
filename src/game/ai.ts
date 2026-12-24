@@ -23,7 +23,8 @@ import {
 } from './engine';
 import { canAscend, hasRule, hidePreparedReaction, isCenter, WORKS_COST, type AscensionId } from './optionalRules';
 import { planManaPayment } from './mana';
-import { attackSinksDefender, runoAttackBonus } from './kalevala';
+import { attackSinksDefender } from './kalevala';
+import { standingAttack } from './attack';
 import { sparkEffects } from './goblins';
 import { allyFavour, chooseHandAction, settleHandChoices } from './aiChoices';
 import { spendTrophies, spoilsMoveValue } from './horda';
@@ -355,9 +356,7 @@ const attackPower = (state: MatchState, piece: BoardPiece, target?: Position): n
   const onAttackBuff = definition.effects.find((effect) => effect.kind === 'buff-self-on-attack');
   const dischargeBonus = target && hasDischarge(state, piece) && dischargeLine(state, piece, target).throughAlly
     ? 2 + (definition.id === 'mosquetero-veterano' ? 1 : 0) : 0;
-  return Math.max(0, definition.attack + piece.attackModifier +
-    (definition.type === 'unit' ? runoAttackBonus(state.players[piece.owner].runo ?? 0) : 0) +
-    formationAttackBonus(state, piece) + (onAttackBuff?.kind === 'buff-self-on-attack' ? onAttackBuff.attack : 0) + dischargeBonus +
+  return Math.max(0, standingAttack(state, piece) + (onAttackBuff?.kind === 'buff-self-on-attack' ? onAttackBuff.attack : 0) + dischargeBonus +
     (target && hasDischarge(state, piece) ? state.players[piece.owner].dischargeDamageBonusThisTurn ?? 0 : 0));
 };
 

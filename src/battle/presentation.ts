@@ -222,6 +222,8 @@ export interface CombatSide {
   /** Daño que absorbió un escudo o una reducción en este golpe. */
   readonly absorbed: number
   readonly health?: AnimationEvent['pieceHealth']
+  /** Ataque con el que entró en el choque, contando lo que le daba la mesa. */
+  readonly attack?: number
   readonly renacer?: number
   readonly excess?: number
   readonly countered?: boolean
@@ -299,11 +301,13 @@ export const openExchange = (
       id: event.actorId, cardId: event.cardId, name: attackerName ?? 'Atacante', owner: attackerOwner,
       damage: 0, destroyed: false, piece: pieceOf(event.actorId), absorbed: 0, triggered: [],
       health: event.openingHealth && { before: event.openingHealth.attacker, after: event.openingHealth.attacker },
+      attack: event.openingAttack?.attacker,
     },
     defender: {
       id: event.targetId, cardId: nexus ? undefined : event.targetCardId, name: defenderName ?? 'Objetivo',
       owner: defenderOwner, damage: 0, destroyed: false, nexus, piece: pieceOf(event.targetId), absorbed: 0, triggered: [],
       health: event.openingHealth && { before: event.openingHealth.defender, after: event.openingHealth.defender },
+      attack: event.openingAttack?.defender,
     },
   }
 }
@@ -392,6 +396,10 @@ const keywordsOf = (side: CombatSide): readonly Keyword[] => {
   return [...(card?.keywords ?? []), ...(side.piece?.grantedKeywords ?? [])]
 }
 
+/** El Ataque que se lee en el duelo: el que apuntó el motor al abrirlo o, si no lo hay, el de la ficha. */
+export const attackOfSide = (side: CombatSide): number =>
+  side.attack ?? (side.cardId ? CARD_BY_ID[side.cardId]?.attack ?? 0 : 0) + (side.piece?.attackModifier ?? 0)
+
 const attackerHas = (side: CombatSide, keyword: Keyword): boolean => keywordsOf(side).includes(keyword)
 
 /**
@@ -430,7 +438,7 @@ export const combatTraits = (side: CombatSide, role: 'attacker' | 'defender'): r
       active: side.triggered.includes('shield'),
     })
   }
-  const bonus = side.piece?.attackModifier ?? 0
+  const bonus = attackOfSide(side) - (side.cardId ? CARD_BY_ID[side.cardId]?.attack ?? 0 : 0)
   if (role === 'attacker' && bonus > 0) {
     traits.push({ id: 'buff', label: `+${bonus} de Ataque`, detail: 'Potenciado por efectos', active: false })
   }
@@ -509,10 +517,9 @@ export interface DuelStoryLine {
  */
 export const duelStory = (exchange: CombatExchange, nexusHealthNow?: number): readonly DuelStoryLine[] => {
   const { attacker, defender } = exchange
-  const attackerCard = attacker.cardId ? CARD_BY_ID[attacker.cardId] : undefined
   const struck = attacker.damage + defender.damage > 0 || defender.destroyed || attacker.destroyed
   if (exchange.phase === 'intro' || !struck) {
-    const attack = (attackerCard?.attack ?? 0) + (attacker.piece?.attackModifier ?? 0)
+    const attack = attackOfSide(attacker)
     const health = defender.health?.before ?? defender.piece?.currentHealth ?? nexusHealthNow
     return [{ text: `Ataque ${attack} contra ${defender.nexus ? 'Nexo' : 'Vida'} ${health ?? '?'}`, tone: 'blow' }]
   }

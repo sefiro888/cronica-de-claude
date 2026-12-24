@@ -1,10 +1,12 @@
 import type { CSSProperties } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece } from '../../game'
+import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece, type MatchState } from '../../game'
+import { currentAttack } from '../../game/attack'
 import { clashNotes } from '../../battle/ui/battleHints'
 import { withBase } from '../../utils/assets'
 import styles from './ClashForecast.module.css'
 
 interface ClashForecastProps {
+  readonly match: MatchState
   readonly attacker: BoardPiece
   /** Ficha objetivo, o nada si se apunta al Nexo. */
   readonly defender?: BoardPiece
@@ -29,11 +31,12 @@ export function ClashForecast(props: ClashForecastProps) {
   const piece = props.piecePreview
   const nexus = props.nexusPreview
   const damage = piece?.damageToDefender ?? nexus?.damage ?? 0
-  const attackerAttack = (attackerCard.attack ?? 0) + props.attacker.attackModifier
+  const attackerAttack = currentAttack(props.match, props.attacker)
+  const defenderAttack = props.defender && defenderCard?.attack !== undefined ? currentAttack(props.match, props.defender) : undefined
   const defenderHealth = props.defender?.currentHealth ?? props.nexusHealth ?? 0
   const defenderAfter = piece?.defenderHealthAfter ?? nexus?.nexusHealthAfter ?? defenderHealth
   const defenderFalls = piece?.defenderDies ?? nexus?.lethal ?? false
-  const notes = clashNotes({ attacker: props.attacker, attackerCard, defender: props.defender, defenderCard, preview: piece, nexus: Boolean(nexus) })
+  const notes = clashNotes({ match: props.match, attacker: props.attacker, attackerCard, defender: props.defender, defenderCard, preview: piece, nexus: Boolean(nexus) })
   const accent = (faction?: string) => ({ '--side': FACTION_BY_ID[faction as keyof typeof FACTION_BY_ID]?.accentColor ?? '#d7ad5a' }) as CSSProperties
 
   const attackerVerdict = !piece || piece.retaliationToAttacker === 0
@@ -67,7 +70,7 @@ export function ClashForecast(props: ClashForecastProps) {
           <small>{nexus ? 'Nexo rival' : 'Defiende'}</small>
           <strong>{defenderCard?.name ?? commander?.name ?? 'Nexo'}</strong>
           <span className={styles.stats}>
-            {defenderCard && <b>⚔ {(defenderCard.attack ?? 0) + (props.defender?.attackModifier ?? 0)}</b>}
+            {defenderAttack !== undefined && <b>⚔ {defenderAttack}</b>}
             <b>♥ {defenderHealth}{!piece?.sinksDefender && !piece?.evades && <i> → {Math.max(0, defenderAfter)}</i>}</b>
           </span>
           <em>{defenderVerdict.text}</em>

@@ -351,7 +351,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'trofeos',
     terms: ['Trofeos', 'Trofeo'],
     label: 'Trofeos',
-    definition: 'Orcos. Se gana 1 por cada unidad destruida, de cualquier bando. Las cartas de la Horda mejoran al llegar a 3, 6 y 10.',
+    definition: 'Orcos. Con un comandante de la Horda al frente, ganas 1 por cada unidad destruida, de cualquier bando. Las cartas de la Horda mejoran al llegar a 3, 6 y 10.',
   },
   {
     id: 'ensamblaje',

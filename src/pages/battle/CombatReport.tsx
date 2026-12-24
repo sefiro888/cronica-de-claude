@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
-import { combatTraits, duelStory, type CombatExchange, type CombatSide } from '../../battle/presentation'
+import { attackOfSide, combatTraits, duelStory, type CombatExchange, type CombatSide } from '../../battle/presentation'
 import { withBase } from '../../utils/assets'
 import styles from './CombatReport.module.css'
 
@@ -42,7 +42,7 @@ export function CombatReport({ exchange, me, commanderIds, nexusHealth, children
   const melee = (attackCard?.range ?? 1) <= 1
   const mine = attacker.owner === me
 
-  const attack = (attackCard?.attack ?? 0) + (attacker.piece?.attackModifier ?? 0)
+  const attack = attackOfSide(attacker)
   const attackerBefore = attacker.health?.before ?? attacker.piece?.currentHealth
   const attackerAfter = attacker.health?.after ?? attackerBefore
   const nexusNow = defender.nexus ? nexusHealth[defender.owner] : undefined
@@ -120,7 +120,7 @@ export function CombatReport({ exchange, me, commanderIds, nexusHealth, children
           <small>{defender.nexus ? 'Nexo' : 'Defiende'} · {defender.owner === me ? 'tu bando' : 'rival'}</small>
           <strong>{defender.nexus ? `Nexo de ${nexusCommander?.name ?? defender.name}` : defender.name}</strong>
           <span className={styles.stats}>
-            {defendCard?.attack !== undefined && <b>⚔ {defendCard.attack + (defender.piece?.attackModifier ?? 0)}</b>}
+            {defendCard?.attack !== undefined && <b>⚔ {attackOfSide(defender)}</b>}
             {defenderBefore !== undefined && <b>♥ {defenderBefore}{!intro && <i> → {Math.max(0, defenderAfter ?? 0)}</i>}</b>}
           </span>
           <em>{defenderVerdict.text}</em>

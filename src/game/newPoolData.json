@@ -13123,7 +13123,7 @@
     },
     "resistance": 6,
     "keywords": [],
-    "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada de su red y cura 1 a tu Nexo.",
+    "rules": "Al comienzo de tu turno, cura 1 a la unidad aliada más herida de su red y cura 1 a tu Nexo.",
     "flavor": "Late al ritmo del agua que nadie ve.",
     "unique": false,
     "effects": [

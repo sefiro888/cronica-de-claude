@@ -7,6 +7,8 @@ export interface BoardCursorOptions {
   /** Bando que controla este navegador: decide hacia dónde apunta «arriba». */
   me: PlayerId
   board: readonly BoardPiece[]
+  /** Ataque de ahora de una ficha, con lo que le da la mesa. */
+  attackOf?: (piece: BoardPiece) => number
   /** Casilla propuesta al activar el cursor por primera vez (p. ej. tu comandante). */
   home?: Position
   onCell: (position: Position) => void
@@ -36,12 +38,13 @@ export const describeCell = (
   cell: Position,
   board: readonly BoardPiece[],
   me: PlayerId,
+  attackOf: (piece: BoardPiece) => number = (piece) => Math.max(0, (CARD_BY_ID[piece.cardId]?.attack ?? 0) + piece.attackModifier),
 ): string => {
   const piece = board.find((candidate) => same(candidate.position, cell))
   if (!piece) return `${cellName(cell)}, casilla vacía.`
   const card = CARD_BY_ID[piece.cardId]
   const side = piece.owner === me ? 'tuya' : 'rival'
-  const attack = card?.attack === undefined ? undefined : Math.max(0, card.attack + piece.attackModifier)
+  const attack = card?.attack === undefined ? undefined : attackOf(piece)
   const stats = attack === undefined
     ? `${piece.currentHealth} de vida`
     : `${attack} de ataque y ${piece.currentHealth} de vida`
@@ -62,7 +65,7 @@ export const describeCell = (
  * contraria — sin esto, jugar con teclado desde ese lado iría al revés.
  */
 export const useBoardCursor = (options: BoardCursorOptions): BoardCursor => {
-  const { enabled, me, board, home, onCell, onPiece, onNexus } = options
+  const { enabled, me, board, attackOf, home, onCell, onPiece, onNexus } = options
   const [cell, setCell] = useState<Position>()
   /** La posición viva se guarda además en un ref: el manejador de teclado la
       necesita para ACTUAR (Enter), y un actualizador de estado no puede tener
@@ -153,7 +156,7 @@ export const useBoardCursor = (options: BoardCursorOptions): BoardCursor => {
   }, [enabled])
 
   const visible = enabled ? cell : undefined
-  const announcement = useMemo(() => (visible ? describeCell(visible, board, me) : ''), [visible, board, me])
+  const announcement = useMemo(() => (visible ? describeCell(visible, board, me, attackOf) : ''), [visible, board, me, attackOf])
 
   return { cell: visible, announcement, clear }
 }

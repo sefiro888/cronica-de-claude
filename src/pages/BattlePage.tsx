@@ -2,7 +2,7 @@ import { DiscardFlight, EssenceGain, EssenceSpend } from '../battle/ui/EssenceSp
 import { EssenceBursts } from '../battle/ui/EssenceBursts'
 import { factionStageMusic, isFactionStage } from '../battle/scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
-import { effectiveAttack } from '../game/fimbul'
+import { currentAttack } from '../game/attack'
 import { FactionPowers } from './battle/FactionPowers'
 import { tidePhase } from '../game/marea'
 import { EssenceSeal } from './battle/EssenceSeal'
@@ -818,7 +818,7 @@ export function BattlePage() {
   const inspectedPiece = match?.board.find((piece) => piece.instanceId === store.inspectedPieceId)
   const inspectedStats = inspected && cardFrameFor(inspected.faction) && inspectedPiece && match ? {
     maxHealth: Math.max(1, (inspected.health ?? inspected.resistance ?? 1) + healthOverPrinted(inspectedPiece)),
-    attack: inspected.attack === undefined ? undefined : effectiveAttack(inspectedPiece, inspected, match),
+    attack: inspected.attack === undefined ? undefined : currentAttack(match, inspectedPiece),
     health: inspected.health === undefined ? undefined : inspectedPiece.currentHealth,
     resistance: inspected.resistance === undefined ? undefined : inspectedPiece.currentHealth,
   } : undefined
@@ -1213,6 +1213,7 @@ export function BattlePage() {
     enabled: cursorEnabled,
     me: ME,
     board: match?.board ?? [],
+    attackOf: match ? (piece) => currentAttack(match, piece) : undefined,
     home: cursorHome,
     onCell,
     onPiece,
@@ -1516,9 +1517,9 @@ export function BattlePage() {
   }
 
   const contextStatsBase = viewedPiece && viewedBoardCard
-    ? pieceStatLine(viewedPiece, viewedBoardCard)
+    ? pieceStatLine(viewedPiece, viewedBoardCard, match)
     : selectedPiece && selectedBoardCard
-      ? pieceStatLine(selectedPiece, selectedBoardCard)
+      ? pieceStatLine(selectedPiece, selectedBoardCard, match)
       : selectedCard
         ? cardStatLine(selectedCard)
         : undefined
@@ -1812,7 +1813,7 @@ export function BattlePage() {
             <div className={styles.breachHint} role="status"><strong>Romper obstáculo</strong><span>Gasta el ataque · Abre el paso de un golpe</span></div>}
           {!photoMode && !queueBusy && !inspected && <MovementHazardWarning hazards={movementHazards} focused={hoveredCell ?? boardCursor.cell} />}
           {attackPreview && selectedPiece && !photoMode && !(director.exchange && queueBusy) && (
-            <ClashForecast attacker={selectedPiece}
+            <ClashForecast match={match} attacker={selectedPiece}
               defender={match.board.find((piece) => piece.instanceId === attackPreview.targetId)}
               piecePreview={'piecePreview' in attackPreview ? attackPreview.piecePreview : undefined}
               nexusPreview={'nexusPreview' in attackPreview ? attackPreview.nexusPreview : undefined}
@@ -2252,8 +2253,8 @@ export function BattlePage() {
           <strong>{selectedCard?.name ?? selectedBoardCard?.name ?? viewedBoardCard?.name ?? `${player.hand.length} cartas`}</strong>
           <p>{selectedCard && selectedInstance
             ? handCardBlockReason(match, ME, selectedCard, selectedInstance) ?? (selectedCard.type === 'mana' ? 'Puedes incorporar esta fuente a tu reserva.' : selectedCard.type === 'instant' ? 'Lista: elige un objetivo si la carta lo requiere.' : 'Lista: elige una casilla iluminada para desplegar.')
-            : selectedPiece && selectedBoardCard ? pieceStatLine(selectedPiece, selectedBoardCard)
-            : viewedPiece && viewedBoardCard ? pieceStatLine(viewedPiece, viewedBoardCard)
+            : selectedPiece && selectedBoardCard ? pieceStatLine(selectedPiece, selectedBoardCard, match)
+            : viewedPiece && viewedBoardCard ? pieceStatLine(viewedPiece, viewedBoardCard, match)
             : match.activePlayer === ME ? `${readyHandCount} cartas listas · ${mana.available} de ${mana.total} Esencia. Selecciona una carta para ver sus opciones.` : 'El rival está jugando su turno. Puedes inspeccionar cartas y consultar tus recursos.'}</p>
           {selectedCard && selectedInstance && <small className={styles.costContext}>Coste efectivo: {formatManaCost(selectedCost ?? selectedCard.cost)}{handCardCostDetails(match, ME, selectedCard, selectedInstance).reasons.length > 0 && ` · ${handCardCostDetails(match, ME, selectedCard, selectedInstance).reasons.join(' · ')}`}</small>}
           <dl className={styles.handFacts}>

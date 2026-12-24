@@ -637,6 +637,8 @@ export interface AnimationEvent {
   readonly statusTurns?: number;
   readonly piercing?: true;
   readonly openingHealth?: { readonly attacker: number; readonly defender: number };
+  /** Ataque de cada bando al abrir el choque, con todo lo que daba la mesa en ese momento. */
+  readonly openingAttack?: { readonly attacker: number; readonly defender?: number };
   readonly renacerBonus?: number;
   readonly retaliation?: true;
   readonly attackAbility?: 'desafio';
@@ -813,12 +815,12 @@ export interface BoardDecision {
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
   readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'ally-buff' | 'orc-buff' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede'
-    | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call' | 'hatchling-health' | 'law-prey' | 'ally-cleanse' | 'ally-petardazo';
+    | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call' | 'hatchling-health' | 'law-prey' | 'ally-cleanse' | 'ally-petardazo' | 'pile-return';
   /** Pieza propia que actúa en la elección: la que jura o la que cambia de sitio. */
   readonly actorPieceId?: string;
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */
   readonly excludePieceId?: string;
-  /** Piezas entre las que se elige (decisión `enemy`) o cartas que pueden salir a la mesa (`deploy`). */
+  /** Piezas entre las que se elige (decisión `enemy`) o cartas que pueden salir a la mesa (`deploy`; con `pile-return`, del descarte). */
   readonly candidateIds?: readonly string[];
   readonly networkSourceId?: string;
   /** Escrutar: cartas que se roban después de ordenar («escruta 2 y roba 1»). */
