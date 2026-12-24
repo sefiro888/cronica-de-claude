@@ -53,6 +53,9 @@ export const rewindTape = (state: MatchState, restored: MatchState): void => {
   useMatchTape.setState((current) => ({ moves: current.moves.slice(0, at) }))
 }
 
+/** El invitado no lleva la cuenta de las jugadas: al acabar, el anfitrión le manda la cinta entera. */
+export const adoptTape = ({ opening, moves }: MatchTape): void => { useMatchTape.setState({ opening, moves }) }
+
 export const currentTape = (): MatchTape | undefined => {
   const { opening, moves } = useMatchTape.getState()
   return opening && moves.length > 0 ? { opening, moves } : undefined

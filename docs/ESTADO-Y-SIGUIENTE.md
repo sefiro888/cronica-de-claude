@@ -2,6 +2,31 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## La sala con un amigo se pacta entre los dos (24 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 14 del plan entera (G1–G8).
+
+- **Cómo se pacta** (`src/multiplayer/lobby.ts`, `useLobbyWish.ts`): cada lado manda su propuesta y lo
+  acordado sale de cruzarlas; nadie decide por el otro. Campos: hasta dos por cabeza y un veto a los del
+  otro, y se sortea entre los que queden. Reglas opcionales y serie: solo si las marcan los dos.
+- **Quién empieza**: abría siempre quien creaba la sala. Ahora se sortea (`startingPlayer` en
+  `createMatch`) y en la revancha empieza, y elige campo, quien perdió.
+- **Mazo propio en red** (`peerDeck.ts`): el invitado manda su lista entera y el anfitrión la vuelve a
+  validar; si no cumple, juega con la baraja de su pueblo y se le avisa. El anfitrión no enseña la suya.
+- **Marcador y serie** (`src/store/duel.ts`): cuenta por rival, con un número al azar de cada navegador;
+  sobrevive a F5 y no cuenta dos veces la misma partida. Abandonar no suma a nadie.
+- **Cara a cara** (`src/pages/multiplayer/FaceOff.tsx`): nombre, título, rango y dorso; los nombres
+  salen también en la presentación de la batalla.
+- **Guardar la partida**: botón en el resultado; se abre en Aprender. Al acabar, el anfitrión manda la
+  cinta al invitado (antes no tenía repetición). La mano que cambiaba el invitado rompía la cinta: arreglado.
+- **El invitado no podía usar** cartas de reacción, obras de campo ni ascenso (faltaban en
+  `guestIntent.ts`). La reacción preparada del anfitrión se ve, pero no qué carta es.
+- **Motor**: una partida simulada baja de 258 a 223 ms (listas de cartas hechas en `stabilizeFormation`).
+  Idéntico en 98 partidas y 4.669 turnos.
+- **F92** (`e2e/partida-completa.spec.ts`): una partida entera contra la IA en la pantalla de verdad.
+- **Pruebas**: @@PRUEBAS
+- **Publicado**: @@
+
 ## Los comandantes hacen lo que prometen y la marea va por rondas (24 de diciembre de 2026, Claude) — VIGENTE
 
 - **Marea**: la fase iba por la paridad del turno, así que quien empezaba no tenía nunca Pleamar en

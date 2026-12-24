@@ -3,6 +3,8 @@ import { COMMANDER_BY_ID, createMatch, mulliganOpeningHand, type GameAction, typ
 import { deriveSeed } from '../game/random'
 import { useDuel } from '../store/duel'
 import { useMatchStore } from '../store/match'
+import { adoptTape, currentTape } from '../store/matchTape'
+import { checkTape } from '../learning/readTape'
 import { useNetworkStore } from '../store/network'
 import { usePreferences, type ScenarioId } from '../store/preferences'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
@@ -127,6 +129,14 @@ const sharedScene = (match: MatchState) => resolveScenario(
   COMMANDER_BY_ID[match.players.player.commanderId]?.faction,
 )
 
+/** El canal corta los mensajes grandes. Una partida normal ronda los 60 KB; si se pasa, el invitado se queda sin repetición y nada más. */
+const TAPE_LIMIT = 200_000
+/** Con la partida acabada ya no hay secretos: el invitado recibe la cinta para poder verla y guardarla. */
+const shareTape = (room: Room): void => {
+  const tape = currentTape()
+  if (tape && useMatchStore.getState().match?.winner && JSON.stringify(tape).length < TAPE_LIMIT) room.send('tape', { tape })
+}
+
 export const useNetworkSync = (
   room: Room | undefined,
   role: RoomRole | undefined,
@@ -247,6 +257,12 @@ export const useNetworkSync = (
       if (presentation) useMatchStore.setState(presentation)
     })
 
+    const offTape = room.onMessage('tape', (payload) => {
+      if (role !== 'guest') return
+      const tape = checkTape(payload)
+      if (tape) adoptTape(tape)
+    })
+
     const offRematch = room.onMessage('rematch', (payload) => {
       const arena = (payload as { arena?: unknown } | undefined)?.arena
       // Solo elige quien perdió: si gané yo, la elección del otro vale.
@@ -263,6 +279,7 @@ export const useNetworkSync = (
       const store = useMatchStore.getState()
       room.send('deck', visible)
       if (store.match) room.send('state', { match: guestMatchView(store.match), presentation: presentationFor(store), scenario: sharedScene(store.match), series: playingSeries() })
+      shareTape(room)
     })
 
     // Si el anfitrión rechaza la jugada del invitado (turno equivocado, ya
@@ -313,7 +330,7 @@ export const useNetworkSync = (
       if (safeIntent.kind === 'mulligan') {
         const result = mulliganOpeningHand(match, 'ai', safeIntent.ids)
         if (result.ok) {
-          store.replaceMatch(result.state, safeIntent.ids.length > 0 ? 'Se ajusta la mano inicial.' : 'Se conserva la mano inicial.')
+          store.replaceMatch(result.state, safeIntent.ids.length > 0 ? 'Se ajusta la mano inicial.' : 'Se conserva la mano inicial.', { type: 'mulligan', playerId: 'ai', ids: safeIntent.ids })
         } else {
           // Sin este aviso, un mulligan rechazado (p. ej. por una petición
           // duplicada tras un reintento) dejaba al invitado con el modal
@@ -335,6 +352,7 @@ export const useNetworkSync = (
             // Transportamos únicamente los nuevos para que el invitado los presente también.
             const events = state.pendingAnimations.filter((event) => !previousIds.has(event.id))
             room.send('state', { match: guestMatchView({ ...state.match, animations: events }), presentation: presentationFor(state), message: state.history[state.history.length - 1], scenario: sharedScene(state.match), series: playingSeries() })
+            if (state.match.winner && !previous.match?.winner) shareTape(room)
           }
         })
       : undefined
@@ -343,6 +361,7 @@ export const useNetworkSync = (
       offDeck()
       offReady()
       offState()
+      offTape()
       offRematch()
       offResync()
       offError()

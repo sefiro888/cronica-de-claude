@@ -19,12 +19,13 @@ test('una partida contra la IA se juega entera, enseña el resultado y se puede 
   await page.addInitScript(() => {
     localStorage.setItem('cronicas-nexo-howto-visto', '1')
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
-      selectedDeckId: 'furia-caldera', scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: true,
+      selectedDeckId: 'furia-caldera', opponentDeckId: 'proscritos-grillete', scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: true,
       animationSpeed: 2, presentationPace: 'fast', aiDelayMs: 50, confirmEndTurn: false,
     }, version: 7 }))
   })
   const storeRequest = matchStoreUrl(page)
-  await page.goto('/battle?seed=20261224')
+  // Cruce y semilla elegidos por cortos: con otros, la misma prueba dura el doble.
+  await page.goto('/battle?seed=106')
   const storeUrl = await storeRequest
   await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 45_000 })
   await page.getByRole('button', { name: 'Conservar las diez' }).click()
@@ -67,9 +68,9 @@ test('una partida contra la IA se juega entera, enseña el resultado y se puede 
   expect(final.winner).toBeTruthy()
   expect(actions).toBeGreaterThan(15)
   expect(seen.size).toBeGreaterThan(6)
-  const again = page.getByRole('button', { name: 'Jugar otra vez', exact: true })
+  const again = page.getByRole('button', { name: 'Repetir', exact: true })
   await expect(again).toBeVisible({ timeout: 60_000 })
-  await expect(page.getByRole('dialog').first()).toContainText(final.winner === 'player' ? /Victoria/i : /Derrota/i)
+  await expect(page.getByRole('heading', { name: final.winner === 'player' ? 'Victoria' : 'Derrota', exact: true })).toBeVisible()
   await again.click()
   await expect.poll(async () => (await read())?.seed, { timeout: 20_000 }).not.toBe(final.seed)
   expect((await read()).winner).toBeUndefined()

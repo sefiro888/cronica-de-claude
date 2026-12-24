@@ -22,6 +22,8 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'En la sala lo pactáis todo: cada uno propone hasta dos campos y puede vetar uno del otro, y las reglas opcionales entran si las marcáis los dos.',
       'Serie al mejor de tres: quien pierde una partida elige el campo de la siguiente y empieza.',
       'Ya se puede jugar con tu propio mazo contra tu amigo, y quién empieza se sortea: antes abría siempre quien creaba la sala.',
+      'Al acabar una batalla puedes guardarla en un archivo y mandársela a quien quieras: se abre en Aprender y se ve jugada a jugada.',
+      'Copia de seguridad: en Ajustes puedes guardar toda tu colección, mazos y progreso en un archivo, y recuperarlo en otro navegador u ordenador.',
       'Jugando con un amigo, si te toca y estás en otra ventana, suena una llamada suave y la pestaña parpadea.',
       'Las salas avisan si tu amigo y tú tenéis versiones distintas del juego, para que recarguéis antes de empezar.',
     ],

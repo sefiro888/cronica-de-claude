@@ -458,14 +458,14 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 14 · Mejor con tu amigo
 
-- ⬜ 14.1 (G1) **Tus mazos en red**, los propios y los híbridos.
-- ⬜ 14.2 (G7) **Aviso de «te toca»** si estás en otra ventana.
-- ⬜ 14.3 (G2) **Marcador entre los dos**: cuántas lleva ganadas cada uno.
-- ⬜ 14.4 (G6) **Cara a cara antes de empezar**, con título, rango y dorso de cada jugador.
-- ⬜ 14.5 (G3) **Serie al mejor de tres** sin salir de la sala.
-- ⬜ 14.6 (G4) **Escenario a medias**: proponer uno y vetar otro.
-- ⬜ 14.7 (G5) **Reglas opcionales acordadas** por los dos en la sala.
-- ⬜ 14.8 (G8) **Mandar la partida** en un archivo para verla como repetición.
+- 🟢 14.1 (G1) **Tus mazos en red**, los propios y los híbridos.
+- 🟢 14.2 (G7) **Aviso de «te toca»** si estás en otra ventana.
+- 🟢 14.3 (G2) **Marcador entre los dos**: cuántas lleva ganadas cada uno.
+- 🟢 14.4 (G6) **Cara a cara antes de empezar**, con título, rango y dorso de cada jugador.
+- 🟢 14.5 (G3) **Serie al mejor de tres** sin salir de la sala.
+- 🟢 14.6 (G4) **Escenario a medias**: proponer uno y vetar otro.
+- 🟢 14.7 (G5) **Reglas opcionales acordadas** por los dos en la sala.
+- 🟢 14.8 (G8) **Mandar la partida** en un archivo para verla como repetición.
 
 ---
 

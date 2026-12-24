@@ -48,6 +48,15 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
     await host.getByRole('button', { name: 'Entrar a la batalla' }).click()
     await guest.getByRole('button', { name: 'Entrar a la batalla' }).click()
     await Promise.all([host, guest].map((page) => expect(page.locator('canvas')).toBeVisible({ timeout: 45_000 })))
+    // Nexos a media Vida: la partida sigue siendo entera, pero acaba dentro del tiempo de la prueba.
+    await host.evaluate(async () => {
+      const storePath = '/src/store/match.ts'
+      const { useMatchStore } = await import(storePath) as { useMatchStore: typeof Store }
+      const store = useMatchStore.getState()
+      const { player, ai } = store.match!.players
+      store.startFromMatch({ ...store.match!, players: { player: { ...player, nexusHealth: 12 }, ai: { ...ai, nexusHealth: 12 } } })
+    })
+    await expect.poll(async () => (await read(guest))?.players.player.nexusHealth).toBe(12)
     await Promise.all([host, guest].map((page) => page.getByRole('button', { name: 'Conservar las diez' }).click()))
     await expect.poll(async () => (await read(guest))?.players.ai.mulliganTaken).toBe(true)
     const originalSeed = (await read(guest))!.seed
@@ -114,6 +123,8 @@ test('una partida online completa conserva estado, efectos, reconexión y revanc
     const [winner, loser] = final.winner === 'player' ? [host, guest] : [guest, host]
     await expect(winner.getByTestId('marcador-duelo')).toContainText('1 a 0')
     await expect(loser.getByTestId('marcador-duelo')).toContainText('0 a 1')
+    // Los dos pueden guardar la partida, también quien entró como invitado.
+    await Promise.all([host, guest].map((page) => expect(page.getByTestId('guardar-partida')).toBeVisible()))
     // Quien pierde elige campo y empieza la siguiente.
     await loser.getByRole('combobox').selectOption({ label: 'Puerta Profunda' })
     await Promise.all([host, guest].map((page, index) => page.screenshot({ path: testInfo.outputPath(`final-${index}.png`) })))

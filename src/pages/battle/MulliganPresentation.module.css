@@ -57,6 +57,6 @@ section.prepared > .hint { margin-top: 10px !important; padding: 8px 12px; borde
   .prepared .confirm { min-height: 42px; width: min(280px, 100%); }
 }
 
-.feat { justify-self: center; margin: 0 0 10px; color: #d5dbe4; font-size: 15px; line-height: 1.45; text-align: center; }
+.feat { justify-self: center; margin: 8px 0 10px; color: #d5dbe4; font-size: 15px; line-height: 1.45; text-align: center; }
 .feat strong { color: #ffb27a; font: 700 15.5px var(--epic); }
 .feat em { margin-left: 6px; color: #ffe1a0; font: 700 14px var(--epic); white-space: nowrap; }

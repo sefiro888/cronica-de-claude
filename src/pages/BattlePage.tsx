@@ -57,8 +57,8 @@ import { useEventDirector } from '../battle/hooks/useEventDirector'
 import { eventDuration } from '../battle/eventTiming'
 import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
 import { preloadOpponents } from '../battle/preloadBattleAssets'
-import { downloadMatchLog } from '../battle/matchLog'
-import { currentTape } from '../store/matchTape'
+import { downloadMatchLog, downloadTape } from '../battle/matchLog'
+import { useMatchTape } from '../store/matchTape'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
@@ -184,6 +184,7 @@ export function BattlePage() {
     useNetworkStore.getState().setRoom(back, back.role)
   }, [ticket])
 
+  const hasTape = useMatchTape((state) => Boolean(state.opening) && state.moves.length > 0)
   /** Con quién se juega en la sala; en solitario no hay nadie. */
   const duel = useDuel((state) => (room ? state.duel : undefined))
   const duelName = useDuel((state) => (room ? state.name.trim() : ''))
@@ -2469,7 +2470,8 @@ export function BattlePage() {
           onRematch={requestRematch}
           onRepeat={repeat}
           onReplay={store.lastPlay ? () => store.replayLastPlay() : undefined}
-          onWatch={currentTape() ? () => leaveToHome('/aprender?partida=ultima') : undefined}
+          onWatch={hasTape ? () => leaveToHome('/aprender?partida=ultima') : undefined}
+          onSaveTape={hasTape ? () => downloadTape(match) : undefined}
           onHome={() => leaveToHome('/')}
           onDownloadLog={() => downloadMatchLog({
             match,

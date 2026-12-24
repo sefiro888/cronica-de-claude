@@ -1,9 +1,8 @@
 import { STARTER_DECKS, type DeckDefinition } from '../game'
 
 /**
- * Baraja con la que se juega en red. Solo valen las del juego: al otro lado
- * viaja nada más que su nombre, y con un mazo propio el anfitrión no sabía
- * montarlo y la partida no llegaba a empezar nunca, sin ningún aviso.
+ * Pueblo con el que se juega en red. Si ese pueblo tiene una lista propia
+ * activa, la añade `ownPeerDeck`, que la manda entera: al otro lado no la conocen.
  */
 export const onlineDeck = (selectedDeckId: string): DeckDefinition =>
   STARTER_DECKS.find((deck) => deck.id === selectedDeckId) ?? STARTER_DECKS[0]!

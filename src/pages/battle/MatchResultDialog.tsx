@@ -50,6 +50,8 @@ interface MatchResultDialogProps {
   onReplay?: () => void
   /** Va a ver la partida entera, viñeta a viñeta. */
   onWatch?: () => void
+  /** Guarda la partida en un archivo para mandársela a alguien. */
+  onSaveTape?: () => void
   reducedMotion?: boolean
 }
 
@@ -250,6 +252,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           <button onClick={props.onHome}>Volver al inicio</button>
         </div>
         {props.onWatch && <button className={styles.downloadLog} onClick={props.onWatch} data-testid="ver-partida">🎞 Ver la partida entera, jugada a jugada</button>}
+        {props.onSaveTape && <button className={styles.downloadLog} onClick={props.onSaveTape} data-testid="guardar-partida" title="Un archivo pequeño: quien lo tenga puede verla en Aprender, con «Abrir una partida guardada»">💾 Guardar la partida para enviarla</button>}
         <MatchSurvey seed={props.match.seed} won={won} />
         <button
           className={styles.downloadLog}

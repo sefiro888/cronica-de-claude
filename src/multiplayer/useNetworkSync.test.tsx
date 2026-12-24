@@ -5,6 +5,8 @@ import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useDecks } from '../store/decks'
 import { useDuel } from '../store/duel'
+import { currentTape, useMatchTape } from '../store/matchTape'
+import { tapeEnd } from '../game/tape'
 import { useNetworkStore } from '../store/network'
 import type { Room, RoomRole, RoomStatus } from './room'
 import { OFFLINE_INTENT_MESSAGE, useNetworkSync } from './useNetworkSync'
@@ -229,5 +231,30 @@ describe('lo pactado en la sala llega a la mesa', () => {
     expect(current().winner).toBeUndefined()
     expect(current().activePlayer).toBe('ai')
     expect(useNetworkStore.getState().scenario).toBe('ciudadela-alba')
+  })
+})
+
+describe('la partida guardada', () => {
+  it('al acabar, el invitado recibe la partida entera y puede volver a verla', () => {
+    const { room, receive, send } = fakeRoom('host')
+    useMatchStore.getState().startFromMatch(match())
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    // La mano que cambia el invitado también queda grabada: sin ella la repetición se rompía.
+    receive('intent', { kind: 'mulligan', ids: [match().players.ai.hand[0]!.instanceId] })
+    act(() => { useMatchStore.getState().dispatch({ type: 'end-turn', playerId: 'player' }) })
+    expect(send).not.toHaveBeenCalledWith('tape', expect.anything())
+    const last = useMatchStore.getState().match!
+    act(() => useMatchStore.setState({ match: { ...last, winner: 'player' } }))
+    const sent = send.mock.calls.find(([event]) => event === 'tape')?.[1]
+    expect(tapeEnd(sent.tape)).toMatchObject({ played: 2, state: { turn: 2, activePlayer: 'ai' } })
+    cleanup()
+
+    useMatchTape.setState({ opening: undefined, moves: [] })
+    const guest = fakeRoom('guest')
+    renderHook(() => useNetworkSync(guest.room, 'guest', STARTER_DECKS[1]!.id))
+    guest.receive('tape', { tape: { opening: {}, moves: [] } })
+    expect(currentTape()).toBeUndefined()
+    guest.receive('tape', JSON.parse(JSON.stringify(sent)))
+    expect(currentTape()?.moves).toHaveLength(2)
   })
 })
