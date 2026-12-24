@@ -72,12 +72,14 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
   }
 
   const final = await read()
+  console.log(`RESULTADO ${deck.faction} ${width} ganador=${final.winner} turno=${final.turn} acciones=${actions}`)
   expect(final.winner).toBeTruthy()
   expect(actions).toBeGreaterThan(15)
   expect(seen.size).toBeGreaterThan(6)
   const again = page.getByRole('button', { name: 'Repetir', exact: true })
   await expect(again).toBeVisible({ timeout: 60_000 })
   await expect(page.getByRole('heading', { name: final.winner === 'player' ? 'Victoria' : 'Derrota', exact: true })).toBeVisible()
+  await page.screenshot({ path: `tools/captures/ronda-${deck.faction}-${width}-resultado.png`, animations: 'disabled' })
   await again.click()
   // La semilla viene en la dirección y se repite: lo que cambia es que la partida vuelve a estar sin decidir.
   await expect.poll(async () => { const match = await read(); return Boolean(match) && !match.winner && match.turn === 1 }, { timeout: 20_000 }).toBe(true)

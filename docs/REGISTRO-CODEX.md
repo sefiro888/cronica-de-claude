@@ -94,3 +94,5 @@ La ejecución etiquetada como Arcano usó Furia por un error de la prueba: no se
 La partida correcta de Naturaleza contra Grillete a 975×810, semilla 106, alcanzó el turno 39 y 275 acciones propias antes de agotar el límite de tiempo de la prueba. No se observó un fallo de reglas. Una búsqueda de semillas mediante el motor encontró que la 18 termina en 209 acciones totales con el mismo cruce. Se probará en el navegador para obtener una partida entera dentro del tiempo razonable.
 
 La semilla 18 contra Grillete también llegó al turno 39, con 250 acciones propias y más de ocho minutos de ejecución, sin resultado final. La simulación del motor no predijo bien la duración de la partida en la pantalla. Se cerró esa ejecución y se cambió el rival de la ronda dirigida a Orcos, más ofensivo. Naturaleza sigue sin una partida completa verificada.
+
+Contra Orcos, semilla 18, la ronda de Naturaleza a 975×810 sí terminó en 2,3 minutos. La prueba comprobó ganador, pantalla de resultado y el botón «Repetir», que reinició la partida en el turno 1. Falta la misma partida a 1920×1080.
