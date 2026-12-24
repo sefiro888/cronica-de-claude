@@ -8,7 +8,7 @@ const moves = [{ type: 'end-turn', playerId: opening.activePlayer }, { type: 'en
 test('Aprender repite la última partida y abre un registro guardado', async ({ page }) => {
   await page.addInitScript((tape) => {
     localStorage.setItem('cronicas-nexo-howto-visto', '1')
-    localStorage.setItem('cronicas-nexo-cinta', JSON.stringify({ state: tape, version: 1 }))
+    localStorage.setItem('cronicas-nexo-cinta', JSON.stringify({ state: tape, version: 2 }))
   }, { opening, moves })
   await page.goto('/aprender?partida=ultima')
   const panel = page.getByTestId('repeticion')
