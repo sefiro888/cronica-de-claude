@@ -65,7 +65,11 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
     }, storeUrl)
     seen.add(step.turn)
     if (step.over) break
-    if (step.played) { actions += 1; if (actions % 25 === 0) console.log(`RONDA ${deck.faction} ${width} turno=${step.turn} acciones=${actions}`) }
+    if (step.played) {
+      actions += 1
+      if (actions % 25 === 0) console.log(`RONDA ${deck.faction} ${width} turno=${step.turn} acciones=${actions}`)
+      if (actions === 25) await page.screenshot({ path: `tools/captures/ronda-${deck.faction}-${width}-en-juego.png`, animations: 'disabled' })
+    }
     if (step.mark !== last) { last = step.mark; quiet = Date.now() }
     expect(Date.now() - quiet, `La partida se ha quedado parada en ${step.mark}`).toBeLessThan(45_000)
     if (!step.played) await page.waitForTimeout(120)

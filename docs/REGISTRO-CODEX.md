@@ -114,3 +114,7 @@ A 1920×1080 también se observó «Victoria» en turno 45 tras 398 acciones pro
 ## 24 de diciembre · ronda 11, Minotauros
 
 Minotauros contra Orcos, semilla 18, terminó en derrota en turno 26 y 129 acciones propias en ambas resoluciones. Los Nexos finales fueron 0/31. El lote tardó 5,8 minutos y pasó las dos pruebas, incluido el reinicio visible. No se hallaron problemas nuevos de batalla. La prueba dirigida admite ahora `RONDA_ESCENARIO` y usa «auto» por defecto para variar entornos en las siguientes facciones; este lote se inició aún con Caldera.
+
+## 24 de diciembre · ronda 11, Kalevala
+
+Kalevala contra Orcos, semilla 18, en escenario automático de lago, terminó en derrota en turno 32 tras 115 acciones propias en 975×810 y 1920×1080. Los Nexos finales fueron 0/34; el rival conservó toda su vida. Las dos pruebas pasaron en 7,6 minutos, incluido «Repetir». La captura del primer turno se tomó antes de que terminase de dibujarse el tablero; la pantalla final sí lo muestra. La ronda dirigida guardará además una captura tras 25 acciones en las siguientes facciones.
