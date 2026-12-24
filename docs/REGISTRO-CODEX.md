@@ -156,3 +156,7 @@ RESULTADO fury 975 ganador=ai turno=30 acciones=167 nexos=0/25
 RESULTADO fury 1920 ganador=player turno=29 acciones=150 nexos=5/0
   2 passed (6.0m)
 ```
+
+## Bloque 2 · Orden
+
+Siete casos adicionales cubren escudos propios, protección de ambos extremos, robo y curación. El poder de Asterin verifica también el daño rival. Pasaron las 50 pruebas de Orden.

@@ -7,7 +7,7 @@ Las pruebas nuevas empiezan por el coste impreso y el despliegue. Los casos con 
 | fury | 40 | 14 |
 | arcane | 40 | 10 |
 | nature | 37 | 9 |
-| order | 37 | 6 |
+| order | 37 | 13 |
 | shadow | 37 | 6 |
 | void | 37 | 8 |
 | duna | 50 | 13 |

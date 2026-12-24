@@ -102,5 +102,35 @@ describe('order · cartas', () => {
   it("Asterin · Inflige 3 de daño a todas las unidades enemigas y cura 3 a tu Nexo.", () => {
     const after = kit.act(kit.field({ faction: 'order', player: { nexusHealth: 15, commanderId: 'asterin-protector-luz' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(after.players.player.nexusHealth).toBe(18);
+    expect(kit.get(after, 'r').currentHealth).toBe(17);
+  });
+
+  it.each([
+    ['angel-celestial', 1], ['escudera-del-alba', 2],
+    ['cisne-guardian-del-puente', 1], ['geral-guardian-de-las-llaves', 2],
+  ] as const)('%s recibe su escudo al entrar', (id, amount) => {
+    const after = kit.deploy(table([id], [enemy('r', 0, 0)]), id, 3);
+    expect(kit.shieldOf(after, 'mano-0')).toBe(amount);
+    expect(kit.shieldOf(after, 'r')).toBe(0);
+  });
+
+  it.each([
+    ['linea-que-no-cede', 1, 1], ['mandato-del-escudo-compartido', 2, 0],
+  ] as const)('%s protege a las aliadas de ambos extremos', (id, shield, draw) => {
+    const before = table([id], [
+      kit.unit('a', 'oso-forestal', 'player', 0, 0),
+      kit.unit('b', 'oso-forestal', 'player', 7, 7), enemy('r', 4, 4),
+    ]);
+    const after = kit.cast(before, id);
+    expect(['a', 'b', 'r'].map(piece => kit.shieldOf(after, piece))).toEqual([shield, shield, 0]);
+    expect(kit.handIds(after)).toHaveLength(kit.handIds(before).length - 1 + draw);
+  });
+
+  it('Bendición del Escudo devuelve cuatro de Vida solo al Nexo propio', () => {
+    const id = 'bendicion-escudo';
+    const before = table([id]);
+    const after = kit.cast(before, id);
+    expect(after.players.player.nexusHealth).toBe(19);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
   });
 });
