@@ -1,0 +1,38 @@
+{
+  "archivo-viviente": {
+    "es": {
+      "name": "Archivo Viviente",
+      "rules": "Al entrar en juego, roba 2 cartas. Tus hechizos cuestan 1 genérico menos, hasta un mínimo de 0.",
+      "flavor": "Ha catalogado cada final salvo el suyo."
+    },
+    "en": {
+      "name": "Living Archive",
+      "rules": "When this enters play, draw 2 cards. Your spells cost 1 less generic Essence, to a minimum of 0.",
+      "flavor": "It has catalogued every ending except its own."
+    }
+  },
+  "niebla-espejada": {
+    "es": {
+      "name": "Niebla Espejada",
+      "rules": "Escruta 3. Después, roba una carta.",
+      "flavor": "Cada reflejo oculta a quien lo está mirando."
+    },
+    "en": {
+      "name": "Mirrored Mist",
+      "rules": "Scry 3. Then draw a card.",
+      "flavor": "Every reflection hides the one watching it."
+    }
+  },
+  "duelista-prisma": {
+    "es": {
+      "name": "Duelista del Prisma",
+      "rules": "Aturdir. Al entrar en juego, roba una carta y luego descarta una carta.",
+      "flavor": "Su hoja elige un color distinto para cada adversario."
+    },
+    "en": {
+      "name": "Prism Duelist",
+      "rules": "Stun. When this enters play, draw a card, then discard a card.",
+      "flavor": "Her blade chooses a different color for each foe."
+    }
+  }
+}

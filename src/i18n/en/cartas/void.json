@@ -1,0 +1,14 @@
+{
+  "fuente-vacio": {
+    "es": {
+      "name": "Fuente Vacío",
+      "rules": "Agota esta fuente: genera 1 de Esencia Distorsionada.",
+      "flavor": "Energía que rompió los límites del espacio."
+    },
+    "en": {
+      "name": "Void Source",
+      "rules": "Exhaust this source to generate 1 Distorted Essence.",
+      "flavor": "Energy that broke the limits of space."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fuente-naturaleza": {
+    "es": {
+      "name": "Fuente Naturaleza",
+      "rules": "Agota esta fuente: genera 1 de Esencia Verdadera.",
+      "flavor": "La tierra respira en ciclos sin fin."
+    },
+    "en": {
+      "name": "Nature Source",
+      "rules": "Exhaust this source to generate 1 True Essence.",
+      "flavor": "The earth breathes in endless cycles."
+    }
+  }
+}

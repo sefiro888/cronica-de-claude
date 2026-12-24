@@ -1,0 +1,62 @@
+{
+  "altar-combustion": {
+    "es": {
+      "name": "Altar de Combustión",
+      "rules": "Guardia. Las unidades enemigas no pueden atravesar esta casilla.",
+      "flavor": "La llama acepta todas las ofrendas y nunca concede absolución."
+    },
+    "en": {
+      "name": "Altar of Combustion",
+      "rules": "Guard. Enemy units cannot move through this square.",
+      "flavor": "The flame accepts every offering and never grants absolution."
+    }
+  },
+  "ariete-volcanico": {
+    "es": {
+      "name": "Ariete Volcánico",
+      "rules": "Perforar. Cuando daña una estructura, inflige 2 de daño adicional.",
+      "flavor": "La puerta cede mucho antes que la piedra se canse."
+    },
+    "en": {
+      "name": "Volcanic Ram",
+      "rules": "Pierce. When this damages a structure, it deals 2 additional damage.",
+      "flavor": "The gate gives way long before the stone grows tired."
+    }
+  },
+  "pacto-ascuas": {
+    "es": {
+      "name": "Pacto de Ascuas",
+      "rules": "Una unidad aliada obtiene +2 Ataque hasta el final del turno.",
+      "flavor": "Un juramento pronunciado sobre carbón nunca se enfría."
+    },
+    "en": {
+      "name": "Ember Pact",
+      "rules": "An allied unit gets +2 Attack until end of turn.",
+      "flavor": "An oath sworn over embers never cools."
+    }
+  },
+  "temblor-rojo": {
+    "es": {
+      "name": "Temblor Rojo",
+      "rules": "Inflige 3 de daño a una unidad. Después, la réplica inflige 1 de daño a otra unidad enemiga, la de menos Vida.",
+      "flavor": "La tierra aprende a rugir antes de abrirse."
+    },
+    "en": {
+      "name": "Red Tremor",
+      "rules": "Deal 3 damage to a unit. Then the aftershock deals 1 damage to another enemy unit, the one with the least Health.",
+      "flavor": "The earth learns to roar before it splits open."
+    }
+  },
+  "lancera-magma": {
+    "es": {
+      "name": "Lancera de Magma",
+      "rules": "Impulso. Puede avanzar hasta 2 casillas si ambas están libres.",
+      "flavor": "La lava siempre encuentra una grieta; su lanza también."
+    },
+    "en": {
+      "name": "Magma Lancer",
+      "rules": "Impulse. This unit can advance up to 2 squares if both are empty.",
+      "flavor": "Lava always finds a crack. So does her lance."
+    }
+  }
+}
