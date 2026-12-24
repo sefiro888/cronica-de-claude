@@ -21,4 +21,8 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 
 Seis comandantes a tamaño completo, caras y comparativa (antes a la izquierda). Oriel necesita subir el recorte por la levitación. SVG conservados. Inspección superada en 1920 y 1366. Siguen las cartas.
 
+## 24 de diciembre · 1
+
+Lint pasó. Vitest dio 2323 verdes y un tiempo agotado de Maestro (74 s para 60 s). Aislado pasó en 22 s. El proyecto Node omitía la declaración de versión de Vite al importar la sala desde Playwright. Incluida en tsconfig.node sin editar multijugador. Pasaron Galería, ficha y batalla (51 s). El archivo inspector-art también ejecutó un caso de 375 px sin que lo pretendiera. Excluirlo por título en las próximas tandas.
+
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
