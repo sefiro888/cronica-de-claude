@@ -98,6 +98,7 @@
 .name { min-width: 0; }
 .name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f2e8cf; font: 600 15px var(--display); }
 .name small { color: #b9ae93; font-size: 13px; }
+.name .chance { color: #f5dfae; font-variant-numeric: tabular-nums; }
 .counter { display: grid; grid-template-columns: 36px 28px 36px; align-items: center; text-align: center; }
 .counter span { color: #ffd98a; font: 700 17px var(--display); font-variant-numeric: tabular-nums; }
 .counter button, .add { width: 36px; height: 36px; border: 1px solid #ffffff2b; border-radius: 50%; background: #0c0f18; color: #ffe0a0; font-size: 18px; line-height: 1; cursor: pointer; }
