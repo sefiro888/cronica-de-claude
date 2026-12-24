@@ -40,6 +40,8 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
     return useMatchStore.getState().match
   }, storeUrl) as Promise<MatchState>
 
+  expect((await read()).players.player.commanderId).toBe(deck.commanderId)
+
   const seen = new Set<number>()
   let actions = 0
   let quiet = Date.now()
