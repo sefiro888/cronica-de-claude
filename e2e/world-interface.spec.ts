@@ -17,7 +17,7 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
     await expect(page.getByRole('heading', { name: 'CRÓNICAS DEL NEXO', exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Iniciar partida', exact: true })).toBeVisible()
     await page.locator('main img').first().evaluate((image: HTMLImageElement) => image.decode())
-    const factions = page.locator('[data-faction]')
+    const factions = page.locator('a[data-faction]')
     await expect(factions).toHaveCount(PLAYABLE_FACTIONS.length)
     // La cobertura se comprueba por identidad, no solo por cantidad: duplicar
     // una facción para rellenar un hueco no debe esconder a ninguna otra.

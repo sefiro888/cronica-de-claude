@@ -4,7 +4,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 
 ## Partidas más justas, y un mundo que te recuerda (24 de diciembre de 2026, Claude) — VIGENTE
 
-Fases 13, 15, 16 y casi toda la 17 del plan (queda G30, el bestiario a escala).
+Fases 13, 15, 16 y 17 del plan, enteras.
 
 **Equilibrio (fase 13)**. Medido con miles de partidas de la IA contra sí misma en Normal y en Difícil.
 - **Quien juega segundo tiene 1 Esencia más en cada uno de sus 4 primeros turnos** (`grantHeadStart` en
@@ -38,6 +38,9 @@ Fases 13, 15, 16 y casi toda la 17 del plan (queda G30, el bestiario a escala).
 - **Correo** (G31, `src/progress/commanderLetters.ts`): 84 cartas; llegan a Inicio con la primera
   victoria, tras tres derrotas seguidas y al ser Leyenda. **Carta del día** (G33,
   `src/progress/cardOfTheDay.ts`): 56 trucos, sin citar cifras para que valgan aunque cambie una carta.
+- **Bestiario a escala** (G30, `src/pages/atlas/Bestiary.tsx`, `bestiaryEntries.ts`): 21 criaturas recortadas de
+  sus láminas (`tools/arte/bestiario.py` → `public/assets/bestiario`), con cámara que se aleja y una persona
+  de medida. Las que no se han descubierto salen en silueta. Se abre en `/atlas?bestiario=1`.
 - **Fiestas** (G34, `src/progress/festivals.ts`): solo adornan y se apagan en Ajustes. Con
   `?fiesta=noche-blanca|fuegos|hogueras|faroles` se ven en desarrollo.
 

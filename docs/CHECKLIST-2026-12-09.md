@@ -348,5 +348,5 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 273. 🟢 Partidas justas (fase 13): 1 Esencia más para quien juega segundo en sus 4 primeros turnos, manos escasas que se rellenan y pueblos descolgados corregidos
 274. 🟢 La sala con un amigo se pacta entre los dos (fase 14)
 275. 🟢 Ayudas en la mesa, repaso y cuaderno (fase 15); mazos y colección con más miga (fase 16)
-276. 🟢 Rivales con memoria, némesis, rival tapado, manías, libros, alianzas, correo, carta del día y fiestas (fase 17, salvo el bestiario a escala)
+276. 🟢 Rivales con memoria, némesis, rival tapado, manías, libros, alianzas, correo, carta del día, fiestas y bestiario a escala (fase 17 entera)
 277. 🟢 La presentación de los comandantes salía tapada por la mano inicial: ahora la mano espera

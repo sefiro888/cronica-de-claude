@@ -118,7 +118,8 @@ test('«Volver al inicio» no deja la partida terminada a medias para la siguien
   await page.getByRole('button', { name: 'Volver al inicio' }).click()
   await expect(page).toHaveURL(/\/$/)
   await page.goto('/battle?seed=555')
-  await expect(page.getByRole('heading', { name: 'Tu mano inicial' })).toBeVisible()
+  // Antes de la mano pasa el cara a cara de los dos comandantes.
+  await expect(page.getByRole('heading', { name: 'Tu mano inicial' })).toBeVisible({ timeout: 20000 })
   await page.getByRole('button', { name: 'Conservar las diez' }).click()
   await expect(page.getByText('Turno 1 · Principal')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Victoria' })).toBeHidden()

@@ -18,6 +18,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Rival tapado: en Jugar puedes pedir un contrincante que no se descubre hasta su primer turno.',
       'Cada comandante tiene su manía al jugar. Enfréntate dos veces a un pueblo y la conocerás, con un consejo para aprovecharla.',
       'El libro de cada pueblo: cuatro páginas ilustradas en el Atlas que se abren según ganas con él. Y en el mapa, sus alianzas y sus odios, con su porqué.',
+      'Bestiario a escala, en el Atlas: veintiuna criaturas del Nexo con su tamaño real, de un colibrí a una isla que nada, al lado de una persona.',
       'Los comandantes que se conocen se hablan al presentarse, y algunas cartas también, si se encuentran en la mesa.',
       'En Inicio te esperan la carta del día, con un truco para usarla, y el correo de tus comandantes.',
       'El juego celebra las fiestas del año: hoy nieva. Se puede apagar en Ajustes.',

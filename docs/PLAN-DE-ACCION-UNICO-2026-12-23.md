@@ -508,7 +508,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 - 🟢 17.4 (G27) **Manías de cada comandante** que se pueden descubrir.
 - 🟢 17.5 (G28) **El libro de cada pueblo**, cuatro páginas ilustradas.
 - 🟢 17.6 (G29) **Mapa de alianzas y odios.**
-- ⬜ 17.7 (G30) **Bestiario a escala.**
+- 🟢 17.7 (G30) **Bestiario a escala.**
 - 🟢 17.8 (G31) **Cartas de tu comandante** en los momentos señalados.
 - 🟢 17.9 (G32) **Personajes que se conocen** y se hablan al enfrentarse.
 - 🟢 17.10 (G33) **La carta del día** en Inicio.

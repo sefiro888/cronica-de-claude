@@ -18,11 +18,14 @@ import { LETTER_TITLES, type ReceivedLetter } from '../progress/commanderLetters
 import { LetterDialog } from '../components/LetterDialog'
 import { bondsOf } from '../progress/peopleBonds'
 import { openPages } from '../progress/peopleBooks'
+import { Bestiary } from './atlas/Bestiary'
 import styles from './ScenarioAtlasPage.module.css'
 
 const Board3D = lazy(() => import('../battle/Board3D').then((module) => ({ default: module.Board3D })))
 const EMPTY = new Set<string>()
 const nothing = () => undefined
+/** Muestra del bestiario, de menor a mayor: solo la lámina y cuánto ocupa de alto. */
+const BEAST_ROW = [['coselete', 22], ['oso-otso', 34], ['toro-de-las-columnas', 46], ['escorpion-de-basalto', 58], ['ancestro-del-bosque', 74], ['gigante-magma', 92]] as const
 
 export function ScenarioAtlasPage() {
   const preferences = usePreferences()
@@ -77,6 +80,10 @@ export function ScenarioAtlasPage() {
         <a href="#ficha-del-escenario" className={styles.back}>Ver ficha del escenario <span aria-hidden="true">↓</span></a>
       </div>
     </section>
+    <button type="button" className={styles.beasts} onClick={() => setParams({ bestiario: '1' }, { replace: true })} data-testid="abrir-bestiario">
+      <span><strong>Bestiario a escala</strong>De un colibrí a una isla que nada: las criaturas del Nexo con su tamaño real, al lado de una persona.</span>
+      <i aria-hidden="true">{BEAST_ROW.map(([id, tall]) => <img key={id} src={withBase(`assets/bestiario/${id}.webp`)} alt="" loading="lazy" style={{ height: `${tall}%` }} />)}</i>
+    </button>
     <section id="ficha-del-escenario" className={styles.detail} aria-labelledby="atlas-scene-title" style={{ '--scene-accent': scene.accent } as CSSProperties}>
       <div className={styles.preview}>
         {exploring ? <ScenarioMoodPreview mood={mood}>
@@ -107,6 +114,7 @@ export function ScenarioAtlasPage() {
     </section>
     </div>
     {letter && <LetterDialog letter={letter} onClose={() => setLetter(undefined)} />}
+    {params.has('bestiario') && <Bestiary onClose={() => setParams({}, { replace: true })} />}
     {book && <PeopleBook key={book.faction} faction={book.faction} onClose={() => setParams({}, { replace: true })} />}
   </>
 }

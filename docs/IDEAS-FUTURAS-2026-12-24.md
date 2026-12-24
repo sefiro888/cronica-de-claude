@@ -55,7 +55,7 @@ Tamaño orientativo de cada una: 🔹 pequeña · 🔷 mediana · 🟦 grande.
 
 - 🟢 G28 ⭐ 🟦 · **El libro de cada pueblo.** Cuatro páginas ilustradas por facción con su historia, que se abren al ir jugando con ella.
 - 🟢 G29 🔷 · **Mapa de alianzas y odios.** Quién se lleva bien o mal con quién entre los 28 pueblos y por qué.
-- G30 🔷 · **Bestiario a escala.** Las criaturas puestas en fila con su tamaño real comparado con una persona.
+- 🟢 G30 🔷 · **Bestiario a escala.** Las criaturas puestas en fila con su tamaño real comparado con una persona.
 - 🟢 G31 🔹 · **Cartas de tu comandante.** Te escribe en los momentos señalados: la primera victoria, una mala racha, al llegar a Leyenda.
 - 🟢 G32 🔹 · **Cartas que se conocen.** Si se enfrentan dos personajes con historia común, se dicen algo solo suyo.
 - 🟢 G33 🔹 · **La carta del día.** En Inicio, una carta distinta cada día con un truco para usarla bien.
