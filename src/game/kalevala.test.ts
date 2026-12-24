@@ -3,7 +3,7 @@ import { returnPosition, returnSunkenUnits, runoAttackBonus, runoFromSpell, sink
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, previewAttackPiece, validSpellTargets } from './engine';
 import { CARD_BY_ID } from './cards';
-import { isChallenge } from './fimbul';
+import { isChallenge } from './attack';
 import type { BoardPiece, MatchState } from './types';
 
 const unit = (instanceId: string, owner: 'player' | 'ai', y: number): BoardPiece => ({
@@ -120,6 +120,6 @@ describe('Runo', () => {
     expect(preview?.retaliationToAttacker).toBe(3);
     expect(combat.state.board.find((p) => p.instanceId === 'defensora')?.currentHealth).toBe(preview?.defenderHealthAfter);
     expect(combat.state.board.find((p) => p.instanceId === 'atacante')?.currentHealth).toBe(preview?.attackerHealthAfter);
-    expect(isChallenge(state.board[0]!, CARD_BY_ID['sabueso-brasa']!, state.board[1]!, CARD_BY_ID['sabueso-brasa']!, state)).toBe(false);
+    expect(isChallenge(state, state.board[0]!, state.board[1]!)).toBe(false);
   });
 });

@@ -171,7 +171,7 @@
       ]
     },
     "hongos-torre-de-las-raices": {
-      "rules": "Al comienzo de tu turno, cura 1 a una unidad aliada dañada de su red.",
+      "rules": "Al comienzo de tu turno, cura 1 a la unidad aliada más herida de su red.",
       "effects": [
         {
           "kind": "passive",
@@ -1181,7 +1181,7 @@
       ]
     },
     "arena-de-desafios": {
-      "rules": "Tus unidades adyacentes tienen +1/+1 mientras atacan a unidades enemigas también adyacentes a esta estructura.",
+      "rules": "Tus unidades de las ocho casillas de alrededor tienen +1/+1 mientras atacan a unidades enemigas que también estén alrededor de esta estructura.",
       "effects": [
         {
           "kind": "passive",

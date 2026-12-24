@@ -69,7 +69,7 @@ vi.mock('./cards', async (importOriginal) => {
 import { applyAction, createMatch, effectiveCost, getValidMoves, previewAttackPiece } from './engine';
 import { CARD_BY_ID } from './cards';
 import { shouldUseHordeRally } from './ai';
-import { effectiveAttack } from './fimbul';
+import { currentAttack } from './attack';
 import { hordeContinuousAttackBonus } from './horda';
 import { STARTER_DECKS } from './decks';
 
@@ -466,7 +466,7 @@ describe('umbrales de Trofeos de la Horda', () => {
       board: [unit('arquero', 'arquero-prueba', 'player', 4), unit('objetivo', 'gigante-de-la-escarcha', 'ai', 3), banner] };
     expect(previewAttackPiece(state, 'arquero', 'objetivo')?.damageToDefender).toBe(3);
     expect(hordeContinuousAttackBonus(state, state.board[0]!)).toBe(1);
-    expect(effectiveAttack(state.board[0]!, CARD_BY_ID['arquero-prueba']!, state)).toBe(3);
+    expect(currentAttack(state, state.board[0]!)).toBe(3);
     const muted = { ...state, board: state.board.map((entry) => entry.instanceId === 'estandarte'
       ? { ...entry, statuses: [{ kind: 'silenced' as const, expiresOnTurn: state.turn + 1 }] } : entry) };
     expect(previewAttackPiece(muted, 'arquero', 'objetivo')?.damageToDefender).toBe(2);

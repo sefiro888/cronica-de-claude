@@ -1466,7 +1466,7 @@
         "hongos": 1
       }
     },
-    "rules": "Al comienzo de tu turno, cura 1 a otra unidad aliada dañada de su red.",
+    "rules": "Al comienzo de tu turno, cura 1 a la otra unidad aliada más herida de su red.",
     "flavor": "La caverna respira con todos sus habitantes.",
     "keywords": [],
     "collectorNumber": 677,
@@ -1588,7 +1588,7 @@
         "hongos": 2
       }
     },
-    "rules": "Al comienzo de tu turno, cura 1 a otra unidad aliada dañada de su red.",
+    "rules": "Al comienzo de tu turno, cura 1 a la otra unidad aliada más herida de su red.",
     "flavor": "La caverna respira con todos sus habitantes.",
     "keywords": [],
     "collectorNumber": 680,

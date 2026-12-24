@@ -69,7 +69,7 @@ describe('Mejora 41 · Orcos según su dosier', () => {
     const withPile = (trophies: number) => ({ ...base, players: { ...base.players, player: { ...base.players.player, trophies,
       discard: [{ instanceId: 'caido', cardId: 'el-que-vuelve-de-la-pila' }] } } });
     expect(nextOwnTurn(withPile(9)).board.some((unit) => unit.cardId === 'el-que-vuelve-de-la-pila')).toBe(false);
-    const back = nextOwnTurn(withPile(10));
+    const back = choose(nextOwnTurn(withPile(10)), { pieceId: 'caido', to: { x: 4, y: 4 } });
     expect(back.board.find((unit) => unit.cardId === 'el-que-vuelve-de-la-pila')?.position).toEqual({ x: 4, y: 4 });
     expect(back.spoils).toEqual([]);
     expect(back.players.player.discard.some((entry) => entry.instanceId === 'caido')).toBe(false);

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { CARD_BY_ID, CARDS } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch } from './engine';
-import { effectiveAttack, isChallenge, isFurious } from './fimbul';
+import { currentAttack, isChallenge } from './attack';
+import { isFurious } from './fimbul';
 import type { BoardPiece, MatchState, PlayerId, Position } from './types';
 
 /**
@@ -64,12 +65,12 @@ describe('el catálogo de Fimbul', () => {
 
 describe('Desafío e Furor: las condiciones puras', () => {
   it('isChallenge se cumple cuando el defensor iguala o supera el Ataque del atacante', () => {
-    const escudero = CARD_BY_ID['escudero-del-thing']!;
     const debil = makePiece('debil', 'escudero-del-thing', 'player', { x: 0, y: 0 });
     const fuerte = makePiece('fuerte', 'escudero-del-thing', 'ai', { x: 1, y: 0 }, { attackModifier: 5 });
-    expect(isChallenge(debil, escudero, fuerte, escudero)).toBe(true);
-    expect(isChallenge(fuerte, escudero, debil, escudero)).toBe(false);
-    expect(effectiveAttack(fuerte, escudero)).toBe(7);
+    const state = { ...fimbulMatch(), board: [debil, fuerte] };
+    expect(isChallenge(state, debil, fuerte)).toBe(true);
+    expect(isChallenge(state, fuerte, debil)).toBe(false);
+    expect(currentAttack(state, fuerte)).toBe(7);
   });
 
   it('isFurious se cumple cuando a la pieza le falta la mitad o más de su Vida máxima', () => {

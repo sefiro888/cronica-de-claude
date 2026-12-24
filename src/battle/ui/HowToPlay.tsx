@@ -36,7 +36,7 @@ const STEPS: readonly Step[] = [
   {
     n: '2',
     title: 'Despliega tus cartas',
-    body: 'Selecciona una unidad de la mano y colócala en tu fila inicial. Cuesta Esencia; el número del círculo es su precio. Las unidades luchan; los hechizos resuelven un efecto y se descartan.',
+    body: 'Selecciona una unidad de la mano y colócala en tu fila inicial, o junto a una tuya que ya haya actuado, sin pasar de la mitad del tablero. Cuesta Esencia; el número del círculo es su precio. Las unidades luchan; los hechizos resuelven un efecto y se descartan.',
   },
   {
     n: '3',

@@ -10,6 +10,16 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    date: '24 de diciembre de 2026',
+    title: 'La batalla se gana avanzando',
+    items: [
+      'Regla nueva: tus unidades solo se despliegan en tu mitad del tablero. Para llegar al Nexo rival hay que cruzar el campo, y ya nadie puede amontonar cartas a su puerta. Las de Emboscada siguen saliendo donde dice su texto.',
+      'El Ataque que lees en la ficha es siempre el que golpea, el que responde y el que cuenta en un Desafío, con auras y mejoras incluidas.',
+      'Orcos, Hongos, Enanos, Centauros y Minotauros, repasados carta a carta: Despojos, Red, Puertas, Cargas y Desafíos hacen justo lo que se lee.',
+      'Las salas avisan si tu amigo y tú tenéis versiones distintas del juego, y os dicen quién tiene que recargar.',
+    ],
+  },
+  {
     date: '23 de diciembre de 2026',
     title: 'El despertar del Nexo',
     items: [

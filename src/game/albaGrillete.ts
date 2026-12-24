@@ -1,4 +1,4 @@
-import { growForever, healthOverPrinted, speaksAs } from './pieceText';
+import { growForever, healthOverPrinted, speaksAs, textActive } from './pieceText';
 import type { BoardPiece, CardDefinition, MatchState, PlayerId, Position } from './types';
 
 export const MAX_GESTA = 3;
@@ -138,28 +138,30 @@ export const carriesOath = (piece: BoardPiece, card: CardDefinition | undefined)
 
 /**
  * Bonos continuos de ataque de Campeones del Alba y Proscritos del Grillete.
- * `guards` dice si una ficha tiene Guardia ahora mismo (propia o prestada); lo
- * sabe el motor, no la carta impresa.
+ * `covered` dice si una ficha es una unidad con Guardia (propia o prestada) o
+ * con Escudo: depende de la mesa, no de la carta impresa.
  */
 export const albaGrilleteAttackBonus = (
   state: MatchState,
   attacker: BoardPiece,
   card: CardDefinition,
-  defender: BoardPiece | undefined,
-  cardById: Readonly<Record<string, CardDefinition>>,
-  guards: (piece: BoardPiece) => boolean,
+  covered: (piece: BoardPiece) => boolean,
 ): number => {
-  const nearby = state.board.filter((piece) => adjacent(piece.position, attacker.position));
-  const mine = nearby.filter((piece) => piece.owner === attacker.owner);
-  const foes = nearby.filter((piece) => piece.owner !== attacker.owner);
+  const champion = isAlbaChampion(card);
   let bonus = 0;
-  if (isAlbaChampion(card)) bonus += mine.filter((ally) => speaksAs(ally, 'escudero-del-alba')).length;
+  let faced = false;
+  for (const piece of state.board) {
+    if (!adjacent(piece.position, attacker.position)) continue;
+    if (piece.owner === attacker.owner) {
+      if (champion && speaksAs(piece, 'escudero-del-alba')) bonus += 1;
+      if (isLegend(piece) && speaksAs(piece, 'hjordis-portadora-del-fuego-de-invierno')) bonus += 1;
+    } else {
+      if (speaksAs(piece, 'el-sin-cuernos')) bonus -= 1;
+      faced ||= attacker.cardId === 'sir-edmar-el-perjuro' && covered(piece);
+    }
+  }
   if (speaksAs(attacker, 'kyros-el-que-salio-del-laberinto') && isLegend(attacker)) bonus += 1;
-  if (speaksAs(attacker, 'torvi-la-que-abrio-la-montana') && defender && cardById[defender.cardId]?.type === 'structure') bonus += 2;
   if (speaksAs(attacker, 'ghul-mak-el-desertor-de-la-horda') && (state.players[attacker.owner].infamia ?? 0) >= 6) bonus += 1;
-  if (speaksAs(attacker, 'sir-edmar-el-perjuro')
-    && foes.some((foe) => cardById[foe.cardId]?.type === 'unit' && (guards(foe) || foe.statuses.some((status) => status.kind === 'shielded')))) bonus += 2;
-  bonus += mine.filter((ally) => speaksAs(ally, 'hjordis-portadora-del-fuego-de-invierno') && isLegend(ally)).length;
-  bonus -= foes.filter((foe) => speaksAs(foe, 'el-sin-cuernos') || speaksAs(foe, 'horca-del-cruce')).length;
+  if (faced && textActive(attacker)) bonus += 2;
   return bonus;
 };

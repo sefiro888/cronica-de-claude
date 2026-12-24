@@ -91,15 +91,13 @@ describe('IA estratégica (fase 2 del plan del 23 de diciembre)', () => {
     expect(rivalTell(loaded, { type: 'end-turn', playerId: 'player' })).toBeUndefined()
   })
 
-  it('Maestro juega partidas completas de todas las facciones sin jugadas ilegales', () => {
-    for (const index of [2, 9, 17, 26]) {
-      let state = createMatch(STARTER_DECKS[index]!, STARTER_DECKS[(index + 5) % STARTER_DECKS.length]!, 900 + index)
-      for (let step = 0; step < 500 && !state.winner && state.turn < 26; step += 1) {
-        const action = chooseNextAiAction(state, new Set(), 'master', state.activePlayer, { maxSimulations: 54 })
-        const result = applyAction(state, action)
-        expect(result.ok, `${STARTER_DECKS[index]!.faction}: ${JSON.stringify(action)}`).toBe(true)
-        state = { ...result.state, animations: [] }
-      }
+  it.each([2, 9, 17, 26])('Maestro juega partidas completas sin jugadas ilegales (mazo %i)', (index) => {
+    let state = createMatch(STARTER_DECKS[index]!, STARTER_DECKS[(index + 5) % STARTER_DECKS.length]!, 900 + index)
+    for (let step = 0; step < 500 && !state.winner && state.turn < 26; step += 1) {
+      const action = chooseNextAiAction(state, new Set(), 'master', state.activePlayer, { maxSimulations: 54 })
+      const result = applyAction(state, action)
+      expect(result.ok, `${STARTER_DECKS[index]!.faction}: ${JSON.stringify(action)}`).toBe(true)
+      state = { ...result.state, animations: [] }
     }
   }, 60_000)
 })

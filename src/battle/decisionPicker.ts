@@ -74,6 +74,7 @@ const REASON_TITLES: Readonly<Record<string, string>> = {
   ambush: 'Elige quién salta',
   'hatchling-health': 'Elige qué Cría gana +0/+2',
   'law-prey': 'Elige a quién devora',
+  'pile-return': 'Elige sobre qué Despojos vuelve',
   'champion-call': 'Elige a qué Campeón llamas',
   'dwarf-safe-path': 'Elige la casilla del camino seguro',
   'corsair-boarding': 'Puedes mover una casilla a la unidad',
@@ -95,6 +96,7 @@ const REASON_NOTES: Readonly<Record<string, string>> = {
   'ally-cleanse': 'Se le quita lo que más le estorbe: Congelada, Aturdida, Silenciada, Infectada o Maldita, por ese orden.',
   'ally-petardazo': 'Cuando sea destruida, hará 2 de daño a todas las unidades de al lado, también a las tuyas.',
   ambush: 'Podrá moverse este mismo turno.',
+  'pile-return': 'Los devora al llegar: +1 de Ataque y +1 de Vida para siempre.',
   'law-prey': 'La unidad elegida se destruye y el Superdepredador gana su coste en Ataque y Vida, hasta +3.',
 }
 
@@ -110,7 +112,7 @@ export const decisionView = (match: MatchState | undefined, me: PlayerId, picked
   if (!match || !decision || decision.owner !== me) return undefined
   const options = decisionOptions(match, decision)
   const ids = [...new Set(options.flatMap(({ pieceId }) => pieceId ? [pieceId] : []))]
-  const stock = [...match.players[me].hand, ...match.players[me].deck]
+  const stock = [...match.players[me].hand, ...match.players[me].deck, ...match.players[me].discard]
   const candidates = ids.flatMap((id): DecisionCandidate[] => {
     const piece = match.board.find(({ instanceId }) => instanceId === id)
     if (piece) return [{ id, cardId: piece.cardId, position: piece.position, health: piece.currentHealth, owner: piece.owner }]
@@ -129,7 +131,7 @@ export const decisionView = (match: MatchState | undefined, me: PlayerId, picked
     decision, step, candidates, picked: chosen, cells, axes,
     axis: axis && axes.includes(axis) ? axis : axes[0] ?? 'row',
     // Tras elegir a la que se mueve, la pregunta ya es otra: a dónde.
-    title: step === 'cell' && ids.length ? `¿Dónde ${decision.kind === 'deploy' ? 'aparece' : 'se coloca'}?` : title,
+    title: step === 'cell' && ids.length && decision.reason !== 'pile-return' ? `¿Dónde ${decision.kind === 'deploy' ? 'aparece' : 'se coloca'}?` : title,
     note: deckNote(decision) ?? (decision.remaining > 1 ? `Puedes elegir hasta ${decision.remaining} ${PLURALS[decision.kind] ?? 'unidades distintas'}.` : decision.reason && REASON_NOTES[decision.reason]),
     sourceName: source?.name ?? 'Elección táctica', sourceArt: source?.art.webp,
     targets: candidates.filter(({ position }) => position).map(({ id }) => id),

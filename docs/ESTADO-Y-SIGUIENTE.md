@@ -2,6 +2,40 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## El Ataque que ves es el que golpea, y nadie se despliega en campo contrario (24 de diciembre de 2026, Claude) — VIGENTE
+
+- **Una sola cifra de Ataque** (`src/game/attack.ts`: `currentAttack` y `standingAttack`). La que se
+  lee en la ficha es la que golpea, la que responde, la que se compara en un Desafío y la que mira
+  «la unidad con más Ataque». Antes había cuatro cuentas distintas y algunas no sumaban auras.
+- **Despliegue**: las unidades se despliegan solo en tu mitad (`frontRow` en `src/game/board.ts`:
+  fila 4 para el jugador, 3 para la IA). Excepciones escritas en su carta: Emboscada y El Que
+  Vuelve de la Pila. Lo cuentan el glosario, «Cómo se juega» y `docs/game-design.md`.
+- **Pruebas desde el texto**: `orcos-cartas`, `hongos-cartas`, `enanos-cartas`, `centauros-cartas`
+  y `minotauros-cartas` (`src/game/*.test.ts`), además de `attack.test.ts` y `despliegue.test.ts`.
+- **Orcos, corregido**: El Que Vuelve de la Pila elige qué Despojos gasta y el Estandarte cuenta para
+  su umbral; las mejoras «a los Orcos» miran el subtipo. **Hongos**: la bienvenida a la Red vale
+  también al llegar andando; Gran Conexión sirve para cualquier aliada. **Minotauros**: nada que
+  corregir en el motor. El Jarl, Sir Edmar y Torvi leen la mesa tal como está.
+- **Partidas de ejemplo**: diez semillas nuevas en `src/learning/sampleSeeds.ts`; con las reglas de
+  ahora, siete las perdía la facción que se enseñaba o no acababan. Las 28 se ganan otra vez.
+- **Pruebas**: tsc, eslint y vitest enteros (2.481 en verde; 23 instantáneas de IA actualizadas, porque la
+  regla de despliegue cambia las partidas); caza de estados imposibles (316 partidas, 194.000 jugadas) limpia.
+- **Publicado**: @@PUBLICADO@@
+
+## Carpeta de Codex, 50 ideas nuevas y listas al día (24 de diciembre de 2026, Claude) — VIGENTE
+
+- **Codex trabaja aparte** en `Desktop/Cronicas-Nexo-CODEX`, rama `codex/arte-y-escenarios`, con once
+  bloques en su `docs/ENCARGO-CODEX-2026-12-24.md`. No puede subir nada: su envío está desactivado.
+  Cuando el propietario avise: revisar su rama, corregir en el motor lo de `HALLAZGOS-CODEX.md`,
+  pasar pruebas y publicar.
+- **Ideas**: G1–G50 en [IDEAS-FUTURAS-2026-12-24.md](IDEAS-FUTURAS-2026-12-24.md). **Aprobadas
+  las 50** por el propietario: son las fases 14 a 19 del plan, **detrás de lo pendiente y de la fase
+  13** (equilibrio y suerte, que retoma el 24 dic.: «debe haber un gran equilibrio para que se note
+  la estrategia del jugador»). Las F1–F100 quedan marcadas: 91 hechas, 5 de
+  multijugador aparcadas, 1 descartada (móvil) y 3 en marcha (F92 Claude; F93 y F100 Codex).
+- **Plan**: las fases 9.2, 10, 11.2 y 11.3 estaban hechas y seguían como pendientes en la «Hoja de
+  ruta» del juego; ya no.
+
 ## Kalevala, Goblins y Corsarios hacen lo que dicen (24 de diciembre de 2026, Claude) — VIGENTE
 
 - **Pruebas desde el texto**: `corsarios-cartas.test.ts` (35), `goblins-cartas.test.ts` (22) y

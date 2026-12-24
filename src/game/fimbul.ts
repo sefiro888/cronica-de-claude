@@ -1,10 +1,5 @@
-import { corsairContinuousAttackBonus } from './corsarios';
-import { runoAttackBonus } from './kalevala';
-import { formationAttackBonus } from './tercios';
-import { hordeContinuousAttackBonus } from './horda';
-import { judgementAttackBonus } from './duna';
 import { healthOverPrinted } from './pieceText';
-import type { BoardPiece, CardDefinition, MatchState } from './types';
+import type { BoardPiece, CardDefinition } from './types';
 
 /**
  * Fimbul, «El invierno que no termina»: sus dos mecánicas.
@@ -18,20 +13,6 @@ import type { BoardPiece, CardDefinition, MatchState } from './types';
  * piezas, la Vida actual frente al máximo—, así que no hace falta ningún
  * campo nuevo en `MatchState` ni en `BoardPiece`.
  */
-
-/** Ataque efectivo de una pieza: el de su carta más los modificadores en curso. */
-export const effectiveAttack = (piece: BoardPiece, card: CardDefinition, state?: MatchState): number =>
-  Math.max(0, (card.attack ?? 0) + piece.attackModifier +
-    (card.type === 'unit' && state ? runoAttackBonus(state.players[piece.owner].runo ?? 0) + formationAttackBonus(state, piece) + hordeContinuousAttackBonus(state, piece) + corsairContinuousAttackBonus(state, piece) + judgementAttackBonus(state, piece.owner, card) : 0));
-
-/** ¿Se cumple Desafío? El defensor iguala o supera el Ataque del atacante. */
-export const isChallenge = (
-  attacker: BoardPiece,
-  attackerCard: CardDefinition,
-  defender: BoardPiece,
-  defenderCard: CardDefinition,
-  state?: MatchState,
-): boolean => effectiveAttack(defender, defenderCard, state) >= effectiveAttack(attacker, attackerCard, state);
 
 /**
  * ¿Se cumple Furor? A la pieza le falta la mitad o más de su Vida máxima.

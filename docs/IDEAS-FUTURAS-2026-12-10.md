@@ -17,41 +17,41 @@ Numeración F1–F100 para no chocar con la de la checklist.
 
 ## Inteligencia artificial
 
-- ⚪ F1 · La IA no desperdicia golpes en una unidad que ya va a morir.
-- ⚪ F2 · La IA guarda una carta de respuesta si ve venir una amenaza.
-- ⚪ F3 · La IA protege a su unidad más valiosa colocándola detrás.
-- ⚪ F4 · La IA decide si le conviene más atacar el Nexo o limpiar el tablero.
-- ⚪ F5 · La IA rompe ruinas a propósito cuando le abren camino.
-- ⚪ F6 · Registro de las jugadas que hicieron perder a la IA, para revisarlas.
-- ⚪ F7 · La IA no repite la misma jugada inútil dos turnos seguidos.
-- ⚪ F8 · Nivel de dificultad «Maestro», por encima del difícil, que piensa más jugadas.
-- ⚪ F9 · La IA prevé qué puedes jugar con tu Esencia el turno siguiente.
-- ⚪ F10 · La IA retira a sus unidades heridas si puede curarlas.
+- 🟢 F1 (hecha el 23 dic.) · La IA no desperdicia golpes en una unidad que ya va a morir.
+- 🟢 F2 (hecha el 23 dic.) · La IA guarda una carta de respuesta si ve venir una amenaza.
+- 🟢 F3 (hecha el 23 dic.) · La IA protege a su unidad más valiosa colocándola detrás.
+- 🟢 F4 (hecha el 23 dic.) · La IA decide si le conviene más atacar el Nexo o limpiar el tablero.
+- 🟢 F5 (hecha el 23 dic.) · La IA rompe ruinas a propósito cuando le abren camino.
+- 🟢 F6 (hecha el 23 dic.) · Registro de las jugadas que hicieron perder a la IA, para revisarlas.
+- 🟢 F7 (hecha el 23 dic.) · La IA no repite la misma jugada inútil dos turnos seguidos.
+- 🟢 F8 (hecha el 23 dic.) · Nivel de dificultad «Maestro», por encima del difícil, que piensa más jugadas.
+- 🟢 F9 (hecha el 23 dic.) · La IA prevé qué puedes jugar con tu Esencia el turno siguiente.
+- 🟢 F10 (hecha el 23 dic.) · La IA retira a sus unidades heridas si puede curarlas.
 
 ## Jugabilidad y comodidad
 
-- ⚪ F11 · Botón para hacer de una vez los ataques que no tienen duda.
-- ⚪ F12 · Pausa real contra la IA, que congele animaciones y tiempo.
-- ⚪ F13 · Reanudar exactamente en la animación donde se cerró el navegador.
-- ⚪ F14 · Indicador de cuántos turnos lleva cada unidad en mesa.
-- ⚪ F15 · Mostrar qué cartas del rival ya se han visto en la partida.
-- ⚪ F16 · Resaltar en el tablero las unidades afectadas al leer una carta.
-- ⚪ F17 · Cola de órdenes: planear varias acciones y ejecutarlas con un botón.
-- ⚪ F18 · Recordatorio de los efectos que saltarán al inicio del turno (veneno, estructuras).
-- ⚪ F19 · Botón para centrar la cámara en la última acción del rival.
-- ⚪ F20 · Tecla Tab para pasar de una unidad tuya que puede actuar a la siguiente.
-- ⚪ F21 · Objetivo automático cuando un hechizo solo tiene un blanco válido.
-- ⚪ F22 · Contador del daño total que has hecho este turno.
-- ⚪ F23 · Exportar la crónica de la partida como texto.
+- 🟢 F11 (hecha el 23 dic.) · Botón para hacer de una vez los ataques que no tienen duda.
+- 🟢 F12 (hecha el 23 dic.) · Pausa real contra la IA, que congele animaciones y tiempo.
+- 🟢 F13 (hecha el 23 dic.) · Reanudar exactamente en la animación donde se cerró el navegador.
+- 🟢 F14 (hecha el 23 dic.) · Indicador de cuántos turnos lleva cada unidad en mesa.
+- 🟢 F15 (hecha el 23 dic.) · Mostrar qué cartas del rival ya se han visto en la partida.
+- 🟢 F16 (hecha el 23 dic.) · Resaltar en el tablero las unidades afectadas al leer una carta.
+- 🟢 F17 (hecha el 23 dic.) · Cola de órdenes: planear varias acciones y ejecutarlas con un botón.
+- 🟢 F18 (hecha el 23 dic.) · Recordatorio de los efectos que saltarán al inicio del turno (veneno, estructuras).
+- 🟢 F19 (hecha el 23 dic.) · Botón para centrar la cámara en la última acción del rival.
+- 🟢 F20 (hecha el 23 dic.) · Tecla Tab para pasar de una unidad tuya que puede actuar a la siguiente.
+- 🟢 F21 (hecha el 23 dic.) · Objetivo automático cuando un hechizo solo tiene un blanco válido.
+- 🟢 F22 (hecha el 23 dic.) · Contador del daño total que has hecho este turno.
+- 🟢 F23 (hecha el 23 dic.) · Exportar la crónica de la partida como texto.
 
 ## Aprendizaje
 
-- ⚪ F24 · Pistas opcionales: «¿qué haría un experto aquí?».
-- ⚪ F25 · Una partida de ejemplo grabada por facción, para verla como repetición.
-- ⚪ F26 · Cuestionario rápido de palabras clave con recompensa cosmética.
-- ⚪ F27 · Marcar en el glosario qué términos ya has visto en partida.
-- ⚪ F28 · «Explícame esta carta»: su efecto animado en un minitablero.
-- ⚪ F29 · Tabla de cómo se combinan y contrarrestan las palabras clave.
+- 🟢 F24 (hecha el 23 dic.) · Pistas opcionales: «¿qué haría un experto aquí?».
+- 🟢 F25 (hecha el 23 dic.) · Una partida de ejemplo grabada por facción, para verla como repetición.
+- 🟢 F26 (hecha el 23 dic.) · Cuestionario rápido de palabras clave con recompensa cosmética.
+- 🟢 F27 (hecha el 23 dic.) · Marcar en el glosario qué términos ya has visto en partida.
+- 🟢 F28 (hecha el 23 dic.) · «Explícame esta carta»: su efecto animado en un minitablero.
+- 🟢 F29 (hecha el 23 dic.) · Tabla de cómo se combinan y contrarrestan las palabras clave.
 
 ## Visual
 
@@ -84,40 +84,40 @@ Numeración F1–F100 para no chocar con la de la checklist.
 
 ## Rendimiento y técnica
 
-- ⚪ F53 · Modo ahorro de batería: 30 FPS y menos partículas.
-- ⚪ F54 · Medidor de memoria en el panel de rendimiento.
-- ⚪ F55 · Jugar sin conexión una vez cargado el juego.
-- ⚪ F56 · Panoramas de escenario en varias resoluciones según la calidad.
-- ⚪ F57 · Precargar el siguiente piso de la Torre mientras se juega el actual.
-- ⚪ F58 · Informe de error descargable cuando algo falla, sin enviar nada.
-- ⚪ F59 · Sombras de menor resolución en calidad media y baja.
-- ⚪ F60 · Imágenes en miniatura y ligeras para la mano y el historial.
-- ⚪ F61 · Cargar de antemano las páginas de Mazos y Galería en ratos libres.
-- ⚪ F62 · Aviso claro si el equipo no tiene WebGL, en vez de una pantalla rota.
+- 🟢 F53 (hecha el 23 dic.) · Modo ahorro de batería: 30 FPS y menos partículas.
+- 🟢 F54 (hecha el 23 dic.) · Medidor de memoria en el panel de rendimiento.
+- 🟢 F55 (hecha el 23 dic.) · Jugar sin conexión una vez cargado el juego.
+- 🟢 F56 (hecha el 23 dic.) · Panoramas de escenario en varias resoluciones según la calidad.
+- 🟢 F57 (hecha el 23 dic.) · Precargar el siguiente piso de la Torre mientras se juega el actual.
+- 🟢 F58 (hecha el 23 dic.) · Informe de error descargable cuando algo falla, sin enviar nada.
+- 🟢 F59 (hecha el 23 dic.) · Sombras de menor resolución en calidad media y baja.
+- 🟢 F60 (hecha el 23 dic.) · Imágenes en miniatura y ligeras para la mano y el historial.
+- 🟢 F61 (hecha el 23 dic.) · Cargar de antemano las páginas de Mazos y Galería en ratos libres.
+- 🟢 F62 (hecha el 23 dic.) · Aviso claro si el equipo no tiene WebGL, en vez de una pantalla rota.
 
 ## Accesibilidad
 
-- ⚪ F63 · Tamaño de texto configurable en toda la interfaz.
-- ⚪ F64 · Rótulos en pantalla para los sonidos importantes.
-- ⚪ F65 · Opción para zurdos, con los paneles invertidos.
-- ⚪ F66 · Cursor grande en el tablero.
-- ⚪ F67 · Alto contraste en toda la interfaz, no solo en el tablero.
-- ⚪ F68 · Sensibilidad de giro y zoom de la cámara configurable.
-- ⚪ F69 · Invertir el giro de la cámara.
-- ⚪ F70 · Tiempo configurable antes de que aparezcan las ayudas emergentes.
+- 🟢 F63 (hecha el 23 dic.) · Tamaño de texto configurable en toda la interfaz.
+- 🟢 F64 (hecha el 23 dic.) · Rótulos en pantalla para los sonidos importantes.
+- 🟢 F65 (hecha el 23 dic.) · Opción para zurdos, con los paneles invertidos.
+- 🟢 F66 (hecha el 23 dic.) · Cursor grande en el tablero.
+- 🟢 F67 (hecha el 23 dic.) · Alto contraste en toda la interfaz, no solo en el tablero.
+- 🟢 F68 (hecha el 23 dic.) · Sensibilidad de giro y zoom de la cámara configurable.
+- 🟢 F69 (hecha el 23 dic.) · Invertir el giro de la cámara.
+- 🟢 F70 (hecha el 23 dic.) · Tiempo configurable antes de que aparezcan las ayudas emergentes.
 
 ## Mazos y colección
 
-- ⚪ F71 · Probar un mazo contra la IA desde el editor con un clic.
-- ⚪ F72 · Mazos favoritos y orden personalizado.
-- ⚪ F73 · Notas personales en cada mazo.
-- ⚪ F74 · Historial de cambios de un mazo con sus resultados.
-- ⚪ F75 · Comparar dos cartas lado a lado.
-- ⚪ F76 · En el Álbum, filtro de «cartas que aún no he jugado».
-- ⚪ F77 · Duplicar un mazo.
-- ⚪ F78 · Generar un mazo aleatorio válido de una facción con un clic.
-- ⚪ F79 · Marcar cartas favoritas en la Galería.
-- ⚪ F80 · Exportar el mazo como imagen para compartirlo.
+- 🟢 F71 (hecha el 23 dic.) · Probar un mazo contra la IA desde el editor con un clic.
+- 🟢 F72 (hecha el 23 dic.) · Mazos favoritos y orden personalizado.
+- 🟢 F73 (hecha el 23 dic.) · Notas personales en cada mazo.
+- 🟢 F74 (hecha el 23 dic.) · Historial de cambios de un mazo con sus resultados.
+- 🟢 F75 (hecha el 23 dic.) · Comparar dos cartas lado a lado.
+- 🟢 F76 (hecha el 23 dic.) · En el Álbum, filtro de «cartas que aún no he jugado».
+- 🟢 F77 (hecha el 23 dic.) · Duplicar un mazo.
+- 🟢 F78 (hecha el 23 dic.) · Generar un mazo aleatorio válido de una facción con un clic.
+- 🟢 F79 (hecha el 23 dic.) · Marcar cartas favoritas en la Galería.
+- 🟢 F80 (hecha el 23 dic.) · Exportar el mazo como imagen para compartirlo.
 
 ## Progresión
 
@@ -130,20 +130,20 @@ Numeración F1–F100 para no chocar con la de la checklist.
 
 ## Multijugador
 
-- ⚪ F87 · Reacciones rápidas predefinidas, sin chat libre.
-- ⚪ F88 · Espectador por enlace, solo para mirar.
-- ⚪ F89 · Lista local de rivales recientes para volver a invitarlos.
-- ⚪ F90 · Botón rápido de «Buena partida» al terminar.
-- ⚪ F91 · Aviso al cerrar la pestaña en mitad de una partida multijugador.
+- ⏸ F87 (aparcada por el propietario) · Reacciones rápidas predefinidas, sin chat libre.
+- ⏸ F88 (aparcada por el propietario) · Espectador por enlace, solo para mirar.
+- ⏸ F89 (aparcada por el propietario) · Lista local de rivales recientes para volver a invitarlos.
+- ⏸ F90 (aparcada por el propietario) · Botón rápido de «Buena partida» al terminar.
+- ⏸ F91 (aparcada por el propietario) · Aviso al cerrar la pestaña en mitad de una partida multijugador.
 
 ## Calidad y entrega
 
-- ⚪ F92 · Prueba automática de una partida completa contra la IA hasta el final.
-- ⚪ F93 · Prueba de capturas que avise si un escenario cambia de aspecto sin querer.
-- ⚪ F94 · Versión del juego visible en Ajustes, para reportar fallos.
-- ⚪ F95 · Prueba automática de accesibilidad en las páginas principales.
-- ⚪ F96 · Prueba en un móvil lento simulado.
-- ⚪ F97 · Reproducir una partida a partir de su registro, para depurar fallos.
-- ⚪ F98 · Revisión automática de erratas en los textos de la interfaz.
-- ⚪ F99 · Página de licencias generada sola a partir de los archivos de cada paquete.
-- ⚪ F100 · Traducción del juego al inglés.
+- 🟡 F92 (en marcha: Claude) · Prueba automática de una partida completa contra la IA hasta el final.
+- 🟡 F93 (encargada a Codex el 24 dic.) · Prueba de capturas que avise si un escenario cambia de aspecto sin querer.
+- 🟢 F94 (hecha el 23 dic.) · Versión del juego visible en Ajustes, para reportar fallos.
+- 🟢 F95 (hecha el 23 dic.) · Prueba automática de accesibilidad en las páginas principales.
+- ⛔ F96 (descartada: el juego es solo para PC) · Prueba en un móvil lento simulado.
+- 🟢 F97 (hecha el 23 dic.) · Reproducir una partida a partir de su registro, para depurar fallos.
+- 🟢 F98 (hecha el 23 dic.) · Revisión automática de erratas en los textos de la interfaz.
+- 🟢 F99 (hecha el 23 dic.) · Página de licencias generada sola a partir de los archivos de cada paquete.
+- 🟡 F100 (encargada a Codex el 24 dic.) · Traducción del juego al inglés.
