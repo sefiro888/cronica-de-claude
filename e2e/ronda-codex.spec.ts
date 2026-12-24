@@ -1,4 +1,6 @@
 import { STARTER_DECKS } from '../src/game'
+
+test.skip(process.env.RUN_RONDA !== '1', 'Ronda manual de una facción')
 import { expect, test } from '@playwright/test'
 import type { MatchState } from '../src/game'
 import type { chooseNextAiAction as Choose } from '../src/game/ai'
