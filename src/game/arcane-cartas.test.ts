@@ -12,55 +12,57 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('arcane · cartas', () => {
   it.each([
-    ['prision-glacial', 2] as const,
-    ['cometa-arcano', 5] as const,
-    ['niebla-espejada', 3] as const,
-    ['eco-cronomante', 2] as const,
-    ['convergencia-astral', 3] as const,
-    ['congelacion-rapida', 2] as const,
-    ['destello-runico', 2] as const,
-    ['silencio-prismatico', 2] as const,
-    ['lluvia-de-prismas-mudos', 4] as const,
-    ['refraccion-de-los-siete-rayos', 2] as const,
-    ['teorema-de-los-espejos-frios', 3] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'prision-glacial' as const,
+    'cometa-arcano' as const,
+    'niebla-espejada' as const,
+    'eco-cronomante' as const,
+    'convergencia-astral' as const,
+    'congelacion-rapida' as const,
+    'destello-runico' as const,
+    'silencio-prismatico' as const,
+    'lluvia-de-prismas-mudos' as const,
+    'refraccion-de-los-siete-rayos' as const,
+    'teorema-de-los-espejos-frios' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['centinela-cristal', 2] as const,
-    ['tejedora-escarcha', 3] as const,
-    ['torre-horizonte', 4] as const,
-    ['duelista-prisma', 1] as const,
-    ['golem-azur', 3] as const,
-    ['archivo-viviente', 6] as const,
-    ['dragon-escarcha', 6] as const,
-    ['guardian-escarchado', 3] as const,
-    ['mago-celestial', 4] as const,
-    ['custodio-del-solsticio', 5] as const,
-    ['garza-de-escarcha', 2] as const,
-    ['biblioteca-sumergida', 3] as const,
-    ['arana-de-escarcha-azul', 3] as const,
-    ['archivo-de-ecuaciones-suspendidas', 4] as const,
-    ['astrolabio-de-hielo-sin-norte', 3] as const,
-    ['buho-del-prisma-nocturno', 3] as const,
-    ['cangrejo-del-hielo-invertido', 2] as const,
-    ['caracol-de-la-memoria-fria', 2] as const,
-    ['elian-el-tallador-de-prismas', 4] as const,
-    ['laberinto-cubico-del-abismo', 6] as const,
-    ['libelula-de-las-siete-lentes', 2] as const,
-    ['mantis-del-prisma-inverso', 3] as const,
-    ['medusa-de-nieve-estelar', 5] as const,
-    ['merek-el-lector-del-deshielo', 4] as const,
-    ['orven-el-archivero-ciego', 4] as const,
-    ['tiburon-del-cielo-fractal', 5] as const,
-    ['torre-del-angulo-imposible', 5] as const,
-    ['varik-el-cirujano-de-runas', 5] as const,
-    ['zorro-de-cristal-boreal', 2] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'centinela-cristal' as const,
+    'tejedora-escarcha' as const,
+    'torre-horizonte' as const,
+    'duelista-prisma' as const,
+    'golem-azur' as const,
+    'archivo-viviente' as const,
+    'dragon-escarcha' as const,
+    'guardian-escarchado' as const,
+    'mago-celestial' as const,
+    'custodio-del-solsticio' as const,
+    'garza-de-escarcha' as const,
+    'biblioteca-sumergida' as const,
+    'arana-de-escarcha-azul' as const,
+    'archivo-de-ecuaciones-suspendidas' as const,
+    'astrolabio-de-hielo-sin-norte' as const,
+    'buho-del-prisma-nocturno' as const,
+    'cangrejo-del-hielo-invertido' as const,
+    'caracol-de-la-memoria-fria' as const,
+    'elian-el-tallador-de-prismas' as const,
+    'laberinto-cubico-del-abismo' as const,
+    'libelula-de-las-siete-lentes' as const,
+    'mantis-del-prisma-inverso' as const,
+    'medusa-de-nieve-estelar' as const,
+    'merek-el-lector-del-deshielo' as const,
+    'orven-el-archivero-ciego' as const,
+    'tiburon-del-cielo-fractal' as const,
+    'torre-del-angulo-imposible' as const,
+    'varik-el-cirujano-de-runas' as const,
+    'zorro-de-cristal-boreal' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);

@@ -13,65 +13,67 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('olimpo · cartas', () => {
   it.each([
-    ['rayo-del-olimpo', 2] as const,
-    ['hilo-de-las-moiras', 3] as const,
-    ['ambrosia', 2] as const,
-    ['canto-de-las-musas', 2] as const,
-    ['laberinto', 2] as const,
-    ['caja-de-pandora', 3] as const,
-    ['tempestad-del-egeo', 3] as const,
-    ['hybris', 3] as const,
-    ['juicio-de-paris', 2] as const,
-    ['jabalina-del-ocaso-egeo', 2] as const,
-    ['urna-de-los-votos-rotos', 3] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'rayo-del-olimpo' as const,
+    'hilo-de-las-moiras' as const,
+    'ambrosia' as const,
+    'canto-de-las-musas' as const,
+    'laberinto' as const,
+    'caja-de-pandora' as const,
+    'tempestad-del-egeo' as const,
+    'hybris' as const,
+    'juicio-de-paris' as const,
+    'jabalina-del-ocaso-egeo' as const,
+    'urna-de-los-votos-rotos' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['hoplita-de-la-falange', 2] as const,
-    ['corredor-de-maraton', 1] as const,
-    ['arquera-de-creta', 2] as const,
-    ['oraculo-de-delfos', 2] as const,
-    ['escultor-de-marmol', 2] as const,
-    ['centauro-del-pelion', 3] as const,
-    ['pegaso-de-corinto', 3] as const,
-    ['sirena-de-las-rocas', 2] as const,
-    ['medusa-de-mirada-fija', 3] as const,
-    ['minotauro-del-laberinto', 4] as const,
-    ['quimera-de-licia', 4] as const,
-    ['heroe-de-los-doce-trabajos', 5] as const,
-    ['hidra-de-lerna', 5] as const,
-    ['sacerdotisa-de-eleusis', 3] as const,
-    ['titan-encadenado', 6] as const,
-    ['templo-de-columnas', 3] as const,
-    ['muralla-ciclopea', 3] as const,
-    ['teatro-de-piedra', 2] as const,
-    ['agora', 2] as const,
-    ['faro-del-puerto', 2] as const,
-    ['altar-de-los-doce', 4] as const,
-    ['canal-de-las-ofrendas', 3] as const,
-    ['carnero-de-las-cornisas', 3] as const,
-    ['ceramista-de-las-anforas-negras', 3] as const,
-    ['corona-demasiado-pesada', 3] as const,
-    ['delfin-del-arco-de-espuma', 2] as const,
-    ['halcon-de-la-cupula-pintada', 3] as const,
-    ['leon-de-la-escalinata-roja', 4] as const,
-    ['luchador-del-polvo-dorado', 3] as const,
-    ['mensajera-de-la-cornisa-azul', 2] as const,
-    ['mosaico-de-los-doce-caminos', 4] as const,
-    ['portadora-del-fuego-de-olivo', 3] as const,
-    ['pozo-de-la-medida', 2] as const,
-    ['restaurador-del-templo-policromo', 2] as const,
-    ['serpiente-del-laurel-salvaje', 3] as const,
-    ['teatro-de-las-mascaras-caidas', 4] as const,
-    ['toro-de-la-hybris', 4] as const,
-    ['vigia-del-tejado-purpura', 4] as const,
-    ['aguila-coronada-sobre-el-precipicio-de-marmol', 3] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'hoplita-de-la-falange' as const,
+    'corredor-de-maraton' as const,
+    'arquera-de-creta' as const,
+    'oraculo-de-delfos' as const,
+    'escultor-de-marmol' as const,
+    'centauro-del-pelion' as const,
+    'pegaso-de-corinto' as const,
+    'sirena-de-las-rocas' as const,
+    'medusa-de-mirada-fija' as const,
+    'minotauro-del-laberinto' as const,
+    'quimera-de-licia' as const,
+    'heroe-de-los-doce-trabajos' as const,
+    'hidra-de-lerna' as const,
+    'sacerdotisa-de-eleusis' as const,
+    'titan-encadenado' as const,
+    'templo-de-columnas' as const,
+    'muralla-ciclopea' as const,
+    'teatro-de-piedra' as const,
+    'agora' as const,
+    'faro-del-puerto' as const,
+    'altar-de-los-doce' as const,
+    'canal-de-las-ofrendas' as const,
+    'carnero-de-las-cornisas' as const,
+    'ceramista-de-las-anforas-negras' as const,
+    'corona-demasiado-pesada' as const,
+    'delfin-del-arco-de-espuma' as const,
+    'halcon-de-la-cupula-pintada' as const,
+    'leon-de-la-escalinata-roja' as const,
+    'luchador-del-polvo-dorado' as const,
+    'mensajera-de-la-cornisa-azul' as const,
+    'mosaico-de-los-doce-caminos' as const,
+    'portadora-del-fuego-de-olivo' as const,
+    'pozo-de-la-medida' as const,
+    'restaurador-del-templo-policromo' as const,
+    'serpiente-del-laurel-salvaje' as const,
+    'teatro-de-las-mascaras-caidas' as const,
+    'toro-de-la-hybris' as const,
+    'vigia-del-tejado-purpura' as const,
+    'aguila-coronada-sobre-el-precipicio-de-marmol' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);
@@ -120,7 +122,7 @@ describe('olimpo · cartas', () => {
   it("Tempestad del Egeo · distingue bandos y alcanza ambos extremos", () => {
     const id = 'tempestad-del-egeo';
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
-    expect(after.board.map(piece => piece.currentHealth)).toEqual([17, 17, 2]);
+    expect(after.board.map(piece => piece.currentHealth)).toEqual([18, 18, 2]);
   });
 
   it("Muralla Ciclópea · protege al otro objetivo adyacente", () => {

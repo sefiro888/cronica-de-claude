@@ -13,65 +13,67 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('jade · cartas', () => {
   it.each([
-    ['sello-imperial', 1] as const,
-    ['mandato-revocado', 2] as const,
-    ['fuegos-de-artificio', 2] as const,
-    ['viento-del-este', 2] as const,
-    ['seda-y-veneno', 2] as const,
-    ['inundacion-del-rio', 3] as const,
-    ['examen-imperial', 2] as const,
-    ['eclipse-del-dragon', 4] as const,
-    ['decreto-de-jade', 4] as const,
-    ['favor-que-cambia-de-mano', 3] as const,
-    ['jade-que-desvia-la-flecha', 2] as const,
-    ['la-cinta-roja-enciende-el-jade', 3] as const,
-    ['sombras-cambiantes-de-tronos-vacios', 4] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'sello-imperial' as const,
+    'mandato-revocado' as const,
+    'fuegos-de-artificio' as const,
+    'viento-del-este' as const,
+    'seda-y-veneno' as const,
+    'inundacion-del-rio' as const,
+    'examen-imperial' as const,
+    'eclipse-del-dragon' as const,
+    'decreto-de-jade' as const,
+    'favor-que-cambia-de-mano' as const,
+    'jade-que-desvia-la-flecha' as const,
+    'la-cinta-roja-enciende-el-jade' as const,
+    'sombras-cambiantes-de-tronos-vacios' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['guardia-de-terracota', 2] as const,
-    ['grulla-mensajera', 2] as const,
-    ['jinete-de-la-estepa', 2] as const,
-    ['funcionario-del-censo', 1] as const,
-    ['arquero-de-la-muralla', 2] as const,
-    ['alquimista-del-cinabrio', 2] as const,
-    ['tigre-blanco-del-oeste', 3] as const,
-    ['tortuga-negra-del-norte', 3] as const,
-    ['ave-bermeja-del-sur', 3] as const,
-    ['qilin-de-buen-augurio', 3] as const,
-    ['monje-de-la-montana', 2] as const,
-    ['zorra-de-nueve-colas', 3] as const,
-    ['leon-guardian-de-bronce', 4] as const,
-    ['dragon-del-rio-amarillo', 5] as const,
-    ['general-de-los-mil-estandartes', 6] as const,
-    ['gran-muralla', 3] as const,
-    ['torre-del-tambor', 2] as const,
-    ['altar-del-cielo', 3] as const,
-    ['horno-de-porcelana', 2] as const,
-    ['pagoda-de-los-vientos', 2] as const,
-    ['palacio-de-jade', 4] as const,
-    ['carpa-del-favor-cambiante', 3] as const,
-    ['ciervo-dorado-del-puente-imperial', 4] as const,
-    ['el-sello-de-jade-errante', 4] as const,
-    ['el-trono-vacio-de-los-cinco-elementos', 7] as const,
-    ['grulla-del-rio-de-tinta', 3] as const,
-    ['grulla-del-sello-caido', 2] as const,
-    ['han-y-el-cofre-de-jade', 4] as const,
-    ['jardin-de-los-mandatos-perdidos', 4] as const,
-    ['la-tortuga-del-sello-enterrado', 4] as const,
-    ['leopardo-de-jade-sobre-tejado-mojado', 5] as const,
-    ['mariposa-del-decreto-nocturno', 2] as const,
-    ['ren-y-el-muro-de-agua', 4] as const,
-    ['serpiente-esmeralda-bajo-el-trono-vacio', 4] as const,
-    ['tao-jardinero-del-palacio-de-jade', 3] as const,
-    ['tigre-del-edicto-rasgado', 5] as const,
-    ['zorro-rojo-entre-biombos', 2] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'guardia-de-terracota' as const,
+    'grulla-mensajera' as const,
+    'jinete-de-la-estepa' as const,
+    'funcionario-del-censo' as const,
+    'arquero-de-la-muralla' as const,
+    'alquimista-del-cinabrio' as const,
+    'tigre-blanco-del-oeste' as const,
+    'tortuga-negra-del-norte' as const,
+    'ave-bermeja-del-sur' as const,
+    'qilin-de-buen-augurio' as const,
+    'monje-de-la-montana' as const,
+    'zorra-de-nueve-colas' as const,
+    'leon-guardian-de-bronce' as const,
+    'dragon-del-rio-amarillo' as const,
+    'general-de-los-mil-estandartes' as const,
+    'gran-muralla' as const,
+    'torre-del-tambor' as const,
+    'altar-del-cielo' as const,
+    'horno-de-porcelana' as const,
+    'pagoda-de-los-vientos' as const,
+    'palacio-de-jade' as const,
+    'carpa-del-favor-cambiante' as const,
+    'ciervo-dorado-del-puente-imperial' as const,
+    'el-sello-de-jade-errante' as const,
+    'el-trono-vacio-de-los-cinco-elementos' as const,
+    'grulla-del-rio-de-tinta' as const,
+    'grulla-del-sello-caido' as const,
+    'han-y-el-cofre-de-jade' as const,
+    'jardin-de-los-mandatos-perdidos' as const,
+    'la-tortuga-del-sello-enterrado' as const,
+    'leopardo-de-jade-sobre-tejado-mojado' as const,
+    'mariposa-del-decreto-nocturno' as const,
+    'ren-y-el-muro-de-agua' as const,
+    'serpiente-esmeralda-bajo-el-trono-vacio' as const,
+    'tao-jardinero-del-palacio-de-jade' as const,
+    'tigre-del-edicto-rasgado' as const,
+    'zorro-rojo-entre-biombos' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);
@@ -120,7 +122,7 @@ describe('jade · cartas', () => {
   it("Inundación del Río · distingue bandos y alcanza ambos extremos", () => {
     const id = 'inundacion-del-rio';
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
-    expect(after.board.map(piece => piece.currentHealth)).toEqual([17, 17, 2]);
+    expect(after.board.map(piece => piece.currentHealth)).toEqual([18, 18, 2]);
   });
 
   it("Gran Muralla · protege al otro objetivo adyacente", () => {

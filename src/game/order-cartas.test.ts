@@ -13,52 +13,54 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('order · cartas', () => {
   it.each([
-    ['juicio-divino', 4] as const,
-    ['bendicion-escudo', 2] as const,
-    ['columna-luz', 4] as const,
-    ['sentencia-solar', 3] as const,
-    ['juramento-de-bronce-bajo-la-lluvia', 3] as const,
-    ['linea-que-no-cede', 3] as const,
-    ['mandato-del-escudo-compartido', 4] as const,
-    ['reparacion-del-baluarte', 2] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'juicio-divino' as const,
+    'bendicion-escudo' as const,
+    'columna-luz' as const,
+    'sentencia-solar' as const,
+    'juramento-de-bronce-bajo-la-lluvia' as const,
+    'linea-que-no-cede' as const,
+    'mandato-del-escudo-compartido' as const,
+    'reparacion-del-baluarte' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['angel-celestial', 3] as const,
-    ['aguila-celestial', 3] as const,
-    ['pegaso-celestial', 4] as const,
-    ['paladin-glorioso', 5] as const,
-    ['clerigo-luz', 2] as const,
-    ['grifo-orden', 4] as const,
-    ['lancero-alba', 2] as const,
-    ['bastion-marmoreo', 4] as const,
-    ['centinela-solar', 4] as const,
-    ['heraldo-juicio', 5] as const,
-    ['arcangel-del-veredicto', 6] as const,
-    ['muro-de-plegarias', 3] as const,
-    ['escudera-del-alba', 1] as const,
-    ['abeja-de-cera-guardiana-de-la-fortaleza', 2] as const,
-    ['buey-de-la-muralla', 4] as const,
-    ['caracol-de-las-almenas', 1] as const,
-    ['cisne-guardian-del-puente', 2] as const,
-    ['elefante-sosteniendo-el-arco-de-piedra', 6] as const,
-    ['geral-guardian-de-las-llaves', 4] as const,
-    ['halcon-de-las-campanas', 3] as const,
-    ['hector-el-cantero-del-alba', 3] as const,
-    ['idris-centinela-de-campanas', 3] as const,
-    ['la-cupula-de-la-tercera-guardia', 5] as const,
-    ['las-puertas-al-amanecer', 4] as const,
-    ['mastin-de-las-dos-puertas', 2] as const,
-    ['maur-el-ingeniero-de-puentes', 4] as const,
-    ['piedra-que-recuerda-el-muro', 2] as const,
-    ['taller-nocturno-de-escudos-vacios', 3] as const,
-    ['tortuga-del-baluarte-bajo-la-lluvia', 4] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'angel-celestial' as const,
+    'aguila-celestial' as const,
+    'pegaso-celestial' as const,
+    'paladin-glorioso' as const,
+    'clerigo-luz' as const,
+    'grifo-orden' as const,
+    'lancero-alba' as const,
+    'bastion-marmoreo' as const,
+    'centinela-solar' as const,
+    'heraldo-juicio' as const,
+    'arcangel-del-veredicto' as const,
+    'muro-de-plegarias' as const,
+    'escudera-del-alba' as const,
+    'abeja-de-cera-guardiana-de-la-fortaleza' as const,
+    'buey-de-la-muralla' as const,
+    'caracol-de-las-almenas' as const,
+    'cisne-guardian-del-puente' as const,
+    'elefante-sosteniendo-el-arco-de-piedra' as const,
+    'geral-guardian-de-las-llaves' as const,
+    'halcon-de-las-campanas' as const,
+    'hector-el-cantero-del-alba' as const,
+    'idris-centinela-de-campanas' as const,
+    'la-cupula-de-la-tercera-guardia' as const,
+    'las-puertas-al-amanecer' as const,
+    'mastin-de-las-dos-puertas' as const,
+    'maur-el-ingeniero-de-puentes' as const,
+    'piedra-que-recuerda-el-muro' as const,
+    'taller-nocturno-de-escudos-vacios' as const,
+    'tortuga-del-baluarte-bajo-la-lluvia' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);

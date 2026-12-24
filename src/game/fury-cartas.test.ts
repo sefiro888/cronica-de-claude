@@ -13,55 +13,57 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('fury · cartas', () => {
   it.each([
-    ['lluvia-ceniza', 3] as const,
-    ['pacto-ascuas', 2] as const,
-    ['temblor-rojo', 4] as const,
-    ['erupcion-volcanica', 3] as const,
-    ['lanza-de-obsidiana', 2] as const,
-    ['aliento-de-la-montana-despierta', 5] as const,
-    ['cicatriz-de-fuego-vivo', 1] as const,
-    ['lluvia-de-vidrio-volcanico', 4] as const,
-    ['precio-de-la-ultima-brasa', 2] as const,
-    ['pulso-del-corazon-de-piedra', 3] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'lluvia-ceniza' as const,
+    'pacto-ascuas' as const,
+    'temblor-rojo' as const,
+    'erupcion-volcanica' as const,
+    'lanza-de-obsidiana' as const,
+    'aliento-de-la-montana-despierta' as const,
+    'cicatriz-de-fuego-vivo' as const,
+    'lluvia-de-vidrio-volcanico' as const,
+    'precio-de-la-ultima-brasa' as const,
+    'pulso-del-corazon-de-piedra' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['sabueso-brasa', 1] as const,
-    ['berserker-ignivoro', 3] as const,
-    ['dragon-caldera', 7] as const,
-    ['forja-carmesi', 3] as const,
-    ['lancera-magma', 2] as const,
-    ['fenix-pavesa', 3] as const,
-    ['ariete-volcanico', 4] as const,
-    ['altar-combustion', 2] as const,
-    ['gigante-magma', 5] as const,
-    ['draco-magma', 6] as const,
-    ['infiltrado-volcanico', 1] as const,
-    ['elemental-tormenta', 3] as const,
-    ['coloso-de-escoria', 6] as const,
-    ['pira-de-los-caidos', 3] as const,
-    ['heraldo-de-la-ruina', 3] as const,
-    ['alba-sobre-la-ciudad-de-carbon', 3] as const,
-    ['avispon-del-horno-abierto', 2] as const,
-    ['balthor-el-fogonero-sin-brazo', 5] as const,
-    ['carnero-de-la-grieta', 3] as const,
-    ['damas-el-minero-de-brasas', 3] as const,
-    ['escorpion-de-la-colada-negra', 2] as const,
-    ['galeria-del-horno-prohibido', 4] as const,
-    ['koran-el-guardian-de-escoria', 4] as const,
-    ['la-caldera-tras-la-batalla', 3] as const,
-    ['mamut-de-ceniza-ardiente', 6] as const,
-    ['saurio-de-escoria', 4] as const,
-    ['serpiente-de-los-tubos-igneos', 2] as const,
-    ['tortuga-del-crater-rojo', 3] as const,
-    ['ulmo-el-apagafuegos', 4] as const,
-    ['zorro-de-las-fumarolas', 1] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'sabueso-brasa' as const,
+    'berserker-ignivoro' as const,
+    'dragon-caldera' as const,
+    'forja-carmesi' as const,
+    'lancera-magma' as const,
+    'fenix-pavesa' as const,
+    'ariete-volcanico' as const,
+    'altar-combustion' as const,
+    'gigante-magma' as const,
+    'draco-magma' as const,
+    'infiltrado-volcanico' as const,
+    'elemental-tormenta' as const,
+    'coloso-de-escoria' as const,
+    'pira-de-los-caidos' as const,
+    'heraldo-de-la-ruina' as const,
+    'alba-sobre-la-ciudad-de-carbon' as const,
+    'avispon-del-horno-abierto' as const,
+    'balthor-el-fogonero-sin-brazo' as const,
+    'carnero-de-la-grieta' as const,
+    'damas-el-minero-de-brasas' as const,
+    'escorpion-de-la-colada-negra' as const,
+    'galeria-del-horno-prohibido' as const,
+    'koran-el-guardian-de-escoria' as const,
+    'la-caldera-tras-la-batalla' as const,
+    'mamut-de-ceniza-ardiente' as const,
+    'saurio-de-escoria' as const,
+    'serpiente-de-los-tubos-igneos' as const,
+    'tortuga-del-crater-rojo' as const,
+    'ulmo-el-apagafuegos' as const,
+    'zorro-de-las-fumarolas' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);

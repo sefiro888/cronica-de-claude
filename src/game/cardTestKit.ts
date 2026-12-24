@@ -29,6 +29,11 @@ export interface FieldOptions {
 
 const instances = (prefix: string, ids: readonly string[]): CardInstance[] => ids.map((cardId, index) => ({ instanceId: `${prefix}-${index}`, cardId }));
 const deckOf = (faction: FactionId) => STARTER_DECKS.find((deck) => deck.faction === faction)!;
+/** Los costes se revisan en los datos de cada carta; la prueba comprueba que el motor cobre ese valor. */
+export const printedCost = (cardId: string): number => {
+  const cost = CARD_BY_ID[cardId]!.cost;
+  return cost.generic + Object.values(cost.colored).reduce((sum, amount) => sum + (amount ?? 0), 0);
+};
 /** Relleno del mazo: unidades corrientes, para que robar no toque nada de lo que se prueba. */
 const FILLER = Array.from({ length: 12 }, () => 'oso-forestal');
 

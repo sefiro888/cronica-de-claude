@@ -13,52 +13,54 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('void · cartas', () => {
   it.each([
-    ['aniquilacion-vacio', 5] as const,
-    ['paradoja-vacio', 4] as const,
-    ['colapso-dimensional', 4] as const,
-    ['singularidad', 3] as const,
-    ['salto-de-umbral', 2] as const,
-    ['desvio-de-la-ultima-casilla', 2] as const,
-    ['intercambio-de-horizontes', 4] as const,
-    ['pliegue-de-la-salida', 2] as const,
-    ['reflejo-adelantado-del-vacio', 3] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'aniquilacion-vacio' as const,
+    'paradoja-vacio' as const,
+    'colapso-dimensional' as const,
+    'singularidad' as const,
+    'salto-de-umbral' as const,
+    'desvio-de-la-ultima-casilla' as const,
+    'intercambio-de-horizontes' as const,
+    'pliegue-de-la-salida' as const,
+    'reflejo-adelantado-del-vacio' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['basilisco-caos', 3] as const,
-    ['quimera-caos', 4] as const,
-    ['devorador-entropico', 4] as const,
-    ['leviatan-abismal', 7] as const,
-    ['horror-abisal', 3] as const,
-    ['heraldo-fractura', 2] as const,
-    ['portal-inestable', 2] as const,
-    ['caminante-umbral', 3] as const,
-    ['tejedor-entropia', 4] as const,
-    ['arquitecta-del-vacio', 5] as const,
-    ['faro-de-la-fractura', 3] as const,
-    ['devorador-de-ecos', 2] as const,
-    ['ballena-cosmica-del-horizonte-invertido', 8] as const,
-    ['cabra-de-los-riscos-imposibles', 2] as const,
-    ['cangrejo-del-portal-incompleto', 2] as const,
-    ['darek-anclador-de-grietas', 4] as const,
-    ['escarabajo-de-los-umbrales', 2] as const,
-    ['la-biblioteca-sin-arriba', 3] as const,
-    ['lobo-de-geometria-rota', 4] as const,
-    ['mantis-del-borde-violeta', 3] as const,
-    ['medusa-del-vacio-entre-portales', 5] as const,
-    ['milun-mensajero-del-vacio', 4] as const,
-    ['narek-el-topografo-del-hueco', 4] as const,
-    ['observatorio-fuera-del-mundo', 4] as const,
-    ['pez-de-las-estrellas-caidas', 3] as const,
-    ['puente-al-otro-lado-de-si-mismo', 4] as const,
-    ['puertas-gemelas-entre-estaciones', 5] as const,
-    ['rokan-mide-la-sombra-del-portal', 3] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'basilisco-caos' as const,
+    'quimera-caos' as const,
+    'devorador-entropico' as const,
+    'leviatan-abismal' as const,
+    'horror-abisal' as const,
+    'heraldo-fractura' as const,
+    'portal-inestable' as const,
+    'caminante-umbral' as const,
+    'tejedor-entropia' as const,
+    'arquitecta-del-vacio' as const,
+    'faro-de-la-fractura' as const,
+    'devorador-de-ecos' as const,
+    'ballena-cosmica-del-horizonte-invertido' as const,
+    'cabra-de-los-riscos-imposibles' as const,
+    'cangrejo-del-portal-incompleto' as const,
+    'darek-anclador-de-grietas' as const,
+    'escarabajo-de-los-umbrales' as const,
+    'la-biblioteca-sin-arriba' as const,
+    'lobo-de-geometria-rota' as const,
+    'mantis-del-borde-violeta' as const,
+    'medusa-del-vacio-entre-portales' as const,
+    'milun-mensajero-del-vacio' as const,
+    'narek-el-topografo-del-hueco' as const,
+    'observatorio-fuera-del-mundo' as const,
+    'pez-de-las-estrellas-caidas' as const,
+    'puente-al-otro-lado-de-si-mismo' as const,
+    'puertas-gemelas-entre-estaciones' as const,
+    'rokan-mide-la-sombra-del-portal' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);

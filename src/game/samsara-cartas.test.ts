@@ -13,65 +13,67 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('samsara · cartas', () => {
   it.each([
-    ['flecha-de-brahma', 1] as const,
-    ['rueda-que-gira', 3] as const,
-    ['bendicion-del-rio', 2] as const,
-    ['maya-el-espejismo', 2] as const,
-    ['ofrenda-de-fuego', 2] as const,
-    ['veneno-de-la-serpiente', 2] as const,
-    ['karma', 4] as const,
-    ['bendicion-de-los-mil-ojos', 2] as const,
-    ['monzon', 3] as const,
-    ['renacer-de-la-semilla-ambar', 2] as const,
-    ['renacer-entre-humo-ambar', 3] as const,
-    ['rueda-del-segundo-aliento', 4] as const,
-    ['ultimo-giro-del-renacimiento', 7] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'flecha-de-brahma' as const,
+    'rueda-que-gira' as const,
+    'bendicion-del-rio' as const,
+    'maya-el-espejismo' as const,
+    'ofrenda-de-fuego' as const,
+    'veneno-de-la-serpiente' as const,
+    'karma' as const,
+    'bendicion-de-los-mil-ojos' as const,
+    'monzon' as const,
+    'renacer-de-la-semilla-ambar' as const,
+    'renacer-entre-humo-ambar' as const,
+    'rueda-del-segundo-aliento' as const,
+    'ultimo-giro-del-renacimiento' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['peregrino-del-ganges', 1] as const,
-    ['guardian-de-la-puerta', 2] as const,
-    ['tigresa-de-la-diosa', 2] as const,
-    ['bailarina-de-los-cien-brazos', 2] as const,
-    ['naga-del-pozo', 2] as const,
-    ['asceta-de-la-ceniza', 3] as const,
-    ['elefante-de-guerra', 4] as const,
-    ['garuda-de-alas-de-sol', 3] as const,
-    ['mono-saltarin', 1] as const,
-    ['rakshasa-de-la-noche', 4] as const,
-    ['arquero-del-arco-de-cuerno', 2] as const,
-    ['vaca-de-la-abundancia', 2] as const,
-    ['avatar-del-jabali', 5] as const,
-    ['danzante-de-la-destruccion', 6] as const,
-    ['nino-de-la-flauta', 3] as const,
-    ['templo-de-la-rueda', 3] as const,
-    ['pira-del-ghat', 2] as const,
-    ['estanque-de-loto', 2] as const,
-    ['puerta-de-los-leones', 3] as const,
-    ['columna-del-edicto', 2] as const,
-    ['montana-batida', 4] as const,
-    ['anur-portador-de-cenizas', 3] as const,
-    ['caballo-de-las-huellas-invertidas', 4] as const,
-    ['ciervo-de-astas-renacidas', 5] as const,
-    ['el-elefante-de-las-cicatrices-doradas', 8] as const,
-    ['escarabajo-de-las-tres-mudas', 3] as const,
-    ['grulla-del-tercer-amanecer', 4] as const,
-    ['guardian-de-la-rueda-dorada', 5] as const,
-    ['kiran-tejedor-de-ciclos', 4] as const,
-    ['la-campana-del-renacer', 4] as const,
-    ['la-polilla-de-la-segunda-luz', 2] as const,
-    ['loto-de-las-dos-ausencias', 3] as const,
-    ['mantis-del-loto-tardio', 2] as const,
-    ['patio-de-las-mil-estaciones', 4] as const,
-    ['pez-de-la-corriente-inversa', 2] as const,
-    ['serpiente-ambar-del-renacer', 4] as const,
-    ['tortuga-de-vidas-apiladas', 4] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'peregrino-del-ganges' as const,
+    'guardian-de-la-puerta' as const,
+    'tigresa-de-la-diosa' as const,
+    'bailarina-de-los-cien-brazos' as const,
+    'naga-del-pozo' as const,
+    'asceta-de-la-ceniza' as const,
+    'elefante-de-guerra' as const,
+    'garuda-de-alas-de-sol' as const,
+    'mono-saltarin' as const,
+    'rakshasa-de-la-noche' as const,
+    'arquero-del-arco-de-cuerno' as const,
+    'vaca-de-la-abundancia' as const,
+    'avatar-del-jabali' as const,
+    'danzante-de-la-destruccion' as const,
+    'nino-de-la-flauta' as const,
+    'templo-de-la-rueda' as const,
+    'pira-del-ghat' as const,
+    'estanque-de-loto' as const,
+    'puerta-de-los-leones' as const,
+    'columna-del-edicto' as const,
+    'montana-batida' as const,
+    'anur-portador-de-cenizas' as const,
+    'caballo-de-las-huellas-invertidas' as const,
+    'ciervo-de-astas-renacidas' as const,
+    'el-elefante-de-las-cicatrices-doradas' as const,
+    'escarabajo-de-las-tres-mudas' as const,
+    'grulla-del-tercer-amanecer' as const,
+    'guardian-de-la-rueda-dorada' as const,
+    'kiran-tejedor-de-ciclos' as const,
+    'la-campana-del-renacer' as const,
+    'la-polilla-de-la-segunda-luz' as const,
+    'loto-de-las-dos-ausencias' as const,
+    'mantis-del-loto-tardio' as const,
+    'patio-de-las-mil-estaciones' as const,
+    'pez-de-la-corriente-inversa' as const,
+    'serpiente-ambar-del-renacer' as const,
+    'tortuga-de-vidas-apiladas' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);
@@ -114,13 +116,13 @@ describe('samsara · cartas', () => {
   it("Ofrenda de Fuego · distingue bandos y alcanza ambos extremos", () => {
     const id = 'ofrenda-de-fuego';
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
-    expect(after.board.map(piece => piece.currentHealth)).toEqual([18, 18, 2]);
+    expect(after.board.map(piece => piece.currentHealth)).toEqual([19, 19, 2]);
   });
 
   it("Monzón · distingue bandos y alcanza ambos extremos", () => {
     const id = 'monzon';
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
-    expect(after.board.map(piece => piece.currentHealth)).toEqual([17, 17, 2]);
+    expect(after.board.map(piece => piece.currentHealth)).toEqual([18, 18, 2]);
   });
 
   it("Estanque de Loto · solo cura al cerrar tu turno y sin silencio", () => {

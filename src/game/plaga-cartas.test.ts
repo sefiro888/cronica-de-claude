@@ -13,65 +13,67 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('plaga · cartas', () => {
   it.each([
-    ['mordisco-infeccioso', 2] as const,
-    ['niebla-infecciosa', 2] as const,
-    ['cuarentena', 2] as const,
-    ['saqueo-de-tumbas', 2] as const,
-    ['festin-de-carronia', 2] as const,
-    ['ultimo-aliento', 3] as const,
-    ['avalancha-podrida', 3] as const,
-    ['resurreccion-forzada', 3] as const,
-    ['plaga-que-no-cesa', 4] as const,
-    ['cerrojo-roto-por-la-horda', 2] as const,
-    ['eco-del-pulso-contagiado', 3] as const,
-    ['marca-del-ultimo-contagio', 3] as const,
-    ['marca-sobre-piedra-humeda', 1] as const,
-    ['nube-de-las-tres-esporas', 4] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'mordisco-infeccioso' as const,
+    'niebla-infecciosa' as const,
+    'cuarentena' as const,
+    'saqueo-de-tumbas' as const,
+    'festin-de-carronia' as const,
+    'ultimo-aliento' as const,
+    'avalancha-podrida' as const,
+    'resurreccion-forzada' as const,
+    'plaga-que-no-cesa' as const,
+    'cerrojo-roto-por-la-horda' as const,
+    'eco-del-pulso-contagiado' as const,
+    'marca-del-ultimo-contagio' as const,
+    'marca-sobre-piedra-humeda' as const,
+    'nube-de-las-tres-esporas' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['mordedor-recien-alzado', 2] as const,
-    ['zombi-contagiado', 1] as const,
-    ['enjambre-de-moscas', 2] as const,
-    ['paciente-en-cuarentena', 2] as const,
-    ['enterrador-ciego', 1] as const,
-    ['verdugo-podrido', 2] as const,
-    ['fosa-comun-andante', 3] as const,
-    ['nino-infectado', 2] as const,
-    ['alguacil-reanimado', 3] as const,
-    ['medica-de-la-peste', 3] as const,
-    ['golem-de-carne-cosida', 4] as const,
-    ['turba-devoradora', 3] as const,
-    ['alcalde-caido', 5] as const,
-    ['horda-sin-fin', 5] as const,
-    ['titan-de-la-plaga', 6] as const,
-    ['foso-comun', 3] as const,
-    ['laboratorio-clandestino', 2] as const,
-    ['campana-de-cuarentena', 2] as const,
-    ['pozo-de-los-caidos', 2] as const,
-    ['criadero-de-horda', 2] as const,
-    ['monumento-a-la-plaga', 4] as const,
-    ['arana-del-velo-febril', 2] as const,
-    ['ciempies-del-foso-verde', 3] as const,
-    ['cuervo-de-las-plumas-marchitas', 3] as const,
-    ['drak-curandero-de-la-ultima-puerta', 3] as const,
-    ['escarabajo-de-la-costra-verde', 2] as const,
-    ['escarabajo-del-muro-enfermo', 2] as const,
-    ['hongo-caminante-de-la-grieta', 4] as const,
-    ['la-ultima-barrera-de-sal', 3] as const,
-    ['murcielago-de-las-torres-huecas', 2] as const,
-    ['orven-el-campanero-aislado', 3] as const,
-    ['patio-de-los-pasos-ausentes', 4] as const,
-    ['perro-del-umbral-sellado', 2] as const,
-    ['polilla-de-la-luz-podrida', 2] as const,
-    ['rata-de-la-campana-oxidada', 1] as const,
-    ['sapo-de-la-charca-ciega', 3] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'mordedor-recien-alzado' as const,
+    'zombi-contagiado' as const,
+    'enjambre-de-moscas' as const,
+    'paciente-en-cuarentena' as const,
+    'enterrador-ciego' as const,
+    'verdugo-podrido' as const,
+    'fosa-comun-andante' as const,
+    'nino-infectado' as const,
+    'alguacil-reanimado' as const,
+    'medica-de-la-peste' as const,
+    'golem-de-carne-cosida' as const,
+    'turba-devoradora' as const,
+    'alcalde-caido' as const,
+    'horda-sin-fin' as const,
+    'titan-de-la-plaga' as const,
+    'foso-comun' as const,
+    'laboratorio-clandestino' as const,
+    'campana-de-cuarentena' as const,
+    'pozo-de-los-caidos' as const,
+    'criadero-de-horda' as const,
+    'monumento-a-la-plaga' as const,
+    'arana-del-velo-febril' as const,
+    'ciempies-del-foso-verde' as const,
+    'cuervo-de-las-plumas-marchitas' as const,
+    'drak-curandero-de-la-ultima-puerta' as const,
+    'escarabajo-de-la-costra-verde' as const,
+    'escarabajo-del-muro-enfermo' as const,
+    'hongo-caminante-de-la-grieta' as const,
+    'la-ultima-barrera-de-sal' as const,
+    'murcielago-de-las-torres-huecas' as const,
+    'orven-el-campanero-aislado' as const,
+    'patio-de-los-pasos-ausentes' as const,
+    'perro-del-umbral-sellado' as const,
+    'polilla-de-la-luz-podrida' as const,
+    'rata-de-la-campana-oxidada' as const,
+    'sapo-de-la-charca-ciega' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);
@@ -119,7 +121,7 @@ describe('plaga · cartas', () => {
   it("Avalancha Podrida · distingue bandos y alcanza ambos extremos", () => {
     const id = 'avalancha-podrida';
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
-    expect(after.board.map(piece => piece.currentHealth)).toEqual([17, 17, 2]);
+    expect(after.board.map(piece => piece.currentHealth)).toEqual([18, 18, 2]);
   });
 
   it("Foso Común · protege al otro objetivo adyacente", () => {

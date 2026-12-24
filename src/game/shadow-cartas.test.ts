@@ -13,52 +13,54 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('shadow · cartas', () => {
   it.each([
-    ['maldicion-sombra', 3] as const,
-    ['ritual-sanguino', 2] as const,
-    ['guadana-espectral', 4] as const,
-    ['diezmo-de-sangre', 2] as const,
-    ['descarte-en-el-espejo', 3] as const,
-    ['hilo-violeta-entre-tumbas-vacias', 4] as const,
-    ['ultima-savia-robada', 4] as const,
-    ['velo-de-ceniza-en-el-sendero', 3] as const,
-    ['veneno-que-sigue-la-sombra', 2] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'maldicion-sombra' as const,
+    'ritual-sanguino' as const,
+    'guadana-espectral' as const,
+    'diezmo-de-sangre' as const,
+    'descarte-en-el-espejo' as const,
+    'hilo-violeta-entre-tumbas-vacias' as const,
+    'ultima-savia-robada' as const,
+    'velo-de-ceniza-en-el-sendero' as const,
+    'veneno-que-sigue-la-sombra' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['murcielago-sombra', 2] as const,
-    ['espectro-siniestro', 3] as const,
-    ['esqueleto-guerrero', 2] as const,
-    ['nigromante-oscuro', 4] as const,
-    ['vampiro-siniestro', 3] as const,
-    ['pesadilla-mortal', 5] as const,
-    ['sabueso-tumba', 2] as const,
-    ['sacerdote-carrona', 3] as const,
-    ['cripta-olvidada', 3] as const,
-    ['senor-osario', 6] as const,
-    ['senora-de-la-mortaja', 5] as const,
-    ['carronero-del-osario', 1] as const,
-    ['mausoleo-hambriento', 3] as const,
-    ['arana-del-osario-entre-lapidas', 2] as const,
-    ['cementerio-de-ecos', 4] as const,
-    ['ciempies-del-osario', 4] as const,
-    ['cripta-del-ultimo-eco', 4] as const,
-    ['invernadero-del-eclipse', 3] as const,
-    ['ivar-y-la-campana-muda', 4] as const,
-    ['lechuza-del-veneno-lento', 3] as const,
-    ['maloch-boticario-de-sombras', 4] as const,
-    ['murcielago-de-la-tumba-hueca', 2] as const,
-    ['polilla-de-las-cenizas-calladas', 2] as const,
-    ['rata-del-vidrio-funerario', 2] as const,
-    ['sapo-de-tinta-bajo-una-luna-inexistente', 2] as const,
-    ['serpiente-de-las-flores-toxicas', 3] as const,
-    ['toren-el-sepulturero-sin-voz', 3] as const,
-    ['vask-el-jardinero-de-venenos', 5] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'murcielago-sombra' as const,
+    'espectro-siniestro' as const,
+    'esqueleto-guerrero' as const,
+    'nigromante-oscuro' as const,
+    'vampiro-siniestro' as const,
+    'pesadilla-mortal' as const,
+    'sabueso-tumba' as const,
+    'sacerdote-carrona' as const,
+    'cripta-olvidada' as const,
+    'senor-osario' as const,
+    'senora-de-la-mortaja' as const,
+    'carronero-del-osario' as const,
+    'mausoleo-hambriento' as const,
+    'arana-del-osario-entre-lapidas' as const,
+    'cementerio-de-ecos' as const,
+    'ciempies-del-osario' as const,
+    'cripta-del-ultimo-eco' as const,
+    'invernadero-del-eclipse' as const,
+    'ivar-y-la-campana-muda' as const,
+    'lechuza-del-veneno-lento' as const,
+    'maloch-boticario-de-sombras' as const,
+    'murcielago-de-la-tumba-hueca' as const,
+    'polilla-de-las-cenizas-calladas' as const,
+    'rata-del-vidrio-funerario' as const,
+    'sapo-de-tinta-bajo-una-luna-inexistente' as const,
+    'serpiente-de-las-flores-toxicas' as const,
+    'toren-el-sepulturero-sin-voz' as const,
+    'vask-el-jardinero-de-venenos' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);

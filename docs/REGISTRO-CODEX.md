@@ -107,7 +107,7 @@ A 1920×1080 el mismo cruce acabó también en derrota, turno 28 y 168 acciones 
 
 ## 24 de diciembre · ronda 11, Furia contra Orcos
 
-A 975×810, semilla 18, Furia ganó en turno 45 tras 398 acciones propias, en 6,7 minutos. La prueba comprobó la pantalla «Victoria» y el reinicio con «Repetir». La gráfica final muestra ambos Nexos en 0; queda apuntado como resumen confuso, sin adjudicar todavía un fallo de reglas. La ejecución a 1920×1080 sigue en curso.
+A 975×810, semilla 18, Furia ganó en turno 45 tras 398 acciones propias, en 6,7 minutos. La prueba comprobó la pantalla «Victoria» y el reinicio con «Repetir». La captura muestra 3 de Vida propia y 0 rival. Se retiró el hallazgo inicial tras releer la leyenda. La ejecución a 1920×1080 sigue en curso.
 
 A 1920×1080 también se observó «Victoria» en turno 45 tras 398 acciones propias; la captura final muestra Nexo propio 3 y rival 0. La prueba alcanzó el resultado y la captura, pero terminó por límite de 420 s en la comprobación posterior del reinicio; por eso figura como un aprobado y un fallo en el lote. El contexto del fallo muestra de nuevo el turno 1, lo que apunta a la comprobación de la prueba. Amplié el límite a 900 s y cambié la condición final para verificar la mano inicial visible. No cuento el fallo del lote como fallo confirmado del juego. Continúa otra facción.
 
@@ -126,3 +126,7 @@ Marea contra Orcos, semilla 18, en escenario automático costero, terminó en de
 ## 24 de diciembre · ronda 11, Olimpo
 
 Olimpo contra Furia, semilla 18, en escenario automático de templos, terminó en derrota en turno 44 tras 186 acciones propias en 975×810 y 1920×1080. Los Nexos finales fueron 0/29. Las dos pruebas pasaron en 14,2 minutos, con pantalla final y reinicio visibles. La captura tras 25 acciones mostró tablero y fichas completos en el nuevo entorno. No se hallaron problemas nuevos de batalla.
+
+## Verificación de cartas tras el ajuste de equilibrio
+
+Las pruebas contrastan el pago del motor con el coste impreso vigente. Los seis hechizos de área vuelven a comprobar el daño que indica su texto. Hidra y Pegaso pasan como regresiones ordinarias. La tanda dirigida pasó las 1261 pruebas.

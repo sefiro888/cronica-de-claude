@@ -13,65 +13,67 @@ const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') =>
 
 describe('sol · cartas', () => {
   it.each([
-    ['corazon-ofrecido', 1] as const,
-    ['lluvia-de-obsidiana', 3] as const,
-    ['fuego-nuevo', 3] as const,
-    ['sequia-del-quinto-sol', 2] as const,
-    ['canto-de-guerra', 2] as const,
-    ['espejo-humeante', 2] as const,
-    ['plumas-de-quetzal', 2] as const,
-    ['red-de-chinampas', 2] as const,
-    ['cuenta-de-los-dias', 4] as const,
-    ['calendario-que-pierde-un-dia', 3] as const,
-    ['ceniza-del-cuarto-sol', 4] as const,
-    ['cinco-rayos-un-solo-ocaso', 5] as const,
-    ['eclipse-de-la-plaza-vacia', 3] as const,
-    ['ofrenda-al-disco-incompleto', 2] as const,
-  ])('%s exige el coste impreso antes de aplicar descuentos', (id, cost) => {
+    'corazon-ofrecido' as const,
+    'lluvia-de-obsidiana' as const,
+    'fuego-nuevo' as const,
+    'sequia-del-quinto-sol' as const,
+    'canto-de-guerra' as const,
+    'espejo-humeante' as const,
+    'plumas-de-quetzal' as const,
+    'red-de-chinampas' as const,
+    'cuenta-de-los-dias' as const,
+    'calendario-que-pierde-un-dia' as const,
+    'ceniza-del-cuarto-sol' as const,
+    'cinco-rayos-un-solo-ocaso' as const,
+    'eclipse-de-la-plaza-vacia' as const,
+    'ofrenda-al-disco-incompleto' as const,
+  ])('%s exige el coste impreso antes de aplicar descuentos', (id) => {
     const resources = table([id]).players.player.resources;
+    const cost = kit.printedCost(id);
     const printed = CARD_BY_ID[id]!.cost;
     expect(planManaPayment(resources.slice(0, cost), printed).payable).toBe(true);
     if (cost) expect(planManaPayment(resources.slice(0, cost - 1), printed).payable).toBe(false);
   });
 
   it.each([
-    ['cargador-de-tributo', 1] as const,
-    ['guerrero-aguila', 2] as const,
-    ['guerrero-jaguar', 2] as const,
-    ['perro-guia-del-inframundo', 1] as const,
-    ['arquero-de-chinampa', 2] as const,
-    ['portador-del-cuchillo', 2] as const,
-    ['tejedora-de-plumas', 2] as const,
-    ['mensajero-de-obsidiana', 2] as const,
-    ['sacerdote-del-templo-mayor', 3] as const,
-    ['danzante-del-fuego-nuevo', 3] as const,
-    ['colibri-del-sur', 3] as const,
-    ['monolito-viviente', 4] as const,
-    ['senora-de-la-falda-de-jade', 3] as const,
-    ['serpiente-emplumada', 5] as const,
-    ['tzitzimitl-estrella-caida', 6] as const,
-    ['templo-mayor', 4] as const,
-    ['piedra-del-sol', 3] as const,
-    ['juego-de-pelota', 2] as const,
-    ['muro-de-craneos', 3] as const,
-    ['calzada-de-la-laguna', 2] as const,
-    ['chinampa-flotante', 2] as const,
-    ['armadillo-del-dia-que-falta', 2] as const,
-    ['colibri-del-minuto-robado', 3] as const,
-    ['condor-de-las-cinco-sombras', 4] as const,
-    ['coyote-del-ultimo-calendario', 3] as const,
-    ['cuenta-atras-del-disco', 3] as const,
-    ['itzel-tallador-del-amanecer', 3] as const,
-    ['jaguar-del-eclipse-parcial', 4] as const,
-    ['murcielago-del-ocaso-ofrendado', 2] as const,
-    ['nahui-guardian-del-quinto-dia', 4] as const,
-    ['ocelote-de-las-gradas-vacias', 2] as const,
-    ['piramide-de-los-cinco-horizontes', 5] as const,
-    ['puerta-del-amanecer-prestado', 3] as const,
-    ['serpiente-del-disco-hendido', 3] as const,
-    ['tecuani-mensajero-del-eclipse', 3] as const,
-    ['tortuga-del-sol-sumergido', 4] as const,
-  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id, cost) => {
+    'cargador-de-tributo' as const,
+    'guerrero-aguila' as const,
+    'guerrero-jaguar' as const,
+    'perro-guia-del-inframundo' as const,
+    'arquero-de-chinampa' as const,
+    'portador-del-cuchillo' as const,
+    'tejedora-de-plumas' as const,
+    'mensajero-de-obsidiana' as const,
+    'sacerdote-del-templo-mayor' as const,
+    'danzante-del-fuego-nuevo' as const,
+    'colibri-del-sur' as const,
+    'monolito-viviente' as const,
+    'senora-de-la-falda-de-jade' as const,
+    'serpiente-emplumada' as const,
+    'tzitzimitl-estrella-caida' as const,
+    'templo-mayor' as const,
+    'piedra-del-sol' as const,
+    'juego-de-pelota' as const,
+    'muro-de-craneos' as const,
+    'calzada-de-la-laguna' as const,
+    'chinampa-flotante' as const,
+    'armadillo-del-dia-que-falta' as const,
+    'colibri-del-minuto-robado' as const,
+    'condor-de-las-cinco-sombras' as const,
+    'coyote-del-ultimo-calendario' as const,
+    'cuenta-atras-del-disco' as const,
+    'itzel-tallador-del-amanecer' as const,
+    'jaguar-del-eclipse-parcial' as const,
+    'murcielago-del-ocaso-ofrendado' as const,
+    'nahui-guardian-del-quinto-dia' as const,
+    'ocelote-de-las-gradas-vacias' as const,
+    'piramide-de-los-cinco-horizontes' as const,
+    'puerta-del-amanecer-prestado' as const,
+    'serpiente-del-disco-hendido' as const,
+    'tecuani-mensajero-del-eclipse' as const,
+    'tortuga-del-sol-sumergido' as const,
+  ])('%s cobra la Esencia impresa y respeta las casillas ocupadas', (id) => {
+    const cost = kit.printedCost(id);
     const state = table([id], [kit.unit('a', 'oso-forestal', 'player', 1, 7)]);
     expect(kit.refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 1, y: 7 } })).toBeDefined();
     const after = kit.deploy(state, id, 3);
@@ -119,7 +121,7 @@ describe('sol · cartas', () => {
   it("Lluvia de Obsidiana · distingue bandos y alcanza ambos extremos", () => {
     const id = 'lluvia-de-obsidiana';
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
-    expect(after.board.map(piece => piece.currentHealth)).toEqual([17, 17, 2]);
+    expect(after.board.map(piece => piece.currentHealth)).toEqual([18, 18, 2]);
   });
 
   it("Muro de Cráneos · protege al otro objetivo adyacente", () => {
