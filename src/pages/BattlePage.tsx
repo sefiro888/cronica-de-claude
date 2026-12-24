@@ -80,6 +80,7 @@ import { GameIcon } from '../components/GameIcon'
 import { inspectionStatuses } from '../battle/inspectionStatuses'
 import { onlineDeck } from '../multiplayer/onlineDeck'
 import { useNetworkSync } from '../multiplayer/useNetworkSync'
+import { useYourTurnCall, waitsFor } from '../multiplayer/useYourTurnCall'
 import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
 import { playSynthCue } from '../services/audio'
 import { REPLAY_MARK } from '../store/match'
@@ -277,6 +278,7 @@ export function BattlePage() {
   const [openPlan, setPlan] = useState<BattlePlan>()
   const plan = openPlan && openPlan.base === store.match ? openPlan : undefined
   const match = plan?.state ?? store.match
+  useYourTurnCall(room !== undefined, waitsFor(store.match, ME))
   const currentEvent = store.currentEvent
 
   useEffect(() => {

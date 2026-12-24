@@ -12,9 +12,17 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   reinfectar; Vaelith cuenta la Guardia prestada; Kaela nota los drenajes y Orén no le gasta la
   ocasión. Texto de Némesis aclarado: sus unidades «entran» con +1.
 - **Glosario**: «Drenar» explicado.
+- **La IA vuelve a ir rápida**: con las manos de diez, una partida simulada tardaba cinco veces más
+  que en la web (la Liga juega cientos). `movementReach`, `attackStance` y `nexusOutOfReach`
+  (`src/game/engine.ts`) calculan una vez lo que se repetía por casilla. Juega idéntico: 3.000
+  turnos comparados estado a estado.
+- **«Te toca»** (G7, fase 14): si llega tu turno en red y estás en otra ventana, suena una llamada
+  suave y parpadea la pestaña (`src/multiplayer/useYourTurnCall.ts`).
 - **Salas**: avisan si los dos jugadores tienen versiones distintas (`hasVersionGap` en
   `src/multiplayer/room.ts`).
-- **Pruebas**: tsc, eslint y vitest enteros; dos instantáneas de IA actualizadas (Fimbul y Marea).
+- **Pruebas**: tsc, eslint y vitest enteros (2.530); dos instantáneas de IA actualizadas (Fimbul y
+  Marea). Navegador: mazo, cámaras, manos, elecciones, arrastrar, liga, modo foto y una partida real
+  entre dos jugadores por internet.
 - **Publicado**: @@
 
 ## El Ataque que ves es el que golpea, y nadie se despliega en campo contrario (24 de diciembre de 2026, Claude) — VIGENTE

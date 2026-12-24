@@ -18,6 +18,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Orcos, Hongos, Enanos, Centauros y Minotauros, repasados carta a carta: Despojos, Red, Puertas, Cargas y Desafíos hacen justo lo que se lee.',
       'Los comandantes hacen lo que prometen: Nerith protege con la Pleamar, Torvald devuelve el paso a los suyos, Borrán cura también cuando mata respondiendo o con un hechizo, y Kaela nota cuando le drenan la Vida.',
       'La marea cambia por rondas: los dos jugadores tenéis turnos de Bajamar y de Pleamar, empiece quien empiece.',
+      'Jugando con un amigo, si te toca y estás en otra ventana, suena una llamada suave y la pestaña parpadea.',
       'Las salas avisan si tu amigo y tú tenéis versiones distintas del juego, para que recarguéis antes de empezar.',
     ],
   },

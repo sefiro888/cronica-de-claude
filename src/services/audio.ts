@@ -62,6 +62,7 @@ export type SoundCue =
   | 'gate'
   | 'rank-up'
   | 'tower-floor'
+  | 'your-call'
 
 /**
  * Una voz es una capa de la señal: un oscilador (o una ráfaga de ruido) con su
@@ -286,6 +287,12 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'triangle', freq: 494, at: 0, duration: 0.3, gain: 0.3, attack: 0.01 },
         { wave: 'triangle', freq: 659, at: 0.13, duration: 0.34, gain: 0.28, attack: 0.01 },
       ]
+    case 'your-call':
+      // «Te toca» con el juego en segundo plano: tres notas de campana, sin
+      // sustos. Se oye a lo lejos y se distingue del cambio de turno normal.
+      return [0, 7, 12].map((semitones, index) => ({
+        wave: 'sine' as const, freq: step(523, semitones), at: index * 0.19, duration: 0.5, gain: 0.26 - index * 0.04, attack: 0.02,
+      }))
     case 'victory': {
       // Sintonía de victoria: arpegio mayor que sube y se abre en un acorde
       // con bajo y un destello agudo. Cabe en un segundo y medio.
@@ -612,6 +619,7 @@ export const SOUND_CAPTION_LABELS: Partial<Record<SoundCue, string>> = {
   shield: 'Escudo activado',
   turn: 'Cambio de turno',
   'ai-turn-end': 'Tu turno comienza',
+  'your-call': 'Te toca jugar',
   victory: 'Victoria',
   defeat: 'Derrota',
   achievement: 'Logro desbloqueado',
