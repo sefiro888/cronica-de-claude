@@ -11,6 +11,18 @@ export interface ReleaseNote {
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     date: '24 de diciembre de 2026',
+    title: 'Cada criatura vale lo que cuesta',
+    items: [
+      'Colosos ya no llena la mesa con cuatro Esencias: sus criaturas vuelven a costar lo que pesan. A cambio, su mazo inicial lleva más cazadores y menos muralla.',
+      'Mismo repaso para los demás pueblos: algunas cartas cuestan 1 más o 1 menos, y Enanos, Hongos, Goblins, Minotauros y Corsarios estrenan mazo inicial, más ágil y con más hechizos de daño.',
+      'Arreglado el reparto: muchas de las mejores cartas de cada mazo salían siempre tarde, o siempre pronto. Ahora cualquiera puede aparecer en cualquier momento, sin que vuelvan las rachas de manos vacías.',
+      'Tu rival ataca cuando va por delante: antes podía juntar un ejército y quedarse en su mitad. Las batallas son más cortas y más movidas.',
+      'La dificultad Normal juega mucho mejor: aprovecha lo que tiene a la vista y remata si le dejas. Si aprieta demasiado, Fácil sigue igual de amable.',
+      'En los finales de partida, el aliento de dragones y serpientes sale del color de su pueblo.',
+    ],
+  },
+  {
+    date: '24 de diciembre de 2026',
     title: 'El campo de batalla vive a tu hora',
     items: [
       'Tu estandarte: diséñalo en el Álbum, con su corte, su dibujo, sus colores y su emblema. Ondea a los dos lados de tu campo en cada partida, y tu amigo también lo ve.',

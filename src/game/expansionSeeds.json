@@ -89,7 +89,7 @@
     "subtype": "Goblin",
     "rarity": "common",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "goblins": 1
       }
@@ -111,7 +111,7 @@
     "subtype": "Goblin",
     "rarity": "uncommon",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "goblins": 1
       }
@@ -133,7 +133,7 @@
     "subtype": "Goblin",
     "rarity": "uncommon",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "goblins": 1
       }
@@ -155,7 +155,7 @@
     "subtype": "Goblin",
     "rarity": "uncommon",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "goblins": 1
       }
@@ -267,7 +267,7 @@
     "subtype": "Goblin",
     "rarity": "rare",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "goblins": 2
       }
@@ -289,7 +289,7 @@
     "subtype": "Artefacto",
     "rarity": "rare",
     "cost": {
-      "generic": 0,
+      "generic": 2,
       "colored": {
         "goblins": 2
       }
@@ -732,7 +732,7 @@
     "subtype": "Infantería",
     "rarity": "uncommon",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "tercios": 1
       }
@@ -846,7 +846,7 @@
     "subtype": "Oficial",
     "rarity": "rare",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "tercios": 2
       }
@@ -868,7 +868,7 @@
     "subtype": "Jinete",
     "rarity": "rare",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "tercios": 2
       }
@@ -958,7 +958,7 @@
     "subtype": "Oficial",
     "rarity": "mythic",
     "cost": {
-      "generic": 2,
+      "generic": 3,
       "colored": {
         "tercios": 2
       }

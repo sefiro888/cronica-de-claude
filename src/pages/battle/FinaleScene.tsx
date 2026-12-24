@@ -67,10 +67,15 @@ export function FinaleScene({ finale, match, me, durationMs, muted, reduceFlashe
     return () => timers.forEach((timer) => window.clearTimeout(timer))
   }, [burst, card, durationMs, finale.kind, hair, muted])
 
+  const accent = commander ? FACTION_BY_ID[commander.faction].accentColor : '#d8cfb8'
+  // El fuego es de Furia; el dragón de Jade o la serpiente de Fimbul echan el aliento de su pueblo.
+  const breath = commander && commander.faction !== 'fury'
+    ? [`color-mix(in srgb, ${accent} 45%, #fff)`, accent, `color-mix(in srgb, ${accent} 65%, #000)`, `color-mix(in srgb, ${accent} 30%, #000)`]
+    : ['#ffd58a', '#ff8a2c', '#d8380f', '#7a1405']
   return (
     <div ref={findFloor} className={styles.scene} data-testid="final-partida" data-kind={finale.kind} data-mark={mark} data-side={finale.winner === me ? 'mine' : 'rival'}
       data-hair={hair || undefined} data-calm={reduceFlashes || undefined} role="status"
-      style={{ '--accent': commander ? FACTION_BY_ID[commander.faction].accentColor : '#d8cfb8', '--burst': `${Math.round(burst)}ms`, '--fall': `${Math.round(durationMs)}ms` } as CSSProperties}>
+      style={{ '--accent': accent, '--burst': `${Math.round(burst)}ms`, '--fall': `${Math.round(durationMs)}ms` } as CSSProperties}>
       <span className={styles.shade} aria-hidden="true" />
       {hair && <span className={styles.pulse} aria-hidden="true" />}
       {art && <img className={styles.art} src={withBase(art)} alt="" />}
@@ -78,8 +83,8 @@ export function FinaleScene({ finale, match, me, durationMs, muted, reduceFlashe
       {markPaths(mark).length > 0 && (
         <svg className={styles.marks} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           {mark === 'breath' && <defs>
-            <linearGradient id="final-llama"><stop offset="0" stopColor="#ffd58a" /><stop offset=".34" stopColor="#ff8a2c" stopOpacity=".85" /><stop offset=".7" stopColor="#d8380f" stopOpacity=".5" /><stop offset="1" stopColor="#7a1405" stopOpacity="0" /></linearGradient>
-            <linearGradient id="final-ascua"><stop offset="0" stopColor="#fffbe8" /><stop offset=".4" stopColor="#ffe3a0" stopOpacity=".8" /><stop offset=".8" stopColor="#ff9a3c" stopOpacity="0" /></linearGradient>
+            <linearGradient id="final-llama">{[1, .85, .5, 0].map((opacity, index) => <stop key={index} offset={[0, .34, .7, 1][index]} style={{ stopColor: breath[index], stopOpacity: opacity }} />)}</linearGradient>
+            <linearGradient id="final-ascua">{[1, .8, 0].map((opacity, index) => <stop key={index} offset={[0, .4, .8][index]} style={{ stopColor: index ? breath[index - 1] : '#fffbe8', stopOpacity: opacity }} />)}</linearGradient>
           </defs>}
           {markPaths(mark).map((path, index) => <path key={index} d={path} style={{ '--n': index } as CSSProperties} />)}
         </svg>

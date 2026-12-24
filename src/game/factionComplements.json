@@ -879,7 +879,7 @@
     "subtype": "Micelio",
     "rarity": "uncommon",
     "cost": {
-      "generic": 0,
+      "generic": 1,
       "colored": {
         "hongos": 1
       }
@@ -1011,7 +1011,7 @@
     "subtype": "Micelio",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 2,
       "colored": {
         "hongos": 1
       }
@@ -1704,7 +1704,7 @@
     "subtype": "Enano",
     "rarity": "common",
     "cost": {
-      "generic": 1,
+      "generic": 2,
       "colored": {
         "enanos": 1
       }
@@ -1785,7 +1785,7 @@
     "subtype": "Enano",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 2,
       "colored": {
         "enanos": 1
       }
@@ -1864,7 +1864,7 @@
     "subtype": "Enano",
     "rarity": "rare",
     "cost": {
-      "generic": 2,
+      "generic": 3,
       "colored": {
         "enanos": 1
       }
@@ -1906,7 +1906,7 @@
     "subtype": "Enano",
     "rarity": "rare",
     "cost": {
-      "generic": 2,
+      "generic": 3,
       "colored": {
         "enanos": 1
       }
@@ -3161,7 +3161,7 @@
     "subtype": "Minotauro",
     "rarity": "uncommon",
     "cost": {
-      "generic": 1,
+      "generic": 2,
       "colored": {
         "minotauros": 1
       }

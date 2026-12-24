@@ -25,7 +25,7 @@ export const HIDDEN_RIVAL = 'tapado'
 
 export const DIFFICULTY_OPTIONS: readonly { value: AiDifficulty; label: string; hint: string }[] = [
   { value: 'easy', label: 'Fácil', hint: 'Pelea en el tablero, pero no remata tu Nexo. Ideal para aprender.' },
-  { value: 'normal', label: 'Normal', hint: 'Ataca en cuanto tiene algo a tiro. Directo y previsible.' },
+  { value: 'normal', label: 'Normal', hint: 'Juega bien lo que tiene a la vista, pero no mira más allá. Remata si le dejas.' },
   { value: 'hard', label: 'Difícil', hint: 'Planea el turno entero, protege a los suyos y mide tus amenazas.' },
   { value: 'master', label: 'Maestro', hint: 'Además imagina tu respuesta antes de decidirse. El rival más duro.' },
 ]

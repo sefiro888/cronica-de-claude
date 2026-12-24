@@ -373,3 +373,10 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 298. 🟢 Elecciones sin opciones: ya no se pregunta por nada (dos Tabernas del Sin Puerto, visto por Codex)
 299. 🟢 La IA contesta si una carta suya le pide elegir en tu turno
 300. 🟢 «Mazo» y «Descarte» salían cortados en la ventana de 975 px (visto por Codex)
+301. 🟢 Colosos y otros pueblos nuevos sacaban demasiadas criaturas con muy poca Esencia (aviso del propietario)
+302. 🟢 La IA con mucha más tropa se quedaba en su mitad sin atacar
+303. 🟢 IA normal nueva: planea, remata y sabe jugar con los 28 pueblos
+304. 🟢 El aliento del dragón en los finales, del color de su pueblo
+305. 🟢 El reparto usaba siempre la misma baraja dentro de cada tramo de coste: las cartas caras únicas no salían nunca al empezar
+306. 🟢 La IA amontonaba sus criaturas en la columna izquierda
+307. 🟢 Dos ejércitos de la IA se quedaban mirándose hasta el turno cien

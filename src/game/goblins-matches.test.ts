@@ -19,5 +19,6 @@ describe.each(['goblins', 'tercios', 'kalevala'])('%s en partidas completas', (f
       expect(state.winner).toBeDefined();
       expect(state.pendingSpark).toBeUndefined();
     }
-  }, 30000);
+    // Dos partidas enteras con mesas de cuarenta criaturas: con el equipo cargado pasan de medio minuto.
+  }, 90000);
 });

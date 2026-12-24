@@ -2,6 +2,66 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Costes sin saldos, y una IA que sabe atacar (24 de diciembre de 2026, tarde, Claude) — VIGENTE
+
+Aviso del propietario: «el de coloso con muy poco mana ha sacado muchísimas más criaturas». Tenía razón, y era culpa del
+ajuste de la mañana: se abarató en 1 casi todo el mazo de Colosos (y mucho de Enanos, Hongos, Minotauros y Goblins)
+porque la IA perdía con ellos. Medido: en el turno 5 tenía 8 criaturas y 72 de Ataque + Vida en mesa; los demás, de 6 a 38.
+
+- **La causa de verdad era la IA**: Difícil juntaba 23 criaturas contra 4 y **no salía de su mitad**. Ahora, con mucha más
+  tropa que el rival, aprieta (`pressAdvantage` en `src/game/aiStrategy.ts`): las partidas bajan de 40 a 34 turnos.
+- **Una vara de coste para todos**: una unidad trae Ataque + Vida ≈ 1,23 + 1,71 · coste. La vigila
+  `src/game/cost-yardstick.test.ts`. **Regla**: si un pueblo pierde en las simulaciones se arregla su mazo o cómo lo
+  juega la IA; no se le regalan criaturas. Y se mira siempre cuánta tropa hay en mesa, no solo quién gana.
+- **Fallo del reparto, arreglado** (`src/game/deckOrder.ts`): dentro de cada tramo de coste se barajaba con una semilla fija.
+  105 cartas de una copia salían siempre en la misma parte de la partida, y muchas de las mejores **nunca** antes del quinto
+  turno. Lo vigila `deckOrder.test.ts`. Cualquier medida de equilibrio anterior a esta nota está hecha con ese fallo.
+- **Colosos recupera sus costes originales** (el Tirano de las Marismas, uno más) y su mazo inicial cambia herbívoros lentos por
+  cazadores que se mueven. En el turno 5 pasa de 8 criaturas a 5 y de 72 de cuerpo a 36; en el 8, de 116 a 65.
+- **63 cartas de 14 pueblos cambian de coste** (casi todas ±1), y Enanos, Hongos, Goblins, Minotauros y Corsarios estrenan
+  mazo inicial: más unidades que se mueven y más hechizos de daño, menos muro quieto. Ningún mazo inicial lleva cartas de
+  sobre. Las que salen de los mazos se siguen conociendo (`FORMER_STARTER_IDS`).
+- **Equilibrio** (682 partidas en Difícil, unas 49 por pueblo, ±7): desviación de 10,6 puntos, mediana de 34 turnos, 5 % sin acabar
+  y abrir gana el 52 %. Después se retocaron los dos últimos, sin repetir la medida completa: Tercios (27 → 52 %, 26 partidas
+  sueltas) y Corsarios (23 → 64 %, 45 partidas). El siguiente más bajo es Colosos, 38 %.
+- **Se acaban los atascos**: con dos ejércitos mirándose, desde el turno 28 a la IA le importa cada vez menos perder una criatura
+  (`standoffNerve`). Mismas opciones de ganar; las partidas que llegaban al turno 116–136 acaban entre el 33 y el 70.
+- **La IA despliega por el centro** cuando le da igual la casilla; antes se amontonaba en la columna izquierda.
+- **Partidas de ejemplo**: semillas elegidas de nuevo para 27 pueblos (`src/learning/sampleSeeds.ts`).
+- **IA normal**: ya no golpea pieza por pieza en orden fijo; usa el planificador con poca búsqueda y prisa creciente
+  desde el turno 14. Difícil le gana el 67 % y ella gana a Fácil el 93 %.
+- **Para Normal, Difícil y Maestro**: ve el remate que pide mover antes de golpear (`lethalAction`), defiende primero una
+  amenaza mortal, sigue pensando después de robar carta (solo con lo que ya tenía en la mano), valora los parapetos si hay tiradores
+  enfrente y sabe a quién apuntar con Primera Gesta, Rescate a Tiempo, Sin Honor y las cartas que devuelven a la mano.
+- **Finales de partida**: el aliento de dragones y serpientes sale del color de su pueblo; el fuego queda para Furia.
+
+## Revisión de la rama de Codex (24 de diciembre de 2026, 17:15, Claude) — VIGENTE
+
+Codex se quedó sin tokens a mitad de un cambio. El propietario pidió **comprobar** lo hecho; **juntarlo espera su visto bueno**.
+Revisado en una copia aparte, sin tocar su carpeta: último commit `08f350a9` y 17 archivos suyos sin guardar.
+
+**Se junta limpio**: la unión de ensayo con `5df7bf05` no da ni un conflicto, pasa tipos y 1.348 de 1.356 pruebas.
+
+- **Terminado**: 69 láminas fundadoras (6 comandantes y 63 cartas) a 1024 × 1536; 19 retratos de segundos comandantes con
+  su historia y una idea de pasiva y poder (sin conectar); 6 guías técnicas.
+- **A medias**: pruebas de 744 cartas (coste, despliegue y parte de los efectos); caza de fallos (2.000 partidas, 2 fallos
+  reales, ya corregidos en `main`; 378 alertas sin depurar); textos en inglés (glosario de 65 y 10 cartas de 1.387);
+  3 temas musicales sin escuchar; ronda por pueblos (Naturaleza, Arcano, Furia, Minotauros, Kalevala, Marea y Olimpo: 7 de 28).
+- **Sin empezar**: el encargo de [22 láminas del bestiario](ENCARGO-IMAGENES-2026-12-24.md), los reencuadres y las 76 láminas grandes.
+
+**Qué hay que hacer al juntarla** (lo hace Claude, nada necesita arte nuevo):
+1. Guardar sus 17 archivos: las pruebas leen el coste de los datos y ya no fallan al mover uno. Borrar
+   `tools/pruebas/migrar-costes-temporal.py`, que era de un solo uso.
+2. Seis pruebas con cifras viejas (Lluvia de Obsidiana, Ofrenda de Fuego, Monzón, Avalancha Podrida, Tempestad del Egeo,
+   Inundación del Río): el equilibrio les bajó 1 de daño. Carta y motor dicen lo mismo; se corrige la prueba.
+3. Quitar los dos `it.fails` de Hidra y Pegaso: ya pasan.
+4. `nexus-wear` y `scenario-evolution`: un `\n` escrito dentro de un comentario se traga la comprobación.
+5. Reencuadrar el cuadrado de las que pierden la cabeza, desde su lámina grande: las 14 del encargo más `eco-cronomante`,
+   `paladin-glorioso` y `quimera-caos`. Rehacer miniaturas.
+6. No aceptar el recorte de `README`, `GAME_RULES`, `ARCHITECTURE` y las otras tres guías: pasan de 885 líneas a 53 y se
+   pierde contenido. Quedarse con sus enlaces y conservar lo de antes.
+7. Los 19 comandantes, si se conectan, necesitan su llamada (`tools/audio/llamadas.py`) y reglas de verdad.
+
 ## Comodidad de casa: varios jugadores, mando y novedades (24 de diciembre de 2026, Claude) — VIGENTE
 
 Fase 19 del plan, entera. Con ella quedan hechas las 50 ideas G1–G50 salvo el bestiario (G30), que espera láminas.
