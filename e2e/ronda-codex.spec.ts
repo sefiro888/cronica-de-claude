@@ -23,7 +23,7 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
   await page.addInitScript((deckId) => {
     localStorage.setItem('cronicas-nexo-howto-visto', '1')
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
-      selectedDeckId: deckId, opponentDeckId: 'proscritos-grillete', scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: true,
+      selectedDeckId: deckId, opponentDeckId: 'horda-ceniza-prueba', scenario: 'caldera', graphicsQuality: 'low', muted: true, reducedMotion: true,
       animationSpeed: 2, presentationPace: 'fast', aiDelayMs: 50, confirmEndTurn: false,
     }, version: 9 }))
   }, deck.id)
