@@ -7,7 +7,8 @@ import type * as LeagueStoreModule from '../src/store/league'
  * código (el jugador gana todos sus partidos) para llegar rápido a la copa.
  */
 test('la liga termina en copa y la copa en campeón', async ({ page }) => {
-  test.setTimeout(120_000)
+  // Juega 351 partidas seguidas en el navegador: con el equipo ocupado, dos minutos no llegan.
+  test.setTimeout(300_000)
   await page.setViewportSize({ width: 1600, height: 900 })
   await page.addInitScript(() => {
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true }, version: 7 }))
