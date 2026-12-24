@@ -7,3 +7,11 @@ fila al corregirla.
 | --- | --- | --- | --- | --- |
 | Hidra de Lerna | +2/+2 permanente al sobrevivir herida | Pasa de 6/7 a 8/7 en vez de 8/9 | Semilla 10, Jade contra Olimpo, fatiga, acción 220 (desde cero), fin del turno de la IA. También semilla 11, acción 319. Prueba en caza-hallazgos.test.ts | src/game/engine.ts:4959 omite permanentHealthBonus |
 | Pegaso de Corinto | Con Hybris 8 se convierte en 5/5 | Queda con Vida 5/4 | Semilla 39, Olimpo contra Bestiario, dones de fuente, acción 337, fin del turno del jugador | src/game/engine.ts:4972 fija Vida sin actualizar máximo |
+
+## Alertas de caza pendientes de reducir
+
+La herramienta recorrió 2000 partidas y 1 063 886 jugadas. Hubo 378 alertas. Las de «Sin ganador después de 1500 jugadas» solo prueban que se alcanzó el límite de la sonda. Varias «Perdida» ocurren al devolver una carta a la mano con otro `instanceId`, por ejemplo `alba-bounce-draw`. No se registran como fallos confirmados del motor hasta conservar la identidad lógica en el comprobador.
+
+| Dónde | Qué se espera | Qué pasó | Cómo repetirlo | Causa probable |
+| --- | --- | --- | --- | --- |
+| Taberna del Sin Puerto | Una elección obligatoria siempre tiene al menos una opción | La sonda marcó «Elección vacía» | Semilla 301, Corsarios contra Orden, zonas de control, acción 607, fin del turno de la IA | Revisar `decisionOptions` y si la elección debe ser opcional |
