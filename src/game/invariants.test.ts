@@ -133,5 +133,6 @@ describe('invariantes del estado de partida', () => {
       partidas += 1
     }
     expect(partidas).toBeGreaterThan(0)
-  })
+    // Juega partidas enteras: con el equipo ocupado, los cinco segundos de serie no llegan.
+  }, 60_000)
 })

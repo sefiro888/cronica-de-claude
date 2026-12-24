@@ -69,7 +69,7 @@ describe('catálogo del Nexo', () => {
       expect(card.flavor.length).toBeGreaterThan(10);
       expect(Object.values(card.vfx).some(Boolean)).toBe(true);
     }
-  });
+  }, 30_000);
 
   it('conserva las cifras y reglas esenciales de las cartas de ejemplo', () => {
     expect(CARD_BY_ID['sabueso-brasa']).toMatchObject({

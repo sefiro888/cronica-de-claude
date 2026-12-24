@@ -8,6 +8,7 @@ import { COMMANDER_BY_ID } from './decks';
 import {
   applyAction,
   canPlayHandCard,
+  canStrikeNexus,
   effectiveCost,
   getValidAttacks,
   getValidDevourTargets,
@@ -15,6 +16,7 @@ import {
   getValidDeploymentPositions,
   getValidMoves,
   getWorksPositions,
+  nexusOutOfReach,
   reactionBlockReason,
   spellNeedsPiece,
   validSpellTargets,
@@ -401,7 +403,7 @@ const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolea
     if (expired?.()) break;
     if (piece.owner === me || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue;
     const nexusDamage = (positioned: MatchState): number => {
-      if (!getValidAttacks(positioned, piece.instanceId).canAttackNexus) return 0;
+      if (!canStrikeNexus(positioned, piece.instanceId)) return 0;
       const hit = applyAction(positioned, {
         type: 'attack-nexus', playerId: piece.owner, attackerId: piece.instanceId,
       });
@@ -410,6 +412,7 @@ const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolea
     let best = nexusDamage(next);
     for (const to of getValidMoves(next, piece.instanceId)) {
       if (expired?.()) break;
+      if (nexusOutOfReach(piece, to.y)) continue;
       const moved = applyAction(next, { type: 'move', playerId: piece.owner, pieceId: piece.instanceId, to });
       if (moved.ok) best = Math.max(best, nexusDamage(moved.state));
     }
