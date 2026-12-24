@@ -64,6 +64,8 @@ import type {
 export const OPENING_HAND_SIZE = 10;
 /** Cartas que se roban al quedarse sin mano (regla del propietario, 23 de diciembre de 2026). */
 export const REFILL_HAND_SIZE = 10;
+/** Con esto o menos para usar al empezar el turno, la mano se rehace. */
+export const LEAN_HAND_SIZE = 2;
 /** Marca los robos de esa mano nueva, para que la mesa los presente juntos. */
 export const REFILL_EFFECT = 'hand-refill';
 
@@ -300,6 +302,21 @@ export const usableCards = (hand: readonly CardInstance[]): number =>
 const ranOutOfCards = (before: readonly CardInstance[], after: readonly CardInstance[]): boolean =>
   (before.length > 0 && after.length === 0) || (usableCards(before) > 0 && usableCards(after) === 0);
 
+/** Rehace la mano hasta diez. Las fuentes que sobran van al cementerio: guardarlas la hacía crecer hasta veinte cartas. */
+const drawFreshHand = (state: MatchState, playerId: PlayerId): MatchState => {
+  const player = state.players[playerId];
+  const isSource = (card: CardInstance) => CARD_BY_ID[card.cardId]?.type === 'mana';
+  const kept = player.hand.filter((card) => !isSource(card));
+  let next = kept.length === player.hand.length ? state
+    : withPlayer(state, playerId, { ...player, hand: kept, discard: [...player.discard, ...player.hand.filter(isSource)] });
+  for (let size = kept.length; size < REFILL_HAND_SIZE; size += 1) {
+    const { deck, discard } = next.players[playerId];
+    if (!deck.length && (!discard.length || hasRule(next, 'fatigue'))) break;
+    next = drawInternal(next, playerId, true);
+  }
+  return next;
+};
+
 /**
  * Quien se queda sin cartas que usar roba diez en el acto, en su turno o en el
  * del rival, y las fuentes que le sobren van al cementerio. Solo al vaciarse: un tablero preparado con la mano vacía (las
@@ -316,17 +333,21 @@ const refillEmptyHands = (before: MatchState, after: MatchState): MatchState => 
     if (next.phase === 'finished' || owesDraw(next)
       || !ranOutOfCards(before.players[playerId].hand, player.hand) && !(owesDraw(before) && usableCards(player.hand) === 0)) continue;
     if (!player.deck.length && (!player.discard.length || hasRule(next, 'fatigue'))) continue;
-    // Las fuentes que sobran se van con la mano vieja: guardarlas la hacía crecer hasta veinte cartas.
-    if (player.hand.length) next = withPlayer(next, playerId, { ...player, hand: [], discard: [...player.discard, ...player.hand] });
-    // Y con ellas queda pagado el descarte que estuviera pendiente: la mano nueva no se toca.
+    next = drawFreshHand(next, playerId);
+    // Con las fuentes que se van queda pagado el descarte que estuviera pendiente: la mano nueva no se toca.
     if (next.pendingDecisions?.length) next = { ...next, pendingDecisions: next.pendingDecisions.filter((decision) => decision.kind !== 'discard' || decision.owner !== playerId) };
-    for (let drawn = 0; drawn < REFILL_HAND_SIZE; drawn += 1) {
-      const { deck, discard } = next.players[playerId];
-      if (!deck.length && (!discard.length || hasRule(next, 'fatigue'))) break;
-      next = drawInternal(next, playerId, true);
-    }
   }
   return next;
+};
+
+/**
+ * El robo de cada turno. Una sola carta sin blanco bastaba para no quedarse
+ * nunca «sin cartas»: se robaba de una en una mientras el rival estrenaba
+ * manos de diez. Por eso con una o dos se rehace la mano, conservándolas.
+ */
+const drawForTurn = (state: MatchState, playerId: PlayerId): MatchState => {
+  const usable = usableCards(state.players[playerId].hand);
+  return usable > 0 && usable <= LEAN_HAND_SIZE ? drawFreshHand(state, playerId) : drawInternal(state, playerId);
 };
 
 export const drawCard = (state: MatchState, playerId: PlayerId = state.activePlayer): ActionResult => {
@@ -5515,7 +5536,7 @@ const closeTurn = (state: MatchState, playerId: PlayerId): ActionResult => {
     type: 'turn', actorId: nextPlayerId, effectId: 'turn-transition', durationMs: 400,
   });
   next = { ...next, phase: 'draw' };
-  next = drawInternal(next, nextPlayerId);
+  next = drawForTurn(next, nextPlayerId);
   if (next.rules?.length && next.phase !== 'finished') next = startOptionalTurn(next, nextPlayerId);
   if (next.phase !== 'finished') next = resolveExpansionStart(next, nextPlayerId);
   if (next.phase !== 'finished') next = { ...next, phase: 'main' };

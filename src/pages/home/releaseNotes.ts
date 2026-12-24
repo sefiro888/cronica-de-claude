@@ -18,6 +18,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Orcos, Hongos, Enanos, Centauros y Minotauros, repasados carta a carta: Despojos, Red, Puertas, Cargas y Desafíos hacen justo lo que se lee.',
       'Los comandantes hacen lo que prometen: Nerith protege con la Pleamar, Torvald devuelve el paso a los suyos, Borrán cura también cuando mata respondiendo o con un hechizo, y Kaela nota cuando le drenan la Vida.',
       'La marea cambia por rondas: los dos jugadores tenéis turnos de Bajamar y de Pleamar, empiece quien empiece.',
+      'Más cartas para todos: si empiezas tu turno con una o dos cartas que usar, las conservas y robas hasta tener diez. Una carta suelta sin blanco ya no te deja mirando.',
       'La sala con tu amigo, nueva: os veis cara a cara con vuestro nombre, título y dorso, y el juego lleva la cuenta de cómo vais entre vosotros.',
       'En la sala lo pactáis todo: cada uno propone hasta dos campos y puede vetar uno del otro, y las reglas opcionales entran si las marcáis los dos.',
       'Serie al mejor de tres: quien pierde una partida elige el campo de la siguiente y empieza.',
