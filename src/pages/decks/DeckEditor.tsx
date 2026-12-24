@@ -9,13 +9,15 @@ import { ForgeDialog } from '../../components/ForgeDialog'
 import { COMMANDER_STORIES } from '../../game/cardStories'
 import { useCardStats } from '../../store/cardStats'
 import { CRAFT_COST, factionDiscoveryProgress, isCardDiscovered, useCollection } from '../../store/collection'
-import { copyLimit, describeDeckChange, randomDeck, useDecks, validatePlayerDeck } from '../../store/decks'
+import { ACTION_CARDS, copyLimit, describeDeckChange, randomDeck, useDecks, validatePlayerDeck } from '../../store/decks'
 import { usePreferences } from '../../store/preferences'
-import { FACTION_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../../utils/cardLabels'
+import { FACTION_LABELS, RARITY_LABELS, TYPE_LABELS } from '../../utils/cardLabels'
 import { miniArt, withBase } from '../../utils/assets'
 import { commanderFace } from '../../utils/commanderArt'
 import { decodeDeckCode, encodeDeckCode } from '../../utils/deckCode'
 import { deckImage, downloadBlob } from '../../utils/deckImage'
+import { DeckInsight } from './DeckInsight'
+import { costOf, deckAdvice, deckOdds, finishDeck } from './deckMath'
 import { DeckVersions } from './DeckVersions'
 import { ThemeDeckOffer } from './ThemeDeckOffer'
 import styles from './DeckEditor.module.css'
@@ -30,8 +32,6 @@ const CATALOG_FILTERS: readonly { readonly id: CatalogFilter; readonly label: st
   { id: 'all', label: 'Todas' }, { id: 'unlocked', label: 'Descubiertas' }, { id: 'locked', label: 'Por descubrir' },
   { id: 'unplayed', label: 'Aún no jugadas' }, { id: 'favorites', label: 'Favoritas' },
 ]
-
-const costOf = (card: CardDefinition): number => totalCost(card.cost.generic, card.cost.colored)
 
 const matchesType = (card: CardDefinition, filter: TypeFilter): boolean =>
   filter === 'all' || (filter === 'spell' ? card.type === 'instant' || card.type === 'structure' : card.type === filter)
@@ -105,6 +105,11 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
     return buckets
   }, [entries])
 
+  const mine = useMemo(() => [...cardsForFaction(selected.faction), ...(ally ? cardsForFaction(ally) : [])].filter((card) => isCardDiscovered(card.id, owned)), [selected.faction, ally, owned])
+  const odds = useMemo(() => validation.totalCards === 50 ? deckOdds(entries) : undefined, [entries, validation.totalCards])
+  const advice = useMemo(() => deckAdvice(entries, mine), [entries, mine])
+  const missingActions = ACTION_CARDS - validation.nonManaCards
+
   const text = query.trim().toLocaleLowerCase('es')
   const matchesText = (card: CardDefinition) => !text || `${card.name} ${card.subtype ?? ''} ${card.rules}`.toLocaleLowerCase('es').includes(text)
 
@@ -137,6 +142,13 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
     if (current === 0) edit([...entries, { cardId: card.id, count }])
     // Al bajar a 0 la carta sale del mazo y vuelve al catálogo.
     else edit(entries.map((entry) => (entry.cardId === card.id ? { ...entry, count } : entry)).filter((entry) => entry.count > 0))
+  }
+  const finish = () => {
+    edit(finishDeck(selected.faction, entries, mine, allyMana, ally))
+    setTypeFilter('all')
+    setQuery('')
+    setPanel('deck')
+    setNotice(`Mazo completo: ${missingActions === 1 ? 'se ha añadido 1 carta' : `se han añadido ${missingActions} cartas`} de tu colección. Cambia lo que quieras y guárdalo.`)
   }
   /** Cambiar de aliado devuelve al catálogo las cartas del anterior: un mazo lleva uno solo. */
   const chooseAlly = (next: FactionId | undefined) => {
@@ -281,6 +293,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
           <button type="button" onClick={() => { createList(selected.id, `Copia de ${listName}`, entries) }}>Duplicar</button>
           <button type="button" onClick={() => edit(randomDeck(selected, owned, Math.floor(Math.random() * 0xffffffff)))}>Aleatorio</button>
           <button type="button" onClick={() => { edit(selected.cards.map((entry) => ({ ...entry }))); setNotice('Cartas del mazo inicial recuperadas.') }}>Restaurar</button>
+          <button type="button" onClick={() => { edit(entries.filter((entry) => CARD_BY_ID[entry.cardId]?.type === 'mana')); setPanel('catalog'); setNotice('Mazo vacío, solo con sus fuentes. Añade las cartas que te gusten y pulsa «Termínamelo».') }}>Empezar de cero</button>
           <button type="button" onClick={share}>Compartir código</button>
           <button type="button" onClick={() => setImportOpen((open) => !open)} aria-expanded={importOpen}>Importar código</button>
           <button type="button" onClick={() => void exportImage()}>Guardar imagen</button>
@@ -331,6 +344,11 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
           </div>
           <button type="button" className={styles.compareToggle} aria-pressed={Boolean(comparing)} onClick={() => setComparing(comparing ? undefined : [])}>Comparar</button>
         </div>
+        <DeckInsight
+          odds={odds} advice={advice} missing={missingActions}
+          canFinish={mine.reduce((sum, card) => card.type !== 'mana' && card.faction === selected.faction ? sum + copyLimit(card) : sum, 0) >= ACTION_CARDS}
+          onFinish={finish} onAdd={(card) => changeCount(card, 1)} onInspect={setInspected}
+        />
         {comparing && (
           <div className={styles.comparison}>
             {comparing.length < 2 && <p>{comparing.length === 0 ? 'Pulsa dos cartas para verlas cara a cara.' : 'Pulsa otra carta para compararla.'}</p>}
@@ -345,7 +363,7 @@ export function DeckEditor({ selected }: { selected: DeckDefinition }) {
                 <button type="button" className={styles.entryInfo} onClick={() => pick(card.id)} aria-label={`Ver la ficha de ${card.name}`}>
                   <span className={styles.costGem}>{card.type === 'mana' ? '◆' : costOf(card)}</span>
                   <img src={miniArt(card.art.webp)} alt="" loading="lazy" decoding="async" />
-                  <span className={styles.name}><strong>{card.name}</strong><small>{TYPE_LABELS[card.type]} · {RARITY_LABELS[card.rarity]}{card.unique ? ' · Única' : ''}</small></span>
+                  <span className={styles.name}><strong>{card.name}</strong><small>{TYPE_LABELS[card.type]} · {RARITY_LABELS[card.rarity]}{card.unique ? ' · Única' : ''}{odds && card.type !== 'mana' && <span className={styles.chance} title={`La has visto antes de tu quinto turno el ${odds.seen.get(card.id) ?? 0} % de las veces`}> · {odds.seen.get(card.id) ?? 0} %</span>}</small></span>
                 </button>
                 <div className={styles.counter}>
                   <button type="button" onClick={() => changeCount(card, -1)} aria-label={`Quitar ${card.name}`}>−</button>
