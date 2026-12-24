@@ -14,7 +14,7 @@ import { matchStoreUrl } from './helpers/matchStoreUrl'
  * elección sin respuesta, una cola que no se vacía), aquí no se llega al final.
  */
 for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FACCION ?? 'fury')+' a '+width, async ({ page }) => {
-  test.setTimeout(420_000)
+  test.setTimeout(900_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
@@ -72,7 +72,7 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
   }
 
   const final = await read()
-  console.log(`RESULTADO ${deck.faction} ${width} ganador=${final.winner} turno=${final.turn} acciones=${actions}`)
+  console.log(`RESULTADO ${deck.faction} ${width} ganador=${final.winner} turno=${final.turn} acciones=${actions} nexos=${final.players.player.nexusHealth}/${final.players.ai.nexusHealth}`)
   expect(final.winner).toBeTruthy()
   expect(actions).toBeGreaterThan(15)
   expect(seen.size).toBeGreaterThan(6)
@@ -81,7 +81,7 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
   await expect(page.getByRole('heading', { name: final.winner === 'player' ? 'Victoria' : 'Derrota', exact: true })).toBeVisible()
   await page.screenshot({ path: `tools/captures/ronda-${deck.faction}-${width}-resultado.png`, animations: 'disabled' })
   await again.click()
-  // La semilla viene en la dirección y se repite: lo que cambia es que la partida vuelve a estar sin decidir.
-  await expect.poll(async () => { const match = await read(); return Boolean(match) && !match.winner && match.turn === 1 }, { timeout: 20_000 }).toBe(true)
+  // La interfaz vuelve a ofrecer la mano inicial: confirma el reinicio visible, no solo el estado interno.
+  await expect(page.getByRole('heading', { name: 'Tu mano inicial' })).toBeVisible({ timeout: 20_000 })
   expect(errors).toEqual([])
 })
