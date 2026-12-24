@@ -104,3 +104,7 @@ La misma ronda a 1920×1080 acabó en derrota en el turno 24 tras 106 acciones p
 Contra Orcos, semilla 18, a 975×810, Arcano terminó en derrota en turno 28 tras 168 acciones propias, en 3 minutos. La prueba verificó pantalla de resultado y reinicio con «Repetir». El texto largo del comandante deja el pie del panel izquierdo parcialmente tapado por la franja de mano; captura y detalle en HALLAZGOS-CODEX.md. Falta 1920×1080.
 
 A 1920×1080 el mismo cruce acabó también en derrota, turno 28 y 168 acciones propias, en 3,3 minutos. La pantalla mostró «Derrota» y «Repetir» reinició en turno 1, sin errores de página. Arcano queda verificado en ambas resoluciones. Sigue Furia.
+
+## 24 de diciembre · ronda 11, Furia contra Orcos
+
+A 975×810, semilla 18, Furia ganó en turno 45 tras 398 acciones propias, en 6,7 minutos. La prueba comprobó la pantalla «Victoria» y el reinicio con «Repetir». La gráfica final muestra ambos Nexos en 0; queda apuntado como resumen confuso, sin adjudicar todavía un fallo de reglas. La ejecución a 1920×1080 sigue en curso.
