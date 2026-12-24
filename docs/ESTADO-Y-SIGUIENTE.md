@@ -36,6 +36,9 @@ porque la IA perdía con ellos. Medido: en el turno 5 tenía 8 criaturas y 72 de
   enfrente y sabe a quién apuntar con Primera Gesta, Rescate a Tiempo, Sin Honor y las cartas que devuelven a la mano.
 - **Finales de partida**: el aliento de dragones y serpientes sale del color de su pueblo; el fuego queda para Furia y Fimbul echa hielo.
 
+- **Mano a 975 px**: entera y más separada (`HandFan.module.css`, solo entre 761 y 1100 px de ancho). En ventanas grandes sigue
+  asomando a propósito y se levanta al pasar el ratón.
+
 **Pruebas**: tipos, estilo, 2.749 pruebas y compilación en verde; en navegador, una partida entera, `battle-ui`, Corsarios,
 chispas de Goblins, duelos y rutas de los pueblos nuevos. Finales con dragón vistos en pantalla a 975 × 810 y, el de Jade, a 1920 × 1080.
 **Publicado** en `origin/main` el 24 de diciembre. Sin probar: una partida de una persona contra el Colosos nuevo.

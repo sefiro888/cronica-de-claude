@@ -99,6 +99,20 @@
     );
   }
 }
+/* En una ventana estrecha faltaban unos pocos píxeles para leer Ataque y Vida
+   sin pasar el ratón: la carta se ajusta también al alto del carril. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .handViewport { container-type: size; }
+  .hand {
+    --fan-card-width: min(calc((100cqh - 1.9rem) / 1.47),
+      calc(2 * (100cqw - 6rem - .25rem * (var(--fan-count) - 1)) / (var(--fan-count) + 1)));
+  }
+  /* Más pequeñas dejan sitio a los lados: se separan hasta casi no taparse. */
+  .fanCard + .fanCard {
+    margin-left: max(calc(.25rem - var(--fan-card-width) / 2),
+      min(-.4rem, calc((100cqw - 6rem - var(--fan-card-width)) / max(1, calc(var(--fan-count) - 1)) - var(--fan-card-width))));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .fanCard, .lift { transition: none; animation: none; }
 }

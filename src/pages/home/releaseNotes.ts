@@ -18,6 +18,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       'Arreglado el reparto: muchas de las mejores cartas de cada mazo salían siempre tarde, o siempre pronto. Ahora cualquiera puede aparecer en cualquier momento, sin que vuelvan las rachas de manos vacías.',
       'Tu rival ataca cuando va por delante: antes podía juntar un ejército y quedarse en su mitad. Las batallas son más cortas y más movidas.',
       'La dificultad Normal juega mucho mejor: aprovecha lo que tiene a la vista y remata si le dejas. Si aprieta demasiado, Fácil sigue igual de amable.',
+      'En ventanas estrechas, las cartas de tu mano se ven enteras: ya no hay que pasar el ratón para leer su Ataque y su Vida.',
       'En los finales de partida, el aliento de dragones y serpientes sale del color de su pueblo.',
     ],
   },

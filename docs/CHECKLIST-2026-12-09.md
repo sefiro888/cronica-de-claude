@@ -380,3 +380,4 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 305. 🟢 El reparto usaba siempre la misma baraja dentro de cada tramo de coste: las cartas caras únicas no salían nunca al empezar
 306. 🟢 La IA amontonaba sus criaturas en la columna izquierda
 307. 🟢 Dos ejércitos de la IA se quedaban mirándose hasta el turno cien
+308. 🟢 En una ventana de 975 px la mano salía cortada por abajo y no se leían Ataque ni Vida (visto por Codex)
