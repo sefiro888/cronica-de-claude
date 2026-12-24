@@ -16,6 +16,8 @@ import { useProgress } from '../../progress/store'
 import { RankCeremony } from './RankCeremony'
 import { useProfile } from '../../components/useProfile'
 import { StreakEmblem } from '../../components/ProfileBadges'
+import type { ArenaId } from '../../multiplayer/lobby'
+import { DuelAftermath, useSeriesPending } from '../multiplayer/DuelAftermath'
 import styles from '../BattlePage.module.css'
 import heroStyles from './ResultHero.module.css'
 
@@ -40,7 +42,7 @@ interface MatchResultDialogProps {
   leagueNote?: string
   onLeague?: () => void
   rematchPeer: boolean
-  onRematch: () => void
+  onRematch: (arena?: ArenaId) => void
   onRepeat: () => void
   onHome: () => void
   onDownloadLog: () => void
@@ -48,6 +50,8 @@ interface MatchResultDialogProps {
   onReplay?: () => void
   /** Va a ver la partida entera, viñeta a viñeta. */
   onWatch?: () => void
+  /** Guarda la partida en un archivo para mandársela a alguien. */
+  onSaveTape?: () => void
   reducedMotion?: boolean
 }
 
@@ -129,6 +133,8 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   const mvpCard = mvp && CARD_BY_ID[mvp.cardId]
   // La foto se toma en el tablero un instante antes de que se abra el resumen.
   const [photo] = useState(() => freshFinalPhoto())
+  const [nextArena, setNextArena] = useState<ArenaId>()
+  const seriesPending = useSeriesPending()
   return (
     <div className={styles.resultBackdrop}>
       <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'}>
@@ -225,8 +231,9 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
         {props.leagueNote && <p className={styles.leagueNote} data-testid="nota-liga">{props.leagueNote}</p>}
         {/* En PvP la revancha exige que los dos lados la pidan: uno solo
             repitiendo no basta, sería jugar contra un rival que no lo sabe. */}
+        {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={props.rematchSelf} />}
         {props.isPvp && props.rematchSelf && !props.rematchPeer && (
-          <p className={styles.rematchWaiting}>Esperando a que tu rival acepte la revancha…</p>
+          <p className={styles.rematchWaiting}>Esperando a que tu rival acepte{seriesPending ? '' : ' la revancha'}…</p>
         )}
         <div className={styles.resultActions}>
           {/* En la Torre no hay revancha ni repetición: el piso ya está
@@ -237,7 +244,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
             : props.isLeague
               ? <button onClick={props.onLeague} data-testid="volver-liga">Volver a la Liga</button>
             : props.isPvp
-              ? <button onClick={props.onRematch} disabled={props.rematchSelf}>{props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
+              ? <button onClick={() => props.onRematch(nextArena)} disabled={props.rematchSelf}>{seriesPending ? 'Siguiente partida' : props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
               : <button onClick={props.onRepeat}>Repetir</button>}
           {/* Sin el reset, la partida terminada quedaba persistida: si luego se
               elegía la misma facción, se reanudaba esta misma (mismo rival, ya
@@ -245,6 +252,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           <button onClick={props.onHome}>Volver al inicio</button>
         </div>
         {props.onWatch && <button className={styles.downloadLog} onClick={props.onWatch} data-testid="ver-partida">🎞 Ver la partida entera, jugada a jugada</button>}
+        {props.onSaveTape && <button className={styles.downloadLog} onClick={props.onSaveTape} data-testid="guardar-partida" title="Un archivo pequeño: quien lo tenga puede verla en Aprender, con «Abrir una partida guardada»">💾 Guardar la partida para enviarla</button>}
         <MatchSurvey seed={props.match.seed} won={won} />
         <button
           className={styles.downloadLog}

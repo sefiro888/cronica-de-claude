@@ -57,8 +57,8 @@ import { useEventDirector } from '../battle/hooks/useEventDirector'
 import { eventDuration } from '../battle/eventTiming'
 import { useMatchRecorder } from '../battle/hooks/useMatchRecorder'
 import { preloadOpponents } from '../battle/preloadBattleAssets'
-import { downloadMatchLog } from '../battle/matchLog'
-import { currentTape } from '../store/matchTape'
+import { downloadMatchLog, downloadTape } from '../battle/matchLog'
+import { useMatchTape } from '../store/matchTape'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
@@ -80,6 +80,7 @@ import { GameIcon } from '../components/GameIcon'
 import { inspectionStatuses } from '../battle/inspectionStatuses'
 import { onlineDeck } from '../multiplayer/onlineDeck'
 import { useNetworkSync } from '../multiplayer/useNetworkSync'
+import { useYourTurnCall, waitsFor } from '../multiplayer/useYourTurnCall'
 import { useBattleTension, useSoundtrack } from '../services/useAudioMix'
 import { playSynthCue } from '../services/audio'
 import { REPLAY_MARK } from '../store/match'
@@ -120,6 +121,7 @@ import { BattleIntro } from './battle/BattleIntro'
 import { CommanderQuote } from './battle/CommanderQuote'
 import { FinishingBlow } from './battle/FinishingBlow'
 import { useProfile } from '../components/useProfile'
+import { useDuel } from '../store/duel'
 import { resolvePlayerDeck } from '../store/decks'
 import { StreakEmblem } from '../components/ProfileBadges'
 import { RankLaurel } from '../components/RankLaurel'
@@ -181,6 +183,16 @@ export function BattlePage() {
     const back = rejoinRoom(ticket.code, ticket.role)
     useNetworkStore.getState().setRoom(back, back.role)
   }, [ticket])
+
+  const hasTape = useMatchTape((state) => Boolean(state.opening) && state.moves.length > 0)
+  /** Con quién se juega en la sala; en solitario no hay nadie. */
+  const duel = useDuel((state) => (room ? state.duel : undefined))
+  const duelName = useDuel((state) => (room ? state.name.trim() : ''))
+  const finishedSeed = room && store.match?.winner ? store.match.seed : undefined
+  const finishedWon = store.match?.winner === ME
+  useEffect(() => {
+    if (finishedSeed !== undefined) useDuel.getState().recordEnd(finishedSeed, finishedWon)
+  }, [finishedSeed, finishedWon])
 
   const { sendIntent, link, peerLeft, requestRematch, rematchSelf, rematchPeer } = useNetworkSync(
     room,
@@ -277,6 +289,7 @@ export function BattlePage() {
   const [openPlan, setPlan] = useState<BattlePlan>()
   const plan = openPlan && openPlan.base === store.match ? openPlan : undefined
   const match = plan?.state ?? store.match
+  useYourTurnCall(room !== undefined, waitsFor(store.match, ME))
   const currentEvent = store.currentEvent
 
   useEffect(() => {
@@ -2424,6 +2437,9 @@ export function BattlePage() {
         <BattleIntro
           own={COMMANDER_BY_ID[match.players[ME].commanderId]!}
           ownTitle={profile.title.label}
+          ownName={duelName}
+          rivalName={duel?.rival.name}
+          rivalTitle={duel?.rival.title}
           rival={COMMANDER_BY_ID[match.players[ME === 'player' ? 'ai' : 'player'].commanderId]!}
           onDone={finishIntro}
         />
@@ -2454,7 +2470,8 @@ export function BattlePage() {
           onRematch={requestRematch}
           onRepeat={repeat}
           onReplay={store.lastPlay ? () => store.replayLastPlay() : undefined}
-          onWatch={currentTape() ? () => leaveToHome('/aprender?partida=ultima') : undefined}
+          onWatch={hasTape ? () => leaveToHome('/aprender?partida=ultima') : undefined}
+          onSaveTape={hasTape ? () => downloadTape(match) : undefined}
           onHome={() => leaveToHome('/')}
           onDownloadLog={() => downloadMatchLog({
             match,

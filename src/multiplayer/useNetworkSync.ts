@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { COMMANDER_BY_ID, createMatch, mulliganOpeningHand, STARTER_DECKS, type GameAction, type MatchState } from '../game'
+import { COMMANDER_BY_ID, createMatch, mulliganOpeningHand, type GameAction, type MatchState, type PlayerId } from '../game'
 import { deriveSeed } from '../game/random'
+import { useDuel } from '../store/duel'
 import { useMatchStore } from '../store/match'
+import { adoptTape, currentTape } from '../store/matchTape'
+import { checkTape } from '../learning/readTape'
 import { useNetworkStore } from '../store/network'
 import { usePreferences, type ScenarioId } from '../store/preferences'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
-import { boardLayoutForScenario, resolveScenario } from '../battle/scenarioForFaction'
+import { boardLayoutForScenario, factionForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import type { Room, RoomRole } from './room'
 import { guestIntentSchema } from './guestIntent'
+import { deckOfDuelist, drawArena, drawStarter, isArena, type ArenaId } from './lobby'
+import { ownPeerDeck, readPeerDeck, type PeerDeck } from './peerDeck'
 
 type NetworkIntent =
   | { kind: 'action'; action: GameAction }
@@ -17,6 +22,8 @@ interface StatePayload {
   match: MatchState
   message?: string
   scenario?: ScenarioId
+  /** ¿Se juega al mejor de tres? Lo decide el anfitrión al sembrar, con lo que marcaron los dos. */
+  series?: boolean
   presentation?: Pick<ReturnType<typeof useMatchStore.getState>, 'lastPlay' | 'castImpacts' | 'bestPlay' | 'matchLog' | 'history'>
 }
 
@@ -41,29 +48,33 @@ const RECONNECT_WINDOW_MS = 60_000
 const GUEST_ACTION_TYPES = new Set<GameAction['type']>([
   'resolve-choice', 'choose-spark', 'draw', 'play-resource', 'play-card', 'move',
   'break-obstacle', 'toggle-gate', 'devour-ally', 'attack-piece', 'attack-nexus', 'commander-power', 'end-turn',
+  'prepare-reaction', 'build-terrain', 'ascend',
 ])
 
 /**
- * Presentación de un jugador: con qué mazo juega y a quién pone al mando.
- *
- * Se acepta también el formato antiguo (solo el id del mazo, como cadena)
- * porque los dos lados pueden estar en versiones distintas del juego: quien
- * aún no conozca a los comandantes alternativos manda una cadena a secas.
+ * Siembra una partida con lo pactado en la sala: campo sorteado (o el que elige
+ * quien perdió la anterior), reglas que quieren los dos y quién abre.
  */
-interface PeerDeck {
-  readonly deckId: string
-  readonly commanderId?: string
-}
-
-const readPeerDeck = (payload: unknown): PeerDeck | undefined => {
-  if (typeof payload === 'string') return { deckId: payload }
-  if (payload && typeof payload === 'object' && 'deckId' in payload) {
-    const { deckId, commanderId } = payload as PeerDeck
-    if (typeof deckId === 'string') {
-      return { deckId, commanderId: typeof commanderId === 'string' ? commanderId : undefined }
-    }
-  }
-  return undefined
+const sowDuel = (room: Room, hostDeck: PeerDeck, guestDeck: PeerDeck, choice: { readonly arena?: ArenaId; readonly starter?: PlayerId } = {}): void => {
+  const host = deckOfDuelist(hostDeck)
+  const guest = deckOfDuelist(guestDeck)
+  if (!host || !guest) return
+  const seed = Date.now() >>> 0
+  const terms = useDuel.getState().duel?.terms
+  const network = useNetworkStore.getState()
+  const arena = choice.arena ?? (terms && drawArena(terms.arenas, seed)) ?? resolveScenario(network.scenario ?? 'auto', host.deck.faction)
+  network.setScenario(arena)
+  useDuel.getState().setArena(arena)
+  useMatchStore.getState().startFromMatch(createMatch(host.deck, guest.deck, seed, {
+    boardLayout: boardLayoutForScenario(arena),
+    playerCommanderId: hostDeck.commanderId,
+    aiCommanderId: guestDeck.commanderId,
+    rules: terms?.rules,
+    homeFaction: factionForScenario(arena),
+    startingPlayer: choice.starter ?? drawStarter(seed),
+  }))
+  // Después de sembrar: la partida nueva borra el aviso anterior.
+  if (guest.replaced) room.send('error', 'Tu mazo propio no encaja en las reglas de esta sala: juegas con la baraja de tu facción.')
 }
 
 const presentationFor = (state: ReturnType<typeof useMatchStore.getState>) => ({
@@ -91,6 +102,8 @@ export const guestMatchView = (match: MatchState): MatchState => {
     instanceId: `hidden-host-${zone}-${index}`, cardId: 'hidden-card',
   }))
   const secret = new Set([...host.hand, ...host.deck].map((card) => card.instanceId))
+  // La reacción preparada se ve, porque el rival te ha visto dejarla; qué carta es, no.
+  const preparedReaction = host.preparedReaction && hidden(1, 'reaction')[0]
   const animations = match.animations?.map((event) => event.type === 'draw' && (event.actorId === 'player' || (event.targetId && secret.has(event.targetId)))
     ? { ...event, targetId: undefined, cardId: undefined }
     : event)
@@ -102,9 +115,12 @@ export const guestMatchView = (match: MatchState): MatchState => {
     ...(animations ? { animations } : {}),
     players: { ...match.players, player: {
       ...host, hand: hidden(host.hand.length, 'hand'), deck: hidden(host.deck.length, 'deck'),
+      ...(preparedReaction ? { preparedReaction } : {}),
     } },
   }
 }
+
+const playingSeries = (): boolean => useDuel.getState().duel?.terms.series ?? false
 
 /** El campo que comparten los dos, ya resuelto. Tras recargar, el anfitrión solo
  * conserva «según tu facción», y cada lado lo entendía con la suya. */
@@ -112,6 +128,14 @@ const sharedScene = (match: MatchState) => resolveScenario(
   useNetworkStore.getState().scenario ?? usePreferences.getState().scenario,
   COMMANDER_BY_ID[match.players.player.commanderId]?.faction,
 )
+
+/** El canal corta los mensajes grandes. Una partida normal ronda los 60 KB; si se pasa, el invitado se queda sin repetición y nada más. */
+const TAPE_LIMIT = 200_000
+/** Con la partida acabada ya no hay secretos: el invitado recibe la cinta para poder verla y guardarla. */
+const shareTape = (room: Room): void => {
+  const tape = currentTape()
+  if (tape && useMatchStore.getState().match?.winner && JSON.stringify(tape).length < TAPE_LIMIT) room.send('tape', { tape })
+}
 
 export const useNetworkSync = (
   room: Room | undefined,
@@ -125,6 +149,8 @@ export const useNetworkSync = (
       lo han pedido el anfitrión siembra una partida nueva. */
   const [rematchSelf, setRematchSelf] = useState(false)
   const [rematchPeer, setRematchPeer] = useState(false)
+  /** Campo que pide para la siguiente quien perdió la anterior. */
+  const nextArena = useRef<ArenaId>(undefined)
 
   // Detecta cuando el rival se desconecta a mitad de partida (cierra la
   // pestaña, pierde la red…): antes de esto, un corte dejaba la pantalla
@@ -182,14 +208,19 @@ export const useNetworkSync = (
 
   useEffect(() => {
     if (!room || !role) return undefined
+    // Tras un F5 el campo sorteado solo queda en el duelo guardado.
+    const { duel } = useDuel.getState()
+    if (duel?.arena && duel.code === room.code && !useNetworkStore.getState().scenario) useNetworkStore.getState().setScenario(duel.arena)
 
     // Aviso de "ya estoy listo": si el mazo propio se envía antes de que el
     // otro lado haya montado esta pantalla (y por tanto antes de que esté
     // escuchando), ese mensaje se pierde sin más — el canal no guarda
     // mensajes pasados. Este segundo aviso, más el reenvío del mazo al
     // recibirlo, cierra esa carrera sin importar quién llegue primero.
-    const presentacion: PeerDeck = { deckId: localDeckId, commanderId: localCommanderId }
-    room.send('deck', presentacion)
+    const presentacion = ownPeerDeck(localDeckId, localCommanderId)
+    // El invitado no monta la partida: del anfitrión solo le hace falta la facción, no qué cartas lleva.
+    const visible: PeerDeck = role === 'host' ? { deckId: localDeckId, commanderId: localCommanderId } : presentacion
+    room.send('deck', visible)
     room.send('ready', {})
     // Un invitado que acaba de entrar puede estar reenganchándose a una
     // partida ya empezada: pedir el estado no cuesta nada y evita quedarse
@@ -202,24 +233,17 @@ export const useNetworkSync = (
       peerDeck.current = recibido
       if (role !== 'host') return
       if (useMatchStore.getState().match) return
-      const hostDeck = STARTER_DECKS.find((deck) => deck.id === localDeckId)
-      const guestDeck = STARTER_DECKS.find((deck) => deck.id === recibido.deckId)
-      if (!hostDeck || !guestDeck) return
-      const match = createMatch(hostDeck, guestDeck, Date.now() >>> 0, {
-        boardLayout: boardLayoutForScenario(resolveScenario(useNetworkStore.getState().scenario ?? 'auto', hostDeck.faction)),
-        playerCommanderId: localCommanderId,
-        aiCommanderId: recibido.commanderId,
-      })
-      useMatchStore.getState().startFromMatch(match)
+      sowDuel(room, presentacion, recibido)
     })
 
-    const offReady = room.onMessage('ready', () => room.send('deck', presentacion))
+    const offReady = room.onMessage('ready', () => room.send('deck', visible))
 
     const receivedEvents = new Set<string>()
     let receivedSeed = useMatchStore.getState().match?.seed
     const offState = room.onMessage('state', (payload) => {
       if (role !== 'guest') return
-      const { match, message, scenario, presentation } = payload as StatePayload
+      const { match, message, scenario, presentation, series } = payload as StatePayload
+      if (typeof series === 'boolean') useDuel.getState().setSeries(series)
       if (SCENARIO_OPTIONS.some((option) => option.value === scenario)) useNetworkStore.getState().setScenario(scenario!)
       const store = useMatchStore.getState()
       if (receivedSeed !== match.seed) {
@@ -233,7 +257,18 @@ export const useNetworkSync = (
       if (presentation) useMatchStore.setState(presentation)
     })
 
-    const offRematch = room.onMessage('rematch', () => setRematchPeer(true))
+    const offTape = room.onMessage('tape', (payload) => {
+      if (role !== 'guest') return
+      const tape = checkTape(payload)
+      if (tape) adoptTape(tape)
+    })
+
+    const offRematch = room.onMessage('rematch', (payload) => {
+      const arena = (payload as { arena?: unknown } | undefined)?.arena
+      // Solo elige quien perdió: si gané yo, la elección del otro vale.
+      if (role === 'host' && isArena(arena) && useDuel.getState().duel?.lostLast === false) nextArena.current = arena
+      setRematchPeer(true)
+    })
 
     // El anfitrión es la autoridad: cuando el invitado vuelve de un corte (o
     // de recargar la página) pide el estado y aquí se le manda el actual, sin
@@ -242,8 +277,9 @@ export const useNetworkSync = (
     const offResync = room.onMessage('resync', () => {
       if (role !== 'host') return
       const store = useMatchStore.getState()
-      room.send('deck', presentacion)
-      if (store.match) room.send('state', { match: guestMatchView(store.match), presentation: presentationFor(store), scenario: sharedScene(store.match) })
+      room.send('deck', visible)
+      if (store.match) room.send('state', { match: guestMatchView(store.match), presentation: presentationFor(store), scenario: sharedScene(store.match), series: playingSeries() })
+      shareTape(room)
     })
 
     // Si el anfitrión rechaza la jugada del invitado (turno equivocado, ya
@@ -294,7 +330,7 @@ export const useNetworkSync = (
       if (safeIntent.kind === 'mulligan') {
         const result = mulliganOpeningHand(match, 'ai', safeIntent.ids)
         if (result.ok) {
-          store.replaceMatch(result.state, safeIntent.ids.length > 0 ? 'Se ajusta la mano inicial.' : 'Se conserva la mano inicial.')
+          store.replaceMatch(result.state, safeIntent.ids.length > 0 ? 'Se ajusta la mano inicial.' : 'Se conserva la mano inicial.', { type: 'mulligan', playerId: 'ai', ids: safeIntent.ids })
         } else {
           // Sin este aviso, un mulligan rechazado (p. ej. por una petición
           // duplicada tras un reintento) dejaba al invitado con el modal
@@ -315,7 +351,8 @@ export const useNetworkSync = (
             // dispatch ya extrajo los eventos del motor para la presentación local.
             // Transportamos únicamente los nuevos para que el invitado los presente también.
             const events = state.pendingAnimations.filter((event) => !previousIds.has(event.id))
-            room.send('state', { match: guestMatchView({ ...state.match, animations: events }), presentation: presentationFor(state), message: state.history[state.history.length - 1], scenario: sharedScene(state.match) })
+            room.send('state', { match: guestMatchView({ ...state.match, animations: events }), presentation: presentationFor(state), message: state.history[state.history.length - 1], scenario: sharedScene(state.match), series: playingSeries() })
+            if (state.match.winner && !previous.match?.winner) shareTape(room)
           }
         })
       : undefined
@@ -324,6 +361,7 @@ export const useNetworkSync = (
       offDeck()
       offReady()
       offState()
+      offTape()
       offRematch()
       offResync()
       offError()
@@ -336,19 +374,17 @@ export const useNetworkSync = (
   // los dos lados han pedido revancha, crea un MatchState nuevo con los
   // mismos mazos; la retransmisión habitual (offBroadcast) se lo envía al invitado.
   useEffect(() => {
-    if (!rematchSelf || !rematchPeer || role !== 'host') return
-    const hostDeck = STARTER_DECKS.find((deck) => deck.id === localDeckId)
-    const guestDeck = STARTER_DECKS.find((deck) => deck.id === peerDeck.current?.deckId)
-    if (!hostDeck || !guestDeck) return
-    // La revancha conserva los comandantes: cambiarlos a mitad de sesión sin
-    // avisar sería otra partida distinta de la que se acaba de aceptar.
-    const match = createMatch(hostDeck, guestDeck, Date.now() >>> 0, {
-      boardLayout: boardLayoutForScenario(resolveScenario(useNetworkStore.getState().scenario ?? 'auto', hostDeck.faction)),
-      playerCommanderId: localCommanderId,
-      aiCommanderId: peerDeck.current?.commanderId,
+    if (!room || !rematchSelf || !rematchPeer || role !== 'host') return
+    if (!peerDeck.current) return
+    // La revancha conserva mazos y comandantes: cambiarlos sin avisar sería otra
+    // partida distinta de la que se acaba de aceptar. Abre quien perdió.
+    const lost = useDuel.getState().duel?.lostLast
+    const arena = nextArena.current
+    nextArena.current = undefined
+    sowDuel(room, ownPeerDeck(localDeckId, localCommanderId), peerDeck.current, {
+      arena, starter: lost === undefined ? undefined : lost ? 'player' : 'ai',
     })
-    useMatchStore.getState().startFromMatch(match)
-  }, [rematchSelf, rematchPeer, role, localDeckId, localCommanderId])
+  }, [room, rematchSelf, rematchPeer, role, localDeckId, localCommanderId])
 
   // Mejora 137: con el canal caído el broadcast se pierde sin rastro y el
   // invitado veía que «no pasaba nada». Ahora la jugada no se envía y se
@@ -362,8 +398,10 @@ export const useNetworkSync = (
     room.send('intent', intent)
     return true
   }
-  const requestRematch = () => {
-    room?.send('rematch', {})
+  const requestRematch = (arena?: ArenaId) => {
+    // Aquí solo vale si perdí yo: si gané, el campo lo dice el otro lado.
+    if (role === 'host' && arena && useDuel.getState().duel?.lostLast) nextArena.current = arena
+    room?.send('rematch', arena ? { arena } : {})
     setRematchSelf(true)
   }
   return { sendIntent, link, peerLeft: link === 'lost', requestRematch, rematchSelf, rematchPeer }

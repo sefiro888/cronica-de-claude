@@ -14,7 +14,7 @@ import { growForever, healthOverPrinted, speaksAs, textActive } from './pieceTex
 import { applyMarekMistArrival } from './corsarios';
 import { recordContributions } from './contributions';
 import { BOARD_SIZE, deploymentRow, frontRow, isInsideBoard, nexusRow } from './board';
-import { CARD_BY_ID } from './cards';
+import { CARDS, CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
 import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf } from './duna';
 import { pushAll, pushOne, resistsPush, tidePhase } from './marea';
@@ -188,6 +188,8 @@ export interface MatchSetup {
   readonly rules?: readonly OptionalRuleId[];
   /** Facción dueña del escenario, para la regla «Campo propio». */
   readonly homeFaction?: FactionId;
+  /** Quién abre la partida. Sin decirlo, el jugador: en las salas se sortea. */
+  readonly startingPlayer?: PlayerId;
 }
 
 /** Sustituye la Vida inicial del Nexo cuando la partida la fija por fuera. */
@@ -210,7 +212,7 @@ export const createMatch = (
     boardLayout: setup.boardLayout ?? 'standard',
     seed: Math.trunc(seed) >>> 0,
     nextId: 1,
-    activePlayer: 'player',
+    activePlayer: setup.startingPlayer ?? 'player',
     turn: 1,
     phase: 'main',
     players: {
@@ -507,37 +509,54 @@ const crossesEnemyBarrier = (state: MatchState, piece: BoardPiece, to: Position)
       : other.position.y === from.y && other.position.x > Math.min(from.x, to.x) && other.position.x < Math.max(from.x, to.x)));
 };
 
-const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boolean => {
+/**
+ * Cuántos pasos da la unidad ahora mismo; 0 si no puede moverse. `extraNear` es
+ * el paso de más que solo vale para acercarse a un enemigo herido. Se calcula
+ * una vez por unidad: hacerlo por casilla multiplicaba por 64 cada consulta de
+ * la IA, y una partida simulada tardaba cinco veces más.
+ */
+const movementReach = (state: MatchState, piece: BoardPiece): { readonly steps: number; readonly near: number; readonly flies: boolean } => {
+  const none = { steps: 0, near: 0, flies: false };
   const definition = pieceDefinition(piece);
-  if (!definition || definition.type !== 'unit' || piece.owner !== state.activePlayer) return false;
-  if (definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'cannot-move')) return false;
+  if (!definition || definition.type !== 'unit' || piece.owner !== state.activePlayer) return none;
+  if (piece.movedThisTurn || isFrozen(state, piece)) return none;
+  if (definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'cannot-move')) return none;
   if (state.board.some((other) => other.owner !== piece.owner && distance(other.position, piece.position) === 1
-    && speaksAs(other, 'carcelero-comprado'))) return false;
-  if (piece.movedThisTurn || isFrozen(state, piece) || !isInsideBoard(to) || pieceAt(state, to)) return false;
-  // Ni siquiera los voladores aterrizan sobre escombros.
-  if (isBlocked(state, to)) return false;
+    && speaksAs(other, 'carcelero-comprado'))) return none;
   // Marea — el Ahogado Rencoroso vuelve con la marea baja: en Bajamar entra
   // con Impulso, así que puede atacar el mismo turno en que se despliega.
   const tideImpulse = tidePhase(state) === 'low'
     && definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'entry-impulse-if-low-tide');
-  if (piece.enteredOnTurn === state.turn && !hasImpulse(state, piece) && !tideImpulse && !piece.formationMarch && !hordeDrummerImpulse(state, piece)) return false;
+  if (piece.enteredOnTurn === state.turn && !hasImpulse(state, piece) && !tideImpulse && !piece.formationMarch && !hordeDrummerImpulse(state, piece)) return none;
   // Horror Abisal: ralentiza a los enemigos que atacó, sin bajar de 0.
   const movementAura = state.board.filter((ally) => ally.owner === piece.owner && textActive(ally) &&
     (ally.cardId === 'tobogan-de-tubos' || ally.cardId === 'camino-espanol' ||
       (ally.cardId === 'tambor-del-tercio' && distance(ally.position, piece.position) === 1))).length;
   const tracks = piece.tracksOnTurn === state.turn ? 1 : 0;
-  const woundedMove = definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-wounded-move')
-    && state.board.some((enemy) => enemy.owner !== piece.owner && pieceDefinition(enemy)?.type === 'unit' && enemy.currentHealth < maximumPieceHealth(enemy)
-      && distance(enemy.position, to) === 1) ? 1 : 0;
+  const huntsWounded = definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-wounded-move');
   const swamp = state.board.some((enemy) => enemy.owner !== piece.owner && speaksAs(enemy, 'cienaga-de-cicadas')
     && distance(enemy.position, piece.position) === 1) ? 1 : 0;
   const gale = state.ambient === 'gale' ? 1 : 0;
-  const baseMovement = Math.max(0, (definition.movement ?? 1) - (piece.movementModifier ?? 0) + movementAura + tracks + woundedMove + gale);
+  const budget = (definition.movement ?? 1) - (piece.movementModifier ?? 0) + movementAura + tracks + gale;
   const flies = hasKeyword(piece, 'flying');
   const held = !flies && hasRule(state, 'guard-zones') && adjacentEnemyGuards(state, piece).size > 0;
-  const movement = held ? Math.min(1, baseMovement) : piece.colososAfterAttackMove ? 1 : piece.formationMarch ? 1 : swamp ? Math.max(Math.min(1, baseMovement), baseMovement - 1) : baseMovement;
+  const limited = (base: number): number => held ? Math.min(1, base) : piece.colososAfterAttackMove ? 1 : piece.formationMarch ? 1
+    : swamp ? Math.max(Math.min(1, base), base - 1) : base;
+  const steps = limited(Math.max(0, budget));
+  return { steps, near: huntsWounded ? limited(Math.max(0, budget + 1)) : steps, flies };
+};
+
+/** Junto a un enemigo herido: ahí llega un paso más quien tiene hambre de heridos. */
+const besideWounded = (state: MatchState, owner: PlayerId, to: Position): boolean =>
+  state.board.some((enemy) => enemy.owner !== owner && pieceDefinition(enemy)?.type === 'unit' && enemy.currentHealth < maximumPieceHealth(enemy)
+    && distance(enemy.position, to) === 1);
+
+const canReach = (state: MatchState, piece: BoardPiece, to: Position, { steps, near, flies }: ReturnType<typeof movementReach>): boolean => {
   const travel = distance(piece.position, to);
-  if (travel <= 0 || travel > movement) return false;
+  if (travel <= 0 || travel > Math.max(steps, near) || !isInsideBoard(to) || pieceAt(state, to)) return false;
+  // Ni siquiera los voladores aterrizan sobre escombros.
+  if (isBlocked(state, to)) return false;
+  if (near !== steps && travel > (besideWounded(state, piece.owner, to) ? near : steps)) return false;
   // Volador: ignora las piezas del camino (pero no puede aterrizar en casilla
   // ocupada). Lo único que no sobrevuela es un Altar de Combustión enemigo:
   // «las unidades enemigas no pueden atravesar esta casilla».
@@ -546,14 +565,18 @@ const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boole
   return pathIsClear(state, piece.position, to, piece.instanceId, bridge ? piece.owner : undefined);
 };
 
+const canMovePiece = (state: MatchState, piece: BoardPiece, to: Position): boolean => canReach(state, piece, to, movementReach(state, piece));
+
 export const getValidMoves = (state: MatchState, pieceId: string): readonly Position[] => {
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   if (!piece || state.phase === 'finished') return [];
+  const reach = movementReach(state, piece);
+  if (Math.max(reach.steps, reach.near) <= 0) return [];
   const positions: Position[] = [];
   for (let y = 0; y < BOARD_SIZE; y += 1) {
     for (let x = 0; x < BOARD_SIZE; x += 1) {
       const to = { x, y };
-      if (canMovePiece(state, piece, to)) positions.push(to);
+      if (canReach(state, piece, to, reach)) positions.push(to);
     }
   }
   return positions;
@@ -767,18 +790,24 @@ const effectiveAttackRange = (state: MatchState, attacker: BoardPiece, card: Car
   return (card.range ?? 1) + (rangeBonus?.kind === 'passive' && myceliumNetwork(state, attacker).length >= 2 ? rangeBonus.value ?? 1 : 0);
 };
 
-const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: BoardPiece): boolean => {
-  if (attacker.owner === defender.owner || !canSpendAttack(state, attacker)) return false;
+/** Lo del atacante que no depende del blanco. Sin ataque que gastar no hay nada que mirar. */
+interface AttackStance { readonly guards: ReadonlySet<string>; readonly range: number }
+const attackStance = (state: MatchState, attacker: BoardPiece): AttackStance | undefined =>
+  canSpendAttack(state, attacker)
+    ? { guards: adjacentEnemyGuards(state, attacker), range: effectiveAttackRange(state, attacker, pieceDefinition(attacker)!) }
+    : undefined;
+
+const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: BoardPiece, stance = attackStance(state, attacker)): boolean => {
+  if (attacker.owner === defender.owner || !stance) return false;
+  const { guards, range } = stance;
   if (defender.statuses.some((status) => (status.kind === 'hidden' || status.kind === 'ambered') && status.expiresOnTurn > state.turn)) return false;
   const definition = pieceDefinition(attacker)!;
   if (pieceDefinition(defender)?.type === 'unit' && state.board.some((ally) => ally.owner === defender.owner && distance(ally.position, defender.position) === 1
     && pieceDefinition(ally)?.effects.some((effect) => effect.kind === 'passive'
       && ((effect.id === 'colosos-shelter' && totalCardCost(definition) <= 2)
-        || (effect.id === 'colosos-ferns' && effectiveAttackRange(state, attacker, definition) >= 2))))) return false;
+        || (effect.id === 'colosos-ferns' && range >= 2))))) return false;
   // Guardia: si hay Guardias enemigos adyacentes, el objetivo debe ser uno de ellos (salvo incorpóreos).
-  const guards = adjacentEnemyGuards(state, attacker);
   if (guards.size > 0 && !guards.has(defender.instanceId) && !ignoresGuards(definition)) return false;
-  const range = effectiveAttackRange(state, attacker, definition);
   const targetDistance = distance(attacker.position, defender.position);
   // Un golpe cuerpo a cuerpo no atraviesa el hueco entre cubierta y puente.
   if (state.boardLayout === 'goblin-illustrated' && range === 1 && targetDistance === 1
@@ -797,27 +826,41 @@ const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: Board
     || (hasDischarge(state, attacker) && dischargeLine(state, attacker, defender.position).clear));
 };
 
-const canAttackEnemyNexus = (state: MatchState, attacker: BoardPiece): boolean => {
-  if (!canSpendAttack(state, attacker)) return false;
+const canAttackEnemyNexus = (state: MatchState, attacker: BoardPiece, stance = attackStance(state, attacker)): boolean => {
+  if (!stance) return false;
   const definition = pieceDefinition(attacker)!;
   // Guardia: no se puede golpear el Nexo mientras un Guardia enemigo esté adyacente (salvo incorpóreos).
-  if (adjacentEnemyGuards(state, attacker).size > 0 && !ignoresGuards(definition)) return false;
+  if (stance.guards.size > 0 && !ignoresGuards(definition)) return false;
   const enemy = opponentOf(attacker.owner);
   const target = { x: attacker.position.x, y: nexusRow(enemy) };
-  const range = effectiveAttackRange(state, attacker, definition);
-  return distance(attacker.position, target) <= range && (pathIsClear(state, attacker.position, target, attacker.instanceId, undefined, true)
+  return distance(attacker.position, target) <= stance.range && (pathIsClear(state, attacker.position, target, attacker.instanceId, undefined, true)
     || (hasDischarge(state, attacker) && dischargeLine(state, attacker, target).clear));
 };
 
 export const getValidAttacks = (state: MatchState, pieceId: string): ValidAttacks => {
   const attacker = state.board.find((piece) => piece.instanceId === pieceId);
-  if (!attacker || state.phase === 'finished') return { pieceIds: [], canAttackNexus: false };
+  const stance = attacker && state.phase !== 'finished' ? attackStance(state, attacker) : undefined;
+  if (!attacker || !stance) return { pieceIds: [], canAttackNexus: false };
   return {
     pieceIds: state.board
-      .filter((defender) => canAttackPiece(state, attacker, defender))
+      .filter((defender) => canAttackPiece(state, attacker, defender, stance))
       .map((defender) => defender.instanceId),
-    canAttackNexus: canAttackEnemyNexus(state, attacker),
+    canAttackNexus: canAttackEnemyNexus(state, attacker, stance),
   };
+};
+
+/** ¿Puede esta unidad golpear el Nexo rival desde donde está? Sin calcular el resto de sus blancos. */
+export const canStrikeNexus = (state: MatchState, pieceId: string): boolean => {
+  const attacker = state.board.find((piece) => piece.instanceId === pieceId);
+  return Boolean(attacker) && state.phase !== 'finished' && canAttackEnemyNexus(state, attacker!);
+};
+
+/** Si desde la fila `y` el Nexo rival quedaría siempre fuera de alcance, ahorra simular el movimiento. */
+export const nexusOutOfReach = (piece: BoardPiece, y: number): boolean => {
+  const card = CARD_BY_ID[piece.cardId];
+  const network = card?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'mycelium-network-range');
+  const range = (card?.range ?? 1) + (network?.kind === 'passive' ? network.value ?? 1 : 0);
+  return Math.abs(y - nexusRow(opponentOf(piece.owner))) > range;
 };
 
 /**
@@ -1408,19 +1451,21 @@ const springAmbush = (state: MatchState, pieceId: string): MatchState => {
   return next;
 };
 
+/** Cartas con una pasiva concreta. Se pregunta varias veces por jugada y por ficha: mejor una lista hecha que recorrer efectos. */
+const cardsWithPassive = (id: string): ReadonlySet<string> => new Set(CARDS.filter((card) => card.effects.some(
+  (effect) => effect.kind === 'passive' && effect.id === id)).map((card) => card.id));
+const HERD_CARDS = cardsWithPassive('colosos-herd');
+const HERBIVORE_CARDS = cardsWithPassive('colosos-herbivore');
+const NETWORK_HEALTH_CARDS = cardsWithPassive('mycelium-network-health');
+const HORDE_SCALING_CARDS = cardsWithPassive('horde-threshold-scaling');
+
 /** Los bonos de Vida no pueden quedar grabados al perder apoyos. La caída por
  * pérdida de Vida máxima usa la ruta de muerte habitual para encadenar otras
  * Formaciones y los disparadores de las piezas destruidas. */
 export const stabilizeFormation = (state: MatchState): MatchState => {
-  const hasHerd = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'colosos-herd',
-  ));
-  const hasMyceliumHealth = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'mycelium-network-health',
-  ));
-  const hasHordeScaling = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'horde-threshold-scaling',
-  ));
+  const hasHerd = (piece: BoardPiece): boolean => HERD_CARDS.has(piece.cardId) && textActive(piece);
+  const hasMyceliumHealth = (piece: BoardPiece): boolean => NETWORK_HEALTH_CARDS.has(piece.cardId) && textActive(piece);
+  const hasHordeScaling = (piece: BoardPiece): boolean => HORDE_SCALING_CARDS.has(piece.cardId) && textActive(piece);
   if (!state.board.some((piece) => piece.currentHealth <= 0 || hasFormation(piece) || hasHerd(piece) || hasMyceliumHealth(piece) || hasHordeScaling(piece)
     || (piece.formationHealthApplied ?? 0) !== 0 || (piece.herdHealthApplied ?? 0) !== 0
     || (piece.myceliumHealthApplied ?? 0) !== 0
@@ -1428,15 +1473,12 @@ export const stabilizeFormation = (state: MatchState): MatchState => {
     || ['fragua-de-ilmarinen', 'el-pino-que-llega-al-cielo', 'fuerte-de-estrella', 'faro-del-juramento'].includes(piece.cardId))) return state;
   // La clasificación es intrínseca a la carta: el silencio quita habilidades,
   // pero no convierte un herbívoro en otra clase de criatura.
-  const herbivores = new Set(state.board.filter((piece) => CARD_BY_ID[piece.cardId]?.effects.some(
-    (effect) => effect.kind === 'passive' && effect.id === 'colosos-herbivore',
-  )).map((piece) => piece.cardId));
   const collapsing: string[] = [];
   const board = state.board.map((piece) => {
     const applied = piece.formationHealthApplied ?? 0;
     const wanted = continuousHealthBonus(state, piece);
     const herdApplied = piece.herdHealthApplied ?? 0;
-    const herdWanted = hasHerd(piece) ? herdHealthBonus(piece, state.board, herbivores) : 0;
+    const herdWanted = hasHerd(piece) ? herdHealthBonus(piece, state.board, HERBIVORE_CARDS) : 0;
     const myceliumApplied = piece.myceliumHealthApplied ?? 0;
     const myceliumWanted = hasMyceliumHealth(piece) && myceliumNetwork(state, piece).length >= 2 ? 1 : 0;
     const hordeApplied = piece.hordeHealthApplied ?? 0;

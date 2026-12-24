@@ -1,0 +1,72 @@
+import { useEffect, useMemo, useState } from 'react'
+import { type OptionalRuleId } from '../game'
+import { useProfile } from '../components/useProfile'
+import { useDecks } from '../store/decks'
+import { useDuel } from '../store/duel'
+import { rankFromWins } from '../store/factionRank'
+import { usePreferences } from '../store/preferences'
+import { useProgress } from '../progress/store'
+import { MAX_ARENAS, readWish, type ArenaId, type LobbyWish } from './lobby'
+import { onlineDeck } from './onlineDeck'
+import type { Room } from './room'
+import { ownPeerDeck } from './peerDeck'
+
+/** Lo que yo pongo sobre la mesa, y cómo cambiarlo. */
+export const useLobbyWish = () => {
+  const preferences = usePreferences()
+  const deck = onlineDeck(preferences.selectedDeckId)
+  const commanderId = preferences.commanderByDeck[deck.id]
+  const selfId = useDuel((state) => state.selfId)
+  const name = useDuel((state) => state.name)
+  const { title } = useProfile()
+  const wins = useProgress((state) => state.factionWins[deck.faction] ?? 0)
+  const backId = useProgress((state) => state.backId)
+  // Tu rival ve que traes mazo propio y cómo se llama, no qué cartas lleva.
+  const deckName = useDecks(() => ownPeerDeck(deck.id).deckName)
+  // El campo que ya tenías elegido para tus partidas es tu primera propuesta.
+  const [arenas, setArenas] = useState<readonly ArenaId[]>(() => (preferences.scenario === 'auto' ? [] : [preferences.scenario]))
+  const [veto, setVeto] = useState<ArenaId>()
+  const [rules, setRules] = useState<readonly OptionalRuleId[]>([])
+  const [series, setSeries] = useState(false)
+
+  const wish = useMemo((): LobbyWish => ({
+    duelist: { id: selfId, name: name.trim(), title: title.label, rank: rankFromWins(wins).name, back: backId, deckId: deck.id, commanderId, deckName },
+    arenas, veto, rules, series,
+  }), [selfId, name, title.label, wins, backId, deck.id, commanderId, deckName, arenas, veto, rules, series])
+
+  return {
+    wish,
+    /** Proponer o retirar un campo. La tercera propuesta sustituye a la más antigua. */
+    toggleArena: (id: ArenaId) => setArenas((current) => (current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id].slice(-MAX_ARENAS))),
+    toggleVeto: (id: ArenaId) => setVeto((current) => (current === id ? undefined : id)),
+    toggleRule: (id: OptionalRuleId) => setRules((current) => (current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id])),
+    toggleSeries: () => setSeries((current) => !current),
+  }
+}
+
+/**
+ * Cruza las dos propuestas por la sala. El canal no guarda mensajes, así que
+ * cada lado manda la suya al cambiarla y cuando el otro la pide al entrar.
+ */
+export const useRivalWish = (room: Room | undefined, mine: LobbyWish): LobbyWish | undefined => {
+  const [heard, setHeard] = useState<{ readonly room: Room; readonly wish: LobbyWish }>()
+
+  useEffect(() => {
+    if (!room) return undefined
+    const tell = () => room.send('lobby', mine)
+    const offWish = room.onMessage('lobby', (payload) => {
+      const wish = readWish(payload)
+      if (wish) setHeard({ room, wish })
+    })
+    const offAsk = room.onMessage('lobby-ask', tell)
+    const offStatus = room.onStatusChange((status) => {
+      if (status !== 'connected') return
+      tell()
+      room.send('lobby-ask', {})
+    })
+    if (room.getStatus() === 'connected') tell()
+    return () => { offWish(); offAsk(); offStatus() }
+  }, [room, mine])
+
+  return heard && heard.room === room ? heard.wish : undefined
+}

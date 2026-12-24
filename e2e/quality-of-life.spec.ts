@@ -78,14 +78,16 @@ test('modo foto muestra el aviso y bloquea el despliegue en el tablero', async (
   const board = page.getByTestId('battle-board')
   await board.click({ position: { x: 640, y: 380 } })
   await page.waitForTimeout(400)
-  await expect(page.getByText(/entra en juego/i)).toHaveCount(0)
+  // La frase de la crónica, no la de las cartas de la mano que la llevan en su texto.
+  const deployed = page.getByText(/^[^.,:]+ entra en juego\.$/)
+  await expect(deployed).toHaveCount(0)
 
   // Al salir, el mismo clic sí despliega la unidad seleccionada.
   await page.getByRole('button', { name: /Salir del modo foto/i }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Modo foto' })).toBeHidden()
   await expect(lesson).toBeVisible()
   await board.click({ position: { x: 640, y: 380 } })
-  await expect(page.getByText(/entra en juego/i).first()).toBeVisible({ timeout: 10_000 })
+  await expect(deployed.first()).toBeVisible({ timeout: 10_000 })
 })
 
 test('el cursor de teclado recorre el tablero y lo anuncia por casillas', async ({ page }) => {

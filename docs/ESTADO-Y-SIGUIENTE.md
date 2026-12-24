@@ -2,6 +2,31 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## La sala con un amigo se pacta entre los dos (24 de diciembre de 2026, Claude) — VIGENTE
+
+Fase 14 del plan entera (G1–G8).
+
+- **Cómo se pacta** (`src/multiplayer/lobby.ts`, `useLobbyWish.ts`): cada lado manda su propuesta y lo
+  acordado sale de cruzarlas; nadie decide por el otro. Campos: hasta dos por cabeza y un veto a los del
+  otro, y se sortea entre los que queden. Reglas opcionales y serie: solo si las marcan los dos.
+- **Quién empieza**: abría siempre quien creaba la sala. Ahora se sortea (`startingPlayer` en
+  `createMatch`) y en la revancha empieza, y elige campo, quien perdió.
+- **Mazo propio en red** (`peerDeck.ts`): el invitado manda su lista entera y el anfitrión la vuelve a
+  validar; si no cumple, juega con la baraja de su pueblo y se le avisa. El anfitrión no enseña la suya.
+- **Marcador y serie** (`src/store/duel.ts`): cuenta por rival, con un número al azar de cada navegador;
+  sobrevive a F5 y no cuenta dos veces la misma partida. Abandonar no suma a nadie.
+- **Cara a cara** (`src/pages/multiplayer/FaceOff.tsx`): nombre, título, rango y dorso; los nombres
+  salen también en la presentación de la batalla.
+- **Guardar la partida**: botón en el resultado; se abre en Aprender. Al acabar, el anfitrión manda la
+  cinta al invitado (antes no tenía repetición). La mano que cambiaba el invitado rompía la cinta: arreglado.
+- **El invitado no podía usar** cartas de reacción, obras de campo ni ascenso (faltaban en
+  `guestIntent.ts`). La reacción preparada del anfitrión se ve, pero no qué carta es.
+- **Motor**: una partida simulada baja de 258 a 223 ms (listas de cartas hechas en `stabilizeFormation`).
+  Idéntico en 98 partidas y 4.669 turnos.
+- **F92** (`e2e/partida-completa.spec.ts`): una partida entera contra la IA en la pantalla de verdad.
+- **Pruebas**: @@PRUEBAS
+- **Publicado**: @@
+
 ## Los comandantes hacen lo que prometen y la marea va por rondas (24 de diciembre de 2026, Claude) — VIGENTE
 
 - **Marea**: la fase iba por la paridad del turno, así que quien empezaba no tenía nunca Pleamar en
@@ -12,10 +37,18 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   reinfectar; Vaelith cuenta la Guardia prestada; Kaela nota los drenajes y Orén no le gasta la
   ocasión. Texto de Némesis aclarado: sus unidades «entran» con +1.
 - **Glosario**: «Drenar» explicado.
+- **La IA vuelve a ir rápida**: con las manos de diez, una partida simulada tardaba cinco veces más
+  que en la web (la Liga juega cientos). `movementReach`, `attackStance` y `nexusOutOfReach`
+  (`src/game/engine.ts`) calculan una vez lo que se repetía por casilla. Juega idéntico: 3.000
+  turnos comparados estado a estado.
+- **«Te toca»** (G7, fase 14): si llega tu turno en red y estás en otra ventana, suena una llamada
+  suave y parpadea la pestaña (`src/multiplayer/useYourTurnCall.ts`).
 - **Salas**: avisan si los dos jugadores tienen versiones distintas (`hasVersionGap` en
   `src/multiplayer/room.ts`).
-- **Pruebas**: tsc, eslint y vitest enteros; dos instantáneas de IA actualizadas (Fimbul y Marea).
-- **Publicado**: @@
+- **Pruebas**: tsc, eslint y vitest enteros (2.530); dos instantáneas de IA actualizadas (Fimbul y
+  Marea). Navegador: mazo, cámaras, manos, elecciones, arrastrar, liga, modo foto y una partida real
+  entre dos jugadores por internet.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## El Ataque que ves es el que golpea, y nadie se despliega en campo contrario (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -35,7 +68,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   ahora, siete las perdía la facción que se enseñaba o no acababan. Las 28 se ganan otra vez.
 - **Pruebas**: tsc, eslint y vitest enteros (2.481 en verde; 23 instantáneas de IA actualizadas, porque la
   regla de despliegue cambia las partidas); caza de estados imposibles (316 partidas, 194.000 jugadas) limpia.
-- **Publicado**: no. En el commit `4940d80`.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Carpeta de Codex, 50 ideas nuevas y listas al día (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -74,7 +107,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas**: tsc, eslint y vitest enteros; instantánea de IA de Enanos, Jade, Samsara y Tercios
   actualizada (cambia el desempate de curas); caza de estados imposibles (395 partidas, 247.000
   jugadas) limpia.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Escrutar y descartar son elecciones de verdad, en las 28 facciones (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -100,7 +133,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
   tsc, eslint; instantánea de IA actualizada en las 22 facciones que escrutan o descartan; caza de
   estados imposibles (427 partidas, 254.000 jugadas) limpia; e2e `expansion-decisions` (6). Vista a
   1920×1080, 1366×768 y 975×810.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Colosos y Tercios hacen lo que dicen (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -127,7 +160,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas**: tsc, eslint, vitest (1100 + 1130). Instantánea de IA de Kalevala contra Colosos
   actualizada (cambia la partida, no la IA).
 - **Sigue**: Kalevala, Goblins y Corsarios.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Alba y Grillete hacen lo que dicen, y las elecciones se hacen en el tablero (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -160,7 +193,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - **Pruebas**: tsc, eslint, vitest, caza de estados imposibles limpia, e2e de elecciones a
   1920×1080, 1366×768 y 975×810.
 - **Sigue**: la misma revisión con Colosos, Tercios, Kalevala, Goblins y Corsarios.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Reparto sin rachas y mano llena de fuentes (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -181,7 +214,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - Las partidas duran más: de 49 a 63 medios turnos de media entre IA.
 - Partidas de ejemplo de Aprender vueltas a elegir (Nexos a 14). La prueba de invariantes cuenta
   ahora por carta: las resucitadas estrenan identificador y las hundidas esperan aparte.
-- **Publicado**: no.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Nexo nuevo: atacado, dañado y destruido (24 de diciembre de 2026, Claude) — VIGENTE
 
@@ -203,7 +236,7 @@ Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciemb
 - La chapa con la Vida ya no tapa la corona: la del rival va encima y la propia al pie.
 - Retirados `NexusCrown`, `NexusRupture`, `NexusFractures` y `nexusRubble` (están en Git). La
   columna de luz del Nexo propio se conserva igual.
-- **Publicado**: no. Solo en local, con los cuatro commits anteriores, mientras el propietario juega.
+- **Publicado**: sí, el 24 de diciembre de 2026 en `origin/main` (https://sefiro888.github.io/cronica-de-claude/).
 
 ## Multijugador de vuelta con Supabase nuevo (23 de diciembre de 2026, Claude) — VIGENTE
 

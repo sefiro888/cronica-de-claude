@@ -17,6 +17,14 @@ describe('privacidad del invitado (mejora 136)', () => {
     expect(view.sparkRandomState).toBeUndefined()
   })
 
+  it('la reacción preparada se ve sobre la mesa, pero no qué carta es', () => {
+    const state = { ...match, players: { ...match.players, player: { ...match.players.player, preparedReaction: drawn } } }
+    const view = guestMatchView(state)
+    expect(view.players.player.preparedReaction).toEqual({ instanceId: 'hidden-host-reaction-0', cardId: 'hidden-card' })
+    const guest = { ...match, players: { ...match.players, ai: { ...match.players.ai, preparedReaction: match.players.ai.hand[0]! } } }
+    expect(guestMatchView(guest).players.ai.preparedReaction).toEqual(match.players.ai.hand[0])
+  })
+
   it('los robos del anfitrión llegan sin carta ni identificador; los del invitado, intactos', () => {
     const own = match.players.ai.hand[0]!
     const view = guestMatchView({ ...match, animations: [

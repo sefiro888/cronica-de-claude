@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ASCENSIONS, type AscensionId } from '../game/optionalRules'
 
 // Los mensajes llegan de la red, por lo que los tipos de TypeScript no los validan.
 const id = z.string().min(1).max(200)
@@ -23,6 +24,10 @@ const action = z.discriminatedUnion('type', [
   z.object({ type: z.literal('devour-ally'), playerId: guest, attackerId: id, targetId: id }).strict(),
   z.object({ type: z.literal('attack-nexus'), playerId: guest, attackerId: id }).strict(),
   z.object({ type: z.literal('commander-power'), playerId: guest, target: target.optional() }).strict(),
+  // Reglas opcionales pactadas en la sala: sin esto el invitado no podía usarlas.
+  z.object({ type: z.literal('prepare-reaction'), playerId: guest, cardInstanceId: id }).strict(),
+  z.object({ type: z.literal('build-terrain'), playerId: guest, kind: z.enum(['cover', 'rubble']), position }).strict(),
+  z.object({ type: z.literal('ascend'), playerId: guest, ascension: z.custom<AscensionId>((value) => ASCENSIONS.some((entry) => entry.id === value)) }).strict(),
   z.object({ type: z.literal('end-turn'), playerId: guest }).strict(),
 ])
 

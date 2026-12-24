@@ -71,6 +71,17 @@ export const buildMatchLogExport = (options: MatchLogExportOptions) => {
   }
 }
 
+const plain = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+/**
+ * Guarda solo la partida, para mandársela a alguien (idea G8). Va sin los datos
+ * del equipo que lleva el registro de fallos: es para otra persona.
+ */
+export const downloadTape = (match: MatchState): void => {
+  const names = [match.players.player, match.players.ai].map(({ commanderId }) => plain(COMMANDER_BY_ID[commanderId]?.name ?? 'comandante'))
+  downloadJson(`cronicas-del-nexo-${names.join('-contra-')}-${new Date().toISOString().slice(0, 10)}.json`, { tape: currentTape() })
+}
+
 /** Genera y descarga el registro de la partida como archivo JSON. */
 export const downloadMatchLog = (options: MatchLogExportOptions): void => {
   downloadJson(`cronicas-partida-${new Date().toISOString().slice(0, 10)}-${options.match.seed}.json`, {

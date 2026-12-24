@@ -14,14 +14,14 @@ Tamaño orientativo de cada una: 🔹 pequeña · 🔷 mediana · 🟦 grande.
 
 ## Con tu amigo
 
-- G1 ⭐ 🔷 · **Tus mazos en red.** Hoy en las salas solo valen los mazos del juego; poder llevar los tuyos y los híbridos.
-- G2 ⭐ 🔹 · **Marcador entre los dos.** «Vais 7 a 5»: el juego recuerda cuántas ha ganado cada uno contra ese amigo.
-- G3 🔷 · **Serie al mejor de tres sin salir de la sala.** El que pierde elige escenario para la siguiente.
-- G4 🔹 · **Escenario a medias.** Cada uno propone uno y puede vetar uno del otro; el juego sortea entre los que quedan.
-- G5 🔷 · **Reglas opcionales acordadas.** Las diez de la escaramuza (flanqueo, fatiga, centro…), también en la sala si los dos aceptan.
-- G6 🔹 · **Cara a cara antes de empezar.** Los dos comandantes frente a frente con el nombre, el título, el rango y el dorso de cada jugador.
-- G7 ⭐ 🔹 · **«Te toca».** Si estás en otra ventana, la pestaña parpadea con tu turno y suena una llamada suave.
-- G8 🔷 · **Mandar la partida.** Un archivo pequeño con la partida entera, para que tu amigo la vea como repetición.
+- 🟢 G1 ⭐ 🔷 · **Tus mazos en red.** Hoy en las salas solo valen los mazos del juego; poder llevar los tuyos y los híbridos.
+- 🟢 G2 ⭐ 🔹 · **Marcador entre los dos.** «Vais 7 a 5»: el juego recuerda cuántas ha ganado cada uno contra ese amigo.
+- 🟢 G3 🔷 · **Serie al mejor de tres sin salir de la sala.** El que pierde elige escenario para la siguiente.
+- 🟢 G4 🔹 · **Escenario a medias.** Cada uno propone uno y puede vetar uno del otro; el juego sortea entre los que quedan.
+- 🟢 G5 🔷 · **Reglas opcionales acordadas.** Las diez de la escaramuza (flanqueo, fatiga, centro…), también en la sala si los dos aceptan.
+- 🟢 G6 🔹 · **Cara a cara antes de empezar.** Los dos comandantes frente a frente con el nombre, el título, el rango y el dorso de cada jugador.
+- 🟢 G7 ⭐ 🔹 · **«Te toca».** Si estás en otra ventana, la pestaña parpadea con tu turno y suena una llamada suave.
+- 🟢 G8 🔷 · **Mandar la partida.** Un archivo pequeño con la partida entera, para que tu amigo la vea como repetición.
 
 ## Cartas y colección
 

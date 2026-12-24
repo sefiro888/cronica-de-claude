@@ -3,6 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMatch, STARTER_DECKS, type AnimationEvent } from '../game'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
+import { useDecks } from '../store/decks'
+import { useDuel } from '../store/duel'
+import { currentTape, useMatchTape } from '../store/matchTape'
+import { tapeEnd } from '../game/tape'
 import { useNetworkStore } from '../store/network'
 import type { Room, RoomRole, RoomStatus } from './room'
 import { OFFLINE_INTENT_MESSAGE, useNetworkSync } from './useNetworkSync'
@@ -62,6 +66,23 @@ describe('presentación de partidas en red', () => {
     renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
     receive('intent', { kind: 'action', action: { type: 'end-turn', playerId: 'ai' } })
     expect(useMatchStore.getState().match?.activePlayer).toBe('player')
+  })
+
+  it('las jugadas de las reglas opcionales también llegan al motor', () => {
+    const initial = { ...match(), activePlayer: 'ai' as const }
+    useMatchStore.getState().startFromMatch(initial)
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    for (const action of [
+      { type: 'prepare-reaction', playerId: 'ai', cardInstanceId: 'carta' },
+      { type: 'build-terrain', playerId: 'ai', kind: 'cover', position: { x: 1, y: 1 } },
+      { type: 'ascend', playerId: 'ai', ascension: 'bulwark' },
+    ]) receive('intent', { kind: 'action', action })
+    // Las rechaza el motor, que no tiene esas reglas activas, y no el filtro de la red.
+    const answers = send.mock.calls.filter(([event]) => event === 'error').map(([, text]) => text)
+    expect(answers).toHaveLength(3)
+    expect(answers).not.toContain('La petición recibida no es válida.')
+    expect(answers).not.toContain('El tipo de acción recibido no es válido.')
   })
 
   it('rechaza un tipo de acción desconocido sin interrumpir al anfitrión', () => {
@@ -154,5 +175,86 @@ describe('presentación de partidas en red', () => {
     expect(useMatchStore.getState().pendingAnimations).toEqual([])
     expect(useMatchStore.getState().lastPlay).toEqual([attack, death])
     expect(useMatchStore.getState().history).toEqual(['Ataque resuelto'])
+  })
+})
+
+describe('lo pactado en la sala llega a la mesa', () => {
+  const rival = { id: 'amigo', name: 'Leo', title: 'Aprendiz', rank: 'Recluta', deckId: STARTER_DECKS[1]!.id }
+  const pact = (over = {}) => useDuel.getState().begin('TESTX', rival, { arenas: ['fimbul'], rules: ['center'], series: true, ...over })
+  const current = () => useMatchStore.getState().match!
+  beforeEach(() => { useDuel.setState({ duel: undefined, rivals: {} }); useDecks.setState({ lists: [], active: {} }) })
+
+  it('el anfitrión siembra con el campo, las reglas y el mazo propio del invitado', () => {
+    pact()
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    const theirs = STARTER_DECKS[1]!
+    const swap = theirs.cards.filter((entry) => entry.cardId.startsWith('fuente'))[0]!
+    receive('deck', { deckId: theirs.id, cards: theirs.cards, deckName: 'La de Leo' })
+    expect(current().rules).toEqual(['center'])
+    expect(useNetworkStore.getState().scenario).toBe('fimbul')
+    expect([...current().players.ai.hand, ...current().players.ai.deck].filter((card) => card.cardId === swap.cardId)).toHaveLength(swap.count)
+    expect(send).toHaveBeenCalledWith('state', expect.objectContaining({ scenario: 'fimbul', series: true }))
+  })
+
+  it('un mazo tramposo se cambia por la baraja y se le avisa', () => {
+    pact()
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('deck', { deckId: STARTER_DECKS[1]!.id, cards: [{ cardId: STARTER_DECKS[1]!.cards[0]!.cardId, count: 50 }] })
+    expect(current().players.ai.hand).toHaveLength(10)
+    expect(send).toHaveBeenCalledWith('error', expect.stringContaining('baraja de tu facción'))
+  })
+
+  it('el anfitrión no le manda al invitado la lista de su mazo; el invitado sí al anfitrión', () => {
+    for (const [index, role] of (['host', 'guest'] as const).entries()) {
+      const deck = STARTER_DECKS[index]!
+      useDecks.setState({ lists: [{ id: 'mia', name: 'La mía', deckId: deck.id, cards: deck.cards, versions: [] }], active: { [deck.id]: 'mia' } })
+      const { room, send } = fakeRoom(role)
+      renderHook(() => useNetworkSync(room, role, deck.id))
+      const sent = send.mock.calls.find(([event]) => event === 'deck')?.[1]
+      expect('cards' in sent).toBe(role === 'guest')
+      cleanup()
+    }
+  })
+
+  it('en la revancha empieza quien perdió, y elige el campo', () => {
+    pact({ arenas: ['fimbul', 'lago-kalevala'] })
+    const { room, receive } = fakeRoom('host')
+    const { result } = renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('deck', { deckId: STARTER_DECKS[1]!.id })
+    const first = current()
+    act(() => useDuel.getState().recordEnd(first.seed, true))
+    act(() => useMatchStore.setState({ match: { ...first, winner: 'player' } }))
+    receive('rematch', { arena: 'ciudadela-alba' })
+    act(() => result.current.requestRematch('puerta-profunda'))
+    expect(current().winner).toBeUndefined()
+    expect(current().activePlayer).toBe('ai')
+    expect(useNetworkStore.getState().scenario).toBe('ciudadela-alba')
+  })
+})
+
+describe('la partida guardada', () => {
+  it('al acabar, el invitado recibe la partida entera y puede volver a verla', () => {
+    const { room, receive, send } = fakeRoom('host')
+    useMatchStore.getState().startFromMatch(match())
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    // La mano que cambia el invitado también queda grabada: sin ella la repetición se rompía.
+    receive('intent', { kind: 'mulligan', ids: [match().players.ai.hand[0]!.instanceId] })
+    act(() => { useMatchStore.getState().dispatch({ type: 'end-turn', playerId: 'player' }) })
+    expect(send).not.toHaveBeenCalledWith('tape', expect.anything())
+    const last = useMatchStore.getState().match!
+    act(() => useMatchStore.setState({ match: { ...last, winner: 'player' } }))
+    const sent = send.mock.calls.find(([event]) => event === 'tape')?.[1]
+    expect(tapeEnd(sent.tape)).toMatchObject({ played: 2, state: { turn: 2, activePlayer: 'ai' } })
+    cleanup()
+
+    useMatchTape.setState({ opening: undefined, moves: [] })
+    const guest = fakeRoom('guest')
+    renderHook(() => useNetworkSync(guest.room, 'guest', STARTER_DECKS[1]!.id))
+    guest.receive('tape', { tape: { opening: {}, moves: [] } })
+    expect(currentTape()).toBeUndefined()
+    guest.receive('tape', JSON.parse(JSON.stringify(sent)))
+    expect(currentTape()?.moves).toHaveLength(2)
   })
 })

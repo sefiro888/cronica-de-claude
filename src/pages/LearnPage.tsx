@@ -122,7 +122,7 @@ function ReplayPanel({ focused }: { readonly focused: boolean }) {
   const open = async (file: File | undefined) => {
     if (!file) return
     const read = readTape(await file.text())
-    setNotice(read ? undefined : 'Ese archivo no lleva ninguna partida grabada. Vale el registro que se descarga al terminar una escaramuza.')
+    setNotice(read ? undefined : 'Ese archivo no lleva ninguna partida grabada. Vale el que se guarda al terminar una batalla con «Guardar la partida».')
     if (read) setTape(read)
   }
   const names = tape && [tape.opening.players.player, tape.opening.players.ai].map(({ commanderId }) => COMMANDER_BY_ID[commanderId]?.name ?? 'Comandante')
@@ -137,7 +137,7 @@ function ReplayPanel({ focused }: { readonly focused: boolean }) {
           {last && tape !== last && <button type="button" onClick={() => { setNotice(undefined); setTape(last) }}>Ver la última</button>}
           <label className={styles.fileButton}>
             <input type="file" accept="application/json,.json" onChange={(event) => { void open(event.target.files?.[0]); event.target.value = '' }} />
-            <span>Abrir un registro</span>
+            <span>Abrir una partida guardada</span>
           </label>
         </div>
       </div>
