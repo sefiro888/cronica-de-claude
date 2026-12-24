@@ -12,7 +12,7 @@ Encargo: [ENCARGO-CODEX-2026-12-24.md](ENCARGO-CODEX-2026-12-24.md). Rama
 | 5 · Retratos de segundos comandantes (19) | Completo |
 | 6 · Batería de navegador | Parcial |
 | 7 · Peso y velocidad de carga | ⬜ |
-| 8 · Música, tres pruebas | ⬜ |
+| 8 · Música, tres pruebas | Parcial |
 | 9 · Textos en inglés | ⬜ |
 | 10 · Guías técnicas | ⬜ |
 | 11 · Ronda continua | ⬜ |
@@ -60,5 +60,9 @@ Build corregido y verificado. Comparativa de 22 láminas con las diez incongruen
 ## 24 de diciembre · cierre del arte
 
 Las 69 láminas fundadoras y los 19 segundos comandantes están en 1024 × 1536 o más. Se compararon las 88 y se regeneraron el Leviatán, el Paladín, el Pegaso, la Dríade, el Centauro, el Elfo y la Savia por escenas o posturas repetidas. La comparativa antes/después muestra las 69 fundadoras. Los segundos comandantes son propuestas, sin conexión al juego. Se conservaron los SVG de respaldo.
+
+## 24 de diciembre · 8
+
+Tres temas de 70 s generados con Sound, normalizados y convertidos a Ogg Vorbis. Falta escuchar el empalme y confirmar continuidad perfecta. Se ha guardado el procedimiento en tools/audio/temas.
 
 <!-- Por cada bloque: fecha, qué se ha hecho, qué se ha probado, qué queda. -->
