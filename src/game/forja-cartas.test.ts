@@ -130,4 +130,12 @@ describe('forja · cartas', () => {
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
     expect(after.board.map(piece => piece.currentHealth)).toEqual([19, 19, 2]);
   });
+
+  it.each([
+    ['ingeniera-de-campo', 1],
+    ['bram-el-operario-de-la-prensa', 1],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
 });
