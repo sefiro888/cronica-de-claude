@@ -164,3 +164,7 @@ Siete casos adicionales cubren escudos propios, protección de ambos extremos, r
 ## Continuación del encargo
 
 El propietario retira el bloque 9 del alcance. La ejecución anterior de Orden se interrumpió antes de registrar un resultado y la batería general tampoco dejó un resumen final.
+
+## Traspaso para Claude
+
+Las ampliaciones de efectos de catorce facciones quedaron en commits separados. Pasaron 1309 pruebas en 27 archivos. TRASPASO-CODEX-PARA-CLAUDE.md reúne los entregables y pendientes. El bloque 9 queda retirado del alcance.
