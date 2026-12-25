@@ -88,11 +88,12 @@ export const actionDescription = (state: MatchState, action: GameAction, events:
     // turno." — un poder de comandante quedaba indistinguible de pasar el
     // turno, tanto en la Crónica como en el aviso central.
     const power = COMMANDER_BY_ID[player.commanderId]?.power
-    const name = power?.name ?? 'Poder de mando'
+    // Alguno ya se llama a gritos («¡Todos Fuera!»): no se le ponen dos veces.
+    const call = power?.name.startsWith('¡') ? power.name : `¡${power?.name ?? 'Poder de mando'}!`
     const target = spellTargetName(state, action.target)
     const dealt = damageDealt(events)
-    if (dealt > 0) return `¡${name}! Inflige ${dealt} de daño${target ? ` a ${target}` : ''}.`
-    return target ? `¡${name}! Alcanza a ${target}.` : `¡${name}!`
+    if (dealt > 0) return `${call} Inflige ${dealt} de daño${target ? ` a ${target}` : ''}.`
+    return target ? `${call} Alcanza a ${target}.` : call
   }
   if (action.type === 'prepare-reaction') return action.playerId === 'player' ? 'Preparas una reacción.' : 'El rival deja una reacción preparada.'
   if (action.type === 'build-terrain') return action.kind === 'cover' ? 'Se levanta una Cobertura en el campo.' : 'Se levantan unas Ruinas en el campo.'

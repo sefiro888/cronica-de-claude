@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { STARTER_DECKS } from '../src/game';
+import { COMMANDER_BY_ID, STARTER_DECKS } from '../src/game';
 
 for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
   test(`la sala de duelo enseña y permite elegir las facciones a ${width} × ${height}`, async ({ page }) => {
@@ -16,8 +16,11 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       await tile.click();
       await expect(tile).toHaveAttribute('aria-pressed', 'true');
       await expect(own.getByRole('heading', { name, exact: true })).toBeVisible();
+      // Con alto de sobra, las tres cartas insignia; en un portátil su sitio es para lo que hace el comandante.
       const cards = own.getByRole('group', { name: 'Cartas insignia' }).locator('img');
-      await expect(cards).toHaveCount(3);
+      if (height > 800) await expect(cards).toHaveCount(3);
+      const commander = COMMANDER_BY_ID[STARTER_DECKS.find((deck) => deck.name === name)!.commanderId]!;
+      await expect(own.getByText(commander.power.description)).toBeInViewport({ ratio: 1 });
       // El retrato grande también cuenta: a cuatro facciones les faltaba la cabeza.
       await expect.poll(() => own.locator('img').evaluateAll((elements) => elements.every((element) => (element as HTMLImageElement).complete && (element as HTMLImageElement).naturalWidth > 0))).toBe(true);
     }
