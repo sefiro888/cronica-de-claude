@@ -162,4 +162,21 @@ describe('duna · cartas', () => {
     const after = kit.act(kit.field({ faction: 'duna', player: { nexusHealth: 15, commanderId: 'khaeris-la-balanza' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(after.players.player.nexusHealth).toBe(23);
   });
+
+  it.each([
+    ['escriba-del-tribunal', 1],
+    ['heraldo-con-cabeza-de-ibis', 2],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
+
+  it.each([
+    ['pozo-escalonado', 2],
+  ] as const)('%s cura solo al Nexo aliado al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5)]);
+    const after = kit.endTurn(before);
+    expect(after.players.player.nexusHealth - before.players.player.nexusHealth).toBe(amount);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
+  });
 });
