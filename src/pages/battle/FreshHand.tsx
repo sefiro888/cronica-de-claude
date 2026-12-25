@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from 'react'
-import { CARD_BY_ID, FACTION_BY_ID, REFILL_HAND_SIZE, type FactionId } from '../../game'
+import { CARD_BY_ID, FACTION_BY_ID, type FactionId } from '../../game'
 import { FactionSigil } from '../../components/FactionSigil'
 import { activeBack } from '../../progress/cardBacks'
 import { useProgress } from '../../progress/store'
@@ -8,9 +8,9 @@ import { withBase } from '../../utils/assets'
 import styles from './FreshHand.module.css'
 
 /**
- * Quien se queda sin cartas que usar, o empieza el turno con una o dos, rehace la mano hasta diez. Se anuncia junto a su lado de
- * la mesa con el abanico que se está repartiendo: cada carta que sale del mazo
- * se va de aquí, así que se ve de un vistazo cuántas quedan por llegar.
+ * Quien se queda sin ninguna carta en la mano roba cinco. Se anuncia junto a su
+ * lado de la mesa con el abanico que se está repartiendo: cada carta que sale
+ * del mazo se va de aquí, así que se ve de un vistazo cuántas quedan por llegar.
  */
 export function FreshHand({ mine, total, left, faction, reducedMotion }: {
   readonly mine: boolean
@@ -38,10 +38,7 @@ export function FreshHand({ mine, total, left, faction, reducedMotion }: {
     </span>
     <span className={styles.copy}>
       <strong>Mano nueva</strong>
-      {/* Menos de diez: aún conservaba una o dos y la mano solo se completa. */}
-      <small>{total < REFILL_HAND_SIZE
-        ? mine ? `Te quedaban muy pocas cartas que usar: robas ${total}` : `Al rival le quedaban muy pocas cartas que usar y roba ${total}`
-        : mine ? `Te has quedado sin cartas que usar: robas ${total}` : `El rival se queda sin cartas que usar y roba ${total}`}</small>
+      <small>{mine ? `Te has quedado sin cartas: robas ${total}` : `El rival se queda sin cartas y roba ${total}`}</small>
     </span>
   </div>
 }

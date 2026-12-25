@@ -359,8 +359,8 @@ describe('Bug #27 — Pesadilla Mortal descarta de la mano enemiga y debilita a 
     });
     const result = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'pesadilla', position: { x: 2, y: 7 } });
     expect(result.ok).toBe(true);
-    // Era su última carta: la mano nueva son diez del mazo, y ninguna de las suyas se ha descartado.
-    expect(result.state.players.player.hand.map((card) => card.instanceId)).toEqual(state.players.player.deck.slice(0, 10).map((card) => card.instanceId));
+    // Era su última carta: la mano nueva son cinco del mazo, y ninguna de las suyas se ha descartado.
+    expect(result.state.players.player.hand.map((card) => card.instanceId)).toEqual(state.players.player.deck.slice(0, 5).map((card) => card.instanceId));
     expect(result.state.players.player.discard).toHaveLength(0);
     expect(result.state.players.ai.hand).toHaveLength(1);
     expect(result.state.players.ai.discard).toHaveLength(2);

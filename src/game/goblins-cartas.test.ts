@@ -113,6 +113,12 @@ describe('Goblins · Chispa', () => {
 });
 
 describe('Goblins · Petardazo', () => {
+  it.each([['probador-voluntario', 2], ['chispa-rata-del-taller', 1], ['gordo-maestro-del-barril-cohete', 2], ['jabali-cohete-desbocado', 1], ['murcielago-del-taller-roto', 1], ['tuk-cocinero-de-explosiones', 2]] as const)(
+    '%s estalla por %i, también contra los suyos', (id, amount) => {
+      const blown = hit(goblins({ board: [mine('x', id, 3, 4, { currentHealth: 1 }), ally('a', 3, 5, { currentHealth: 9 }), dummy('v', 4, 4), dummy('d', 3, 3)], state: { activePlayer: 'ai' } }), 'd', 'x');
+      expect([find(blown, 'x'), ...lives(blown, 'a', 'v')]).toEqual([undefined, 9 - amount, 30 - amount]);
+    });
+
   it('al caer hiere a todas las unidades de al lado, tuyas y del rival, con la cifra de su carta', () => {
     for (const card of Object.values(CARD_BY_ID).filter(({ faction, rules, type }) => faction === 'goblins' && type !== 'instant' && rules.includes('Petardazo') && !rules.includes('gana Petardazo'))) {
       const amount = Number(/inflige (\d) de daño (?:a todas|en vez)/.exec(card.rules)?.[1] ?? 2);

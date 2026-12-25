@@ -6,9 +6,9 @@ export const UNSEEN_CARD = 'carta-sin-ver'
 
 /**
  * Cómo ve la IA el resultado de vaciar su mano mientras planea. Al simular la
- * jugada, el motor ya reparte las diez cartas de verdad, y mirarlas sería
+ * jugada, el motor ya reparte las cinco cartas de verdad, y mirarlas sería
  * hacer trampa; pero cortar ahí el plan le haría no ver un remate que venía
- * después de su última carta. Se quedan como diez cartas boca abajo: cuentan
+ * después de su última carta. Se quedan como cinco cartas boca abajo: cuentan
  * como mano, no se pueden jugar y el turno se sigue pensando.
  */
 export const withUnseenRefill = (before: MatchState, after: MatchState, me: PlayerId): MatchState => {

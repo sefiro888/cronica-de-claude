@@ -133,7 +133,7 @@ describe('Mejora 41 · Hongos según su dosier', () => {
 
   it('Ecos de la Comunidad roba 1, y 2 con una red de tres piezas', () => {
     const small = cast(table('hongos-ecos-de-la-comunidad', [piece('a', NODE, 'player', 3, 6), piece('b', NODE, 'player', 4, 6)]));
-    // Se cuentan los robos y no la mano: al vaciarse entran las diez de la regla.
+    // Se cuentan los robos y no la mano: al vaciarse entran las cinco de la regla.
     const draws = (state: MatchState) => state.animations.filter((event) => event.effectId === 'draw-card').length;
     expect(draws(small)).toBe(1);
     const large = cast(table('hongos-ecos-de-la-comunidad', [piece('a', NODE, 'player', 3, 6), piece('b', NODE, 'player', 4, 6), piece('c', NODE, 'player', 5, 6)]));

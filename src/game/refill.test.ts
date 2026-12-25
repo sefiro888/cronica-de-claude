@@ -28,12 +28,13 @@ const playSource = (state: MatchState, playerId: PlayerId = 'player') => {
 }
 const refills = (state: MatchState) => state.animations.filter((event) => event.effectId === REFILL_EFFECT)
 
-describe('sin cartas en la mano se roban diez', () => {
-  it('al jugar la última carta entran diez del mazo, en su orden y en el acto', () => {
+describe('sin ninguna carta en la mano se roban cinco', () => {
+  it('al jugar la última carta entran cinco del mazo, en su orden y en el acto', () => {
     const state = table({ hand: cards('fuente', 1, 'fuente-furia'), deck: cards('mazo', 20) })
     const after = playSource(state)
+    expect(REFILL_HAND_SIZE).toBe(5)
     expect(after.players.player.hand).toEqual(state.players.player.deck.slice(0, REFILL_HAND_SIZE))
-    expect(after.players.player.deck).toHaveLength(10)
+    expect(after.players.player.deck).toHaveLength(15)
     expect(refills(after).map((event) => event.targetId)).toEqual(after.players.player.hand.map((card) => card.instanceId))
     expect(after.activePlayer).toBe('player')
   })
@@ -44,65 +45,58 @@ describe('sin cartas en la mano se roban diez', () => {
     expect(refills(after)).toHaveLength(0)
   })
 
-  it('una mano solo de fuentes cuenta como vacía: las que sobran van al cementerio y entran diez', () => {
+  it('las fuentes cuentan como cartas: con una en la mano no se reparte nada, ni se pierde', () => {
     const state = table({
-      hand: [{ instanceId: 'ultima', cardId: 'sabueso-brasa' }, ...cards('fuente', 3, 'fuente-furia')], deck: cards('mazo', 20),
+      hand: [{ instanceId: 'ultima', cardId: 'sabueso-brasa' }, ...cards('fuente', 1, 'fuente-furia')], deck: cards('mazo', 20),
       resources: [{ instanceId: 'f', cardId: 'fuente-furia', faction: 'fury', exhausted: false }],
     })
-    // Jugar una fuente con otra carta aún en la mano no cambia nada.
-    expect(refills(playSource(state))).toHaveLength(0)
     const after = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'ultima', position: { x: 2, y: 7 } }).state
-    expect(after.players.player.hand).toEqual(state.players.player.deck.slice(0, REFILL_HAND_SIZE))
-    expect(after.players.player.discard.map((card) => card.instanceId)).toEqual(['fuente-0', 'fuente-1', 'fuente-2'])
+    expect([after.players.player.hand.map((card) => card.instanceId), after.players.player.discard]).toEqual([['fuente-0'], []])
+    expect(refills(after)).toHaveLength(0)
+    // Al jugar también la fuente, la mano ya está a cero.
+    expect(refills(playSource(after))).toHaveLength(REFILL_HAND_SIZE)
   })
 
-  describe('al empezar el turno con una o dos cartas que usar', () => {
+  describe('el robo de cada turno', () => {
     const start = (hand: CardInstance[], deck = cards('mazo', 20)) =>
       applyAction(table({}, { hand, deck, discard: [] }), { type: 'end-turn', playerId: 'player' }).state
 
-    it('se conservan y se roba hasta diez; las fuentes sueltas van al cementerio', () => {
-      const after = start([...cards('suelta', 2), ...cards('fuente', 3, 'fuente-furia')])
-      const { hand, discard } = after.players.ai
-      expect(hand).toHaveLength(REFILL_HAND_SIZE)
-      expect(hand.slice(0, 2).map((card) => card.instanceId)).toEqual(['suelta-0', 'suelta-1'])
-      expect(discard.map((card) => card.instanceId)).toEqual(['fuente-0', 'fuente-1', 'fuente-2'])
-      expect(refills(after)).toHaveLength(8)
+    it('es siempre una carta, tengas las que tengas', () => {
+      for (const kept of [1, 2, 3, 8]) {
+        const after = start(cards('suelta', kept))
+        expect(after.players.ai.hand.map((card) => card.instanceId)).toEqual([...cards('suelta', kept).map((card) => card.instanceId), 'mazo-0'])
+        expect(refills(after)).toHaveLength(0)
+      }
     })
 
-    it('con tres ya no: se roba una, como siempre', () => {
-      const after = start([...cards('suelta', 3), ...cards('fuente', 1, 'fuente-furia')])
-      expect(after.players.ai.hand).toHaveLength(5)
-      expect(refills(after)).toHaveLength(0)
+    it('a quien solo tiene fuentes le llega su primera carta de acción, y el resto del mazo no se mueve', () => {
+      const deck = [...cards('esencia', 2, 'fuente-furia'), ...cards('mazo', 3)]
+      const after = start(cards('fuente', 2, 'fuente-furia'), deck)
+      expect(after.players.ai.hand.map((card) => card.instanceId)).toEqual(['fuente-0', 'fuente-1', 'mazo-0'])
+      expect(after.players.ai.deck.map((card) => card.instanceId)).toEqual(['esencia-0', 'esencia-1', 'mazo-1', 'mazo-2'])
+      // Con algo que usar en la mano, manda el orden del mazo.
+      expect(start([...cards('fuente', 1, 'fuente-furia'), ...cards('suelta', 1)], deck).players.ai.hand.at(-1)?.instanceId).toBe('esencia-0')
+      // Y si no queda ninguna carta de acción, una fuente.
+      expect(start(cards('fuente', 1, 'fuente-furia'), cards('esencia', 2, 'fuente-furia')).players.ai.hand.at(-1)?.instanceId).toBe('esencia-0')
     })
-
-    it('se roba lo que haya, sin inventar cartas', () => {
-      expect(start(cards('suelta', 1), cards('mazo', 3)).players.ai.hand).toHaveLength(4)
-    })
-  })
-
-  it('sin nada que robar, las fuentes se quedan en la mano', () => {
-    const hand = [{ instanceId: 'ultima', cardId: 'sabueso-brasa' }, ...cards('fuente', 2, 'fuente-furia')]
-    const resources = [{ instanceId: 'f', cardId: 'fuente-furia', faction: 'fury' as const, exhausted: false }]
-    const after = applyAction(table({ hand, deck: [], discard: [], resources }), { type: 'play-card', playerId: 'player', cardInstanceId: 'ultima', position: { x: 2, y: 7 } }).state
-    expect(after.players.player.hand).toHaveLength(2)
   })
 
   it('vale igual para el rival, también si se queda sin mano en tu turno', () => {
     const own = playSource(table({}, { hand: cards('fuente', 1, 'fuente-furia'), deck: cards('mazo', 12) }, { activePlayer: 'ai' }), 'ai')
-    expect(own.players.ai.hand).toHaveLength(10)
+    expect(own.players.ai.hand).toHaveLength(REFILL_HAND_SIZE)
     const state = table({
       hand: [{ instanceId: 'pesadilla', cardId: 'pesadilla-mortal' }, ...cards('otra', 1)],
       resources: Array.from({ length: 6 }, (_, index) => ({ instanceId: `f-${index}`, cardId: 'fuente-sombra', faction: 'shadow' as const, exhausted: false })),
     }, { hand: cards('suya', 2), deck: cards('mazo', 12) })
     const stripped = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'pesadilla', position: { x: 2, y: 7 } })
     expect(stripped.ok).toBe(true)
-    expect(stripped.state.players.ai.hand.map((card) => card.instanceId)).toEqual(cards('mazo', 10).map((card) => card.instanceId))
+    expect(stripped.state.players.ai.hand.map((card) => card.instanceId)).toEqual(cards('mazo', REFILL_HAND_SIZE).map((card) => card.instanceId))
   })
 
   it('si el mazo se acaba a medias baraja el cementerio, y con pocas cartas roba las que haya', () => {
     const recycled = playSource(table({ hand: cards('fuente', 1, 'fuente-furia'), deck: cards('mazo', 3), discard: cards('cementerio', 9) }))
-    expect(recycled.players.player.hand).toHaveLength(10)
-    expect([recycled.players.player.deck.length, recycled.players.player.discard.length]).toEqual([2, 0])
+    expect(recycled.players.player.hand).toHaveLength(REFILL_HAND_SIZE)
+    expect([recycled.players.player.deck.length, recycled.players.player.discard.length]).toEqual([7, 0])
     const last = playSource(table({ hand: cards('fuente', 1, 'fuente-furia'), deck: cards('mazo', 2), discard: [] }))
     expect(last.players.player.hand).toHaveLength(2)
     const none = playSource(table({ hand: cards('fuente', 1, 'fuente-furia'), deck: [], discard: [] }))
@@ -131,17 +125,11 @@ describe('la IA y la mano nueva', () => {
     resources: [{ instanceId: 'f', cardId: 'fuente-furia', faction: 'fury', exhausted: false }],
   })
 
-  it('también si a la última carta la acompañan fuentes', () => {
-    const state = lastCard()
-    const flooded = { ...state, players: { ...state.players, player: { ...state.players.player, hand: [...state.players.player.hand, ...cards('fuente', 2, 'fuente-furia')] } } }
-    expect(chooseNextAiAction(flooded, new Set(), 'normal', 'player')).toMatchObject({ type: 'play-card', cardInstanceId: 'ultima' })
-  })
-
-  it('planea con diez cartas boca abajo, sin saber cuáles son', () => {
+  it('planea con cinco cartas boca abajo, sin saber cuáles son', () => {
     const state = lastCard()
     const after = applyAction(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'ultima', position: { x: 2, y: 7 } })
     const seen = withUnseenRefill(state, after.state, 'player')
-    expect(seen.players.player.hand).toHaveLength(10)
+    expect(seen.players.player.hand).toHaveLength(REFILL_HAND_SIZE)
     expect(seen.players.player.hand.every((card) => card.cardId === UNSEEN_CARD)).toBe(true)
     expect(seen.players.player.deck).toBe(state.players.player.deck)
   })
@@ -154,6 +142,6 @@ describe('la IA y la mano nueva', () => {
 
   it('el consejo lo cuenta con sus palabras', () => {
     const advice = expertAdvice(lastCard(), { type: 'play-card', playerId: 'player', cardInstanceId: 'ultima', position: { x: 2, y: 7 } }, 'player', () => 'c1')
-    expect(advice.reason).toContain('te deja sin cartas que usar y robas 10 cartas nuevas')
+    expect(advice.reason).toContain('te deja sin cartas en la mano y robas 5 nuevas')
   })
 })

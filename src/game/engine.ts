@@ -30,8 +30,8 @@ import { createGate, extraGateSource, hasGateSpace } from './gates';
 import { grantPetardazoAll, sparkEffects, startSpark, type SparkFace } from './goblins';
 import { besideLegend, hasGuard, hasKeyword, pieceDefinition } from './pieceRules';
 import {
-  leaderAfterDeath, leaderAfterDesertion, leaderAfterHit, leaderAfterMove, leaderAfterSpell, leaderDecisionCells, leaderGrantsImpulse, leaderMovement,
-  leaderPowerBlock, leaderSoftens, leaderTurnEnd, leaderTurnStart, resolveLeaderChoice, resolveLeaderPower, sparesOwnFromBlast, spendLeader, takesShortcut, type LeaderTools,
+  leaderAfterDeath, leaderAfterDesertion, leaderAfterHit, leaderAfterMove, leaderAfterSpell, leaderDecisionCells, leaderEntryShield, leaderGrantsImpulse, leaderMovement,
+  leaderPowerBlock, leaderTurnEnd, leaderTurnStart, resolveLeaderChoice, resolveLeaderPower, sparesOwnFromBlast, spendLeader, takesShortcut, type LeaderTools,
 } from './secondCommanders';
 import { continuousHealthBonus, dischargeLine, formationActive, hasDischarge, hasFormation } from './tercios';
 import { payMana, planManaPayment, restoreMana } from './mana';
@@ -66,10 +66,8 @@ import type {
 } from './types';
 
 export const OPENING_HAND_SIZE = 10;
-/** Cartas que se roban al quedarse sin mano (regla del propietario, 23 de diciembre de 2026). */
-export const REFILL_HAND_SIZE = 10;
-/** Con esto o menos para usar al empezar el turno, la mano se rehace. */
-export const LEAN_HAND_SIZE = 2;
+/** Cartas que se roban al quedarse sin ninguna (regla del propietario: fueron diez hasta el 25 de diciembre de 2026). */
+export const REFILL_HAND_SIZE = 5;
 /** Marca los robos de esa mano nueva, para que la mesa los presente juntos. */
 export const REFILL_EFFECT = 'hand-refill';
 
@@ -308,22 +306,10 @@ const drawInternal = (state: MatchState, playerId: PlayerId, refill = false): Ma
   });
 };
 
-/** Cartas de la mano que no son fuentes: las que de verdad se pueden usar. */
-export const usableCards = (hand: readonly CardInstance[]): number =>
-  hand.filter((card) => CARD_BY_ID[card.cardId]?.type !== 'mana').length;
-
-/** Una mano solo de fuentes cuenta como vacía: se juega una por turno y se quedaban atascadas sin nada más que hacer. */
-const ranOutOfCards = (before: readonly CardInstance[], after: readonly CardInstance[]): boolean =>
-  (before.length > 0 && after.length === 0) || (usableCards(before) > 0 && usableCards(after) === 0);
-
-/** Rehace la mano hasta diez. Las fuentes que sobran van al cementerio: guardarlas la hacía crecer hasta veinte cartas. */
+/** Reparte la mano de quien se ha quedado sin ninguna carta. */
 const drawFreshHand = (state: MatchState, playerId: PlayerId): MatchState => {
-  const player = state.players[playerId];
-  const isSource = (card: CardInstance) => CARD_BY_ID[card.cardId]?.type === 'mana';
-  const kept = player.hand.filter((card) => !isSource(card));
-  let next = kept.length === player.hand.length ? state
-    : withPlayer(state, playerId, { ...player, hand: kept, discard: [...player.discard, ...player.hand.filter(isSource)] });
-  for (let size = kept.length; size < REFILL_HAND_SIZE; size += 1) {
+  let next = state;
+  for (let size = 0; size < REFILL_HAND_SIZE; size += 1) {
     const { deck, discard } = next.players[playerId];
     if (!deck.length && (!discard.length || hasRule(next, 'fatigue'))) break;
     next = drawInternal(next, playerId, true);
@@ -332,11 +318,15 @@ const drawFreshHand = (state: MatchState, playerId: PlayerId): MatchState => {
 };
 
 /**
- * Quien se queda sin cartas que usar roba diez en el acto, en su turno o en el
- * del rival, y las fuentes que le sobren van al cementerio. Solo al vaciarse: un tablero preparado con la mano vacía (las
- * lecciones, por ejemplo) no reparte nada. Se roba lo que haya; si el mazo se
- * acaba a medias, el cementerio se baraja como siempre, y con la fatiga
- * activa la mano nueva se detiene ahí en vez de herir a su dueño.
+ * Quien gasta o pierde su última carta roba cinco en el acto, en su turno o en
+ * el del rival. Solo con la mano a cero de verdad, y las fuentes cuentan como
+ * cartas: antes también saltaba con una o dos, o con solo fuentes, y el tablero
+ * se llenaba de criaturas (regla del propietario, 25 de diciembre de 2026).
+ *
+ * Solo al vaciarse: un tablero preparado con la mano vacía (las lecciones, por
+ * ejemplo) no reparte nada. Se roba lo que haya; si el mazo se acaba a medias,
+ * el cementerio se baraja como siempre, y con la fatiga activa la mano nueva se
+ * detiene ahí en vez de herir a su dueño.
  */
 const refillEmptyHands = (before: MatchState, after: MatchState): MatchState => {
   let next = after;
@@ -344,24 +334,29 @@ const refillEmptyHands = (before: MatchState, after: MatchState): MatchState => 
     const player = next.players[playerId];
     const owesDraw = (match: MatchState) => match.pendingDecisions?.some((decision) => decision.owner === playerId && Boolean(decision.thenDraw));
     // «Escruta 2 y roba 1» con la última carta: aún falta el robo, así que la mano no está vacía del todo.
-    if (next.phase === 'finished' || owesDraw(next)
-      || !ranOutOfCards(before.players[playerId].hand, player.hand) && !(owesDraw(before) && usableCards(player.hand) === 0)) continue;
+    if (next.phase === 'finished' || player.hand.length || owesDraw(next)
+      || !before.players[playerId].hand.length && !owesDraw(before)) continue;
     if (!player.deck.length && (!player.discard.length || hasRule(next, 'fatigue'))) continue;
     next = drawFreshHand(next, playerId);
-    // Con las fuentes que se van queda pagado el descarte que estuviera pendiente: la mano nueva no se toca.
+    // Un descarte pendiente ya no tenía qué descartar: la mano nueva no se toca.
     if (next.pendingDecisions?.length) next = { ...next, pendingDecisions: next.pendingDecisions.filter((decision) => decision.kind !== 'discard' || decision.owner !== playerId) };
   }
   return next;
 };
 
 /**
- * El robo de cada turno. Una sola carta sin blanco bastaba para no quedarse
- * nunca «sin cartas»: se robaba de una en una mientras el rival estrenaba
- * manos de diez. Por eso con una o dos se rehace la mano, conservándolas.
+ * El robo de cada turno: una carta. A quien solo le quedan fuentes en la mano le
+ * llega la primera carta de acción de su mazo, porque otra fuente tampoco podría
+ * jugarla hasta el turno siguiente: uno de cada dieciséis turnos se iba así.
  */
 const drawForTurn = (state: MatchState, playerId: PlayerId): MatchState => {
-  const usable = usableCards(state.players[playerId].hand);
-  return usable > 0 && usable <= LEAN_HAND_SIZE ? drawFreshHand(state, playerId) : drawInternal(state, playerId);
+  const player = state.players[playerId];
+  const isSource = (card: CardInstance) => CARD_BY_ID[card.cardId]?.type === 'mana';
+  const at = player.hand.length && player.hand.every(isSource) ? player.deck.findIndex((card) => !isSource(card)) : -1;
+  const wanted = player.deck[at];
+  return drawInternal(at > 0 && wanted
+    ? withPlayer(state, playerId, { ...player, deck: [wanted, ...player.deck.slice(0, at), ...player.deck.slice(at + 1)] })
+    : state, playerId);
 };
 
 export const drawCard = (state: MatchState, playerId: PlayerId = state.activePlayer): ActionResult => {
@@ -1012,10 +1007,10 @@ const grantChampionGesta = (state: MatchState, pieceId: string, ignoreTurnLimit 
   }
   next = enqueue(next, { type: 'spell', actorId: pieceId, targetId: pieceId, to: target.position, cardId: target.cardId, faction: 'alba',
     effectId: result.becameLegend ? 'alba-leyenda' : 'alba-gesta', durationMs: result.becameLegend ? 420 : 260 });
+  const ysolde = next.players[target.owner].commanderId === 'ysolde-la-que-reune-pueblos';
+  if (ysolde) next = LEADER_TOOLS.shield(next, pieceId, 1);
   if (result.becameLegend) {
-    if (next.players[target.owner].commanderId === 'ysolde-la-que-reune-pueblos') {
-      next = resolveDrawAndDiscard(next, target.owner, 1, 0);
-    }
+    if (ysolde) next = resolveDrawAndDiscard(next, target.owner, 1, 0);
     const halls = next.board.filter((piece) => piece.owner === target.owner && speaksAs(piece, 'salon-de-las-gestas')).length;
     if (halls > 0) next = healNexus(next, target.owner, halls * 3);
   }
@@ -1071,10 +1066,6 @@ const damagePieceDetailed = (
       && piece.colososTriggeredOnTurn !== state.turn && distance(piece.position, target.position) === 1
       && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-guard-ally')) : undefined;
   if (guardian) reducedBy = Math.min(amount, reducedBy + 1);
-  // Melanto: el barro quita 1 a cada golpe, pero ninguno se queda en nada por él.
-  const softened = !loseHealthDirectly && amount - reducedBy > 1 ? leaderSoftens(state, target) : 0;
-  const spentReduction = reducedBy;
-  reducedBy += softened;
   const shield = target.statuses.find((status) => status.kind === 'shielded');
   const absorbedByShield = !loseHealthDirectly && shield?.kind === 'shielded' ? Math.min(amount - reducedBy, shield.amount) : 0;
   let finalAmount = amount - reducedBy - absorbedByShield;
@@ -1083,7 +1074,7 @@ const damagePieceDetailed = (
   const protectedFormation = state.players[target.owner].formationInvulnerableTurn === state.turn && hasFormation(target) && formationActive(state, target);
   if (lastSquare || protectedFormation) finalAmount = Math.min(finalAmount, Math.max(0, target.currentHealth - 1));
   let next: MatchState =
-    spentReduction > (guardian ? 1 : 0)
+    reducedBy > (guardian ? 1 : 0)
       ? updatePiece(state, pieceId, (piece) => ({ ...piece, reductionUsedOnTurn: state.turn }))
       : state;
   if (guardian) next = updatePiece(next, guardian.instanceId, (piece) => ({ ...piece, colososTriggeredOnTurn: state.turn }));
@@ -3343,6 +3334,7 @@ const deployPiece = (
     nerithShield,
     ownShieldEffect?.kind === 'passive' ? ownShieldEffect.value ?? 1 : 0,
     marnakShield,
+    leaderEntryShield(state, playerId, card),
   );
   const asterinShield = shieldAmount > 0;
   // Borrán, Yunque Vivo: sus estructuras entran más duras de lo que dice la carta.
@@ -3960,7 +3952,7 @@ const applyOnAttackExtras = (
     }
   }
 
-  if (defenderIsUnit && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'freeze-on-damage')) {
+  if (dealt > 0 && defenderIsUnit && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'freeze-on-damage')) {
     next = addStatus(next, defenderId!, 1);
   }
   const rawFreeze = card.effects.find((effect) => effect.kind === 'freeze' && effect.trigger === 'attack');
@@ -4444,7 +4436,8 @@ const resolveAttackOnPiece = (
       next = updatePiece(next, attackerId, (piece) => growForever({ ...piece, currentHealth: maximumPieceHealth(piece) }, 1));
     }
   }
-  next = applyOnAttackExtras(next, playerId, attackerId, card, amount, defenderId, defenderPosition);
+  // «Cuando daña» mira el daño que llega de verdad: un escudo entero lo deja en nada.
+  next = applyOnAttackExtras(next, playerId, attackerId, card, hit.dealt, defenderId, defenderPosition);
   next = applyMalacharDrain(next, playerId);
   const executioner = next.board.find((piece) => piece.instanceId === attackerId);
   if (defensoraCayo && defenderCard?.type === 'unit' && hit.dealt >= hit.healthBefore && executioner

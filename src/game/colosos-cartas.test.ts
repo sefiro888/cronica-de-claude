@@ -8,7 +8,7 @@ import type { BoardPiece, MatchState } from './types';
 /** La Era de los Colosos, carta a carta: cada prueba sale del TEXTO de la carta, no del código. */
 const colosos = ({ hand = [], player, ...options }: Omit<FieldOptions, 'faction'>) => field({ faction: 'colosos', ...options,
   player: { commanderId: 'turia-la-madre-de-la-manada', ...player }, hand: [...hand, SPARE] });
-/** Carta que se queda en la mano: sin ella, quedarse a cero robaría diez y taparía lo que se mide. */
+/** Carta que se queda en la mano: sin ella, quedarse a cero robaría cinco y taparía lo que se mide. */
 const SPARE = 'mamut-el-viejo-colmillo';
 const drawn = (state: MatchState) => handIds(state).length - 1;
 const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'player', x, y, extra);
@@ -50,6 +50,14 @@ describe('Colosos · la cadena', () => {
     expect(dealt(colosos({ board: pack }), 'raptor', 'd')).toBe(alone);
     expect(dealt(colosos({ board: [...pack, mine('b', 'cria-de-cazador', 2, 4)] }), 'raptor', 'd')).toBe(alone + 1);
     expect(dealt(colosos({ board: [...pack, mine('b', 'cria-de-cazador', 2, 4), mine('c', 'cria-de-cazador', 4, 4)] }), 'raptor', 'd')).toBe(alone + 1);
+  });
+
+  it('Pelecanimimo: Impulso el turno en que entra, y Manada', () => {
+    const id = 'pelecanimimo-de-las-hoyas';
+    const entered = deploy(colosos({ hand: [id] }), id, 3);
+    expect(moves(entered, byCard(entered, id).instanceId).length).toBeGreaterThan(0);
+    const board = [mine('p', id, 3, 5), dummy('d', 3, 4)];
+    expect([dealt(colosos({ board }), 'p', 'd'), dealt(colosos({ board: [...board, mine('b', 'cria-de-cazador', 2, 4)] }), 'p', 'd')]).toEqual([atk(id), atk(id) + 1]);
   });
 
   it('el Superdepredador crece al matar, pasa Hambre si no ataca y puede comerse a los suyos', () => {

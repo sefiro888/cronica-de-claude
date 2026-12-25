@@ -40,8 +40,8 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [390, 844]] as const) 
     await page.screenshot({ path: `tools/captures/duelos-y-poderes/chispa-${width}.png` });
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('cronicas-nexo-match')!).state.match);
     expect(saved.pendingSpark).toBeUndefined();
-    // Era su única carta: el Chispazo se gasta y llega la mano nueva de diez.
-    expect(saved.players.player.hand).toHaveLength(10);
+    // Era su única carta: el Chispazo se gasta y llega la mano nueva de cinco.
+    expect(saved.players.player.hand).toHaveLength(5);
     expect(saved.players.player.hand.map((entry: { instanceId: string }) => entry.instanceId)).not.toContain('chispazo');
     expect(saved.players.player.resources[0].exhausted).toBe(true);
     expect(saved.sparkRandomState).toBe(rolled.state.sparkRandomState);

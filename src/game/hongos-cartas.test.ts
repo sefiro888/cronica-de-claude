@@ -81,6 +81,18 @@ describe('Hongos · la red', () => {
 });
 
 describe('Hongos · al entrar', () => {
+  it('Sanador cura 2 y Tejedor de Filamentos da +1/+1 para siempre, solo dentro de su red', () => {
+    const board = [node('a', 3, 6, { currentHealth: 1 }), node('b', 3, 5), node('lejos', 0, 0), stranger('s', 2, 7)];
+    const healer = deploy(hongos({ hand: ['hongos-sanador-de-la-comunidad'], board }), 'hongos-sanador-de-la-comunidad', 3);
+    expect(options(healer)).not.toContain('lejos');
+    expect(options(healer)).not.toContain('s');
+    expect(life(choose(healer, { pieceId: 'a' }), 'a')).toBe(Math.min(3, NODE.health!));
+    const weaver = deploy(hongos({ hand: ['hongos-tejedor-de-filamentos'], board }), 'hongos-tejedor-de-filamentos', 3);
+    expect([...options(weaver)].sort()).toEqual(['a', 'b']);
+    const grown = nextTurn(choose(weaver, { pieceId: 'b' }));
+    expect([currentAttack(grown, get(grown, 'b')), life(grown, 'b')]).toEqual([NODE.attack! + 1, NODE.health! + 1]);
+  });
+
   it('Barquero, Reina y Tejedor ofrecen solo otras unidades de su red', () => {
     const board = [node('a', 3, 6), node('b', 3, 5), bridge('p', 4, 6), node('lejos', 0, 0), stranger('s', 2, 7)];
     const ferry = deploy(hongos({ hand: ['barquero-del-rio-ciego'], board }), 'barquero-del-rio-ciego', 3);

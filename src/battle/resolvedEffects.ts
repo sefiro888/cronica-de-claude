@@ -111,12 +111,12 @@ const eventResult = (event: AnimationEvent): PlateResult | undefined => {
   }
 }
 
-const refillResult = (amount: number): PlateResult => ({ label: 'Mano nueva', keyword: 'robo', metric: `+${amount}`, text: `Sin cartas que usar: roba ${amount}` })
+const refillResult = (amount: number): PlateResult => ({ label: 'Mano nueva', keyword: 'robo', metric: `+${amount}`, text: `Sin cartas en la mano: roba ${amount}` })
 
 export const resolvedEffectsFor = (before: MatchState, after: MatchState, events: readonly AnimationEvent[]): readonly ResolvedEffect[] => {
   let caster: AnimationEvent | undefined
   const plates = events.flatMap((event, index): ResolvedEffect[] => {
-    // Una mano nueva son diez robos iguales: se cuenta una vez, con su número.
+    // Una mano nueva son cinco robos iguales: se cuenta una vez, con su número.
     const refill = event.effectId === REFILL_EFFECT
     if (refill && events.slice(0, index).some((other) => other.effectId === REFILL_EFFECT && other.actorId === event.actorId)) return []
     if (event.cast || event.type === 'attack' || event.type === 'summon') caster = event

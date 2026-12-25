@@ -43,13 +43,11 @@ describe('Escrutar', () => {
   })
 
   it('con la última carta de la mano no llega la mano nueva hasta haber robado lo que tocaba', () => {
-    const casted = cast(table({ hand: ['rebusca-en-la-chatarra', 'fuente-goblin'] }), 'rebusca-en-la-chatarra')
-    expect(handOf(casted)).toEqual(['fuente-goblin'])
+    const casted = cast(table({ hand: ['rebusca-en-la-chatarra'] }), 'rebusca-en-la-chatarra')
+    expect(handOf(casted)).toEqual([])
     const [first, second] = options(casted)
-    expect(handOf(answer(casted, [first!, second!]))).toEqual(['fuente-goblin', 'oso-forestal'])
-    // Si lo robado es otra fuente, sigue sin haber nada que usar: ahora sí, mano nueva.
-    const sources = cast(table({ hand: ['rebusca-en-la-chatarra', 'fuente-goblin'], deck: ['fuente-goblin', ...DECK] }), 'rebusca-en-la-chatarra')
-    expect(handOf(answer(sources, options(sources))).length).toBeGreaterThan(2)
+    // Ha robado su carta: la mano ya no está vacía y no hay reparto.
+    expect(handOf(answer(casted, [first!, second!]))).toEqual(['oso-forestal'])
   })
 
   it('«al final de tu turno, escruta 1» se contesta en tu turno, y al contestar pasa solo', () => {
@@ -85,10 +83,11 @@ describe('Descartar', () => {
     expect(passed.activePlayer).toBe('ai')
   })
 
-  it('si te quedas sin nada que usar, la mano nueva no se toca', () => {
-    const casted = cast(field({ faction: 'arcane', deck: ['fuente-goblin', 'fuente-goblin', ...DECK, ...DECK], hand: ['eco-cronomante', 'fuente-goblin'] }), 'eco-cronomante')
+  it('si al descartar te quedas sin cartas, la mano nueva llega entera', () => {
+    const casted = deploy(field({ faction: 'arcane', deck: ['fuente-goblin', ...DECK, ...DECK], hand: ['merek-el-lector-del-deshielo'] }), 'merek-el-lector-del-deshielo', 3)
     expect(pending(casted)).toBeUndefined()
-    expect(handOf(casted)).toHaveLength(10)
+    expect(casted.players.player.discard.map(({ cardId }) => cardId)).toContain('fuente-goblin')
+    expect(handOf(casted)).toEqual([...DECK, ...DECK].slice(0, 5))
   })
 })
 

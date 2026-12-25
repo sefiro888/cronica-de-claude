@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { field, hit, status, unit } from './cardTestKit';
 import { CARDS } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, getValidMoves } from './engine';
@@ -71,7 +72,21 @@ const arena = (board: BoardPiece[], patch: (state: MatchState) => MatchState = (
   return patch({ ...base, phase: 'main', activePlayer: 'player', turn: 4, board, terrain: [] });
 };
 
+it('ninguna carta con habilidad se queda sin una prueba que la nombre', () => {
+  const folder = join(process.cwd(), 'src/game');
+  const tests = readdirSync(folder).filter((file) => file.endsWith('.test.ts')).map((file) => readFileSync(join(folder, file), 'utf8')).join('\n');
+  expect(CARDS.filter((card) => card.effects.length > 0 && !tests.includes(card.id)).map(({ id }) => id)).toEqual([]);
+});
+
 describe('Mejora 254 · cartas corregidas', () => {
+  it('«Cuando daña a una unidad, la congela»: con el golpe parado por el escudo no hay hielo', () => {
+    for (const cardId of ['arana-de-escarcha-azul', 'tiburon-del-cielo-fractal', 'medusa-de-las-luces-frias']) {
+      const frozen = (amount: number) => status(hit(field({ faction: 'arcane', board: [unit('a', cardId, 'player', 3, 4),
+        unit('d', 'oso-forestal', 'ai', 3, 3, { currentHealth: 30, statuses: amount ? [{ kind: 'shielded', amount }] : [] })] }), 'a', 'd'), 'd', 'frozen');
+      expect([Boolean(frozen(0)), Boolean(frozen(9))], cardId).toEqual([true, false]);
+    }
+  });
+
   it('Arquera del Nilo: bajo Juicio sus ataques infligen 1 de daño adicional', () => {
     const board = () => [piece('arquera', 'arquera-del-nilo', 'player', 3, 5), piece('blanco', 'oso-forestal', 'ai', 3, 3, { currentHealth: 9 })];
     const attack = (state: MatchState) => applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'arquera', defenderId: 'blanco' });

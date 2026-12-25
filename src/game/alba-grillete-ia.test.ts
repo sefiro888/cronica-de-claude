@@ -21,7 +21,7 @@ const aimed = (options: FieldOptions, wanted: 'play-card' | 'commander-power' = 
 const KYROS = 'kyros-el-que-salio-del-laberinto';
 const NEFRU = 'nefru-la-escriba-justa';
 const used = { commanderPowerUsed: true };
-/** Una carta que no puede jugar: con la mano vacía tiraría lo que fuera, porque eso le da diez nuevas. */
+/** Una carta que no puede jugar: con la mano vacía tiraría lo que fuera, porque eso le da cinco nuevas. */
 const EXTRA = 'emboscada';
 
 describe('la IA sabe a quién señalar con Alba y Grillete', () => {

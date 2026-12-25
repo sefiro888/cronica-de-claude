@@ -30,6 +30,19 @@ describe('Centauros · En marcha y Retirada', () => {
       expect([30 - life(hit(moved, 'x', 'd'), 'd'), 30 - life(hit(still, 'x', 'd'), 'd')]).toEqual([CARD_BY_ID[id]!.attack! + bonus, CARD_BY_ID[id]!.attack!]);
     });
 
+  it('Estandarte del Viento: +1 de Ataque este turno a la primera que mueves, y solo a esa', () => {
+    const start = centauros({ board: [mine('s', 'centauros-estandarte-del-viento', 7, 7), ally('a', 3, 5), ally('b', 5, 5)] });
+    const both = step(step(start, 'a', 3, 4), 'b', 5, 4);
+    expect([currentAttack(both, get(both, 'a')), currentAttack(both, get(both, 'b'))]).toEqual([OTSO.attack! + 1, OTSO.attack!]);
+    expect(currentAttack(endTurn(both), get(endTurn(both), 'a'))).toBe(OTSO.attack!);
+  });
+
+  it('Alarma de la Caravana: escudo 1 a todas tus unidades', () => {
+    const id = 'centauros-alarma-de-la-caravana';
+    const after = cast(centauros({ hand: [id], board: [ally('a', 3, 5), ally('b', 6, 6), dummy('d', 3, 2)] }), id);
+    expect([shieldOf(after, 'a'), shieldOf(after, 'b'), shieldOf(after, 'd')]).toEqual([1, 1, 0]);
+  });
+
   it('Señor de las Grandes Llanuras: +1 a tus OTRAS unidades en marcha', () => {
     const start = centauros({ board: [mine('s', 'centauros-senor-de-las-grandes-llanuras', 0, 5), ally('a', 3, 5, { currentHealth: 20 }), dummy('d', 3, 3), dummy('e', 0, 3)] });
     const moved = step(step(start, 'a', 3, 4), 's', 0, 4);

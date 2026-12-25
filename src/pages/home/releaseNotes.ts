@@ -11,6 +11,20 @@ export interface ReleaseNote {
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     date: '25 de diciembre de 2026',
+    title: 'Diecinueve comandantes nuevos y manos con medida',
+    items: [
+      'Cambia el reparto: solo robas una mano nueva cuando te quedas sin ninguna carta, y son cinco en vez de diez. Las fuentes cuentan como cartas. Menos criaturas amontonadas y cada carta pesa más; la regla es la misma para tu rival.',
+      'Si en la mano solo te quedan fuentes, el robo de tu turno te trae una carta que puedas usar.',
+      'Diecinueve comandantes nuevos: ya son dos por pueblo, cada uno con su retrato, su forma de jugar, su poder, su llamada y sus propias frases. Se eligen al preparar la batalla o al montar un mazo.',
+      'Tu rival también los usa: cada partida puede mandar uno u otro de los dos líderes de su pueblo.',
+      'Kalevala, Marea y la Horda de Ceniza tienen música propia en sus batallas.',
+      'Alba y Grillete estrenan emblema, y a otros once pueblos se les ha quitado el fondo negro del suyo.',
+      'Repetir una batalla la repite de verdad: con los mismos comandantes, no solo con los mismos mazos.',
+      '«Cuando daña» exige daño: si un escudo para el golpe entero, ni se congela ni se pierde carta.',
+    ],
+  },
+  {
+    date: '25 de diciembre de 2026',
     title: 'Los pueblos fundadores estrenan ilustración',
     items: [
       'Sesenta y nueve cartas de Arcano, Naturaleza, Furia, Orden, Sombra y Vacío tienen dibujo nuevo, con mucho más detalle: se nota en la mesa, en el Álbum y, sobre todo, al abrirlas a tamaño completo.',
