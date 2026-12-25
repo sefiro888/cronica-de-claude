@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMatch, STARTER_DECKS } from '../game'
 import type { BoardPiece, MatchState } from '../game'
 import { useMatchStore } from './match'
@@ -103,6 +103,24 @@ describe('store de partida: descripciones del historial', () => {
     // Con 40 semillas y 5 rivales posibles, deberían aparecer varias facciones
     // distintas — si solo apareciera una, el mezclador estaría roto de nuevo.
     expect(seen.size).toBeGreaterThan(1)
+  })
+
+  it('el rival alterna a sus dos líderes, y con una semilla pedida trae al de siempre o al que se diga', () => {
+    const rival = STARTER_DECKS.find((deck) => deck.faction === 'jade')!
+    const leader = () => useMatchStore.getState().match!.players.ai.commanderId
+    const seen = new Set<string>()
+    vi.useFakeTimers()
+    for (let turn = 0; turn < 24; turn += 1) {
+      vi.setSystemTime(1_800_000_000_000 + turn * 9_731)
+      useMatchStore.getState().startMatch(STARTER_DECKS[0]!.id, undefined, rival.id)
+      seen.add(leader())
+    }
+    vi.useRealTimers()
+    expect([...seen].sort()).toEqual(['shen-luo-maestro-de-las-esclusas', 'xiwangmu-la-reina-madre'].sort())
+    useMatchStore.getState().startMatch(STARTER_DECKS[0]!.id, 77, rival.id)
+    expect(leader()).toBe(rival.commanderId)
+    useMatchStore.getState().startMatch(STARTER_DECKS[0]!.id, 77, rival.id, { aiCommanderId: 'shen-luo-maestro-de-las-esclusas' })
+    expect(leader()).toBe('shen-luo-maestro-de-las-esclusas')
   })
 
   it('jugar una fuente nombra la carta real', () => {

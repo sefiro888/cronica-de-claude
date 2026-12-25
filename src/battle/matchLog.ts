@@ -1,4 +1,4 @@
-import { COMMANDER_BY_ID, STARTER_DECKS, type MatchState, type PlayerId } from '../game'
+import { COMMANDER_BY_ID, deckLedBy, type MatchState, type PlayerId } from '../game'
 import type { PreferencesState } from '../store/preferences'
 import { currentTape } from '../store/matchTape'
 import { downloadJson } from '../utils/downloadJson'
@@ -28,8 +28,8 @@ export const buildMatchLogExport = (options: MatchLogExportOptions) => {
   const { match, me, rival, preferences, isPvp } = options
   const player = match.players[me]
   const opponent = match.players[rival]
-  const playerDeck = STARTER_DECKS.find((deck) => deck.commanderId === player.commanderId)
-  const rivalDeck = STARTER_DECKS.find((deck) => deck.commanderId === opponent.commanderId)
+  const playerDeck = deckLedBy(player.commanderId)
+  const rivalDeck = deckLedBy(opponent.commanderId)
   return {
     meta: {
       generatedAt: new Date().toISOString(),

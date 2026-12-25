@@ -39,6 +39,7 @@ import {
   healthOverPrinted,
   STARTER_DECKS,
   commanderForDeck,
+  deckLedBy,
   summarizeMana,
   validSpellTargets,
   type GameAction,
@@ -251,6 +252,8 @@ export function BattlePage() {
     const parsed = Number.parseInt(raw, 10)
     return Number.isFinite(parsed) ? parsed >>> 0 : undefined
   }, [searchParams])
+  // Repetir una partida del historial: el rival y su comandante, no solo la semilla.
+  const forcedRival = COMMANDER_BY_ID[searchParams.get('rival') ?? '']
   const [mulliganIds, setMulliganIds] = useState<readonly string[]>([])
   /** Modo foto: cámara libre para admirar el tablero, sin clics de juego mientras está activo. */
   const [photoMode, setPhotoMode] = useState(false)
@@ -614,9 +617,11 @@ export function BattlePage() {
     // Además del mazo propio, cuenta el rival elegido: si se cambia de rival
     // en «Jugar» y la partida guardada era contra otro, hay que empezar una
     // nueva o el ajuste no tendría ningún efecto hasta terminar la anterior.
-    const mirrored = !towerRun && preferences.opponentDeckId === MIRROR_RIVAL
+    const mirrored = !towerRun && !forcedRival && preferences.opponentDeckId === MIRROR_RIVAL
     const chosenOpponent = towerOpponentId
       ? STARTER_DECKS.find((deck) => deck.id === towerOpponentId)
+      : forcedRival
+        ? deckLedBy(forcedRival.id)
       : preferences.opponentDeckId === 'random'
         ? undefined
         : STARTER_DECKS.find((deck) => deck.id === preferences.opponentDeckId)
@@ -637,7 +642,8 @@ export function BattlePage() {
       && (store.match.rules ?? []).join() === preferences.optionalRules.join()
       && store.match.boardLayout === boardLayoutForScenario(resolveScenario(preferences.scenario, selectedDeck.faction))
       && (mirrored ? store.match.players.ai.commanderId === commanderElegido
-        : !chosenOpponent || store.match.players.ai.commanderId === chosenOpponent.commanderId),
+        : forcedRival ? store.match.players.ai.commanderId === forcedRival.id && store.match.seed === forcedSeed
+          : !chosenOpponent || COMMANDER_BY_ID[store.match.players.ai.commanderId]?.faction === chosenOpponent.faction),
     )
     if (towerRun) {
       if (!store.match || !towerMatchIsPrepared(store.match, towerRun)) {
@@ -663,10 +669,10 @@ export function BattlePage() {
         deckIdEnJuego,
         forcedSeed,
         mirrored ? MIRROR_RIVAL : chosenOpponent?.id,
-        { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego] },
+        { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego], ...(forcedRival ? { aiCommanderId: forcedRival.id } : {}) },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, preferences.optionalRules, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, isRetry, navigate, lesson])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, preferences.optionalRules, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, isRetry, navigate, lesson, forcedRival])
 
   // Lección superada: se recuerda en este navegador para marcarla en «Jugar».
   useEffect(() => {
@@ -1544,7 +1550,8 @@ export function BattlePage() {
     store.startMatch(
       preferences.selectedDeckId,
       forcedSeed,
-      preferences.opponentDeckId === 'random' ? undefined : preferences.opponentDeckId,
+      forcedRival ? deckLedBy(forcedRival.id)?.id : preferences.opponentDeckId === 'random' ? undefined : preferences.opponentDeckId,
+      { playerCommanderId: preferences.commanderByDeck[preferences.selectedDeckId], ...(forcedRival ? { aiCommanderId: forcedRival.id } : {}) },
     )
   }
 

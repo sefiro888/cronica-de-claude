@@ -11,6 +11,9 @@ export interface MatchRecord {
   readonly deckId: string
   readonly deckName: string
   readonly commanderName: string
+  /** Quién mandaba en cada bando: sin ellos, repetir la partida no sería repetirla. Ausentes en registros antiguos. */
+  readonly commanderId?: string
+  readonly rivalCommanderId?: string
   readonly opponentDeckName: string
   readonly won: boolean
   readonly turns: number

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { COMMANDER_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS, type MatchState, type PlayerId } from '../../game'
+import { COMMANDER_BY_ID, PLAYABLE_FACTIONS, deckLedBy, type MatchState, type PlayerId } from '../../game'
 import { useAiMemory } from '../../store/aiMemory'
 import { cardsPlayedBy, useCardStats } from '../../store/cardStats'
 import { evaluateAchievements, type Achievement } from '../../store/achievements'
@@ -45,13 +45,16 @@ export const buildMatchRecord = (
   outcome: RecordOutcome,
 ): Omit<MatchRecord, 'id'> => {
   const playerState = match.players[me]
-  const playerDeck = STARTER_DECKS.find((deck) => deck.commanderId === playerState.commanderId)
-  const opponentDeck = STARTER_DECKS.find((deck) => deck.commanderId === match.players[rival].commanderId)
+  // Por facción y no por comandante: cada pueblo tiene dos, y con el segundo la partida se anotaba como «Mazo desconocido».
+  const playerDeck = deckLedBy(playerState.commanderId)
+  const opponentDeck = deckLedBy(match.players[rival].commanderId)
   return {
     finishedAt: Date.now(),
     deckId: playerDeck?.id ?? fallbackDeckId,
     deckName: playerDeck?.name ?? 'Mazo desconocido',
     commanderName: COMMANDER_BY_ID[playerState.commanderId]?.name ?? '—',
+    commanderId: playerState.commanderId,
+    rivalCommanderId: match.players[rival].commanderId,
     opponentDeckName: opponentDeck?.name ?? 'Rival desconocido',
     won: outcome.won,
     turns: match.turn,
@@ -140,12 +143,12 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
         ...(isPvp ? {} : { difficulty }),
       }),
     )
-    const startedDeck = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[me].commanderId]?.faction)
+    const startedDeck = deckLedBy(match.players[me].commanderId)
     // Mejora 121: cada carta jugada desde la mano suma una partida (y una victoria si se ganó).
     const played = cardsPlayedBy(useMatchStore.getState().matchLog, me)
     const statsBefore = useCardStats.getState().stats
     useCardStats.getState().record(played, match.winner === me)
-    const opponent = STARTER_DECKS.find((deck) => deck.faction === COMMANDER_BY_ID[match.players[rival].commanderId]?.faction)
+    const opponent = deckLedBy(match.players[rival].commanderId)
     const against = opponent?.name ?? 'un rival desconocido'
     // Antes de anotar: con esta victoria puede dejar de serlo.
     const versus = versusTally(useKeepsakes.getState(), useRecords.getState().records.slice(1))

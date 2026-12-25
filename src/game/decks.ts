@@ -1,5 +1,6 @@
 import { CommanderDefinitionSchema, DeckDefinitionSchema } from './schemas';
 import { cardsForFaction } from './cards';
+import { nextRandom } from './random';
 import { SECOND_COMMANDERS } from './secondCommanderData';
 import type { CommanderDefinition, DeckDefinition } from './types';
 
@@ -620,7 +621,7 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'ysolde-la-que-reune-pueblos', name: 'Ysolde', title: 'La que Reúne Pueblos', faction: 'alba', nexusHealth: 34,
-    rules: 'Cuando un Campeón aliado se convierte en Leyenda, robas 1 carta.',
+    rules: 'Cada Gesta que gana un Campeón tuyo le da también escudo 1. Cuando se convierte en Leyenda, robas 1 carta.',
     flavor: 'No les pido que olviden de dónde vienen. Les pido que vengan.',
     art: { webp: '/assets/cards/art/ysolde-la-que-reune-pueblos.webp', fallback: '/assets/cards/art/ysolde-la-que-reune-pueblos.svg', alt: 'Ysolde en lo alto de la colina al amanecer' },
     vfx: { impactEffect: 'order-hit' },
@@ -1505,6 +1506,19 @@ export const STARTER_DECKS = Object.freeze([
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(
   Object.fromEntries(STARTER_DECKS.map((deck) => [deck.id, deck])),
 );
+
+/** El mazo del pueblo de ese comandante, sea el de siempre o el segundo. */
+export const deckLedBy = (commanderId: string): DeckDefinition | undefined => {
+  const faction = COMMANDER_BY_ID[commanderId]?.faction;
+  return STARTER_DECKS.find((deck) => deck.faction === faction);
+};
+
+/** Cuál de los dos líderes del mazo toca con esa semilla. */
+export const drawnLeader = (deck: DeckDefinition, seed: number): string => {
+  const leaders = COMMANDERS.filter(({ faction }) => faction === deck.faction);
+  // Desplazada: con la semilla a secas saldría emparejado con el sorteo del rival, que usa la misma.
+  return leaders[Math.floor(nextRandom(seed ^ 0x2c9277b5).value * leaders.length)]?.id ?? deck.commanderId;
+};
 
 export const expandDeck = (deck: DeckDefinition): readonly string[] =>
   deck.cards.flatMap((entry) => Array.from({ length: entry.count }, () => entry.cardId));

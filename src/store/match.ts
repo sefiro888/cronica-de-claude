@@ -6,10 +6,10 @@ import { unchangedStorage } from './unchangedStorage'
 import {
   applyAction,
   REFILL_EFFECT,
-  REFILL_HAND_SIZE,
   clearAnimationQueue,
   COMMANDER_BY_ID,
   createMatch,
+  drawnLeader,
   nextRandom,
   STARTER_DECKS,
   type AnimationEvent,
@@ -86,14 +86,12 @@ const openingChronicle = (match: MatchState): readonly ChronicleEntry[] => {
 const chronicled = (current: readonly ChronicleEntry[], entry: ChronicleEntry): readonly ChronicleEntry[] =>
   [...current.slice(-(CHRONICLE_LIMIT - 1)), entry]
 
-/** La mano nueva se apunta detrás de la jugada que la provocó: si no, diez cartas aparecerían sin explicación. */
+/** La mano nueva se apunta detrás de la jugada que la provocó: si no, cinco cartas aparecerían sin explicación. */
 const withFreshHands = (entries: readonly ChronicleEntry[], turn: number, events: readonly AnimationEvent[]): readonly ChronicleEntry[] =>
   (['player', 'ai'] as const).reduce((list, owner) => {
     const amount = events.filter((event) => event.effectId === REFILL_EFFECT && event.actorId === owner).length
     if (!amount) return list
-    const text = amount < REFILL_HAND_SIZE
-      ? owner === 'player' ? `Te quedaban muy pocas cartas que usar y robas ${amount}.` : `Le quedaban muy pocas cartas que usar y roba ${amount}.`
-      : owner === 'player' ? `Te quedas sin cartas en la mano y robas ${amount}.` : `Se queda sin cartas en la mano y roba ${amount}.`
+    const text = owner === 'player' ? `Te quedas sin cartas en la mano y robas ${amount}.` : `Se queda sin cartas en la mano y roba ${amount}.`
     return chronicled(list, { turn, by: owner, text })
   }, entries)
 
@@ -389,6 +387,9 @@ export const useMatchStore = create<MatchStore>()(
     const match = createMatch(resolvePlayerDeck(playerDeck), aiDeck, matchSeed, {
       ...setup,
       ...(mirror && setup?.playerCommanderId ? { aiCommanderId: setup.playerCommanderId } : {}),
+      // El rival también alterna a sus dos líderes. Con una semilla pedida a mano
+      // (repetir una partida) manda quien diga `setup`, o el de siempre.
+      ...(!mirror && seed === undefined && !setup?.aiCommanderId ? { aiCommanderId: drawnLeader(aiDeck, matchSeed) } : {}),
       rules: usePreferences.getState().optionalRules,
       homeFaction: factionForScenario(chosenScenario),
       boardLayout: setup?.boardLayout ?? boardLayoutForScenario(chosenScenario),

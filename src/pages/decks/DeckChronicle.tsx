@@ -4,8 +4,9 @@ import { CARD_BY_ID, COMMANDER_BY_ID } from '../../game'
 import { COMMANDER_VOICES, VOICE_STEPS } from '../../progress/commanderVoices'
 import { useProgress } from '../../progress/store'
 import { usePreferences } from '../../store/preferences'
-import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeRecords, useRecords } from '../../store/records'
+import { aiRecords, currentStreak, memorablePlays, pvpRecords, summarizeByDeck, summarizeRecords, useRecords, type MatchRecord } from '../../store/records'
 import { useCollection } from '../../store/collection'
+import { useMatchStore } from '../../store/match'
 import { evaluateAchievements } from '../../store/achievements'
 import { diaryEntries } from '../../store/commanderDiary'
 import { miniArt } from '../../utils/assets'
@@ -146,11 +147,14 @@ function MatchHistory() {
   const clear = useRecords((state) => state.clear)
   const preferences = usePreferences()
   const navigate = useNavigate()
-  const repeatMatch = (record: { deckId: string; seed: number }) => {
-    // Misma facción y misma semilla: el motor es determinista, así que
-    // reproduce exactamente la misma partida turno a turno.
+  const repeatMatch = (record: MatchRecord) => {
+    // Mismo mazo, mismos comandantes y misma semilla: el motor es
+    // determinista, así que reparte exactamente la misma partida.
     preferences.setSelectedDeck(record.deckId)
-    navigate(`/battle?seed=${record.seed}`)
+    if (record.commanderId) preferences.setCommander(record.deckId, record.commanderId)
+    // Sin esto, una partida a medias con el mismo mazo se quedaría en la mesa y no se repetiría nada.
+    useMatchStore.getState().reset()
+    navigate(`/battle?seed=${record.seed}${record.rivalCommanderId ? `&rival=${record.rivalCommanderId}` : ''}`)
   }
   // El historial de campaña (contra la IA) y el de multijugador se cuentan
   // aparte: mezclarlos daría un ratio de victorias sin sentido (rivales de
