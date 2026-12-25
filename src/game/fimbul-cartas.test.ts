@@ -181,4 +181,31 @@ describe('fimbul · cartas', () => {
     const after = kit.deploy(table([id], [enemy('r', 3, 6)]), id, 3);
     expect(getValidAttacks(after, 'mano-0').pieceIds).toContain('r');
   });
+
+  it.each([
+    ['cuervo-de-la-horca', 1],
+    ['lechuza-de-la-ultima-guardia', 1],
+    ['liebre-de-huellas-dobles', 1],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
+
+  it.each([
+    ['fresno-del-mundo', 2],
+  ] as const)('%s cura solo al Nexo aliado al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5)]);
+    const after = kit.endTurn(before);
+    expect(after.players.player.nexusHealth - before.players.player.nexusHealth).toBe(amount);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
+  });
+
+  it.each([
+    ['fragua-de-los-enanos', 2],
+  ] as const)('%s protege a la aliada herida al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5), kit.unit('herida', 'oso-forestal', 'player', 0, 7, { currentHealth: 1 }), kit.unit('rival', 'oso-forestal', 'ai', 0, 0, { currentHealth: 1 })]);
+    const after = kit.endTurn(before);
+    expect(kit.shieldOf(after, 'herida')).toBe(amount);
+    expect(kit.shieldOf(after, 'rival')).toBe(0);
+  });
 });
