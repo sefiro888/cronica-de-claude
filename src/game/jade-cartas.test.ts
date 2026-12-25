@@ -168,4 +168,40 @@ describe('jade · cartas', () => {
     const after = kit.act(kit.field({ faction: 'jade', player: { nexusHealth: 15, commanderId: 'xiwangmu-la-reina-madre' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(after.players.player.nexusHealth).toBe(23);
   });
+
+  it.each([
+    ['grulla-mensajera', 1],
+    ['grulla-del-rio-de-tinta', 2],
+    ['grulla-del-sello-caido', 1],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy({ ...table([id]), mandate: 'player' }, id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
+
+  it.each([
+    ['pagoda-de-los-vientos', 2],
+  ] as const)('%s cura solo al Nexo aliado al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5)]);
+    const after = kit.endTurn(before);
+    expect(after.players.player.nexusHealth - before.players.player.nexusHealth).toBe(amount);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
+  });
+
+  it.each([
+    ['horno-de-porcelana', 2],
+  ] as const)('%s protege a la aliada herida al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5), kit.unit('herida', 'oso-forestal', 'player', 0, 7, { currentHealth: 1 }), kit.unit('rival', 'oso-forestal', 'ai', 0, 0, { currentHealth: 1 })]);
+    const after = kit.endTurn(before);
+    expect(kit.shieldOf(after, 'herida')).toBe(amount);
+    expect(kit.shieldOf(after, 'rival')).toBe(0);
+  });
+  it('Sin Mandato, la Grulla del Río escruta una y la del Sello roba y descarta', () => {
+    const river = 'grulla-del-rio-de-tinta';
+    const seal = 'grulla-del-sello-caido';
+    expect(kit.pending(kit.deploy({ ...table([river]), mandate: 'ai' }, river, 3))).toMatchObject({ kind: 'scry', amount: 1 });
+    const before = table([seal]);
+    const after = kit.deploy({ ...before, mandate: 'ai' }, seal, 3);
+    expect(after.players.player.deck).toHaveLength(before.players.player.deck.length - 1);
+    expect(kit.pending(after)).toMatchObject({ kind: 'discard', remaining: 1 });
+  });
 });
