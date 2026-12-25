@@ -7,7 +7,7 @@ export const SCENARIO_PRESENTATION: Readonly<Record<Exclude<ScenarioId, 'auto'>,
   readonly setting: string
   readonly accent: string
 }>> = {
-  'aether-citadel': { name: 'Aether Citadel', setting: 'Plaza suspendida · Amanecer', accent: '#dfc68d' },
+  'aether-citadel': { name: 'Ciudadela del Éter', setting: 'Plaza suspendida · Amanecer', accent: '#dfc68d' },
   sanctuary: { name: 'Santuario de las Runas', setting: 'Isla de monolitos · Noche', accent: '#8bbbc4' },
   caldera: { name: 'Fragua de la Caldera', setting: 'Lago de lava · Penumbra', accent: '#e79254' },
   duna: { name: 'Necrópolis de Duna', setting: 'Patio funerario · Mediodía', accent: '#dbc17c' },

@@ -21,7 +21,9 @@ for (const faction of FACTION_IDS) {
       }))
     }, scenario)
     const fiber = fiberModuleUrl(page)
-    await page.goto('/battle?seed=1311657807')
+    // El campo sigue la hora del reloj y las fiestas del calendario: sin fijarlas,
+    // la misma escena sale distinta por la mañana, de noche o en Navidad.
+    await page.goto('/battle?seed=1311657807&hora=13')
     const url = await fiber
     await page.getByRole('button', { name: /Conservar las diez/i }).click({ timeout: 45_000 })
     const canvas = page.getByTestId('battle-board').locator('canvas').first()
@@ -29,13 +31,11 @@ for (const faction of FACTION_IDS) {
     // Dos capturas idénticas durante la carga daban por bueno un fondo vacío.
     await expect.poll(async () => (await cameraSnapshot(page, url)).rendering.calls,
       { timeout: 40_000 }).toBeGreaterThan(64)
-    await canvas.evaluate(element => {
-      for (let node: Element = element; node.parentElement; node = node.parentElement) {
-        for (const sibling of Array.from(node.parentElement.children)) {
-          if (sibling !== node && sibling instanceof HTMLElement) sibling.style.visibility = 'hidden'
-        }
-      }
-    })
+    // Por estilo y no elemento a elemento: el rótulo del lugar y los avisos se
+    // montan después de esta línea y volvían a salir en la foto.
+    await page.addStyleTag({ content: `
+      body * { visibility: hidden !important }
+      [data-testid="battle-board"] canvas { visibility: visible !important }` })
     await page.waitForLoadState('networkidle')
     await expect.poll(async () => (await sharp(await canvas.screenshot()).stats()).entropy,
       { timeout: 20_000 }).toBeGreaterThan(5)
