@@ -204,7 +204,7 @@ function MatchHistory() {
       )}
       {vsPvp.length > 0 && (
         <div className={styles.pvpTally}>
-          <span className={styles.pvpTallyLabel}>Multijugador (PvP)</span>
+          <span className={styles.pvpTallyLabel}>Multijugador</span>
           <div className={styles.historyTally}>
             <div className={styles.stat}><strong>{pvpTally.played}</strong><span>Jugadas</span></div>
             <div className={styles.stat}><strong>{pvpTally.won}</strong><span>Victorias</span></div>

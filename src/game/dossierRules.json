@@ -724,7 +724,7 @@
       ]
     },
     "centauros-constructor-de-estandartes": {
-      "rules": "Al entrar, otra unidad aliada gana +1 Movimiento hasta final de turno.",
+      "rules": "Al entrar, otra unidad aliada gana +1 Movimiento hasta el final del turno.",
       "effects": [
         {
           "kind": "passive",
@@ -787,7 +787,7 @@
       ]
     },
     "centauros-rumbo-al-horizonte": {
-      "rules": "Una unidad aliada gana +2 Movimiento hasta final de turno.",
+      "rules": "Una unidad aliada gana +2 Movimiento hasta el final del turno.",
       "effects": [
         {
           "kind": "passive",
@@ -900,7 +900,7 @@
       ]
     },
     "minotauros-heraldo-de-los-reyes": {
-      "rules": "Al entrar, otra unidad aliada gana +1 Ataque hasta final del turno.",
+      "rules": "Al entrar, otra unidad aliada gana +1 Ataque hasta el final del turno.",
       "effects": [
         {
           "kind": "passive",
@@ -969,7 +969,7 @@
       ]
     },
     "minotauros-el-ultimo-desafio": {
-      "rules": "Una unidad aliada gana +3 Ataque hasta final de turno y escudo 2.",
+      "rules": "Una unidad aliada gana +3 Ataque hasta el final del turno y escudo 2.",
       "effects": [
         {
           "kind": "passive",
@@ -984,7 +984,7 @@
       ]
     },
     "minotauros-carga-del-rey": {
-      "rules": "Una unidad aliada gana +2 Movimiento hasta final de turno.",
+      "rules": "Una unidad aliada gana +2 Movimiento hasta el final del turno.",
       "effects": [
         {
           "kind": "passive",
@@ -994,7 +994,7 @@
       ]
     },
     "minotauros-grito-de-la-arena": {
-      "rules": "Una unidad aliada gana +2 Ataque hasta final de turno.",
+      "rules": "Una unidad aliada gana +2 Ataque hasta el final del turno.",
       "effects": [
         {
           "kind": "passive",
@@ -1004,7 +1004,7 @@
       ]
     },
     "minotauros-cerrar-el-pasaje": {
-      "rules": "Una unidad enemiga pierde 2 Movimiento hasta final de su próximo turno, mínimo 0.",
+      "rules": "Una unidad enemiga pierde 2 de Movimiento en su próximo turno.",
       "effects": [
         {
           "kind": "passive",
@@ -1024,7 +1024,7 @@
       ]
     },
     "minotauros-rugido-del-laberinto": {
-      "rules": "Tus unidades ganan +2 Ataque hasta final de turno.",
+      "rules": "Tus unidades ganan +2 Ataque hasta el final del turno.",
       "effects": [
         {
           "kind": "buff-all-allies-attack",
@@ -1033,7 +1033,7 @@
       ]
     },
     "minotauros-la-gran-embestida": {
-      "rules": "Tus unidades ganan +2 Movimiento y Perforar hasta final de turno.",
+      "rules": "Tus unidades ganan +2 Movimiento y Perforar hasta el final del turno.",
       "effects": [
         {
           "kind": "passive",
@@ -1067,7 +1067,7 @@
       ]
     },
     "minotauros-corredor-de-bronce": {
-      "rules": "La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.",
+      "rules": "La primera unidad aliada que mueves cada turno gana +1 Ataque hasta el final del turno.",
       "effects": [
         {
           "kind": "passive",

@@ -610,7 +610,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando daña a una unidad, la congela 1 turno.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Teje con agua. Solo caza las noches bajo cero.",
     "unique": false,
     "effects": [
       {
@@ -700,7 +700,7 @@
       "flying"
     ],
     "rules": "Volador. Al entrar en juego, escruta 2.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Ve siete noches a la vez. Elige siempre la misma.",
     "unique": false,
     "effects": [
       {
@@ -731,7 +731,7 @@
       "guard"
     ],
     "rules": "Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Lleva el frío por dentro y la coraza por si acaso.",
     "unique": false,
     "effects": [
       {
@@ -761,7 +761,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Cuando es destruida, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Olvida muy despacio. Cuando muere, alguien recuerda algo.",
     "unique": false,
     "effects": [
       {
@@ -791,7 +791,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Gana +1 Ataque cuando ataca desde casillas no adyacentes.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Un cristal bien tallado llega más lejos que una flecha.",
     "unique": false,
     "effects": [
       {
@@ -853,7 +853,7 @@
       "flying"
     ],
     "rules": "Volador. Al entrar en juego, escruta 2.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Siete lentes, y ninguna mira lo que tiene delante.",
     "unique": false,
     "effects": [
       {
@@ -970,7 +970,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, roba 1 carta y descarta 1 carta.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Lee lo que suelta el hielo al fundirse. Casi siempre son nombres.",
     "unique": false,
     "effects": [
       {
@@ -1093,7 +1093,7 @@
       "flying"
     ],
     "rules": "Volador. Cuando daña a una unidad, la congela 1 turno.",
-    "flavor": "«Forjada en las crónicas de Arcane.»",
+    "flavor": "Cuanto más te acercas, más dientes tiene.",
     "unique": false,
     "effects": [
       {
@@ -1464,7 +1464,7 @@
   },
   {
     "id": "mariposa-verde-poliniza-arbol-muerto",
-    "name": "Mariposa Verde Poliniza Árbol Muerto",
+    "name": "Mariposa Verde del Árbol Muerto",
     "faction": "nature",
     "type": "unit",
     "subtype": "Insecto",
@@ -1496,7 +1496,7 @@
   },
   {
     "id": "nutria-anciana-reparando-la-presa",
-    "name": "Nutria Anciana Reparando la Presa",
+    "name": "Nutria Anciana de la Presa",
     "faction": "nature",
     "type": "unit",
     "subtype": "Bestia",
@@ -1628,7 +1628,7 @@
     },
     "keywords": [],
     "rules": "Una unidad aliada gana +1/+1 permanentes. Además, gana Guardia hasta tu próximo turno.",
-    "flavor": "«Forjada en las crónicas de Nature.»",
+    "flavor": "Se dobló hasta el suelo. Luego se enderezó y dio sombra.",
     "unique": false,
     "effects": [
       {
@@ -1780,7 +1780,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.",
-    "flavor": "«Forjada en las crónicas de Nature.»",
+    "flavor": "Cabe en un agujero pequeño. Su mal genio, no.",
     "unique": false,
     "effects": [
       {
@@ -3587,7 +3587,7 @@
   },
   {
     "id": "rokan-mide-la-sombra-del-portal",
-    "name": "Rokan Mide la Sombra del Portal",
+    "name": "Rokan, el que Mide el Portal",
     "faction": "void",
     "type": "unit",
     "subtype": "Cartógrafo",
@@ -6224,7 +6224,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al final de tu turno, cura 1 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "El agua baja con aceite y miel. Arriba, alguien sonríe.",
     "unique": false,
     "effects": [
       {
@@ -6283,7 +6283,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, roba 1 carta y descarta 1 carta.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Si un héroe le cae mal, lo pinta de espaldas.",
     "unique": false,
     "effects": [
       {
@@ -6348,7 +6348,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Acompaña a los barcos que le dan conversación.",
     "unique": false,
     "effects": [
       {
@@ -6380,7 +6380,7 @@
       "flying"
     ],
     "rules": "Volador. Al entrar en juego, escruta 1.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Cree que el cielo bueno es el pintado. Caza mejor así.",
     "unique": false,
     "effects": [
       {
@@ -6405,7 +6405,7 @@
     },
     "keywords": [],
     "rules": "Inflige 3 de daño a una pieza enemiga.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "La lanzó mirando al sol. El sol se apartó.",
     "unique": false,
     "effects": [
       {
@@ -6435,7 +6435,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando destruye una unidad, gana +1 de Ataque permanente.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Cuando lo trajeron, la escalinata era blanca.",
     "unique": false,
     "effects": [
       {
@@ -6465,7 +6465,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "La primera vez que recibe daño cada turno, reduce ese daño en 1.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "El polvo no es de oro. Lo parece cuando cae otro.",
     "unique": false,
     "effects": [
       {
@@ -6497,7 +6497,7 @@
       "impulse"
     ],
     "rules": "Impulso. Al entrar en juego, escruta 1.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Va por los tejados. Las noticias no esperan escaleras.",
     "unique": false,
     "effects": [
       {
@@ -6523,7 +6523,7 @@
     "resistance": 6,
     "keywords": [],
     "rules": "Al final de tu turno, escruta 1; si tu Hybris es 6 o más, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Falta una tesela. Justo la del camino bueno.",
     "unique": false,
     "effects": [
       {
@@ -6558,7 +6558,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, otra unidad aliada gana +2 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Corre sin mirar atrás. Atrás ya corren todos.",
     "unique": false,
     "effects": [
       {
@@ -6585,7 +6585,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "La desmesura de tu Hybris te quita 1 de Vida menos al final de tu turno.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "«Nada en exceso», pone en el brocal, en letra pequeña.",
     "unique": false,
     "effects": [
       {
@@ -6615,7 +6615,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Las estatuas eran de colores. Él se acuerda de cuáles.",
     "unique": false,
     "effects": [
       {
@@ -6672,7 +6672,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al final de tu turno, roba 1 carta y descarta 1 carta.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Acabó la obra y nadie recogió la cara que llevaba.",
     "unique": false,
     "effects": [
       {
@@ -6727,7 +6727,7 @@
     },
     "keywords": [],
     "rules": "Inflige 1 de daño a todas las unidades enemigas. Tu Hybris sube en 2.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Cada trozo de barro es una promesa. Crujen al pisarlas.",
     "unique": false,
     "effects": [
       {
@@ -6761,7 +6761,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Gana +1 Ataque cuando ataca desde casillas no adyacentes.",
-    "flavor": "«Forjada en las crónicas de Olimpo.»",
+    "flavor": "Desde aquí se ve quién viene y con cuánta soberbia.",
     "unique": false,
     "effects": [
       {
@@ -6851,7 +6851,7 @@
     },
     "keywords": [],
     "rules": "Escruta 2. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Falta un día. Los sacerdotes discuten quién lo tiene.",
     "unique": false,
     "effects": [
       {
@@ -6880,7 +6880,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a todas las unidades enemigas.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Antes hubo cuatro soles. De uno queda esto.",
     "unique": false,
     "effects": [
       {
@@ -6892,7 +6892,7 @@
   },
   {
     "id": "cinco-rayos-un-solo-ocaso",
-    "name": "Cinco Rayos Un Solo Ocaso",
+    "name": "Cinco Rayos, Un Solo Ocaso",
     "faction": "sol",
     "type": "instant",
     "subtype": "Rito",
@@ -6905,7 +6905,7 @@
     },
     "keywords": [],
     "rules": "Sacrificio: inflige 3 de daño a todas las unidades enemigas. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Cinco rayos para llegar tarde a la misma noche.",
     "unique": false,
     "effects": [
       {
@@ -6944,7 +6944,7 @@
       "swift-strike"
     ],
     "rules": "Volador, golpe veloz.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Fue guerrero. Volvió más pequeño y con más prisa.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1224
@@ -6970,7 +6970,7 @@
       "flying"
     ],
     "rules": "Volador. Inflige 1 de daño adicional a las unidades ya dañadas.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "En el suelo hay cinco sombras. Solo una es suya.",
     "unique": false,
     "effects": [
       {
@@ -7000,7 +7000,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando esta unidad es sacrificada, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Se ríe en los entierros. En el suyo, también dejó algo dicho.",
     "unique": false,
     "effects": [
       {
@@ -7058,7 +7058,7 @@
     },
     "keywords": [],
     "rules": "Congela 1 turno a una unidad enemiga. Escruta 1.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "A mediodía no quedaba nadie en la plaza. Ni calor.",
     "unique": false,
     "effects": [
       {
@@ -7074,7 +7074,7 @@
   },
   {
     "id": "itzel-tallador-del-amanecer",
-    "name": "Itzel Tallador del Amanecer",
+    "name": "Itzel, Tallador del Amanecer",
     "faction": "sol",
     "type": "unit",
     "subtype": "Artesano",
@@ -7091,7 +7091,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Empieza cada piedra por el lado donde sale el sol.",
     "unique": false,
     "effects": [
       {
@@ -7122,7 +7122,7 @@
       "impulse"
     ],
     "rules": "Impulso. Cuando ataca, gana +1 de Ataque por cada punto de Cuenta del Sol por encima de 5.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Con medio sol tapado, ve el doble.",
     "unique": false,
     "effects": [
       {
@@ -7153,7 +7153,7 @@
       "flying"
     ],
     "rules": "Volador. Cuando esta unidad es sacrificada, cura 2 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Va hacia el altar por su cuenta. Se agradece.",
     "unique": false,
     "effects": [
       {
@@ -7166,7 +7166,7 @@
   },
   {
     "id": "nahui-guardian-del-quinto-dia",
-    "name": "Nahui Guardián del Quinto Día",
+    "name": "Nahui, Guardián del Quinto Día",
     "faction": "sol",
     "type": "unit",
     "subtype": "Guerrero",
@@ -7185,7 +7185,7 @@
       "guard"
     ],
     "rules": "Guardia. Cuando esta unidad es sacrificada, cura 2 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Los cuatro primeros los guardaron otros. Acabaron mal.",
     "unique": false,
     "effects": [
       {
@@ -7217,7 +7217,7 @@
       "impulse"
     ],
     "rules": "Impulso.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "De noche sube las gradas y se sienta donde el rey.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1233
@@ -7237,7 +7237,7 @@
     },
     "keywords": [],
     "rules": "Sacrificio: roba 2 cartas. Cura 2 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Al disco le faltaba un trozo. Encajó a la primera.",
     "unique": false,
     "effects": [
       {
@@ -7270,7 +7270,7 @@
     "resistance": 7,
     "keywords": [],
     "rules": "Al final de tu turno, cura 1 a tu Nexo por cada unidad tuya sacrificada este turno e inflige 1 de daño a la unidad enemiga con menos Vida.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Desde arriba se ven cinco horizontes. Uno no estaba ayer.",
     "unique": false,
     "effects": [
       {
@@ -7302,7 +7302,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Al final de tu turno, si has sacrificado una unidad este turno, inflige 1 de daño al Nexo enemigo.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "El amanecer se devuelve. Con intereses.",
     "unique": false,
     "effects": [
       {
@@ -7334,14 +7334,14 @@
       "pierce"
     ],
     "rules": "Perforar.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "El disco no se partió solo. Ella pasaba por ahí.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1237
   },
   {
     "id": "tecuani-mensajero-del-eclipse",
-    "name": "Tecuani Mensajero del Eclipse",
+    "name": "Tecuani, Mensajero del Eclipse",
     "faction": "sol",
     "type": "unit",
     "subtype": "Mensajero",
@@ -7358,7 +7358,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Tus Sacrificios cuentan doble para la Cuenta del Sol.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Corre delante de la sombra. Nunca le ha alcanzado.",
     "unique": false,
     "effects": [
       {
@@ -7389,7 +7389,7 @@
       "guard"
     ],
     "rules": "Guardia. Cuando esta unidad es sacrificada, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Sol.»",
+    "flavor": "Cada noche se hunde el sol. Ella sabe dónde lo guardan.",
     "unique": false,
     "effects": [
       {
@@ -7421,7 +7421,7 @@
       "flying"
     ],
     "rules": "Volador. Inflige 1 de daño adicional a las unidades ya dañadas.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Espera a la segunda herida. La primera la hace otro.",
     "unique": false,
     "effects": [
       {
@@ -7451,7 +7451,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Tus unidades entran en juego con +1 de Vida.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Donde se tumba, la hierba sale antes.",
     "unique": false,
     "effects": [
       {
@@ -7481,7 +7481,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "El trueno viene después. Primero viene él.",
     "unique": false,
     "effects": [
       {
@@ -7511,7 +7511,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, escruta 2.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Pega la oreja al suelo y cuenta patas. Se equivoca poco.",
     "unique": false,
     "effects": [
       {
@@ -7540,7 +7540,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "«El charco está vacío», dijo el que iba delante.",
     "unique": false,
     "effects": [
       {
@@ -7571,7 +7571,7 @@
       "guard"
     ],
     "rules": "Guardia. Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "La senda no estaba hundida antes de que él la usara.",
     "unique": false,
     "effects": [
       {
@@ -7597,7 +7597,7 @@
     },
     "keywords": [],
     "rules": "Tus unidades ganan +2 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Nadie sabe cuál empezó a correr. Ya da igual.",
     "unique": false,
     "effects": [
       {
@@ -7622,7 +7622,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a una pieza enemiga. Si ya estaba dañada, inflige 2 más.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Primero, el arañazo. Lo demás es seguir la línea.",
     "unique": false,
     "effects": [
       {
@@ -7654,7 +7654,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al final de tu turno, cura 1 a la unidad aliada más herida.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Huele a leche, a sangre y a sitio seguro.",
     "unique": false,
     "effects": [
       {
@@ -7686,7 +7686,7 @@
       "flying"
     ],
     "rules": "Volador.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Caza dentro del ruido del agua. No se oye ni él.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1249
@@ -7710,7 +7710,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Gruñe una vez y salen todos los demás.",
     "unique": false,
     "effects": [
       {
@@ -7740,7 +7740,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "+1 Ataque contra unidades sin nadie adyacente.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Le gustan los viajeros que prefieren ir solos.",
     "unique": false,
     "effects": [
       {
@@ -7770,7 +7770,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "La colina la partió él. Tenía una mala mañana.",
     "unique": false,
     "effects": [
       {
@@ -7802,14 +7802,14 @@
       "impulse"
     ],
     "rules": "Impulso.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "El claro parece vacío. Ahí está la gracia.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1253
   },
   {
     "id": "retorno-a-la-tierra-indomita",
-    "name": "Retorno a la Tierra Indomita",
+    "name": "Retorno a la Tierra Indómita",
     "faction": "bestiario",
     "type": "structure",
     "subtype": "Santuario",
@@ -7823,7 +7823,7 @@
     "resistance": 6,
     "keywords": [],
     "rules": "Al final de tu turno, la unidad aliada con menos Vida gana +1/+1 permanente.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Levantaron una cerca. Duró hasta la primavera.",
     "unique": false,
     "effects": [
       {
@@ -7879,7 +7879,7 @@
     },
     "keywords": [],
     "rules": "Todas las unidades enemigas pierden 1 de Movimiento en su próximo turno. Inflige 1 de daño a todas las unidades enemigas.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Con el eco no se sabe cuántos son. Eso es lo peor.",
     "unique": false,
     "effects": [
       {
@@ -7942,7 +7942,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Medio río es agua. El otro medio se mueve.",
     "unique": false,
     "effects": [
       {
@@ -7955,7 +7955,7 @@
   },
   {
     "id": "torak-rastreador-de-huellas",
-    "name": "Torak Rastreador de Huellas",
+    "name": "Torak, Rastreador de Huellas",
     "faction": "bestiario",
     "type": "unit",
     "subtype": "Rastreador",
@@ -7972,7 +7972,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Bestiario.»",
+    "flavor": "Por la huella sabe el peso, la prisa y el miedo.",
     "unique": false,
     "effects": [
       {
@@ -8002,7 +8002,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Contagio: si daña a una unidad enemiga y sobrevive al golpe, la deja Infectada.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Cuelga un velo muy fino. Quien lo aparta empieza a tiritar.",
     "unique": false,
     "effects": [
       {
@@ -8027,7 +8027,7 @@
     },
     "keywords": [],
     "rules": "Infecta a una unidad enemiga. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Se rompió desde dentro.",
     "unique": false,
     "effects": [
       {
@@ -8060,7 +8060,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Contagio: si daña a una unidad enemiga y sobrevive al golpe, la deja Infectada.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Cien patas, y ninguna limpia.",
     "unique": false,
     "effects": [
       {
@@ -8091,7 +8091,7 @@
       "flying"
     ],
     "rules": "Volador. Contagio: si daña a una unidad enemiga y sobrevive al golpe, la deja Infectada.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Pierde una pluma en cada tejado. En cada casa, una tos.",
     "unique": false,
     "effects": [
       {
@@ -8103,7 +8103,7 @@
   },
   {
     "id": "drak-curandero-de-la-ultima-puerta",
-    "name": "Drak Curandero de la Última Puerta",
+    "name": "Drak, Curandero de la Última Puerta",
     "faction": "plaga",
     "type": "unit",
     "subtype": "Médico",
@@ -8120,7 +8120,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, cura 3 a otra unidad aliada.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Cuando las demás cerraron, él sacó una silla a la calle.",
     "unique": false,
     "effects": [
       {
@@ -8146,7 +8146,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a una pieza enemiga. Además, la infecta.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Le tomaron el pulso. Contestaron dos.",
     "unique": false,
     "effects": [
       {
@@ -8212,7 +8212,7 @@
       "guard"
     ],
     "rules": "Guardia. La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Se crio dentro del muro. Muerden los dos.",
     "unique": false,
     "effects": [
       {
@@ -8241,7 +8241,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Camina despacio. No hace falta que llegue entero.",
     "unique": false,
     "effects": [
       {
@@ -8270,7 +8270,7 @@
       "guard"
     ],
     "rules": "Guardia.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Una raya blanca en el suelo. Detrás, todos los que quedan.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1269
@@ -8307,7 +8307,7 @@
   },
   {
     "id": "marca-sobre-piedra-humeda",
-    "name": "Marca Sobre Piedra Humeda",
+    "name": "Marca Sobre Piedra Húmeda",
     "faction": "plaga",
     "type": "instant",
     "subtype": "Contagio",
@@ -8320,7 +8320,7 @@
     },
     "keywords": [],
     "rules": "Infecta a una unidad enemiga.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "La lavaron con lejía. A la mañana siguiente había dos.",
     "unique": false,
     "effects": [
       {
@@ -8351,7 +8351,7 @@
       "flying"
     ],
     "rules": "Volador. Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "En la torre no vive nadie. Salen trescientos.",
     "unique": false,
     "effects": [
       {
@@ -8377,7 +8377,7 @@
     },
     "keywords": [],
     "rules": "Inflige 1 de daño a todas las unidades enemigas. Infecta a todas las unidades enemigas.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Eran tres. Las contó el primero en respirar.",
     "unique": false,
     "effects": [
       {
@@ -8410,7 +8410,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Tus otras unidades tienen Contagio mientras esta siga en juego.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Lleva un año sin bajar de la torre. Siguen viniendo a la campana.",
     "unique": false,
     "effects": [
       {
@@ -8436,7 +8436,7 @@
     "resistance": 6,
     "keywords": [],
     "rules": "Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida y la unidad enemiga Infectada con menos Vida pierde 1 adicional.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Se oyen pasos y no hay nadie. Luego no se oyen, y sí.",
     "unique": false,
     "effects": [
       {
@@ -8471,7 +8471,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Rasca la misma puerta cada noche. Era su casa.",
     "unique": false,
     "effects": [
       {
@@ -8503,7 +8503,7 @@
       "flying"
     ],
     "rules": "Volador. Cuando es destruida, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "La luz estaba enferma. A ella tampoco se la veía bien.",
     "unique": false,
     "effects": [
       {
@@ -8533,7 +8533,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Cuando suena, salen todas. Es la hora de cenar.",
     "unique": false,
     "effects": [
       {
@@ -8563,7 +8563,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Cuando una unidad enemiga Infectada muere, gana +1/+1 permanentes.",
-    "flavor": "«Forjada en las crónicas de Plaga.»",
+    "flavor": "Engorda con cada entierro.",
     "unique": false,
     "effects": [
       {
@@ -8594,7 +8594,7 @@
       "stun"
     ],
     "rules": "Aturdir.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "El pozo da agua, sal y una sacudida.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1280
@@ -8615,7 +8615,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al final de tu turno, escruta 1; en Pleamar, cura 2 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Cada concha suena distinto. El vigía se las sabe todas.",
     "unique": false,
     "effects": [
       {
@@ -8650,7 +8650,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Al entrar en juego, en Bajamar, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Se agarra a un coral y deja pasar la tormenta.",
     "unique": false,
     "effects": [
       {
@@ -8680,7 +8680,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Al final de tu turno, empuja 1 casilla hacia atrás a la unidad enemiga más cercana a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Suena bajo el agua. Quien la oye da un paso atrás.",
     "unique": false,
     "effects": [
       {
@@ -8712,7 +8712,7 @@
       "guard"
     ],
     "rules": "Guardia. No puede ser empujada.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Vive en la linterna. Paga el alquiler no moviéndose.",
     "unique": false,
     "effects": [
       {
@@ -8743,7 +8743,7 @@
       "flying"
     ],
     "rules": "Volador. Cuando ataca, si es Bajamar robas 1 carta.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Come lo que el mar deja y cuenta lo que ha visto.",
     "unique": false,
     "effects": [
       {
@@ -8773,7 +8773,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "En Bajamar, entra en juego con Impulso.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Aguanta once minutos. Dice que los buenos son los tres últimos.",
     "unique": false,
     "effects": [
       {
@@ -8798,7 +8798,7 @@
     },
     "keywords": [],
     "rules": "Empuja 1 casilla hacia atrás a todas las unidades enemigas. Inflige 1 de daño a todas las unidades enemigas.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Lo prometieron en la orilla. El mar tiene buena memoria.",
     "unique": false,
     "effects": [
       {
@@ -8832,7 +8832,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, escruta 1. Al entrar en juego, en Pleamar, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Dibuja olas. El mapa caduca mientras se seca.",
     "unique": false,
     "effects": [
       {
@@ -8869,7 +8869,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando daña a una unidad, la congela 1 turno.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "De lejos, bonita. De cerca ya no sientes la mano.",
     "unique": false,
     "effects": [
       {
@@ -8896,7 +8896,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Las tablas están donde las deja la marea. Hay que fiarse.",
     "unique": false,
     "effects": [
       {
@@ -8926,7 +8926,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, en Pleamar, inflige 3 de daño a la unidad enemiga con más Ataque.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Sube cuando el agua le hace sitio. Y entonces elige.",
     "unique": false,
     "effects": [
       {
@@ -8985,7 +8985,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Encontró un ancla y le cogió cariño. Ahora la comparte.",
     "unique": false,
     "effects": [
       {
@@ -9041,7 +9041,7 @@
     },
     "keywords": [],
     "rules": "Una unidad enemiga pierde 2 de Movimiento en su próximo turno. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "No la echó ningún pescador. Es el propio mar.",
     "unique": false,
     "effects": [
       {
@@ -9077,7 +9077,7 @@
       "guard"
     ],
     "rules": "Guardia. Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "En treinta años no se le ha movido la costa.",
     "unique": false,
     "effects": [
       {
@@ -9107,7 +9107,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "En Pleamar, tiene Vínculo vital.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Reza en espiral. Con la marea alta le contestan.",
     "unique": false,
     "effects": [
       {
@@ -9136,7 +9136,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Inflige 1 de daño adicional a las unidades ya dañadas.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "En el canal no hay sitio para dar la vuelta. Él no la da.",
     "unique": false,
     "effects": [
       {
@@ -9168,7 +9168,7 @@
       "guard"
     ],
     "rules": "Guardia. Al entrar en juego, en Pleamar, cura 2 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Marea.»",
+    "flavor": "Cruza el mar en nueve años. Nunca ha llegado tarde.",
     "unique": false,
     "effects": [
       {
@@ -9198,7 +9198,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Tus autómatas cuestan 1 genérico menos.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Sale uno cada diez minutos. Algunos saludan.",
     "unique": false,
     "effects": [
       {
@@ -9260,7 +9260,7 @@
       "flying"
     ],
     "rules": "Volador.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "El aguijón es de acero. El mal carácter venía de serie.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1302
@@ -9284,7 +9284,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, escruta 1. Al entrar en juego, si controlas una estructura, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Le quedan nueve dedos y ninguna prisa.",
     "unique": false,
     "effects": [
       {
@@ -9317,7 +9317,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al final de tu turno, inflige 1 de daño a la unidad enemiga más cercana.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "La vigila un aprendiz. Al aprendiz lo vigila otro.",
     "unique": false,
     "effects": [
       {
@@ -9349,7 +9349,7 @@
       "guard"
     ],
     "rules": "Guardia. Ensamblaje 1: al entrar en juego gana +1/+1 por cada estructura aliada, hasta 1.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Nadie le dio cuerda. Se despertó igual.",
     "unique": false,
     "effects": [
       {
@@ -9375,7 +9375,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a una pieza enemiga. Si controlas una estructura, inflige 1 más.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "«Esta ya está bien apretada», fue lo último que dijo.",
     "unique": false,
     "effects": [
       {
@@ -9410,7 +9410,7 @@
     "resistance": 6,
     "keywords": [],
     "rules": "Al final de tu turno, tus autómatas ganan +1 de Ataque permanente.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "La octava se intentó. De ahí el techo nuevo.",
     "unique": false,
     "effects": [
       {
@@ -9470,7 +9470,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Ensamblaje 1: al entrar en juego gana +1/+1 por cada estructura aliada, hasta 1.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Da la hora y muerde. Por ese orden.",
     "unique": false,
     "effects": [
       {
@@ -9497,7 +9497,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Al final de tu turno, escruta 1.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "En rojo, corre. En negro, ya no hace falta.",
     "unique": false,
     "effects": [
       {
@@ -9527,7 +9527,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al final de tu turno, tus autómatas ganan +1 de Ataque permanente.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Todo gira. Él decide hacia dónde.",
     "unique": false,
     "effects": [
       {
@@ -9557,7 +9557,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, todas las unidades enemigas pierden 2 de Movimiento en su próximo turno.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Mira el acero hasta que el acero aparta la vista.",
     "unique": false,
     "effects": [
       {
@@ -9583,7 +9583,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Tus autómatas entran en juego con +1 de Ataque.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Ha dado un millón de golpes. Se sabe el siguiente.",
     "unique": false,
     "effects": [
       {
@@ -9609,7 +9609,7 @@
     },
     "keywords": [],
     "rules": "Tus estructuras recuperan toda su Resistencia. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Sobra una. Siempre sobra una.",
     "unique": false,
     "effects": [
       {
@@ -9641,7 +9641,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al final de tu turno, cura 1 a la unidad aliada más herida.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Aprieta un cuarto de vuelta y la fábrica respira.",
     "unique": false,
     "effects": [
       {
@@ -9673,7 +9673,7 @@
       "guard"
     ],
     "rules": "Guardia.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Ladra doce horas seguidas. Luego hay que acordarse.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1316
@@ -9694,7 +9694,7 @@
     "resistance": 6,
     "keywords": [],
     "rules": "Tus otras estructuras entran en juego con +1 de Resistencia.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "Cuarenta mil remaches. Los contó uno que no podía dormir.",
     "unique": false,
     "effects": [
       {
@@ -9724,7 +9724,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al final de tu turno, si controlas 2 estructuras o más, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "En su horno, el pan y los relojes salen a la misma hora.",
     "unique": false,
     "effects": [
       {
@@ -9750,7 +9750,7 @@
     },
     "keywords": [],
     "rules": "Inflige 1 de daño a todas las unidades enemigas. Si controlas una estructura, inflige 1 más.",
-    "flavor": "«Forjada en las crónicas de Forja.»",
+    "flavor": "El silbido avisa. Lo que avisa llega con él.",
     "unique": false,
     "effects": [
       {
@@ -9782,7 +9782,7 @@
     },
     "keywords": [],
     "rules": "Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a todas las unidades enemigas. Salga lo que salga, inflige 1 de daño al Nexo enemigo.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Le pusieron un muelle para que no se perdiera.",
     "unique": false,
     "effects": [
       {
@@ -9814,7 +9814,7 @@
   },
   {
     "id": "brakka-jefe-de-la-catapulta",
-    "name": "Brakka Jefe de la Catapulta",
+    "name": "Brakka, Jefe de la Catapulta",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -9831,7 +9831,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Inflige 2 de daño adicional a las estructuras.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Él apunta al muro. Lo de dentro es asunto del muro.",
     "unique": false,
     "effects": [
       {
@@ -9844,7 +9844,7 @@
   },
   {
     "id": "chispa-rata-del-taller",
-    "name": "Chispa Rata del Taller",
+    "name": "Chispa, Rata del Taller",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Bestia",
@@ -9861,7 +9861,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Petardazo: al ser destruida, inflige 1 de daño a todas las unidades adyacentes, incluidas las aliadas.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Se comió la mecha. Desde entonces nadie le grita.",
     "unique": false,
     "effects": [
       {
@@ -9887,7 +9887,7 @@
     },
     "keywords": [],
     "rules": "Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a la unidad enemiga con menos Vida.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Faltaba un segundo. Sobraba un cable.",
     "unique": false,
     "effects": [
       {
@@ -9937,7 +9937,7 @@
   },
   {
     "id": "gordo-maestro-del-barril-cohete",
-    "name": "Gordo Maestro del Barril Cohete",
+    "name": "Gordo, Maestro del Barril Cohete",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -9954,7 +9954,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Cabe en el barril. Al barril no le han preguntado.",
     "unique": false,
     "effects": [
       {
@@ -10016,7 +10016,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando ataca, gana +1 Ataque durante ese combate.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "El carro chirría tanto que nadie oye venir al jabalí.",
     "unique": false,
     "effects": [
       {
@@ -10041,7 +10041,7 @@
     },
     "keywords": [],
     "rules": "Tus unidades ganan +1 Movimiento hasta el final del turno. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Alguien abrió la caja. El resto fue perseguirlos.",
     "unique": false,
     "effects": [
       {
@@ -10072,7 +10072,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Al final de tu turno, roba 1 carta y descarta 1 carta.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "A mitad de precio si lo coges antes de que caiga.",
     "unique": false,
     "effects": [
       {
@@ -10085,7 +10085,7 @@
   },
   {
     "id": "mog-domador-del-jabali",
-    "name": "Mog Domador del Jabalí",
+    "name": "Mog, Domador del Jabalí",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -10102,7 +10102,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, otra unidad aliada gana +2 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Domar es mucho decir. Han llegado a un acuerdo.",
     "unique": false,
     "effects": [
       {
@@ -10134,7 +10134,7 @@
       "flying"
     ],
     "rules": "Volador. Petardazo: al ser destruida, inflige 1 de daño a todas las unidades adyacentes, incluidas las aliadas.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Entró por la ventana. Ahora el techo es la ventana.",
     "unique": false,
     "effects": [
       {
@@ -10160,7 +10160,7 @@
     },
     "keywords": [],
     "rules": "Una unidad aliada gana Petardazo. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "El plan A también era este.",
     "unique": false,
     "effects": [
       {
@@ -10190,7 +10190,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Crujen todas menos una. Esa es la mala.",
     "unique": false,
     "effects": [
       {
@@ -10222,14 +10222,14 @@
       "impulse"
     ],
     "rules": "Impulso.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Llega tarde a todo, salvo a lo que explota.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1334
   },
   {
     "id": "snik-ladron-de-tuercas",
-    "name": "Snik Ladrón de Tuercas",
+    "name": "Snik, Ladrón de Tuercas",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -10248,7 +10248,7 @@
       "impulse"
     ],
     "rules": "Impulso. La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Tu carro tenía cuatro ruedas. Alguien las tiene todavía.",
     "unique": false,
     "effects": [
       {
@@ -10275,7 +10275,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Se inclina hacia el enemigo. Dicen que fue a propósito.",
     "unique": false,
     "effects": [
       {
@@ -10302,7 +10302,7 @@
     "resistance": 3,
     "keywords": [],
     "rules": "Al comienzo de tu turno, una unidad aliada gana Petardazo.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "La primera no hace nada. La segunda avisa de la tercera.",
     "unique": false,
     "effects": [
       {
@@ -10314,7 +10314,7 @@
   },
   {
     "id": "tuk-cocinero-de-explosiones",
-    "name": "Tuk Cocinero de Explosiones",
+    "name": "Tuk, Cocinero de Explosiones",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -10331,7 +10331,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Su guiso lleva pimienta, nabo y doce pasos de distancia.",
     "unique": false,
     "effects": [
       {
@@ -10344,7 +10344,7 @@
   },
   {
     "id": "zapo-vigia-del-tejado",
-    "name": "Zapo Vigía del Tejado",
+    "name": "Zapo, Vigía del Tejado",
     "faction": "goblins",
     "type": "unit",
     "subtype": "Goblin",
@@ -10361,7 +10361,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Al entrar en juego, escruta 1.",
-    "flavor": "«Forjada en las crónicas de Goblins.»",
+    "flavor": "Avisa de todo: enemigos, lluvia y merienda.",
     "unique": false,
     "effects": [
       {
@@ -10405,7 +10405,7 @@
   },
   {
     "id": "andres-el-maestro-de-la-mecha",
-    "name": "Andres el Maestro de la Mecha",
+    "name": "Andrés el Maestro de la Mecha",
     "faction": "tercios",
     "type": "unit",
     "subtype": "Arcabucero",
@@ -10422,7 +10422,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Descarga: inflige 2 de daño adicional cuando hay una unidad aliada entre ella y su objetivo.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Once años con la mecha encendida y todavía tiene cejas.",
     "unique": false,
     "effects": [
       {
@@ -10450,7 +10450,7 @@
       "guard"
     ],
     "rules": "Guardia.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Traía harina. Volcado hace mejor servicio.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1342
@@ -10474,7 +10474,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, escruta 2. Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Dibuja el terreno de noche y a gatas. Los planos salen manchados.",
     "unique": false,
     "effects": [
       {
@@ -10508,7 +10508,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, una unidad aliada gana Formación. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "No se ve al de al lado. La bandera, sí.",
     "unique": false,
     "effects": [
       {
@@ -10541,7 +10541,7 @@
       "guard"
     ],
     "rules": "Guardia. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Un escalón gastado por la mitad. De aquí no se baja.",
     "unique": false,
     "effects": [
       {
@@ -10568,7 +10568,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Al comienzo de tu turno, escruta 1 e inflige 1 de daño a la unidad enemiga más cercana.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Dentro cabe uno y se turnan cuatro. El vado no duerme.",
     "unique": false,
     "effects": [
       {
@@ -10603,7 +10603,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Descarga: inflige 2 de daño adicional cuando hay una unidad aliada entre ella y su objetivo.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Mala vista para los nombres. Muy buena para los capitanes.",
     "unique": false,
     "effects": [
       {
@@ -10634,7 +10634,7 @@
       "guard"
     ],
     "rules": "Guardia. Formación: gana +1 de Ataque y +2 de Vida mientras tenga dos unidades aliadas adyacentes.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "El puente cruje con cualquiera. Con él encima no se atreve.",
     "unique": false,
     "effects": [
       {
@@ -10663,7 +10663,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Inflige 1 de daño adicional a las unidades ya dañadas.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Vino por las sobras. Se quedó por la compañía.",
     "unique": false,
     "effects": [
       {
@@ -10693,7 +10693,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Apunta quién cayó y cuánto se le debía.",
     "unique": false,
     "effects": [
       {
@@ -10722,7 +10722,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, otra unidad aliada gana +1 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Nunca ha dicho «adelante». Dice «detrás de mí».",
     "unique": false,
     "effects": [
       {
@@ -10752,7 +10752,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, una unidad aliada adyacente gana +1 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Doce arrobas de pólvora y ni un respingo. Le tienen envidia.",
     "unique": false,
     "effects": [
       {
@@ -10778,7 +10778,7 @@
     },
     "keywords": [],
     "rules": "Tus unidades en Formación ganan escudo 2 y no pueden ser desplazadas hasta tu próximo turno.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Se cierra, se calla y se aguanta. No hay más secreto.",
     "unique": false,
     "effects": [
       {
@@ -10804,7 +10804,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al comienzo de tu turno, la unidad aliada más herida recupera 2 de Vida y gana Formación.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "La pica se rompió. Al que la llevaba lo cosieron aquí.",
     "unique": false,
     "effects": [
       {
@@ -10862,7 +10862,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Cuando muere una unidad aliada adyacente, gana +1/+1 permanente.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Ha enterrado a tres dueños. El cuarto es la compañía entera.",
     "unique": false,
     "effects": [
       {
@@ -10887,7 +10887,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a una unidad enemiga. Además, pierde 1 de Movimiento en su próximo turno.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Primero asoman las puntas. Nadie espera a ver el resto.",
     "unique": false,
     "effects": [
       {
@@ -10918,7 +10918,7 @@
     },
     "keywords": [],
     "rules": "Tus unidades con Descarga infligen 1 de daño adicional este turno. Inflige 2 de daño a la unidad enemiga con más Ataque.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Una sola voz y cuarenta mechas.",
     "unique": false,
     "effects": [
       {
@@ -10948,7 +10948,7 @@
     },
     "keywords": [],
     "rules": "Una unidad aliada puede moverse de nuevo este turno. Además, gana Formación.",
-    "flavor": "«Forjada en las crónicas de Tercios.»",
+    "flavor": "Llevaban dos noches sin dormir. El tamborilero, tres.",
     "unique": false,
     "effects": [
       {
@@ -10979,7 +10979,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Bebe donde se hundieron los versos. Al andar se le escapa alguno.",
     "unique": false,
     "effects": [
       {
@@ -11004,7 +11004,7 @@
     },
     "keywords": [],
     "rules": "Ganas 1 contador de Runo. Una unidad aliada gana +1/+1 permanentes.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "La turba llevaba mil años dormida. Se despertó preguntando por alguien.",
     "unique": false,
     "effects": [
       {
@@ -11038,7 +11038,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Roe el tronco hasta que el tronco rima.",
     "unique": false,
     "effects": [
       {
@@ -11070,7 +11070,7 @@
       "flying"
     ],
     "rules": "Volador. Cuando es destruida, ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Solo canta una vez. Todos han aprendido a callarse para oírlo.",
     "unique": false,
     "effects": [
       {
@@ -11096,7 +11096,7 @@
     },
     "keywords": [],
     "rules": "Mueve una unidad aliada hasta 3 casillas. Ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Estaba hueca y sola. Le cantaron el río entero y salió a buscarlo.",
     "unique": false,
     "effects": [
       {
@@ -11130,7 +11130,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Hace una canoa al año. La prueba, la llora y la regala.",
     "unique": false,
     "effects": [
       {
@@ -11162,7 +11162,7 @@
       "guard"
     ],
     "rules": "Guardia. Al comienzo de tu turno, ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Su abuelo le encargó el pino. Nadie le ha dicho que puede sentarse.",
     "unique": false,
     "effects": [
       {
@@ -11188,7 +11188,7 @@
     },
     "keywords": [],
     "rules": "Una unidad enemiga pierde 2 de Movimiento en su próximo turno. Ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Quien la oye se pone a remar, aunque esté en tierra. Rema y no avanza.",
     "unique": false,
     "effects": [
       {
@@ -11218,7 +11218,7 @@
     },
     "keywords": [],
     "rules": "Roba 2 cartas. Ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Cuando se rompa esa, se acabó el cuento. Por eso la tocan flojo.",
     "unique": false,
     "effects": [
       {
@@ -11248,7 +11248,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al comienzo de tu turno, ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Si el viento viene del norte, el lago toca solo. Nadie rema esos días.",
     "unique": false,
     "effects": [
       {
@@ -11280,7 +11280,7 @@
       "guard"
     ],
     "rules": "Guardia.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Lo tallaron para dar miedo. Al tercer invierno bajó del poste.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1370
@@ -11301,7 +11301,7 @@
     "resistance": 6,
     "keywords": [],
     "rules": "Al comienzo de tu turno, puedes mover una unidad aliada 2 casillas.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "De día son raíces. De noche lleva a otra parte.",
     "unique": false,
     "effects": [
       {
@@ -11328,7 +11328,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Al comienzo de tu turno, ganas 1 contador de Runo y cura 1 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "De día muele harina, sal y oro. De noche muele sueños, que pesan menos.",
     "unique": false,
     "effects": [
       {
@@ -11363,7 +11363,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "No puede ser objetivo de hechizos enemigos.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Se tragó una palabra mágica. Desde entonces ninguna otra le hace nada.",
     "unique": false,
     "effects": [
       {
@@ -11392,7 +11392,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Graba lo que oye. Hay un abedul que todavía discute.",
     "unique": false,
     "effects": [
       {
@@ -11418,7 +11418,7 @@
     "resistance": 6,
     "keywords": [],
     "rules": "Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1. Al comienzo de tu turno, retira 1 efecto negativo de una unidad aliada.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "No lo construyó nadie. Un rey se sentó a descansar y creció alrededor.",
     "unique": false,
     "effects": [
       {
@@ -11452,7 +11452,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Al comienzo de tu turno, ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Canta con el agua al cuello. Dice que así no le interrumpen.",
     "unique": false,
     "effects": [
       {
@@ -11478,7 +11478,7 @@
     },
     "keywords": [],
     "rules": "Cura 3 a una unidad aliada. Ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Le explicaron a la herida de dónde venía. Se cerró de vergüenza.",
     "unique": false,
     "effects": [
       {
@@ -11507,7 +11507,7 @@
     },
     "keywords": [],
     "rules": "Una unidad enemiga pierde todas sus habilidades hasta el final del turno. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Tres nudos en una cuerda: brisa, viento y silencio.",
     "unique": false,
     "effects": [
       {
@@ -11539,7 +11539,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Cuando es destruida, ganas 1 contador de Runo.",
-    "flavor": "«Forjada en las crónicas de Kalevala.»",
+    "flavor": "Roza la nieve con la cola y enciende el cielo. Luego se hace el dormido.",
     "unique": false,
     "effects": [
       {
@@ -11566,7 +11566,7 @@
     "resistance": 5,
     "keywords": [],
     "rules": "Mientras esté en juego, cuentas con 1 Trofeo más para los umbrales.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Un hueso por victoria. Van por la tercera hilera.",
     "unique": false,
     "effects": [
       {
@@ -11595,7 +11595,7 @@
       "guard"
     ],
     "rules": "Guardia. Cada vez que una unidad es destruida en una casilla adyacente, gana +1 de Resistencia.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Dos brechas, ningún arquitecto y todavía en pie.",
     "unique": false,
     "effects": [
       {
@@ -11655,7 +11655,7 @@
       "flying"
     ],
     "rules": "Volador. La primera vez en cada turno que una unidad enemiga es destruida, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Anida en los cascos. Prefiere los de plumas.",
     "unique": false,
     "effects": [
       {
@@ -11680,7 +11680,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a una pieza enemiga. Si ya estaba dañada, inflige 2 más.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "El paso era negro. Ellos también se habían pintado.",
     "unique": false,
     "effects": [
       {
@@ -11711,7 +11711,7 @@
     },
     "keywords": [],
     "rules": "Tus unidades tienen +1 de Ataque este turno. Con 6 Trofeos, +2. Roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "El colmillo era del jefe anterior. Perdió la discusión.",
     "unique": false,
     "effects": [
       {
@@ -11746,7 +11746,7 @@
       "guard"
     ],
     "rules": "Guardia.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Le dijeron que no pasara nadie. Tampoco pasan los suyos.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1386
@@ -11770,7 +11770,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Las unidades aliadas adyacentes tienen +1 de Ataque. Con 6 Trofeos, también Impulso.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Once llevaron la bandera antes que él. La lava cada noche.",
     "unique": false,
     "effects": [
       {
@@ -11824,7 +11824,7 @@
     },
     "keywords": [],
     "rules": "Inflige 3 de daño a una pieza enemiga.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "La primera carga era para medir la distancia.",
     "unique": false,
     "effects": [
       {
@@ -11854,7 +11854,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Inflige 1 de daño adicional a las unidades ya dañadas.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "No colecciona cabezas. Un escudo se cuelga mejor.",
     "unique": false,
     "effects": [
       {
@@ -11886,7 +11886,7 @@
       "impulse"
     ],
     "rules": "Impulso.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Salió de la grieta con hambre y sin hermanos.",
     "unique": false,
     "effects": [],
     "collectorNumber": 1391
@@ -11906,7 +11906,7 @@
     },
     "keywords": [],
     "rules": "Una unidad aliada gana +1/+1 permanentes. Además, gana +2 Ataque hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Fue puerta, ancla y campana. Por fin tiene oficio.",
     "unique": false,
     "effects": [
       {
@@ -11941,7 +11941,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Inflige 2 de daño adicional a las estructuras.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Llama antes de entrar. Una vez.",
     "unique": false,
     "effects": [
       {
@@ -11967,7 +11967,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a todas las unidades enemigas.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Por la mañana los recogieron en carretas.",
     "unique": false,
     "effects": [
       {
@@ -11996,7 +11996,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Con 3 Trofeos: +1 de Ataque.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Duerme sobre las brasas. De ahí el color.",
     "unique": false,
     "effects": [
       {
@@ -12026,7 +12026,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Con 3 Trofeos: +1 de Ataque.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Enseña con la pica larga. Nadie se sienta delante.",
     "unique": false,
     "effects": [
       {
@@ -12053,7 +12053,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Nadie pregunta de qué es la piel. Andan más deprisa y ya está.",
     "unique": false,
     "effects": [
       {
@@ -12083,7 +12083,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Cuando es destruida, ganas 1 Trofeo adicional.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Lleva encima todo lo que ganó la horda. Si cae, tintinea.",
     "unique": false,
     "effects": [
       {
@@ -12113,7 +12113,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, cura 2 a otra unidad aliada. Al comienzo de tu turno, puedes quemar unos Despojos de cualquier casilla para curar 2 a tu Nexo.",
-    "flavor": "«Forjada en las crónicas de Orcos.»",
+    "flavor": "Cierra las heridas con una brasa y dos palabras feas.",
     "unique": false,
     "effects": [
       {
@@ -12775,7 +12775,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Corsarios.»",
+    "flavor": "Abre cualquier cofre. Luego lo cierra, por educación.",
     "unique": false,
     "effects": [
       {
@@ -12805,7 +12805,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al comienzo de tu turno, cura 1 a la unidad aliada adyacente más herida.",
-    "flavor": "«Forjada en las crónicas de Corsarios.»",
+    "flavor": "Pone un plato por cada uno que salió. Siempre.",
     "unique": false,
     "effects": [
       {
@@ -12837,7 +12837,7 @@
       "flying"
     ],
     "rules": "Volador. Al entrar en juego, crea Niebla en su casilla.",
-    "flavor": "«Forjada en las crónicas de Corsarios.»",
+    "flavor": "Duerme en la campana. Por eso suena sola.",
     "unique": false,
     "effects": [
       {
@@ -12866,7 +12866,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "Al entrar en juego, escruta 1; si ocupa Niebla, además roba 1 carta.",
-    "flavor": "«Forjada en las crónicas de Corsarios.»",
+    "flavor": "Apaga uno cuando vuelve un barco. Hoy le quedan dos.",
     "unique": false,
     "effects": [
       {
@@ -12892,7 +12892,7 @@
     },
     "keywords": [],
     "rules": "Escruta 2. Crea Niebla en una casilla elegida.",
-    "flavor": "«Forjada en las crónicas de Corsarios.»",
+    "flavor": "La otra mitad la lleva alguien que dice no tenerla.",
     "unique": false,
     "effects": [
       {
@@ -12926,7 +12926,7 @@
     "movement": 3,
     "keywords": [],
     "rules": "Al entrar en juego, puedes mover otra unidad aliada adyacente a una casilla vacía junto a ella. Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque.",
-    "flavor": "«Forjada en las crónicas de Corsarios.»",
+    "flavor": "Entra por donde los demás dan la vuelta.",
     "unique": false,
     "effects": [
       {

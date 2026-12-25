@@ -345,7 +345,7 @@
   },
   {
     "id": "a-ver-que-pasa",
-    "name": "A ver que pasa",
+    "name": "A ver qué pasa",
     "faction": "goblins",
     "type": "instant",
     "subtype": "Conjuro",
@@ -1473,7 +1473,7 @@
   },
   {
     "id": "louhi-senora-de-pohjola",
-    "name": "Louhi señora de Pohjola",
+    "name": "Louhi, señora de Pohjola",
     "faction": "kalevala",
     "type": "unit",
     "subtype": "Bruja",

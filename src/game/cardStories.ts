@@ -43,7 +43,7 @@ export const CARD_STORIES: Readonly<Record<string, string>> = {
   'la-estrella-que-cae': 'Todas las especies miraron arriba esa noche. Fue la última vez que compartieron algo, y la primera en que el cielo les pareció pequeño.',
   'tiranosaurio-rex-el-ultimo-rey': 'Fue el último en reinar antes de que cayera la estrella. No llegó a saberlo, y siguió cazando con la misma calma hasta el final.',
   'megalodon-sombra-del-abismo': 'Los peces más pequeños aprendieron a nadar en bancos por su culpa. Los más grandes no tuvieron tiempo de aprender nada.',
-  'mamut-el-viejo-colmillo': 'Guió a su manada a través de cuarenta ventiscas. En la última se quedó atrás para marcar el camino, y la manada todavía lo sigue.',
+  'mamut-el-viejo-colmillo': 'Guio a su manada a través de cuarenta ventiscas. En la última se quedó atrás para marcar el camino, y la manada todavía lo sigue.',
   // Furia
   'dragon-caldera': 'La montaña lo llevaba dentro desde antes de que hubiera pueblos. Cuando por fin despertó, los de la Caldera no huyeron: se arrodillaron y le pidieron que eligiera enemigo.',
   'draco-magma': 'Deja caminos de cristal por donde vuela. Los caravaneros los siguen de noche porque reflejan las estrellas, aunque saben quién los dejó.',

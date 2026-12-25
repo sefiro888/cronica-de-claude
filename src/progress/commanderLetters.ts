@@ -96,7 +96,7 @@ export const COMMANDER_LETTERS: Readonly<Record<FactionId, Letters>> = {
     from: 'Desde el Desfiladero de los Alaridos',
     first: 'Las bestias te han olido la ropa al volver y nadie ha gruñido. En este valle eso es un desfile. El yeti ha dejado un pez en tu puerta. Es un regalo. Aunque huela, sobre todo si huele, es un regalo.',
     slump: 'Cuando una bestia pierde tres veces no se enfada: cambia de sitio. Prueba tú. Suéltalas más adelante o déjalas esperar detrás de una Guardia, pero no hagas otra vez lo mismo con más fuerza. Eso solo lo hacen los héroes, y mira cómo acaban.',
-    legend: 'Hoy se ha sentado a tu lado el que va siempre delante. No se sienta con nadie. Lo crié yo y a mí me costó nueve años. No le toques la cabeza, no digas nada, y cuando se levante, levántate tú también. Ya eres del valle.',
+    legend: 'Hoy se ha sentado a tu lado el que va siempre delante. No se sienta con nadie. Lo crie yo y a mí me costó nueve años. No le toques la cabeza, no digas nada, y cuando se levante, levántate tú también. Ya eres del valle.',
   },
   plaga: {
     from: 'Desde la Cripta',
