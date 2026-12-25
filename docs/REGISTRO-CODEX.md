@@ -160,3 +160,7 @@ RESULTADO fury 1920 ganador=player turno=29 acciones=150 nexos=5/0
 ## Bloque 2 · Orden
 
 Siete casos adicionales cubren escudos propios, protección de ambos extremos, robo y curación. El poder de Asterin verifica también el daño rival. Pasaron las 50 pruebas de Orden.
+
+## Continuación del encargo
+
+El propietario retira el bloque 9 del alcance. La ejecución anterior de Orden se interrumpió antes de registrar un resultado y la batería general tampoco dejó un resumen final.
