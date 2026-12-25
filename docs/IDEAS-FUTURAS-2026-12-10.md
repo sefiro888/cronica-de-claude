@@ -146,4 +146,4 @@ Numeración F1–F100 para no chocar con la de la checklist.
 - 🟢 F97 (hecha el 23 dic.) · Reproducir una partida a partir de su registro, para depurar fallos.
 - 🟢 F98 (hecha el 23 dic.) · Revisión automática de erratas en los textos de la interfaz.
 - 🟢 F99 (hecha el 23 dic.) · Página de licencias generada sola a partir de los archivos de cada paquete.
-- 🟡 F100 (encargada a Codex el 24 dic.) · Traducción del juego al inglés.
+- ⛔ F100 (descartada por el propietario el 25 dic.) · Traducción del juego al inglés.

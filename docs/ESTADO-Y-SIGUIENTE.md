@@ -2,6 +2,43 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Segunda revisión de la rama de Codex (25 de diciembre de 2026, Claude) — VIGENTE
+
+El propietario pidió revisar `codex/arte-y-escenarios` hasta `a8875cd7`, empezando por su `TRASPASO-CODEX-PARA-CLAUDE.md`.
+**Decisión suya: el inglés (bloque 9, F100, 12.2) queda descartado.** Revisada en una copia aparte; **sin juntar todavía**.
+
+**Se puede juntar.** Ya contiene `main` entero (`320d2d0a`), así que no hay conflictos, y no toca ni una regla del juego: solo arte,
+pruebas, guías y herramientas. Tipos, estilo y compilación en verde; 3.707 pruebas pasan y las 2 que agotaron su tiempo con el
+ordenador cargado pasan solas. En navegador pasan accesibilidad, avisos, interfaz de batalla y obstáculos.
+
+- **Completo**: 69 láminas (lámina, cuadrado y miniatura de cada una, sin nada suelto), 19 retratos, 744 cartas con prueba de coste y
+  despliegue más efectos, 28 referencias de escenario, 3 temas y 6 guías.
+- **Sus incidencias, repasadas**: mano cortada, encabezado tapado en la derrota y panel de Oriel ya están corregidos en `main`. Furia
+  contra Grillete, semilla 106, ya no se para: acaba en victoria en el turno 31 (los mazos han cambiado, no es jugada a jugada la misma).
+- **Escenarios «distintos»: no es un fallo.** Sus fotos son de las 9:41 y las comparó a las 19:30: ahora anochece de verdad (G37),
+  hay adornos de Navidad (G46) y sale el rótulo del lugar. Con `&hora=13` y `festivals: false`, 27 de 28 salen idénticas en
+  dos pasadas; en `grove` se cuela el rótulo.
+- **«Sin ganador después de 1500 jugadas»: no son atascos.** Son partidas muy largas entre dos IA que se curan. Con 300 partidas nuevas
+  (131.828 jugadas) salen 13, un 4 %, y ningún fallo real; la «Perdida» de Corazón Ofrecido es la jugada que gana la partida.
+
+**Qué hay que hacer al juntarla** (lo hace Claude, nada necesita arte nuevo):
+1. Reencuadrar 18 cuadrados desde su lámina grande, pegados arriba: `driada-manantial`, `tejedora-escarcha`, `gigante-magma`,
+   `golem-azur`, `nigromante-oscuro`, `guardian-robledal`, `clerigo-luz`, `juicio-divino`, `oso-forestal`, `ciervo-sagrado`,
+   `angel-celestial`, `esqueleto-guerrero`, `aliento-primavera`, `centinela-cristal`, `eco-cronomante`, `paladin-glorioso`,
+   `quimera-caos` y `fenix-pavesa`. Rehacer miniaturas.
+2. Devolver `e2e/nexus-wear` y `e2e/scenario-evolution` a como están en `main`: cambió el 16 correcto por 13 (los turnos 7 y 19 son
+   Pleamar y curan 8), y un `\n` dentro del comentario ocultaba la comprobación. A veces pasa porque el contador cruza el 13 al subir.
+3. `escenarios-referencia`: hora fija, sin fiestas y sin rótulo; rehacer las 28 fotos.
+4. Dejar fuera `src/i18n/en`: nadie lo usa y el inglés está descartado.
+5. Guías: son cortas, como se pidió, pero `README` pierde el enlace para jugar y el repositorio, y `GAME_RULES` se queda sin Vida del
+   Nexo, turno, despliegue, combate ni palabras clave. Completar esas dos con las reglas de hoy; las otras cuatro valen.
+6. Tema de Kalevala: satura (pico +0,8 dBFS, 365 muestras cortadas) y va de −47 a −13 dB, o sea, de casi nada a muy fuerte. Rebajar
+   picos y nivelar. Marea y Orcos están bien; el empalme de los tres no da salto. Falta que el propietario los escuche.
+7. Los 19 comandantes necesitan reglas de verdad y su llamada (`tools/audio/llamadas.py`); sus ideas de poder son solo punto de partida.
+8. De paso, en `main`: el escenario de Arcano se llama «Aether Citadel»; ponerlo en español (`scenarioPresentation.ts`).
+
+**Sin empezar por Codex**: las 22 láminas del bestiario y las 76 láminas grandes. **A medias**: 21 pueblos de la ronda en navegador.
+
 ## Costes sin saldos, y una IA que sabe atacar (24 de diciembre de 2026, tarde, Claude) — VIGENTE
 
 Aviso del propietario: «el de coloso con muy poco mana ha sacado muchísimas más criaturas». Tenía razón, y era culpa del
@@ -43,7 +80,7 @@ porque la IA perdía con ellos. Medido: en el turno 5 tenía 8 criaturas y 72 de
 chispas de Goblins, duelos y rutas de los pueblos nuevos. Finales con dragón vistos en pantalla a 975 × 810 y, el de Jade, a 1920 × 1080.
 **Publicado** en `origin/main` el 24 de diciembre. Sin probar: una partida de una persona contra el Colosos nuevo.
 
-## Revisión de la rama de Codex (24 de diciembre de 2026, 17:15, Claude) — VIGENTE
+## Revisión de la rama de Codex (24 de diciembre de 2026, 17:15, Claude) — HISTÓRICA (vale la del 25 de diciembre)
 
 Codex se quedó sin tokens a mitad de un cambio. El propietario pidió **comprobar** lo hecho; **juntarlo espera su visto bueno**.
 Revisado en una copia aparte, sin tocar su carpeta: último commit `08f350a9` y 17 archivos suyos sin guardar.

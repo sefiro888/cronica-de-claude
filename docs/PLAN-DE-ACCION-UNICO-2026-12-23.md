@@ -437,8 +437,8 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 - ⛔ 12.1 (150) Instalador de escritorio: **aparcado por el propietario** hasta
   que el juego esté definitivo (23 dic.). No proponerlo antes.
-- ⬜ 12.2 (F100) Traducción al inglés **como opción**. El español sigue siendo
-  el idioma principal y el de todo el trabajo.
+- ⛔ 12.2 (F100) Traducción al inglés: **descartada por el propietario** (25 dic.).
+  El juego y todo el trabajo son en español. No proponerla.
 
 ---
 
