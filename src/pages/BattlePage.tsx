@@ -686,7 +686,7 @@ export function BattlePage() {
   const tipFinished = Boolean(store.match?.winner)
   useEffect(() => {
     if (!tipBoard || tipFinished) return
-    const tip = nextMechanicTip(tipBoard, (piece) => [...(CARD_BY_ID[piece.cardId]?.keywords ?? []), ...(piece.grantedKeywords ?? [])], loadSeenTips())
+    const tip = nextMechanicTip(tipBoard, (piece) => [...(CARD_BY_ID[piece.cardId]?.keywords ?? []), ...(piece.grantedKeywords ?? []), ...(piece.grantedGuard ? ['guard' as const] : [])], loadSeenTips())
     if (tip) {
       markTipSeen(tip.keyword)
       useMatchStore.getState().setMessage(`${TIP_PREFIX}${tip.text}`)

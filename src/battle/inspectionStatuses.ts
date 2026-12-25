@@ -18,6 +18,8 @@ export function inspectionStatuses(piece?: BoardPiece): readonly CardStatus[] {
       case 'ambered': return { id: 'ambered', label: 'Atrapada en ámbar', tone: 'negative' }
     }
   })
+  // No es la Guardia impresa en la carta: se la ha dado un hechizo o un comandante.
+  if (piece.grantedGuard) statuses.push({ id: 'granted-guard', label: piece.grantedGuard === 'permanent' ? 'Guardia ganada' : 'Guardia prestada', tone: 'positive' })
   if (piece.attackedThisTurn) statuses.push('exhausted')
   return statuses
 }

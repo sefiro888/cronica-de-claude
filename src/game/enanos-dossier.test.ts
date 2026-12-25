@@ -152,7 +152,8 @@ describe('Mejora 41 · Enanos según su dosier', () => {
     const after = cast(table('enanos-ultima-linea', [piece('aliada', BRAWLER, 'player', 3, 5)]), { kind: 'piece', pieceId: 'aliada' });
     const unit = find(after, 'aliada');
     expect([unit.permanentAttackBonus, unit.permanentHealthBonus]).toEqual([2, 2]);
-    expect(unit.grantedKeywords).toContain('guard');
+    // Para siempre: la Guardia que solo dura el turno propio no protege de nadie.
+    expect(unit.grantedGuard).toBe('permanent');
   });
 
   it('Camino Seguro mueve una casilla y da escudo 1', () => {

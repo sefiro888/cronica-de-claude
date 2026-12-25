@@ -37,6 +37,16 @@ describe('efectos en marcha', () => {
     expect(left()).not.toContain('niebla-0')
   })
 
+  it('cuenta la Guardia prestada, el Atajo y la red unida, y hasta cuándo', () => {
+    const base = table()
+    const state = { ...base, board: base.board.map((piece) => piece.instanceId === 'mia' ? { ...piece, grantedGuard: 'round' as const } : piece),
+      players: { ...base.players, player: { ...base.players.player, shortcutTurn: base.turn, networkUnitedUntil: base.turn + 2 } } }
+    const until = (key: string) => ongoingEffects(state, 'player').find((effect) => effect.key === key)?.until
+    expect(until('mia-guardia')).toBe('hasta acabar el turno del rival')
+    expect(until('player-atajo')).toBe('hasta acabar este turno')
+    expect(until('player-red')).toBe('hasta acabar tu próximo turno')
+  })
+
   it('junta en una línea lo que comparten varias unidades', () => {
     const groups = groupOngoing(ongoingEffects(table(), 'player'))
     expect(groups.find(({ what }) => what.includes('prestado'))?.where).toHaveLength(2)

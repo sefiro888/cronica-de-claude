@@ -68,6 +68,8 @@ export const ongoingEffects = (match: MatchState, me: PlayerId): readonly Ongoin
     const slowed = piece.movementModifier ?? 0
     if (slowed) add(`${piece.instanceId}-paso`, slowed > 0 ? piece.owner : against(piece.owner), `${slowed > 0 ? '+' : '−'}${Math.abs(slowed)} de Movimiento`, where, back)
     const lent = piece.attackModifier - (piece.permanentAttackBonus ?? 0)
+    // Esta es al revés que lo demás: su gracia está en el turno del rival, así que dura hasta que lo acaba.
+    if (piece.grantedGuard === 'round') add(`${piece.instanceId}-guardia`, piece.owner, 'Guardia prestada: hay que atacarla a ella primero', where, match.activePlayer === piece.owner ? match.turn + 1 : match.turn)
     if (lent) add(`${piece.instanceId}-ataque`, lent > 0 ? piece.owner : against(piece.owner), `${lent > 0 ? '+' : '−'}${Math.abs(lent)} de Ataque prestado`, where, back)
   }
 
@@ -90,6 +92,8 @@ export const ongoingEffects = (match: MatchState, me: PlayerId): readonly Ongoin
     if (player.rumorMotinTurn === match.turn) add(`${owner}-motin`, owner, 'Rumor de motín: basta una Proscrita para la Deserción', side, match.turn)
     if (player.hordeWarCryTurn === match.turn && player.hordeWarCryBonus) add(`${owner}-grito`, owner, `Grito de guerra: +${player.hordeWarCryBonus} de Ataque a la Horda`, side, match.turn)
     if (player.hordeDoubleTrophiesTurn === match.turn) add(`${owner}-trofeos`, owner, 'Los Trofeos cuentan el doble', side, match.turn)
+    if (player.shortcutTurn === match.turn) add(`${owner}-atajo`, owner, 'El Atajo: +1 de Movimiento y se atraviesan obstáculos y piezas', side, match.turn)
+    if ((player.networkUnitedUntil ?? 0) >= match.turn) add(`${owner}-red`, owner, 'El Vuelo de las Esporas: todas las piezas de Hongos forman una sola red', side, player.networkUnitedUntil)
     if (player.unitDiscountPending) add(`${owner}-descuento`, owner, 'La próxima unidad cuesta 1 menos', side, undefined, 'hasta usarlo')
   }
   return out.sort((a, b) => a.left - b.left)
