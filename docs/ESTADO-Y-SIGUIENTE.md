@@ -2,6 +2,35 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## Diecinueve comandantes, reparto de cinco y cartas que cumplen (25 de diciembre de 2026, noche, Claude) — VIGENTE
+
+- **Regla de mano, decisión del propietario**: «solo cuando te quedes sin ninguna carta en la mano, y 5 en vez de 10». Las fuentes
+  cuentan como cartas: con una sola fuente ya **no** hay mano nueva, pero el robo del turno trae una carta de acción. Vale igual para
+  los dos bandos. Se quitó además la regla del 24 de diciembre que rellenaba hasta diez a quien empezaba con una o dos cartas: era la
+  causa de su queja. Medido en 28 barajas, por partida y sumando los dos bandos: de 20,3 repartos y 179 cartas regaladas a 7,5 y 37;
+  de 16,2 fichas en la mesa a 10,1; de 34 turnos a 28; quien abre gana el 48–50 %. Turnos sin poder jugar nada: de 10,6 % a 5,4 %.
+- **Diecinueve segundos comandantes** (`src/game/secondCommanders.ts`, `secondCommanderData.ts`, `secondCommandersAi.ts`): ya hay 56,
+  dos por pueblo, con retrato, llamada, frases y pruebas (`second-commanders.test.ts`). El rival alterna a los suyos y repetir una
+  batalla la repite con los mismos líderes.
+- **Música propia** de Kalevala, Marea y Orcos, nivelada y sonando en sus batallas; emblemas de Alba y Grillete, y once sin fondo negro.
+- **Las 1.235 cartas con efecto, leídas una a una** frente a una copia muda de sí mismas (`src/game/cardReadingKit.ts`). El informe
+  de cada pueblo se guarda en `src/game/__snapshots__/lectura/`. Las que no cumplían, arregladas y fijadas en
+  `src/game/card-promises.test.ts` (31 de sus 35 pruebas fallan con el motor anterior):
+  - nueve estructuras no hacían nada (`rangedBonus` en `engine.ts`): Obelisco, Piedra Rúnica, Columna del Edicto, Torre del Tambor,
+    Faro del Puerto, Juego de Pelota, Nido en lo Alto, Campana de Cuarentena y Faro de Hueso. Tus ataques a distancia hacen 1 más;
+  - Forja perdía al acabar el turno el +1 «permanente» de los autómatas;
+  - Samsara duplicaba cartas: la que volvía a la mano seguía en el descarte (`leaveDiscard`);
+  - zombis, crías y voluntarios iban al descarte y acababan en el mazo (`created`);
+  - cobijo de Guardiana del Faro y Arrecife Vivo (`shelterHealth`), empujón de Leviatán y Coloso, congelaciones que se acortaban,
+    Médica de la Peste, Elemental de Tormenta, Campana del Renacer y nueve textos de freno;
+  - la mesa decía que a una voladora solo la alcanzaban voladoras o tiradores. **No es así**: volar solo sirve para moverse.
+- **307 frases nuevas**: 195 cartas decían «Forjada en las crónicas de…» y 112 compartían frase de siete en siete. Hay prueba de que
+  ninguna se repite. La carta pone ya las comillas «…»: dentro de la frase van “…”.
+- **Hallazgos de Codex**: todos atendidos (`HALLAZGOS-CODEX.md`).
+- **Al cambiar una regla o una carta** caen a propósito tres redes: la lectura (`card-reading-N`), el banco de la IA
+  (`ai-regression`) y las partidas de ejemplo (`sampleMatch`). Se leen las diferencias y, si son las buscadas, `npx vitest run <archivo> -u`;
+  para las de ejemplo hay que elegir otra semilla en `src/learning/sampleSeeds.ts`.
+
 ## Lo de Codex ya está dentro (25 de diciembre de 2026, Claude) — VIGENTE
 
 Encargo del propietario: terminar todo lo que Codex dejó a medias **menos las ilustraciones**, que son para Gemini y ChatGPT, y
@@ -20,8 +49,7 @@ empieza ninguna hasta que diga cuáles**.
   tiempo. No fallaba ninguna regla.
 - **Pruebas**: tipos, estilo, 3.709 pruebas y 67 en navegador de la zona tocada, en verde.
 
-**En marcha, en este orden**: reglas y voz de los 19 comandantes, medir su equilibrio, música de Kalevala, Marea y Orcos, README y
-GAME_RULES con las reglas de hoy, los 21 pueblos que faltaban de la ronda en navegador, y peso y fluidez.
+**Hecho después** (nota de arriba): reglas y voz de los 19 comandantes, música de Kalevala, Marea y Orcos, README y GAME_RULES.
 **Para Gemini o ChatGPT**: 22 láminas del bestiario y 76 láminas grandes.
 
 ## Segunda revisión de la rama de Codex (25 de diciembre de 2026, Claude) — HECHA el mismo día

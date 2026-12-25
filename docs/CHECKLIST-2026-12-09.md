@@ -385,8 +385,15 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 310. 🟢 18 cartas enseñaban en la mesa un trozo sin cara: reencuadradas desde su lámina
 311. 🟢 El escenario de Arcano tenía el nombre en inglés: ahora «Ciudadela del Éter»
 312. 🟢 Fotos de referencia de los 28 escenarios a hora fija: avisan si uno cambia de aspecto sin querer (F93)
-313. 🟡 Segundo comandante de los 19 pueblos que solo tenían uno: reglas, voz, retrato y pruebas
-314. 🟡 Música propia de Kalevala, Marea y Orcos: nivelar y que suene en sus batallas
-315. 🟡 README y GAME_RULES con las reglas de hoy
+313. 🟢 Segundo comandante de los 19 pueblos que solo tenían uno: reglas, voz, retrato y pruebas
+314. 🟢 Música propia de Kalevala, Marea y Orcos: nivelar y que suene en sus batallas
+315. 🟢 README y GAME_RULES con las reglas de hoy
 316. 🔴 22 láminas del bestiario y 76 láminas grandes (para Gemini o ChatGPT)
 317. 🔴 Mejoras nuevas H1–H30: esperan a que el propietario elija
+318. 🟢 Mano nueva solo sin ninguna carta y de cinco, no de diez (pedido el 25 de diciembre): la mitad de fichas en la mesa
+319. 🟢 Las 1.235 cartas con efecto, leídas una a una y con informe por pueblo: cada una hace lo que dice
+320. 🟢 Nueve estructuras que no hacían nada: ahora tus ataques a distancia suman 1 de daño
+321. 🟢 Forja perdía el +1 permanente de sus autómatas y Samsara duplicaba cartas
+322. 🟢 307 cartas con frase de relleno o repetida: cada una tiene la suya
+323. 🟢 El duelo decía que a una voladora solo la alcanzan voladoras o tiradores: no es verdad y ya no lo dice
+324. 🟢 El rival alterna a sus dos líderes, y repetir una batalla la repite con los mismos

@@ -11,6 +11,19 @@ export interface ReleaseNote {
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     date: '25 de diciembre de 2026',
+    title: 'Cada carta hace lo que dice',
+    items: [
+      'Repasadas una a una las 1.235 cartas con efecto. Las que prometían algo y no lo cumplían, ya lo cumplen.',
+      'Nueve estructuras no servían para nada. Ahora tus ataques a distancia hacen 1 de daño más mientras sigan en pie: Obelisco, Piedra Rúnica, Columna del Edicto, Torre del Tambor, Faro del Puerto, Juego de Pelota, Nido en lo Alto, Campana de Cuarentena y Faro de Hueso.',
+      'Los autómatas de Forja conservan el Ataque que ganan al darles cuerda: antes lo perdían al acabar el turno.',
+      'Samsara ya no fabrica cartas repetidas: la que vuelve a la mano deja de estar en el descarte.',
+      'El Leviatán y el Coloso de Marea empujan a los enemigos hacia su propio lado, no hacia el tuyo.',
+      'Volador, aclarado: vuela por encima al moverse, pero cualquiera que esté al lado puede golpearla.',
+      'Trescientas siete cartas tenían la misma frase de relleno. Cada una tiene ya la suya.',
+    ],
+  },
+  {
+    date: '25 de diciembre de 2026',
     title: 'Diecinueve comandantes nuevos y manos con medida',
     items: [
       'Cambia el reparto: solo robas una mano nueva cuando te quedas sin ninguna carta, y son cinco en vez de diez. Las fuentes cuentan como cartas. Menos criaturas amontonadas y cada carta pesa más; la regla es la misma para tu rival.',
