@@ -151,4 +151,13 @@ describe('samsara · cartas', () => {
     const after = kit.cast(table([id], [enemy('a', 0, 0), enemy('b', 7, 7), kit.unit('c', 'oso-forestal', 'player', 5, 6, { currentHealth: 2 })]), id);
     expect(after.board.map(piece => piece.currentHealth)).toEqual([17, 17, 2]);
   });
+
+  it.each([
+    ['estanque-de-loto', 2],
+  ] as const)('%s cura solo al Nexo aliado al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5)]);
+    const after = kit.endTurn(before);
+    expect(after.players.player.nexusHealth - before.players.player.nexusHealth).toBe(amount);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
+  });
 });
