@@ -174,4 +174,29 @@ describe('bestiario · cartas', () => {
     const after = kit.act(kit.field({ faction: 'bestiario', player: { nexusHealth: 15, commanderId: 'vaelith-la-guardabestias' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(after.players.player.nexusHealth).toBe(21);
   });
+
+  it.each([
+    ['brom-el-que-escucha-la-tierra', 2],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
+
+  it.each([
+    ['osario-de-huesos', 2],
+  ] as const)('%s cura solo al Nexo aliado al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5)]);
+    const after = kit.endTurn(before);
+    expect(after.players.player.nexusHealth - before.players.player.nexusHealth).toBe(amount);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
+  });
+
+  it.each([
+    ['cueva-de-cria', 2],
+  ] as const)('%s protege a la aliada herida al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5), kit.unit('herida', 'oso-forestal', 'player', 0, 7, { currentHealth: 1 }), kit.unit('rival', 'oso-forestal', 'ai', 0, 0, { currentHealth: 1 })]);
+    const after = kit.endTurn(before);
+    expect(kit.shieldOf(after, 'herida')).toBe(amount);
+    expect(kit.shieldOf(after, 'rival')).toBe(0);
+  });
 });
