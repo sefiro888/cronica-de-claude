@@ -131,4 +131,15 @@ describe('arcane · cartas', () => {
     const after = kit.deploy(table([id]), id, 3);
     expect(kit.handIds(after)).toHaveLength(2);
   });
+
+  it.each([
+    ['centinela-cristal', 2],
+    ['garza-de-escarcha', 1],
+    ['astrolabio-de-hielo-sin-norte', 3],
+    ['buho-del-prisma-nocturno', 2],
+    ['libelula-de-las-siete-lentes', 2],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
 });
