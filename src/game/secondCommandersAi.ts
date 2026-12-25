@@ -39,7 +39,7 @@ export const leaderPowerIsRipe = (state: MatchState, me: PlayerId): boolean | un
       return sick.length >= 2 || sick.some((foe) => foe.currentHealth <= 3 && attackOf(foe) >= 3);
     }
     // Después de mover: así todas vuelven a tener un paso.
-    case LEADER.brum: return mine.filter((piece) => piece.movedThisTurn).length >= 3;
+    case LEADER.brum: return mine.filter((piece) => piece.movedThisTurn).length >= 2;
     case LEADER.kirr: {
       const nests = state.board.filter((piece) => piece.owner === me && pieceDefinition(piece)?.subtype === 'Nido').length;
       return nests >= 2 || nests + mine.filter((piece) => passive(piece, 'colosos-hatchling')).length >= 3;

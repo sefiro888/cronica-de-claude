@@ -3,7 +3,7 @@ import { BOARD_MAX, BOARD_SIZE, deploymentRow, frontRow, isInsideBoard } from '.
 import { CARD_BY_ID } from './cards';
 import { tidePhase } from './marea';
 import { myceliumNetwork } from './mycelium';
-import { hasGuard, hasKeyword, pieceDefinition } from './pieceRules';
+import { hasKeyword, pieceDefinition } from './pieceRules';
 import { growForever } from './pieceText';
 import { isBlocked } from './terrain';
 import type { BoardDecision, BoardPiece, CardDefinition, CardEffect, MatchState, PlayerId, PlayerState, Position } from './types';
@@ -40,7 +40,7 @@ export const LEADER = {
 } as const;
 export type LeaderKey = keyof typeof LEADER;
 
-/** Hybris desde la que el barro de Melanto aguanta los golpes. */
+/** Hybris desde la que el barro de Melanto cuece más duro. */
 export const MELANTO_HYBRIS = 4;
 /** Coste máximo de lo que llaman Odran y Nara. */
 export const LEADER_CALL_COST = 4;
@@ -106,14 +106,11 @@ export const leaderAfterMove = (state: MatchState, pieceId: string, tools: Leade
   if (leads(state, owner, 'nebet') && (owner === 'player' ? position.y < frontRow(owner) : position.y > frontRow(owner))) {
     return tools.scry(spendLeader(state, owner), owner, 1);
   }
-  if (leads(state, owner, 'shenLuo') && hasGuard(state, piece)) {
+  if (leads(state, owner, 'shenLuo')) {
     const spent = spendLeader(state, owner);
     return state.mandate === owner ? tools.shield(spent, pieceId, 2) : { ...spent, mandate: owner };
   }
   if (leads(state, owner, 'tecuan')) return tools.shield(spendLeader(state, owner), pieceId, eclipseShield(state.players[owner].sunCount ?? 0));
-  if (leads(state, owner, 'ines') && unitsOf(state, owner).some((ally) => steps(ally.position, position) === 1)) {
-    return tools.shield(spendLeader(state, owner), pieceId, 1);
-  }
   if (leads(state, owner, 'ardea') && besideWall(state, position)) {
     return editPiece(spendLeader(state, owner), pieceId, (unit) => ({ ...unit, attackModifier: unit.attackModifier + 1 }));
   }
@@ -127,7 +124,7 @@ export const leaderAfterDeath = (state: MatchState, fallen: BoardPiece, card: Ca
   let next = state;
   if (leads(next, owner, 'viren') && leaderIsFresh(next, owner)) {
     const shore = unitsOf(next, owner).filter((ally) => steps(ally.position, position) === 1);
-    if (shore.length) next = shore.reduce((current, ally) => tools.shield(current, ally.instanceId, 2), spendLeader(next, owner));
+    if (shore.length) next = shore.reduce((current, ally) => tools.shield(current, ally.instanceId, 1), spendLeader(next, owner));
   }
   if (leads(next, owner, 'velo') && leaderIsFresh(next, owner)) {
     // La red se mira con ella todavía en pie: es la que se acaba de romper.
@@ -135,11 +132,11 @@ export const leaderAfterDeath = (state: MatchState, fallen: BoardPiece, card: Ca
     const heir = frailest(kin);
     if (heir) next = editPiece(spendLeader(next, owner), heir.instanceId, (piece) => growForever(piece, 1));
   }
-  if (leads(next, owner, 'beltran') && isAlbaChampion(card)) {
+  if (leads(next, owner, 'beltran') && leaderIsFresh(next, owner) && isAlbaChampion(card)) {
     const champions = unitsOf(next, owner).filter((piece) => isAlbaChampion(pieceDefinition(piece)));
     const heir = [...champions].sort((a, b) => Number(isLegend(a)) - Number(isLegend(b)) || (b.gestaCount ?? 0) - (a.gestaCount ?? 0)
       || b.currentHealth - a.currentHealth || a.instanceId.localeCompare(b.instanceId))[0];
-    if (heir) next = tools.shield(tools.gesta(next, heir.instanceId), heir.instanceId, 2);
+    if (heir) next = tools.gesta(spendLeader(next, owner), heir.instanceId);
   }
   const infection = fallen.statuses.find((status) => status.kind === 'infected');
   if (infection?.kind === 'infected' && leads(next, infection.infectorId, 'morbel') && leaderIsFresh(next, infection.infectorId)) {
@@ -203,10 +200,9 @@ export const leaderMovement = (state: MatchState, piece: BoardPiece): number =>
 /** El Atajo de Ardea: este turno los suyos pasan por donde no hay paso. */
 export const takesShortcut = (state: MatchState, owner: PlayerId): boolean => state.players[owner].shortcutTurn === state.turn;
 
-/** Lo que Melanto quita a cada golpe contra sus estructuras y sus Guardias. */
-export const leaderSoftens = (state: MatchState, target: BoardPiece): number =>
-  leads(state, target.owner, 'melanto') && (state.players[target.owner].hybris ?? 0) >= MELANTO_HYBRIS
-  && (pieceDefinition(target)?.type === 'structure' || hasGuard(state, target)) ? 1 : 0;
+/** El barro con que Melanto cubre a cada unidad suya al entrar en juego. */
+export const leaderEntryShield = (state: MatchState, owner: PlayerId, card: CardDefinition): number =>
+  card.type === 'unit' && leads(state, owner, 'melanto') ? ((state.players[owner].hybris ?? 0) >= MELANTO_HYBRIS ? 2 : 1) : 0;
 
 /** Con Pizca, los Petardazos propios no alcanzan a los suyos. */
 export const sparesOwnFromBlast = (state: MatchState, owner: PlayerId): boolean => leads(state, owner, 'pizca');

@@ -8,6 +8,7 @@ import { myceliumNetwork } from './mycelium';
 import { hasGuard } from './pieceRules';
 import { SECOND_COMMANDERS } from './secondCommanderData';
 import { eclipseShield, LEADER, type LeaderKey } from './secondCommanders';
+import { formationActive } from './tercios';
 import type { MatchState } from './types';
 
 /** Mesa vacía de su pueblo con ese comandante al mando. */
@@ -28,7 +29,7 @@ describe('Segundos comandantes · ficha', () => {
   });
 
   it('todos pagan lo mismo por su poder y solo lo usan una vez', () => {
-    for (const { power: { cost }, faction, id } of SECOND_COMMANDERS) expect(cost, id).toEqual({ generic: 2, colored: { [faction]: 1 } });
+    for (const { power: { cost }, faction, id } of SECOND_COMMANDERS) expect(cost, id).toEqual({ generic: faction === 'grillete' ? 3 : 2, colored: { [faction]: 1 } });
     const used = power(led('velo', { board: [unit('a', 'hongos-guardian-del-micelio', 'player', 3, 6)] }));
     expect(powerRefusal(used)).toMatch(/ya ha usado su poder/);
   });
@@ -73,11 +74,11 @@ describe('Eldrik, Herrero de la Escarcha', () => {
 });
 
 describe('Viren, Barquero de la Rueda', () => {
-  it('cuando cae una unidad suya junto a otras, las de al lado ganan escudo 2', () => {
+  it('cuando cae una unidad suya junto a otras, las de al lado ganan escudo 1', () => {
     const board = [unit('cae', 'tigresa-de-la-diosa', 'player', 3, 4, { currentHealth: 1 }), unit('a', 'naga-del-pozo', 'player', 4, 4), unit('lejos', 'naga-del-pozo', 'player', 6, 6), unit('r', 'oso-forestal', 'ai', 3, 3)];
     const state = hit(led('viren', { board, state: { activePlayer: 'ai' } }), 'r', 'cae');
     expect(find(state, 'cae')).toBeUndefined();
-    expect(shieldOf(state, 'a')).toBe(2);
+    expect(shieldOf(state, 'a')).toBe(1);
     expect(shieldOf(state, 'lejos')).toBe(0);
   });
   it('La Otra Orilla cambia de sitio a dos aliadas, las cura 3 y les da escudo 2', () => {
@@ -94,38 +95,35 @@ describe('Viren, Barquero de la Rueda', () => {
 
 describe('Shen Luo, Maestro de las Esclusas', () => {
   const board = [unit('g', 'guardia-de-terracota', 'player', 3, 6), unit('u', 'jinete-de-la-estepa', 'player', 5, 6)];
-  it('la primera Guardia que mueve reclama el Mandato; si ya era suyo, gana escudo 2', () => {
-    const claimed = step(led('shenLuo', { board, state: { mandate: 'ai' } }), 'g', 3, 5);
+  it('la primera unidad que mueve cada turno reclama el Mandato; si ya era suyo, gana escudo 2', () => {
+    const claimed = step(led('shenLuo', { board, state: { mandate: 'ai' } }), 'u', 5, 5);
     expect(claimed.mandate).toBe('player');
-    expect(shieldOf(claimed, 'g')).toBe(0);
+    expect(shieldOf(claimed, 'u')).toBe(0);
+    // La segunda del mismo turno ya no gana nada.
+    expect(shieldOf(step(claimed, 'g', 3, 5), 'g')).toBe(0);
     expect(shieldOf(step(led('shenLuo', { board, state: { mandate: 'player' } }), 'g', 3, 5), 'g')).toBe(2);
-    expect(step(led('shenLuo', { board, state: { mandate: 'ai' } }), 'u', 5, 5).mandate).toBe('ai');
   });
-  it('Abrir las Esclusas mueve hasta tres con escudo 1, reclama el Mandato y roba 1', () => {
+  it('Abrir las Esclusas mueve hasta tres con escudo 2, reclama el Mandato y roba 1', () => {
     let state = power(led('shenLuo', { board, state: { mandate: 'ai' } }));
     expect(state.mandate).toBe('player');
     expect(handIds(state)).toHaveLength(1);
     state = choose(choose(state, { pieceId: 'u', to: { x: 6, y: 6 } }), { pieceId: 'g', to: { x: 3, y: 5 } });
-    expect(shieldOf(state, 'u')).toBe(1);
-    // La Guardia, con el Mandato ya en casa, se queda con el escudo mayor.
-    expect(shieldOf(state, 'g')).toBe(2);
+    expect([shieldOf(state, 'u'), shieldOf(state, 'g')]).toEqual([2, 2]);
     expect(pending(state)).toBeUndefined();
   });
 });
 
 describe('Melanto, Alfarero de los Juramentos', () => {
-  const board = [unit('h', 'hoplita-de-la-falange', 'player', 3, 4), unit('r', 'corredor-de-maraton', 'ai', 3, 3)];
-  const struck = (hybris: number) => hit(led('melanto', { board, player: { hybris }, state: { activePlayer: 'ai' } }), 'r', 'h');
-  it('con Hybris 4 quita 1 a cada golpe contra Guardias y estructuras; con menos, no', () => {
-    // El Corredor de Maratón pega 2 y la Hoplita tiene 4.
-    expect(get(struck(3), 'h').currentHealth).toBe(2);
-    expect(get(struck(4), 'h').currentHealth).toBe(3);
+  const enter = (cardId: string, hybris: number) => {
+    const state = deploy(led('melanto', { hand: [cardId], player: { hybris } }), cardId, 3);
+    return shieldOf(state, 'mano-0');
+  };
+  it('sus unidades entran cubiertas de barro: escudo 1, o 2 con Hybris 4 o más', () => {
+    expect([enter('hoplita-de-la-falange', 0), enter('hoplita-de-la-falange', 3)]).toEqual([1, 1]);
+    expect([enter('hoplita-de-la-falange', 4), enter('centauro-del-pelion', 9)]).toEqual([2, 2]);
   });
-  it('un golpe de 1 sigue haciendo 1, y las demás unidades reciben el golpe entero', () => {
-    const base = led('melanto', { board: [unit('h', 'hoplita-de-la-falange', 'player', 3, 4), unit('r', 'remora-oportunista', 'ai', 3, 3, { attackModifier: -1 })], player: { hybris: 6 }, state: { activePlayer: 'ai' } });
-    expect(get(hit(base, 'r', 'h'), 'h').currentHealth).toBe(3);
-    const plain = led('melanto', { board: [unit('c', 'centauro-del-pelion', 'player', 5, 4), unit('s', 'remora-oportunista', 'ai', 5, 3)], player: { hybris: 6 }, state: { activePlayer: 'ai' } });
-    expect(get(hit(plain, 's', 'c'), 'c').currentHealth).toBe(2);
+  it('las estructuras entran sin él', () => {
+    expect(enter('agora', 6)).toBe(0);
   });
   it('El Toro de Barro da Guardia para siempre y un escudo que crece con la Hybris', () => {
     const state = choose(power(led('melanto', { board: [unit('c', 'centauro-del-pelion', 'player', 5, 5)], player: { hybris: 5 } })), { pieceId: 'c' });
@@ -243,11 +241,19 @@ describe('Pizca, Jefa de Evacuación', () => {
 });
 
 describe('Inés de Luján, Maestra de Puentes', () => {
-  it('la primera que se mueve y acaba junto a otra gana escudo 1', () => {
-    const board = [unit('a', 'rodelero', 'player', 2, 6), unit('b', 'rodelero', 'player', 3, 5), unit('c', 'rodelero', 'player', 7, 6)];
-    const alone = step(led('ines', { board }), 'c', 7, 5);
-    expect(shieldOf(alone, 'c')).toBe(0);
-    expect(shieldOf(step(alone, 'a', 2, 5), 'a')).toBe(1);
+  it('para la Formación cuentan también las aliadas en diagonal, y solo con ella al mando', () => {
+    const square = (key: LeaderKey, ...others: readonly (readonly [number, number])[]) => {
+      const board = [unit('p', 'piquero-de-flandes', 'player', 4, 5), ...others.map(([x, y], index) => unit(`a${index}`, 'rodelero', 'player', x, y))];
+      const base = led('ines', { board });
+      const state = { ...base, players: { ...base.players, player: { ...base.players.player, commanderId: LEADER[key] } } };
+      return formationActive(state, get(state, 'p'));
+    };
+    expect(square('ines', [4, 6], [5, 6])).toBe(true);
+    expect(square('ines', [3, 4], [5, 4])).toBe(true);
+    // A dos casillas en línea recta no hay puente que valga.
+    expect(square('ines', [4, 6], [2, 5])).toBe(false);
+    expect(square('ines', [5, 6])).toBe(false);
+    expect(square('nara', [4, 6], [5, 6])).toBe(false);
   });
   it('Puente de Barcas mueve hasta tres unidades distintas hasta 2 casillas con escudo 1', () => {
     const board = [unit('a', 'rodelero', 'player', 1, 6), unit('b', 'rodelero', 'player', 4, 6)];
@@ -364,11 +370,13 @@ describe('Kirr, Vigía del Risco', () => {
 
 describe('Beltrán, Custodio de los Nombres', () => {
   const [first, second] = ['bran-pastor-de-robles', 'ser-aldric-escudo-de-la-puerta'];
-  it('cuando cae un Campeón suyo, otro gana 1 Gesta y escudo 2', () => {
-    const board = [unit('cae', first, 'player', 3, 4, { currentHealth: 1 }), unit('otro', second, 'player', 6, 6), unit('r', 'oso-forestal', 'ai', 3, 3)];
+  it('el primer Campeón suyo que cae cada turno deja 1 Gesta a otro; el segundo, no', () => {
+    const board = [unit('cae', first, 'player', 3, 4, { currentHealth: 1 }), unit('cae2', 'nefru-la-escriba-justa', 'player', 5, 4, { currentHealth: 1 }),
+      unit('otro', second, 'player', 6, 6), unit('r', 'oso-forestal', 'ai', 3, 3), unit('s', 'oso-forestal', 'ai', 5, 3)];
     const state = hit(led('beltran', { board, state: { activePlayer: 'ai' } }), 'r', 'cae');
-    expect(get(state, 'otro').gestaCount).toBe(1);
-    expect(shieldOf(state, 'otro')).toBe(2);
+    // Con las mismas Gestas, hereda quien tiene más Vida.
+    expect([get(state, 'otro').gestaCount ?? 0, get(state, 'cae2').gestaCount ?? 0]).toEqual([1, 0]);
+    expect(get(hit(state, 's', 'cae2'), 'otro').gestaCount).toBe(1);
   });
   it('Los Nombres en Voz Alta da 2 Gestas y escudo 3 a un Campeón que no sea Leyenda', () => {
     const board = [unit('a', first, 'player', 3, 6, { gestaCount: 1 }), unit('leyenda', second, 'player', 6, 6, { gestaCount: 3 })];

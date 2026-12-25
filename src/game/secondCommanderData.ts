@@ -8,6 +8,7 @@ import type { CardEffect, CommanderDefinition, FactionId } from './types';
  *
  * Todos comparten factura —2 genéricos y 1 de su color, una vez por partida— y
  * 34 de Vida, uno menos que el líder de siempre, como los demás alternativos.
+ * Nara paga uno más, como Odran, el otro líder de Grillete.
  */
 interface Leader {
   readonly id: string;
@@ -15,6 +16,8 @@ interface Leader {
   readonly title: string;
   readonly faction: FactionId;
   readonly nexusHealth?: number;
+  /** Lo que cuesta su poder además del punto de su color. */
+  readonly powerCost?: number;
   readonly rules: string;
   readonly flavor: string;
   readonly alt: string;
@@ -22,12 +25,12 @@ interface Leader {
   readonly power: { readonly name: string; readonly description: string; readonly effects: readonly CardEffect[]; readonly effectId: string };
 }
 
-const leader = ({ id, name, title, faction, nexusHealth = 34, rules, flavor, alt, impact, power }: Leader): CommanderDefinition =>
+const leader = ({ id, name, title, faction, nexusHealth = 34, powerCost = 2, rules, flavor, alt, impact, power }: Leader): CommanderDefinition =>
   CommanderDefinitionSchema.parse({
     id, name, title, faction, nexusHealth, rules, flavor,
     art: { webp: `/assets/cards/art/${id}.webp`, fallback: `/assets/cards/art/${id}.svg`, alt },
     vfx: { impactEffect: impact },
-    power: { ...power, cost: { generic: 2, colored: { [faction]: 1 } } },
+    power: { ...power, cost: { generic: powerCost, colored: { [faction]: 1 } } },
   }) as CommanderDefinition;
 
 const own = (id: string, value?: number): CardEffect => ({ kind: 'passive', id, ...(value === undefined ? {} : { value }) });
@@ -51,7 +54,7 @@ export const SECOND_COMMANDERS: readonly CommanderDefinition[] = [
   }),
   leader({
     id: 'viren-barquero-de-la-rueda', name: 'Viren', title: 'Barquero de la Rueda', faction: 'samsara', impact: 'commander-samsara-hit',
-    rules: 'La primera vez en cada turno que cae una unidad tuya junto a otras aliadas, las de al lado ganan escudo 2.',
+    rules: 'La primera vez en cada turno que cae una unidad tuya junto a otras aliadas, las de al lado ganan escudo 1.',
     flavor: 'No pregunta adónde vas. Pregunta qué dejas en la orilla.',
     alt: 'Viren, anciano de barba blanca, rema entre flores de loto encendidas',
     power: { name: 'La Otra Orilla', description: 'Dos unidades aliadas intercambian su casilla. Cada una se cura 3 y gana escudo 2.',
@@ -59,15 +62,15 @@ export const SECOND_COMMANDERS: readonly CommanderDefinition[] = [
   }),
   leader({
     id: 'shen-luo-maestro-de-las-esclusas', name: 'Shen Luo', title: 'Maestro de las Esclusas', faction: 'jade', impact: 'commander-jade-hit',
-    rules: 'La primera unidad con Guardia que mueves en cada uno de tus turnos reclama el Mandato Celestial. Si ya era tuyo, gana escudo 2.',
+    rules: 'La primera unidad que mueves en cada uno de tus turnos reclama el Mandato Celestial. Si ya era tuyo, gana escudo 2.',
     flavor: 'El agua obedece a quien sabe cuándo soltarla.',
     alt: 'Shen Luo, anciano de mano dorada, gira la rueda de jade de una esclusa',
-    power: { name: 'Abrir las Esclusas', description: 'Mueve hasta tres unidades aliadas 1 casilla; cada una gana escudo 1. Reclama el Mandato Celestial y roba 1 carta.',
-      effects: [{ kind: 'choose-moves', count: 3, distance: 1, shield: 1 }, { kind: 'claim-mandate' }, { kind: 'draw', amount: 1 }], effectId: 'commander-jade-power' },
+    power: { name: 'Abrir las Esclusas', description: 'Mueve hasta tres unidades aliadas 1 casilla; cada una gana escudo 2. Reclama el Mandato Celestial y roba 1 carta.',
+      effects: [{ kind: 'choose-moves', count: 3, distance: 1, shield: 2 }, { kind: 'claim-mandate' }, { kind: 'draw', amount: 1 }], effectId: 'commander-jade-power' },
   }),
   leader({
     id: 'melanto-alfarero-de-los-juramentos', name: 'Melanto', title: 'Alfarero de los Juramentos', faction: 'olimpo', impact: 'commander-olimpo-hit',
-    rules: 'Con Hybris 4 o más, tus estructuras y tus unidades con Guardia reciben 1 de daño menos por golpe, pero nunca menos de 1.',
+    rules: 'Tus unidades entran en juego con escudo 1; si tu Hybris es 4 o más, con escudo 2.',
     flavor: 'Una promesa se cuece a fuego lento. Romperla se oye en toda la casa.',
     alt: 'Melanto modela un toro de barro ante el horno encendido',
     power: { name: 'El Toro de Barro', description: 'Una unidad aliada gana Guardia permanente y escudo 3, más 1 por cada 2 de tu Hybris.',
@@ -123,7 +126,7 @@ export const SECOND_COMMANDERS: readonly CommanderDefinition[] = [
   }),
   leader({
     id: 'ines-de-lujan-maestra-de-puentes', name: 'Inés de Luján', title: 'Maestra de Puentes', faction: 'tercios', impact: 'tercios-impact',
-    rules: 'La primera vez en cada uno de tus turnos que una unidad tuya se mueve y acaba junto a otra aliada, gana escudo 1.',
+    rules: 'Para la Formación de tus unidades también cuentan las aliadas que tengan en diagonal.',
     flavor: 'Un puente es una orden que se puede pisar.',
     alt: 'Inés de Luján sale del río a nado con la cuerda del puente entre los dientes',
     power: { name: 'Puente de Barcas', description: 'Mueve hasta tres unidades aliadas hasta 2 casillas; cada una gana escudo 1.',
@@ -171,14 +174,14 @@ export const SECOND_COMMANDERS: readonly CommanderDefinition[] = [
   }),
   leader({
     id: 'beltran-custodio-de-los-nombres', name: 'Beltrán', title: 'Custodio de los Nombres', faction: 'alba', impact: 'order-hit',
-    rules: 'Cuando cae un Campeón tuyo, otro Campeón aliado gana 1 Gesta y escudo 2.',
+    rules: 'La primera vez en cada turno que cae un Campeón tuyo, otro Campeón aliado gana 1 Gesta.',
     flavor: 'Volvió sin espada y con todos los escudos.',
     alt: 'Beltrán, caballero de barba cana, graba a cincel un nombre en un escudo',
     power: { name: 'Los Nombres en Voz Alta', description: 'Un Campeón aliado que aún no sea Leyenda gana 2 Gestas y escudo 3.',
       effects: [own('leader-names', 2)], effectId: 'order-power' },
   }),
   leader({
-    id: 'nara-cerrajera-del-motin', name: 'Nara', title: 'Cerrajera del Motín', faction: 'grillete', nexusHealth: 32, impact: 'shadow-hit',
+    id: 'nara-cerrajera-del-motin', name: 'Nara', title: 'Cerrajera del Motín', faction: 'grillete', nexusHealth: 30, powerCost: 3, impact: 'shadow-hit',
     rules: 'El primer Secuaz que juegas en cada uno de tus turnos entra con Impulso. Cuando una unidad enemiga deserta a tu bando, robas 1 carta.',
     flavor: 'Hizo los candados. Sabe dónde se rinden.',
     alt: 'Nara, colgada boca abajo, fuerza el candado de una celda mientras se acerca la guardia',

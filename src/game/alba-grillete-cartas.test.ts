@@ -48,6 +48,13 @@ describe('Campeones del Alba · Gesta y Leyenda', () => {
     expect(handIds(after)).toEqual(['oso-forestal']);
   });
 
+  it('con Ysolde, cada Gesta da además escudo 1; con otro comandante, no', () => {
+    const strike = (state: MatchState) => shieldOf(act(state, { type: 'attack-nexus', playerId: 'player', attackerId: 'c' }), 'c');
+    const board = [unit('c', 'kyros-el-que-salio-del-laberinto', 'player', 3, 0)];
+    expect(strike(alba({ board }))).toBe(1);
+    expect(strike(alba({ board, player: { commanderId: 'beltran-custodio-de-los-nombres' } }))).toBe(0);
+  });
+
   it('Primera Gesta solo sirve en un Campeón que aún pueda ganarla', () => {
     const board = [unit('c', 'nefru-la-escriba-justa', 'player', 3, 6), unit('ya', 'ser-aldric-escudo-de-la-puerta', 'player', 5, 6, LEGEND), ally('n', 1, 6)];
     const state = alba({ hand: ['primera-gesta'], board });

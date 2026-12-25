@@ -4,18 +4,25 @@ import { speaksAs, textActive } from './pieceText';
 import { isBlocked } from './terrain';
 import type { BoardPiece, MatchState, Position } from './types';
 
+const apart = (a: Position, b: Position): number => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
+/** El puente de Inés: una aliada en diagonal también sostiene el cuadro. */
+const bridged = (a: Position, b: Position): boolean => apart(a, b) === 2 && a.x !== b.x && a.y !== b.y;
+
 /** La Formación se deriva del tablero: guardar el bono en la pieza lo dejaría
  * activo después de que un compañero se moviese o fuese destruido. */
 export const formationActive = (state: MatchState, piece: BoardPiece, threshold = 2): boolean => {
   if (CARD_BY_ID[piece.cardId]?.type !== 'unit') return false;
+  const { commanderId } = state.players[piece.owner];
   const allies = state.board.filter((other) => other.instanceId !== piece.instanceId
     && other.owner === piece.owner
     && CARD_BY_ID[other.cardId]?.type === 'unit'
-    && Math.abs(other.position.x - piece.position.x) + Math.abs(other.position.y - piece.position.y) === 1);
+    && (apart(other.position, piece.position) === 1
+      || commanderId === 'ines-de-lujan-maestra-de-puentes' && bridged(other.position, piece.position)));
   const trenches = state.board.filter((other) => other.owner === piece.owner
     && speaksAs(other, 'trinchera')
     && Math.abs(other.position.x - piece.position.x) + Math.abs(other.position.y - piece.position.y) === 1).length;
-  const required = state.players[piece.owner].commanderId === 'farnesio-duque-de-parma' ? 1 : threshold;
+  const required = commanderId === 'farnesio-duque-de-parma' ? 1 : threshold;
   return allies.length + trenches >= required;
 };
 

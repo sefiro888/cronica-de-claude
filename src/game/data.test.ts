@@ -91,8 +91,8 @@ describe('catálogo del Nexo', () => {
 
   it('define 56 comandantes con la vida indicada por sus dosieres', () => {
     expect(COMMANDERS).toHaveLength(56);
-    // Los diecinueve segundos comandantes van todos a 34, menos los de los dos pueblos que ya empezaban con menos.
-    expect(SECOND_COMMANDERS.map(({ nexusHealth }) => nexusHealth).filter((health) => health !== 34)).toEqual([32, 32]);
+    // Los diecinueve segundos comandantes van todos a 34, menos los de los dos pueblos que ya empezaban con menos: Kalevala y Grillete.
+    expect(SECOND_COMMANDERS.map(({ nexusHealth }) => nexusHealth).filter((health) => health !== 34)).toEqual([32, 30]);
     expect(COMMANDERS.filter((commander) => !SECOND_COMMANDERS.includes(commander)).every((commander) => commander.nexusHealth === (['farnesio-duque-de-parma', 'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'maera-la-del-farol', 'saira-flecha-del-ocaso', 'ysolde-la-que-reune-pueblos'].includes(commander.id) ? 34 : commander.id === 'vainamoinen-el-cantor-eterno' ? 32 : commander.id === 'el-hombre-de-las-mil-marcas' ? 30 : 35))).toBe(true);
     for (const commander of COMMANDERS) {
       expect(CommanderDefinitionSchema.safeParse(commander).success).toBe(true);
