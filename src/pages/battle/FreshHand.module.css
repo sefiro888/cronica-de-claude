@@ -6,7 +6,8 @@
   background: radial-gradient(closest-side, #05080ff2, #05080fc4 58%, transparent);
   animation: freshIn 420ms cubic-bezier(.2, .8, .25, 1) both;
 }
-.fresh[data-side='own'] { bottom: 5%; }
+/* Por encima de la chapa de «Tu Nexo», que si no se lee a través del texto. */
+.fresh[data-side='own'] { bottom: 15%; }
 .fresh[data-side='rival'] { top: 9%; }
 
 /* El abanico: cada carta gira alrededor de un punto bajo todas ellas. */
