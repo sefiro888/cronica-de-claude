@@ -1,7 +1,38 @@
 # Escenarios
 
-Los 28 territorios se relacionan con facciones en [scenarioForFaction](src/battle/scenarioForFaction.ts). El catálogo visual está en [scenarioEnvironments](src/battle/scenarioEnvironments.ts) y la geometría se reparte entre [escenarios](src/battle/scenarios), [suelo](src/battle/ground), [terreno](src/battle/terrain) y [materiales](src/battle/materials).
+Cada uno de los 28 pueblos tiene su campo de batalla.
+[scenarioForFaction.ts](src/battle/scenarioForFaction.ts) dice cuál es el suyo,
+[scenarioEnvironments.ts](src/battle/scenarioEnvironments.ts) guarda el
+catálogo (luz, cielo, niebla, panorama) y la geometría se reparte entre
+[scenarios](src/battle/scenarios), [ground](src/battle/ground),
+[terrain](src/battle/terrain) y [materials](src/battle/materials).
 
-Una escena se comprueba en PC a 1920×1080, 1366×768 y 975×810. La prueba [escenarios-referencia](e2e/escenarios-referencia.spec.ts) genera capturas locales bajo demanda. La apariencia de WebGL depende de la GPU, por lo que las referencias no son una barrera de CI. [Medir llamadas](e2e/medir-llamadas.spec.ts) informa el coste de dibujo con `RUN_DRAWCALLS=1`.
+## Cómo está hecho uno
 
-Antes de agrupar casillas, comparar también resaltado, selección, despliegue y obstáculos. La referencia de Caldera se midió en 239 llamadas de dibujo.
+- **Panorama** de fondo, pintado, y **decorado en 3D** alrededor de la mesa.
+- **Suelo** de 8×8 con dos tonos de losa y su borde.
+- **Obstáculos** del pueblo: tapan lo mismo que sus casillas de ruinas, ni más
+  ni menos. El reparto lo hace el motor, siempre simétrico.
+- **Aire y sucesos**: viento, pájaros, un crujido lejano. Y música: el pueblo
+  que tiene tema grabado ([battleThemes.ts](src/services/battleThemes.ts)) lleva
+  el suyo; los demás, la que compone el juego.
+
+## Normas
+
+- La carta manda: nada del decorado tapa una ficha, un número o el resalte de
+  una casilla.
+- La columna de luz del Nexo propio no se atenúa ni se quita.
+- Los modelos van comprimidos y sus texturas en KTX2. Hay que mirar
+  [cuánto pesa todo](docs/PESO-CODEX.md) antes de añadir.
+
+## Comprobarlo
+
+A 1920×1080, 1366×768 y 975×810.
+[escenarios-referencia](e2e/escenarios-referencia.spec.ts) fotografía los 28 y
+los compara con las fotos guardadas en este equipo; como lo que dibuja cada
+tarjeta gráfica cambia un poco, no bloquea ninguna subida.
+[medir-llamadas](e2e/medir-llamadas.spec.ts) cuenta el coste de dibujo con
+`RUN_DRAWCALLS=1`; la referencia de la Caldera son 239 llamadas.
+
+Antes de agrupar losas hay que comparar también el resalte, la selección, el
+despliegue y los obstáculos.
