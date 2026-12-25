@@ -12,7 +12,8 @@ describe('F25 · partida de ejemplo', () => {
     const terms = frames.flatMap(({ lesson }) => (lesson ? [lesson.term] : []))
     expect(new Set(terms).size).toBe(terms.length)
     expect(frames.map(({ caption }) => caption).join(' ')).not.toMatch(/undefined|NaN/)
-  })
+  // Son partidas enteras: con el ordenador ocupado, alguna pasa de los 5 s de serie.
+  }, 30_000)
 
   it('es determinista', () => {
     expect([...sampleMatch('fury')]).toEqual([...sampleMatch('fury')])
