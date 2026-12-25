@@ -1,0 +1,201 @@
+Piquero de Flandes · 2/4
+  «Formación: gana +1 de Ataque y +2 de Vida mientras tenga dos unidades aliadas adyacentes.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +2, yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +2, yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Arcabucero bisoño · 2/2
+  «Descarga: inflige 2 de daño adicional cuando hay una unidad aliada entre ella y su objetivo.»
+
+Mosquetero veterano · 2/3
+  «Descarga. Cuando ataca con Descarga, inflige 1 de daño adicional.»
+
+Cabo de escuadra · 2/3
+  «Formación. Tus unidades adyacentes tienen +1 de Ataque.»
+  entra, entra entre moribundas, fin, fin con la mano llena, comienzo, ataca, mata, asalta, acorrala a una sola, sufre, se alza un muro, hechizo, se acerca una enemiga, cae la torre, cae una infectada, la aturden, hielan a su vecina → aliada.ataque +1
+  entra+, entra entre moribundas+ → aliada.ataque +1, muro.ataque +1, yo.vida +2, yo.ataque +1
+  fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +2, yo.ataque +1, aliada.ataque +1, muro.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +2, yo.ataque +1, aliada.ataque +1, cerca.vida -1, muro.ataque +1
+  muere+, baja una aliada al lado, baja una con Renacer → cerca.vida -1
+  refuerzo → yo.vida +2, yo.ataque +1, aliada.ataque +1, nueva.ataque +1
+  refuerzo+ → yo.vida +2, yo.ataque +1, aliada.ataque +1, muro.ataque +1, nueva.ataque +1
+  baja una aliada atacando+, avanza una aliada+ → muro.ataque +1
+  baja una aliada al lado+, baja una con Renacer+ → cerca.vida -1, muro.ataque +1
+  tira una aliada, tira una aliada+ → otra.ataque +1
+
+Alférez de la cruz · 2/4
+  «Formación. Tus unidades en Formación tienen +1 de Vida.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, la aturden+, hielan a su vecina+ → yo.vida +3, yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +3, yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  cae una infectada+ → yo.vida +3, yo.ataque +1, aliada.vida +1
+
+Coselete · 3/5
+  «Guardia. Formación.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +2, yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +2, yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Gastador · 2/3
+  «Perforar. Inflige el doble de daño a estructuras.»
+  asalta, asalta+ → cerca.vida -2
+
+Sargento mayor · 3/4
+  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  comienzo, comienzo+ → elige move +1, aliada.y -1
+
+Jinete herreruelo · 3/2
+  «Descarga. Impulso.»
+
+Capitán de infantería · 3/4
+  «Formación. Tus unidades en Formación tienen +1/+1.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, la aturden+, hielan a su vecina+ → yo.vida +3, yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +3, yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  cae una infectada+ → yo.vida +3, yo.ataque +2, aliada.vida +1, aliada.ataque +1
+
+Maestre de campo · 4/5
+  «Formación. Al entrar en juego, dos unidades aliadas ganan Formación.»
+  entra, entra entre moribundas → elige formation +1, aliada.formación +1, otra.formación +1
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +2, yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +2, yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+El último cuadro · 4/7
+  «Formación. Mientras tenga dos o más unidades aliadas adyacentes, no puede ser destruida. Cuando una unidad aliada adyacente es destruida, gana +1/+1 permanentemente.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +2, yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +2, yo.ataque +1, cerca.vida -1
+  muere+ → yo aparece con 5/3 en 3,5, cerca.vida -1, tu.descarte -1
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+El gran capitán · 4/6
+  «Formación. Tus unidades en Formación ganan Descarga.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +2, yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +2, yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Descarga cerrada · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas de una misma fila o columna.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → elige line +1, cerca.vida -2, lado.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, elige line +1, lado.vida -2, rival.descarte +1
+
+A la pica · hechizo
+  «Una unidad aliada gana Formación. Si ya la tenía, gana +2 de Vida.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.formación +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.formación +1
+
+Santiago y cierra España · hechizo
+  «Este turno, tus unidades en Formación pueden moverse 1 casilla y atacar, aunque ya lo hubieran hecho o acaben de entrar.»
+
+Cuerda encendida · hechizo
+  «Tus unidades con Descarga infligen 2 de daño adicional este turno.»
+
+Mina bajo la muralla · hechizo
+  «Destruye una estructura enemiga e inflige 3 de daño a las unidades adyacentes a ella.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → torre cae, rival.descarte +1
+
+Motín de impagados · hechizo
+  «Roba 3 cartas. Tus unidades no pueden atacar este turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +3, tu.mazo -3, tu.estructuras en mano +1
+
+El brulote · hechizo
+  «Inflige 4 de daño a todas las unidades y estructuras de una fila.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → elige line +1, cerca.vida -4, lado.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, elige line +1, lado.vida -4, rival.descarte +1
+
+Rocroi · hechizo
+  «Tus unidades en Formación no pueden ser destruidas este turno. Al final del turno, inflige 2 de daño a todas las unidades enemigas adyacentes a una unidad tuya.»
+
+Pagaduría · estructura 4
+  «Al comienzo de tu turno, roba 1 carta. Si tienes menos de tres unidades en juego, no hace nada.»
+  comienzo+ → tu.mano +1, tu.mazo -1
+
+El cuartel de invierno · estructura 6
+  «Al comienzo de tu turno, la unidad aliada más herida recupera 2 de Vida y, si no la tenía, gana Formación.»
+  comienzo → aliada.vida +2, aliada.formación +1
+  comienzo+ → muro.vida +2, muro.formación +1
+
+Alonso, el Gastador del Vado · 2/2
+  «Perforar. Inflige 1 de daño adicional a las estructuras.»
+  asalta, asalta+ → cerca.vida -1
+
+Andrés el Maestro de la Mecha · 3/3
+  «Descarga: inflige 2 de daño adicional cuando hay una unidad aliada entre ella y su objetivo.»
+
+Diego el Cartógrafo del Fortín · 2/3
+  «Al entrar en juego, escruta 2. Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+  comienzo, comienzo+ → elige move +1, aliada.y -1
+
+El Estandarte Entre el Humo · 2/4
+  «Al entrar en juego, una unidad aliada gana Formación. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
+  entra, entra entre moribundas → elige formation +1, aliada.formación +1
+  entra+, entra entre moribundas+ → elige formation +1, yo.vida +2, yo.ataque +1, yo.formación +1
+  ataca, mata, asalta, acorrala a una sola → aliada.ataque +1
+  ataca+, mata+, asalta+, acorrala a una sola+ → aliada.ataque +1, muro.ataque +1
+
+El Último Paso del Fortín · estructura 7
+  «Guardia. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  fin, fin con la mano llena → aliada.shielded +1
+  fin+, fin con la mano llena+ → muro.shielded +1
+
+Garita del Vado Silencioso · estructura 4
+  «Al comienzo de tu turno, escruta 1 e inflige 1 de daño a la unidad enemiga más cercana.»
+  comienzo, comienzo+ → tu.escruta +1, cerca.vida -1
+
+Gaspar el Vigía de la Almena · 2/3
+  «Descarga: inflige 2 de daño adicional cuando hay una unidad aliada entre ella y su objetivo.»
+
+Guardia del Puente de Madera · 1/4
+  «Guardia. Formación: gana +1 de Ataque y +2 de Vida mientras tenga dos unidades aliadas adyacentes.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +2, yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.vida +2, yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Lobo del Baluarte de Piedra · 3/3
+  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+
+Luis el Escribano de Batalla · 1/4
+  «Al entrar en juego, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1
+
+Martín el Cabo de la Vanguardia · 3/3
+  «Al entrar en juego, otra unidad aliada gana +1 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
+
+Mulo del Carro de Munición · 1/3
+  «Al entrar en juego, una unidad aliada adyacente gana +1 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
+
+Orden del Cuadro Cerrado · hechizo
+  «Tus unidades en Formación ganan escudo 2 y no pueden ser desplazadas hasta tu próximo turno.»
+
+Pabellón de la Pica Rota · estructura 5
+  «Al comienzo de tu turno, la unidad aliada más herida recupera 2 de Vida y gana Formación.»
+  comienzo → aliada.vida +2, aliada.formación +1
+  comienzo+ → muro.vida +2, muro.formación +1
+
+Pasillo de Picas · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas de una misma fila o columna.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → elige line +1, cerca.vida -2, lado.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, elige line +1, lado.vida -2, rival.descarte +1
+
+Perro del Campamento de Picas · 1/2
+  «Cuando muere una unidad aliada adyacente, gana +1/+1 permanente.»
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Picas a Través de la Niebla · hechizo
+  «Inflige 2 de daño a una unidad enemiga. Además, pierde 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Salva Desde el Baluarte · hechizo
+  «Tus unidades con Descarga infligen 1 de daño adicional este turno. Inflige 2 de daño a la unidad enemiga con más Ataque.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Tambor del Último Relevo · hechizo
+  «Una unidad aliada puede moverse de nuevo este turno. Además, gana Formación.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.formación +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.formación +1, aliada.movida -1

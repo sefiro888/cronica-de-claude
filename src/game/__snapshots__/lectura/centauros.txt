@@ -1,0 +1,208 @@
+Rastreador de las Hierbas · 2/3
+  «Al entrar, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Guardián de las Tiendas · 2/5
+  «Guardia. Al entrar, otra unidad aliada adyacente gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+
+Sanador del Rebaño · 1/4
+  «Al entrar, cura 3 a otra unidad aliada.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +3
+
+Vigía del Horizonte · 2/3
+  «Al entrar, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Constructor de Estandartes · 2/3
+  «Al entrar, otra unidad aliada gana +1 Movimiento hasta final de turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
+
+Heraldo de las Tribus · 3/4
+  «Al entrar, tus otras unidades ganan +1 Movimiento hasta el final del turno.»
+  entra, entra entre moribundas → aliada.freno -1, otra.freno -1
+  entra+, entra entre moribundas+ → aliada.freno -1, otra.freno -1, muro.freno -1
+
+Veterano del Alba · 4/4
+  «Retirada. En marcha: +1 Ataque durante su ataque.»
+  ataca, asalta, acorrala a una sola → elige centaur-retreat +1, yo.x +1
+  ataca+, asalta+, acorrala a una sola+ → elige centaur-retreat +1, yo.y +1
+  mata, mata+, tira de lejos, tira de lejos+ → elige centaur-retreat +1, yo.y -1
+  carga y ataca, carga y ataca+ → elige centaur-retreat +1, yo.x -1, cerca.vida -1
+  nexo, nexo+ → elige centaur-retreat +1, yo.x -1
+
+Carga de las Llanuras · hechizo
+  «Una unidad aliada gana +2 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2
+
+Flecha en Movimiento · hechizo
+  «Inflige 3 de daño a una unidad enemiga. Si controlas una unidad en marcha, inflige 4 en su lugar.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Rumbo al Horizonte · hechizo
+  «Una unidad aliada gana +2 Movimiento hasta final de turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2
+
+Vuelta entre Hierbas · hechizo
+  «Mueve una unidad aliada hasta dos casillas a un destino legal. No recupera su ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, aliada.y -2
+
+Lluvia de Flechas · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+
+Retirada Fingida · hechizo
+  «Una unidad aliada gana +1 Ataque y Retirada hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1
+
+El Gran Galope · hechizo
+  «Tus unidades ganan +2 Ataque y +1 Movimiento hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +2, aliada.freno -1, otra.ataque +2, otra.freno -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, aliada.freno -1, otra.ataque +2, otra.freno -1, muro.ataque +2, muro.freno -1
+
+Campamento de las Tribus · estructura 4
+  «Al comienzo de tu turno, cura 1 de Vida a tu Nexo.»
+  comienzo, comienzo+ → tu.nexo +1
+
+Tienda del Sanador · estructura 4
+  «Al comienzo de tu turno, cura 1 a una unidad aliada dañada elegida.»
+  comienzo, comienzo+ → elige ally-heal +1, aliada.vida +1
+
+Mirador de la Llanura · estructura 4
+  «Al comienzo de tu turno, escruta 1.»
+  comienzo, comienzo+ → tu.escruta +1
+
+Corral de la Caravana · estructura 4
+  «La primera unidad aliada que entra cada turno gana +1 Vida permanente.»
+  refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
+
+Círculo de los Ancianos · estructura 4
+  «Al comienzo de tu turno, si controlas tres unidades, roba 1 carta.»
+  comienzo+ → tu.mano +1, tu.mazo -1
+
+Refugio del Horizonte · estructura 6
+  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo → aliada.freno -1, otra.freno -1
+  comienzo+ → aliada.freno -1, otra.freno -1, muro.freno -1
+
+Arquero de la Colina · 2/2
+  «En marcha: +1 Ataque durante su ataque.»
+  carga y ataca, carga y ataca+ → cerca.vida -1
+
+Jinete de la Tormenta · 4/3
+  «En marcha: +2 Ataque durante su ataque.»
+  carga y ataca, carga y ataca+ → cerca.vida -2
+
+Arquero de la Luna · 3/2
+  «Retirada: después de atacar puede moverse una casilla legal.»
+  ataca, asalta, acorrala a una sola → elige centaur-retreat +1, yo.x +1
+  ataca+, asalta+, acorrala a una sola+ → elige centaur-retreat +1, yo.y +1
+  mata, mata+, tira de lejos, tira de lejos+ → elige centaur-retreat +1, yo.y -1
+  carga y ataca, carga y ataca+, nexo, nexo+ → elige centaur-retreat +1, yo.x -1
+
+Defensor de la Caravana · 2/5
+  «Guardia. En marcha: gana escudo 1 tras moverse.»
+  carga y ataca, carga y ataca+ → yo.shielded +1
+
+Señor de las Grandes Llanuras · 5/5
+  «Impulso. Tus otras unidades en marcha tienen +1 Ataque.»
+
+Estandarte del Viento · estructura 3
+  «La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.»
+  avanza una aliada, avanza una aliada+ → aliada.ataque +1
+
+Alarma de la Caravana · hechizo
+  «Tus unidades ganan escudo 1.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.shielded +1, otra.shielded +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.shielded +1, otra.shielded +1, muro.shielded +1
+
+Ave de la Ruta Perdida · 1/2
+  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
+
+Caravana de las Pieles Azules · estructura 6
+  «Al comienzo de tu turno, si controlas tres unidades o más, roba 1 carta.»
+  comienzo+ → tu.mano +1, tu.mazo -1
+
+Cauce de los Dos Vados · estructura 5
+  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo → aliada.freno -1, otra.freno -1
+  comienzo+ → aliada.freno -1, otra.freno -1, muro.freno -1
+
+Estandarte Bajo la Lluvia · estructura 4
+  «La primera unidad aliada que muevas cada turno gana +1 Ataque hasta el final del turno.»
+  avanza una aliada, avanza una aliada+ → aliada.ataque +1
+
+Finta en el Barranco · hechizo
+  «Una unidad aliada gana +1 Ataque y Retirada hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1
+
+Flecha Desde el Ocaso · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Si controlas una unidad en marcha, inflige 1 más.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Hoguera que No se Apaga · estructura 8
+  «Al final de tu turno, cura 2 a la unidad aliada más herida y la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  fin, fin con la mano llena → aliada.vida +2, aliada.shielded +1
+  fin+, fin con la mano llena+ → aliada.shielded +1, muro.vida +2
+
+Iren, Rastreador de Tormentas · 2/3
+  «En marcha: gana escudo 1 tras moverse.»
+  carga y ataca, carga y ataca+ → yo.shielded +1
+
+Lora, Guardiana de los Acuerdos · 2/6
+  «Al entrar en juego, gana escudo 1 y otra unidad aliada adyacente gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1, yo.shielded +1
+
+Maela, Tejedora de Rutas · 1/4
+  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo; escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1, tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Mapa de las Estaciones · estructura 4
+  «Al comienzo de tu turno, escruta 1.»
+  comienzo, comienzo+ → tu.escruta +1
+
+Niala, Herbolaria de Tienda · 1/3
+  «Al entrar en juego, cura 2 a otra unidad aliada.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +2
+
+Onar, Guardián del Rebaño · 2/5
+  «Guardia. En marcha: gana escudo 1 tras moverse.»
+  carga y ataca, carga y ataca+ → yo.shielded +1
+
+Piedras del Antiguo Pacto · estructura 6
+  «Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  fin, fin con la mano llena → aliada.vida +1
+  fin+, fin con la mano llena+ → muro.vida +1
+
+Relevo Entre Tribus · hechizo
+  «Mueve hasta dos unidades aliadas 1 casilla cada una. Tus unidades ganan +1 Ataque hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → elige move +1, aliada.ataque +1, aliada.y -1, otra.ataque +1, otra.y -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige move +1, aliada.ataque +1, aliada.y -1, otra.ataque +1, muro.ataque +1, muro.x -1
+
+Sendero que se Mueve · hechizo
+  «Mueve una unidad aliada 1 casilla. No recupera su ataque. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, tu.escruta +1, aliada.y -1
+
+Solana, la que Escucha el Viento · 2/4
+  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  comienzo, comienzo+ → elige move +1, aliada.y -1
+
+Tirsa, Arquera del Vado · 3/3
+  «Retirada: después de atacar puede moverse 1 casilla.»
+  ataca, asalta, acorrala a una sola → elige centaur-retreat +1, yo.x +1
+  ataca+, asalta+, acorrala a una sola+ → elige centaur-retreat +1, yo.y +1
+  mata, mata+, tira de lejos, tira de lejos+ → elige centaur-retreat +1, yo.y -1
+  carga y ataca, carga y ataca+, nexo, nexo+ → elige centaur-retreat +1, yo.x -1
+
+Tormenta Sobre las Tiendas · hechizo
+  «Mueve hasta dos unidades aliadas 1 casilla cada una. Tus unidades ganan escudo 1.»
+  entra, entra entre moribundas, entra con la enemiga helada → elige move +1, aliada.y -1, aliada.shielded +1, otra.y -1, otra.shielded +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige move +1, aliada.y -1, aliada.shielded +1, otra.shielded +1, muro.x -1, muro.shielded +1
+
+Yegua de los Siete Riachuelos · 2/4
+  «En marcha: +1 Ataque durante su ataque.»
+  carga y ataca, carga y ataca+ → cerca.vida -1

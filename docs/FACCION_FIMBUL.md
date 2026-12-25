@@ -316,7 +316,7 @@ resolver o si hay que programar algo.
 
 #### `invierno-de-fimbul`
 - **Tipo**: Hechizo inmediato — Cataclismo · **Rareza**: Rara · **Coste**: 2 gen + 1 escarcha
-- **Reglas**: Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.
+- **Reglas**: Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.
 - **Sabor**: «El tercer invierno seguido. Ya nadie cuenta los días.»
 - **Motor**: ya soportado (`damage-all-enemies` + ralentización)
 - **Prompt**: *Un valle entero sepultado en nieve con una casa comunal casi
@@ -392,7 +392,7 @@ resolver o si hay que programar algo.
 
 #### `piedra-runica`
 - **Tipo**: Estructura — Piedra · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 escarcha · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «La levantó una madre por un hijo que no volvió. Sigue de pie.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Una piedra rúnica erguida en un prado helado, con la serpiente

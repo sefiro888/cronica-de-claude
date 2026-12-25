@@ -1,0 +1,228 @@
+Grulla Mensajera · 2/2
+  «Volador. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con el favor en el otro lado → tu.escruta +1
+
+Funcionario del Censo · 1/3
+  «Al entrar en juego, robas 1 carta y descartas 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con el favor en el otro lado → tu.mazo -1, tu.descarte +1
+
+Alquimista del Cinabrio · 2/3
+  «Mandato: al final de tu turno, cura 2 a tu Nexo.»
+  fin+, fin con la mano llena+ → tu.nexo +2
+
+Tortuga Negra del Norte · 1/7
+  «Guardia. No puede ser aturdida.»
+  la aturden, la aturden+ → yo.stunned -2
+
+Ave Bermeja del Sur · 3/4
+  «Volador. Al entrar en juego, inflige 1 de daño a todas las unidades enemigas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con el favor en el otro lado → cerca.vida -1, lado.vida -1, lejos.vida -1
+
+Qilin de Buen Augurio · 3/4
+  «Al entrar en juego, reclama el Mandato Celestial.»
+  entra, entra entre moribundas → tu.mandato +1
+  entra con el favor en el otro lado → tu.mandato +1, rival.mandato -1
+
+Monje de la Montaña · 3/3
+  «Mandato: gana +2 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+
+Zorra de Nueve Colas · 4/3
+  «Al entrar en juego, el rival descarta 1 carta. Mandato: descarta 2 en su lugar.»
+  entra, entra entre moribundas, entra con el favor en el otro lado → rival.mano -1, rival.descarte +1
+  entra+, entra entre moribundas+ → rival.mano -2, rival.descarte +2
+
+Dragón del Río Amarillo · 6/6
+  «Volador. Mandato: además, al entrar, congela 2 turnos a la unidad enemiga con más Ataque.»
+  entra+, entra entre moribundas+ → cerca.frozen +4
+
+General de los Mil Estandartes · 6/7
+  «Al entrar en juego, reclama el Mandato. Mandato: tus otras unidades ganan +1 de Ataque.»
+  entra, entra entre moribundas → aliada.ataque +1, otra.ataque +1, tu.mandato +1
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, carga y ataca+, sufre+, nexo+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, la empujan+, la aturden+, hielan a su vecina+ → aliada.ataque +1, otra.ataque +1
+  entra con el favor en el otro lado → aliada.ataque +1, otra.ataque +1, tu.mandato +1, rival.mandato -1
+  refuerzo+ → aliada.ataque +1, otra.ataque +1, nueva.ataque +1
+  baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+ → otra.ataque +1, cerca.vida -1
+  tira una aliada+ → aliada.ataque +1, otra.ataque +1, cerca.vida -1
+  cae una infectada+ → aliada.ataque +1, otra.ataque +1, ficha zombi-contagiado.ataque +1
+
+Sello Imperial · hechizo
+  «Reclama el Mandato Celestial y escruta 1.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.escruta +1, tu.mandato +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.escruta +1
+  entra con el favor en el otro lado → tu.escruta +1, tu.mandato +1, rival.mandato -1
+
+Mandato Revocado · hechizo
+  «Reclama el Mandato. Si lo tenía el rival, además robas 2 cartas.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.mandato +1
+  entra con el favor en el otro lado → tu.mano +2, tu.mazo -2, tu.mandato +1, rival.mandato -1
+
+Fuegos de Artificio · hechizo
+  «Inflige 3 de daño a una unidad enemiga.»
+  entra, entra+, entra con el favor en el otro lado, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Viento del Este · hechizo
+  «Una unidad aliada puede volver a moverse y gana +2 de Ataque hasta el final del turno.»
+  entra, entra entre moribundas, entra con el favor en el otro lado, entra con la enemiga helada → aliada.ataque +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, aliada.movida -1
+
+Seda y Veneno · hechizo
+  «Una unidad enemiga pierde 3 de Vida al final de cada turno hasta que muere.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con el favor en el otro lado, entra con la enemiga helada, entra con la enemiga helada+ → cerca.cursed +3
+
+Inundación del Río · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con el favor en el otro lado, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1, rival.descarte +1
+
+Examen Imperial · hechizo
+  «Robas 2 cartas. Mandato: robas 3 en su lugar.»
+  entra, entra entre moribundas, entra con el favor en el otro lado, entra con la enemiga helada → tu.mano +2, tu.mazo -2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.mano +3, tu.mazo -3, tu.estructuras en mano +1
+
+Eclipse del Dragón · hechizo
+  «Congela todas las unidades enemigas 1 turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con el favor en el otro lado → cerca.frozen +2, lado.frozen +2, lejos.frozen +2
+  entra con la enemiga helada, entra con la enemiga helada+ → lado.frozen +2, lejos.frozen +2
+
+Decreto de Jade · hechizo
+  «Mandato: destruye la unidad enemiga con más Ataque. Si no, inflige 4 de daño a una unidad enemiga y reclamas el Mandato.»
+  entra, entra con la enemiga helada → cerca.vida -4, tu.mandato +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → cerca cae, rival.descarte +1
+  entra entre moribundas → cerca cae, tu.mandato +1, rival.descarte +1
+  entra con el favor en el otro lado → cerca.vida -4, tu.mandato +1, rival.mandato -1
+
+Torre del Tambor · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Altar del Cielo · estructura 6
+  «Mandato: al final de tu turno, robas 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+Horno de Porcelana · estructura 4
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
+
+Pagoda de los Vientos · estructura 5
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Palacio de Jade · estructura 7
+  «Mandato: al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes. Si no tienes el Mandato, esta estructura lo reclama.»
+  fin, fin con la mano llena → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.mandato +1
+  fin+, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Carpa del Favor Cambiante · 2/4
+  «Mandato: gana +1 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Ciervo Dorado del Puente Imperial · 3/5
+  «Mandato: al entrar en juego, cura 2 a tu Nexo. Si no, reclama el Mandato Celestial.»
+  entra, entra entre moribundas → tu.mandato +1
+  entra+, entra entre moribundas+ → tu.nexo +2
+  entra con el favor en el otro lado → tu.mandato +1, rival.mandato -1
+
+El Sello de Jade Errante · estructura 5
+  «Al entrar en juego, reclama el Mandato Celestial. Mandato: al final de tu turno, escruta 1.»
+  entra, entra entre moribundas → tu.mandato +1
+  entra con el favor en el otro lado → tu.mandato +1, rival.mandato -1
+  fin+, fin con la mano llena+ → tu.escruta +1
+
+El Trono Vacío de los Cinco Elementos · estructura 8
+  «Mandato: al final de tu turno, cura 2 a tu Nexo y la unidad aliada con menos Vida gana +1/+1 permanente.»
+  fin+, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.nexo +2
+
+Favor que Cambia de Mano · hechizo
+  «Reclama el Mandato Celestial. Dos unidades aliadas elegidas ganan escudo 2 cada una.»
+  entra, entra entre moribundas, entra con la enemiga helada → elige ally-shield +1, aliada.shielded +2, otra.shielded +2, tu.mandato +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige ally-shield +1, aliada.shielded +2, otra.shielded +2
+  entra con el favor en el otro lado → elige ally-shield +1, aliada.shielded +2, otra.shielded +2, tu.mandato +1, rival.mandato -1
+
+Grulla del Río de Tinta · 2/3
+  «Volador. Mandato: al entrar en juego, escruta 2. Si no, escruta 1.»
+  entra, entra entre moribundas, entra con el favor en el otro lado → tu.escruta +1
+  entra+, entra entre moribundas+ → tu.escruta +2
+
+Grulla del Sello Caído · 2/2
+  «Volador. Mandato: al entrar en juego, escruta 1. Si no, roba 1 carta y descarta 1 carta.»
+  entra, entra entre moribundas, entra con el favor en el otro lado → tu.mazo -1, tu.descarte +1
+  entra+, entra entre moribundas+ → tu.escruta +1
+
+Han y el Cofre de Jade · 3/4
+  «Mandato: al entrar en juego, roba 1 carta. Si no, roba 1 carta y descarta 1 carta.»
+  entra, entra entre moribundas, entra con el favor en el otro lado → tu.mazo -1, tu.descarte +1
+  entra+, entra entre moribundas+ → tu.mano +1, tu.mazo -1
+
+Jade que Desvía la Flecha · hechizo
+  «Una unidad aliada gana escudo 3.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con el favor en el otro lado, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +3
+
+Jardín de los Mandatos Perdidos · estructura 4
+  «Mandato: al final de tu turno, escruta 2 y cura 1 a tu Nexo. Si no, escruta 1.»
+  fin, fin con la mano llena → tu.escruta +1
+  fin+, fin con la mano llena+ → tu.escruta +2, tu.nexo +1
+
+La Cinta Roja Enciende el Jade · hechizo
+  «Una unidad aliada gana +2 Ataque hasta el final del turno. Mandato: además gana Perforar hasta el final del turno.»
+  entra, entra entre moribundas, entra con el favor en el otro lado, entra con la enemiga helada → aliada.ataque +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, aliada.pierce +1
+
+Tortuga del Sello Enterrado · 2/6
+  «Guardia. Mandato: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  fin+, fin con la mano llena+ → aliada.shielded +1
+
+Leopardo de Jade sobre Tejado Mojado · 5/4
+  «Golpe veloz. Mandato: gana +1 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Mariposa del Decreto Nocturno · 1/2
+  «Volador. Cuando es destruida, roba 1 carta.»
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+Ren y el Muro de Agua · 2/5
+  «Al entrar en juego, una unidad aliada gana escudo 2. Mandato: al entrar en juego, empuja 1 casilla hacia atrás a todas las unidades enemigas.»
+  entra, entra entre moribundas, entra con el favor en el otro lado → elige ally-shield +1, aliada.shielded +2
+  entra+, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2, cerca.y -1, lado.y -1, lejos.y -1
+
+Serpiente Esmeralda bajo el Trono Vacío · 4/3
+  «Mandato: gana +2 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+
+Sombras Cambiantes de Tronos Vacíos · hechizo
+  «Reclama el Mandato Celestial. Inflige 2 de daño a todas las unidades enemigas.»
+  entra, entra con la enemiga helada → cerca.vida -2, lado.vida -2, lejos.vida -2, tu.mandato +1
+  entra+, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2
+  entra entre moribundas → cerca cae, lado.vida -2, lejos.vida -2, tu.mandato +1, rival.descarte +1
+  entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+  entra con el favor en el otro lado → cerca.vida -2, lado.vida -2, lejos.vida -2, tu.mandato +1, rival.mandato -1
+
+Tao, Jardinero del Palacio de Jade · 2/4
+  «Mandato: al final de tu turno, cura 1 a tu Nexo. Si no, cura 1 a la unidad aliada más herida.»
+  fin, fin con la mano llena → aliada.vida +1
+  fin+, fin con la mano llena+ → tu.nexo +1
+
+Tigre del Edicto Rasgado · 5/5
+  «Al entrar en juego, reclama el Mandato Celestial.»
+  entra, entra entre moribundas → tu.mandato +1
+  entra con el favor en el otro lado → tu.mandato +1, rival.mandato -1
+
+Zorro Rojo entre Biombos · 2/3
+  «Impulso. Mandato: gana +1 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1

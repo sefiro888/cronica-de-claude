@@ -1,0 +1,167 @@
+Berserker Ignívoro · 3/3
+  «Cuando ataque por primera vez cada turno, obtiene +1 Ataque durante ese combate.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+  nexo, nexo+ → rival.nexo -1
+
+Dragón de la Caldera · 7/6
+  «Al entrar en juego, inflige 2 de daño a todas las demás cartas de las casillas adyacentes.»
+  entra → aliada.vida -2, cerca.vida -2
+  entra+ → aliada.vida -2, cerca.vida -2, muro.vida -2
+  entra entre moribundas → cerca cae, aliada.vida -2, rival.descarte +1
+  entra entre moribundas+ → cerca cae, aliada.vida -2, muro.vida -2, rival.descarte +1
+
+Lluvia de Ceniza · hechizo
+  «Inflige 2 de daño a una unidad. Su casilla queda abrasada hasta el final del siguiente turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, casillas abrasadas +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1, casillas abrasadas +1
+
+Forja Carmesí · estructura 5
+  «La primera unidad de Furia que juegues cada turno obtiene +1 Ataque hasta el final del turno.»
+  refuerzo, refuerzo+ → nueva.ataque +1
+
+Fénix de Pavesa · 2/3
+  «Volador. Al entrar en juego, inflige 1 de daño a una carta enemiga adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+
+Ariete Volcánico · 4/5
+  «Perforar. Cuando daña una estructura, inflige 2 de daño adicional.»
+  asalta, asalta+ → cerca.vida -2
+
+Pacto de Ascuas · hechizo
+  «Una unidad aliada obtiene +2 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2
+
+Altar de Combustión · estructura 4
+  «Guardia. Las unidades enemigas no pueden atravesar esta casilla.»
+
+Temblor Rojo · hechizo
+  «Inflige 3 de daño a una unidad. Después, la réplica inflige 1 de daño a otra unidad enemiga, la de menos Vida.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3, lejos.vida -1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lejos.vida -1, rival.descarte +1
+
+Erupción Volcánica · hechizo
+  «Inflige 2 de daño a cada unidad enemiga. Las casillas afectadas permanecen abrasadas.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2, casillas abrasadas +3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1, casillas abrasadas +3
+
+Gigante de Magma · 5/6
+  «Perforar. Las casillas adyacentes permanecen abrasadas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → casillas abrasadas +4
+
+Draco de Magma · 6/5
+  «Impulso. Cuando ataca, las casillas adyacentes al objetivo reciben daño de fuego.»
+  ataca, ataca+, mata, mata+, asalta, asalta+ → lado.vida -1
+
+Infiltrado Volcánico · 2/2
+  «Impulso: puede moverse el turno en que entra en juego. +1 Ataque contra unidades solitarias.»
+  acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+
+Elemental de Tormenta · 2/4
+  «Rango 2. Cuando ataca, inflige 1 de daño adicional a la unidad objetivo.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+, carga y ataca, carga y ataca+ → cerca.vida -1
+
+Coloso de Escoria · 8/8
+  «Perforar. Al entrar en juego, inflige 2 de daño a todas las unidades enemigas.»
+  entra, entra+ → cerca.vida -2, lado.vida -2, lejos.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+
+Lanza de Obsidiana · hechizo
+  «Inflige 5 de daño a una unidad enemiga. Tu Nexo se cura 2.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -5, tu.nexo +2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, tu.nexo +2, rival.descarte +1
+
+Pira de los Caídos · estructura 5
+  «Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
+
+Heraldo de la Ruina · 4/3
+  «Golpe veloz. Cuando ataca, gana +1 de Ataque durante ese combate.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+  nexo, nexo+ → rival.nexo -1
+
+Alba sobre la Ciudad de Carbón · estructura 4
+  «Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
+
+Aliento de la Montaña Despierta · hechizo
+  «Inflige 3 de daño a todas las unidades enemigas.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3, lado.vida -3, lejos.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -3, lejos.vida -3, rival.descarte +1
+
+Avispón del Horno Abierto · 2/1
+  «Volador. Al entrar en juego, inflige 1 de daño a una pieza enemiga adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+
+Balthor, Fogonero sin Brazo · 3/6
+  «Al entrar en juego, otra unidad aliada gana +2 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +2
+
+Carnero de la Grieta · 3/2
+  «Inflige 1 de daño adicional a las estructuras.»
+  asalta, asalta+ → cerca.vida -1
+
+Cicatriz de Fuego Vivo · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Su casilla queda abrasada hasta el final del siguiente turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, casillas abrasadas +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1, casillas abrasadas +1
+
+Damas, Minero de Brasas · 2/4
+  «Al entrar en juego, escruta 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+
+Escorpión de la Colada Negra · 2/3
+  «Cuando ataca, inflige 1 de daño a las demás piezas enemigas adyacentes al objetivo.»
+  ataca, ataca+, mata, mata+, asalta, asalta+ → lado.vida -1
+
+Galería del Horno Prohibido · estructura 5
+  «La primera unidad de Furia que juegues cada turno gana +1 Ataque hasta el final del turno.»
+  refuerzo, refuerzo+ → nueva.ataque +1
+
+Koran, Guardián de Escoria · 4/4
+  «Guardia. La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+La Caldera tras la Batalla · estructura 4
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Lluvia de Vidrio Volcánico · hechizo
+  «Inflige 3 de daño a una pieza enemiga. Inflige 2 de daño a otra unidad enemiga, la de menos Vida.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3, lejos.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lejos.vida -2, rival.descarte +1
+
+Mamut de Ceniza Ardiente · 5/7
+  «Al entrar en juego, inflige 1 de daño a todas las piezas enemigas adyacentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+
+Precio de la Última Brasa · hechizo
+  «Una unidad aliada gana +3 Ataque hasta el final del turno. Además, puede moverse de nuevo este turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +3
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +3, aliada.movida -1
+
+Pulso del Corazón de Piedra · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Si ya estaba dañada, inflige 2 más.»
+  entra, entra con la enemiga helada → cerca.vida -2
+  entra+, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Saurio de Escoria · 4/3
+  «La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  sufre, sufre+, muere, muere+ → cerca.vida -1
+
+Serpiente de los Tubos Ígneos · 2/2
+  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+  nexo, nexo+ → rival.nexo -1
+
+Tortuga del Cráter Rojo · 2/5
+  «Guardia. La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  sufre, sufre+, muere, muere+ → cerca.vida -1
+
+Ulmo, el Apagafuegos · 3/5
+  «Al entrar en juego, una unidad aliada gana escudo 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
+
+Zorro de las Fumarolas · 2/1
+  «Impulso. +1 Ataque contra unidades sin nadie adyacente.»
+  acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1

@@ -303,10 +303,13 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
 
     it('Karma devuelve a la mano las unidades caídas este turno con +1/+1', () => {
       const { after } = cast('karma', [piece('enemiga', ENEMY, 'ai', 3, 2, 6)], (state) => ({ ...state, players: { ...state.players,
-        player: { ...state.players.player, unitsDiedThisTurnLog: [ALLY, ALLY] } } }));
+        player: { ...state.players.player, unitsDiedThisTurnLog: ['caida-1', 'caida-2', 'ya-renacida'],
+          discard: ['caida-1', 'caida-2', 'de-otro-turno'].map((instanceId) => ({ instanceId, cardId: ALLY })) } } }));
       const revived = after.players.player.hand.filter((entry) => entry.instanceId.startsWith('karma-'));
       expect(revived).toHaveLength(2);
       expect(revived[0]).toMatchObject({ cardId: ALLY, bonusAttack: 1, bonusHealth: 1 });
+      // Salen del descarte: si no, cada Karma metía copias de más en la baraja.
+      expect(after.players.player.discard.map((entry) => entry.instanceId)).toEqual(['de-otro-turno', expect.any(String)]);
     });
 
     it('Cuenta de los días daña según la Cuenta del Sol, con tope de 4', () => {

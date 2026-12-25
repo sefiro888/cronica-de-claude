@@ -1,0 +1,135 @@
+Aliento Feroz · hechizo
+  «Inflige 4 de daño a una unidad enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Coraza de Escamas · hechizo
+  «Una unidad aliada gana un escudo de 3.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +3
+
+Presa Debilitada · hechizo
+  «Destruye una unidad enemiga con 5 o menos de Vida.»
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Instinto de Manada · hechizo
+  «Una unidad aliada puede volver a moverse y gana +2 de Ataque hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, aliada.movida -1
+
+Aullido que Paraliza · hechizo
+  «Aturde a una unidad enemiga.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.stunned +2
+
+Estampida · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1, rival.descarte +1
+
+Presagio Salvaje · hechizo
+  «Escruta 3 y robas 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +3, tu.mano +1, tu.mazo -1
+
+Sangre Antigua · hechizo
+  «Cura 8 de Vida a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +8
+
+Terror Ancestral · hechizo
+  «Congela a todas las unidades enemigas 1 turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +2, lado.frozen +2, lejos.frozen +2
+  entra con la enemiga helada, entra con la enemiga helada+ → lado.frozen +2, lejos.frozen +2
+
+Osario de Huesos · estructura 4
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Nido en lo Alto · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Fosa de Alimentación · estructura 5
+  «Al final de tu turno, si tienes pocas cartas en la mano, robas 1.»
+  fin, fin+ → tu.mano +1, tu.mazo -1
+
+Cueva de Cría · estructura 4
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
+
+Osamenta Ancestral · estructura 7
+  «Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Águila de las Gargantas Verdes · 3/2
+  «Volador. Inflige 1 de daño adicional a las unidades ya dañadas.»
+  ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+
+Alce de las Siete Ramas · 3/5
+  «Tus unidades entran en juego con +1 de Vida.»
+  refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
+
+Bisonte del Trueno Terroso · 5/5
+  «Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.y -1
+
+Brom el Que Escucha la Tierra · 1/3
+  «Al entrar en juego, escruta 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+
+Cocodrilo del Fango Profundo · 4/4
+  «La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
+  se acerca una enemiga, se acerca una enemiga+ → cerca.vida -2, cerca.stunned +2
+
+Elefante de la Senda Hundida · 4/8
+  «Guardia. Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+ → cerca.y -1
+
+Estampida del Valle Hondo · hechizo
+  «Tus unidades ganan +2 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2, otra.ataque +2
+
+Garra Que Abre la Senda · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Si ya estaba dañada, inflige 2 más.»
+  entra, entra con la enemiga helada → cerca.vida -2
+  entra+, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Guarida del Corazón Salvaje · estructura 5
+  «Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
+
+Jabalina de las Raíces Torcidas · 3/2
+  «Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → aliada.ataque +1
+
+Lobo del Paso de Piedra · 3/3
+  «+1 Ataque contra unidades sin nadie adyacente.»
+  acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+
+Oso de la Colina Partida · 5/6
+  «La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Retorno a la Tierra Indómita · estructura 6
+  «Al final de tu turno, la unidad aliada con menos Vida gana +1/+1 permanente.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Rinoceronte de las Gargantas · 4/5
+  «Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -1
+
+Rugido Entre las Montañas · hechizo
+  «Todas las unidades enemigas pierden 1 de Movimiento en su próximo turno. Inflige 1 de daño a todas las unidades enemigas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -1, cerca.freno +1, lado.vida -1, lado.freno +1, lejos.vida -1, lejos.freno +1
+
+Rugido que Abre la Senda · hechizo
+  «Empuja 1 casilla hacia atrás a una unidad enemiga. Además, pierde 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.freno +1, cerca.y -1
+
+Serpiente del Río Vivo · 2/4
+  «Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  ataca, ataca+, carga y ataca, carga y ataca+, nexo, nexo+ → cerca.freno +1, lado.freno +1, lejos.freno +1
+  mata, mata+, asalta, asalta+ → lado.freno +1, lejos.freno +1
+  acorrala a una sola, acorrala a una sola+ → cerca.freno +1
+
+Torak, Rastreador de Huellas · 2/3
+  «La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  mata, mata+ → tu.mano +1, tu.mazo -1

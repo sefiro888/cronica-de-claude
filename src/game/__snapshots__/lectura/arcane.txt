@@ -1,0 +1,173 @@
+Centinela de Cristal · 1/3
+  «Al entrar en juego, escruta 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+
+Tejedora de Escarcha · 2/3
+  «Cuando dañe a una unidad, esa unidad no podrá moverse durante su próximo turno.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+, carga y ataca, carga y ataca+ → cerca.frozen +2
+
+Prisión Glacial · hechizo
+  «Congela una unidad hasta el comienzo de tu siguiente turno. No puede moverse ni atacar.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +2
+
+Cometa Arcano · hechizo
+  «Inflige 4 de daño a una unidad o estructura. Si el objetivo estaba congelado, inflige 2 de daño adicional.»
+  entra, entra+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+  entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -6
+
+Torre del Horizonte · estructura 5
+  «Una vez por turno, después de lanzar un hechizo, puedes robar una carta y descartar otra.»
+  hechizo, hechizo+ → tu.mazo -1, tu.descarte +1
+
+Duelista del Prisma · 1/2
+  «Aturdir. Al entrar en juego, roba una carta y luego descarta una carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
+
+Gólem Azur · 2/5
+  «Guardia. La primera vez que reciba daño cada turno, reduce ese daño en 1.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
+
+Niebla Espejada · hechizo
+  «Escruta 3. Después, roba una carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +3, tu.mano +1, tu.mazo -1
+
+Eco Cronomante · hechizo
+  «Roba 2 cartas y luego descarta una carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +1, tu.mazo -2, tu.descarte +1
+
+Archivo Viviente · 4/6
+  «Al entrar en juego, roba 2 cartas. Tus hechizos cuestan 1 genérico menos, hasta un mínimo de 0.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +2, tu.mazo -2, coste.hechizo -1
+  fin, fin+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+, sufre, sufre+, nexo, nexo+, refuerzo, refuerzo+, se alza un muro, se alza un muro+, baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+, avanza una aliada, avanza una aliada+, tira una aliada, tira una aliada+, se acerca una enemiga, se acerca una enemiga+, cae la torre, cae la torre+, cae una infectada, cae una infectada+, la empujan, la empujan+, la aturden, la aturden+, hielan a su vecina, hielan a su vecina+ → coste.hechizo -1
+  hechizo, hechizo+ → tu.esencia +1, coste.hechizo -1
+
+Convergencia Astral · hechizo
+  «Una unidad aliada puede moverse de nuevo este turno, aunque acabe de entrar en juego.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.movida -1
+
+Congelación Rápida · hechizo
+  «Congela una unidad enemiga durante 1 turno. No puede moverse ni atacar.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +2
+
+Dragón de Escarcha · 5/7
+  «Cuando ataca, congela el objetivo durante el siguiente turno. Las unidades congeladas no pueden atacar.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+, carga y ataca, carga y ataca+ → cerca.frozen +2
+
+Guardián Escarchado · 1/5
+  «Guardia. Las unidades enemigas adyacentes no pueden atacar.»
+  sufre, sufre+, muere, muere+ → su texto lo impide
+
+Destello Rúnico · hechizo
+  «Inflige 2 de daño a una unidad enemiga. Roba una carta.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, tu.mano +1, tu.mazo -1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, tu.mano +1, tu.mazo -1, rival.descarte +1
+
+Mago Celestial · 3/3
+  «Rango 3. Gana +1 Ataque cuando ataca desde casillas no adyacentes.»
+  tira de lejos, tira de lejos+ → cerca.vida -1
+
+Custodio del Solsticio · 5/7
+  «Guardia. Al entrar en juego, congela 2 turnos a la unidad enemiga con más Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +4
+
+Silencio Prismático · hechizo
+  «Aturde a una unidad enemiga y robas 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.stunned +2, tu.mano +1, tu.mazo -1
+
+Garza de Escarcha · 2/3
+  «Volador. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Biblioteca Sumergida · estructura 6
+  «Tus hechizos cuestan 1 genérico menos. Al final de tu turno, si tienes 5 cartas o menos en la mano, robas 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, sufre, sufre+, refuerzo, refuerzo+, se alza un muro, se alza un muro+, baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+, avanza una aliada, avanza una aliada+, tira una aliada, tira una aliada+, se acerca una enemiga, se acerca una enemiga+, cae la torre, cae la torre+, cae una infectada, cae una infectada+, hielan a su vecina, hielan a su vecina+ → coste.hechizo -1
+  fin, fin+ → tu.mano +1, tu.mazo -1, coste.hechizo -1
+  hechizo, hechizo+ → tu.esencia +1, coste.hechizo -1
+
+Araña de Escarcha Azul · 2/4
+  «Cuando daña a una unidad, la congela 1 turno.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.frozen +2
+
+Archivo de Ecuaciones Suspendidas · estructura 4
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Astrolabio de Hielo sin Norte · estructura 4
+  «Al entrar en juego, escruta 3. Al comienzo de tu turno, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +3
+  comienzo, comienzo+ → tu.escruta +1
+
+Búho del Prisma Nocturno · 2/3
+  «Volador. Al entrar en juego, escruta 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+
+Cangrejo del Hielo Invertido · 1/4
+  «Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
+
+Caracol de la Memoria Fría · 1/3
+  «Cuando es destruida, roba 1 carta.»
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+Elian el Tallador de Prismas · 3/4
+  «Gana +1 Ataque cuando ataca desde casillas no adyacentes.»
+  tira de lejos, tira de lejos+ → cerca.vida -1
+
+Laberinto Cúbico del Abismo · estructura 4
+  «Al entrar en juego, aturde a la unidad enemiga con más Ataque. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.stunned +2
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
+
+Libélula de las Siete Lentes · 1/2
+  «Volador. Al entrar en juego, escruta 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+
+Lluvia de Prismas Mudos · hechizo
+  «Congela 1 turno a una unidad enemiga. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +2, tu.mano +1, tu.mazo -1
+  entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +1, tu.mazo -1
+
+Mantis del Prisma Inverso · 3/3
+  «No puede ser objetivo de hechizos enemigos.»
+  la empujan, la empujan+, la aturden, la aturden+ → su texto lo impide
+
+Medusa de Nieve Estelar · 3/4
+  «Volador. Al entrar en juego, aturde a la unidad enemiga con más Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.stunned +2
+
+Merek el Lector del Deshielo · 2/5
+  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
+
+Orven, Archivero Ciego · 2/4
+  «Al entrar en juego, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1
+
+Refracción de los Siete Rayos · hechizo
+  «Una unidad aliada gana escudo 2. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, aliada.shielded +2
+
+Teorema de los Espejos Fríos · hechizo
+  «Escruta 2. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +2, tu.mano +1, tu.mazo -1
+
+Tiburón del Cielo Fractal · 5/3
+  «Volador. Cuando daña a una unidad, la congela 1 turno.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.frozen +2
+
+Torre del Ángulo Imposible · estructura 4
+  «Una vez por turno, después de lanzar un hechizo, puedes robar 1 carta y descartar otra.»
+  hechizo, hechizo+ → tu.mazo -1, tu.descarte +1
+
+Varik, Cirujano de Runas · 3/5
+  «Al entrar en juego, una unidad aliada gana escudo 2. Las unidades aliadas adyacentes no pueden ser congeladas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
+  hielan a su vecina, hielan a su vecina+ → aliada.frozen -4
+
+Zorro de Cristal Boreal · 2/2
+  «La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
+  sufre → yo.vida +6, yo.x +1, cerca.vida +2
+  sufre+ → yo.vida +6, yo.y +1, cerca.vida +2
+  muere → yo aparece con 2/1 en 4,5, cerca.vida +2, tu.descarte -1
+  muere+ → yo aparece con 2/1 en 3,6, cerca.vida +2, tu.descarte -1

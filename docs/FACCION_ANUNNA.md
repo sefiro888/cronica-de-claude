@@ -395,7 +395,7 @@ resolver o si hay que programar algo.
 
 #### `muralla-de-uruk`
 - **Tipo**: Estructura — Muralla · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 lapislázuli · **Resistencia**: 6
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Nueve kilómetros y novecientas torres. Las contó él mismo.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Un tramo de muralla de adobe con torres semicirculares

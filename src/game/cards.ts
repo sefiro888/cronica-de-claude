@@ -437,7 +437,7 @@ const natureCards: readonly CardDefinition[] = [
   defineCard({
     id: 'oso-forestal', name: 'Oso Forestal', faction: 'nature', type: 'unit', subtype: 'Bestia',
     rarity: 'uncommon', cost: factionCost('nature', 2, 1), attack: 4, health: 4, range: 1, movement: 1, resistance: 2,
-    rules: 'Guardia. Las demás unidades aliadas ganan +1 Vida.',
+    rules: 'Guardia. Tus unidades entran en juego con +1 de Vida.',
     flavor: 'Guardián del bosque profundo, inmemorial.',
     keywords: ['guard'], collectorNumber: 38, aiTags: ['durable', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'buff-allied-units-health', value: 1 }],
@@ -559,13 +559,13 @@ const orderCards: readonly CardDefinition[] = [
   defineCard({
     id: 'aguila-celestial', name: 'Águila Celestial', faction: 'order', type: 'unit', subtype: 'Ave',
     rarity: 'common', cost: factionCost('order', 1, 1), attack: 2, health: 2, range: 2, movement: 2,
-    rules: 'Volador. Puede atacar sin ser tocada por unidades terrestres.',
+    rules: 'Volador. Ataca a distancia, sin recibir contragolpe.',
     flavor: 'Sus ojos vigilan desde las alturas.',
     keywords: ['flying'], collectorNumber: 45, aiTags: ['ranged', 'evasion'], unique: false, effects: [],
     vfx: { summonEffect: 'eagle-cry', attackEffect: 'dive-strike' },
   }),
   defineCard({
-    id: 'pegaso-celestial', name: 'Pégaso Celestial', faction: 'order', type: 'unit', subtype: 'Bestia',
+    id: 'pegaso-celestial', name: 'Pegaso Celestial', faction: 'order', type: 'unit', subtype: 'Bestia',
     rarity: 'rare', cost: factionCost('order', 2, 1), attack: 3, health: 3, range: 2, movement: 2,
     rules: 'Volador e Impulso. Al atacar por primera vez, regenera 2 Vida.',
     flavor: 'Símbolo de libertad y nobleza sin fin.',
@@ -853,16 +853,16 @@ const voidCards: readonly CardDefinition[] = [
   defineCard({
     id: 'paradoja-vacio', name: 'Paradoja del Vacío', faction: 'void', type: 'instant', subtype: 'Portal',
     rarity: 'uncommon', cost: factionCost('void', 1, 3),
-    rules: 'Una vez por turno, una unidad aliada puede cambiar de lado de forma temporal.',
+    rules: 'Una unidad aliada puede volver a moverse y a atacar este turno.',
     flavor: 'Puerta a realidades que se contradicen.',
     keywords: [], collectorNumber: 65, aiTags: ['movement', 'control'], unique: false,
-    effects: [{ kind: 'refresh-move' }],
+    effects: [{ kind: 'refresh-move' }, { kind: 'refresh-attack' }],
     vfx: { impactEffect: 'paradox-portal', persistentEffect: 'reality-rift' },
   }),
   defineCard({
     id: 'horror-abisal', name: 'Horror Abisal', faction: 'void', type: 'unit', subtype: 'Horror',
     rarity: 'uncommon', cost: factionCost('void', 1, 2), attack: 2, health: 2, range: 2, movement: 1,
-    rules: 'Cuando ataca, todas las unidades enemigas pierden 1 Movimiento este turno.',
+    rules: 'Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.',
     flavor: 'Presencia que congela la voluntad de actuar.',
     keywords: [], collectorNumber: 66, aiTags: ['control', 'ranged'], unique: false,
     effects: [{ kind: 'passive', id: 'slow-enemies-on-attack', value: 1 }],
@@ -971,7 +971,7 @@ const secondWaveCards: readonly CardDefinition[] = [
   defineCard({
     id: 'heraldo-de-la-ruina', name: 'Heraldo de la Ruina', faction: 'fury', type: 'unit', subtype: 'Guerrero',
     rarity: 'rare', cost: factionCost('fury', 1, 2), attack: 4, health: 3, range: 1, movement: 2,
-    rules: 'Golpe veloz. Cuando ataca, gana +1 de Ataque hasta el final del turno.',
+    rules: 'Golpe veloz. Cuando ataca, gana +1 de Ataque durante ese combate.',
     flavor: 'Cada golpe le enseña dónde duele el siguiente.',
     keywords: ['swift-strike'], collectorNumber: 94, aiTags: ['aggressive', 'combat'], unique: false,
     effects: [{ kind: 'buff-self-on-attack', attack: 1 }],
@@ -1385,7 +1385,7 @@ const dunaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'tormenta-de-arena', name: 'Tormenta de Arena', faction: 'duna', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('duna', 1, 2),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.',
     flavor: 'Cambió el mapa dos veces antes del mediodía.',
     keywords: [], collectorNumber: 132, aiTags: ['area-damage', 'control'], unique: false,
     effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
@@ -1493,7 +1493,7 @@ const dunaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'obelisco', name: 'Obelisco', faction: 'duna', type: 'structure', subtype: 'Obelisco',
     rarity: 'common', cost: factionCost('duna', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'Un dedo de piedra señalando quién manda.',
     keywords: [], collectorNumber: 140, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -1753,7 +1753,7 @@ const fimbulCards: readonly CardDefinition[] = [
   defineCard({
     id: 'invierno-de-fimbul', name: 'Invierno de Fimbul', faction: 'fimbul', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('fimbul', 2, 2),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.',
     flavor: 'El tercer invierno seguido. Ya nadie cuenta los días.',
     keywords: [], collectorNumber: 166, aiTags: ['area-damage', 'control'], unique: false,
     effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
@@ -1837,7 +1837,7 @@ const fimbulCards: readonly CardDefinition[] = [
   defineCard({
     id: 'piedra-runica', name: 'Piedra Rúnica', faction: 'fimbul', type: 'structure', subtype: 'Piedra',
     rarity: 'uncommon', cost: factionCost('fimbul', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'La levantó una madre por un hijo que no volvió. Sigue de pie.',
     keywords: [], collectorNumber: 174, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -2108,7 +2108,7 @@ const samsaraCards: readonly CardDefinition[] = [
   defineCard({
     id: 'monzon', name: 'Monzón', faction: 'samsara', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('samsara', 2, 2),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.',
     flavor: 'Se espera todo el año. Y aun así llega de golpe.',
     keywords: [], collectorNumber: 201, aiTags: ['area-damage', 'control'], unique: false,
     effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
@@ -2159,7 +2159,7 @@ const samsaraCards: readonly CardDefinition[] = [
   defineCard({
     id: 'columna-del-edicto', name: 'Columna del Edicto', faction: 'samsara', type: 'structure', subtype: 'Columna',
     rarity: 'uncommon', cost: factionCost('samsara', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'La ley se grabó en piedra para que nadie discutiera la redacción.',
     keywords: [], collectorNumber: 206, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -2393,7 +2393,7 @@ const jadeCards: readonly CardDefinition[] = [
   defineCard({
     id: 'inundacion-del-rio', name: 'Inundación del Río', faction: 'jade', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('jade', 2, 2),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.',
     flavor: 'Se le puso nombre de dolor: el Pesar de China.',
     keywords: [], collectorNumber: 229, aiTags: ['area-damage', 'control'], unique: false,
     effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
@@ -2447,7 +2447,7 @@ const jadeCards: readonly CardDefinition[] = [
   defineCard({
     id: 'torre-del-tambor', name: 'Torre del Tambor', faction: 'jade', type: 'structure', subtype: 'Torre',
     rarity: 'uncommon', cost: factionCost('jade', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'Marca las horas. Y, si hace falta, el final de algunas.',
     keywords: [], collectorNumber: 234, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -2722,7 +2722,7 @@ const olimpoCards: readonly CardDefinition[] = [
   defineCard({
     id: 'tempestad-del-egeo', name: 'Tempestad del Egeo', faction: 'olimpo', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('olimpo', 2, 2),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.',
     flavor: 'Diez años para volver a casa. Casi todos fueron por esto.',
     keywords: [], collectorNumber: 261, aiTags: ['area-damage', 'control'], unique: false,
     effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
@@ -2793,7 +2793,7 @@ const olimpoCards: readonly CardDefinition[] = [
   defineCard({
     id: 'faro-del-puerto', name: 'Faro del Puerto', faction: 'olimpo', type: 'structure', subtype: 'Faro',
     rarity: 'uncommon', cost: factionCost('olimpo', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'Se ve desde una jornada de mar. Esa es toda su función.',
     keywords: [], collectorNumber: 268, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -2913,7 +2913,7 @@ const solCards: readonly CardDefinition[] = [
   defineCard({
     id: 'danzante-del-fuego-nuevo', name: 'Danzante del Fuego Nuevo', faction: 'sol', type: 'unit', subtype: 'Humanoide',
     rarity: 'rare', cost: factionCost('sol', 2, 2), attack: 4, health: 3, range: 1, movement: 2,
-    rules: 'Cuando ataca, gana +1 de Ataque hasta el final del turno por cada punto de Cuenta del Sol por encima de 5.',
+    rules: 'Cuando ataca, gana +1 de Ataque durante ese combate por cada punto de Cuenta del Sol por encima de 5.',
     flavor: 'Baila cada cincuenta y dos años. Se prepara los otros cincuenta y uno.',
     keywords: [], collectorNumber: 280, aiTags: ['sun-count', 'combat'], unique: true,
     effects: [{ kind: 'passive', id: 'danzante-sun-bonus' }],
@@ -3086,7 +3086,7 @@ const solCards: readonly CardDefinition[] = [
   defineCard({
     id: 'juego-de-pelota', name: 'Juego de Pelota', faction: 'sol', type: 'structure', subtype: 'Recinto',
     rarity: 'uncommon', cost: factionCost('sol', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'Se juega con la cadera. Se pierde con todo lo demás.',
     keywords: [], collectorNumber: 297, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -3157,7 +3157,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   defineCard({
     id: 'viborno-alado', name: 'Viborno Alado', faction: 'bestiario', type: 'unit', subtype: 'Dragón',
     rarity: 'uncommon', cost: factionCost('bestiario', 1, 2), attack: 3, health: 3, range: 1, movement: 3,
-    rules: 'Volador: puede moverse y atacar ignorando otras unidades.',
+    rules: 'Volador: al moverse pasa por encima de unidades, estructuras y puertas.',
     flavor: 'No escupe fuego. No le hace falta.',
     keywords: ['flying'], collectorNumber: 304, aiTags: ['aggressive', 'fast'], unique: false, effects: [],
     vfx: { summonEffect: 'wyvern-land' },
@@ -3193,7 +3193,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   defineCard({
     id: 'anzu-tormenta', name: 'Anzu Tormenta', faction: 'bestiario', type: 'unit', subtype: 'Ave',
     rarity: 'rare', cost: factionCost('bestiario', 2, 2), attack: 3, health: 4, range: 1, movement: 3,
-    rules: 'Volador: puede moverse y atacar ignorando otras unidades.',
+    rules: 'Volador: al moverse pasa por encima de unidades, estructuras y puertas.',
     flavor: 'Robó las Tablas del Destino. Las devolvió tarde y de mala gana.',
     keywords: ['flying'], collectorNumber: 308, aiTags: ['aggressive', 'fast'], unique: true, effects: [],
     vfx: { summonEffect: 'anzu-storm-glide' },
@@ -3202,7 +3202,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   defineCard({
     id: 'roc-de-las-cumbres', name: 'Roc de las Cumbres', faction: 'bestiario', type: 'unit', subtype: 'Ave',
     rarity: 'rare', cost: factionCost('bestiario', 1, 3), attack: 5, health: 5, range: 1, movement: 3,
-    rules: 'Volador: puede moverse y atacar ignorando otras unidades.',
+    rules: 'Volador: al moverse pasa por encima de unidades, estructuras y puertas.',
     flavor: 'Se lleva elefantes a los polluelos. No exagera nadie al contarlo.',
     keywords: ['flying'], collectorNumber: 309, aiTags: ['aggressive', 'finisher'], unique: true, effects: [],
     vfx: { summonEffect: 'roc-descend' },
@@ -3326,7 +3326,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   defineCard({
     id: 'estampida', name: 'Estampida', faction: 'bestiario', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('bestiario', 2, 2),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.',
     flavor: 'No decide adónde va. Decide que nada se quede quieto.',
     keywords: [], collectorNumber: 322, aiTags: ['area-damage', 'control'], unique: false,
     effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
@@ -3387,7 +3387,7 @@ const bestiarioCards: readonly CardDefinition[] = [
   defineCard({
     id: 'nido-en-lo-alto', name: 'Nido en lo Alto', faction: 'bestiario', type: 'structure', subtype: 'Nido',
     rarity: 'uncommon', cost: factionCost('bestiario', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'Se ve todo desde ahí arriba. Por eso nunca lo abandonan.',
     keywords: [], collectorNumber: 328, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -3649,7 +3649,7 @@ const plagaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'avalancha-podrida', name: 'Avalancha Podrida', faction: 'plaga', type: 'instant', subtype: 'Cataclismo',
     rarity: 'rare', cost: factionCost('plaga', 2, 2),
-    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.',
+    rules: 'Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.',
     flavor: 'No corren. No hace falta correr cuando sois tantos.',
     keywords: [], collectorNumber: 354, aiTags: ['area-damage', 'control'], unique: false,
     effects: [{ kind: 'damage-all-enemies', amount: 2 }, { kind: 'slow-all-enemies', amount: 1 }],
@@ -3700,7 +3700,7 @@ const plagaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'campana-de-cuarentena', name: 'Campana de Cuarentena', faction: 'plaga', type: 'structure', subtype: 'Campana',
     rarity: 'uncommon', cost: factionCost('plaga', 1, 1), resistance: 5,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'Suena cuando alguien nuevo cae. Últimamente no para.',
     keywords: [], collectorNumber: 359, aiTags: ['structure', 'buff'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -3832,7 +3832,7 @@ const mareaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'tejedora-de-algas', name: 'Tejedora de Algas', faction: 'marea', type: 'unit', subtype: 'Hechicera',
     rarity: 'uncommon', cost: factionCost('marea', 1, 1), attack: 1, health: 4, range: 2, movement: 1,
-    rules: 'Al entrar en juego, las unidades enemigas pierden 1 de Movimiento durante su próximo turno.',
+    rules: 'Al entrar en juego, las unidades enemigas pierden 1 de Movimiento en su próximo turno.',
     flavor: 'Cada nudo es una decisión que el enemigo ya no puede tomar.',
     keywords: [], collectorNumber: 371, aiTags: ['control'], unique: false,
     effects: [{ kind: 'slow-all-enemies', amount: 1 }],
@@ -3889,7 +3889,7 @@ const mareaCards: readonly CardDefinition[] = [
     rules: 'Guardia. Tus otras unidades adyacentes tienen +1 de Vida.',
     flavor: 'Mientras la lámpara aguante, nadie se pierde.',
     keywords: ['guard'], collectorNumber: 377, aiTags: ['defender', 'support'], unique: false,
-    effects: [{ kind: 'passive', id: 'buff-allied-units-health', value: 1 }],
+    effects: [{ kind: 'passive', id: 'adjacent-allies-health', value: 1 }],
     vfx: { summonEffect: 'marea-lighthouse' }, set: MAREA_SET,
   }),
   defineCard({
@@ -4025,7 +4025,7 @@ const mareaCards: readonly CardDefinition[] = [
     rules: 'Guardia. Tus unidades adyacentes tienen +1 de Vida.',
     flavor: 'Un edificio que crece mientras te defiende.',
     keywords: ['guard'], collectorNumber: 389, aiTags: ['defender', 'support'], unique: false,
-    effects: [{ kind: 'passive', id: 'buff-allied-units-health', value: 1 }],
+    effects: [{ kind: 'passive', id: 'adjacent-allies-health', value: 1 }],
     vfx: { persistentEffect: 'marea-reef' }, set: MAREA_SET,
   }),
   defineCard({
@@ -4040,7 +4040,7 @@ const mareaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'faro-de-hueso', name: 'Faro de Hueso', faction: 'marea', type: 'structure', subtype: 'Faro',
     rarity: 'rare', cost: factionCost('marea', 1, 2), resistance: 6,
-    rules: 'Tus unidades a distancia infligen 1 de daño adicional.',
+    rules: 'Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.',
     flavor: 'Lo levantaron con lo que el mar dejó de una ballena.',
     keywords: [], collectorNumber: 391, aiTags: ['support', 'ranged'], unique: false,
     effects: [{ kind: 'passive', id: 'ranged-attack-bonus', value: 1 }],
@@ -4316,7 +4316,7 @@ const forjaCards: readonly CardDefinition[] = [
   defineCard({
     id: 'yunque-del-gremio', name: 'Yunque del Gremio', faction: 'forja', type: 'structure', subtype: 'Yunque',
     rarity: 'common', cost: factionCost('forja', 1, 1), resistance: 4,
-    rules: 'Tus autómatas tienen +1 de Ataque.',
+    rules: 'Tus autómatas entran en juego con +1 de Ataque.',
     flavor: 'Todo lo que sirve pasó por aquí encima.',
     keywords: [], collectorNumber: 417, aiTags: ['support'], unique: false,
     effects: [{ kind: 'passive', id: 'automata-attack-bonus', value: 1 }],
@@ -4406,7 +4406,7 @@ const orcosCards: readonly CardDefinition[] = [
   defineCard({"id": "reparto-del-botin", "name": "Reparto del botín", "faction": "orcos", "type": "instant", "subtype": "Ritual", "rarity": "uncommon", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Roba 1 carta por cada umbral de Trofeos alcanzado (3, 6 y 10). Mínimo 1.", "flavor": "Cada uno coge lo que ganó. Ghorza lo apunta.", "keywords": [], "collectorNumber": 533, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-draw-per-threshold"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
   defineCard({"id": "banquete-tras-la-batalla", "name": "Banquete tras la batalla", "faction": "orcos", "type": "instant", "subtype": "Ritual", "rarity": "rare", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Quema todos los Despojos del tablero. Tu Nexo recupera 2 de Vida por cada uno.", "flavor": "Se come en silencio. Luego se canta.", "keywords": [], "collectorNumber": 534, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-burn-spoils-heal", "value": 2}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
   defineCard({"id": "la-noche-de-las-hogueras", "name": "La noche de las hogueras", "faction": "orcos", "type": "instant", "subtype": "Ritual", "rarity": "rare", "cost": {"generic": 2, "colored": {"orcos": 1}}, "rules": "Hasta el final del turno, cada unidad destruida te da 2 Trofeos en vez de 1.", "flavor": "Esa noche se encienden todas. Esa noche nadie duerme.", "keywords": [], "collectorNumber": 535, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-double-trophies-this-turn"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
-  defineCard({"id": "sangre-en-la-tierra", "name": "Sangre en la tierra", "faction": "orcos", "type": "instant", "subtype": "Grito", "rarity": "rare", "cost": {"generic": 1, "colored": {"orcos": 2}}, "rules": "Inflige 1 de daño a **todas** las unidades del tablero, tuyas y del rival.", "flavor": "A la horda le da igual de quién sea. Cuenta igual.", "keywords": [], "collectorNumber": 536, "aiTags": [], "unique": false, "effects": [{"kind": "damage-all-enemies", "amount": 1, "includeAllies": true}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
+  defineCard({"id": "sangre-en-la-tierra", "name": "Sangre en la tierra", "faction": "orcos", "type": "instant", "subtype": "Grito", "rarity": "rare", "cost": {"generic": 1, "colored": {"orcos": 2}}, "rules": "Inflige 1 de daño a todas las unidades del tablero, las tuyas y las del rival.", "flavor": "A la horda le da igual de quién sea. Cuenta igual.", "keywords": [], "collectorNumber": 536, "aiTags": [], "unique": false, "effects": [{"kind": "damage-all-enemies", "amount": 1, "includeAllies": true}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza"}),
   defineCard({"id": "tambor-de-la-horda", "name": "Tambor de la horda", "faction": "orcos", "type": "structure", "subtype": "Campamento", "rarity": "common", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Con 3 Trofeos: tus unidades Orco tienen +1 de Ataque. Con 6: también tienen Impulso.", "flavor": "Cuando suena de noche, el valle entero se despierta. Los dos valles.", "keywords": [], "collectorNumber": 537, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-camp-drum"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "resistance": 4}),
   defineCard({"id": "empalizada-de-huesos", "name": "Empalizada de huesos", "faction": "orcos", "type": "structure", "subtype": "Campamento", "rarity": "common", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Guardia. Cada vez que una unidad es destruida en una casilla adyacente, gana +1 de Resistencia.", "flavor": "Cada vez que cae alguien al pie, la levantan un palmo.", "keywords": ["guard"], "collectorNumber": 538, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-palisade-growth"}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "resistance": 5}),
   defineCard({"id": "estandarte-de-cascos", "name": "Estandarte de cascos", "faction": "orcos", "type": "structure", "subtype": "Campamento", "rarity": "uncommon", "cost": {"generic": 1, "colored": {"orcos": 1}}, "rules": "Mientras esté en juego, cuentas con 2 Trofeos más para los umbrales.", "flavor": "Se ve desde lejos. Para eso está.", "keywords": [], "collectorNumber": 539, "aiTags": [], "unique": false, "effects": [{"kind": "passive", "id": "horde-virtual-trophies", "value": 2}], "vfx": {"summonEffect": "fury-cracks", "attackEffect": "rage-flare", "impactEffect": "heavy-impact", "deathEffect": "ash-burst"}, "set": "NEX-20 · La Horda de Ceniza", "resistance": 3}),
@@ -4414,7 +4414,7 @@ const orcosCards: readonly CardDefinition[] = [
 ];
 
 const corsariosCards: readonly CardDefinition[] = [
-  defineCard({"id": "corsarios-fuente-de-bruma", "name": "Fuente de Bruma", "type": "mana", "rarity": "common", "rules": "Agota esta fuente: genera 1 de Esencia de Bruma.", "flavor": "Hay rutas que solo el farol recuerda", "faction": "corsarios", "subtype": "Fuente", "cost": {"generic": 0, "colored": {}}, "keywords": [], "effects": [], "collectorNumber": 541, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
+  defineCard({"id": "corsarios-fuente-de-bruma", "name": "Fuente de Bruma", "type": "mana", "rarity": "common", "rules": "Agota esta fuente: genera 1 de Esencia de Bruma.", "flavor": "Hay rutas que solo el farol recuerda.", "faction": "corsarios", "subtype": "Fuente", "cost": {"generic": 0, "colored": {}}, "keywords": [], "effects": [], "collectorNumber": 541, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
   defineCard({"id": "corsarios-vigia-de-la-niebla", "name": "Vigía de la Niebla", "type": "unit", "rarity": "common", "attack": 1, "health": 2, "range": 2, "movement": 2, "rules": "Al entrar, crea Niebla en su casilla.", "flavor": "«La costa no desapareció; aprendió a esconderse».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 0, "colored": {"corsarios": 1}}, "keywords": [], "effects": [{"kind": "passive", "id": "entry-mist-self"}], "collectorNumber": 542, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
   defineCard({"id": "corsarios-abordador-del-velo", "name": "Abordador del Velo", "type": "unit", "rarity": "common", "attack": 3, "health": 2, "range": 1, "movement": 2, "rules": "Impulso. Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque.", "flavor": "«Cuando ven el garfio, ya es tarde».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 1, "colored": {"corsarios": 1}}, "keywords": ["impulse"], "effects": [{"kind": "passive", "id": "corsair-mist-attack", "value": 1}], "collectorNumber": 543, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
   defineCard({"id": "corsarios-espadachin-del-muelle", "name": "Espadachín del Muelle", "type": "unit", "rarity": "common", "attack": 3, "health": 2, "range": 1, "movement": 2, "rules": "Golpe veloz: puede atacar el turno en que entra.", "flavor": "«La cubierta mojada decide quién sigue en pie».", "faction": "corsarios", "subtype": "Corsario", "cost": {"generic": 1, "colored": {"corsarios": 1}}, "keywords": ["swift-strike"], "effects": [], "collectorNumber": 544, "unique": false, "aiTags": [], "vfx": {"attackEffect": "water-slash", "impactEffect": "water-impact", "deathEffect": "card-destroy"}, "set": "NEX-21 · Corsarios de la Niebla"}),
@@ -4463,7 +4463,7 @@ const centaurosCards: readonly CardDefinition[] = [
   defineCard({ id: 'centauros-arquero-de-la-luna', name: 'Arquero de la Luna', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'uncommon', cost: factionCost('centauros', 1, 2), attack: 3, health: 2, range: 2, movement: 3, rules: 'Retirada: después de atacar puede moverse una casilla legal.', flavor: 'Sus flechas llegan antes que la luz.', keywords: [], collectorNumber: 578, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-retreat' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
   defineCard({ id: 'centauros-defensor-de-la-caravana', name: 'Defensor de la Caravana', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'uncommon', cost: factionCost('centauros', 1, 2), attack: 2, health: 5, range: 1, movement: 2, rules: 'Guardia. En marcha: gana escudo 1 tras moverse.', flavor: 'Su escudo viaja al final de la fila.', keywords: ['guard'], collectorNumber: 579, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-move-shield' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
   defineCard({ id: 'centauros-senor-de-las-grandes-llanuras', name: 'Señor de las Grandes Llanuras', faction: 'centauros', type: 'unit', subtype: 'Centauro', rarity: 'mythic', cost: factionCost('centauros', 2, 3), attack: 5, health: 5, range: 2, movement: 3, rules: 'Impulso. Tus otras unidades en marcha tienen +1 Ataque.', flavor: 'Su reino no tiene muros.', keywords: ['impulse'], collectorNumber: 580, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-marching-aura' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
-  defineCard({ id: 'centauros-estandarte-del-viento', name: 'Estandarte del Viento', faction: 'centauros', type: 'structure', subtype: 'Campamento', rarity: 'uncommon', cost: factionCost('centauros', 1, 1), resistance: 3, rules: 'La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.', flavor: 'Nadie pierde de vista a su tribu.', keywords: [], collectorNumber: 581, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-first-move-buff' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
+  defineCard({ id: 'centauros-estandarte-del-viento', name: 'Estandarte del Viento', faction: 'centauros', type: 'structure', subtype: 'Campamento', rarity: 'uncommon', cost: factionCost('centauros', 1, 1), resistance: 3, rules: 'La primera unidad aliada que mueves cada turno gana +1 Ataque hasta el final del turno.', flavor: 'Nadie pierde de vista a su tribu.', keywords: [], collectorNumber: 581, aiTags: [], unique: false, effects: [{ kind: 'passive', id: 'centaur-first-move-buff' }], vfx: { summonEffect: 'vine-growth', impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
   defineCard({ id: 'centauros-alarma-de-la-caravana', name: 'Alarma de la Caravana', faction: 'centauros', type: 'instant', subtype: 'Conjuro', rarity: 'uncommon', cost: factionCost('centauros', 1, 1), rules: 'Tus unidades ganan escudo 1.', flavor: 'El cuerno reúne a la familia.', keywords: [], collectorNumber: 582, aiTags: [], unique: false, effects: [{ kind: 'shield-all-allies', amount: 1 }], vfx: { impactEffect: 'heavy-impact' }, set: 'NEX-24 · Grandes Llanuras' }),
 ];
 

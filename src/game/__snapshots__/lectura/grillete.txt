@@ -1,0 +1,238 @@
+Brasen, el que Prendió su Aldea · 4/3
+  «Infamia y Deserción. Al entrar en juego, inflige 1 de daño a cada unidad adyacente. Con 6 Infamia: 2 de daño, y solo a las enemigas.»
+  entra, entra entre moribundas → aliada.vida -1, cerca.vida -1
+  entra+ → cerca.vida -2
+  entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Espino, el que Envenena Raíces · 2/4
+  «Infamia y Deserción. Las unidades enemigas adyacentes no pueden curarse. Con 6 Infamia: además, pierden 1 de Vida al final de tu turno.»
+  fin+, fin con la mano llena+ → cerca.vida -1
+
+Sir Edmar, el Perjuro · 4/5
+  «Guardia. Perforar con 3 Infamia. Tiene +2 de Ataque si hay una unidad enemiga con Guardia o Escudo adyacente.»
+  mata+ → rival.nexo -3
+
+Oszar, el que Abrió sin Permiso · 3/4
+  «Infamia y Deserción. Al entrar en juego, aturde a una unidad enemiga dañada si tienes 6 Infamia.»
+  entra+, entra entre moribundas+ → elige enemy-stun +1, cerca.stunned +2
+
+Hetep, el Juez Comprado · 1/4
+  «Infamia y Deserción. Al entrar en juego, aturde a una unidad enemiga.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige enemy-stun +1, cerca.stunned +2
+
+El Desterrado del Monte · 7/5
+  «Infamia y Deserción. Al entrar en juego, tu Nexo pierde 3 de Vida. Con 9 Infamia: +2/+2 permanente.»
+  entra, entra entre moribundas → tu.nexo -3
+  entra+, entra entre moribundas+ → yo.vida +2, yo.tope +2, yo.ataque +2, yo.firme +2, tu.nexo -3
+
+El Boticario de la Fosa · 1/3
+  «Al final de tu turno, inflige 1 de daño a la unidad enemiga sin heridas con más Ataque a 2 casillas o menos.»
+  fin, fin con la mano llena → cerca.vida -1
+
+Ferro, el de las Llaves Falsas · 2/4
+  «Al entrar en juego, silencia una estructura enemiga hasta el final del próximo turno del rival. Con 6 Infamia: si le quedan 3 de Resistencia o menos, la destruye.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → torre.silenced +2
+
+El Sargento que Huyó · 3/3
+  «Cuenta como dos unidades Proscritas para la Deserción.»
+  fin+, fin con la mano llena+ → cerca.cambia de bando +1
+
+Ghul-Mak, el Desertor de la Horda · 5/4
+  «Cuando destruye una unidad dañada, cura 2 a tus Proscritas adyacentes. Con 6 Infamia: +1 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  mata+ → yo.ataque +1, aliada.vida +2
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+El Sin Cuernos · 6/5
+  «Al entrar en juego, ganas 1 Infamia. Las unidades enemigas adyacentes tienen −1 de Ataque.»
+  entra, entra entre moribundas → cerca.ataque -1, tu.infamia +1
+  entra+, entra entre moribundas+, fin, fin+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, refuerzo, refuerzo+, se alza un muro, se alza un muro+, baja una aliada atacando, baja una aliada atacando+, avanza una aliada, avanza una aliada+, hechizo, hechizo+, se acerca una enemiga, se acerca una enemiga+, la aturden, la aturden+, hielan a su vecina, hielan a su vecina+ → cerca.ataque -1
+  ataca+, sufre, sufre+ → yo.vida +1, cerca.ataque -1
+  mata, mata+ → yo.vida +1
+
+Carcelero Comprado · 1/4
+  «Las unidades enemigas adyacentes no pueden moverse.»
+
+Envenenador a Sueldo · 1/1
+  «Al entrar en juego, inflige 1 de daño a una unidad enemiga.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige enemy-damage +1, cerca.vida -1
+
+Rematar · hechizo
+  «Destruye una unidad enemiga con 2 de Vida o menos.»
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Soborno · hechizo
+  «Una unidad enemiga de coste 2 o menos deserta a tu bando, aunque no esté herida ni rodeada.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.cambia de bando +1
+
+Cuchillo en la Espalda · hechizo
+  «Inflige 3 de daño a una unidad enemiga que no tenga Guardia.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Rumor de Motín · hechizo
+  «Hasta el final del turno, la Deserción solo necesita una unidad Proscrita adyacente.»
+
+Emboscada · hechizo
+  «Pon en juego un Secuaz de tu mano en una casilla libre adyacente a una unidad enemiga. Tiene Impulso.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → su texto lo impide
+
+Marca de la Presa · hechizo
+  «Inflige 1 de daño a una unidad enemiga. Los ataques de tus unidades le hacen 1 de daño más este turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -1
+
+Sin Honor · hechizo
+  «Una unidad aliada gana Golpe veloz y Perforar este turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.swift-strike +1, aliada.pierce +1
+
+Fuga de la Prisión · hechizo
+  «Vuelven a tu mano hasta dos Villanos de tu descarte, los de mayor coste. Ganas 1 Infamia.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.infamia +1
+
+Guarida de Ladrones · estructura 4
+  «Los Secuaces que entran en juego adyacentes a ella ganan Impulso.»
+
+Tablón de Recompensas · estructura 3
+  «Cuando destruyes una unidad enemiga que ya estaba herida, ganas 1 Esencia del Grillete hasta el final del turno.»
+  cae una infectada, cae una infectada+ → tu.esencia +1
+
+Mercado Negro · estructura 4
+  «Al comienzo de tu turno, si tienes 3 Infamia o más, ganas 1 Esencia del Grillete hasta el final del turno.»
+  comienzo+ → tu.esencia +1
+
+Vorak, el Rompepuertas · 6/5
+  «Perforar. Infamia y Deserción. Inflige 2 de daño adicional a las estructuras.»
+  asalta, asalta+ → cerca.vida -2
+
+La Bestia de los Eslabones · 5/3
+  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+
+Soren, el Verdugo Ciego · 4/4
+  «Infamia y Deserción. Inflige 2 de daño adicional a las unidades ya dañadas.»
+  ataca+, acorrala a una sola+ → cerca.vida -2
+
+Escarabajo del Sello Robado · 1/4
+  «Guardia. Cuando es destruida, roba 1 carta.»
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+Feral, el Corsario sin Ojos · 3/3
+  «Infamia y Deserción. Cuando daña, el rival descarta 1 carta.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → rival.mano -1, rival.descarte +1
+
+Hongo Carnicero de la Red · 4/6
+  «Al entrar en juego, inflige 1 de daño a todas las piezas enemigas adyacentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+
+Baruk, el de la Puerta Falsa · 3/5
+  «Guardia. Infamia y Deserción. La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
+  se acerca una enemiga, se acerca una enemiga+ → cerca.vida -2, cerca.stunned +2
+
+Pez Abismo del Mercado Negro · 3/3
+  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
+
+Ulrik, el que Apagó la Atalaya · 3/3
+  «Infamia y Deserción. Al entrar en juego, el rival descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → rival.mano -1, rival.descarte +1
+
+El Tribunal de las Cadenas Vacías · estructura 6
+  «Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
+
+El Puerto sin Testigos · estructura 4
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+El Banquete tras la Traición · hechizo
+  «Destruye la unidad enemiga con más Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca cae, rival.descarte +1
+
+Cangrejo de la Bodega Hundida · 3/6
+  «Guardia. La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  sufre, sufre+, muere, muere+ → cerca.vida -1
+
+Polilla de la Ceniza Enferma · 1/2
+  «Volador. Las unidades enemigas adyacentes tienen -1 de Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, fin, fin+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, refuerzo, refuerzo+, se alza un muro, se alza un muro+, baja una aliada atacando, baja una aliada atacando+, avanza una aliada, avanza una aliada+, hechizo, hechizo+, se acerca una enemiga, se acerca una enemiga+, la aturden, la aturden+, hielan a su vecina, hielan a su vecina+ → cerca.ataque -1
+  ataca+, sufre, sufre+ → yo.vida +1, cerca.ataque -1
+  mata, mata+ → yo.vida +1
+  carga y ataca, carga y ataca+ → lado.ataque -1
+
+Gusano de Cristal Roto · 3/4
+  «La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Sapo de las Campanas Robadas · 2/4
+  «Al entrar en juego, ganas 1 Infamia. Cuando es destruida, roba 1 carta.»
+  entra, entra entre moribundas → tu.infamia +1
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+Arácnido del Anzuelo Negro · 2/3
+  «Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  ataca, ataca+, tira de lejos, tira de lejos+, carga y ataca, carga y ataca+, nexo, nexo+ → cerca.freno +1, lado.freno +1, lejos.freno +1
+  mata, mata+, asalta, asalta+ → lado.freno +1, lejos.freno +1
+  acorrala a una sola, acorrala a una sola+ → cerca.freno +1
+
+Cocodrilo del Canal Ciego · 5/5
+  «La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
+  se acerca una enemiga, se acerca una enemiga+ → cerca.vida -2, cerca.stunned +2
+
+Deuda de Hierro · hechizo
+  «Una unidad enemiga pierde 1 de Vida al final de cada turno. Además, pierde 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.freno +1, cerca.cursed +1
+
+Corte del Juramento · hechizo
+  «Inflige 1 de daño a una pieza enemiga. Si ya estaba dañada, inflige 2 más.»
+  entra, entra con la enemiga helada → cerca.vida -1
+  entra+, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Niebla de los Nombres Borrados · hechizo
+  «El rival descarta 1 carta. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +1, tu.mazo -1, rival.mano -1, rival.descarte +1
+
+Motín de las Sombras · hechizo
+  «Tus unidades ganan +1 Ataque hasta el final del turno. Tus unidades ganan +1 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1, aliada.freno -1, otra.ataque +1, otra.freno -1
+
+Veneno del Banquete · hechizo
+  «Inflige 1 de daño a todas las unidades enemigas. El rival descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -1, lado.vida -1, lejos.vida -1, rival.mano -1, rival.descarte +1
+
+Peaje del Abismo · hechizo
+  «Inflige 2 de daño al Nexo enemigo. Cura 2 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +2, rival.nexo -2
+
+Robo de la Última Chispa · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Cura 1 a tu Nexo.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, tu.nexo +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, tu.nexo +1, rival.descarte +1
+
+Fractura del Sello · hechizo
+  «Inflige 3 de daño a una pieza enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Hambre del Subsuelo · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas. Ganas 1 Infamia.»
+  entra, entra con la enemiga helada → cerca.vida -2, lado.vida -2, lejos.vida -2, tu.infamia +1
+  entra+, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2
+  entra entre moribundas → cerca cae, lado.vida -2, lejos.vida -2, tu.infamia +1, rival.descarte +1
+  entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+
+Campanas del Olvido · hechizo
+  «Congela 1 turno a una unidad enemiga. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1, cerca.frozen +2
+  entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1
+
+Reversa de la Marea Negra · hechizo
+  «Empuja 1 casilla hacia atrás a todas las unidades enemigas. Todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.freno +1, cerca.y -1, lado.freno +1, lado.y -1, lejos.freno +1, lejos.y -1
+
+Corona de la Falsa Salida · hechizo
+  «Destruye la unidad enemiga con más Ataque. Ganas 2 Infamia.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca cae, tu.infamia +2, rival.descarte +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → cerca cae, rival.descarte +1

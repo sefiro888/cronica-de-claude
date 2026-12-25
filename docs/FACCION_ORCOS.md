@@ -362,7 +362,7 @@ nada del contador.
 
 #### `sangre-en-la-tierra`
 - **Tipo**: Hechizo inmediato — Grito · **Rareza**: Rara · **Coste**: 1 gen + 2 ceniza
-- **Reglas**: Inflige 1 de daño a **todas** las unidades del tablero, tuyas y del rival.
+- **Reglas**: Inflige 1 de daño a todas las unidades del tablero, las tuyas y las del rival.
 - **Sabor**: «A la horda le da igual de quién sea. Cuenta igual.»
 - **Prompt**: *ARCHIVO: sangre-en-la-tierra. Un campo de batalla visto desde muy arriba, a vista de pájaro, al amanecer gris: dos ejércitos chocando en el centro, diminutos, y una onda de polvo y ceniza que se expande en círculo desde el punto de choque y alcanza a los dos bandos por igual. Humo, niebla. Sin primer plano. Paleta Horda.*
 

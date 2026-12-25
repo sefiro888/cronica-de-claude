@@ -1,0 +1,204 @@
+Pez Linterna · 1/2
+  «En Bajamar, al entrar en juego escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Lanzarredes · 2/3
+  «Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  ataca, ataca+, ataca~, acorrala a una sola, acorrala a una sola+, acorrala a una sola~, tira de lejos, tira de lejos+, tira de lejos~ → cerca.y -1
+
+Crustáceo Acorazado · 2/4
+  «Guardia. No puede ser empujado.»
+  la empujan, la empujan+, la empujan~ → yo.y -2
+
+Heraldo de la Corriente · 3/3
+  «En Pleamar, esta unidad tiene Vínculo vital.»
+  ataca~, mata~, asalta~, acorrala a una sola~, carga y ataca~, nexo~ → tu.nexo +3
+
+Tejedora de Algas · 1/4
+  «Al entrar en juego, las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~ → cerca.freno +1, lado.freno +1, lejos.freno +1
+
+Nautilo Blindado · 2/6
+  «Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.»
+  ataca+, ataca~, mata, mata+, mata~, sufre, sufre+, sufre~ → yo.vida +1
+
+Ahogado Rencoroso · 3/2
+  «En Bajamar, entra en juego con Impulso.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.puede andar +1
+
+Mensajera de Espuma · 2/2
+  «Volador. Cuando ataca, si es Bajamar robas 1 carta.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → tu.mano +1, tu.mazo -1
+
+Arponera de la Fosa · 3/4
+  «Sus ataques a distancia infligen 1 de daño adicional.»
+  tira de lejos, tira de lejos+, tira de lejos~ → cerca.vida -1
+
+Coloso de Marea · 5/6
+  «Cuando ataca, empuja 1 casilla hacia atrás a las unidades enemigas adyacentes al objetivo.»
+  ataca, ataca+, ataca~, mata, mata+, mata~, asalta, asalta+, asalta~ → lado.y -1
+
+Guardiana del Faro · 2/5
+  «Guardia. Tus otras unidades adyacentes tienen +1 de Vida.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, fin, fin+, fin~, fin con la mano llena, fin con la mano llena+, fin con la mano llena~, comienzo, comienzo+, comienzo~, ataca, ataca+, ataca~, mata, mata+, mata~, asalta, asalta+, asalta~, acorrala a una sola, acorrala a una sola+, acorrala a una sola~, sufre, sufre+, sufre~, se alza un muro, se alza un muro+, se alza un muro~, hechizo, hechizo+, hechizo~, se acerca una enemiga, se acerca una enemiga+, se acerca una enemiga~, cae la torre, cae la torre+, cae la torre~, cae una infectada, cae una infectada+, cae una infectada~, la aturden, la aturden+, la aturden~, hielan a su vecina, hielan a su vecina+, hielan a su vecina~ → aliada.vida +1
+  refuerzo, refuerzo+, refuerzo~ → aliada.vida +1, nueva.vida +1
+  tira una aliada, tira una aliada+, tira una aliada~ → otra.vida +1
+
+Leviatán de las Simas · 7/7
+  «Al entrar en juego, empuja 2 casillas hacia atrás a todas las unidades enemigas. En Pleamar, además inflige 1 de daño a cada una.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.y -2, lado.y -2, lejos.y -2
+  entra~, entra entre moribundas~ → cerca.vida -1, cerca.y -2, lado.vida -1, lado.y -2, lejos.vida -1, lejos.y -2
+
+Oráculo de las Mareas · 4/6
+  «Al final de tu turno, escruta 1. En Pleamar, además cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.escruta +1
+  fin~, fin con la mano llena~ → tu.escruta +1, tu.nexo +2
+
+Resaca Súbita · hechizo
+  «Empuja 2 casillas hacia atrás a una unidad enemiga.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.y -2
+
+Corriente de Fondo · hechizo
+  «Una unidad aliada puede volver a moverse. Si es Bajamar, roba 1 carta.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.mano +1, tu.mazo -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.mano +1, tu.mazo -1, aliada.movida -1
+  entra~, entra entre moribundas~, entra con la enemiga helada~ → aliada.movida -1
+
+Abrazo del Abismo · hechizo
+  «Inflige 3 de daño a una unidad enemiga. Si es Pleamar, cura 2 a tu Nexo.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra~, entra con la enemiga helada~ → cerca.vida -3, tu.nexo +2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+  entra entre moribundas~ → cerca cae, tu.nexo +2, rival.descarte +1
+
+Marea Viva · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y empújalas 1 casilla hacia atrás.»
+  entra, entra+, entra~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.vida -2, cerca.y -1, lado.vida -2, lado.y -1, lejos.vida -2, lejos.y -1
+  entra entre moribundas, entra entre moribundas+, entra entre moribundas~ → cerca cae, lado.vida -2, lado.y -1, lejos.vida -2, lejos.y -1, rival.descarte +1
+
+Sal en la Herida · hechizo
+  «Inflige 2 de daño a una unidad enemiga. Si ya estaba herida, inflige 4.»
+  entra, entra con la enemiga helada → cerca.vida -2
+  entra+, entra~, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+, entra entre moribundas~ → cerca cae, rival.descarte +1
+
+Canto de la Sirena · hechizo
+  «Atrae 2 casillas hacia tu Nexo a una unidad enemiga.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.y +2
+
+Naufragio · hechizo
+  «Destruye todas las estructuras enemigas. Roba 1 carta.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → torre cae, tu.mano +1, tu.mazo -1, rival.descarte +1
+
+Bendición de la Luna · hechizo
+  «Cura 5 de Vida a tu Nexo. Si es Pleamar, cura 8.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +5
+  entra~, entra entre moribundas~, entra con la enemiga helada~ → tu.nexo +8
+
+Vorágine · hechizo
+  «Atrae 2 casillas hacia tu Nexo a todas las unidades enemigas y aturde a las que no puedan moverse.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.y +2, lado.y +2, lejos.y +2
+  entra+, entra~, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.y +2, lado.stunned +2, lejos.y +2
+
+Arrecife Vivo · estructura 5
+  «Guardia. Tus unidades adyacentes tienen +1 de Vida.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, fin, fin+, fin~, fin con la mano llena, fin con la mano llena+, fin con la mano llena~, comienzo, comienzo+, comienzo~, sufre, sufre+, sufre~, se alza un muro, se alza un muro+, se alza un muro~, hechizo, hechizo+, hechizo~, se acerca una enemiga, se acerca una enemiga+, se acerca una enemiga~, cae la torre, cae la torre+, cae la torre~, cae una infectada, cae una infectada+, cae una infectada~, hielan a su vecina, hielan a su vecina+, hielan a su vecina~ → aliada.vida +1
+  refuerzo, refuerzo+, refuerzo~ → aliada.vida +1, nueva.vida +1
+  tira una aliada, tira una aliada+, tira una aliada~ → otra.vida +1
+
+Pozo de Sal · estructura 4
+  «Al final de tu turno, escruta 1.»
+  fin, fin+, fin~, fin con la mano llena, fin con la mano llena+, fin con la mano llena~ → tu.escruta +1
+
+Faro de Hueso · estructura 6
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+, tira una aliada~ → cerca.vida -1
+
+Dique de Nácar · estructura 8
+  «Guardia. En Pleamar, al final de tu turno cura 2 a tu Nexo.»
+  fin~, fin con la mano llena~ → tu.nexo +2
+
+Altar de la Resaca · estructura 6
+  «Al final de tu turno, empuja 1 casilla hacia atrás a la unidad enemiga más cercana a tu Nexo.»
+  fin, fin+, fin~, fin con la mano llena, fin con la mano llena+, fin con la mano llena~ → cerca.y -1
+
+Atalaya de Conchas Ante la Pleamar · estructura 5
+  «Al final de tu turno, escruta 1; en Pleamar, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.escruta +1
+  fin~, fin con la mano llena~ → tu.escruta +1, tu.nexo +2
+
+Caballito de Mar del Arrecife · 1/3
+  «Al entrar en juego, en Bajamar, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1
+
+Campana del Arrecife Sumergido · estructura 4
+  «Al final de tu turno, empuja 1 casilla hacia atrás a la unidad enemiga más cercana a tu Nexo.»
+  fin, fin+, fin~, fin con la mano llena, fin con la mano llena+, fin con la mano llena~ → cerca.y -1
+
+Cangrejo del Faro Hundido · 2/5
+  «Guardia. No puede ser empujada.»
+  la empujan, la empujan+, la empujan~ → yo.y -2
+
+Gaviota de la Última Ola · 2/1
+  «Volador. Cuando ataca, si es Bajamar robas 1 carta.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → tu.mano +1, tu.mazo -1
+
+Kael el Buceador de las Simas · 3/3
+  «En Bajamar, entra en juego con Impulso.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.puede andar +1
+
+La Ola Que Devuelve el Juramento · hechizo
+  «Empuja 1 casilla hacia atrás a todas las unidades enemigas. Inflige 1 de daño a todas las unidades enemigas.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.vida -1, cerca.y -1, lado.vida -1, lado.y -1, lejos.vida -1, lejos.y -1
+
+Lirón el Cartógrafo de Olas · 1/3
+  «Al entrar en juego, escruta 1. Al entrar en juego, en Pleamar, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+  entra~, entra entre moribundas~ → tu.escruta +1, tu.mano +1, tu.mazo -1
+
+Medusa de las Luces Frías · 2/3
+  «Cuando daña a una unidad, la congela 1 turno.»
+  ataca, ataca+, ataca~, acorrala a una sola, acorrala a una sola+, acorrala a una sola~, carga y ataca, carga y ataca+, carga y ataca~ → cerca.frozen +2
+
+Muelle de los Caminos de Espuma · estructura 5
+  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo, comienzo+, comienzo~ → aliada.freno -1, otra.freno -1
+
+Orca de la Marea Profunda · 6/5
+  «Al entrar en juego, en Pleamar, inflige 3 de daño a la unidad enemiga con más Ataque.»
+  entra~ → cerca.vida -3
+  entra entre moribundas~ → cerca cae, rival.descarte +1
+
+Pleamar entre Dos Pasos · hechizo
+  «Empuja 2 casillas hacia atrás a una unidad enemiga.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.y -2
+
+Pulpo del Ancla Perdida · 3/5
+  «Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  ataca, ataca+, ataca~, nexo, nexo+, nexo~ → cerca.freno +1, lado.freno +1, lejos.freno +1
+  mata, mata+, mata~, asalta, asalta+, asalta~ → lado.freno +1, lejos.freno +1
+  acorrala a una sola, acorrala a una sola+, acorrala a una sola~ → cerca.freno +1
+
+Pulpo del Remolino Paciente · 2/5
+  «Al entrar en juego, empuja 1 casilla hacia atrás a todas las unidades enemigas.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~ → cerca.y -1, lado.y -1, lejos.y -1
+
+Red de las Corrientes Cruzadas · hechizo
+  «Una unidad enemiga pierde 2 de Movimiento en su próximo turno. Roba 1 carta.»
+  entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.freno +2, tu.mano +1, tu.mazo -1
+
+Ren el Guardacostas de Basalto · 3/5
+  «Guardia. Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  ataca, ataca+, ataca~, acorrala a una sola, acorrala a una sola+, acorrala a una sola~, carga y ataca, carga y ataca+, carga y ataca~ → cerca.y -1
+
+Salmo del Nautilo Errante · 1/4
+  «En Pleamar, tiene Vínculo vital.»
+  ataca~, mata~, asalta~, acorrala a una sola~, nexo~ → tu.nexo +1
+
+Tiburón del Canal Estrecho · 5/3
+  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  ataca+, ataca~, acorrala a una sola+, acorrala a una sola~, carga y ataca+, carga y ataca~ → cerca.vida -1
+
+Tortuga de las Corrientes Cruzadas · 2/6
+  «Guardia. Al entrar en juego, en Pleamar, cura 2 a tu Nexo.»
+  entra~, entra entre moribundas~ → tu.nexo +2

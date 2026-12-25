@@ -1,0 +1,204 @@
+Escriba del Tribunal · 1/3
+  «Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Portadora de Ofrendas · 2/2
+  «Ofrenda 2: al entrar en juego, robas 1 carta.»
+  entra+, entra entre moribundas+ → tu.nexo -2, tu.mano +1, tu.mazo -1
+
+Embalsamador · 1/4
+  «Al final de tu turno, cura 1 a tu Nexo. Juicio: cura 3 en su lugar.»
+  fin, fin con la mano llena → tu.nexo +1
+  fin+, fin con la mano llena+ → tu.nexo +3
+
+Guardiana de la Tumba · 2/6
+  «Guardia. No puede ser aturdida.»
+  la aturden, la aturden+ → yo.stunned -2
+
+Sacerdote Solar · 3/3
+  «Ofrenda 3: al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque.»
+  entra+ → cerca.vida -3, tu.nexo -3
+  entra entre moribundas+ → cerca cae, tu.nexo -3, rival.descarte +1
+
+Arquera del Nilo · 2/3
+  «Juicio: sus ataques infligen 1 de daño adicional.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, pagas una Ofrenda, pagas una Ofrenda+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Heraldo con Cabeza de Ibis · 3/4
+  «Volador. Al entrar en juego, escruta 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+
+Coloso de la Necrópolis · 6/8
+  «Guardia. Ofrenda 4: al entrar en juego, inflige 3 de daño a todas las unidades enemigas.»
+  entra+ → cerca.vida -3, lado.vida -3, lejos.vida -3, tu.nexo -4
+  entra entre moribundas+ → cerca cae, lado.vida -3, lejos.vida -3, tu.nexo -4, rival.descarte +1
+
+Devoradora del Inframundo · 5/5
+  «Vínculo vital. Juicio: al final de tu turno, el Nexo rival pierde 2 de Vida.»
+  fin+, fin con la mano llena+ → rival.nexo -2
+
+Visir de la Arena · 3/4
+  «Tus Ofrendas cuestan 1 de Vida menos.»
+  pagas una Ofrenda, pagas una Ofrenda+ → tu.nexo +1
+
+Plegaria al Sol · hechizo
+  «Inflige 3 de daño a una unidad enemiga. Ofrenda 2: inflige 5 en su lugar.»
+  entra, entra con la enemiga helada → cerca.vida -3
+  entra+, entra con la enemiga helada+ → cerca.vida -5, tu.nexo -2
+  entra entre moribundas → cerca cae, rival.descarte +1
+  entra entre moribundas+ → cerca cae, tu.nexo -2, rival.descarte +1
+
+Tormenta de Arena · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1, rival.descarte +1
+
+Balanza de Maat · hechizo
+  «Juicio: destruye la unidad enemiga con más Ataque. Si no, inflige 4 de daño a una unidad enemiga.»
+  entra, entra con la enemiga helada → cerca.vida -4
+  entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada+ → cerca cae, rival.descarte +1
+
+Vendaje Ritual · hechizo
+  «Una unidad aliada gana un escudo de 3.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +3
+
+Crecida del Río · hechizo
+  «Cura 6 de Vida a tu Nexo. Juicio: cura 10 en su lugar.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.nexo +6
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.nexo +10
+
+Maldición del Sello · hechizo
+  «Congela una unidad enemiga 1 turno. Ofrenda 2: además le inflige 2 de daño.»
+  entra, entra entre moribundas → cerca.frozen +2
+  entra+ → cerca.vida -2, cerca.frozen +2, tu.nexo -2
+  entra entre moribundas+ → cerca cae, tu.nexo -2, rival.descarte +1
+  entra con la enemiga helada+ → cerca.vida -2, tu.nexo -2
+
+Juicio de los Cuarenta y Dos · hechizo
+  «El rival descarta 1 carta. Juicio: descarta 2 y robas 1.»
+  entra, entra entre moribundas, entra con la enemiga helada → rival.mano -1, rival.descarte +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.mano +1, tu.mazo -1, rival.mano -2, rival.descarte +2
+
+Oro de la Cámara · hechizo
+  «Robas 2 cartas. Ofrenda 3: robas 3 en su lugar.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.mano +2, tu.mazo -2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.nexo -3, tu.mano +3, tu.mazo -3, tu.estructuras en mano +1
+
+Eclipse · hechizo
+  «Ofrenda 4: inflige 4 de daño a todas las unidades enemigas y cura 4 a tu Nexo.»
+  entra+, entra con la enemiga helada+ → cerca.vida -4, lado.vida -4, lejos.vida -4
+  entra entre moribundas+ → cerca cae, lado.vida -4, lejos.vida -4, rival.descarte +1
+
+Obelisco · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Mesa de Ofrendas · estructura 4
+  «La primera Ofrenda que pagues cada turno cuesta 1 de Vida menos.»
+  pagas una Ofrenda, pagas una Ofrenda+ → tu.nexo +1
+
+Pozo Escalonado · estructura 5
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Templo del Veredicto · estructura 6
+  «Juicio: al final de tu turno, robas 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+Necrópolis · estructura 7
+  «Juicio: al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.»
+  fin+, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Buitre de la Balanza Rota · 3/2
+  «Volador. Cuando destruye una unidad, cura 1 a tu Nexo.»
+  mata, mata+ → tu.nexo +1
+
+Caracol de Cuarzo en la Duna · 1/5
+  «Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
+
+El Escarabajo y la Piedra Roja · 2/2
+  «Ofrenda 1: al entrar en juego, gana +1/+1 permanentes.»
+  entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1, tu.nexo -1
+
+El Juez Desterrado y la Balanza Rota · 5/6
+  «Ofrenda 3: al entrar en juego, destruye la unidad enemiga con más Ataque.»
+  entra+, entra entre moribundas+ → cerca cae, tu.nexo -3, rival.descarte +1
+
+El Oasis en una Gota · hechizo
+  «Cura 3 a tu Nexo. Juicio: roba 1 carta.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.nexo +3
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.nexo +3, tu.mano +1, tu.mazo -1
+
+Escorpión del Tributo de Cobre · 3/4
+  «Ofrenda 2: al entrar en juego, aturde a la unidad enemiga con más Ataque.»
+  entra+, entra entre moribundas+ → cerca.stunned +2, tu.nexo -2
+
+Gacela sobre los Pozos Sellados · 3/4
+  «Impulso. Juicio: al final de tu turno, cura 1 a tu Nexo.»
+  fin+, fin con la mano llena+ → tu.nexo +1
+
+Galería de las Balanzas Vacías · estructura 6
+  «Al final de tu turno, cura 1 a tu Nexo. Juicio: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  fin, fin con la mano llena → tu.nexo +1
+  fin+, fin con la mano llena+ → lejos.vida -1, tu.nexo +1
+
+Halcón de las Dos Sentencias · 3/4
+  «Volador. Al entrar en juego, cura 2 a tu Nexo. Juicio: al entrar en juego, inflige 2 de daño a la unidad enemiga con más Ataque.»
+  entra, entra entre moribundas → tu.nexo +2
+  entra+ → cerca.vida -2, tu.nexo +2
+  entra entre moribundas+ → cerca cae, tu.nexo +2, rival.descarte +1
+
+Kebir, Cargador de Urnas · 2/4
+  «Ofrenda 1: al entrar en juego, roba 1 carta y descarta 1 carta.»
+  entra+, entra entre moribundas+ → tu.nexo -1, tu.mazo -1, tu.descarte +1
+
+La Balanza de Arena Dorada · estructura 5
+  «La primera Ofrenda que pagues cada turno cuesta 1 de Vida menos. Al comienzo de tu turno, escruta 1.»
+  comienzo, comienzo+ → tu.escruta +1
+  pagas una Ofrenda, pagas una Ofrenda+ → tu.nexo +1
+
+La Sombra que Colma la Balanza · hechizo
+  «Una unidad enemiga pierde 2 de Movimiento en su próximo turno. Juicio: aturde a esa unidad.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.freno +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → cerca.freno +2, cerca.stunned +2
+
+Lagarto del Último Oasis · 2/3
+  «La primera vez que ataca, recupera 1 de Vida.»
+  ataca+, mata, mata+, asalta+, acorrala a una sola+, carga y ataca+, nexo+ → yo.vida +1
+
+Las Siete Sillas bajo la Arena · estructura 5
+  «Al final de tu turno, escruta 1. Juicio: al final de tu turno, cura 1 a tu Nexo.»
+  fin, fin con la mano llena → tu.escruta +1
+  fin+, fin con la mano llena+ → tu.escruta +1, tu.nexo +1
+
+Mantis del Viento en el Obelisco · 3/2
+  «Perforar. Juicio: sus ataques infligen 1 de daño adicional.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, pagas una Ofrenda, pagas una Ofrenda+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  mata+, nexo+ → yo.ataque +1, rival.nexo -1
+  muere+ → cerca.vida -1
+
+Rasim, Medidor del Pozo · 2/4
+  «Al entrar en juego, cura 2 a tu Nexo. Juicio: al entrar en juego, gana +1/+1 permanentes.»
+  entra, entra entre moribundas → tu.nexo +2
+  entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1, tu.nexo +2
+
+Sentencia de Luz y Arena · hechizo
+  «Inflige 3 de daño a una pieza enemiga. Juicio: inflige 2 más.»
+  entra, entra con la enemiga helada → cerca.vida -3
+  entra+, entra con la enemiga helada+ → cerca.vida -5
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Serpiente de la Balanza Enterrada · 4/5
+  «Ofrenda 2: al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque.»
+  entra+ → cerca.vida -3, tu.nexo -2
+  entra entre moribundas+ → cerca cae, tu.nexo -2, rival.descarte +1
+
+Veredicto del Pozo Seco · hechizo
+  «Juicio: destruye la unidad enemiga con más Ataque. Si no, inflige 4 de daño a una pieza enemiga.»
+  entra, entra con la enemiga helada → cerca.vida -4
+  entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada+ → cerca cae, rival.descarte +1

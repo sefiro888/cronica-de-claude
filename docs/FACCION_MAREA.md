@@ -311,7 +311,7 @@ facción.
 
 #### `faro-de-hueso`
 - **Tipo**: Estructura — Faro · **Rareza**: Rara · **Coste**: 2 gen + 1 turquesa · **Resistencia**: 6
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Lo levantaron con lo que el mar dejó de una ballena.»
 - **Motor**: ya soportado (`ranged-attack-bonus` como pasiva de estructura)
 - **Prompt**: *Un faro construido con costillas gigantes de ballena y vértebras apiladas, coronado por una llama turquesa, sobre un islote rocoso. Silueta inquietante contra un cielo nublado. Paleta Marea.*

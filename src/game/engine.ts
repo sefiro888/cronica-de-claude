@@ -17,7 +17,7 @@ import { BOARD_SIZE, deploymentRow, frontRow, isInsideBoard, nexusRow } from './
 import { CARD_BY_ID } from './cards';
 import { COMMANDER_BY_ID, expandDeck } from './decks';
 import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offeringOf } from './duna';
-import { pushAll, pushOne, resistsPush, tidePhase } from './marea';
+import { pushAll, pushOne, tidePhase } from './marea';
 import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structureEntryBonus, windUpAutomata } from './forja';
 import { currentAttack, isChallenge, standingAttack } from './attack';
 import { isFurious } from './fimbul';
@@ -304,6 +304,18 @@ const drawInternal = (state: MatchState, playerId: PlayerId, refill = false): Ma
     type: 'draw', actorId: playerId, targetId: card.instanceId,
     ...(refill ? { effectId: REFILL_EFFECT, durationMs: 170 } : { effectId: 'draw-card', durationMs: 240 }),
   });
+};
+
+/** Saca del descarte la carta que vuelve a la mano: está en un sitio o en el otro, nunca en los dos. */
+const leaveDiscard = (state: MatchState, instanceId: string): MatchState => {
+  let next = state;
+  for (const id of ['player', 'ai'] as const) {
+    const { discard } = next.players[id];
+    if (discard.some((entry) => entry.instanceId === instanceId)) {
+      next = withPlayer(next, id, { ...next.players[id], discard: discard.filter((entry) => entry.instanceId !== instanceId) });
+    }
+  }
+  return next;
 };
 
 /** Reparte la mano de quien se ha quedado sin ninguna carta. */
@@ -1142,7 +1154,7 @@ const damagePieceDetailed = (
       next = withPlayer(
         { ...next, board: next.board.filter((piece) => piece.instanceId !== pieceId) },
         graveOwner,
-        { ...owner, discard: [...owner.discard, { instanceId: target.instanceId, cardId: target.cardId }] },
+        target.created ? owner : { ...owner, discard: [...owner.discard, { instanceId: target.instanceId, cardId: target.cardId }] },
       );
       if (zombieCard) {
         const zombiePiece: BoardPiece = {
@@ -1158,6 +1170,7 @@ const damagePieceDetailed = (
           attackedThisTurn: false,
           enteredOnTurn: next.turn,
           statuses: [],
+          created: true,
         };
         next = { ...next, board: [...next.board, zombiePiece] };
         next = enqueue(next, {
@@ -1179,7 +1192,7 @@ const damagePieceDetailed = (
       next = withPlayer(
         { ...next, board: next.board.filter((piece) => piece.instanceId !== pieceId) },
         graveOwner,
-        {
+        target.created ? owner : {
           ...owner,
           discard: [
             ...owner.discard,
@@ -1277,11 +1290,12 @@ const damagePieceDetailed = (
         next = updatePiece(next, pit.instanceId, (piece) => ({ ...piece, firstEntryUsedTurn: next.turn }));
         next = { ...next, spoils: [...(next.spoils ?? []), spot] };
       }
-      // Tumba de los Campeones: la primera unidad propia que muere cada turno cura 1 al Nexo.
-      for (const tomb of next.board.filter((piece) => piece.owner === target.owner && piece.firstEntryUsedTurn !== next.turn
-        && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'first-ally-death-heal-nexus'))) {
+      // Tumba de los Campeones: la primera unidad propia que muere cada turno cura al Nexo lo que diga la carta.
+      for (const tomb of next.board.filter((piece) => piece.owner === target.owner && piece.firstEntryUsedTurn !== next.turn)) {
+        const heal = pieceDefinition(tomb)?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'first-ally-death-heal-nexus');
+        if (heal?.kind !== 'passive') continue;
         next = updatePiece(next, tomb.instanceId, (piece) => ({ ...piece, firstEntryUsedTurn: next.turn }));
-        next = healNexus(next, target.owner, 1);
+        next = healNexus(next, target.owner, heal.value ?? 1);
       }
       const extraTrophy = dyingDefinition.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-extra-trophy-on-death');
       if (extraTrophy?.kind === 'passive') next = withPlayer(next, target.owner, {
@@ -1361,7 +1375,7 @@ const damagePieceDetailed = (
       next = withPlayer(next, owner, {
         ...next.players[owner],
         unitsDiedThisTurn: (next.players[owner].unitsDiedThisTurn ?? 0) + 1,
-        unitsDiedThisTurnLog: [...(next.players[owner].unitsDiedThisTurnLog ?? []), target.cardId],
+        unitsDiedThisTurnLog: [...(next.players[owner].unitsDiedThisTurnLog ?? []), target.instanceId],
       });
       if (!next.players[owner].firstUnitDeathDrawUsedThisTurn && next.players[owner].commanderId === 'indrayani-la-rueda') {
         next = withPlayer(next, owner, { ...next.players[owner], firstUnitDeathDrawUsedThisTurn: true });
@@ -1382,6 +1396,7 @@ const damagePieceDetailed = (
           ),
         ) ? 1 : 0;
         const bonus = (revive.value ?? 1) + auraBonus;
+        next = leaveDiscard(next, target.instanceId);
         next = withPlayer(next, owner, {
           ...next.players[owner],
           hand: [...next.players[owner].hand, {
@@ -1495,6 +1510,16 @@ const HERD_CARDS = cardsWithPassive('colosos-herd');
 const HERBIVORE_CARDS = cardsWithPassive('colosos-herbivore');
 const NETWORK_HEALTH_CARDS = cardsWithPassive('mycelium-network-health');
 const HORDE_SCALING_CARDS = cardsWithPassive('horde-threshold-scaling');
+const SHELTER_CARDS = cardsWithPassive('adjacent-allies-health');
+
+/** Guardiana del Faro, Arrecife Vivo: la Vida de más que da tener al lado a quien te cobija. */
+const shelterHealth = (state: MatchState, piece: BoardPiece): number => pieceDefinition(piece)?.type !== 'unit' ? 0
+  : state.board.reduce((sum, ally) => {
+    if (ally.owner !== piece.owner || !SHELTER_CARDS.has(ally.cardId) || ally.instanceId === piece.instanceId
+      || distance(ally.position, piece.position) !== 1 || !textActive(ally)) return sum;
+    const aura = pieceDefinition(ally)?.effects.find((effect) => effect.kind === 'passive' && effect.id === 'adjacent-allies-health');
+    return sum + (aura?.kind === 'passive' ? aura.value ?? 1 : 0);
+  }, 0);
 
 /** Los bonos de Vida no pueden quedar grabados al perder apoyos. La caída por
  * pérdida de Vida máxima usa la ruta de muerte habitual para encadenar otras
@@ -1506,7 +1531,7 @@ export const stabilizeFormation = (state: MatchState): MatchState => {
   if (!state.board.some((piece) => piece.currentHealth <= 0 || hasFormation(piece) || hasHerd(piece) || hasMyceliumHealth(piece) || hasHordeScaling(piece)
     || (piece.formationHealthApplied ?? 0) !== 0 || (piece.herdHealthApplied ?? 0) !== 0
     || (piece.myceliumHealthApplied ?? 0) !== 0
-    || (piece.hordeHealthApplied ?? 0) !== 0
+    || (piece.hordeHealthApplied ?? 0) !== 0 || (piece.shelterHealthApplied ?? 0) !== 0 || SHELTER_CARDS.has(piece.cardId)
     || ['fragua-de-ilmarinen', 'el-pino-que-llega-al-cielo', 'fuerte-de-estrella', 'faro-del-juramento'].includes(piece.cardId))) return state;
   // La clasificación es intrínseca a la carta: el silencio quita habilidades,
   // pero no convierte un herbívoro en otra clase de criatura.
@@ -1520,13 +1545,18 @@ export const stabilizeFormation = (state: MatchState): MatchState => {
     const myceliumWanted = hasMyceliumHealth(piece) && myceliumNetwork(state, piece).length >= 2 ? 1 : 0;
     const hordeApplied = piece.hordeHealthApplied ?? 0;
     const hordeWanted = hasHordeScaling(piece) ? hordeThresholdCount(state, piece.owner) : 0;
-    const health = piece.currentHealth + wanted - applied + herdWanted - herdApplied + myceliumWanted - myceliumApplied + hordeWanted - hordeApplied;
-    if (applied === wanted && herdApplied === herdWanted && myceliumApplied === myceliumWanted && hordeApplied === hordeWanted && health > 0) return piece;
+    const shelterApplied = piece.shelterHealthApplied ?? 0;
+    const shelterWanted = shelterHealth(state, piece);
+    const health = piece.currentHealth + wanted - applied + herdWanted - herdApplied + myceliumWanted - myceliumApplied + hordeWanted - hordeApplied
+      + shelterWanted - shelterApplied;
+    if (applied === wanted && herdApplied === herdWanted && myceliumApplied === myceliumWanted && hordeApplied === hordeWanted
+      && shelterApplied === shelterWanted && health > 0) return piece;
     if (health <= 0) collapsing.push(piece.instanceId);
     return { ...piece, currentHealth: Math.max(1, health), formationHealthApplied: wanted,
       ...(herdApplied || herdWanted ? { herdHealthApplied: herdWanted } : {}),
       ...(myceliumApplied || myceliumWanted ? { myceliumHealthApplied: myceliumWanted } : {}),
-      ...(hordeApplied || hordeWanted ? { hordeHealthApplied: hordeWanted } : {}) };
+      ...(hordeApplied || hordeWanted ? { hordeHealthApplied: hordeWanted } : {}),
+      ...(shelterApplied || shelterWanted ? { shelterHealthApplied: shelterWanted } : {}) };
   });
   let next: MatchState = { ...state, board };
   for (const id of collapsing) {
@@ -1621,7 +1651,9 @@ const addStatus = (
 ): MatchState => {
   const target = state.board.find((piece) => piece.instanceId === pieceId);
   if (!target || isProtectedFromFreeze(state, pieceId)) return state;
-  const expiresOnTurn = state.turn + Math.max(1, duration) * 2;
+  // Un hielo corto sobre otro más largo no lo acorta.
+  const already = target.statuses.find((status) => status.kind === 'frozen');
+  const expiresOnTurn = Math.max(state.turn + Math.max(1, duration) * 2, already?.kind === 'frozen' ? already.expiresOnTurn : 0);
   let next = updatePiece(state, pieceId, (piece) => ({
     ...piece,
     statuses: [...piece.statuses.filter((status) => status.kind !== 'frozen'), { kind: 'frozen', expiresOnTurn }],
@@ -2331,16 +2363,20 @@ const resolveSpell = (
       }
     } else if (effect.kind === 'return-fallen-allies') {
       // Karma (Samsara): recupera TODAS las unidades propias muertas este turno, con bono.
-      const fallen = next.players[caster].unitsDiedThisTurnLog ?? [];
+      // Las que ya volvieron por su cuenta (Renacer) no están en el descarte: ninguna carta vuelve dos veces.
+      const fell = new Set(next.players[caster].unitsDiedThisTurnLog ?? []);
+      const fallen = next.players[caster].discard.filter((entry) => fell.has(entry.instanceId));
       if (fallen.length > 0) {
-        const revived = fallen.map((cardId, index) => ({
+        const revived = fallen.map(({ cardId, renacerSpent }, index) => ({
           instanceId: `karma-${next.turn}-${index}-${cardId}`,
           cardId,
           bonusAttack: effect.bonus,
           bonusHealth: effect.bonus,
+          ...(renacerSpent ? { renacerSpent } : {}),
         }));
         next = withPlayer(next, caster, {
           ...next.players[caster],
+          discard: next.players[caster].discard.filter((entry) => !fell.has(entry.instanceId)),
           hand: [...next.players[caster].hand, ...revived],
           unitsDiedThisTurnLog: [],
         });
@@ -2510,16 +2546,22 @@ const resolveSpell = (
       // (cuenta de Samsara, pasiva de Indrayani, Renacer si la carta también
       // lo trae de casa).
       const bonus = effect.value ?? 1;
-      const sacrificedCardId = targetPiece.cardId;
-      const sacrificedInstanceId = targetPiece.instanceId;
-      next = destroyPiece(next, sacrificedInstanceId, caster, card.vfx.impactEffect, undefined, card);
-      next = withPlayer(next, caster, {
-        ...next.players[caster],
-        hand: [...next.players[caster].hand, {
-          instanceId: `${sacrificedInstanceId}-rueda-${next.turn}`,
-          cardId: sacrificedCardId, bonusAttack: bonus, bonusHealth: bonus,
-        }],
-      });
+      const { cardId, instanceId, created, renacerSpent } = targetPiece;
+      next = destroyPiece(next, instanceId, caster, card.vfx.impactEffect, undefined, card);
+      const { hand } = next.players[caster];
+      const reborn = hand.find((entry) => entry.instanceId.startsWith(`${instanceId}-renacer-`));
+      if (reborn) {
+        // Ya ha vuelto por su propio Renacer: esa misma carta se lleva también este bono, en vez de volver dos veces.
+        next = withPlayer(next, caster, { ...next.players[caster], hand: hand.map((entry) => entry === reborn
+          ? { ...entry, bonusAttack: (entry.bonusAttack ?? 0) + bonus, bonusHealth: (entry.bonusHealth ?? 0) + bonus } : entry) });
+      } else if (!next.board.some((piece) => piece.instanceId === instanceId)) {
+        next = leaveDiscard(next, instanceId);
+        next = withPlayer(next, caster, {
+          ...next.players[caster],
+          hand: [...hand, { instanceId: `${instanceId}-rueda-${next.turn}`, cardId, bonusAttack: bonus, bonusHealth: bonus,
+            ...(renacerSpent && !created ? { renacerSpent } : {}) }],
+        });
+      }
     } else if (effect.kind === 'shield-all-allies') {
       // Juramento del Anillo: un escudo para cada unidad propia a la vez.
       for (const piece of next.board.filter(
@@ -3315,7 +3357,7 @@ const deployPiece = (
       ? 1
       : 0;
   // Oso Forestal / Arboleda Sagrada: cada aliada propia en juego con esta aura suma su bono
-  // a toda unidad nueva que entra (no a estructuras, el texto dice "unidades aliadas").
+  // a toda unidad nueva que entra (no a estructuras: el texto dice «unidades»).
   const alliedAuraBonus = card.type === 'unit' ? entryHealthAura(state, playerId) : 0;
   // El escudo preventivo al entrar lo concede la aura de Asterin o la propia carta (Ángel Celestial).
   const ownShieldEffect = card.type === 'unit'
@@ -3832,6 +3874,11 @@ export const movePiece = (
   return success(springAmbush(next, pieceId));
 };
 
+const rangedBonus = (card: CardDefinition): number => {
+  const bonus = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'ranged-attack-bonus');
+  return bonus?.kind === 'passive' ? bonus.value ?? 1 : 0;
+};
+
 /**
  * Bono de daño adicional al atacar, según los pasivos propios del atacante
  * (daño a distancia, contra estructuras, contra objetivos solitarios...) y
@@ -3842,7 +3889,7 @@ export const movePiece = (
 const attackBonus = (state: MatchState, attacker: BoardPiece, card: CardDefinition, defender?: BoardPiece): number => {
   let bonus = 0;
   const flatDamage = card.effects.find((effect) => effect.kind === 'damage' && effect.trigger === 'attack');
-  if (flatDamage?.kind === 'damage') bonus += flatDamage.amount;
+  if (flatDamage?.kind === 'damage' && defender && pieceDefinition(defender)?.type === 'unit') bonus += flatDamage.amount;
   if (defender) {
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-weak-prey')
       && pieceDefinition(defender)?.type === 'unit' && defender.currentHealth < currentAttack(state, attacker)) bonus += 1;
@@ -3876,8 +3923,14 @@ const attackBonus = (state: MatchState, attacker: BoardPiece, card: CardDefiniti
       );
       if (!hasNeighbor) bonus += isolatedBonus.value ?? 1;
     }
-    const rangedBonus = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'ranged-attack-bonus');
-    if (rangedBonus?.kind === 'passive' && distance(attacker.position, defender.position) > 1) bonus += rangedBonus.value ?? 1;
+    if (distance(attacker.position, defender.position) > 1) {
+      bonus += rangedBonus(card);
+      // Obelisco, Piedra Rúnica, Torre del Tambor…: la estructura se lo presta a todas tus unidades.
+      if (card.type === 'unit') for (const piece of state.board) {
+        const tower = piece.owner === attacker.owner ? pieceDefinition(piece) : undefined;
+        if (tower?.type === 'structure') bonus += rangedBonus(tower);
+      }
+    }
   }
   return bonus;
 };
@@ -4011,19 +4064,14 @@ const applyOnAttackExtras = (
   if (knockback?.kind === 'passive' && splashOrigin) {
     const attackerPiece = next.board.find((piece) => piece.instanceId === attackerId);
     if (attackerPiece) {
-      const pushTargets = next.board.filter(
-        (piece) => piece.owner !== playerId && distance(piece.position, splashOrigin) === 1,
-      );
-      for (const target of pushTargets) {
-        const dx = Math.sign(target.position.x - attackerPiece.position.x);
-        const dy = Math.sign(target.position.y - attackerPiece.position.y);
-        const destination = { x: target.position.x + dx, y: target.position.y + dy };
-        if (isInsideBoard(destination) && !pieceAt(next, destination) && !isBlocked(next, destination) && !resistsPush(next, target)) {
-          next = updatePiece(next, target.instanceId, (piece) => ({ ...piece, position: destination }));
-          next = consumeSpoilsOnArrival(next, target.instanceId, pieceDefinition(target));
-    next = applyMistArrival(next, target.instanceId);
-        }
+      // «Hacia atrás» es siempre hacia su propio lado, como en el resto de empujones; en diagonal acababan donde nadie esperaba.
+      const before = next;
+      for (const target of before.board.filter((piece) => piece.owner !== playerId && distance(piece.position, splashOrigin) === 1)) {
+        const pushed = pushOne(next, playerId, target.instanceId, 1);
+        if (pushed === next) continue;
+        next = applyMistArrival(consumeSpoilsOnArrival(pushed, target.instanceId, pieceDefinition(target)), target.instanceId);
       }
+      if (next !== before) next = announcePushes(before, stabilizeFormation(next), card.faction);
     }
   }
   const discardEnemy = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'discard-enemy-on-damage');
@@ -4372,7 +4420,7 @@ const resolveAttackOnPiece = (
   // muere sin más — no hay a quién infectar.
   const hasContagio = card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'infect-on-damage')
     || next.board.some(
-      (piece) => piece.owner === playerId && pieceDefinition(piece)?.effects.some(
+      (piece) => piece.owner === playerId && piece.instanceId !== attackerId && pieceDefinition(piece)?.effects.some(
         (effect) => effect.kind === 'passive' && effect.id === 'grant-contagio-aura',
       ),
     );
@@ -5204,7 +5252,7 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
         const squire = CARD_BY_ID['escudero-del-alba'];
         if (cell && squire && next.board.filter((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit').length < 3) {
           const recruit: BoardPiece = { instanceId: `voluntario-${next.nextId}`, cardId: squire.id, owner, position: cell, currentHealth: squire.health ?? 2,
-            attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: next.turn, statuses: [] };
+            attackModifier: 0, movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: next.turn, statuses: [], created: true };
           next = stabilizeFormation({ ...next, nextId: next.nextId + 1, board: [...next.board, recruit] });
           next = enqueue(next, { type: 'summon', actorId: owner, targetId: recruit.instanceId, cardId: squire.id, faction: 'alba', from: source.position, to: cell,
             effectId: squire.vfx.summonEffect, durationMs: 420 });
@@ -5293,7 +5341,7 @@ const hatchNest = (state: MatchState, nestId: string, force = false): MatchState
   const child: BoardPiece = { instanceId: `colosos-cria-${state.nextId}`, cardId: hatchlingId, owner: nest.owner, position,
     currentHealth: (hatchling.health ?? 1) + born, attackModifier: 0,
     ...(born ? { permanentHealthBonus: born } : {}), movedThisTurn: false, attackedThisTurn: false,
-    enteredOnTurn: state.turn, statuses: [] };
+    enteredOnTurn: state.turn, statuses: [], created: true };
   let next = stabilizeFormation({ ...state, nextId: state.nextId + 1,
     board: [...state.board.map((piece) => piece.instanceId === nestId ? { ...piece, nestEggs: cycle } : piece), child] });
   next = enqueue(next, { type: 'summon', actorId: nestId, targetId: child.instanceId, cardId: hatchlingId,
@@ -5603,7 +5651,7 @@ export const mulliganOpeningHand = (
   cardInstanceIds: readonly string[],
 ): ActionResult => {
   const player = state.players[playerId];
-  if (!canTakeMulligan(state, playerId)) return fail(state, 'wrong-phase', 'El mulligan solo está disponible al comienzo de la partida.');
+  if (!canTakeMulligan(state, playerId)) return fail(state, 'wrong-phase', 'Solo puedes cambiar la mano al comienzo de la partida.');
   const selected = new Set(cardInstanceIds);
   if (selected.size !== cardInstanceIds.length) {
     return fail(state, 'card-not-found', 'Has marcado dos veces la misma carta para cambiarla.');

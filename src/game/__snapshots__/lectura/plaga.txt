@@ -1,0 +1,211 @@
+Mordedor Recién Alzado · 2/3
+  «Contagio: si daña a una unidad enemiga y sobrevive al golpe, queda Infectada.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → cerca.infected +1
+
+Enjambre de Moscas · 1/2
+  «Volador. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Enterrador Ciego · 1/4
+  «Al entrar en juego, escruta 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
+
+Verdugo Podrido · 3/3
+  «Contagio: si daña a una unidad enemiga y sobrevive al golpe, queda Infectada.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → cerca.infected +1
+
+Fosa Común Andante · 3/4
+  «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo+ → yo.ataque +3
+
+Niño Infectado · 2/2
+  «Contagio: si daña a una unidad enemiga y sobrevive al golpe, queda Infectada.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → cerca.infected +1
+
+Médica de la Peste · 2/4
+  «Tus otras unidades tienen Contagio mientras esta siga en juego.»
+  baja una aliada atacando, baja una aliada atacando+, tira una aliada, tira una aliada+ → cerca.infected +1
+
+Turba Devoradora · 4/4
+  «Horda: al entrar en juego, gana +1/+1 permanentes por cada otra unidad tuya con Horda en el tablero.»
+  entra+, entra entre moribundas+ → yo.vida +2, yo.tope +2, yo.ataque +2, yo.firme +2
+
+Alcalde Caído · 6/6
+  «Al entrar en juego, infecta a todas las unidades enemigas.»
+  entra, entra entre moribundas → cerca.infected +1, lado.infected +1, lejos.infected +1
+  entra+, entra entre moribundas+ → cerca.infected +1
+
+Horda sin Fin · 5/7
+  «Cuando una unidad Infectada enemiga muere, esta unidad gana +1/+1 permanentes.»
+  cae una infectada, cae una infectada+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Titán de la Plaga · 8/8
+  «Perforar. Contagio: si daña a una unidad enemiga y sobrevive al golpe, queda Infectada.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → cerca.infected +1
+
+Mordisco Infeccioso · hechizo
+  «Inflige 3 de daño a una unidad enemiga y la infecta.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3, cerca.infected +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Niebla Infecciosa · hechizo
+  «Infecta a todas las unidades enemigas.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.infected +1, lado.infected +1, lejos.infected +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → cerca.infected +1
+
+Cuarentena · hechizo
+  «Congela una unidad enemiga 2 turnos.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +4
+
+Saqueo de Tumbas · hechizo
+  «Robas 2 cartas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +2, tu.mazo -2
+
+Festín de Carroña · hechizo
+  «Cura 6 de Vida a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +6
+
+Último Aliento · hechizo
+  «Destruye una unidad enemiga Infectada.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → ficha zombi-contagiado aparece con 2/2 en 4,4, lado cae, rival.descarte +1
+
+Avalancha Podrida · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1, rival.descarte +1
+
+Resurrección Forzada · hechizo
+  «Destruye una unidad aliada. Devuélvela a tu mano con +2/+2 permanentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.mano +1, tu.coste de lo que vuelve +1, tu.mejora en mano +202
+
+Plaga que no Cesa · hechizo
+  «Infecta a todas las unidades enemigas. Todas las unidades Infectadas pierden 2 de Vida adicionales este turno.»
+  entra, entra con la enemiga helada → cerca.vida -2, cerca.infected +1, lado.vida -2, lado.infected +1, lejos.vida -2, lejos.infected +1
+  entra+, entra con la enemiga helada+ → cerca.vida -2, cerca.infected +1, lado.vida -2, lejos.vida -2
+  entra entre moribundas → ficha zombi-contagiado aparece con 2/2 en 3,4, cerca cae, lado.vida -2, lado.infected +1, lejos.vida -2, lejos.infected +1, rival.descarte +1
+  entra entre moribundas+ → ficha zombi-contagiado aparece con 2/2 en 3,4, cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+
+Laboratorio Clandestino · estructura 4
+  «Al final de tu turno, la unidad enemiga Infectada con menos Vida pierde 1 adicional.»
+  fin+, fin con la mano llena+ → lejos.vida -1
+
+Campana de Cuarentena · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Pozo de los Caídos · estructura 5
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Criadero de Horda · estructura 4
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
+
+Monumento a la Plaga · estructura 7
+  «Al final de tu turno, si alguna unidad Infectada enemiga murió este turno, robas 1 carta y una unidad aliada gana +1/+1 permanentes.»
+  fin+, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.mano +1, tu.mazo -1
+
+Araña del Velo Febril · 2/2
+  «Contagio: si daña a una unidad enemiga y sobrevive al golpe, la deja Infectada.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.infected +1
+
+Cerrojo Roto por la Horda · hechizo
+  «Infecta a una unidad enemiga. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.infected +1, tu.mano +1, tu.mazo -1
+
+Ciempiés del Foso Verde · 3/3
+  «Contagio: si daña a una unidad enemiga y sobrevive al golpe, la deja Infectada.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.infected +1
+
+Cuervo de las Plumas Marchitas · 2/2
+  «Volador. Contagio: si daña a una unidad enemiga y sobrevive al golpe, la deja Infectada.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.infected +1
+
+Drak, Curandero de la Última Puerta · 2/4
+  «Al entrar en juego, cura 3 a otra unidad aliada.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +3
+
+Eco del Pulso Contagiado · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Además, la infecta.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.infected +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Escarabajo de la Costra Verde · 2/4
+  «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo+ → yo.ataque +3
+
+Escarabajo del Muro Enfermo · 1/4
+  «Guardia. La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  sufre, sufre+, muere, muere+ → cerca.vida -1
+
+Hongo Caminante de la Grieta · 3/4
+  «Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -2, cerca.vida -2
+
+Marca del Último Contagio · hechizo
+  «Infecta a todas las unidades enemigas. Todas las unidades enemigas Infectadas pierden 1 de Vida.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.vida -1, cerca.infected +1, lado.vida -1, lado.infected +1, lejos.vida -1, lejos.infected +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → cerca.vida -1, cerca.infected +1, lado.vida -1, lejos.vida -1
+
+Marca Sobre Piedra Húmeda · hechizo
+  «Infecta a una unidad enemiga.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.infected +1
+
+Murciélago de las Torres Huecas · 2/1
+  «Volador. Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo+ → yo.ataque +3
+
+Nube de las Tres Esporas · hechizo
+  «Inflige 1 de daño a todas las unidades enemigas. Infecta a todas las unidades enemigas.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.vida -1, cerca.infected +1, lado.vida -1, lado.infected +1, lejos.vida -1, lejos.infected +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → cerca.vida -1, cerca.infected +1, lado.vida -1, lejos.vida -1
+
+Orven el Campanero Aislado · 2/3
+  «Tus otras unidades tienen Contagio mientras esta siga en juego.»
+  baja una aliada atacando, baja una aliada atacando+, tira una aliada, tira una aliada+ → cerca.infected +1
+
+Patio de los Pasos Ausentes · estructura 6
+  «Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida y la unidad enemiga Infectada con menos Vida pierde 1 adicional.»
+  fin, fin con la mano llena → lejos.vida -1
+  fin+, fin con la mano llena+ → lejos.vida -2
+
+Perro del Umbral Sellado · 3/2
+  «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo+ → yo.ataque +3
+
+Polilla de la Luz Podrida · 1/2
+  «Volador. Cuando es destruida, roba 1 carta.»
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+Rata de la Campana Oxidada · 1/2
+  «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo+ → yo.ataque +3
+
+Sapo de la Charca Ciega · 2/4
+  «Cuando una unidad enemiga Infectada muere, gana +1/+1 permanentes.»
+  cae una infectada, cae una infectada+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1

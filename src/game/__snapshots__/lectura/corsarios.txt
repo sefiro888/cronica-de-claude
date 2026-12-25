@@ -1,0 +1,238 @@
+Timonel del Arrecife · 2/2
+  «Al entrar, puedes mover otra unidad aliada adyacente a una casilla vacía adyacente a ella.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shift +1, aliada.y -1
+
+Cartógrafo de Mareas Viejas · 1/3
+  «Al entrar, escruta 2. Si ocupa Niebla, roba 1 carta.»
+  entra, entra entre moribundas → tu.escruta +2
+  entra+, entra entre moribundas+ → tu.escruta +2, tu.mano +1, tu.mazo -1
+
+Contramaestre del Puerto Oculto · 2/4
+  «Saqueo: otra unidad aliada gana +1 Ataque hasta el final del turno.»
+  mata, mata+, cae una infectada, cae una infectada+ → elige ally-attack +1, aliada.ataque +1
+
+Artillero de la Bruma · 2/3
+  «Al atacar desde Niebla, inflige 1 de daño al objetivo antes del daño de combate.»
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+ → cerca.vida -1
+
+Buzo del Naufragio · 2/3
+  «Al entrar, si tienes una carta en tu descarte, escruta 1.»
+  entra+, entra entre moribundas+ → tu.escruta +1
+
+Cocinero de a Bordo · 1/4
+  «Al comienzo de tu turno, cura 1 de Vida a la unidad aliada adyacente más herida.»
+  comienzo, comienzo+ → aliada.vida +1
+
+Navegante del Faro Roto · 2/3
+  «Una vez por turno, después de moverse, puede crear Niebla en la casilla que acaba de abandonar.»
+  carga y ataca, carga y ataca+ → su texto lo impide
+
+Grumete de la Campana · 1/2
+  «Al entrar, una unidad aliada adyacente gana +1 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
+
+Cazador de Recompensas · 3/3
+  «La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  mata, mata+ → tu.mano +1, tu.mazo -1
+
+Corsario de las Mil Tormentas · 5/5
+  «Impulso. Al atacar desde Niebla, inflige 2 de daño al Nexo enemigo.»
+  ataca+, mata+, asalta+, acorrala a una sola+, tira de lejos+, carga y ataca+ → rival.nexo -2
+
+Abordaje entre Brumas · hechizo
+  «Una unidad aliada en Niebla gana +2 Ataque hasta el final del turno y puede moverse una casilla.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige corsair-boarding +1, aliada.ataque +2, aliada.y -1
+
+Rumbo Desconocido · hechizo
+  «Escruta 2 y roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +2, tu.mano +1, tu.mazo -1
+
+Emboscada del Faro · hechizo
+  «Inflige 3 de daño a una unidad enemiga. Si está en Niebla, inflige 4 en su lugar.»
+  entra, entra con la enemiga helada → cerca.vida -3
+  entra+, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Señal de la Campana · hechizo
+  «Una unidad aliada gana +2 Ataque hasta el final del turno. Crea Niebla en su casilla.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +2, casillas con Niebla +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2
+
+Escape entre Arrecifes · hechizo
+  «Mueve una unidad aliada hasta dos casillas a un destino legal y crea Niebla en su casilla final. No recupera su ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige corsair-escape +1, aliada.y -2, casillas con Niebla +1
+
+La Última Travesía · hechizo
+  «Inflige 2 de daño a cada unidad enemiga. Crea Niebla en las casillas de tus unidades supervivientes.»
+  entra, entra con la enemiga helada → cerca.vida -2, lado.vida -2, lejos.vida -2, casillas con Niebla +2
+  entra+, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2, casillas con Niebla +1
+  entra entre moribundas → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1, casillas con Niebla +2
+  entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1, casillas con Niebla +1
+
+Faro del Puerto Oculto · estructura 3
+  «Al comienzo de tu turno, crea Niebla en una casilla aliada ocupada elegida.»
+  comienzo, comienzo+ → elige ally-mist +1, casillas con Niebla +1
+
+Muelle de las Cadenas · estructura 4
+  «La primera unidad aliada que entra cada turno gana +1 Vida permanente.»
+  refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
+
+Almacén de Botín · estructura 3
+  «Saqueo: escruta 1.»
+  cae una infectada, cae una infectada+ → tu.escruta +1
+
+Taberna del Sin Puerto · estructura 4
+  «Al comienzo de tu turno, cura 1 de Vida a una unidad aliada dañada elegida.»
+  comienzo, comienzo+ → elige ally-heal +1, aliada.vida +1
+
+Astillero de Niebla · estructura 4
+  «La primera vez que una unidad aliada entra en Niebla cada turno, gana escudo 1.»
+
+Observatorio de las Rocas · estructura 4
+  «Al comienzo de tu turno, escruta 1. Si controlas una unidad en Niebla, roba 1 carta.»
+  comienzo, comienzo+ → tu.escruta +1
+
+Vigía de la Niebla · 1/2
+  «Al entrar, crea Niebla en su casilla.»
+  entra, entra entre moribundas → casillas con Niebla +1
+
+Abordador del Velo · 3/2
+  «Impulso. Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque.»
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+
+Guardián del Botín · 2/5
+  «Guardia. Saqueo: gana escudo 1.»
+  mata, mata+ → yo.vida +1
+  cae una infectada, cae una infectada+ → yo.shielded +1
+
+Capitán de la Quilla Negra · 4/4
+  «Al entrar, crea Niebla en hasta dos casillas. Saqueo: roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige mist +1, casillas con Niebla +2
+  mata, mata+, cae una infectada, cae una infectada+ → tu.mano +1, tu.mazo -1
+
+Manto de Niebla · hechizo
+  «Crea Niebla en hasta dos casillas elegidas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige mist +1, casillas con Niebla +2
+
+Tesoro del Naufragio · hechizo
+  «Roba 2 cartas. Si activaste Saqueo este turno, cura 2 de Vida a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +2, tu.mazo -2
+
+Navío de la Quilla Negra · estructura 6
+  «Al comienzo de tu turno, crea Niebla en hasta dos casillas elegidas. Saqueo: inflige 1 de daño al Nexo enemigo.»
+  comienzo, comienzo+ → elige mist +1, casillas con Niebla +2
+  cae una infectada, cae una infectada+ → rival.nexo -1
+
+Botín que Cambia de Muelle · hechizo
+  «Roba 1 carta y descarta 1 carta. Crea Niebla en una casilla elegida.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige mist +1, tu.mazo -1, tu.descarte +1, casillas con Niebla +1
+
+Bram, Cartógrafo de Bancos · 2/4
+  «Al entrar en juego, escruta 2; si ocupa Niebla, además roba 1 carta.»
+  entra, entra entre moribundas → tu.escruta +2
+  entra+, entra entre moribundas+ → tu.escruta +2, tu.mano +1, tu.mazo -1
+
+Campana del Bajío · estructura 5
+  «Al entrar en juego, crea Niebla en una casilla. Al comienzo de tu turno, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige mist +1, casillas con Niebla +1
+  comienzo, comienzo+ → tu.escruta +1
+
+Cañón bajo la Lona · estructura 5
+  «Al comienzo de tu turno, inflige 2 de daño a la unidad enemiga más cercana.»
+  comienzo, comienzo+ → cerca.vida -2
+
+Cormorán de la Bodega Oculta · 2/3
+  «Volador. Al entrar en juego, si tienes una carta en tu descarte, escruta 1.»
+  entra+, entra entre moribundas+ → tu.escruta +1
+
+Dara, Lectora de Corrientes · 2/3
+  «Al entrar en juego, escruta 3 y roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +3, tu.mano +1, tu.mazo -1
+
+Descarga de Barriles · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Después la empuja 1 casilla hacia atrás. Si controlas una estructura, crea Niebla en una casilla elegida.»
+  entra, entra con la enemiga helada → cerca.vida -2, cerca.y -1
+  entra+, entra con la enemiga helada+ → elige mist +1, cerca.vida -2, cerca.y -1, casillas con Niebla +1
+  entra entre moribundas → cerca cae, rival.descarte +1
+  entra entre moribundas+ → cerca cae, elige mist +1, rival.descarte +1, casillas con Niebla +1
+
+Farol de la Ruta Falsa · estructura 4
+  «Al entrar en juego, crea Niebla en una casilla. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige mist +1, casillas con Niebla +1
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
+
+Gato del Pañol Verde · 1/2
+  «Una vez por turno, después de moverse, puede crear Niebla en la casilla que acaba de abandonar.»
+  carga y ataca, carga y ataca+ → su texto lo impide
+
+Humo sobre el Canal Falso · hechizo
+  «Crea Niebla en hasta 2 casillas elegidas. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige mist +1, tu.escruta +1, casillas con Niebla +2
+
+Juramento del Puerto sin Mapa · hechizo
+  «Tus unidades ganan escudo 1. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +1, otra.shielded +1, tu.mano +1, tu.mazo -1
+
+La Cubierta de los Seis Pasos · estructura 6
+  «Al comienzo de tu turno, crea Niebla en una casilla aliada ocupada. La primera vez que una unidad aliada entra en Niebla cada turno, gana escudo 1.»
+  comienzo, comienzo+ → elige ally-mist +1, casillas con Niebla +1
+
+Llave del Almacén Sumergido · estructura 4
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Nora, Calafate del Refugio · 2/4
+  «Al entrar en juego, crea Niebla en su casilla y la estructura aliada más dañada recupera 2 de Resistencia.»
+  entra, entra entre moribundas → casillas con Niebla +1
+  entra+, entra entre moribundas+ → muro.vida +2
+
+Oriol, Cordelero del Muelle · 2/3
+  «Al entrar en juego, una unidad aliada gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+
+Paso Lateral bajo la Bruma · hechizo
+  «Mueve una unidad aliada hasta 2 casillas y crea Niebla en su casilla final. No recupera su ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige corsair-escape +1, aliada.y -2, casillas con Niebla +1
+
+Perro del Ancla Oxidada · 3/3
+  «Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
+  entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Puerto que Desaparece al Alba · estructura 7
+  «Al comienzo de tu turno, crea Niebla en hasta 2 casillas elegidas. La primera vez que una unidad aliada entra en Niebla cada turno, gana escudo 2.»
+  comienzo, comienzo+ → elige mist +1, casillas con Niebla +2
+
+Tarek, Buzo del Cobre · 3/3
+  «Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque. La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+  mata, mata+ → tu.mano +1, tu.mazo -1
+
+Yelena, Guardiana de Raciones · 1/4
+  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
+
+Bastián el Cerrajero del Muelle · 2/2
+  «La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  mata, mata+ → tu.mano +1, tu.mazo -1
+
+Elías el Cocinero del Regreso · 2/4
+  «Al comienzo de tu turno, cura 1 a la unidad aliada adyacente más herida.»
+  comienzo, comienzo+ → aliada.vida +1
+
+Gaviota de la Campana Oculta · 1/2
+  «Volador. Al entrar en juego, crea Niebla en su casilla.»
+  entra, entra entre moribundas → casillas con Niebla +1
+
+Lina la Vigía de los Faroles · 1/3
+  «Al entrar en juego, escruta 1; si ocupa Niebla, además roba 1 carta.»
+  entra, entra entre moribundas → tu.escruta +1
+  entra+, entra entre moribundas+ → tu.escruta +1, tu.mano +1, tu.mazo -1
+
+Mapa de las Rutas Incompletas · hechizo
+  «Escruta 2. Crea Niebla en una casilla elegida.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +2, elige mist +1, casillas con Niebla +1
+
+Sira la Piloto de Canales · 3/4
+  «Al entrar en juego, puedes mover otra unidad aliada adyacente a una casilla vacía junto a ella. Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shift +1, aliada.y -1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+ → cerca.vida -1

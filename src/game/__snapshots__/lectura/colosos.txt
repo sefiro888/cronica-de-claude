@@ -1,0 +1,272 @@
+Pelecanimimo de Las Hoyas · 3/2
+  «Impulso. Manada.»
+
+Aragosaurio joven · 2/5
+  «Rebaño: +0/+1 por cada otro Herbívoro aliado adyacente, hasta +0/+2.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Repenomamo ladrón de huevos · 2/3
+  «Inflige el doble de daño a estructuras y a Crías.»
+  asalta, asalta+ → cerca.vida -2
+
+Iberomesornis de Cuenca · 2/2
+  «Volador. Cuando entra, si controlas un Nido, roba 1 carta.»
+
+Demandasaurio de la sierra · 3/6
+  «Guardia. Rebaño.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Proa de Teruel · 3/5
+  «Rebaño. Cuando un Herbívoro aliado adyacente es atacado, esta unidad inflige 1 de daño al atacante.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+  baja una aliada al lado+ → cerca.vida -1
+
+Raptor emplumado · 4/3
+  «Golpe veloz. Manada.»
+
+Lohuecosuco de la orilla · 3/4
+  «La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
+  se acerca una enemiga, se acerca una enemiga+ → cerca.vida -2, cerca.stunned +2
+
+Europejara de cresta · 2/2
+  «Volador. Después de atacar, puede moverse 1 casilla.»
+  carga y ataca, carga y ataca+ → yo.puede andar +1, yo.movida -1
+
+Rana del diablo · 2/3
+  «Cuando destruye a una Cría o a una unidad de coste 1, recupera toda su Vida y gana +1/+1 permanente.»
+  mata → yo.vida +7, yo.tope +1, yo.ataque +1, yo.firme +1
+  mata+ → yo.vida +24, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Concavenator, el jorobado · 5/4
+  «Superdepredador. Manada.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → yo.vida -1
+  mata, mata+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Sanajeh, la que espera en el nido · 2/3
+  «Al comienzo de tu turno, destruye las Crías enemigas adyacentes e inflige 2 de daño a una estructura enemiga adyacente.»
+
+Lohuecotitan, el gigante de Cuenca · 3/8
+  «Guardia. Rebaño. Las unidades aliadas adyacentes no pueden ser atacadas por unidades de coste 2 o menos.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → su texto lo impide
+
+El tirano de las marismas · 7/7
+  «Superdepredador. Perforar.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → yo.vida -1
+  mata, mata+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Hatzegopteryx de la isla · 6/5
+  «Volador. Superdepredador. Puede atacar a cualquier Cría o unidad de coste 2 o menos del tablero, sin importar la distancia.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → yo.vida -1
+  mata, mata+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+  tira de lejos, tira de lejos+ → solo se puede gracias a su texto
+  tira una aliada, tira una aliada+, cae la torre, cae la torre+, cae una infectada, cae una infectada+ → yo.puede atacar +1
+
+Estampida del rebaño · hechizo
+  «Cada Herbívoro aliado puede moverse hasta 2 casillas en línea recta. Inflige 2 de daño a cada unidad enemiga contra la que choque, y se detiene ahí.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige colosos-stampede +1, aliada.y -2, otra.y -2
+
+Bajo los helechos · hechizo
+  «Una unidad aliada no puede ser atacada hasta tu próximo turno. Si es una Cría o un Mamífero, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.hidden +2
+
+La caza en manada · hechizo
+  «Elige una unidad enemiga. Cada Cazador aliado adyacente a ella le inflige daño igual a su Ataque.»
+
+Puesta de primavera · hechizo
+  «Quita 1 huevo de cada uno de tus Nidos.»
+
+El ámbar que atrapa · hechizo
+  «Una unidad enemiga queda atrapada en ámbar: durante 2 turnos no puede moverse, atacar ni ser atacada.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.ambered +4
+
+El mosasaurio emerge · hechizo
+  «Destruye una unidad enemiga que esté en una casilla del borde del tablero.»
+
+La ley del más grande · hechizo
+  «Un Superdepredador aliado destruye a una unidad aliada adyacente y gana +X/+X permanente, donde X es el coste de la unidad destruida (máximo +3).»
+
+La larga migración · hechizo
+  «Todas tus unidades pueden moverse hasta 2 casillas. Tus Herbívoros ganan +1/+1 hasta el final del turno y tu Nexo recupera 1 de Vida por cada Herbívoro aliado.»
+  entra, entra entre moribundas, entra con la enemiga helada → elige colosos-migration +1, aliada.y -2, otra.y -2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige colosos-migration +1, aliada.vida +1, aliada.ataque +1, aliada.y -2, otra.vida +1, otra.ataque +1, otra.y -2, tu.nexo +2
+
+Nido de raptores · estructura 3
+  «Eclosión 2: crea una Cría de Cazador.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.huevos +2
+  comienzo → yo.huevos +1
+  comienzo+ → ficha cria-de-cazador aparece con 1/1 en 3,6, yo.huevos +1
+
+Nido de la manada · estructura 4
+  «Eclosión 3: crea una Cría de Herbívoro.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.huevos +3
+  comienzo → yo.huevos +2
+  comienzo+ → ficha cria-de-herbivoro aparece con 0/3 en 3,6, yo.huevos +2
+
+Bosque de helechos · estructura 4
+  «Las unidades aliadas adyacentes no pueden ser atacadas por unidades con Alcance 2 o más.»
+
+Ciénaga de cícadas · estructura 4
+  «Las unidades enemigas adyacentes tienen −1 de Movimiento (mínimo 1). Al comienzo de tu turno, un Herbívoro aliado adyacente recupera 2 de Vida.»
+  comienzo+ → aliada.vida +2
+
+Nidal de Coll de Nargo · estructura 5
+  «Tus Nidos tienen Eclosión −1 (mínimo 1).»
+
+Las huellas de Enciso · estructura 5
+  «Tus unidades que empiezan su turno adyacentes a esta tienen +1 de Movimiento.»
+
+La estrella que cae · estructura 6
+  «Al entrar, empieza La Extinción con una cuenta atrás de 4 turnos. Si ya hay una cuenta atrás en marcha, la adelanta 1 turno. Si la empezó esta estructura y la destruyen antes de llegar a cero, la cuenta atrás se detiene.»
+
+Cría de cazador · 1/1
+  «Manada: +1 de Ataque contra una unidad adyacente a otro Cazador aliado.»
+
+Cría de herbívoro · 0/3
+  «Rebaño: +0/+1 por cada otro Herbívoro aliado adyacente, hasta +0/+2.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Dimetrodón · Vela del Pérmico · 3/4
+  «Si comienza tu turno sin otra unidad aliada adyacente, obtiene +1 de Ataque hasta el final de ese turno.»
+
+Placerias del Primer Valle · 2/4
+  «Rebaño. Cuando entra, una Cría aliada adyacente gana +0/+2 permanente.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Tiranosaurio rex · El Último Rey · 8/7
+  «Superdepredador. +1 de Ataque al atacar a una unidad con menos Vida que su Ataque.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → yo.vida -1
+  mata, mata+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Estegosaurio · Guardián de las Placas · 3/7
+  «Rebaño. La primera vez por turno que lo atacan cuerpo a cuerpo, inflige 1 de daño antes del golpe.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  sufre, muere, muere+ → cerca.vida -1
+  sufre+ → yo.vida +1, cerca.vida -1
+  refuerzo+ → yo.vida +2
+
+Cretoxyrhina · Tiburón de Hierro · 4/4
+  «Manada. +2 de Ataque al atacar a una unidad herida este turno.»
+
+Elasmosaurio del Estrecho · 3/4
+  «Ataca hasta a dos casillas en línea recta si no hay obstáculo entre ambas.»
+
+Arquelón · Escudo del Mar · 3/8
+  «Guardia. Una vez por turno, reduce en 1 el daño a otra unidad aliada adyacente.»
+
+Xiphactinus · Fauces de Plata · 5/3
+  «Al destruir una unidad enemiga al atacar, recupera hasta 2 de su Vida.»
+  mata, mata+ → yo.vida +2
+
+Parapuzosia · Espiral Ancestral · 1/5
+  «La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
+  sufre → yo.vida +6, yo.x +1, cerca.vida +1
+  sufre+ → yo.vida +6, yo.y +1, cerca.vida +1
+  muere → yo aparece con 1/1 en 4,5, cerca.vida +1, tu.descarte -1
+  muere+ → yo aparece con 1/1 en 3,6, cerca.vida +1, tu.descarte -1
+
+Megalodón · Sombra del Abismo · 9/8
+  «Superdepredador. Al atacar, inflige 1 de daño a las demás piezas enemigas adyacentes al objetivo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → yo.vida -1
+  ataca, ataca+, asalta, asalta+ → lado.vida -1
+  mata, mata+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1, lado.vida -1
+
+Smilodon · Colmillos del Ocaso · 4/3
+  «Manada. Puede moverse 1 casilla más si termina junto a una unidad enemiga herida.»
+
+Mamut · El Viejo Colmillo · 4/9
+  «Guardia. Rebaño. Los otros Herbívoros aliados adyacentes no pueden ser desplazados por efectos enemigos.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Acecho Entre Cícadas · hechizo
+  «Mueve una unidad aliada 1 casilla. No recupera su ataque. Además, gana +1 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, aliada.ataque +1, aliada.y -1
+
+Anquilosaurio del Nido Verde · 2/5
+  «Rebaño: +0/+1 por cada otro Herbívoro aliado adyacente, hasta +0/+2.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Cazador Emplumado del Vado · 2/2
+  «Manada: +1 de Ataque contra una unidad adyacente a otro Cazador aliado.»
+
+Cazadores Tras la Niebla · hechizo
+  «Elige una unidad enemiga. Cada Cazador aliado adyacente a ella le inflige daño igual a su Ataque.»
+
+Cícada de Alas Ámbar · 1/1
+  «Cuando es destruida, roba 1 carta.»
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+El Cielo Antes del Silencio · estructura 7
+  «Al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  entra, entra+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
+
+Huella Antes de la Extinción · estructura 5
+  «Tus unidades que empiezan su turno adyacentes a esta estructura tienen +1 de Movimiento. Al final de tu turno, si alguna unidad tuya ha muerto este turno, roba 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+Iguanodon de la Ribera · 3/4
+  «Rebaño: +0/+1 por cada otro Herbívoro aliado adyacente, hasta +0/+2.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Lluvia Sobre las Huellas · hechizo
+  «Todas las unidades enemigas pierden 1 de Movimiento en su próximo turno. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, cerca.freno +1, lado.freno +1, lejos.freno +1
+
+Mamífero Bajo la Raíz · 1/2
+  «La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
+  sufre → yo.vida +6, yo.x +1, cerca.vida +1
+  sufre+ → yo.vida +6, yo.y +1, cerca.vida +1
+  muere → yo aparece con 1/1 en 4,5, cerca.vida +1, tu.descarte -1
+  muere+ → yo aparece con 1/1 en 3,6, cerca.vida +1, tu.descarte -1
+
+Manada del Valle Húmedo · hechizo
+  «Dos unidades aliadas elegidas ganan escudo 2 cada una.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige ally-shield +1, aliada.shielded +2, otra.shielded +2
+
+Nido Sobre la Caliza · estructura 5
+  «Al final de tu turno, cura 1 a la unidad aliada más herida. Tus unidades entran en juego con +1 de Vida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
+  refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
+
+Paso del Sumidero Fósil · estructura 6
+  «Tus unidades que empiezan su turno adyacentes a esta estructura tienen +1 de Movimiento.»
+
+Pastor de los Huevos Verdes · 1/4
+  «Al entrar en juego, una unidad aliada gana escudo 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
+
+Pterosaurio Sobre el Sumidero · 2/3
+  «Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Refugio de las Crías · hechizo
+  «Una unidad aliada gana escudo 2. Cura 1 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +2, tu.nexo +1
+
+Resina de la Era Antigua · estructura 5
+  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  comienzo, comienzo+ → cerca.vida -1
+
+Saurio de Placas Ocres · 3/6
+  «Una vez por turno, reduce en 1 el daño a otra unidad aliada adyacente.»
+
+Saurópoda del Primer Valle · 3/8
+  «Rebaño: +0/+1 por cada otro Herbívoro aliado adyacente, hasta +0/+2. Una vez por turno, reduce en 1 el daño a otra unidad aliada adyacente.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, se alza un muro+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+  refuerzo+ → yo.vida +2
+
+Último Vuelo Sobre el Valle · hechizo
+  «Una unidad aliada gana Volador hasta el final del turno. Además, puede moverse de nuevo este turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.flying +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.flying +1, aliada.movida -1

@@ -1,0 +1,176 @@
+Cargador de Tributo · 1/2
+  «Cuando esta unidad es sacrificada, robas 1 carta.»
+  sacrificada, sacrificada+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Perro Guía del Inframundo · 2/1
+  «Impulso. Cuando esta unidad es sacrificada, cura 2 a tu Nexo.»
+  sacrificada, sacrificada+ → tu.nexo +2
+
+Portador del Cuchillo · 3/3
+  «Sacrificio: al entrar en juego, inflige 4 de daño a una unidad enemiga.»
+  entra, entra+ → aliada cae, elige enemy-damage +1, cerca.vida -4, tu.descarte +1, tu.sol +1
+  entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, elige enemy-damage +1, tu.descarte +1, tu.sol +1, rival.descarte +1
+
+Tejedora de Plumas · 1/4
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
+
+Sacerdote del Templo Mayor · 2/5
+  «Tus Sacrificios cuentan doble para la Cuenta del Sol.»
+  sacrificas a otra, sacrificas a otra+ → tu.sol +1
+
+Danzante del Fuego Nuevo · 4/3
+  «Cuando ataca, gana +1 de Ataque durante ese combate por cada punto de Cuenta del Sol por encima de 5.»
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+  nexo+ → rival.nexo -1
+
+Colibrí del Sur · 4/2
+  «Volador. Sacrificio: al entrar en juego, gana +2/+2 permanentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → aliada cae, yo.vida +2, yo.tope +2, yo.ataque +2, yo.firme +2, tu.descarte +1, tu.sol +1
+
+Señora de la Falda de Jade · 2/5
+  «Al final de tu turno, cura 2 a tu Nexo por cada unidad tuya sacrificada este turno.»
+  fin+, fin con la mano llena+ → tu.nexo +2
+
+Serpiente Emplumada · 6/6
+  «Volador. Al entrar en juego, robas 1 carta por cada 3 puntos de Cuenta del Sol.»
+  entra+, entra entre moribundas+ → tu.mano +2, tu.mazo -2
+
+Tzitzimitl, Estrella Caída · 7/5
+  «Sacrificio: al entrar en juego, destruye la unidad enemiga con más Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, tu.descarte +1, tu.sol +1, rival.descarte +1
+
+Corazón Ofrecido · hechizo
+  «Sacrificio. Robas 2 cartas y curas 3 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.nexo +3, tu.mano +2, tu.mazo -2, tu.descarte +1, tu.sol +1
+
+Lluvia de Obsidiana · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+
+Fuego Nuevo · hechizo
+  «Sacrificio. Todas tus unidades ganan +1 de Ataque y +1 de Vida permanentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, otra.vida +1, otra.tope +1, otra.ataque +1, otra.firme +1, tu.descarte +1, tu.sol +1
+
+Sequía del Quinto Sol · hechizo
+  «Una unidad enemiga pierde 3 de Vida al final de cada turno hasta que muere.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.cursed +3
+
+Canto de Guerra · hechizo
+  «Una unidad aliada gana +3 de Ataque hasta el final del turno y puede volver a moverse.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +3
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +3, aliada.movida -1
+
+Espejo Humeante · hechizo
+  «Congela una unidad enemiga 2 turnos y el rival descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +4, rival.mano -1, rival.descarte +1
+  entra con la enemiga helada, entra con la enemiga helada+ → rival.mano -1, rival.descarte +1
+
+Plumas de Quetzal · hechizo
+  «Una unidad aliada gana un escudo de 3 y Volador hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.flying +1, aliada.shielded +3
+
+Red de Chinampas · hechizo
+  «Robas 2 cartas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +2, tu.mazo -2
+
+Cuenta de los Días · hechizo
+  «Inflige a cada unidad enemiga daño igual a tu Cuenta del Sol, hasta un máximo de 4.»
+  entra+, entra con la enemiga helada+ → cerca.vida -4, lado.vida -4, lejos.vida -4
+  entra entre moribundas+ → cerca cae, lado.vida -4, lejos.vida -4, rival.descarte +1
+
+Templo Mayor · estructura 7
+  «Al final de tu turno, si has sacrificado una unidad este turno, inflige 2 de daño al Nexo enemigo.»
+  fin+, fin con la mano llena+ → rival.nexo -2
+
+Piedra del Sol · estructura 6
+  «Tu Cuenta del Sol empieza en 2. Al final de tu turno, escruta 1.»
+  entra, entra entre moribundas → tu.sol +2
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.escruta +1
+
+Juego de Pelota · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Calzada de la Laguna · estructura 5
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Chinampa Flotante · estructura 4
+  «Al final de tu turno, si tienes pocas cartas en la mano, robas 1.»
+  fin, fin+ → tu.mano +1, tu.mazo -1
+
+Armadillo del Día que Falta · 1/4
+  «Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
+
+Calendario Que Pierde Un Día · hechizo
+  «Escruta 2. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +2, tu.mano +1, tu.mazo -1
+
+Ceniza del Cuarto Sol · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+
+Cinco Rayos Un Solo Ocaso · hechizo
+  «Sacrificio: inflige 3 de daño a todas las unidades enemigas. Roba 1 carta.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, cerca.vida -3, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, tu.sol +1
+  entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, tu.sol +1, rival.descarte +1
+
+Cóndor de las Cinco Sombras · 3/3
+  «Volador. Inflige 1 de daño adicional a las unidades ya dañadas.»
+  ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+
+Coyote del Último Calendario · 3/3
+  «Cuando esta unidad es sacrificada, roba 1 carta.»
+  sacrificada, sacrificada+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Cuenta Atrás del Disco · estructura 4
+  «Tu Cuenta del Sol empieza en 2. Al final de tu turno, escruta 1.»
+  entra, entra entre moribundas → tu.sol +2
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.escruta +1
+
+Eclipse de la Plaza Vacía · hechizo
+  «Congela 1 turno a una unidad enemiga. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1, cerca.frozen +2
+  entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1
+
+Itzel, Tallador del Amanecer · 2/4
+  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Jaguar del Eclipse Parcial · 4/3
+  «Impulso. Cuando ataca, gana +1 de Ataque por cada punto de Cuenta del Sol por encima de 5.»
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+  nexo+ → rival.nexo -1
+
+Murciélago del Ocaso Ofrendado · 2/1
+  «Volador. Cuando esta unidad es sacrificada, cura 2 a tu Nexo.»
+  sacrificada, sacrificada+ → tu.nexo +2
+
+Nahui, Guardián del Quinto Día · 3/5
+  «Guardia. Cuando esta unidad es sacrificada, cura 2 a tu Nexo.»
+  sacrificada, sacrificada+ → tu.nexo +2
+
+Ofrenda al Disco Incompleto · hechizo
+  «Sacrificio: roba 2 cartas. Cura 2 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.nexo +2, tu.mano +2, tu.mazo -2, tu.descarte +1, tu.sol +1
+
+Pirámide de los Cinco Horizontes · estructura 7
+  «Al final de tu turno, cura 1 a tu Nexo por cada unidad tuya sacrificada este turno e inflige 1 de daño a la unidad enemiga con menos Vida.»
+  fin, fin con la mano llena → lejos.vida -1
+  fin+, fin con la mano llena+ → lejos.vida -1, tu.nexo +1
+
+Puerta del Amanecer Prestado · estructura 4
+  «Al final de tu turno, si has sacrificado una unidad este turno, inflige 1 de daño al Nexo enemigo.»
+  fin+, fin con la mano llena+ → rival.nexo -1
+
+Tecuani, Mensajero del Eclipse · 2/3
+  «Tus Sacrificios cuentan doble para la Cuenta del Sol.»
+  sacrificas a otra, sacrificas a otra+ → tu.sol +1
+
+Tortuga del Sol Sumergido · 2/6
+  «Guardia. Cuando esta unidad es sacrificada, roba 1 carta.»
+  sacrificada, sacrificada+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1

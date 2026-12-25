@@ -1,0 +1,200 @@
+Explorador de las Geodas · 2/2
+  «Al entrar, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Constructor del Micelio · 2/3
+  «Al entrar, una estructura aliada de su red recupera 2 de Resistencia.»
+  entra+, entra entre moribundas+ → elige mycelium-repair +1, muro.vida +2
+
+Portador de Luz Esporada · 2/2
+  «Al entrar, otra unidad aliada de su red gana +1 Ataque hasta el final del turno.»
+  entra+, entra entre moribundas+ → elige mycelium-attack +1, aliada.ataque +1
+
+Anciano de las Geodas · 2/5
+  «Al comienzo de tu turno, si comparte red con otra pieza, escruta 1.»
+  comienzo+ → tu.escruta +1
+
+Defensor de las Láminas · 3/4
+  «Guardia. Al entrar, gana escudo 1 si comparte red con otra pieza.»
+  entra+, entra entre moribundas+ → yo.shielded +1
+
+Mensajero de la Red · 1/2
+  «Al entrar, otra unidad aliada de su red gana +1 Movimiento hasta el final del turno.»
+  entra+, entra entre moribundas+ → elige mycelium-move +1, aliada.freno -1
+
+Espora Protectora · hechizo
+  «Una unidad aliada gana escudo 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +2
+
+Canto de los Filamentos · hechizo
+  «Una unidad aliada y hasta otra unidad aliada de su red ganan +1 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1
+
+Resplandor Subterráneo · hechizo
+  «Cura 3 a una unidad aliada; escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, aliada.vida +3
+
+Enlace Vivo · hechizo
+  «Mueve una unidad aliada una casilla a un destino legal. Si queda conectada a otra pieza, gana +1/+1 permanente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige mycelium-link +1, aliada.y -1
+
+Ecos de la Comunidad · hechizo
+  «Roba 1 carta; roba otra si controlas una red de al menos tres piezas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +1, tu.mazo -1
+
+Luz entre Sombras · hechizo
+  «Inflige 2 de daño a una pieza enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Floración del Valle · hechizo
+  «Cura 2 a todas tus unidades y repara 2 a tus estructuras.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.vida +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.vida +2, muro.vida +2
+
+La Gran Conexión · hechizo
+  «Elige una unidad aliada: ella y las demás unidades aliadas de su red ganan +2/+2 permanente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige mycelium-power +1, aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2
+
+Torre de las Raíces · estructura 4
+  «Al comienzo de tu turno, cura 1 a la unidad aliada más herida de su red.»
+  comienzo+ → aliada.vida +1
+
+Huerto de la Caverna · estructura 3
+  «Al comienzo de tu turno, cura 1 de Vida a tu Nexo.»
+  comienzo, comienzo+ → tu.nexo +1
+
+Puente de Filamentos · estructura 4
+  «Cuenta como pieza de Hongos para conectar la red. Al entrar, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Observatorio de Geodas · estructura 4
+  «Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.»
+  comienzo+ → tu.mano +1, tu.mazo -1
+
+Nido de Luz · estructura 3
+  «La primera unidad aliada que entra en su red cada turno gana +1 Vida permanente.»
+  refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
+
+Corazón del Micelio · estructura 6
+  «Al comienzo de tu turno, otra unidad aliada de su red elegida gana +1/+1 permanente.»
+  comienzo+ → elige mycelium-buff +1, aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Jardinero de Esporas · 1/3
+  «Al entrar, cura 1 a otra unidad aliada de su red.»
+  entra+, entra entre moribundas+ → elige mycelium-heal +1, aliada.vida +1
+
+Guardián del Micelio · 2/4
+  «Guardia. Mientras comparta red con otra pieza, tiene +1 Vida máxima.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+
+Vigía del Puente Vivo · 2/4
+  «Mientras comparta red con otra pieza, tiene +1 Alcance.»
+
+Maestro Cultivador · 2/4
+  «Al comienzo de tu turno, cura 1 a la otra unidad aliada más herida de su red.»
+  comienzo+ → aliada.vida +1
+
+Caminante de Raíces · 2/3
+  «Impulso: puede moverse el turno en que entra en juego.»
+
+Sanador de la Comunidad · 1/4
+  «Al entrar, cura 2 a otra unidad aliada de su red.»
+  entra+, entra entre moribundas+ → elige mycelium-heal +1, aliada.vida +2
+
+Corredor del Estanque · 3/2
+  «Si comparte red con otra pieza al atacar, gana +1 Ataque durante ese ataque.»
+  ataca+, asalta+, acorrala a una sola+ → cerca.vida -1
+
+Tejedor de Filamentos · 2/3
+  «Al entrar, otra unidad aliada de su red gana +1/+1 permanente.»
+  entra+, entra entre moribundas+ → elige mycelium-buff +1, aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Coloso de la Caverna · 5/6
+  «Guardia. Si comparte red con al menos otras dos piezas aliadas, tiene +2 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+
+Santuario de Esporas · estructura 4
+  «La primera unidad aliada que entra en su red cada turno gana escudo 1.»
+  refuerzo, refuerzo+ → nueva.shielded +1
+
+Babosa de los Filamentos · 1/3
+  «Mientras comparta red con otra pieza, tiene +1 de Vida máxima.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, sufre+, refuerzo, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.vida +1
+
+Barquero del Río Ciego · 2/3
+  «Al entrar en juego, otra unidad aliada de su red gana +1 Movimiento hasta el final del turno.»
+  entra+, entra entre moribundas+ → elige mycelium-move +1, aliada.freno -1
+
+Cartógrafa de Hilos · 2/4
+  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Centinela de las Láminas Negras · 3/6
+  «Guardia. Si comparte red con otra pieza al atacar, gana +1 Ataque durante ese ataque.»
+  ataca+, asalta+, acorrala a una sola+ → cerca.vida -1
+
+Ciudad de las Cúpulas · estructura 8
+  «Al comienzo de tu turno, otra unidad aliada de su red gana +1/+1 permanente.»
+  comienzo+ → elige mycelium-buff +1, aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Corazón de la Marea Subterránea · estructura 6
+  «Al comienzo de tu turno, cura 1 a la unidad aliada más herida de su red y cura 1 a tu Nexo.»
+  comienzo → tu.nexo +1
+  comienzo+ → aliada.vida +1, tu.nexo +1
+
+Duelista de las Esporas · 3/3
+  «Golpe veloz. Si comparte red con otra pieza al atacar, gana +1 Ataque durante ese ataque.»
+  ataca+, asalta+, acorrala a una sola+ → cerca.vida -1
+
+Fractura de la Red · hechizo
+  «Inflige 3 de daño a una pieza enemiga. Inflige 1 de daño a otra unidad enemiga, la de menos Vida.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3, lejos.vida -1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lejos.vida -1, rival.descarte +1
+
+Jardín de Esporas Dormidas · estructura 5
+  «La primera unidad aliada que entra en su red cada turno gana escudo 1.»
+  refuerzo, refuerzo+ → nueva.shielded +1
+
+Manada de Linternas · 2/2
+  «Al entrar en juego, gana escudo 1 si comparte red con otra pieza.»
+  entra+, entra entre moribundas+ → yo.shielded +1
+
+Nudo de Micelio · hechizo
+  «Mueve una unidad aliada 1 casilla. Si queda conectada a otra pieza, gana +1/+1 permanente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige mycelium-link +1, aliada.y -1
+
+Oráculo de las Geodas · 2/5
+  «Al comienzo de tu turno, si comparte red con otra pieza, escruta 1.»
+  comienzo+ → tu.escruta +1
+
+Puente de la Confianza · estructura 6
+  «La primera unidad aliada que entra en su red cada turno gana +1 de Vida permanente.»
+  refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
+
+Reina de las Campanas Coral · 5/7
+  «Al entrar en juego, gana escudo 2 si comparte red con otra pieza; otra unidad aliada de su red gana +2/+2 permanente.»
+  entra+, entra entre moribundas+ → elige mycelium-buff +1, aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2, yo.shielded +2
+
+Restauradora de Memorias · 1/4
+  «Al entrar en juego, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1
+
+Tejedor del Vacío entre Puentes · 3/4
+  «Mientras comparta red con otra pieza, tiene +1 Alcance.»
+
+Titán de los Tres Caminos · 6/9
+  «Guardia. Si comparte red con al menos otras dos piezas aliadas, tiene +2 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere+ → cerca.vida -2
+
+Umbral de los Susurros · estructura 7
+  «Al comienzo de tu turno, si comparte red con otra pieza, roba 1 carta.»
+  comienzo+ → tu.mano +1, tu.mazo -1
+
+Vigilia de los Cien Ojos · hechizo
+  «Una unidad aliada y hasta otra de su red ganan +2 Ataque hasta el final del turno. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2, tu.mano +1, tu.mazo -1

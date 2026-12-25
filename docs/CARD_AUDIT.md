@@ -121,7 +121,7 @@ Cada uno tiene ahora un test dedicado en `src/game/bug-fixes.test.ts`
 15. ✅ **Ángel Celestial** (Orden) — gana un escudo preventivo de 1 al
     entrar (generalizado el mecanismo que antes era exclusivo del
     comandante Asterin).
-16. ✅ **Pégaso Celestial** (Orden) — cura 2 Vida (sin superar su máximo)
+16. ✅ **Pegaso Celestial** (Orden) — cura 2 Vida (sin superar su máximo)
     la primera vez que ataca, y solo esa vez.
 17. ✅ **Paladín Glorioso** (Orden) — sus aliados adyacentes ya no pueden
     ser congelados por ninguna vía (chequeo centralizado en `addStatus`).

@@ -10,7 +10,7 @@ export const KEYWORD_TIPS: Readonly<Record<Keyword, string>> = {
   impulse: 'Impulso: puede moverse el turno en que entra en juego.',
   'swift-strike': 'Golpe veloz: puede atacar el turno en que entra en juego.',
   guard: 'Guardia: las unidades enemigas adyacentes solo pueden atacarle a ella.',
-  flying: 'Volador: puede moverse y atacar ignorando otras unidades.',
+  flying: 'Volador: al moverse pasa por encima de unidades, estructuras y puertas.',
   pierce: 'Perforar: el daño que sobra al destruir a una unidad pasa al Nexo enemigo.',
   lifelink: 'Vínculo vital: el daño que reparte cura tu Nexo en la misma cantidad.',
   stun: 'Aturdir: la unidad que golpea no podrá atacar en su próximo turno.',

@@ -403,7 +403,7 @@ resolver o si hay que programar algo.
 
 #### `columna-del-edicto`
 - **Tipo**: Estructura — Columna · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 azafrán · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «La ley se grabó en piedra para que nadie discutiera la redacción.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Una columna de piedra pulida como un espejo, de siete metros,

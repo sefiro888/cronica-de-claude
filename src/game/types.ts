@@ -443,9 +443,11 @@ export interface BoardPiece {
   readonly movedThisTurn: boolean;
   readonly attackedThisTurn: boolean;
   readonly enteredOnTurn: number;
+  /** Nació de un efecto (zombi del Contagio, cría de un nido, voluntario del campamento) y no de una carta de la baraja: al morir no va al descarte. */
+  readonly created?: true;
   /** Turno en el que la pieza ya consumió su reducción de primer daño (pasiva del Gólem Azur). */
   readonly reductionUsedOnTurn?: number;
-  /** Pégaso Celestial: si ya curó en su primer ataque (solo ocurre una vez por pieza). */
+  /** Pegaso Celestial: si ya curó en su primer ataque (solo ocurre una vez por pieza). */
   readonly firstAttackHealUsed?: boolean;
   /**
    * Palabras clave prestadas hasta que su dueño termine el turno (Salto de
@@ -475,6 +477,8 @@ export interface BoardPiece {
   /** Vida continua añadida por la red de Micelio. */
   readonly myceliumHealthApplied?: number;
   readonly hordeHealthApplied?: number;
+  /** Vida que le presta la aliada adyacente que la cobija (Guardiana del Faro, Arrecife Vivo). */
+  readonly shelterHealthApplied?: number;
   readonly myceliumEntryUsedTurn?: number;
   /** Bonificaciones permanentes obtenidas específicamente mediante Depredar. */
   readonly predationGrowth?: number;
@@ -576,7 +580,7 @@ export interface PlayerState {
   readonly unitDiedThisTurn?: boolean;
   /** Samsara: cuántas unidades propias han muerto este turno (Asceta de la Ceniza, Avatar). */
   readonly unitsDiedThisTurn?: number;
-  /** Samsara — Karma: ids de las cartas propias destruidas este turno, para devolverlas a la mano. */
+  /** Samsara — Karma: `instanceId` de las unidades propias destruidas este turno, para devolverlas a la mano. */
   readonly unitsDiedThisTurnLog?: readonly string[];
   /** Pasiva de Indrayani: ya se robó por la primera muerte propia de este turno. */
   readonly firstUnitDeathDrawUsedThisTurn?: boolean;

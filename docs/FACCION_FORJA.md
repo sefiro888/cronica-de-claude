@@ -271,7 +271,7 @@ no su muro.
 
 #### `yunque-del-gremio`
 - **Tipo**: Estructura — Yunque · **Rareza**: Común · **Coste**: 1 gen + 1 ámbar · **Resistencia**: 4
-- **Reglas**: Tus autómatas tienen +1 de Ataque.
+- **Reglas**: Tus autómatas entran en juego con +1 de Ataque.
 - **Sabor**: «Todo lo que sirve pasó por aquí encima.»
 - **Motor**: nueva (bono a un subtipo)
 - **Prompt**: *Un yunque colosal de hierro negro sobre un tocón de roble reforzado, con marcas de miles de golpes y un martillo apoyado. Luz de fragua lateral. Sin figuras. Paleta Forja.*

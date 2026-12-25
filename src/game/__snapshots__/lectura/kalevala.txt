@@ -1,0 +1,185 @@
+Cantor de aldea · 1/3
+  «Al entrar en juego, ganas 1 contador de Runo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.runo +1
+
+Tejedora de patrones · 1/4
+  «Al comienzo de tu turno, escruta 1.»
+  comienzo, comienzo+ → tu.escruta +1
+
+Ilmarinen el herrero · 3/5
+  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Lemminkäinen · 4/3
+  «Impulso. Cuando esta unidad es destruida, su dueño gana 2 contadores de Runo.»
+  muere → tu.runo +2
+  muere+ → aliada.ataque +1, otra.ataque +1, tu.runo +2
+
+Doncella del arcoíris · 2/3
+  «Volador. No puede ser objetivo de hechizos enemigos.»
+  la empujan, la empujan+, la aturden, la aturden+ → su texto lo impide
+
+Louhi, señora de Pohjola · 3/5
+  «Al comienzo de tu turno, si tienes 6 o más contadores de Runo, hunde una unidad enemiga adyacente (Canto).»
+  comienzo+ → cerca cae, elige sink +1, bajo el agua +1, yo.puede atacar -1
+
+Kullervo · 5/3
+  «Cuando destruye una unidad, inflige 2 de daño a una unidad aliada al azar, quizá a sí mismo.»
+  mata, mata+ → otra.vida -2
+
+Antero Vipunen · 2/8
+  «Guardia. No puede moverse. Al comienzo de tu turno, ganas 2 contadores de Runo.»
+  comienzo → tu.runo +2
+  comienzo+ → yo.ataque +1, aliada.ataque +1, otra.ataque +1, tu.runo +2
+
+Lucio de Tuonela · 6/5
+  «Perforar. Cuando esta unidad es destruida, roba 2 cartas.»
+  muere, muere+ → tu.mano +2, tu.mazo -2
+
+Águila de Pohjola · 5/6
+  «Volador. Cuando ataca, hunde la unidad objetivo en lugar de dañarla si tienes 9 o más contadores de Runo (Canto).»
+  ataca+ → cerca cae, yo.vida +12, bajo el agua +1
+  mata+ → yo.vida +6, bajo el agua +1, rival.descarte -1
+  acorrala a una sola+, carga y ataca+ → cerca cae, bajo el agua +1
+
+Vieja madre del agua · 4/7
+  «Al comienzo de tu turno, ganas 2 contadores de Runo. Las unidades enemigas adyacentes tienen −1 de Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, fin, fin+, fin con la mano llena, fin con la mano llena+, ataca+, refuerzo, refuerzo+, se alza un muro, se alza un muro+, baja una aliada atacando, baja una aliada atacando+, avanza una aliada, avanza una aliada+, hechizo, hechizo+, se acerca una enemiga, se acerca una enemiga+, la aturden, la aturden+, hielan a su vecina, hielan a su vecina+ → cerca.ataque -1
+  comienzo → cerca.ataque -1, tu.runo +2
+  comienzo+ → yo.ataque +1, aliada.ataque +1, otra.ataque +1, cerca.ataque -1, tu.runo +2
+  sufre, sufre+ → yo.vida +1, cerca.ataque -1
+
+Verso de apertura · hechizo
+  «Ganas 2 contadores de Runo y robas 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1, otra.ataque +1, tu.mano +1, tu.mazo -1, tu.runo +2
+
+Hundirlo en la ciénaga · hechizo
+  «Canto: hunde una unidad enemiga.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca cae, bajo el agua +1
+
+Saber el nombre · hechizo
+  «Una unidad enemiga pierde todas sus habilidades hasta el final del turno. Ganas 1 contador de Runo.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.silenced +1, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +1, otra.ataque +1, cerca.silenced +1, tu.runo +1
+
+La herida de hierro · hechizo
+  «Cura 3 de Vida a una unidad aliada y ganas 1 contador de Runo. Si tienes 6 o más contadores, cura también a tu Nexo.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.vida +3, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.vida +3, aliada.ataque +1, otra.ataque +1, tu.nexo +3, tu.runo +1
+
+La barca de un tronco · hechizo
+  «Mueve dos unidades aliadas hasta 3 casillas cada una. Ganas 1 contador de Runo.»
+  entra, entra entre moribundas, entra con la enemiga helada → elige move +1, aliada.y -3, otra.y -3, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige move +1, aliada.ataque +1, aliada.y -3, otra.ataque +1, otra.y -3, tu.runo +1
+
+Canto de la helada · hechizo
+  «Canto: hunde hasta dos unidades enemigas adyacentes entre sí. Ganas 1 contador de Runo.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca cae, lado cae, elige sink +1, tu.runo +1, bajo el agua +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → cerca cae, lado cae, elige sink +1, aliada.ataque +1, otra.ataque +1, tu.runo +1, bajo el agua +2
+
+El duelo de versos · hechizo
+  «Ganas 1 contador de Runo por cada hechizo que hayas lanzado este turno, incluido este, y después robas 2 cartas.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.mano +2, tu.mazo -2, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +1, otra.ataque +1, tu.mano +2, tu.mazo -2, tu.runo +1
+
+El robo del Sampo · hechizo
+  «Canto: hunde todas las unidades enemigas con 4 o menos de Vida. Ganas 3 contadores de Runo.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1, otra.ataque +1, tu.runo +3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, aliada.ataque +1, otra.ataque +1, tu.runo +3, bajo el agua +1
+
+Casa de troncos · estructura 4
+  «Al comienzo de tu turno, la unidad aliada más herida recupera 1 de Vida.»
+  comienzo, comienzo+ → aliada.vida +1
+
+Sauna de humo · estructura 3
+  «Al comienzo de tu turno, retira 1 efecto negativo de una unidad aliada.»
+
+Piedra de ofrendas · estructura 4
+  «Al comienzo de tu turno, ganas 1 contador de Runo.»
+  comienzo, comienzo+ → tu.runo +1
+
+El Sampo · estructura 6
+  «Al comienzo de tu turno, ganas 1 de Esencia de Ámbar adicional y 1 contador de Runo. Cuando esta estructura es destruida, robas 3 cartas y ganas 3 contadores de Runo.»
+  comienzo, comienzo+ → tu.runo +1, tu.esencia +1
+  muere, muere+ → aliada.ataque +1, otra.ataque +1, tu.mano +3, tu.mazo -3, tu.runo +3, tu.estructuras en mano +1
+
+Alce de las Runas Sumergidas · 3/5
+  «Al entrar en juego, ganas 1 contador de Runo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.runo +1
+
+Canto Que Despierta la Turba · hechizo
+  «Ganas 1 contador de Runo. Una unidad aliada gana +1/+1 permanentes.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.vida +1, aliada.tope +1, aliada.ataque +2, aliada.firme +1, otra.ataque +1, tu.runo +1
+
+Castor del Runo Sumergido · 1/4
+  «Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
+  entra+, entra entre moribundas+ → muro.vida +2
+
+Cisne del Lago de Cobre · 2/3
+  «Volador. Cuando es destruida, ganas 1 contador de Runo.»
+  muere, muere+ → tu.runo +1
+
+Despertar de la Barca Hueca · hechizo
+  «Mueve una unidad aliada hasta 3 casillas. Ganas 1 contador de Runo.»
+  entra, entra entre moribundas, entra con la enemiga helada → elige move +1, aliada.y -3, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → elige move +1, aliada.ataque +1, aliada.y -3, otra.ataque +1, tu.runo +1
+
+Ilmar el Canoero de Abedul · 2/4
+  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
+
+Jari el Guardián del Pino Rojo · 2/6
+  «Guardia. Al comienzo de tu turno, ganas 1 contador de Runo.»
+  comienzo, comienzo+ → tu.runo +1
+
+La Canción del Remo Lento · hechizo
+  «Una unidad enemiga pierde 2 de Movimiento en su próximo turno. Ganas 1 contador de Runo.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.freno +2, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +1, otra.ataque +1, cerca.freno +2, tu.runo +1
+
+La Última Cuerda del Kantele · hechizo
+  «Roba 2 cartas. Ganas 1 contador de Runo.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.mano +2, tu.mazo -2, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +1, otra.ataque +1, tu.mano +2, tu.mazo -2, tu.runo +1
+
+Lago de los Acordes de Ámbar · estructura 5
+  «Al comienzo de tu turno, ganas 1 contador de Runo.»
+  comienzo, comienzo+ → tu.runo +1
+
+Puente de Raíces y Aurora · estructura 6
+  «Al comienzo de tu turno, puedes mover una unidad aliada 2 casillas.»
+  comienzo, comienzo+ → elige move +1, aliada.y -2
+
+Santuario del Sampo Nocturno · estructura 5
+  «Al comienzo de tu turno, ganas 1 contador de Runo y cura 1 a tu Nexo.»
+  comienzo, comienzo+ → tu.nexo +1, tu.runo +1
+
+Serpiente del Cobre Hundido · 3/3
+  «No puede ser objetivo de hechizos enemigos.»
+  la empujan, la empujan+, la aturden, la aturden+ → su texto lo impide
+
+Tallador de Ecos en Corteza · 2/3
+  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Trono de Turba y Abedules · estructura 6
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1. Al comienzo de tu turno, retira 1 efecto negativo de una unidad aliada.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
+
+Vaino el Cantor del Pantano · 2/4
+  «Al comienzo de tu turno, ganas 1 contador de Runo.»
+  comienzo, comienzo+ → tu.runo +1
+
+Verso Bajo la Corteza · hechizo
+  «Cura 3 a una unidad aliada. Ganas 1 contador de Runo.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.vida +3, tu.runo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.vida +3, aliada.ataque +1, otra.ataque +1, tu.runo +1
+
+Viento Que Ata los Versos · hechizo
+  «Una unidad enemiga pierde todas sus habilidades hasta el final del turno. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.silenced +1, tu.mano +1, tu.mazo -1
+
+Zorro del Sol de Medianoche · 2/2
+  «Cuando es destruida, ganas 1 contador de Runo.»
+  muere, muere+ → tu.runo +1

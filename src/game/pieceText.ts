@@ -16,7 +16,7 @@ export const speaksAs = (piece: BoardPiece, cardId: string): boolean => piece.ca
 
 /** Lo que una ficha lleva de Vida por encima (o por debajo) de la impresa en su carta. */
 export const healthOverPrinted = (piece: BoardPiece): number => (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0)
-  + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0)
+  + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0) + (piece.shelterHealthApplied ?? 0)
   + (piece.permanentHealthBonus ?? 0) - (piece.permanentHealthPenalty ?? 0);
 
 /** +ataque/+vida para siempre: sube también el máximo, para que se pueda curar hasta ahí. */

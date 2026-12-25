@@ -1,0 +1,201 @@
+Cuervo de la Horca · 1/2
+  «Volador. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Berserker de Piel de Oso · 3/4
+  «Furor: gana +3 de Ataque.»
+  fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +3
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +3, cerca.vida -3
+  muere, muere+ → cerca.vida -3
+  nexo+ → yo.ataque +3, rival.nexo -3
+
+Skald de las Sagas · 1/4
+  «Al final de tu turno, si alguna unidad tuya atacó a otra con más Ataque, robas 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+Húscarle del Rey · 4/4
+  «Desafío: gana un escudo de 2.»
+  ataca+ → yo.shielded +2
+
+Draugr del Túmulo · 4/5
+  «No puede ser aturdido. Furor: gana Perforar.»
+  mata+ → rival.nexo -3
+  la aturden, la aturden+ → yo.stunned -2
+
+Herrero de los Enanos · 2/6
+  «Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Lobo de Fenrir · 5/3
+  «Impulso. Desafío: destruye a la defensora si sobrevive al combate.»
+  ataca+ → cerca cae, rival.descarte +1
+
+Gigante de la Escarcha · 7/7
+  «Perforar. Furor: al final de tu turno, inflige 1 de daño a todas las unidades enemigas.»
+  fin+, fin con la mano llena+ → cerca.vida -1, lado.vida -1, lejos.vida -1
+
+Valquiria de la Elección · 4/4
+  «Volador. Desafío: cura 3 a tu Nexo.»
+  ataca+ → tu.nexo +3
+
+Serpiente del Mundo · 8/6
+  «Al entrar en juego, inflige 3 de daño a todas las demás unidades, aliadas y enemigas.»
+  entra, entra+ → aliada.vida -3, otra.vida -3, cerca.vida -3, lado.vida -3, lejos.vida -3
+  entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, otra.vida -3, lado.vida -3, lejos.vida -3, tu.descarte +1, rival.descarte +1
+
+Holmgang · hechizo
+  «Una unidad aliada gana +3 de Ataque hasta el final del turno y puede volver a atacar.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +3
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +3, aliada.atacó -1
+
+Martillo que Vuelve · hechizo
+  «Inflige 4 de daño a una unidad enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Runa de la Victoria · hechizo
+  «Una unidad aliada gana +2 de Ataque y +2 de Vida permanentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2
+
+Hidromiel de la Poesía · hechizo
+  «Robas 2 cartas y curas 2 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +2, tu.mano +2, tu.mazo -2
+
+Invierno de Fimbul · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1, rival.descarte +1
+
+Lanza que no Falla · hechizo
+  «Destruye la unidad enemiga con más Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca cae, rival.descarte +1
+
+Juramento del Anillo · hechizo
+  «Todas tus unidades ganan un escudo de 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +2, otra.shielded +2
+
+Niebla de Niflheim · hechizo
+  «Congela una unidad enemiga 2 turnos.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +4
+
+Ocaso de los Dioses · hechizo
+  «Inflige 5 de daño a todas las unidades, incluidas las tuyas. Tus unidades que sobrevivan ganan +2 de Ataque permanentes.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida -5, aliada.ataque +2, aliada.firme +2, otra.vida -5, otra.ataque +2, otra.firme +2, cerca.vida -5, lado.vida -5, lejos.vida -5
+  entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, lejos cae, otra.vida -5, otra.ataque +2, otra.firme +2, lado.vida -5, tu.descarte +1, rival.descarte +2
+
+Salón de los Caídos · estructura 7
+  «Al final de tu turno, si alguna unidad tuya murió este turno, robas 1 carta y curas 2 a tu Nexo.»
+  fin+, fin con la mano llena+ → tu.nexo +2, tu.mano +1, tu.mazo -1
+
+Fresno del Mundo · estructura 6
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Piedra Rúnica · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Fragua de los Enanos · estructura 4
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
+
+Barco Funerario · estructura 5
+  «Al final de tu turno, si tienes pocas cartas en la mano, robas 1.»
+  fin, fin+ → tu.mano +1, tu.mazo -1
+
+Alce de las Astillas de Hielo · 3/5
+  «Desafío: gana escudo 1.»
+  ataca+ → yo.shielded +1
+
+Bragi Rompehielos · 5/5
+  «Perforar. Inflige 2 de daño adicional a las estructuras.»
+  asalta, asalta+ → cerca.vida -2
+
+Cuervo de las Auroras Heridas · 3/3
+  «Volador. Al final de tu turno, si alguna unidad tuya atacó a otra con más Ataque, roba 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+El Contraataque del Invierno · hechizo
+  «Una unidad aliada gana +2 Ataque hasta el final del turno. Esa unidad puede volver a atacar.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, aliada.atacó -1
+
+El Filo tras la Escarcha · hechizo
+  «Una unidad aliada gana +2 Ataque hasta el final del turno. Además, gana Perforar hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2, aliada.pierce +1
+
+El Paso Imposible del Fiordo · estructura 4
+  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo, comienzo+ → aliada.freno -1, otra.freno -1
+
+Embate del Buey Almizclero · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Después la empuja 1 casilla hacia atrás.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.y -1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Foca de los Hielos Negros · 2/4
+  «Furor: gana +1 de Ataque.»
+  fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere, muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Grieta Dorada entre Carámbanos · hechizo
+  «Roba 2 cartas. Descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +1, tu.mazo -2, tu.descarte +1
+
+Hroth, Desafiante del Hielo · 4/6
+  «Furor: gana +2 de Ataque. Desafío: gana escudo 2.»
+  fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+ → yo.ataque +2, yo.shielded +2, cerca.vida -2
+  asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere, muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+
+Lechuza de la Última Guardia · 2/3
+  «Volador. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Liebre de Huellas Dobles · 1/2
+  «Impulso. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Lobo de Nieve sobre Hielo Agrietado · 4/3
+  «Impulso. Furor: gana +1 de Ataque.»
+  fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere, muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Mamut del Fiordo sin Sol · 6/8
+  «Guardia. Al entrar en juego, empuja 1 casilla hacia atrás a todas las unidades enemigas e inflige 3 de daño a la unidad enemiga con más Ataque.»
+  entra, entra+ → cerca.vida -3, cerca.y -1, lado.y -1, lejos.y -1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.y -1, lejos.y -1, rival.descarte +1
+
+Oso del Lago Quebrado · 5/6
+  «Guardia. Furor: gana +2 de Ataque.»
+  fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
+  muere, muere+ → cerca.vida -2
+  nexo+ → yo.ataque +2, rival.nexo -2
+
+Rescoldo bajo Hielo Negro · estructura 5
+  «Al final de tu turno, cura 2 a la unidad aliada más herida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +2
+
+Reto bajo el Cielo de Hierro · hechizo
+  «Una unidad aliada gana +2 Ataque hasta el final del turno. Además, gana escudo 2. Esa unidad puede volver a atacar.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +2, aliada.shielded +2
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, aliada.shielded +2, aliada.atacó -1
+
+Runa del Muro de Viento · hechizo
+  «Tus unidades ganan escudo 1. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, aliada.shielded +1, otra.shielded +1
+
+Ulven, Tallador de Refugios · 2/4
+  «Al entrar en juego, una unidad aliada gana escudo 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
+
+Zorro de la Escarcha Furiosa · 3/2
+  «Golpe veloz. Furor: gana Perforar.»
+  mata+ → rival.nexo -2

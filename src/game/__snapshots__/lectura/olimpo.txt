@@ -1,0 +1,187 @@
+Oráculo de Delfos · 1/4
+  «Al final de tu turno, escruta 1. Si tu Hybris es 6 o más, además robas 1 carta.»
+  fin, fin con la mano llena → tu.escruta +1
+  fin+, fin con la mano llena+ → tu.escruta +1, tu.mano +1, tu.mazo -1
+
+Escultor de Mármol · 1/5
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
+
+Pegaso de Corinto · 3/4
+  «Volador. Metamorfosis: si tu Hybris es 8 o más, se convierte en constelación — 5/5 fijos.»
+  fin+, fin con la mano llena+ → yo.vida -12, yo.tope -29, yo.ataque +2, yo.firme +2, yo.metamorfosis +1
+
+Sirena de las Rocas · 2/3
+  «Al entrar en juego, congela una unidad enemiga 1 turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige enemy-freeze +1, cerca.frozen +2
+
+Medusa de Mirada Fija · 3/4
+  «Cuando ataca, congela al objetivo 1 turno.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+ → cerca.frozen +2
+
+Minotauro del Laberinto · 5/5
+  «Perforar. No puede ser aturdido.»
+  la aturden, la aturden+ → yo.stunned -2
+
+Quimera de Licia · 5/4
+  «Al entrar en juego, inflige 1 de daño a todas las unidades enemigas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1, lado.vida -1, lejos.vida -1
+
+Héroe de los Doce Trabajos · 6/6
+  «Golpe veloz. Cada vez que daña al Nexo enemigo, gana +2/+2 permanentes en lugar de +1/+1.»
+  nexo, nexo+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Hidra de Lerna · 4/7
+  «Metamorfosis: si sobrevive a un turno herida, gana +2/+2 permanentes. Puede repetirse.»
+  fin+, fin con la mano llena+ → yo.vida +2, yo.tope +2, yo.ataque +2, yo.firme +2
+
+Sacerdotisa de Eleusis · 2/5
+  «Al final de tu turno, cura a tu Nexo tanta Vida como la mitad de tu Hybris, redondeando hacia abajo.»
+  fin+, fin con la mano llena+ → tu.nexo +5
+
+Titán Encadenado · 8/8
+  «No puede atacar mientras tu Hybris sea 3 o menos.»
+  comienzo, refuerzo, se alza un muro, baja una aliada atacando, avanza una aliada, hechizo → yo.puede atacar -1
+  ataca, mata, asalta, acorrala a una sola, nexo → su texto lo impide
+
+Rayo del Olimpo · hechizo
+  «Inflige 4 de daño a una unidad enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Hilo de las Moiras · hechizo
+  «Destruye una unidad enemiga con 5 o menos de Vida.»
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Ambrosía · hechizo
+  «Cura 6 de Vida a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +6
+
+Canto de las Musas · hechizo
+  «Robas 2 cartas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +2, tu.mazo -2
+
+Laberinto · hechizo
+  «Congela una unidad enemiga 2 turnos.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +4
+
+Caja de Pandora · hechizo
+  «Inflige 3 de daño a todas las unidades, incluidas las tuyas. Robas 1 carta.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida -3, otra.vida -3, cerca.vida -3, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1
+  entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, otra.vida -3, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, rival.descarte +1
+
+Tempestad del Egeo · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1, rival.descarte +1
+
+Hybris · hechizo
+  «Todas tus unidades ganan +2/+2 permanentes. Tu Hybris sube en 3.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2, otra.vida +2, otra.tope +2, otra.ataque +2, otra.firme +2, tu.hybris +3
+
+Juicio de Paris · hechizo
+  «Escruta 3. Una unidad aliada gana +2 de Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +3, aliada.ataque +2
+
+Templo de Columnas · estructura 6
+  «Al final de tu turno, si tu Hybris es 6 o más, tu Nexo pierde 1 de Vida menos por la desmesura.»
+  fin+, fin con la mano llena+ → tu.nexo +1
+
+Teatro de Piedra · estructura 5
+  «Al final de tu turno, si tienes pocas cartas en la mano, robas 1.»
+  fin, fin+ → tu.mano +1, tu.mazo -1
+
+Ágora · estructura 5
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Faro del Puerto · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Altar de los Doce · estructura 7
+  «Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes. Tu Hybris sube en 1.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.hybris +1
+
+Canal de las Ofrendas · estructura 5
+  «Al final de tu turno, cura 1 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +1
+
+Carnero de las Cornisas · 3/3
+  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+  nexo, nexo+ → rival.nexo -1
+
+Ceramista de las Ánforas Negras · 2/3
+  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
+
+Corona Demasiado Pesada · estructura 4
+  «Al final de tu turno, la unidad aliada con menos Vida gana +1/+1 permanente y tu Hybris sube en 1.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.hybris +1
+
+Delfín del Arco de Espuma · 2/2
+  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
+
+Halcón de la Cúpula Pintada · 3/2
+  «Volador. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Jabalina del Ocaso Egeo · hechizo
+  «Inflige 3 de daño a una pieza enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+León de la Escalinata Roja · 4/4
+  «Cuando destruye una unidad, gana +1 de Ataque permanente.»
+  mata, mata+ → yo.ataque +1, yo.firme +1
+
+Luchador del Polvo Dorado · 3/3
+  «La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
+
+Mensajera de la Cornisa Azul · 1/2
+  «Impulso. Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Mosaico de los Doce Caminos · estructura 6
+  «Al final de tu turno, escruta 1; si tu Hybris es 6 o más, roba 1 carta.»
+  fin, fin con la mano llena → tu.escruta +1
+  fin+, fin con la mano llena+ → tu.escruta +1, tu.mano +1, tu.mazo -1
+
+Portadora del Fuego de Olivo · 2/4
+  «Al entrar en juego, otra unidad aliada gana +2 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +2
+
+Pozo de la Medida · estructura 4
+  «La desmesura de tu Hybris te quita 1 de Vida menos al final de tu turno.»
+  fin+, fin con la mano llena+ → tu.nexo +1
+
+Restaurador del Templo Policromo · 1/3
+  «Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
+  entra+, entra entre moribundas+ → muro.vida +2
+
+Serpiente del Laurel Salvaje · 3/4
+  «Al entrar en juego, cura 2 a otra unidad aliada.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +2
+
+Teatro de las Máscaras Caídas · estructura 5
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Toro de la Hybris · 4/5
+  «Cada vez que daña al Nexo enemigo, gana +2/+2 permanentes en lugar de +1/+1.»
+  nexo, nexo+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Urna de los Votos Rotos · hechizo
+  «Inflige 1 de daño a todas las unidades enemigas. Tu Hybris sube en 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -1, lado.vida -1, lejos.vida -1, tu.hybris +2
+
+Vigía del Tejado Púrpura · 3/4
+  «Gana +1 Ataque cuando ataca desde casillas no adyacentes.»
+  tira de lejos, tira de lejos+ → cerca.vida -1
+
+Águila Coronada sobre el Precipicio de Mármol · 2/3
+  «Volador. Desafío: gana escudo 1.»
+  ataca+ → yo.shielded +1

@@ -1,0 +1,198 @@
+Peregrino del Ganges · 1/3
+  «Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.mejora en mano +101
+
+Bailarina de los Cien Brazos · 2/3
+  «Renacer 2: al ser destruida, vuelve a tu mano con +2/+2 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.coste de lo que vuelve +1, tu.mejora en mano +202, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +1, tu.mejora en mano +202
+
+Asceta de la Ceniza · 1/5
+  «Al final de tu turno, cura 2 a tu Nexo por cada unidad tuya destruida este turno.»
+  fin+, fin con la mano llena+ → tu.nexo +2
+
+Garuda de Alas de Sol · 3/4
+  «Volador. Avatar: si ya murió una unidad tuya este turno, entra con +2/+0 y Golpe veloz.»
+  entra+, entra entre moribundas+ → yo.ataque +2, yo.firme +2, yo.puede atacar +1, yo.swift-strike +1
+
+Mono Saltarín · 2/1
+  «Impulso. Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.mejora en mano +101
+
+Rakshasa de la Noche · 5/4
+  «Vínculo vital. Avatar: si ya murió una unidad tuya este turno, el rival descarta 1 carta al entrar.»
+  entra+, entra entre moribundas+ → rival.mano -1, rival.descarte +1
+
+Vaca de la Abundancia · 0/6
+  «Guardia. Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Avatar del Jabalí · 6/6
+  «Perforar. Avatar: si ya murió una unidad tuya este turno, entra con +2/+2 y puede atacar de inmediato.»
+  entra+, entra entre moribundas+ → yo.vida +2, yo.tope +2, yo.ataque +2, yo.firme +2, yo.puede atacar +1, yo.swift-strike +1
+
+Danzante de la Destrucción · 7/7
+  «Al entrar en juego, destruye TODAS las unidades con 3 o menos de Vida, incluidas las tuyas.»
+  entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, tu.descarte +1, rival.descarte +1
+
+Niño de la Flauta · 2/4
+  «Tus unidades con Renacer vuelven con +1/+1 adicional.»
+  baja una con Renacer, baja una con Renacer+ → tu.mejora en mano +101
+
+Flecha de Brahma · hechizo
+  «Inflige 4 de daño a una unidad enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Rueda que Gira · hechizo
+  «Destruye una unidad aliada. Devuélvela a tu mano con +2/+2 permanentes y roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.mano +2, tu.mazo -1, tu.coste de lo que vuelve +1, tu.mejora en mano +202
+
+Bendición del Río · hechizo
+  «Cura 6 de Vida a tu Nexo y una unidad aliada gana un escudo de 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +2, tu.nexo +6
+
+Maya, el Espejismo · hechizo
+  «Congela una unidad enemiga 2 turnos.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.frozen +4
+
+Ofrenda de Fuego · hechizo
+  «Inflige 1 de daño a todas las unidades enemigas. Si alguna unidad tuya ha muerto este turno, inflige 3 en su lugar.»
+  entra, entra entre moribundas, entra con la enemiga helada → cerca.vida -1, lado.vida -1, lejos.vida -1
+  entra+, entra con la enemiga helada+ → cerca.vida -3, lado.vida -3, lejos.vida -3
+  entra entre moribundas+ → cerca cae, lado.vida -3, lejos.vida -3, rival.descarte +1
+
+Veneno de la Serpiente · hechizo
+  «Una unidad enemiga pierde 3 de Vida al final de cada turno hasta que muere.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.cursed +3
+
+Karma · hechizo
+  «Devuelve a tu mano todas tus unidades destruidas este turno, con +1/+1 permanentes.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +1, tu.mejora en mano +101
+
+Bendición de los Mil Ojos · hechizo
+  «Robas 2 cartas y escrutas 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, tu.mano +2, tu.mazo -2
+
+Monzón · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.freno +1, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lado.freno +1, lejos.vida -2, lejos.freno +1, rival.descarte +1
+
+Templo de la Rueda · estructura 6
+  «Al final de tu turno, si alguna unidad tuya ha muerto este turno, robas 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+Pira del Ghat · estructura 4
+  «Tus unidades con Renacer vuelven a tu mano con 1 de coste genérico menos.»
+  baja una con Renacer, baja una con Renacer+ → tu.coste de lo que vuelve -1
+
+Estanque de Loto · estructura 5
+  «Al final de tu turno, cura 2 a tu Nexo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
+
+Columna del Edicto · estructura 5
+  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  tira una aliada, tira una aliada+ → cerca.vida -1
+
+Montaña Batida · estructura 7
+  «Al final de tu turno, la unidad aliada con menos Vida gana +1 de Ataque y +1 de Vida permanentes.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Anur, Portador de Cenizas · 2/4
+  «Al final de tu turno, cura 1 a tu Nexo por cada unidad tuya destruida este turno.»
+  fin+, fin con la mano llena+ → tu.nexo +1
+
+Caballo de las Huellas Invertidas · 3/4
+  «Impulso. Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.coste de lo que vuelve +3, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +3, tu.mejora en mano +101
+
+Ciervo de Astas Renacidas · 4/5
+  «Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez. Al entrar en juego, una unidad aliada gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+  muere → tu.mano +1, tu.coste de lo que vuelve +4, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +4, tu.mejora en mano +101
+
+Elefante de las Cicatrices Doradas · 6/8
+  «Perforar. Renacer 2: al ser destruida, vuelve a tu mano con +2/+2 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.coste de lo que vuelve +6, tu.mejora en mano +202, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +6, tu.mejora en mano +202
+
+Escarabajo de las Tres Mudas · 2/3
+  «Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.coste de lo que vuelve +2, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +2, tu.mejora en mano +101
+
+Grulla del Tercer Amanecer · 3/3
+  «Volador. Al entrar en juego, cura 2 a tu Nexo. Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.nexo +2
+  muere → tu.mano +1, tu.coste de lo que vuelve +3, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +3, tu.mejora en mano +101
+
+Guardián de la Rueda Dorada · 4/6
+  «Guardia. Al entrar en juego, gana escudo 1. Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +1
+  muere → tu.mano +1, tu.coste de lo que vuelve +4, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +4, tu.mejora en mano +101
+
+Kiran, Tejedor de Ciclos · 2/5
+  «Tus unidades con Renacer vuelven con +1/+1 adicional.»
+  baja una con Renacer, baja una con Renacer+ → tu.mejora en mano +101
+
+La Campana del Renacer · estructura 5
+  «La primera vez cada turno que muere una unidad aliada, cura 2 a tu Nexo.»
+  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +2
+
+Polilla de la Segunda Luz · 1/2
+  «Volador. Cuando es destruida, roba 1 carta.»
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+Loto de las Dos Ausencias · estructura 4
+  «Al final de tu turno, si alguna unidad tuya ha muerto este turno, roba 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+Mantis del Loto Tardío · 2/3
+  «Avatar: si ya murió una unidad tuya este turno, entra con +2 de Ataque.»
+  entra+, entra entre moribundas+ → yo.ataque +2, yo.firme +2
+
+Patio de las Mil Estaciones · estructura 4
+  «Tus unidades con Renacer vuelven a tu mano con 1 de coste genérico menos.»
+  baja una con Renacer, baja una con Renacer+ → tu.coste de lo que vuelve -1
+
+Pez de la Corriente Inversa · 2/3
+  «Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.coste de lo que vuelve +1, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +1, tu.mejora en mano +101
+
+Renacer de la Semilla Ámbar · hechizo
+  «Destruye una unidad aliada: vuelve a tu mano con +1/+1 permanentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.mano +1, tu.coste de lo que vuelve +1, tu.mejora en mano +101
+
+Renacer entre Humo Ámbar · hechizo
+  «Devuelve a tu mano todas tus unidades destruidas este turno, con +1/+1 permanentes.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +1, tu.mejora en mano +101
+
+Rueda del Segundo Aliento · hechizo
+  «Destruye una unidad aliada: vuelve a tu mano con +2/+2 permanentes. Cura 2 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.nexo +2, tu.mano +1, tu.coste de lo que vuelve +1, tu.mejora en mano +202
+
+Serpiente Ámbar del Renacer · 3/4
+  «Al entrar en juego, inflige 1 de daño a una pieza enemiga adyacente. Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+  muere → tu.mano +1, tu.coste de lo que vuelve +3, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +3, tu.mejora en mano +101
+
+Tortuga de Vidas Apiladas · 2/6
+  «Guardia. Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez.»
+  muere → tu.mano +1, tu.coste de lo que vuelve +3, tu.mejora en mano +101, tu.descarte -1
+  muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +3, tu.mejora en mano +101
+
+Último Giro del Renacimiento · hechizo
+  «Inflige 3 de daño a todas las unidades enemigas. Devuelve a tu mano todas tus unidades destruidas este turno, con +2/+2 permanentes.»
+  entra, entra con la enemiga helada → cerca.vida -3, lado.vida -3, lejos.vida -3
+  entra+, entra con la enemiga helada+ → cerca.vida -3, lado.vida -3, lejos.vida -3, tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +1, tu.mejora en mano +202
+  entra entre moribundas → cerca cae, lado.vida -3, lejos.vida -3, rival.descarte +1
+  entra entre moribundas+ → cerca cae, lado.vida -3, lejos.vida -3, tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +1, tu.mejora en mano +202, rival.descarte +1

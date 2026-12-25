@@ -111,7 +111,7 @@ describe('void · cartas', () => {
     expect(getValidAttacks(after, 'mano-0').pieceIds).toContain('r');
   });
 
-  it("Rokan Mide la Sombra del Portal · ofrece escrutar 1", () => {
+  it("Rokan, el que Mide el Portal · ofrece escrutar 1", () => {
     const id = 'rokan-mide-la-sombra-del-portal';
     const after = kit.deploy(table([id]), id, 3);
     expect(kit.pending(after)).toMatchObject({ kind: 'scry', amount: 1 });

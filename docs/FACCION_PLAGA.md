@@ -384,7 +384,7 @@ sabe resolver o si hay que programar algo.
 
 #### `campana-de-cuarentena`
 - **Tipo**: Estructura — Campana · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 pútrido · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Suena cuando alguien nuevo cae. Últimamente no para.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Una campana de hierro oxidado colgada en una torre de

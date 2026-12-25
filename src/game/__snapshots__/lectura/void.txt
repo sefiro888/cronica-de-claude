@@ -1,0 +1,153 @@
+Basilisco del Caos · 2/3
+  «Mirada mortal: cuando ataca a una unidad, la congela 1 turno.»
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+ → cerca.frozen +2
+
+Quimera del Caos · 3/3
+  «Cuando entra en juego, suma para siempre a su Ataque el de la unidad aliada adyacente más fuerte.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.ataque +1, yo.firme +1
+
+Devorador Entrópico · 3/4
+  «Perforar. Cuando una estructura es destruida, drena su Resistencia como Vida.»
+  cae la torre+ → yo.vida +17
+
+Leviatán Abismal · 6/5
+  «Impulso. Cuando ataca, empuja 1 casilla hacia atrás a las unidades enemigas adyacentes al objetivo.»
+  ataca, ataca+, mata, mata+, asalta, asalta+ → lado.y -1
+
+Aniquilación del Vacío · hechizo
+  «Destruye todas las estructuras enemigas. Gana Esencia igual a su Resistencia.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → torre cae, tu.esencia +20, rival.descarte +1
+
+Paradoja del Vacío · hechizo
+  «Una unidad aliada puede volver a moverse y a atacar este turno.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.movida -1, aliada.atacó -1
+
+Horror Abisal · 2/2
+  «Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  ataca, ataca+, tira de lejos, tira de lejos+, nexo, nexo+ → cerca.freno +1, lado.freno +1, lejos.freno +1
+  mata, mata+, asalta, asalta+ → lado.freno +1, lejos.freno +1
+  acorrala a una sola, acorrala a una sola+ → cerca.freno +1
+
+Heraldo de la Fractura · 2/2
+  «Impulso. Al entrar en juego, inflige 1 de daño a una unidad enemiga adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+
+Portal Inestable · estructura 4
+  «La primera vez que recibe daño cada turno, lo reduce en 1.»
+  sufre, sufre+ → yo.vida +1
+
+Colapso Dimensional · hechizo
+  «Inflige 3 de daño a una pieza y 3 a otra unidad enemiga, la de menos Vida.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3, lejos.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lejos.vida -3, rival.descarte +1
+
+Tejedor de Entropía · 2/4
+  «Tus hechizos cuestan 1 genérico menos.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, fin, fin+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+, sufre, sufre+, nexo, nexo+, refuerzo, refuerzo+, se alza un muro, se alza un muro+, baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+, avanza una aliada, avanza una aliada+, tira una aliada, tira una aliada+, se acerca una enemiga, se acerca una enemiga+, cae la torre, cae la torre+, cae una infectada, cae una infectada+, la empujan, la empujan+, la aturden, la aturden+, hielan a su vecina, hielan a su vecina+ → coste.hechizo -1
+  hechizo, hechizo+ → tu.esencia +1, coste.hechizo -1
+
+Singularidad · hechizo
+  «Congela una unidad enemiga durante 2 turnos y le inflige 2 de daño.»
+  entra, entra+ → cerca.vida -2, cerca.frozen +4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+  entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2
+
+Arquitecta del Vacío · 4/6
+  «Golpe veloz. Al entrar en juego, una unidad aliada que ya se haya movido puede volver a moverse.»
+  entra+, entra entre moribundas+ → aliada.movida -1
+
+Salto de Umbral · hechizo
+  «Una unidad aliada puede volver a moverse y gana Perforar hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.pierce +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.pierce +1, aliada.movida -1
+
+Faro de la Fractura · estructura 5
+  «Al final de tu turno, robas 1 carta y descartas 1.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Devorador de Ecos · 3/3
+  «Cuando ataca, el rival descarta 1 carta.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → rival.mano -1, rival.descarte +1
+
+Ballena Cósmica del Horizonte Invertido · 6/8
+  «Volador. Al entrar en juego, tus otras unidades ganan +1 Movimiento hasta el final del turno y roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → aliada.freno -1, otra.freno -1, tu.mano +1, tu.mazo -1
+
+Cangrejo del Portal Incompleto · 2/4
+  «La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
+  sufre → yo.vida +6, yo.x +1, cerca.vida +2
+  sufre+ → yo.vida +6, yo.y +1, cerca.vida +2
+  muere → yo aparece con 2/1 en 4,5, cerca.vida +2, tu.descarte -1
+  muere+ → yo aparece con 2/1 en 3,6, cerca.vida +2, tu.descarte -1
+
+Darek, Anclador de Grietas · 3/5
+  «Al entrar en juego, una unidad aliada gana escudo 2. No puede ser empujada.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
+  la empujan, la empujan+ → yo.y -2
+
+Desvío de la Última Casilla · hechizo
+  «Mueve una unidad aliada hasta 2 casillas. No recupera su ataque. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, tu.escruta +1, aliada.y -2
+
+Escarabajo de los Umbrales · 1/3
+  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+  nexo, nexo+ → rival.nexo -1
+
+Intercambio de Horizontes · hechizo
+  «Mueve hasta dos unidades aliadas hasta 2 casillas cada una. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, aliada.y -2, otra.y -2, tu.mano +1, tu.mazo -1
+
+La Biblioteca sin Arriba · estructura 5
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Lobo de Geometría Rota · 4/3
+  «Después de atacar, puede moverse 1 casilla.»
+  carga y ataca, carga y ataca+ → yo.puede andar +1, yo.movida -1
+
+Mantis del Borde Violeta · 3/2
+  «Perforar. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → aliada.ataque +1
+
+Medusa del Vacío entre Portales · 4/5
+  «Volador. Cuando ataca, inflige 1 de daño a las demás piezas enemigas adyacentes al objetivo.»
+  ataca, ataca+, mata, mata+, asalta, asalta+ → lado.vida -1
+
+Milun, Mensajero del Vacío · 3/4
+  «Golpe veloz. La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  mata, mata+ → tu.mano +1, tu.mazo -1
+
+Narek, Topógrafo del Hueco · 2/5
+  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno y escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, tu.escruta +1, aliada.freno -1
+
+Observatorio Fuera del Mundo · estructura 5
+  «Al comienzo de tu turno, escruta 1 y tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo, comienzo+ → tu.escruta +1, aliada.freno -1, otra.freno -1
+
+Pez de las Estrellas Caídas · 2/3
+  «Volador. Al entrar en juego, una unidad aliada que ya se haya movido puede moverse de nuevo.»
+  entra+, entra entre moribundas+ → aliada.movida -1
+
+Pliegue de la Salida · hechizo
+  «Destruye una unidad aliada: vuelve a tu mano con +1/+1 permanentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.mano +1, tu.coste de lo que vuelve +1, tu.mejora en mano +101
+
+Puente al Otro Lado de Sí Mismo · estructura 6
+  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  comienzo, comienzo+ → elige move +1, aliada.y -1
+
+Puertas Gemelas entre Estaciones · estructura 6
+  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo, comienzo+ → aliada.freno -1, otra.freno -1
+
+Reflejo Adelantado del Vacío · hechizo
+  «Una unidad aliada puede moverse de nuevo este turno. Además, gana +1 Ataque hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +1, aliada.movida -1
+
+Rokan, el que Mide el Portal · 2/4
+  «Al entrar en juego, escruta 1. Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+  ataca, ataca+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.y -1

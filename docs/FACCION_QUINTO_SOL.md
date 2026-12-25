@@ -213,7 +213,7 @@ resolver o si hay que programar algo.
 #### `danzante-del-fuego-nuevo`
 - **Tipo**: Unidad — Humanoide · **Rareza**: Rara · **Coste**: 2 gen + 1 turquesa
 - **ATQ/VID**: 4/3 · **Alcance** 1 · **Movimiento** 2
-- **Reglas**: Cuando ataca, gana +1 de Ataque hasta el final del turno por cada punto de Cuenta del Sol por encima de 5.
+- **Reglas**: Cuando ataca, gana +1 de Ataque durante ese combate por cada punto de Cuenta del Sol por encima de 5.
 - **Sabor**: «Baila cada cincuenta y dos años. Se prepara los otros cincuenta y uno.»
 - **Motor**: nueva (Cuenta del Sol)
 - **Prompt**: *Un danzante girando con antorchas en ambas manos, cascabeles en
@@ -385,7 +385,7 @@ resolver o si hay que programar algo.
 
 #### `juego-de-pelota`
 - **Tipo**: Estructura — Recinto · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 turquesa · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Se juega con la cadera. Se pierde con todo lo demás.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Un patio de juego de pelota en forma de doble T con muros

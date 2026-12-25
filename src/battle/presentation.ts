@@ -412,13 +412,12 @@ const TRAIT_TEXT: Readonly<Record<string, { readonly label: string; readonly det
   pierce: { label: 'Perforar', detail: 'El daño sobrante golpea el Nexo' },
   lifelink: { label: 'Vínculo vital', detail: 'Su daño cura su Nexo' },
   stun: { label: 'Aturdir', detail: 'El golpeado no ataca su próximo turno' },
-  flying: { label: 'Volador', detail: 'Solo lo alcanzan voladores o a distancia' },
   guard: { label: 'Guardia', detail: 'Obliga a atacarle primero' },
 }
 
 const ROLE_KEYWORDS: Readonly<Record<'attacker' | 'defender', readonly Keyword[]>> = {
-  attacker: ['swift-strike', 'pierce', 'lifelink', 'stun', 'flying'],
-  defender: ['guard', 'flying'],
+  attacker: ['swift-strike', 'pierce', 'lifelink', 'stun'],
+  defender: ['guard'],
 }
 
 export const combatTraits = (side: CombatSide, role: 'attacker' | 'defender'): readonly CombatTrait[] => {

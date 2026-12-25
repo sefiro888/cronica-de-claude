@@ -1,0 +1,213 @@
+Explorador del Umbral · 2/2
+  «Al entrar, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Heraldo del Portón · 2/3
+  «Al entrar, otra unidad aliada adyacente gana +1 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
+
+Tallador de Runas de Piedra · 2/3
+  «Al entrar, la estructura aliada más dañada recupera 2 de Resistencia.»
+
+Constructor de Murallas · 3/5
+  «Al entrar, crea una puerta cerrada en una casilla vacía adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+
+Centinela del Salón · 3/3
+  «Al entrar, gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +1
+
+Portador del Gran Escudo · 2/6
+  «Guardia. Al entrar, otra unidad aliada adyacente gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+
+Defensor de los Ancestros · 4/5
+  «Mientras controles una puerta cerrada, tiene +1 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Abrir las Puertas · hechizo
+  «Abre hasta dos puertas propias. Una unidad aliada gana +1 Movimiento hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.freno -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.freno -1, puertas abiertas +1, puertas cerradas -1
+
+Alarma del Baluarte · hechizo
+  «Tus unidades ganan escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +1, otra.shielded +1
+
+Cerco de Escudos · hechizo
+  «Dos unidades aliadas elegidas ganan escudo 2 cada una.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige ally-shield +1, aliada.shielded +2, otra.shielded +2
+
+Última Línea · hechizo
+  «Una unidad aliada gana +2/+2 y Guardia, ambos permanentes.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2, aliada.guardia +1
+
+Camino Seguro · hechizo
+  «Mueve una unidad aliada una casilla a un destino legal; gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige dwarf-safe-path +1, aliada.y -1, aliada.shielded +1
+
+Juramento del Portero · hechizo
+  «Una unidad aliada gana +1/+2 permanente. Si está adyacente a una puerta propia, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +1, aliada.firme +1
+
+La Puerta Resiste · hechizo
+  «Repara 3 de Resistencia a una estructura aliada y cura 3 de Vida a tu Nexo.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.nexo +3
+
+Puerta de los Ancestros · estructura 4
+  «Al entrar, crea una puerta cerrada en una casilla vacía adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+
+Sala de las Llaves · estructura 4
+  «Al comienzo de tu turno, si controlas una puerta cerrada, escruta 1.»
+  comienzo+ → tu.escruta +1
+
+Muralla del Salón · estructura 5
+  «Al entrar, una unidad aliada adyacente gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+
+Atalaya de Piedra · estructura 4
+  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana; en empate, eliges.»
+  comienzo, comienzo+ → cerca.vida -1
+
+Gran Puerta Profunda · estructura 7
+  «Al entrar, crea hasta dos puertas cerradas en casillas vacías adyacentes. Al comienzo de tu turno, repara 1 a esta estructura.»
+  entra, entra entre moribundas → elige gate +1, puertas cerradas +2
+  entra+, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+  comienzo+ → yo.vida +1
+
+Cantero del Portón · 1/3
+  «Al entrar, crea una puerta cerrada en una casilla vacía adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+
+Maestro de Llaves · 3/4
+  «Una vez durante tu turno puedes cambiar el estado de una puerta propia adicional.»
+
+Vigía de las Murallas · 2/3
+  «Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Guardián del Umbral · 2/5
+  «Guardia. Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Lancero del Pasadizo · 3/2
+  «Si está adyacente a una puerta propia cerrada, tiene +1 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Coloso de las Puertas · 5/7
+  «Guardia. Al entrar, crea hasta dos puertas cerradas en casillas vacías adyacentes.»
+  entra, entra entre moribundas → elige gate +1, puertas cerradas +2
+  entra+, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+
+Sellar el Umbral · hechizo
+  «Crea una puerta cerrada en una casilla vacía.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige gate +1, puertas cerradas +1
+
+Bastión del Umbral · estructura 5
+  «Al comienzo de tu turno, cura 1 de Vida a tu Nexo por cada puerta propia cerrada, máximo 2.»
+  comienzo+ → tu.nexo +1
+
+Pasadizo de los Clanes · estructura 4
+  «La primera unidad aliada que muevas cada turno gana escudo 1 al finalizar el movimiento.»
+  avanza una aliada, avanza una aliada+ → aliada.shielded +1
+
+Archivera de las Puertas Selladas · 2/4
+  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
+
+Bóveda de las Siete Llaves · estructura 8
+  «Al comienzo de tu turno, cura 1 a tu Nexo por cada puerta propia cerrada, hasta 3; si controlas una puerta cerrada, escruta 2.»
+  comienzo+ → tu.escruta +2, tu.nexo +1
+
+Campanas del Derrumbe · hechizo
+  «Inflige 1 de daño a todas las unidades enemigas. Crea una puerta cerrada en una casilla vacía.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige gate +1, cerca.vida -1, lado.vida -1, lejos.vida -1, puertas cerradas +1
+
+Caravana Enana de las Puertas Profundas · 4/6
+  «Al entrar en juego, crea una puerta cerrada en una casilla vacía adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+
+Sabueso de la Puerta Oculta · 2/2
+  «Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Guardiana del Farol Rojo · 2/5
+  «Guardia. Mientras controles una puerta cerrada, tiene +1 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Talladora de las Puertas Profundas · 2/4
+  «Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
+
+Grieta de la Forja · estructura 6
+  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  comienzo, comienzo+ → cerca.vida -1
+
+Guardián del Cuerno Roto · 3/6
+  «Al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+
+Juramento Bajo la Roca · hechizo
+  «Una unidad aliada gana +1/+2 permanente. Si está adyacente a una puerta propia, roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +1, aliada.firme +1
+
+Maestra del Cerrojo Ancestral · 3/7
+  «Al entrar en juego, crea hasta 2 puertas cerradas en casillas vacías adyacentes. Una vez durante tu turno puedes cambiar el estado de una puerta propia adicional.»
+  entra, entra entre moribundas → elige gate +1, puertas cerradas +2
+  entra+, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+
+Mapa de las Rampas Gemelas · hechizo
+  «Mueve una unidad aliada 1 casilla; gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige dwarf-safe-path +1, aliada.y -1, aliada.shielded +1
+
+Martillo del Último Cantero · estructura 4
+  «Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
+  comienzo+ → yo.vida +2
+
+Oso de los Baluartes · 5/6
+  «Guardia. Al entrar en juego, gana escudo 1. Mientras controles una puerta cerrada, tiene +1 Ataque.»
+  entra, entra entre moribundas → yo.shielded +1
+  entra+, entra entre moribundas+ → yo.ataque +1, yo.shielded +1
+  fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Puerta de Bronce entre Hielo y Fuego · estructura 8
+  «Al entrar en juego, crea una puerta cerrada en una casilla vacía adyacente. Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige gate +1, puertas cerradas +1
+  comienzo, comienzo+ → aliada.freno -1, otra.freno -1
+
+Terrazas del Último Refugio · estructura 7
+  «La primera unidad aliada que muevas cada turno gana escudo 1 al terminar el movimiento. Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
+  avanza una aliada, avanza una aliada+ → aliada.shielded +1
+
+Topo de la Puerta Baja · 1/3
+  «Mientras esté adyacente a una puerta propia cerrada, tiene +1 Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+
+Umbral Abierto a Golpes · hechizo
+  «Abre hasta 2 puertas propias. Una unidad aliada gana +1 Movimiento hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.freno -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.freno -1, puertas abiertas +1, puertas cerradas -1
+
+Vigía de la Ventisca · 2/3
+  «Gana +1 Ataque cuando ataca desde casillas no adyacentes.»
+  tira de lejos, tira de lejos+ → cerca.vida -1

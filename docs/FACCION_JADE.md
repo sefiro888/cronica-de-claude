@@ -378,7 +378,7 @@ juego ya sabe resolver o si hay que programar algo.
 
 #### `torre-del-tambor`
 - **Tipo**: Estructura — Torre · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 jade · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Marca las horas. Y, si hace falta, el final de algunas.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Una torre de tambor de tres pisos con aleros curvos y tejas

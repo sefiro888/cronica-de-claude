@@ -244,7 +244,7 @@ describe('Bug #12 — Centauro Cazador da +1 Ataque a los aliados adyacentes al 
   });
 });
 
-describe('Bug #16 — Pégaso Celestial cura 2 Vida en su primer ataque', () => {
+describe('Bug #16 — Pegaso Celestial cura 2 Vida en su primer ataque', () => {
   it('cura solo la primera vez que ataca', () => {
     let state = freshMatch();
     state = {

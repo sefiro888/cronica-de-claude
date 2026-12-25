@@ -75,7 +75,7 @@ describe('order · cartas', () => {
     expect(kit.refusal(after, { type: 'play-resource', playerId: 'player', cardInstanceId: 'mano-1' })).toBeDefined();
   });
 
-  it("Pégaso Celestial · se mueve nada más entrar", () => {
+  it("Pegaso Celestial · se mueve nada más entrar", () => {
     const id = 'pegaso-celestial';
     const after = kit.deploy(table([id]), id, 3);
     expect(getValidMoves(after, 'mano-0').length).toBeGreaterThan(0);

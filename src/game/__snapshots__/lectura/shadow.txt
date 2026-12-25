@@ -1,0 +1,147 @@
+Murciélago Sombra · 1/2
+  «Volador. Cuando ataca, drena 1 Vida al enemigo para ti.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → tu.nexo +1, rival.nexo -1
+
+Espectro Siniestro · 2/2
+  «Incorporal. No puede ser bloqueado. Cuando daña, descarta una carta enemiga.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → rival.mano -1, rival.descarte +1
+
+Esqueleto Guerrero · 2/2
+  «Cuando muere, si te quedan 2 de Esencia de Sombra sin usar, las gasta y resucita en su casilla con toda su Vida.»
+  muere → yo aparece con 2/2 en 3,5, tu.esencia -2, tu.descarte -1
+  muere+ → yo aparece con 2/2 en 3,5, tu.descarte -1, tu.esencia -2
+
+Nigromante Oscuro · 3/2
+  «Cuando una unidad aliada muere, roba una carta. Tus hechizos drenan Vida.»
+  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.mano +1, tu.mazo -1
+  hechizo, hechizo+ → tu.nexo +4
+
+Maldición Sombra · hechizo
+  «Una unidad enemiga pierde 1 Vida al final de cada turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.cursed +1
+
+Pesadilla Mortal · 4/3
+  «Al entrar en juego, el rival descarta 2 cartas y cada unidad enemiga recibe 1 de daño.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1, lado.vida -1, lejos.vida -1, rival.mano -2, rival.descarte +2
+
+Sacerdote de la Carroña · 2/3
+  «Al entrar en juego, descartas una carta y robas una carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
+
+Ritual Sanguino · hechizo
+  «Tu Nexo recupera 4 de Vida y descartas una carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +4, tu.mano -1, tu.descarte +1
+
+Cripta Olvidada · estructura 5
+  «Tus hechizos cuestan 1 genérico menos.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, fin, fin+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, sufre, sufre+, refuerzo, refuerzo+, se alza un muro, se alza un muro+, baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+, avanza una aliada, avanza una aliada+, tira una aliada, tira una aliada+, se acerca una enemiga, se acerca una enemiga+, cae la torre, cae la torre+, cae una infectada, cae una infectada+, hielan a su vecina, hielan a su vecina+ → coste.hechizo -1
+  hechizo, hechizo+ → tu.esencia +1, coste.hechizo -1
+
+Guadaña Espectral · hechizo
+  «Inflige 4 de daño a una pieza enemiga y 2 a otra unidad enemiga, la de menos Vida.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -4, lejos.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lejos.vida -2, rival.descarte +1
+
+Señor del Osario · 5/4
+  «Vínculo vital. Al entrar en juego, inflige 2 de daño a todas las unidades enemigas adyacentes.»
+  entra, entra+ → cerca.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Señora de la Mortaja · 5/5
+  «Vínculo vital. Al entrar en juego, el rival descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → rival.mano -1, rival.descarte +1
+
+Diezmo de Sangre · hechizo
+  «El rival descarta 1 carta. Tu Nexo se cura 3.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.nexo +3, rival.mano -1, rival.descarte +1
+
+Carroñero del Osario · 2/2
+  «Impulso. Cuando destruye una unidad, tu Nexo se cura 1.»
+  mata, mata+ → tu.nexo +1
+
+Mausoleo Hambriento · estructura 6
+  «Al final de tu turno, inflige 1 de daño al Nexo enemigo y cura 1 al tuyo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +1, rival.nexo -1
+
+Araña del Osario entre Lápidas · 2/3
+  «Al entrar en juego, inflige 1 de daño a una pieza enemiga adyacente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+
+Cementerio de Ecos · estructura 4
+  «La primera vez cada turno que muere una unidad aliada, cura 1 a tu Nexo. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
+  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +1
+
+Ciempiés del Osario · 4/3
+  «Impulso. Cuando destruye una unidad, cura 1 a tu Nexo.»
+  mata, mata+ → tu.nexo +1
+
+Cripta del Último Eco · estructura 6
+  «Al final de tu turno, si alguna unidad tuya ha muerto este turno, roba 1 carta.»
+  fin+, fin con la mano llena+ → tu.mano +1, tu.mazo -1
+
+Descarte en el Espejo · hechizo
+  «El rival descarta 1 carta. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +1, tu.mazo -1, rival.mano -1, rival.descarte +1
+
+Hilo Violeta entre Tumbas Vacías · hechizo
+  «Destruye una unidad aliada: vuelve a tu mano con +2/+2 permanentes. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.mano +2, tu.mazo -1, tu.coste de lo que vuelve +1, tu.mejora en mano +202
+
+Invernadero del Eclipse · estructura 5
+  «Al final de tu turno, inflige 1 de daño al Nexo enemigo y cura 1 al tuyo.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +1, rival.nexo -1
+
+Ivar y la Campana Muda · 3/5
+  «Al entrar en juego, el rival descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → rival.mano -1, rival.descarte +1
+
+Lechuza del Veneno Lento · 2/3
+  «Volador. Cuando daña, el rival descarta 1 carta.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → rival.mano -1, rival.descarte +1
+
+Maloch, Boticario de Sombras · 2/4
+  «Al entrar en juego, inflige 1 de daño a una pieza enemiga adyacente. Cuando destruye una unidad, cura 1 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
+  mata, mata+ → tu.nexo +1
+
+Murciélago de la Tumba Hueca · 2/2
+  «Volador. Al entrar en juego, cura 1 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.nexo +1
+
+Polilla de las Cenizas Calladas · 1/2
+  «Volador. Cuando es destruida, inflige 1 de daño al Nexo enemigo.»
+  muere, muere+ → rival.nexo -1
+
+Rata del Vidrio Funerario · 2/2
+  «Cuando es destruida, roba 1 carta.»
+  muere, muere+ → tu.mano +1, tu.mazo -1
+
+Sapo de Tinta bajo la Luna Ausente · 2/4
+  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
+
+Serpiente de las Flores Tóxicas · 3/3
+  «Cuando ataca, inflige 1 de daño al Nexo enemigo y cura 1 al tuyo.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → tu.nexo +1, rival.nexo -1
+
+Toren, Sepulturero sin Voz · 2/5
+  «Cuando muere una unidad aliada adyacente, gana +1/+1 permanente.»
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Última Savia Robada · hechizo
+  «Inflige 3 de daño a una pieza enemiga. Cura 3 a tu Nexo.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3, tu.nexo +3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, tu.nexo +3, rival.descarte +1
+
+Vask, Jardinero de Venenos · 3/5
+  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  comienzo, comienzo+ → cerca.vida -1
+
+Velo de Ceniza en el Sendero · hechizo
+  «Una unidad enemiga pierde 2 de Movimiento en su próximo turno. Además, pierde 1 de Vida al final de cada turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.freno +2, cerca.cursed +1
+
+Veneno que Sigue la Sombra · hechizo
+  «Inflige 1 de daño a una pieza enemiga. Además, pierde 1 de Vida al final de cada turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -1, cerca.cursed +1

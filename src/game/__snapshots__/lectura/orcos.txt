@@ -1,0 +1,208 @@
+Chamana de la Ceniza · 1/4
+  «Al comienzo de tu turno, puedes quemar unos Despojos de cualquier casilla: tu Nexo recupera 2 de Vida.»
+  comienzo+ → elige spoils +1, tu.nexo +2, Despojos -1
+
+El Que Vuelve de la Pila · 5/5
+  «Con 10 Trofeos: si esta unidad está en tu cementerio, al comienzo de tu turno vuelve al juego en una casilla con Despojos (y los devora).»
+
+Golpe al Caído · hechizo
+  «Inflige 2 de daño a una unidad. Si ya estaba dañada, inflige 4.»
+  entra, entra con la enemiga helada → cerca.vida -2
+  entra+, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Carne Para la Horda · hechizo
+  «Destruye una unidad aliada. Hasta dos unidades Orco aliadas ganan +2/+2 permanente.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada cae, tu.descarte +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada cae, elige orc-buff +1, otra.vida +2, otra.tope +2, otra.ataque +2, otra.firme +2, tu.descarte +1
+
+La Última Carga · hechizo
+  «Quema todos tus Trofeos. Por cada 3 quemados, tus unidades tienen +1/+0 este turno. Todas tienen Perforar este turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.pierce +1, otra.pierce +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +3, aliada.pierce +1, otra.ataque +3, otra.pierce +1, tu.trofeos -10
+
+Hoguera del Campamento · estructura 3
+  «Al comienzo de tu turno, la unidad aliada adyacente más herida recupera 2 de Vida.»
+  comienzo, comienzo+ → aliada.vida +2
+
+Pozo de Despojos · estructura 4
+  «Cuando una unidad es destruida en cualquier parte del tablero, crea también Despojos en una casilla libre adyacente a esta estructura (una vez por turno).»
+  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+, cae una infectada, cae una infectada+ → Despojos +1
+
+Arena de Desafíos · estructura 5
+  «Tus unidades de las ocho casillas de alrededor tienen +1/+1 mientras atacan a unidades enemigas que también estén alrededor de esta estructura.»
+  baja una aliada atacando, baja una aliada atacando+ → cerca.vida -1
+
+Rufián de primera línea · 2/1
+  «Cuando esta unidad es destruida, ganas 1 Trofeo adicional.»
+  muere, muere+ → tu.trofeos +1
+
+Arquera de colmillo · 2/2
+  «Con 3 Trofeos: +1 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Tamborilero de guerra · 1/4
+  «Las unidades aliadas adyacentes tienen +1 de Ataque. Con 6 Trofeos: también tienen Impulso.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, fin, fin+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, sufre, sufre+, se alza un muro, se alza un muro+, hechizo, hechizo+, se acerca una enemiga, se acerca una enemiga+, cae la torre, cae la torre+, cae una infectada, cae una infectada+, la aturden, la aturden+, hielan a su vecina, hielan a su vecina+ → aliada.ataque +1
+  refuerzo, refuerzo+ → aliada.ataque +1, nueva.ataque +1
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → cerca.vida -1
+  tira una aliada, tira una aliada+ → otra.ataque +1
+
+Comedor de despojos · 2/4
+  «Devora también los Despojos de las casillas adyacentes.»
+  entra+, entra entre moribundas+, mata+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, cae una infectada+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1, Despojos -1
+
+Portador de cascos · 2/3
+  «+1/+1 por cada umbral de Trofeos alcanzado (3, 6 y 10).»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.vida +3, yo.ataque +3
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.vida +3, yo.ataque +3, cerca.vida -3
+  muere+ → cerca.vida -3
+  nexo+ → yo.vida +3, yo.ataque +3, rival.nexo -3
+
+Rastreadora de sangre · 2/3
+  «Inflige 2 de daño adicional al atacar a una unidad que ya esté dañada.»
+  ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -2
+
+Berserker de la pira · 3/3
+  «Golpe veloz. Con 6 Trofeos: también tiene Perforar.»
+  mata+ → rival.nexo -2
+
+Matriarca del hueso · 2/5
+  «La primera vez en cada turno que una unidad enemiga es destruida, roba 1 carta.»
+  mata, mata+, cae una infectada, cae una infectada+ → tu.mano +1, tu.mazo -1
+
+Verdugo de la horda · 4/4
+  «Una vez por turno, cuando esta unidad destruye a otra al atacar, puede atacar de nuevo.»
+  mata, mata+ → yo.atacó -1
+
+Rinoceronte de guerra · 6/6
+  «Perforar. Cuesta 1 genérico menos por cada umbral de Trofeos alcanzado.»
+  entra+, entra entre moribundas+ → tu.esencia +3
+
+Grito de guerra · hechizo
+  «Tus unidades tienen +1 de Ataque este turno. Con 6 Trofeos, +2.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +1, otra.ataque +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, otra.ataque +2
+
+Reparto del botín · hechizo
+  «Roba 1 carta por cada umbral de Trofeos alcanzado (3, 6 y 10). Mínimo 1.»
+  entra, entra entre moribundas, entra con la enemiga helada → tu.mano +1, tu.mazo -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.mano +3, tu.mazo -3, tu.estructuras en mano +1
+
+Banquete tras la batalla · hechizo
+  «Quema todos los Despojos del tablero. Tu Nexo recupera 2 de Vida por cada uno.»
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → tu.nexo +4, Despojos -2
+
+La noche de las hogueras · hechizo
+  «Hasta el final del turno, cada unidad destruida te da 2 Trofeos en vez de 1.»
+
+Sangre en la tierra · hechizo
+  «Inflige 1 de daño a todas las unidades del tablero, las tuyas y las del rival.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida -1, otra.vida -1, cerca.vida -1, lado.vida -1, lejos.vida -1
+
+Tambor de la horda · estructura 4
+  «Con 3 Trofeos: tus unidades Orco tienen +1 de Ataque. Con 6: también tienen Impulso.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, sufre+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, hielan a su vecina+ → aliada.ataque +1, otra.ataque +1
+  refuerzo+ → aliada.ataque +1, otra.ataque +1, nueva.ataque +1
+  baja una aliada atacando+, baja una aliada al lado+ → otra.ataque +1, cerca.vida -1
+  baja una con Renacer+, tira una aliada+ → otra.ataque +1
+
+Empalizada de huesos · estructura 5
+  «Guardia. Cada vez que una unidad es destruida en una casilla adyacente, gana +1 de Resistencia.»
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → yo.vida +1, yo.tope +1
+
+Estandarte de cascos · estructura 3
+  «Mientras esté en juego, cuentas con 2 Trofeos más para los umbrales.»
+
+El gran túmulo · estructura 7
+  «Al final de tu turno, si tienes 10 Trofeos o más, inflige 2 de daño al Nexo rival.»
+  fin+, fin con la mano llena+ → rival.nexo -2
+
+Altar de Ceniza y Hueso · estructura 5
+  «Mientras esté en juego, cuentas con 1 Trofeo más para los umbrales.»
+
+Bastión de las Dos Brechas · estructura 6
+  «Guardia. Cada vez que una unidad es destruida en una casilla adyacente, gana +1 de Resistencia.»
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → yo.vida +1, yo.tope +1
+
+Cuenta de los Despojos · hechizo
+  «Hasta el final del turno, cada unidad destruida te da 2 Trofeos en vez de 1. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.mano +1, tu.mazo -1
+
+Cuervo de los Cascos Vacíos · 2/2
+  «Volador. La primera vez en cada turno que una unidad enemiga es destruida, roba 1 carta.»
+  mata, mata+, cae una infectada, cae una infectada+ → tu.mano +1, tu.mazo -1
+
+Emboscada del Paso de Carbón · hechizo
+  «Inflige 2 de daño a una pieza enemiga. Si ya estaba dañada, inflige 2 más.»
+  entra, entra con la enemiga helada → cerca.vida -2
+  entra+, entra con la enemiga helada+ → cerca.vida -4
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Estandarte del Colmillo Roto · hechizo
+  «Tus unidades tienen +1 de Ataque este turno. Con 6 Trofeos, +2. Roba 1 carta.»
+  entra, entra entre moribundas, entra con la enemiga helada → aliada.ataque +1, otra.ataque +1, tu.mano +1, tu.mazo -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, otra.ataque +2, tu.mano +1, tu.mazo -1
+
+Grom el Último Abanderado · 3/4
+  «Las unidades aliadas adyacentes tienen +1 de Ataque. Con 6 Trofeos, también Impulso.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, fin, fin+, fin con la mano llena, fin con la mano llena+, comienzo, comienzo+, ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, sufre, sufre+, se alza un muro, se alza un muro+, hechizo, hechizo+, se acerca una enemiga, se acerca una enemiga+, cae la torre, cae la torre+, cae una infectada, cae una infectada+, la aturden, la aturden+, hielan a su vecina, hielan a su vecina+ → aliada.ataque +1
+  refuerzo, refuerzo+ → aliada.ataque +1, nueva.ataque +1
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → cerca.vida -1
+  tira una aliada, tira una aliada+ → otra.ataque +1
+
+Hiena del Trofeo Partido · 3/3
+  «Al destruir una unidad enemiga al atacar, recupera hasta 2 de su Vida.»
+  mata, mata+ → yo.vida +2
+
+Jabalina de la Segunda Carga · hechizo
+  «Inflige 3 de daño a una pieza enemiga.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Khaz el Cazador de Escudos · 4/2
+  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
+
+Martillo de Hierro Recuperado · hechizo
+  «Una unidad aliada gana +1/+1 permanentes. Además, gana +2 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +1, aliada.tope +1, aliada.ataque +3, aliada.firme +1
+
+Morga la Rompemuros · 4/3
+  «Inflige 2 de daño adicional a las estructuras.»
+  asalta, asalta+ → cerca.vida -2
+
+Noche de los Yelmos Caídos · hechizo
+  «Inflige 2 de daño a todas las unidades enemigas.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
+
+Perro de Guerra Cenizo · 2/2
+  «Con 3 Trofeos: +1 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Ragh el Maestro de Picas · 3/3
+  «Con 3 Trofeos: +1 de Ataque.»
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, refuerzo+, se alza un muro+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, avanza una aliada+, tira una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +1
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+, sufre+ → yo.ataque +1, cerca.vida -1
+  muere+ → cerca.vida -1
+  nexo+ → yo.ataque +1, rival.nexo -1
+
+Tambor de Piel en la Brecha · estructura 4
+  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo, comienzo+ → aliada.freno -1, otra.freno -1
+
+Ulgar el Portador de Trofeos · 4/5
+  «Cuando es destruida, ganas 1 Trofeo adicional.»
+  muere, muere+ → tu.trofeos +1
+
+Uruk la Curandera de Ascuas · 1/4
+  «Al entrar en juego, cura 2 a otra unidad aliada. Al comienzo de tu turno, puedes quemar unos Despojos de cualquier casilla para curar 2 a tu Nexo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +2
+  comienzo+ → elige spoils +1, tu.nexo +2, Despojos -1

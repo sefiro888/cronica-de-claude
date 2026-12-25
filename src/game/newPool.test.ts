@@ -86,7 +86,7 @@ describe('cartas nuevas de los sobres', () => {
 
     it('Renacer entre Humo Ámbar trae de vuelta a las caídas de este turno, con +1/+1', () => {
       for (const spell of ['renacer-entre-humo-ambar', 'memoria-de-los-caidos']) {
-        const after = cast(spell, [], undefined, { unitsDiedThisTurnLog: [ALLY] });
+        const after = cast(spell, [], undefined, { unitsDiedThisTurnLog: ['caida'], discard: [{ instanceId: 'caida', cardId: ALLY }] });
         expect(after.players.player.hand.at(-1), spell).toMatchObject({ cardId: ALLY, bonusAttack: 1, bonusHealth: 1 });
       }
     });

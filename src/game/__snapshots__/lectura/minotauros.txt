@@ -1,0 +1,186 @@
+Heraldo de los Reyes · 2/3
+  «Al entrar, otra unidad aliada gana +1 Ataque hasta final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
+
+Arquitecto del Laberinto · 2/4
+  «Al entrar, la estructura aliada más dañada recupera 2 de Resistencia.»
+  entra+, entra entre moribundas+ → muro.vida +2
+
+Juez de los Desafíos · 2/4
+  «Al entrar, una unidad aliada gana escudo 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
+
+Defensor de las Puertas · 2/5
+  «Guardia. Al entrar, gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +1
+
+Portador del Gran Escudo · 2/4
+  «Al entrar, otra unidad aliada adyacente gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+
+Heredero del Asta Rota · 3/3
+  «Al recibir daño y sobrevivir por primera vez cada turno, gana +1/+1 permanente.»
+  ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Vigía de la Arena · 1/3
+  «Al entrar, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+El Último Desafío · hechizo
+  «Una unidad aliada gana +3 Ataque hasta final de turno y escudo 2.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +3, aliada.shielded +2
+
+Carga del Rey · hechizo
+  «Una unidad aliada gana +2 Movimiento hasta final de turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2
+
+Grito de la Arena · hechizo
+  «Una unidad aliada gana +2 Ataque hasta final de turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2
+
+Cerrar el Pasaje · hechizo
+  «Una unidad enemiga pierde 2 Movimiento hasta final de su próximo turno, mínimo 0.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.freno +2
+
+Furia del Campeón · hechizo
+  «Una unidad aliada gana +2/+2 permanente.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2
+
+Rugido del Laberinto · hechizo
+  «Tus unidades ganan +2 Ataque hasta final de turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2, otra.ataque +2
+
+La Gran Embestida · hechizo
+  «Tus unidades ganan +2 Movimiento y Perforar hasta final de turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2, aliada.pierce +1, otra.freno -2, otra.pierce +1
+
+Puerta del Laberinto · estructura 5
+  «Al entrar, una unidad aliada adyacente gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
+
+Salón de los Escudos · estructura 4
+  «Al comienzo de tu turno, una unidad aliada dañada elegida recupera 1 Vida.»
+  comienzo, comienzo+ → elige ally-heal +1, aliada.vida +1
+
+Corredor de Bronce · estructura 4
+  «La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.»
+  avanza una aliada, avanza una aliada+ → aliada.ataque +1
+
+Gradas de los Clanes · estructura 4
+  «Al comienzo de tu turno, escruta 1.»
+  comienzo, comienzo+ → tu.escruta +1
+
+Tumba de los Campeones · estructura 5
+  «La primera vez cada turno que muere una unidad aliada, cura 1 de Vida a tu Nexo.»
+  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +1
+
+Corazón del Laberinto · estructura 6
+  «Al comienzo de tu turno, una unidad aliada elegida gana +1/+1 permanente.»
+  comienzo, comienzo+ → elige ally-buff +1, aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1
+
+Guerrero del Umbral · 2/2
+  «Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -1
+
+Campeón de Bronce · 4/4
+  «Carga: +2 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -2
+
+Lancero del Corredor · 3/2
+  «Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -1
+
+Señor de la Puerta · 4/5
+  «Guardia. Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -1
+
+Titán de los Pasajes · 6/6
+  «Perforar. Carga: +2 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -2
+
+Desafío de Honor · hechizo
+  «Inflige 3 de daño a una unidad enemiga; 4 si una unidad aliada ha cargado este turno.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -3
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Arena de los Reyes · estructura 4
+  «La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.»
+
+Arco del Regreso · estructura 5
+  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  comienzo, comienzo+ → elige move +1, aliada.y -1
+
+Arena de los Testigos · estructura 7
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Bram, el Trompetero del Umbral · 1/3
+  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
+
+Columna del Asta Vendida · estructura 4
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
+
+Corredor de Embestida · estructura 5
+  «La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.»
+
+Cuerno del Primer Acuerdo · estructura 4
+  «Al entrar en juego, tus otras unidades ganan +1 Movimiento hasta el final del turno. La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → aliada.freno -1, otra.freno -1
+
+Dargun, el Asta de Bronce · 4/5
+  «Carga: +2 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -2
+
+Escarabajo de Bronce Rojo · 1/3
+  «Carga: +1 Ataque durante el primer ataque tras avanzar dos casillas en línea recta.»
+  carga y ataca, carga y ataca+ → cerca.vida -1
+
+Escudo del Juez Viejo · estructura 4
+  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
+
+Gradas al Ocaso · estructura 6
+  «Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
+
+Hessa, la Cantera del Laberinto · 2/4
+  «Al comienzo de tu turno, la estructura aliada más dañada recupera 1 de Resistencia.»
+  comienzo+ → muro.vida +1
+
+La Salida que se Abre · hechizo
+  «Mueve una unidad aliada hasta 2 casillas. No recupera su ataque. Además, gana escudo 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, aliada.y -2, aliada.shielded +1
+
+Línea de Carga · hechizo
+  «Tus unidades ganan +1 Ataque hasta el final del turno. Tus unidades ganan +1 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1, aliada.freno -1, otra.ataque +1, otra.freno -1
+
+Narek, el Agrimensor de Pasajes · 2/4
+  «Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
+  entra+, entra entre moribundas+ → muro.vida +2
+
+Pasaje de los Dos Jueces · estructura 5
+  «La primera unidad aliada que entra cada turno gana +1 de Vida permanente.»
+  refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
+
+Polvo del Desafío · hechizo
+  «Una unidad enemiga pierde 2 de Movimiento en su próximo turno. Escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, cerca.freno +2
+
+Ruta Recta Entre Muros · hechizo
+  «Una unidad aliada gana +2 Movimiento hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2
+
+Toro de las Columnas · 4/6
+  «Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
+  entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
+
+Varra, la Jueza de Arenisca · 2/5
+  «Al entrar en juego, aturde a la unidad enemiga con más Ataque.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.stunned +2
+
+Voto ante el Brasero · hechizo
+  «Dos unidades aliadas elegidas ganan escudo 1 cada una.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige ally-shield +1, aliada.shielded +1, otra.shielded +1

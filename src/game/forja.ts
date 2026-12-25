@@ -52,14 +52,15 @@ export const assemblyBonus = (state: MatchState, playerId: PlayerId, card: CardD
 /**
  * Da cuerda a los autómatas: +N de Ataque permanente a todos los del jugador.
  *
- * Va sobre `attackModifier`, que es el campo que sobrevive al final del turno,
- * a diferencia de los bonos temporales. Es lo que hace que Forja acumule.
+ * Tiene que apuntarse también en `permanentAttackBonus`: al acabar el turno,
+ * `attackModifier` vuelve a esa cifra. Solo con el primero, la cuerda duraba lo
+ * que quedaba de turno y las fábricas de la facción no servían de nada.
  */
 export const windUpAutomata = (state: MatchState, playerId: PlayerId, attack: number): MatchState => ({
   ...state,
   board: state.board.map((piece) =>
     piece.owner === playerId && isAutomaton(piece)
-      ? { ...piece, attackModifier: piece.attackModifier + attack }
+      ? { ...piece, attackModifier: piece.attackModifier + attack, permanentAttackBonus: (piece.permanentAttackBonus ?? 0) + attack }
       : piece,
   ),
 });

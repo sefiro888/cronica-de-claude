@@ -22,6 +22,7 @@ export interface Support {
 
 const auraHealth = (piece: BoardPiece): number =>
   (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0) + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0)
+  + (piece.shelterHealthApplied ?? 0)
 
 const isUnit = (piece: BoardPiece): boolean => CARD_BY_ID[piece.cardId]?.type === 'unit'
 

@@ -288,7 +288,7 @@ sea simplemente «pagar vida por poder».
 
 #### `obelisco`
 - **Tipo**: Estructura — Obelisco · **Rareza**: Común · **Coste**: 1 gen + 1 dorada · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Un dedo de piedra señalando quién manda.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Un obelisco de granito rosa cubierto de jeroglíficos, con la punta dorada encendida por el primer sol, recortado contra un cielo limpio. Vista desde abajo. Paleta Duna.*

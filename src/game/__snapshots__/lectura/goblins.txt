@@ -1,0 +1,194 @@
+Pinche de pólvora · 1/2
+  «Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -2, cerca.vida -2
+
+Buscachatarra · 1/3
+  «Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
+
+Artillero chapucero · 2/2
+  «Chispa — cara: inflige 1 de daño adicional al atacar. Cruz: al atacar, tu unidad adyacente con más Vida recibe 1.»
+  entra, entra entre moribundas → chispa cruz +1
+  entra+, entra entre moribundas+ → chispa cara +1
+  ataca, mata, asalta, acorrala a una sola, tira de lejos → aliada.vida -1
+  ataca+, asalta+, acorrala a una sola+, tira de lejos+ → cerca.vida -1
+  nexo+ → rival.nexo -1
+
+Mecánico de urgencia · 1/4
+  «Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
+  comienzo+ → muro.vida +2
+
+Lanzabombas · 2/3
+  «Chispa — cara: al atacar inflige 1 a las unidades adyacentes al objetivo. Cruz: inflige 1 a las adyacentes a sí mismo.»
+  entra, entra entre moribundas → chispa cruz +1
+  entra+, entra entre moribundas+ → chispa cara +1
+  ataca, acorrala a una sola → aliada.vida -1, cerca.vida -1
+  ataca+, mata+, asalta+ → yo.vida -1, lado.vida -1
+  mata, asalta, tira de lejos → aliada.vida -1
+  acorrala a una sola+ → yo.vida -1
+
+Cuadrilla de sabotaje · 2/3
+  «Cuando ataca a una estructura, inflige 3 de daño adicional.»
+  asalta, asalta+ → cerca.vida -3
+
+Probador voluntario · 3/1
+  «Petardazo. Golpe veloz.»
+  muere, muere+ → aliada.vida -2, cerca.vida -2
+
+Capataz gritón · 2/4
+  «Cuando ataca, tus otras unidades adyacentes ganan +1 de Ataque hasta el final del turno.»
+  ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → aliada.ataque +1
+
+Máquina andante · 5/5
+  «Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -2, cerca.vida -2
+
+El gran petardo · 4/7
+  «Petardazo. Cuando es destruido, inflige además 3 de daño al Nexo rival.»
+  muere, muere+ → aliada.vida -2, cerca.vida -2, rival.nexo -3
+
+Chispazo · hechizo
+  «Chispa — cara: inflige 3 de daño a una unidad enemiga. Cruz: inflige 1 a todas las unidades enemigas.»
+  entra, entra entre moribundas, entra con la enemiga helada → chispa cruz +1, cerca.vida -1, lado.vida -1, lejos.vida -1
+  entra+, entra con la enemiga helada+ → chispa cara +1, cerca.vida -3
+  entra entre moribundas+ → cerca cae, chispa cara +1, rival.descarte +1
+
+A ver qué pasa · hechizo
+  «Chispa — cara: roba 2 cartas. Cruz: roba 1 y una unidad aliada gana +2 de Ataque hasta el final del turno.»
+  entra, entra entre moribundas, entra con la enemiga helada → chispa cruz +1, aliada.ataque +2, tu.mano +1, tu.mazo -1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → chispa cara +1, tu.mano +2, tu.mazo -2
+
+Remiendo rápido · hechizo
+  «Una unidad aliada gana un escudo de 3.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +3
+
+Doble o nada · hechizo
+  «Chispa — cara: una unidad aliada gana +3/+3 permanentes. Cruz: gana +1/+1 permanentes y Petardazo.»
+  entra, entra entre moribundas, entra con la enemiga helada → chispa cruz +1, aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, aliada.petardazo +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → chispa cara +1, aliada.vida +3, aliada.tope +3, aliada.ataque +3, aliada.firme +3
+
+Mecha corta · hechizo
+  «Inflige 2 de daño a una unidad enemiga y la aturde.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, cerca.stunned +2
+  entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
+
+Rebusca en la chatarra · hechizo
+  «Escruta 2 y roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +2, tu.mano +1, tu.mazo -1
+
+Sabotaje · hechizo
+  «Destruye todas las estructuras enemigas.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → torre cae, rival.descarte +1
+
+Invento sin probar · hechizo
+  «Chispa — cara: inflige 5 de daño a una unidad enemiga. Cruz: inflige 3 a esa unidad y 3 al Nexo rival.»
+  entra, entra con la enemiga helada → chispa cruz +1, cerca.vida -3, rival.nexo -3
+  entra+, entra con la enemiga helada+ → chispa cara +1, cerca.vida -5
+  entra entre moribundas → cerca cae, chispa cruz +1, rival.nexo -3, rival.descarte +1
+  entra entre moribundas+ → cerca cae, chispa cara +1, rival.descarte +1
+
+Fiesta de la pólvora · hechizo
+  «Inflige 3 de daño a todas las unidades, aliadas incluidas. Roba 1 carta por cada unidad aliada destruida así.»
+  entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida -3, otra.vida -3, cerca.vida -3, lado.vida -3, lejos.vida -3
+  entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, otra.vida -3, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, rival.descarte +1
+
+Torreta de chatarra · estructura 4
+  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  comienzo, comienzo+ → cerca.vida -1
+
+Taller de remiendos · estructura 4
+  «Al comienzo de tu turno, la unidad aliada más herida recupera 1 de Vida.»
+  comienzo, comienzo+ → aliada.vida +1
+
+Barril de pólvora · estructura 2
+  «Petardazo. Cuando es destruido, inflige 4 de daño en vez de 2.»
+  muere, muere+ → aliada.vida -4, cerca.vida -4
+
+Montaña de chatarra · estructura 6
+  «Al comienzo de tu turno, escruta 1.»
+  comienzo, comienzo+ → tu.escruta +1
+
+La fábrica · estructura 6
+  «Al comienzo de tu turno, una unidad aliada gana Petardazo.»
+  comienzo, comienzo+ → elige ally-petardazo +1, aliada.petardazo +1
+
+Bomba que Vuelve al Dueño · hechizo
+  «Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a todas las unidades enemigas. Salga lo que salga, inflige 1 de daño al Nexo enemigo.»
+  entra, entra entre moribundas, entra con la enemiga helada → chispa cruz +1, cerca.vida -1, lado.vida -1, lejos.vida -1, rival.nexo -1
+  entra+, entra con la enemiga helada+ → chispa cara +1, cerca.vida -3, rival.nexo -1
+  entra entre moribundas+ → cerca cae, chispa cara +1, rival.nexo -1, rival.descarte +1
+
+Brakka, Jefe de la Catapulta · 2/4
+  «Inflige 2 de daño adicional a las estructuras.»
+  asalta, asalta+ → cerca.vida -2
+
+Chispa, Rata del Taller · 1/1
+  «Petardazo: al ser destruida, inflige 1 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -1, cerca.vida -1
+
+Chispazo del Último Segundo · hechizo
+  «Chispa — cara: inflige 3 de daño a la unidad enemiga con más Ataque. Cruz: inflige 1 de daño a la unidad enemiga con menos Vida.»
+  entra, entra entre moribundas, entra con la enemiga helada → chispa cruz +1, lejos.vida -1
+  entra+, entra con la enemiga helada+ → chispa cara +1, cerca.vida -3
+  entra entre moribundas+ → cerca cae, chispa cara +1, rival.descarte +1
+
+Chispazo por la Puerta de Atrás · hechizo
+  «Inflige 2 de daño al Nexo enemigo.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → rival.nexo -2
+
+Gordo, Maestro del Barril Cohete · 4/4
+  «Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -2, cerca.vida -2
+
+Jabalí Cohete Desbocado · 4/2
+  «Impulso. Petardazo: al ser destruida, inflige 1 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -1, cerca.vida -1
+
+Jabalí del Carro Chirriante · 3/3
+  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
+  nexo, nexo+ → rival.nexo -1
+
+La Gran Fuga de Resortes · hechizo
+  «Tus unidades ganan +1 Movimiento hasta el final del turno. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -1, otra.freno -1, tu.mano +1, tu.mazo -1
+
+Mercado de Chatarra Voladora · estructura 4
+  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
+
+Mog, Domador del Jabalí · 2/3
+  «Al entrar en juego, otra unidad aliada gana +2 Ataque hasta el final del turno.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +2
+
+Murciélago del Taller Roto · 2/1
+  «Volador. Petardazo: al ser destruida, inflige 1 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -1, cerca.vida -1
+
+Plan B Escrito con Humo · hechizo
+  «Una unidad aliada gana Petardazo. Roba 1 carta.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.petardazo +1, tu.mano +1, tu.mazo -1
+
+Puente de Tablas Dudosas · estructura 4
+  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  comienzo, comienzo+ → aliada.freno -1, otra.freno -1
+
+Snik, Ladrón de Tuercas · 2/1
+  «Impulso. La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  mata, mata+ → tu.mano +1, tu.mazo -1
+
+Torre del Ingenio Torcido · estructura 5
+  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  comienzo, comienzo+ → cerca.vida -1
+
+Trampa de Tres Palancas · estructura 3
+  «Al comienzo de tu turno, una unidad aliada gana Petardazo.»
+  comienzo, comienzo+ → elige ally-petardazo +1, aliada.petardazo +1
+
+Tuk, Cocinero de Explosiones · 2/3
+  «Petardazo: al ser destruida, inflige 2 de daño a todas las unidades adyacentes, incluidas las aliadas.»
+  muere, muere+ → aliada.vida -2, cerca.vida -2
+
+Zapo, Vigía del Tejado · 1/2
+  «Al entrar en juego, escruta 1.»
+  entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1

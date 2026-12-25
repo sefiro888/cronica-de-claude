@@ -397,7 +397,7 @@ resolver o si hay que programar algo.
 
 #### `faro-del-puerto`
 - **Tipo**: Estructura — Faro · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 bronce · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Se ve desde una jornada de mar. Esa es toda su función.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Una torre de piedra de tres cuerpos escalonados con una hoguera

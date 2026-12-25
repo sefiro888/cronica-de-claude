@@ -316,7 +316,7 @@ arte. La columna «motor» confirma que no hace falta nada nuevo.
 
 #### `estampida`
 - **Tipo**: Hechizo inmediato — Cataclismo · **Rareza**: Rara · **Coste**: 2 gen + 1 garra
-- **Reglas**: Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento este turno.
+- **Reglas**: Inflige 2 de daño a todas las unidades enemigas y les resta 1 de Movimiento en su próximo turno.
 - **Sabor**: «No decide adónde va. Decide que nada se quede quieto.»
 - **Motor**: ya soportado (`damage-all-enemies` + ralentización)
 - **Prompt**: *Una llanura entera de hierba aplastada y polvo levantado tras
@@ -374,7 +374,7 @@ arte. La columna «motor» confirma que no hace falta nada nuevo.
 
 #### `nido-en-lo-alto`
 - **Tipo**: Estructura — Nido · **Rareza**: Infrecuente · **Coste**: 1 gen + 1 garra · **Resistencia**: 5
-- **Reglas**: Tus unidades a distancia infligen 1 de daño adicional.
+- **Reglas**: Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.
 - **Sabor**: «Se ve todo desde ahí arriba. Por eso nunca lo abandonan.»
 - **Motor**: ya soportado (`ranged-attack-bonus`)
 - **Prompt**: *Un nido descomunal hecho de ramas enteras de árbol
