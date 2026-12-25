@@ -2,6 +2,28 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
+## A medias: equilibrio con la regla nueva de la mano (25 de diciembre de 2026, 23:45, Claude) — VIGENTE
+
+**Publicado** hasta `222060f1`. **Solo en local, sin publicar**: `ff24bb95` (ilustraciones de la mesa a 640 px). Han pasado tipos,
+estilo y las pruebas de su zona; antes de subirlo faltan la batería entera, la compilación y las pruebas en navegador.
+
+- **Ilustraciones**: 223 cartas cargaban en la mesa la lámina grande (473 KB en vez de 140) y a 113 les faltaba la completa. Arreglado
+  con `tools/arte/aligerar.py`; `public` baja 23 MB. Prueba en `src/utils/miniArt.test.ts`.
+- **Medidos los 28 pueblos y los 56 líderes** (4.317 partidas, todos contra todos, Difícil a 54 simulaciones, mazos iniciales). Quien
+  abre gana el 49 %. Con la mano de cinco el reparto de fuerzas ha cambiado mucho y **está sin corregir**:
+  - por debajo: Orcos 19 %, Goblins 19, Alba 22, Sol 27, Sombra 33, Grillete 34, Naturaleza 34, Tercios 35, Enanos 36, Hongos 37;
+  - en su sitio: Corsarios 41, Marea 43, Duna 47, Forja 51, Colosos 51, Centauros 55, Samsara 57, Vacío 60;
+  - por encima: Orden 61, Fimbul 62, Minotauros 65, Olimpo 69, Jade 70, Kalevala 70, Furia 71, Plaga 74, Bestiario 77, Arcano 81.
+  - Líderes más descolgados: Bromuro 12, Ghorza 17, Beltrán 18 y Ghorak 20 por abajo; Kessra 86, Odran 82, Oriel 82, Sialu 81,
+    Borran 77, Némesis 75 y Nyxaris 75 por arriba. Dentro de un mismo pueblo: Nyxaris 75 y Zeph 45; Kessra 86 y Morbel 61.
+- **Causa probable**: antes sobraban cartas y ganaba lo barato; ahora cada carta cuenta y gana lo que pesa. El coste medio del mazo va
+  con las victorias (correlación 0,58): Goblins 1,80, Hongos 1,87 y Alba 2,03 contra Bestiario 3,43 y Olimpo 3,53.
+- **Siguiente paso**: cambiar en los mazos flojos unas pocas cartas de coste 1 por otras de 3 a 5 de su pueblo (nunca de sobre), y
+  rebajar los poderes que regalan una carta por turno. No abaratar criaturas. Volver a medir; objetivo, pueblos entre 40 y 60 %.
+- **Herramientas** en `tools/local/equilibrio/` (fuera de Git): `todos.sh`, `tabla.mjs` y `curvas.mjs` miden; `ronda.sh` juega en
+  navegador los 21 pueblos que faltan. Llevan dentro la ruta de la carpeta temporal: cambiarla si ya no existe.
+- **Después**: los 21 pueblos en navegador, la fluidez (losas 9.1 y tiempos de la IA con la mesa llena) y las notas finales.
+
 ## Diecinueve comandantes, reparto de cinco y cartas que cumplen (25 de diciembre de 2026, noche, Claude) — VIGENTE
 
 - **Regla de mano, decisión del propietario**: «solo cuando te quedes sin ninguna carta en la mano, y 5 en vez de 10». Las fuentes

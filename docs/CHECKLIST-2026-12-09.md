@@ -64,7 +64,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 50. 🟢 Frases de entrada y muerte de cartas clave — epitafio al morir y frases de comandante ya existían; añadido el grito de entrada por facción (raras y míticas, `entryCries.ts`)
 51. 🟢 Ventaja leve en el escenario propio — hecho: regla opcional en Ajustes, apagada de serie
 52. 🟢 Diálogos de rivalidad — 22 rivalidades originales (`rivalries.ts`); la crónica abre con el título y una frase de cada comandante
-53. 🟡 Comandante alternativo — 9 de 28 facciones: las últimas, Ghorza, Saira y Maera (23 dic.). A las otras 19 les falta retrato (lista de arte del propietario)
+53. 🟢 Comandante alternativo — los 28 pueblos tienen dos desde el 25 de diciembre, con retrato, voz y reglas propias
 54. 🟢 Fuentes con efecto menor — hecho: regla opcional en Ajustes, apagada de serie
 55. 🟢 Láminas alternativas coleccionables — 27 cartas con segunda ilustración, sala en el Álbum (23 dic.)
 56. 🟢 Revisar el dosier de Enjambre — revisado el 11 dic.: faltan las ilustraciones, choques con «Metamorfosis», `plaga` y las esporas de Hongos; 23 dic.: **facción descartada por el propietario** por el propietario ([REVISIONES-2026-12-11](REVISIONES-2026-12-11.md))
@@ -165,7 +165,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 134. ⚪ ~~Resto de la cola de 100: Laboratorio, repetición completa, campañas~~ — descartado por el propietario
 
 ## Multijugador y guardados
-135. 🔴 Prueba real con dos equipos
+135. 🟢 Prueba real con dos equipos — el propietario juega con su amigo desde el 23 de diciembre (sala con Supabase)
 136. 🟢 Privacidad de semilla y orden de cartas — hecho: semilla derivada, azar oculto y robos del anfitrión anónimos; revisadas las elecciones pendientes
 137. 🟢 Desconexiones durante una resolución — hecho: la jugada del invitado sin conexión ya no se pierde en silencio; el estado se recupera con `resync`
 138. 🟢 Recuperación de guardados — hecho: un guardado de partida con forma rota se descarta en vez de dejar Inicio en blanco
@@ -397,3 +397,6 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 322. 🟢 307 cartas con frase de relleno o repetida: cada una tiene la suya
 323. 🟢 El duelo decía que a una voladora solo la alcanzan voladoras o tiradores: no es verdad y ya no lo dice
 324. 🟢 El rival alterna a sus dos líderes, y repetir una batalla la repite con los mismos
+325. 🟡 Equilibrio con la mano de cinco: medido (de 19 % a 81 % según el pueblo), falta corregir mazos y líderes
+326. 🟡 La mesa deja de cargar láminas de medio mega: hecho en local, falta publicarlo
+327. 🔴 Jugar en navegador los 21 pueblos que faltan de la ronda
