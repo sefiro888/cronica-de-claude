@@ -130,4 +130,13 @@ describe('nature · cartas', () => {
     const after = kit.act(kit.field({ faction: 'nature', player: { nexusHealth: 15, commanderId: 'verdania-guardiana-raices' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(after.players.player.nexusHealth).toBe(22);
   });
+
+  it.each([
+    ['corazon-del-manantial', 2],
+  ] as const)('%s cura solo al Nexo aliado al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5)]);
+    const after = kit.endTurn(before);
+    expect(after.players.player.nexusHealth - before.players.player.nexusHealth).toBe(amount);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
+  });
 });
