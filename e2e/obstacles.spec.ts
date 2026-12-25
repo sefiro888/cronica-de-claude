@@ -86,21 +86,22 @@ for (const [width, height, scenario] of [[1920, 1080, 'caldera'], [1366, 768, 'a
       if (!scene) throw new Error('No se encontró el tablero para observar el impacto.')
       const audit = { event: false, model: false, progress: 0, shot: '' }
       Object.assign(window, { obstacleAudit: audit })
-      const expires = performance.now() + 8000
-      const observe = () => {
+      // Con la GPU ocupada el siguiente requestAnimationFrame podía llegar
+      // después de retirar el efecto. Leer el fotograma que se acaba de pintar.
+      const previous = scene.scene.onAfterRender
+      scene.scene.onAfterRender = function (...args) {
+        previous.apply(this, args)
+        if (scene.gl.getRenderTarget() !== null) return
         const event = useMatchStore.getState().currentEvent
         audit.event ||= event?.type === 'obstacle-break'
         const effect = scene.scene.getObjectByName('derrumbe-obstaculo')
         audit.model ||= Boolean(effect)
         if (effect && Number(effect.userData.ruptureProgress) >= .51) {
           audit.progress = Number(effect.userData.ruptureProgress)
-          scene.gl.render(scene.scene, scene.camera)
           audit.shot = canvas.toDataURL('image/png').split(',')[1]!
-          return
+          scene.scene.onAfterRender = previous
         }
-        if (performance.now() < expires) requestAnimationFrame(observe)
       }
-      requestAnimationFrame(observe)
     }, { world, module })
     if (mouseTarget) await page.mouse.click(mouseTarget.x, mouseTarget.y)
     else await page.keyboard.press('Enter')

@@ -1,0 +1,24 @@
+// Guion suelto de Claude, tal cual. Es .txt para que el control de estilo no lo mire.
+// <bundle>: el motor empaquetado en un .mjs a partir de src/game/index.ts.
+// Caza estados imposibles jugada a jugada: node caza.js <bundle> <parte> <partes> <segundos>
+(async()=>{const G=await import(process.argv[2]);const {STARTER_DECKS,CARD_BY_ID,createMatch,chooseNextAiAction,applyAction,maximumPieceHealth}=G
+const part=+process.argv[3],parts=+process.argv[4],end=Date.now()+1000*+process.argv[5];const seen=new Map(),n=STARTER_DECKS.length;let games=0,acts=0
+const zones=s=>{const m=new Map();const put=(id,c,z)=>{if(!m.has(id))m.set(id,[]);m.get(id).push([c,z])};for(const o of['player','ai']){const p=s.players[o];for(const c of p.hand)put(c.instanceId,c.cardId,o+'·mano');for(const c of p.deck)put(c.instanceId,c.cardId,o+'·mazo');for(const c of p.discard)put(c.instanceId,c.cardId,o+'·cementerio');for(const c of p.resources)put(c.instanceId,c.cardId,o+'·fuentes');if(p.preparedReaction)put(p.preparedReaction.instanceId,p.preparedReaction.cardId,o+'·reacción')}for(const b of s.board)put(b.instanceId,b.cardId,'tablero·'+b.owner);return m}
+const note=(k,x)=>{const v=seen.get(k)||{n:0,x};v.n++;seen.set(k,v)}
+const nm=id=>CARD_BY_ID[id]?.name??id
+let g=part
+while(Date.now()<end){const a=g%n,b=(a+1+Math.floor(g/n)*3)%n,seed=(g*7919+17)>>>0;g+=parts;games++
+ let s=createMatch(STARTER_DECKS[a],STARTER_DECKS[b],seed),z=zones(s),skip=new Set(),tries=0
+ for(let i=0;i<1500&&!s.winner&&Date.now()<end+4000;i++){const me=s.pendingDecisions?.[0]?.playerId??s.pendingSpark?.playerId??s.activePlayer
+  let act,r;try{act=chooseNextAiAction(s,skip,'normal',me);r=applyAction(s,act)}catch(e){note('EXCEPCIÓN '+e.message.slice(0,90),[a,b,seed,i,act]);break}
+  const card=act.cardInstanceId?s.players[me].hand.find(c=>c.instanceId===act.cardInstanceId)?.cardId:(act.attackerId||act.pieceId)?s.board.find(c=>c.instanceId===(act.attackerId||act.pieceId))?.cardId:s.players[me].commanderId
+  if(!r.ok){note('RECHAZADA '+act.type+' '+nm(card)+': '+r.error.message,[a,b,seed,i]);skip.add(act.cardInstanceId??act.attackerId??act.pieceId??act.type);if(++tries>6){const e=applyAction(s,{type:'end-turn',playerId:me});if(!e.ok){note('ATASCO '+act.type+' '+e.error.message,[a,b,seed,i]);break}s=e.state;z=zones(s);skip=new Set();tries=0}continue}
+  acts++;const w=zones(r.state)
+  for(const[id,[[c,zo]]]of z)if(!w.has(id)&&CARD_BY_ID[c]&&!/^(token|guardada|ficha|temp-)/.test(id)&&[...w.values()].filter(l=>l[0][0]===c).length<[...z.values()].filter(l=>l[0][0]===c).length)note('DESAPARECE ['+zo.replace(/player|ai/,'')+'] tras '+act.type+' '+(act.type==='end-turn'?nm(c):nm(card)+' · '+CARD_BY_ID[c].type),[a,b,seed,i,id])
+  for(const[id,l]of w)if(l.length>1)note('DUPLICADA '+nm(l[0][0])+' '+l.map(x=>x[1]).join('+')+' tras '+act.type+' '+nm(card),[a,b,seed,i,id])
+  const oc=new Set();for(const p of r.state.board){const k=p.position.x+','+p.position.y;if(oc.has(k))note('MISMA CASILLA tras '+act.type+' '+nm(card),[a,b,seed,i,p.cardId]);oc.add(k);if(!(p.currentHealth>0))note('SIN VIDA '+nm(p.cardId)+' tras '+act.type+' '+nm(card),[a,b,seed,i]);if(maximumPieceHealth&&p.currentHealth>maximumPieceHealth(p))note('VIDA DE MÁS '+nm(p.cardId)+' '+p.currentHealth+'/'+maximumPieceHealth(p)+' tras '+act.type+' '+nm(card),[a,b,seed,i]);if(p.position.x<0||p.position.x>7||p.position.y<0||p.position.y>7)note('FUERA '+nm(p.cardId),[a,b,seed,i])}
+  if(act.type==='end-turn')skip=new Set(),tries=0
+  if(r.state===s){note('SIN EFECTO '+act.type+' '+nm(card),[a,b,seed,i]);break}
+  s=r.state;z=w
+ }}
+console.log(JSON.stringify({games,acts,seen:[...seen]}))})()
