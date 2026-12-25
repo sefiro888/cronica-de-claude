@@ -1,5 +1,5 @@
 Heraldo de los Reyes · 2/3
-  «Al entrar, otra unidad aliada gana +1 Ataque hasta final del turno.»
+  «Al entrar, otra unidad aliada gana +1 Ataque hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
 
 Arquitecto del Laberinto · 2/4
@@ -27,19 +27,19 @@ Vigía de la Arena · 1/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 El Último Desafío · hechizo
-  «Una unidad aliada gana +3 Ataque hasta final de turno y escudo 2.»
+  «Una unidad aliada gana +3 Ataque hasta el final del turno y escudo 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +3, aliada.shielded +2
 
 Carga del Rey · hechizo
-  «Una unidad aliada gana +2 Movimiento hasta final de turno.»
+  «Una unidad aliada gana +2 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2
 
 Grito de la Arena · hechizo
-  «Una unidad aliada gana +2 Ataque hasta final de turno.»
+  «Una unidad aliada gana +2 Ataque hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2
 
 Cerrar el Pasaje · hechizo
-  «Una unidad enemiga pierde 2 Movimiento hasta final de su próximo turno, mínimo 0.»
+  «Una unidad enemiga pierde 2 de Movimiento en su próximo turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.freno +2
 
 Furia del Campeón · hechizo
@@ -47,11 +47,11 @@ Furia del Campeón · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2
 
 Rugido del Laberinto · hechizo
-  «Tus unidades ganan +2 Ataque hasta final de turno.»
+  «Tus unidades ganan +2 Ataque hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2, otra.ataque +2
 
 La Gran Embestida · hechizo
-  «Tus unidades ganan +2 Movimiento y Perforar hasta final de turno.»
+  «Tus unidades ganan +2 Movimiento y Perforar hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2, aliada.pierce +1, otra.freno -2, otra.pierce +1
 
 Puerta del Laberinto · estructura 5
@@ -63,7 +63,7 @@ Salón de los Escudos · estructura 4
   comienzo, comienzo+ → elige ally-heal +1, aliada.vida +1
 
 Corredor de Bronce · estructura 4
-  «La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.»
+  «La primera unidad aliada que mueves cada turno gana +1 Ataque hasta el final del turno.»
   avanza una aliada, avanza una aliada+ → aliada.ataque +1
 
 Gradas de los Clanes · estructura 4

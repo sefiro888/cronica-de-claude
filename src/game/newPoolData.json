@@ -6585,7 +6585,7 @@
     "resistance": 4,
     "keywords": [],
     "rules": "La desmesura de tu Hybris te quita 1 de Vida menos al final de tu turno.",
-    "flavor": "«Nada en exceso», pone en el brocal, en letra pequeña.",
+    "flavor": "“Nada en exceso”, pone en el brocal, en letra pequeña.",
     "unique": false,
     "effects": [
       {
@@ -7540,7 +7540,7 @@
     "movement": 1,
     "keywords": [],
     "rules": "La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.",
-    "flavor": "«El charco está vacío», dijo el que iba delante.",
+    "flavor": "“El charco está vacío”, dijo el que iba delante.",
     "unique": false,
     "effects": [
       {
@@ -9375,7 +9375,7 @@
     },
     "keywords": [],
     "rules": "Inflige 2 de daño a una pieza enemiga. Si controlas una estructura, inflige 1 más.",
-    "flavor": "«Esta ya está bien apretada», fue lo último que dijo.",
+    "flavor": "“Esta ya está bien apretada”, fue lo último que dijo.",
     "unique": false,
     "effects": [
       {
@@ -10722,7 +10722,7 @@
     "movement": 2,
     "keywords": [],
     "rules": "Al entrar en juego, otra unidad aliada gana +1 Ataque hasta el final del turno.",
-    "flavor": "Nunca ha dicho «adelante». Dice «detrás de mí».",
+    "flavor": "Nunca ha dicho “adelante”. Dice “detrás de mí”.",
     "unique": false,
     "effects": [
       {

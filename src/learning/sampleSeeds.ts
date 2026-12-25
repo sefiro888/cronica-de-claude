@@ -8,7 +8,7 @@ import type { FactionId } from '../game'
  */
 export const SAMPLE_SEEDS: Readonly<Record<FactionId, readonly [seed: number, rival: FactionId]>> = {
   fury: [40453, 'fimbul'],
-  samsara: [43741, 'fimbul'],
+  samsara: [11480, 'colosos'],
   goblins: [41855, 'samsara'],
   minotauros: [30545, 'corsarios'],
   arcane: [55426, 'kalevala'],

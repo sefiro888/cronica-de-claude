@@ -15,7 +15,7 @@ Vigía del Horizonte · 2/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Constructor de Estandartes · 2/3
-  «Al entrar, otra unidad aliada gana +1 Movimiento hasta final de turno.»
+  «Al entrar, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
 
 Heraldo de las Tribus · 3/4
@@ -41,7 +41,7 @@ Flecha en Movimiento · hechizo
   entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
 
 Rumbo al Horizonte · hechizo
-  «Una unidad aliada gana +2 Movimiento hasta final de turno.»
+  «Una unidad aliada gana +2 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2
 
 Vuelta entre Hierbas · hechizo
@@ -110,7 +110,7 @@ Señor de las Grandes Llanuras · 5/5
   «Impulso. Tus otras unidades en marcha tienen +1 Ataque.»
 
 Estandarte del Viento · estructura 3
-  «La primera unidad aliada que mueves cada turno gana +1 Ataque hasta final de turno.»
+  «La primera unidad aliada que mueves cada turno gana +1 Ataque hasta el final del turno.»
   avanza una aliada, avanza una aliada+ → aliada.ataque +1
 
 Alarma de la Caravana · hechizo

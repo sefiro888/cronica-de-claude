@@ -2584,7 +2584,7 @@
       }
     },
     "rules": "Retirada: tras atacar, puede retroceder una casilla.",
-    "flavor": "Nueve tribus, nueve lenguas y un solo «vámonos».",
+    "flavor": "Nueve tribus, nueve lenguas y un solo “vámonos”.",
     "keywords": [],
     "collectorNumber": 706,
     "aiTags": [
@@ -3206,7 +3206,7 @@
       }
     },
     "rules": "Carga: +1 Ataque durante el ataque.",
-    "flavor": "Solo dicta dos sentencias: «otra vez» y «basta».",
+    "flavor": "Solo dicta dos sentencias: “otra vez” y “basta”.",
     "keywords": [],
     "collectorNumber": 723,
     "aiTags": [

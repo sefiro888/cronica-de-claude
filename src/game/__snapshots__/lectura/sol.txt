@@ -114,7 +114,7 @@ Ceniza del Cuarto Sol · hechizo
   entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -2, lado.vida -2, lejos.vida -2
   entra entre moribundas, entra entre moribundas+ → cerca cae, lado.vida -2, lejos.vida -2, rival.descarte +1
 
-Cinco Rayos Un Solo Ocaso · hechizo
+Cinco Rayos, Un Solo Ocaso · hechizo
   «Sacrificio: inflige 3 de daño a todas las unidades enemigas. Roba 1 carta.»
   entra, entra+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, cerca.vida -3, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, tu.sol +1
   entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, tu.sol +1, rival.descarte +1
