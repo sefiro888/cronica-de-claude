@@ -116,4 +116,11 @@ describe('void · cartas', () => {
     const after = kit.deploy(table([id]), id, 3);
     expect(kit.pending(after)).toMatchObject({ kind: 'scry', amount: 1 });
   });
+
+  it.each([
+    ['rokan-mide-la-sombra-del-portal', 1],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
 });
