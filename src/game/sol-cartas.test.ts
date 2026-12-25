@@ -168,4 +168,30 @@ describe('sol · cartas', () => {
     const after = kit.deploy(table([id]), id, 3);
     expect(getValidMoves(after, 'mano-0').length).toBeGreaterThan(0);
   });
+
+  it.each([
+    ['calzada-de-la-laguna', 2],
+  ] as const)('%s cura solo al Nexo aliado al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5)]);
+    const after = kit.endTurn(before);
+    expect(after.players.player.nexusHealth - before.players.player.nexusHealth).toBe(amount);
+    expect(after.players.ai.nexusHealth).toBe(before.players.ai.nexusHealth);
+  });
+
+  it.each([
+    ['tejedora-de-plumas', 2],
+  ] as const)('%s protege a la aliada herida al cerrar el turno', (id, amount) => {
+    const before = table([], [kit.unit('origen', id, 'player', 3, 5), kit.unit('herida', 'oso-forestal', 'player', 0, 7, { currentHealth: 1 }), kit.unit('rival', 'oso-forestal', 'ai', 0, 0, { currentHealth: 1 })]);
+    const after = kit.endTurn(before);
+    expect(kit.shieldOf(after, 'herida')).toBe(amount);
+    expect(kit.shieldOf(after, 'rival')).toBe(0);
+  });
+
+  it.each([
+    ['red-de-chinampas', 2],
+  ] as const)('%s roba las primeras cartas del mazo en orden', (id, amount) => {
+    const before = table([id]);
+    const after = kit.cast(before, id);
+    expect(kit.handIds(after)).toEqual([...kit.handIds(before).slice(1), ...before.players.player.deck.slice(0, amount).map(card => card.cardId)]);
+  });
 });
