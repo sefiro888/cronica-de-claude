@@ -1,6 +1,5 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { LEGENDS_WITHOUT_FULL_ART } from '../pages/album/legendArt'
 import { CARDS } from './cards'
 import { PLAYABLE_FACTIONS } from './factions'
 import { LEGENDS, LEGEND_CARDS, legendEpithet } from './legends'
@@ -19,9 +18,7 @@ describe('leyendas de los pueblos', () => {
     expect(new Set(Object.values(LEGENDS).map((legend) => legend.epithet)).size).toBe(LEGEND_CARDS.length)
   })
 
-  it('la sala solo pide la lámina completa a las que la tienen', () => {
-    for (const card of LEGEND_CARDS) {
-      expect(existsSync(`public/assets/cards/art-full/${card.id}.webp`), card.id).toBe(!LEGENDS_WITHOUT_FULL_ART.has(card.id))
-    }
+  it('todas tienen la lámina completa que pide su sala', () => {
+    for (const card of LEGEND_CARDS) expect(existsSync(`public/assets/cards/art-full/${card.id}.webp`), card.id).toBe(true)
   })
 })
