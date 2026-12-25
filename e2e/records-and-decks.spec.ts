@@ -38,7 +38,8 @@ test('repetir una partida desde el historial navega con la misma semilla', async
 
   await page.goto('/decks')
   await page.getByRole('button', { name: '↻ Repetir' }).first().click()
-  await expect(page).toHaveURL(/\/battle\?seed=7777$/)
+  // Y con el mismo líder enfrente: sin él, repetir ya no sería la misma partida.
+  await expect(page).toHaveURL(/\/battle\?seed=7777&rival=[\w-]+$/)
   await expect(page.getByRole('heading', { name: 'Tu mano inicial' })).toBeVisible({ timeout: 20000 })
 })
 
