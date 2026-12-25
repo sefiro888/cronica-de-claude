@@ -1,4 +1,5 @@
 import type { FactionId } from '../game'
+import { LEADER_QUOTES } from './leaderQuotes'
 
 /**
  * Lo que te dice cada comandante cuando ya os conocéis (idea G24). Textos
@@ -39,3 +40,6 @@ export const RIVAL_VOICES: Readonly<Record<FactionId, Readonly<Record<RivalMomen
   alba: { back: 'Perdimos juntos y juntos hemos vuelto.', proud: 'No lo celebramos: brindamos por los dos bandos.', yields: 'Tu gesta también merece escribirse.' },
   grillete: { back: 'Tengo tu deuda anotada en la piel.', proud: 'Dos de los tuyos ahora beben conmigo.', yields: 'Trato cerrado. Pagas tú la próxima.' },
 }
+
+/** La voz de quien tienes delante: la del pueblo si manda su primer comandante; si no, la suya. */
+export const rivalVoice = (faction: FactionId, commanderId = ''): Readonly<Record<RivalMoment, string>> => LEADER_QUOTES[commanderId] ?? RIVAL_VOICES[faction]

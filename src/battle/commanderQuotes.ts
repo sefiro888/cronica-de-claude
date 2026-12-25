@@ -1,4 +1,5 @@
 import type { FactionId } from '../game'
+import { LEADER_QUOTES } from './leaderQuotes'
 
 /**
  * Frases de los comandantes, con la voz de su facción. Textos originales del
@@ -130,10 +131,13 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
   },
 }
 
-/** Elige una frase estable para un evento: el mismo id siempre da la misma. */
-export const quoteFor = (faction: FactionId, moment: QuoteMoment, eventId: string, own: readonly string[] = []): string => {
+/**
+ * Elige una frase estable para un evento: el mismo id siempre da la misma. Las
+ * del pueblo son del primer comandante; el segundo trae las suyas.
+ */
+export const quoteFor = (faction: FactionId, moment: QuoteMoment, eventId: string, own: readonly string[] = [], commanderId = ''): string => {
   // Las frases propias del comandante, ya ganadas, cuentan doble: que se note que son suyas.
-  const options = [...FACTION_QUOTES[faction][moment], ...own, ...own]
+  const options = [...(LEADER_QUOTES[commanderId] ?? FACTION_QUOTES[faction])[moment], ...own, ...own]
   const seed = [...eventId].reduce((sum, char) => sum + char.charCodeAt(0), 0)
   return options[seed % options.length]!
 }

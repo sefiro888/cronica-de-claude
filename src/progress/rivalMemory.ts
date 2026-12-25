@@ -1,4 +1,4 @@
-import { RIVAL_VOICES } from '../battle/rivalVoices'
+import { rivalVoice } from '../battle/rivalVoices'
 import { CARD_BY_ID, FACTION_HABITS, HABIT_ANSWERS, STARTER_DECKS, type FactionId } from '../game'
 import type { LostGame } from '../store/aiMemory'
 import type { Tally } from '../store/keepsakes'
@@ -40,10 +40,10 @@ export interface RivalPast {
 }
 
 /** Cómo te saluda un comandante de la IA según vuestras partidas (idea G24); sin pasado no dice nada especial. */
-export const rivalGreeting = (faction: FactionId, { versus, records, lost }: RivalPast): string | undefined => {
+export const rivalGreeting = (faction: FactionId, { versus, records, lost }: RivalPast, commanderId?: string): string | undefined => {
   const tally = versus[faction]
   if (!tally?.played) return undefined
-  const voice = RIVAL_VOICES[faction]
+  const voice = rivalVoice(faction, commanderId)
   const last = records.find(({ mode, opponentDeckName }) => mode !== 'pvp' && STARTER_DECKS.find(({ name }) => name === opponentDeckName)?.faction === faction)
   const losses = tally.played - tally.won
   // Sin la última partida en el historial queda el recuento, que no se recorta.
@@ -57,10 +57,10 @@ export const rivalGreeting = (faction: FactionId, { versus, records, lost }: Riv
 }
 
 /** Lo que dice al caer, con cómo queda la cuenta. `versus` ya incluye la partida que acaba de terminar. */
-export const rivalFarewell = (faction: FactionId, versus: Versus): string => {
+export const rivalFarewell = (faction: FactionId, versus: Versus, commanderId?: string): string => {
   const tally = versus[faction]
   const score = !tally || tally.played < 2 ? ''
     : tally.won * 2 === tally.played ? ` Estamos empatados a ${tally.won}.`
       : ` Vamos ${tally.won} a ${tally.played - tally.won}.`
-  return `${RIVAL_VOICES[faction].yields}${score}`
+  return `${rivalVoice(faction, commanderId).yields}${score}`
 }

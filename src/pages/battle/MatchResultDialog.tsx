@@ -183,7 +183,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           <small>{practice ? `Prueba desde el turno ${props.practiceTurn}` : 'La crónica ha concluido'}</small>
           <h2>{won ? 'Victoria' : 'Derrota'}</h2>
           <p>{props.finale ? finaleLine(props.finale, props.me) : outcomeLine(props.match, won)}</p>
-          {won && !practice && !props.isPvp && rival && <p className={heroStyles.farewell} data-testid="despedida-rival"><b>{rival.name}:</b> «{rivalFarewell(rival.faction, kept)}»</p>}
+          {won && !practice && !props.isPvp && rival && <p className={heroStyles.farewell} data-testid="despedida-rival"><b>{rival.name}:</b> «{rivalFarewell(rival.faction, kept, rival.id)}»</p>}
           {habit && <p className={heroStyles.habit} data-testid="mania-descubierta"><b>Le has pillado la manía.</b> {habit.tell} <em>{habit.answer}</em></p>}
           <div className={styles.resultStats}>
             <div><strong>{props.match.turn}</strong><span>Turnos</span></div>

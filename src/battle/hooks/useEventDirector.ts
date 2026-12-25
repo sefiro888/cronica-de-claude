@@ -267,7 +267,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
         const faction = commanderId ? COMMANDER_BY_ID[commanderId]?.faction : undefined
         if (!commanderId || !faction) return
         const voices = unlockedVoices(commanderId, useProgress.getState().commanderWins[commanderId] ?? 0, moment)
-        setQuote({ key: currentEvent.id, owner, text: quoteFor(faction, moment, currentEvent.id, voices) })
+        setQuote({ key: currentEvent.id, owner, text: quoteFor(faction, moment, currentEvent.id, voices, commanderId) })
       }
       if (currentEvent.cast?.kind === 'power' && (currentEvent.actorId === 'player' || currentEvent.actorId === 'ai')) speak(currentEvent.actorId, 'power')
       else if (currentEvent.type === 'nexus-damage' && (currentEvent.amount ?? 0) >= HURT_QUOTE_DAMAGE && currentEvent.targetId?.endsWith('-nexus') && !currentEvent.id.includes(REPLAY_MARK)) {

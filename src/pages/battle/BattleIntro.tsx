@@ -33,7 +33,7 @@ interface BattleIntroProps {
  */
 export function BattleIntro({ own, rival, onDone, ownTitle, ownName, rivalName, rivalTitle, seed = 0 }: BattleIntroProps) {
   // Contra otra persona no hay recuerdos de la IA que valgan.
-  const past = useRivalPast(rivalName ? undefined : rival?.faction)
+  const past = useRivalPast(rivalName ? undefined : rival?.faction, rival?.id)
   // Dos pueblos con historia se hablan de lo suyo; si además te recuerda, una partida cada cosa.
   const bond = rival && talkBetween(own.faction, rival.faction)
   const talk = past.greeting && seed % 2 ? undefined : bond
