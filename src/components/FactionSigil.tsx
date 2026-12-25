@@ -169,12 +169,9 @@ export function FactionSigil({
 }: FactionSigilProps) {
   const label = title ?? `Símbolo de ${FACTION_LABELS[faction]}`;
   const classes = [styles.sigil, styles[size], styles[faction], className].filter(Boolean).join(' ');
-  const relief = ['forja', 'marea', 'bestiario', 'plaga', 'sol', 'goblins', 'tercios', 'kalevala',
-    'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'].includes(faction);
   return (
     <span
       className={classes}
-      data-relief={relief || undefined}
       style={{ '--sigil-color': FACTION_BY_ID[faction].accentColor } as CSSProperties}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : label}

@@ -15,9 +15,8 @@ describe('emblemas de facción', () => {
     expect(screen.getByRole('img', { name: 'Símbolo de Fimbul' })).toBeVisible()
   })
 
-  it('mantiene completo el relieve asimétrico y evita anuncios decorativos', () => {
+  it('evita anuncios decorativos', () => {
     const { container } = render(<FactionSigil faction="marea" decorative />)
-    expect(container.firstElementChild).toHaveAttribute('data-relief', 'true')
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true')
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
@@ -25,11 +24,10 @@ describe('emblemas de facción', () => {
   it('usa la ilustración de las facciones incorporadas recientemente', () => {
     const { container, rerender } = render(<FactionSigil faction="goblins" />)
     for (const faction of ['goblins', 'tercios', 'kalevala', 'orcos', 'corsarios',
-      'hongos', 'enanos', 'centauros', 'minotauros', 'colosos'] as const) {
+      'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete'] as const) {
       rerender(<FactionSigil faction={faction} />)
       expect(container.querySelector('img')).toHaveAttribute('src', expect.stringContaining(`sigil-${faction}.webp`))
       expect(container.querySelector('svg')).not.toBeInTheDocument()
-      expect(container.firstElementChild).toHaveAttribute('data-relief', 'true')
     }
   })
 })

@@ -1,6 +1,8 @@
 """Emblemas 3D de los modos de juego: retratos con fondo transparente.
 
 blender -b -P emblemas.py -- <carpeta de salida> <nombre|todos> [lado] [muestras]
+«todos» son los seis de los modos; `alba` y `grillete` son los sigilos de esos
+dos pueblos (public/assets/factions/sigil-*.webp).
 Comparten las piezas del taller de obstáculos; aquí no se hornea nada: se
 fotografía la malla densa con luz de estudio.
 """
@@ -274,6 +276,73 @@ def coleccion():
         coloca(nuevos(f), (x, -.10 + .05 * i, -.14 - abs(x) * .18), (.14, a, 0))
 
 
+def pua(mat, a, r0, r1, w, g, y=0., cola=.05):
+    """Rayo de sección en rombo que sale del centro con ángulo `a`."""
+    k = Vector((math.cos(a), 0, math.sin(a))); q = Vector((-math.sin(a), 0, math.cos(a))); f = Vector((0, 1, 0))
+    c = Vector((0, y, 0)); bm = bmesh.new()
+    izq, der, del_, det, pico, fin = (bm.verts.new(c + v) for v in (k * r0 - q * w, k * r0 + q * w, k * r0 - f * g, k * r0 + f * g, k * r1, k * (r0 - cola)))
+    for cara in ((izq, del_, pico), (del_, der, pico), (der, det, pico), (det, izq, pico), (del_, izq, fin), (der, del_, fin), (det, der, fin), (izq, det, fin)): bm.faces.new(cara)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = taller._obj(bm, mat)
+    for p in o.data.polygons: p.use_smooth = False
+    return o
+
+
+def alba():
+    """Sigilo de los Campeones del Alba: el sol que asoma, con la estrella de los pueblos dentro."""
+    # Los rayos son planos: en metal puro reflejaban el cielo azul del estudio y salían grises.
+    O, C = oro(), pbr('oroclaro', (1., .60, .16), .30, .35, .10, borde=(1, .92, .62), sucio=(.55, .22, .03), emi=(1., .48, .10), fuerza=.16)
+    N, L = pbr('noche', (.010, .035, .16), .22, .35, .25, borde=(.10, .26, .80), sucio=(.004, .010, .05)), gema((1., .52, .10), 7.)
+    F = (PI / 2, 0, 0)
+    torno(N, [(.01, .02), (.30, .02), (.40, .0), (.42, -.04), (.2, -.05), (.01, -.05)], rot=F, lados=96)
+    anillo(O, .455, .062, rot=F, seg=96, lados=16); anillo(C, .355, .017, (0, -.035, 0), F, seg=96)
+    anillo(L, .525, .026, (0, .015, 0), F, seg=96)
+    for i in range(16):
+        a = PI / 2 + 2 * PI * i / 16
+        pua(C, a, .565, (1., .74, .86, .74)[i % 4], (.085, .050, .068, .050)[i % 4], (.070, .040, .055, .040)[i % 4])
+        esfera(L if i % 4 == 0 else C, (.028,) * 3, (.455 * math.cos(a), -.062, .455 * math.sin(a)), sub=2)
+        if i % 2: esfera(C, (.011,) * 3, (.285 * math.cos(a), -.024, .285 * math.sin(a)), sub=2)
+    for i in range(8):
+        a = PI / 2 + 2 * PI * i / 8
+        pua(C, a, .095, (.335, .20, .27, .20)[i % 4], (.066, .040, .056, .040)[i % 4], (.085, .050, .072, .050)[i % 4], -.05, .095)
+    anillo(O, .112, .020, (0, -.135, 0), F, seg=40)
+    g = esfera(L, (.098, .07, .098), (0, -.13, 0), sub=2)
+    for p in g.data.polygons: p.use_smooth = False
+
+
+def grillete():
+    """Sigilo de los Proscritos: un grillete abierto de un tirón, con la rotura todavía al rojo."""
+    H = pbr('hierro', (.20, .205, .225), .34, 1., 1.0, borde=(.80, .82, .90), sucio=(.15, .045, .014), grano=17)
+    Q = pbr('oxido', (.34, .13, .045), .50, .8, 1.2, borde=(.85, .46, .20), sucio=(.07, .02, .006), grano=26)
+    B = gema((1., .13, .02), 8.); F = (PI / 2, 0, 0); arco = 2 * PI * .80
+    def brasa(R1, r, esc, largo):
+        # El alma del hierro, aún al rojo, sobresale un poco por los dos cortes.
+        for a in (0., largo):
+            o = anillo(B, R1, r, (0, 0, 0), (0, 0, 0), esc, seg=6, lados=10, arco=.11); o.rotation_euler = (0, 0, a - .055)
+            for j in range(5):
+                k = a + (.05 if a else -.05); s = 1 if a else -1
+                cristal(B, r * .42, r * 2.1, (R1 * math.cos(k) + (j % 2 - .5) * r * .5, R1 * math.sin(k), (j - 2) * r * esc[2] * .38), (-PI / 2 * s, 0, k), lados=5)
+    def aro():
+        anillo(H, .46, .056, esc=(1, 1, 3.1), seg=84, lados=20, arco=arco)
+        for z in (-.150, .150): anillo(H, .475, .036, (0, 0, z), seg=84, lados=12, arco=arco)
+        anillo(Q, .497, .026, esc=(1, 1, 2.2), seg=84, lados=12, arco=arco)
+        for i in range(8):
+            a = arco * (i + .5) / 8; esfera(H, (.032,) * 3, (.525 * math.cos(a), .525 * math.sin(a), 0), sub=3)
+        brasa(.46, .046, (1, 1, 3.), arco)
+    coloca(nuevos(aro), (-.16, 0, .24), (PI / 2 - .30, 0, -.42)); aro_ = -PI * .30
+    def eslabon(p, giro, canto, roto=False):
+        def f():
+            largo = 2 * PI * (.70 if roto else 1)
+            anillo(H, .125, .040, esc=(1, 1.42, 1), seg=48, lados=14, arco=largo)
+            if roto:
+                for a in (0., largo):
+                    for j in range(4): cristal(B, .024, .085, (.125 * math.cos(a) + (j % 2 - .5) * .03, .178 * math.sin(a), (j - 1.5) * .018), (PI / 2 * (-1 if a else 1), 0, a), lados=5)
+        def g(): coloca(nuevos(f), (0, 0, 0), (PI / 2, 0, canto))
+        coloca(nuevos(g), p, (0, giro, 0))
+    eslabon((.20, -.02, -.33), -.62, .35); eslabon((.36, -.02, -.50), -.86, 1.35); eslabon((.555, -.02, -.625), -1.12, .30); eslabon((.77, -.02, -.70), -1.30, 1.30); eslabon((.985, -.04, -.745), -1.45, .25, True)
+    eslabon((-.42, -.02, -.32), .55, -.35); eslabon((-.55, -.02, -.52), .42, -1.30); eslabon((-.65, -.04, -.74), .30, -.25, True)
+
+
 def foto(nombre):
     S = bpy.context.scene
     w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True
@@ -287,7 +356,7 @@ def foto(nombre):
         l = bpy.data.lights.new('a', 'AREA'); l.energy = e; l.color = c; l.size = tam; o = bpy.data.objects.new('a', l); o.location = loc; o.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); S.collection.objects.link(o)
     area((-2.6, -3.0, 3.2), 1.6, 185, (1, .84, .62)); area((3.0, -1.2, 1.2), 1.2, 80, (.42, .62, 1)); area((1.2, 3.0, 2.2), 2.0, 330, (1, .66, .32)); area((-2.8, 2.2, .4), 1.4, 190, (.30, .52, 1)); area((0, -3.4, -1.0), 2.4, 14, (1, .7, .45))
     c = bpy.data.cameras.new('c'); c.lens = 80; o = bpy.data.objects.new('c', c); S.collection.objects.link(o)
-    o.location = {'aprender': (0.5, -4.6, 3.1), 'coleccion': (-1.7, -5.2, 1.9), 'torre': (0, -6.4, 1.2), 'escaramuza': (0, -6.6, .2)}.get(nombre, (0, -6.3, 1.5)); o.rotation_euler = (Vector((0, 0, .06)) - o.location).to_track_quat('-Z', 'Y').to_euler(); S.camera = o
+    o.location = {'aprender': (0.5, -4.6, 3.1), 'coleccion': (-1.7, -5.2, 1.9), 'torre': (0, -6.4, 1.2), 'escaramuza': (0, -6.6, .2), 'alba': (0, -6.6, .3), 'grillete': (0, -6.6, .5)}.get(nombre, (0, -6.3, 1.5)); o.rotation_euler = (Vector((0, 0, .06)) - o.location).to_track_quat('-Z', 'Y').to_euler(); S.camera = o
     # Encuadre: que toda la pieza quepa con un margen fijo.
     bpy.context.view_layer.update(); inv = o.matrix_world.inverted(); mx = 0
     lim = [9, -9, 9, -9]
