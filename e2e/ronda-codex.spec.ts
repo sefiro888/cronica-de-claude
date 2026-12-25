@@ -1,11 +1,18 @@
-import { STARTER_DECKS } from '../src/game'
-
-test.skip(process.env.RUN_RONDA !== '1', 'Ronda manual de una facción')
 import { expect, test } from '@playwright/test'
+import { COMMANDERS, STARTER_DECKS } from '../src/game'
 import type { MatchState } from '../src/game'
 import type { chooseNextAiAction as Choose } from '../src/game/ai'
 import type { useMatchStore as Store } from '../src/store/match'
 import { matchStoreUrl } from './helpers/matchStoreUrl'
+
+test.skip(process.env.RUN_RONDA !== '1', 'Ronda manual de una o varias facciones')
+
+/** `RONDA_FACCION=enanos,colosos`: una partida de cada una a cada ancho. `RONDA_LIDER=2`: con su segundo comandante a 1920. */
+const FACTIONS = (process.env.RONDA_FACCION ?? 'fury').split(',')
+/** Con `RONDA_RIVAL=vecino` cada una se mide con la siguiente de la lista: así salen todos los cruces sin elegirlos a mano. */
+const rivalOf = (index: number) => process.env.RONDA_RIVAL === 'vecino'
+  ? STARTER_DECKS.find(({ faction }) => faction === FACTIONS[(index + 1) % FACTIONS.length])!.id
+  : process.env.RONDA_RIVAL ?? 'horda-ceniza-prueba'
 
 /**
  * F92 · una partida entera contra la IA en la pantalla de verdad: el rival
@@ -13,20 +20,22 @@ import { matchStoreUrl } from './helpers/matchStoreUrl'
  * lleva la misma IA pulsando jugadas legales. Si algo se atasca a mitad (una
  * elección sin respuesta, una cola que no se vacía), aquí no se llega al final.
  */
-for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FACCION ?? 'fury')+' a '+width, async ({ page }) => {
+for (const [index, faction] of FACTIONS.entries()) for (const width of [975, 1920]) test(`ronda continua de ${faction} a ${width}`, async ({ page }) => {
   test.setTimeout(900_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
   await page.setViewportSize({ width, height: width === 975 ? 810 : 1080 })
-  const deck = STARTER_DECKS.find(entry => entry.faction === (process.env.RONDA_FACCION ?? 'fury'))!
-  await page.addInitScript(({ deckId, scenario, opponentDeckId }) => {
+  const deck = STARTER_DECKS.find((entry) => entry.faction === faction)!
+  const leaders = COMMANDERS.filter((commander) => commander.faction === faction)
+  const leaderId = process.env.RONDA_LIDER === '2' && width === 1920 ? leaders.find(({ id }) => id !== deck.commanderId)!.id : deck.commanderId
+  await page.addInitScript(({ deckId, scenario, opponentDeckId, leaderId: commander }) => {
     localStorage.setItem('cronicas-nexo-howto-visto', '1')
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {
-      selectedDeckId: deckId, opponentDeckId, scenario, graphicsQuality: 'low', muted: true, reducedMotion: true,
+      selectedDeckId: deckId, opponentDeckId, scenario, commanderByDeck: { [deckId]: commander }, graphicsQuality: 'low', muted: true, reducedMotion: true,
       animationSpeed: 2, presentationPace: 'fast', aiDelayMs: 50, confirmEndTurn: false,
     }, version: 9 }))
-  }, { deckId: deck.id, scenario: process.env.RONDA_ESCENARIO ?? 'auto', opponentDeckId: process.env.RONDA_RIVAL ?? 'horda-ceniza-prueba' })
+  }, { deckId: deck.id, scenario: process.env.RONDA_ESCENARIO ?? 'auto', opponentDeckId: rivalOf(index), leaderId })
   const storeRequest = matchStoreUrl(page)
   // Cruce y semilla elegidos por cortos: con otros, la misma prueba dura el doble.
   await page.goto(`/battle?seed=${process.env.RONDA_SEMILLA ?? '18'}`)
@@ -40,7 +49,8 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
     return useMatchStore.getState().match
   }, storeUrl) as Promise<MatchState>
 
-  expect((await read()).players.player.commanderId).toBe(deck.commanderId)
+  const opening = await read()
+  expect(opening.players.player.commanderId).toBe(leaderId)
 
   const seen = new Set<number>()
   let actions = 0
@@ -76,7 +86,7 @@ for (const width of [975, 1920]) test('ronda continua de '+(process.env.RONDA_FA
   }
 
   const final = await read()
-  console.log(`RESULTADO ${deck.faction} ${width} ganador=${final.winner} turno=${final.turn} acciones=${actions} nexos=${final.players.player.nexusHealth}/${final.players.ai.nexusHealth}`)
+  console.log(`RESULTADO ${deck.faction} ${width} (${leaderId} contra ${opening.players.ai.commanderId}) ganador=${final.winner} turno=${final.turn} acciones=${actions} nexos=${final.players.player.nexusHealth}/${final.players.ai.nexusHealth}`)
   expect(final.winner).toBeTruthy()
   expect(actions).toBeGreaterThan(15)
   expect(seen.size).toBeGreaterThan(6)
