@@ -110,14 +110,14 @@ export const preloadSamples = (context: BaseAudioContext): Promise<void> => {
 }
 
 /** Carga aparte un sonido que no hace falta desde el principio. Devuelve nada si no se puede. */
-export const loadSample = async (context: BaseAudioContext, file: string): Promise<AudioBuffer | undefined> => {
+export const loadSample = async (context: BaseAudioContext, file: string, keep = true): Promise<AudioBuffer | undefined> => {
   const known = buffers.get(file)
   if (known || typeof fetch !== 'function') return known
   try {
     const response = await fetch(`${baseUrl()}assets/audio/${file}`)
     if (!response.ok) return undefined
     const buffer = await context.decodeAudioData(await response.arrayBuffer())
-    buffers.set(file, buffer)
+    if (keep) buffers.set(file, buffer)
     return buffer
   } catch {
     return undefined

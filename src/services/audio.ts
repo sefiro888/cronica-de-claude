@@ -3,6 +3,7 @@ import type { ScenarioId } from '../store/preferences'
 import { factionVoices } from './factionTimbres'
 import { loadSample, playSampleCue, preloadSamples } from './audioSamples'
 import { LOUDNESS } from './nightSound'
+import { recordedTheme } from './battleThemes'
 
 export type SoundCue =
   | 'draw'
@@ -1702,6 +1703,46 @@ export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId, scenar
   handle.sources.add(air)
   handle.sources.add(breath)
 
+  // Capas 2 y 4: el tema grabado del pueblo si lo hay; si no, o si no se puede
+  // cargar, el tono grave y la melodía sintetizados de siempre.
+  const song = recordedTheme(faction, scenario)
+  if (song) {
+    // Sin guardarlo: descomprimido ocupa 26 MB y solo suena uno a la vez.
+    void loadSample(context, song, false).then((buffer) => {
+      if (ambience !== handle) return
+      if (buffer) playSong(active, handle, buffer)
+      else playSynthMusic(active, handle, profile)
+    })
+  } else playSynthMusic(active, handle, profile)
+
+  // Capa 3: los sucesos sueltos, y los propios del escenario (mejora 244).
+  scheduleDetail(active, handle, profile.detail)
+  if (profile.extra) scheduleDetail(active, handle, profile.extra, 'extraTimer')
+  if (profile.pad) schedulePad(active, handle, profile.pad)
+}
+
+/**
+ * Un tema grabado va por la misma vía que el ambiente, así que obedece al
+ * volumen de la música, al silencio y al fundido de entrada y de salida.
+ */
+const SONG_GAIN = 0.55
+const playSong = (active: Engine, handle: AmbienceHandle, buffer: AudioBuffer): void => {
+  const { context } = active
+  const now = context.currentTime
+  const source = context.createBufferSource()
+  source.buffer = buffer
+  source.loop = true
+  const level = context.createGain()
+  level.gain.setValueAtTime(0.0001, now)
+  level.gain.exponentialRampToValueAtTime(SONG_GAIN, now + 4)
+  source.connect(level).connect(handle.bus)
+  source.start(now)
+  handle.sources.add(source)
+}
+
+const playSynthMusic = (active: Engine, handle: AmbienceHandle, profile: AmbienceProfile): void => {
+  const { context } = active
+  const now = context.currentTime
   // Capa 2: el tono grave del lugar.
   for (const [index, semitones] of profile.drone.intervals.entries()) {
     const voice = context.createOscillator()
@@ -1713,16 +1754,11 @@ export const startAmbientMusic = (theme: MusicTheme, faction?: FactionId, scenar
     filter.type = 'lowpass'
     filter.frequency.value = 420 + index * 180
     voiceGain.gain.value = profile.drone.gain / (index + 1)
-    voice.connect(filter).connect(voiceGain).connect(bus)
+    voice.connect(filter).connect(voiceGain).connect(handle.bus)
     voiceGain.connect(active.reverb)
     voice.start(now)
     handle.sources.add(voice)
   }
-
-  // Capa 3: los sucesos sueltos, y los propios del escenario (mejora 244).
-  scheduleDetail(active, handle, profile.detail)
-  if (profile.extra) scheduleDetail(active, handle, profile.extra, 'extraTimer')
-  if (profile.pad) schedulePad(active, handle, profile.pad)
 
   // Capa 4: la musica. Entra con el primer silencio ya cumplido, no de golpe
   // al abrir la partida: lo primero que se oye es el sitio, y el tema llega
