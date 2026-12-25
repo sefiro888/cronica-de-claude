@@ -159,4 +159,11 @@ describe('fury · cartas', () => {
     const after = kit.act(kit.field({ faction: 'fury', player: { nexusHealth: 15, commanderId: 'kaela-corazon-caldera' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(kit.get(after, 'r').currentHealth).toBe(18);
   });
+
+  it.each([
+    ['damas-el-minero-de-brasas', 2],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
 });
