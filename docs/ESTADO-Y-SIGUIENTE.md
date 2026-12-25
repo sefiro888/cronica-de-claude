@@ -2,10 +2,32 @@
 
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
-## Segunda revisión de la rama de Codex (25 de diciembre de 2026, Claude) — VIGENTE
+## Lo de Codex ya está dentro (25 de diciembre de 2026, Claude) — VIGENTE
+
+Encargo del propietario: terminar todo lo que Codex dejó a medias **menos las ilustraciones**, que son para Gemini y ChatGPT, y
+darle una lista de mejoras nuevas. La lista está en [IDEAS-FUTURAS-2026-12-25.md](IDEAS-FUTURAS-2026-12-25.md) (H1–H30): **no se
+empieza ninguna hasta que diga cuáles**.
+
+- **Juntada `codex/arte-y-escenarios` (`a8875cd7`)** en `main` con una unión normal: 69 láminas de los seis pueblos fundadores,
+  19 retratos de comandante (en `docs/arte-conceptual/segundos-comandantes`), tres temas de batalla, guías y 1.309 casos de cartas.
+- **Fuera**: `src/i18n/en` (inglés descartado). `e2e/nexus-wear` y `e2e/scenario-evolution` se quedan como estaban en `main`.
+- **18 cuadrados reencuadrados** desde su lámina con `tools/arte/encuadre.py` y sus miniaturas rehechas: ya no hay caras cortadas.
+- **El escenario de Arcano** se llamaba «Aether Citadel»: ahora, «Ciudadela del Éter».
+- **28 fotos de referencia de escenario** (F93) rehechas a hora fija, sin fiestas y sin rótulos: dos pasadas seguidas idénticas. Se
+  guardan en `e2e/escenarios-referencia.spec.ts-snapshots/` (fuera de Git: dependen de cada equipo). Para comprobarlas,
+  `RUN_REFERENCIAS=1 npx playwright test escenarios-referencia`; para rehacerlas, con `--update-snapshots`.
+- **Dos pruebas con más margen** (`goblins-matches`, `sampleMatch`): juegan partidas enteras y con el equipo cargado se quedaban sin
+  tiempo. No fallaba ninguna regla.
+- **Pruebas**: tipos, estilo, 3.709 pruebas y 67 en navegador de la zona tocada, en verde.
+
+**En marcha, en este orden**: reglas y voz de los 19 comandantes, medir su equilibrio, música de Kalevala, Marea y Orcos, README y
+GAME_RULES con las reglas de hoy, los 21 pueblos que faltaban de la ronda en navegador, y peso y fluidez.
+**Para Gemini o ChatGPT**: 22 láminas del bestiario y 76 láminas grandes.
+
+## Segunda revisión de la rama de Codex (25 de diciembre de 2026, Claude) — HECHA el mismo día
 
 El propietario pidió revisar `codex/arte-y-escenarios` hasta `a8875cd7`, empezando por su `TRASPASO-CODEX-PARA-CLAUDE.md`.
-**Decisión suya: el inglés (bloque 9, F100, 12.2) queda descartado.** Revisada en una copia aparte; **sin juntar todavía**.
+**Decisión suya: el inglés (bloque 9, F100, 12.2) queda descartado.** Revisada en una copia aparte; juntada después (nota de arriba).
 
 **Se puede juntar.** Ya contiene `main` entero (`320d2d0a`), así que no hay conflictos, y no toca ni una regla del juego: solo arte,
 pruebas, guías y herramientas. Tipos, estilo y compilación en verde; 3.707 pruebas pasan y las 2 que agotaron su tiempo con el

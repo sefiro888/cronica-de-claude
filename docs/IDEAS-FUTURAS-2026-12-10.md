@@ -139,7 +139,7 @@ Numeración F1–F100 para no chocar con la de la checklist.
 ## Calidad y entrega
 
 - 🟢 F92 (hecha el 24 dic.: `e2e/partida-completa.spec.ts`) · Prueba automática de una partida completa contra la IA hasta el final.
-- 🟡 F93 (encargada a Codex el 24 dic.) · Prueba de capturas que avise si un escenario cambia de aspecto sin querer.
+- 🟢 F93 · Prueba de capturas que avise si un escenario cambia de aspecto sin querer.
 - 🟢 F94 (hecha el 23 dic.) · Versión del juego visible en Ajustes, para reportar fallos.
 - 🟢 F95 (hecha el 23 dic.) · Prueba automática de accesibilidad en las páginas principales.
 - ⛔ F96 (descartada: el juego es solo para PC) · Prueba en un móvil lento simulado.

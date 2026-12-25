@@ -10,6 +10,14 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    date: '25 de diciembre de 2026',
+    title: 'Los pueblos fundadores estrenan ilustración',
+    items: [
+      'Sesenta y nueve cartas de Arcano, Naturaleza, Furia, Orden, Sombra y Vacío tienen dibujo nuevo, con mucho más detalle: se nota en la mesa, en el Álbum y, sobre todo, al abrirlas a tamaño completo.',
+      'El escenario de Arcano ya tiene su nombre en español: la Ciudadela del Éter.',
+    ],
+  },
+  {
     date: '24 de diciembre de 2026',
     title: 'Cada criatura vale lo que cuesta',
     items: [

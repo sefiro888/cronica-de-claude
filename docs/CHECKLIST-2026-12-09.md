@@ -381,3 +381,12 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 306. 🟢 La IA amontonaba sus criaturas en la columna izquierda
 307. 🟢 Dos ejércitos de la IA se quedaban mirándose hasta el turno cien
 308. 🟢 En una ventana de 975 px la mano salía cortada por abajo y no se leían Ataque ni Vida (visto por Codex)
+309. 🟢 Juntado el trabajo de Codex: 69 láminas, 19 retratos de comandante, tres temas, guías y 1.309 casos de cartas
+310. 🟢 18 cartas enseñaban en la mesa un trozo sin cara: reencuadradas desde su lámina
+311. 🟢 El escenario de Arcano tenía el nombre en inglés: ahora «Ciudadela del Éter»
+312. 🟢 Fotos de referencia de los 28 escenarios a hora fija: avisan si uno cambia de aspecto sin querer (F93)
+313. 🟡 Segundo comandante de los 19 pueblos que solo tenían uno: reglas, voz, retrato y pruebas
+314. 🟡 Música propia de Kalevala, Marea y Orcos: nivelar y que suene en sus batallas
+315. 🟡 README y GAME_RULES con las reglas de hoy
+316. 🔴 22 láminas del bestiario y 76 láminas grandes (para Gemini o ChatGPT)
+317. 🔴 Mejoras nuevas H1–H30: esperan a que el propietario elija

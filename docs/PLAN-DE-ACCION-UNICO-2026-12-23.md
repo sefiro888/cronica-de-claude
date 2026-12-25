@@ -418,7 +418,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 - 🟡 11.1 (F92–F99) Calidad que se comprueba sola:
   - prueba de una partida completa contra la IA (hecha: `e2e/partida-completa.spec.ts`);
-  - capturas de referencia por escenario (pendiente: encargado a Codex el 24 dic.);
+  - capturas de referencia por escenario (**hecho el 25 dic.**: 28 fotos a hora fija, `e2e/escenarios-referencia.spec.ts`);
   - versión visible en Ajustes;
   - prueba de accesibilidad;
   - ⛔ prueba en un móvil lento simulado: el juego es solo para PC (propietario, 23 dic.);
