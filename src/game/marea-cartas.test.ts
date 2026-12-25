@@ -148,4 +148,11 @@ describe('marea · cartas', () => {
     const after = kit.act(kit.field({ faction: 'marea', player: { nexusHealth: 15, commanderId: 'nerith-voz-de-la-resaca' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(after.players.player.nexusHealth).toBe(18);
   });
+
+  it.each([
+    ['liron-el-cartografo-de-olas', 1],
+  ] as const)('%s abre el escrutinio impreso al entrar', (id, amount) => {
+    const after = kit.deploy(table([id]), id, 3);
+    expect(kit.pending(after)).toMatchObject({ kind: 'scry', owner: 'player', amount });
+  });
 });
