@@ -18,6 +18,7 @@ const improved = (before: BoardPiece, after: BoardPiece): boolean =>
   after.attackModifier > before.attackModifier
   || (after.permanentAttackBonus ?? 0) > (before.permanentAttackBonus ?? 0)
   || (after.grantedKeywords?.length ?? 0) > (before.grantedKeywords?.length ?? 0)
+  || Boolean(after.grantedGuard && !before.grantedGuard)
   || Boolean(after.grantedPetardazo && !before.grantedPetardazo)
   || (before.attackedThisTurn && !after.attackedThisTurn)
   || (before.movedThisTurn && !after.movedThisTurn)

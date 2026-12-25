@@ -75,6 +75,16 @@ const REASON_TITLES: Readonly<Record<string, string>> = {
   'hatchling-health': 'Elige qué Cría gana +0/+2',
   'law-prey': 'Elige a quién devora',
   'pile-return': 'Elige sobre qué Despojos vuelve',
+  'gate-exit': 'Elige quién cruza la galería',
+  'frost-anchor': 'Elige dónde cae el ancla',
+  'swap-first': 'Elige a la primera que cruza',
+  'swap-second': 'Elige con quién cambia de sitio',
+  'clay-bull': 'Elige quién será el toro',
+  eclipse: 'Elige a quién oculta el eclipse',
+  evacuate: 'Elige a quién evacúas',
+  names: 'Elige a qué Campeón nombras',
+  'beast-call': 'Elige qué criatura acude',
+  'open-cell': 'Elige a quién abres la celda',
   'champion-call': 'Elige a qué Campeón llamas',
   'dwarf-safe-path': 'Elige la casilla del camino seguro',
   'corsair-boarding': 'Puedes mover una casilla a la unidad',
@@ -97,6 +107,14 @@ const REASON_NOTES: Readonly<Record<string, string>> = {
   'ally-petardazo': 'Cuando sea destruida, hará 2 de daño a todas las unidades de al lado, también a las tuyas.',
   ambush: 'Podrá moverse este mismo turno.',
   'pile-return': 'Los devora al llegar: +1 de Ataque y +1 de Vida para siempre.',
+  'gate-exit': 'Aparece junto a una de tus puertas y gana escudo.',
+  'frost-anchor': 'Gana escudo 3, y las enemigas que tenga al lado se congelan 1 turno.',
+  'swap-first': 'Después eliges con quién intercambia la casilla.',
+  'clay-bull': 'Tendrá Guardia para siempre: las enemigas que la tengan al alcance deben atacarla a ella primero.',
+  evacuate: 'Vuelve a tu mano y su casilla estalla: 4 de daño a cada unidad enemiga de al lado.',
+  names: 'Gana 2 Gestas y escudo 3. Con 3 Gestas se convierte en Leyenda.',
+  'beast-call': 'Entra por una columna lateral de tu mitad, con sus efectos de entrada.',
+  'open-cell': 'Aparece junto a una enemiga y puede moverse y atacar este turno.',
   'law-prey': 'La unidad elegida se destruye y el Superdepredador gana su coste en Ataque y Vida, hasta +3.',
 }
 
@@ -125,7 +143,8 @@ export const decisionView = (match: MatchState | undefined, me: PlayerId, picked
   const step = decision.kind === 'line' || decision.kind === 'scry' ? decision.kind : needsCell && (chosen || !ids.length) ? 'cell' : 'piece'
   const axes = [...new Set(options.flatMap((option) => option.axis ? [option.axis] : []))]
   const cells = step === 'cell' ? options.filter((option) => option.to && option.pieceId === chosen).map(({ to }) => to!) : []
-  const source = CARD_BY_ID[decision.sourceCardId] ?? COMMANDER_BY_ID[decision.sourceCardId]
+  // Un poder se resuelve con una carta virtual («<id>-power»): quien pregunta es su comandante.
+  const source = CARD_BY_ID[decision.sourceCardId] ?? COMMANDER_BY_ID[decision.sourceCardId.replace(/-power$/, '')]
   const title = (decision.reason && REASON_TITLES[decision.reason]) ?? KIND_TITLES[decision.kind]
   return {
     decision, step, candidates, picked: chosen, cells, axes,

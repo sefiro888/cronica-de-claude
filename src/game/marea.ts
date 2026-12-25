@@ -51,7 +51,8 @@ export type TidePhase = 'high' | 'low';
  * La primera ronda es Bajamar: la facción empieza colocando y moviendo, y no
  * puede rematar hasta la segunda.
  */
-export const tidePhase = (state: Pick<MatchState, 'turn'>): TidePhase => (Math.ceil(state.turn / 2) % 2 === 0 ? 'high' : 'low');
+export const tidePhase = (state: Pick<MatchState, 'turn' | 'tideShift'>): TidePhase =>
+  ((Math.ceil(state.turn / 2) + (state.tideShift ?? 0)) % 2 === 0 ? 'high' : 'low');
 
 /** ¿Estamos en la fase que pide la carta? */
 export const isTide = (state: MatchState, phase: TidePhase): boolean => tidePhase(state) === phase;

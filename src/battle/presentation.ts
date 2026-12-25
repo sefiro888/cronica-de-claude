@@ -393,7 +393,7 @@ export const endsExchange = (event: AnimationEvent): boolean =>
 
 const keywordsOf = (side: CombatSide): readonly Keyword[] => {
   const card = side.cardId ? CARD_BY_ID[side.cardId] : undefined
-  return [...(card?.keywords ?? []), ...(side.piece?.grantedKeywords ?? [])]
+  return [...(card?.keywords ?? []), ...(side.piece?.grantedKeywords ?? []), ...(side.piece?.grantedGuard ? ['guard' as const] : [])]
 }
 
 /** El Ataque que se lee en el duelo: el que apuntó el motor al abrirlo o, si no lo hay, el de la ficha. */

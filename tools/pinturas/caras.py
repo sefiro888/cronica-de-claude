@@ -23,6 +23,13 @@ CARAS = {
     'ghorza-memoria-de-la-pila': (.5, .31, .40),
     'maera-la-del-farol': (.55, .13, .42), 'saira-flecha-del-ocaso': (.56, .13, .40),
     'brottor-guardian-del-umbral': (.40, .20, .56), 'sairon-explorador-del-horizonte': (.5, .16, .5), 'dhorak-rey-del-umbral-de-arena': (.52, .16, .62),
+    'nebet-cartografa-de-las-dunas': (.45, .28, .54), 'eldrik-herrero-de-la-escarcha': (.57, .28, .52), 'viren-barquero-de-la-rueda': (.46, .24, .5),
+    'shen-luo-maestro-de-las-esclusas': (.43, .31, .5), 'melanto-alfarero-de-los-juramentos': (.42, .29, .5), 'tecuan-guardian-del-eclipse': (.36, .29, .56),
+    'odran-pastor-de-grifos': (.50, .31, .46), 'morbel-sepulturero-del-pantano': (.50, .24, .7), 'brum-piloto-de-arrecifes': (.42, .31, .62),
+    'yrsa-sopladora-de-vidrio': (.66, .30, .62), 'pizca-jefa-de-evacuacion': (.56, .42, .5), 'ines-de-lujan-maestra-de-puentes': (.59, .39, .5),
+    'ailikki-zurcidora-de-auroras': (.36, .36, .42), 'velo-mensajera-de-las-esporas': (.64, .36, .56), 'sigrun-escucha-de-las-vetas': (.55, .29, .54),
+    'ardea-trazadora-del-laberinto': (.55, .20, .6), 'kirr-vigia-del-risco': (.57, .20, .56), 'beltran-custodio-de-los-nombres': (.42, .23, .5),
+    'nara-cerrajera-del-motin': (.46, .48, .5),
 }
 CARTAS = 'public/assets/cards'
 os.makedirs('public/assets/commanders', exist_ok=True)

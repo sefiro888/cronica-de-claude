@@ -7,6 +7,8 @@ export const myceliumNetwork = (state: MatchState, origin: BoardPiece): readonly
   const nodes = state.board.filter((piece) => piece.owner === origin.owner
     && CARD_BY_ID[piece.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'mycelium-node'));
   if (!nodes.some((piece) => piece.instanceId === origin.instanceId)) return [];
+  // El Vuelo de las Esporas (Velo): mientras dura, la distancia no separa a los suyos.
+  if ((state.players[origin.owner].networkUnitedUntil ?? 0) >= state.turn) return nodes;
   const positions = connectedMycelium(nodes.map((piece) => piece.position), origin.position);
   return nodes.filter((piece) => positions.some((position) => position.x === piece.position.x && position.y === piece.position.y));
 };

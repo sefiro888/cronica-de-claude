@@ -1,5 +1,6 @@
 import { CommanderDefinitionSchema, DeckDefinitionSchema } from './schemas';
 import { cardsForFaction } from './cards';
+import { SECOND_COMMANDERS } from './secondCommanderData';
 import type { CommanderDefinition, DeckDefinition } from './types';
 
 export const COMMANDERS = [
@@ -633,6 +634,7 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'shadow-hit' },
     power: { name: 'Saldar cuentas', description: 'Gasta toda tu Infamia e inflige ese mismo daño a la unidad enemiga que elijas.', cost: { generic: 3, colored: { grillete: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'commander-corvan-reckoning' }], effectId: 'shadow-power' },
   }) as CommanderDefinition,
+  ...SECOND_COMMANDERS,
 ] as const;
 
 export const COMMANDER_BY_ID: Readonly<Record<string, CommanderDefinition>> = Object.freeze(

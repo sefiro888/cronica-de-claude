@@ -6,6 +6,7 @@ import { COMMANDERS, STARTER_DECKS, expandDeck } from './decks';
 import { allyFactionOf, validateDeck } from './deck-validation';
 import { createMatch } from './engine';
 import { FACTIONS, PLAYABLE_FACTIONS } from './factions';
+import { SECOND_COMMANDERS } from './secondCommanderData';
 import { CardDefinitionSchema, CommanderDefinitionSchema, DeckDefinitionSchema } from './schemas';
 import type { DeckDefinition } from './types';
 
@@ -88,21 +89,21 @@ describe('catálogo del Nexo', () => {
     });
   });
 
-  it('define 37 comandantes con la vida indicada por sus dosieres', () => {
-    expect(COMMANDERS).toHaveLength(37);
-    expect(COMMANDERS.every((commander) => commander.nexusHealth === (['farnesio-duque-de-parma', 'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'maera-la-del-farol', 'saira-flecha-del-ocaso', 'ysolde-la-que-reune-pueblos'].includes(commander.id) ? 34 : commander.id === 'vainamoinen-el-cantor-eterno' ? 32 : commander.id === 'el-hombre-de-las-mil-marcas' ? 30 : 35))).toBe(true);
+  it('define 56 comandantes con la vida indicada por sus dosieres', () => {
+    expect(COMMANDERS).toHaveLength(56);
+    // Los diecinueve segundos comandantes van todos a 34, menos los de los dos pueblos que ya empezaban con menos.
+    expect(SECOND_COMMANDERS.map(({ nexusHealth }) => nexusHealth).filter((health) => health !== 34)).toEqual([32, 32]);
+    expect(COMMANDERS.filter((commander) => !SECOND_COMMANDERS.includes(commander)).every((commander) => commander.nexusHealth === (['farnesio-duque-de-parma', 'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'maera-la-del-farol', 'saira-flecha-del-ocaso', 'ysolde-la-que-reune-pueblos'].includes(commander.id) ? 34 : commander.id === 'vainamoinen-el-cantor-eterno' ? 32 : commander.id === 'el-hombre-de-las-mil-marcas' ? 30 : 35))).toBe(true);
     for (const commander of COMMANDERS) {
       expect(CommanderDefinitionSchema.safeParse(commander).success).toBe(true);
     }
   });
 
   it('da a cada facción comandantes únicos que no colisionan con ninguna carta', () => {
-    // Las seis originales tienen líder de siempre y alternativo de NEX-02.
-    // Las nueve facciones nuevas son recientes y de momento solo traen el suyo.
-      const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'hongos', 'enanos', 'minotauros', 'colosos', 'alba', 'grillete']);
+    // Desde el 25 de diciembre de 2026 los veintiocho pueblos tienen dos líderes.
     for (const faction of PLAYABLE_FACTIONS) {
       const owners = COMMANDERS.filter((commander) => commander.faction === faction.id);
-      expect(owners, faction.id).toHaveLength(soloCommanderFactions.has(faction.id) ? 1 : 2);
+      expect(owners, faction.id).toHaveLength(2);
     }
     // Ids de comandante únicos entre sí.
     expect(new Set(COMMANDERS.map((commander) => commander.id)).size).toBe(COMMANDERS.length);

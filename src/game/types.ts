@@ -73,7 +73,7 @@ export type CardEffect =
   | { readonly kind: 'damage-enemy-nexus'; readonly amount: number }
   | { readonly kind: 'sink-low-health'; readonly maximumHealth: number }
   | { readonly kind: 'choose-formation'; readonly count: number }
-  | { readonly kind: 'choose-moves'; readonly count: number; readonly distance: number }
+  | { readonly kind: 'choose-moves'; readonly count: number; readonly distance: number; /** Escudo que gana cada una al llegar. */ readonly shield?: number }
   | { readonly kind: 'choose-sinks'; readonly count: number; readonly adjacent: boolean }
   | { readonly kind: 'choose-line'; readonly amount: number; readonly enemiesOnly: boolean; readonly unitsOnly: boolean; readonly rowsOnly: boolean }
   /** `repeatHealth`: Vida permanente si la unidad ya tenía Formación (A la Pica). */
@@ -93,7 +93,8 @@ export type CardEffect =
   /** Al entrar en juego va a la enemiga con más Ataque, salvo que `aim` deje elegirla. */
   | { readonly kind: 'stun'; readonly aim?: 'choose' }
   /** Presta una palabra clave a una unidad aliada hasta el final del turno. */
-  | { readonly kind: 'grant-keyword'; readonly keyword: Keyword }
+  /** `permanent` solo cuenta para Guardia: el resto de préstamos caduca con el turno. */
+  | { readonly kind: 'grant-keyword'; readonly keyword: Keyword; readonly permanent?: true }
   | { readonly kind: 'draw'; readonly amount: number }
   | { readonly kind: 'discard'; readonly amount: number; readonly target?: 'own-hand' | 'enemy-hand' }
   | { readonly kind: 'heal-nexus'; readonly amount: number }
@@ -464,6 +465,8 @@ export interface BoardPiece {
   readonly metamorphosed?: boolean;
   /** Petardazo prestado; el temporal caduca al finalizar el turno del dueño. */
   readonly grantedPetardazo?: 'turn' | 'permanent';
+  /** Guardia prestada: `round` llega hasta el próximo turno de su dueño, porque protege en el del rival. */
+  readonly grantedGuard?: 'round' | 'permanent';
   readonly grantedFormation?: boolean;
   /** Vida temporal de Formación ya incorporada a currentHealth. */
   readonly formationHealthApplied?: number;
@@ -520,6 +523,12 @@ export interface PlayerState {
   readonly dhorakChargeTurn?: number;
   readonly luminoNetworkTurn?: number;
   readonly brottorGateTurn?: number;
+  /** Segundos comandantes: turno en que ya dieron su favor de una vez por turno. */
+  readonly leaderTurn?: number;
+  /** El Atajo de Ardea: turno en que los suyos atraviesan obstáculos y piezas. */
+  readonly shortcutTurn?: number;
+  /** El Vuelo de las Esporas de Velo: último turno en que todos sus Hongos son una sola red. */
+  readonly networkUnitedUntil?: number;
   /** Turno propio en que se activó Saqueo, para efectos condicionales. */
   readonly corsairLootActivatedTurn?: number;
   /** La Horda: los trofeos son una reserva gastable, independiente de los umbrales virtuales. */
@@ -725,6 +734,8 @@ export interface MatchState {
   readonly startedAtTurn: number;
   /** Jade — el Mandato Celestial: un único favor que está en poder de un jugador, o de ninguno. */
   readonly mandate?: PlayerId;
+  /** Contracorriente de Brum: el ciclo de las mareas va una ronda adelantado. */
+  readonly tideShift?: 1;
   /** Canto: piezas retiradas sin morir, pendientes del final del turno indicado. */
   readonly sunkenUnits?: readonly SunkenUnit[];
 }
@@ -824,7 +835,9 @@ export interface BoardDecision {
   readonly rowsOnly?: boolean;
   readonly onlyPieceId?: string;
   readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'ally-buff' | 'orc-buff' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede'
-    | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call' | 'hatchling-health' | 'law-prey' | 'ally-cleanse' | 'ally-petardazo' | 'pile-return';
+    | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call' | 'hatchling-health' | 'law-prey' | 'ally-cleanse' | 'ally-petardazo' | 'pile-return'
+    // Segundos comandantes (`secondCommanders.ts`).
+    | 'escorted-move' | 'gate-exit' | 'frost-anchor' | 'swap-first' | 'swap-second' | 'clay-bull' | 'eclipse' | 'evacuate' | 'names' | 'beast-call' | 'open-cell';
   /** Pieza propia que actúa en la elección: la que jura o la que cambia de sitio. */
   readonly actorPieceId?: string;
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */

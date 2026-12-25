@@ -583,7 +583,7 @@
       ]
     },
     "enanos-ultima-linea": {
-      "rules": "Una unidad aliada gana +2/+2 permanente y Guardia.",
+      "rules": "Una unidad aliada gana +2/+2 y Guardia, ambos permanentes.",
       "effects": [
         {
           "kind": "passive",
@@ -592,7 +592,8 @@
         },
         {
           "kind": "grant-keyword",
-          "keyword": "guard"
+          "keyword": "guard",
+          "permanent": true
         }
       ]
     },

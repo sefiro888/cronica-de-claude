@@ -173,7 +173,7 @@ describe('Mejora 254 · cada carta hace lo que dice', () => {
       const ally = after.board.find((unit) => unit.instanceId === 'aliada');
       if (kinds.has('refresh-move') && ally?.movedThisTurn !== false) problems.push(`${card.id}: la aliada debía poder moverse de nuevo · «${card.rules}»`);
       if (kinds.has('refresh-attack') && ally?.attackedThisTurn !== false) problems.push(`${card.id}: la aliada debía poder atacar de nuevo · «${card.rules}»`);
-      for (const effect of card.effects) if (effect.kind === 'grant-keyword' && !ally?.grantedKeywords?.includes(effect.keyword)) problems.push(`${card.id}: la aliada debía ganar ${effect.keyword} · «${card.rules}»`);
+      for (const effect of card.effects) if (effect.kind === 'grant-keyword' && !(effect.keyword === 'guard' ? ally?.grantedGuard : ally?.grantedKeywords?.includes(effect.keyword))) problems.push(`${card.id}: la aliada debía ganar ${effect.keyword} · «${card.rules}»`);
       const slow = sum('slow-all-enemies');
       if (slow) report('Movimiento perdido por la enemiga', slow, after.board.find((unit) => unit.instanceId === 'enemiga')?.movementModifier ?? 0);
       const toNexus = sum('damage-enemy-nexus');

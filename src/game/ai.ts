@@ -29,6 +29,7 @@ import { attackSinksDefender } from './kalevala';
 import { standingAttack } from './attack';
 import { sparkEffects } from './goblins';
 import { allyFavour, chooseHandAction, settleHandChoices } from './aiChoices';
+import { leaderFavour, leaderPowerIsRipe } from './secondCommandersAi';
 import { spendTrophies, spoilsMoveValue } from './horda';
 import { dischargeLine, formationAttackBonus, hasDischarge } from './tercios';
 import { healthOverPrinted, textActive } from './pieceText';
@@ -848,6 +849,11 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
       .sort((a, b) => powerTargetValue(b) - powerTargetValue(a))[0];
     return prey && infamia >= 3 ? { type: 'commander-power', playerId: me, target: { kind: 'piece', pieceId: prey.instanceId } } : undefined;
   }
+  // Segundos comandantes: cada uno sabe cuándo luce; si no es el momento, queda el último recurso.
+  if (leaderPowerIsRipe(state, me)) {
+    const action: GameAction = { type: 'commander-power', playerId: me };
+    if (powerChangesBattle(state, action)) return action;
+  }
   const barrido = efecto('damage-all-enemies');
   const cura = efecto('heal-nexus');
   const golpe = efecto('damage');
@@ -929,7 +935,7 @@ const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefi
       return sum + (piece.owner === me ? .5 : -.5);
     }, 0) : 0;
     const favoured = decision.kind === 'ally' ? state.board.find((piece) => piece.instanceId === option.pieceId) : undefined;
-    const value = score(result.state) + mistValue + (favoured ? allyFavour(state, decision, favoured) * 0.01 : 0) + (decision.reason === 'oath' && option.pieceId ? oathValue(state, decision.actorPieceId, option.pieceId) : 0);
+    const value = score(result.state) + mistValue + (favoured ? leaderFavour(state, decision, favoured) ?? allyFavour(state, decision, favoured) * 0.01 : 0) + (decision.reason === 'oath' && option.pieceId ? oathValue(state, decision.actorPieceId, option.pieceId) : 0);
     if (!best || value > best.value) best = { action, value };
   }
   return best?.action ?? skip;

@@ -219,6 +219,26 @@ LLAMADAS = {
     'turia-la-madre-de-la-manada': (33, .55, [(trompa, 1, 0, '0:1 7:1 0:2.2'), (tambor, .9, 0, '0:1 0:1 0:2')]),
     'ysolde-la-que-reune-pueblos': (60, .24, [(trompeta, .7, 0, '0:.5 4:.5 7:.5 9:.5 12:3.5'), (coro, .5, 0, '-:2 0:3.5'), (campana, .3, 0, '-:2 0:3')]),
     'el-hombre-de-las-mil-marcas': (46, .34, [(chelo, 1, 0, '0:1 -1:1 3:.5 -4:2.5'), (yunque, .3, 0, '-:.5 0:.5 0:1 -:.5 0:2')]),
+    # Segundos comandantes (25 de diciembre de 2026).
+    'nebet-cartografa-de-las-dunas': (62, .26, [(laud, 1, 0, '7:.5 8:.5 4:1 5:.5 0:3'), (flauta, .35, 0, '-:3 7:2.5')]),
+    'eldrik-herrero-de-la-escarcha': (46, .32, [(yunque, .5, 1, '0:.5 -:.5 0:.5 -:.5 0:2'), (cuerno, 1, 0, '-:1 0:1 3:1 -2:2.5')]),
+    'viren-barquero-de-la-rueda': (52, .36, [(chelo, .95, 0, '0:1 2:.5 5:1.5 4:2'), (cuenco, .5, 0, '-:3 5:3')]),
+    'shen-luo-maestro-de-las-esclusas': (74, .17, [(arpa, 1, 0, '12:.5 9:.5 7:.5 4:.5 2:.5 0:.5 -3:3.5'), (flauta, .55, -1, '-:3 4:3.5')]),
+    'melanto-alfarero-de-los-juramentos': (55, .30, [(arpa, 1, 0, '0:.5 0:.5 5:1 4:1 5:2.5'), (trompa, .4, -1, '-:3 5:2.5')]),
+    'tecuan-guardian-del-eclipse': (60, .30, [(tambor, .8, -2, '0:1 0:1 -:.5 0:.5 0:2'), (ocarina, .9, 1, '-:1 3:1 2:1 -2:2.5')]),
+    'odran-pastor-de-grifos': (76, .20, [(flauta, 1, 0, '0:.4 7:1.6 -:.5 0:.4 7:.6 12:2.5'), (cuerno, .45, -2, '-:3 0:3')]),
+    'morbel-sepulturero-del-pantano': (40, .46, [(coro, 1, 0, '0:1 -2:1 1:1 0:2'), (tambor, .5, 0, '0:1 -:1 0:1 0:2')]),
+    'brum-piloto-de-arrecifes': (50, .34, [(campana, .5, 1, '0:1.5 0:1.5 0:2'), (caracola, 1, 0, '-:.75 7:1 5:.75 0:2.5')]),
+    'yrsa-sopladora-de-vidrio': (69, .27, [(cristal, 1, 0, '0:1.5 7:.5 6:.5 9:3'), (yunque, .2, 0, '-:2 0:.5 0:3')]),
+    'pizca-jefa-de-evacuacion': (72, .13, [(ocarina, 1, 0, '0:.6 5:.6 0:.6 5:.6 0:.6 5:.6 12:3'), (tambor, .5, -3, '0:1.2 0:1.2 0:1.2 0:3')]),
+    'ines-de-lujan-maestra-de-puentes': (55, .20, [(tambor, .75, -1, '0:.5 0:.25 0:.25 0:.5 0:.5 0:1 0:3'), (trompeta, .9, 0, '-:1 0:1 5:1 4:.5 0:3')]),
+    'ailikki-zurcidora-de-auroras': (69, .19, [(kantele, 1, 0, '0:.5 7:.5 2:.5 9:.5 4:.5 11:.5 14:3.5'), (cristal, .3, 0, '-:3 2:3')]),
+    'velo-mensajera-de-las-esporas': (76, .16, [(marimba, 1, 0, '0:.5 2:.5 7:.5 2:.5 9:.5 7:.5 14:3'), (flauta, .4, -1, '-:2.5 7:3.5')]),
+    'sigrun-escucha-de-las-vetas': (45, .28, [(yunque, .5, 1, '0:.5 0:1.5 -:1 -5:.5 -5:2.5'), (trompa, .9, 0, '-:2 -5:1 0:1 3:2.5')]),
+    'ardea-trazadora-del-laberinto': (43, .22, [(chelo, 1, 0, '0:.5 1:.5 4:.5 1:.5 5:.5 4:.5 8:3'), (tambor, .5, -1, '0:3 0:3')]),
+    'kirr-vigia-del-risco': (57, .30, [(trompeta, .55, 1, '0:.3 8:.3 5:1.4'), (trompa, .9, -1, '-:1.5 0:1 5:1 3:2.5')]),
+    'beltran-custodio-de-los-nombres': (57, .36, [(campana, .6, 0, '0:1 0:1 0:1 0:2.5'), (coro, .65, 0, '-:.5 0:.75 4:.75 5:1 7:2.5')]),
+    'nara-cerrajera-del-motin': (59, .19, [(laud, 1, 0, '0:.5 3:.5 -:.5 6:.5 5:.5 -:.5 12:3'), (yunque, .28, 0, '-:3 0:.25 7:3')]),
 }
 
 

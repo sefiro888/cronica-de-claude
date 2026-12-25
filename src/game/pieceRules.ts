@@ -23,6 +23,7 @@ export const pieceDefinition = (piece: BoardPiece): CardDefinition | undefined =
 export const hasKeyword = (piece: BoardPiece, keyword: Keyword): boolean => {
   if (piece.statuses.some((status) => status.kind === 'silenced')) return false;
   if (piece.grantedKeywords?.includes(keyword)) return true;
+  if (keyword === 'guard' && piece.grantedGuard) return true;
   const card = pieceDefinition(piece);
   if (card?.keywords.includes(keyword)) return true;
   if (keyword === 'pierce' && isLegend(piece) && (speaksAs(piece, 'pip-la-que-desactiva') || speaksAs(piece, 'torvi-la-que-abrio-la-montana'))) {

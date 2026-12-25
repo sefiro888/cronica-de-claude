@@ -53,7 +53,7 @@ export function factionReadouts(match: MatchState, me: PlayerId, ownFaction?: Fa
 
   if (ownFaction === 'marea' || rivalFaction === 'marea') {
     const high = tidePhase(match) === 'high'
-    const turnsNow = tidePhase({ turn: match.turn + 1 }) === tidePhase(match)
+    const turnsNow = tidePhase({ ...match, turn: match.turn + 1 }) === tidePhase(match)
     out.push({
       key: 'marea', faction: 'marea', label: high ? 'Pleamar' : 'Bajamar', value: high ? '→ Bajamar' : '→ Pleamar',
       what: 'La marea cambia cada ronda, cuando los dos habéis jugado un turno. La partida empieza en Bajamar.',

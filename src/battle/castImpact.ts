@@ -81,6 +81,7 @@ const pieceChanges = (before: BoardPiece, after: BoardPiece): ImpactChange[] => 
     const text = KEYWORD_TEXT[keyword]
     changes.push({ label: `+${text.label}`, tone: 'boon', glossaryId: text.glossaryId })
   }
+  if (after.grantedGuard && !before.grantedGuard) changes.push({ label: '+Guardia', tone: 'boon', glossaryId: 'guardia' })
   if (after.grantedPetardazo && !before.grantedPetardazo) changes.push({ label: '+Petardazo', tone: 'boon', glossaryId: 'petardazo' })
   if (after.grantedFormation && !before.grantedFormation) changes.push({ label: '+Formación', tone: 'boon', glossaryId: 'formacion' })
   if (after.grantedDischarge && !before.grantedDischarge) changes.push({ label: '+Descarga', tone: 'boon', glossaryId: 'descarga' })

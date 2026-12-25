@@ -29,6 +29,10 @@ import { myceliumNetwork } from './mycelium';
 import { createGate, extraGateSource, hasGateSpace } from './gates';
 import { grantPetardazoAll, sparkEffects, startSpark, type SparkFace } from './goblins';
 import { besideLegend, hasGuard, hasKeyword, pieceDefinition } from './pieceRules';
+import {
+  leaderAfterDeath, leaderAfterDesertion, leaderAfterHit, leaderAfterMove, leaderAfterSpell, leaderDecisionCells, leaderGrantsImpulse, leaderMovement,
+  leaderPowerBlock, leaderSoftens, leaderTurnEnd, leaderTurnStart, resolveLeaderChoice, resolveLeaderPower, sparesOwnFromBlast, spendLeader, takesShortcut, type LeaderTools,
+} from './secondCommanders';
 import { continuousHealthBonus, dischargeLine, formationActive, hasDischarge, hasFormation } from './tercios';
 import { payMana, planManaPayment, restoreMana } from './mana';
 import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
@@ -152,7 +156,7 @@ const createPlayer = (
   return {
     id,
     commanderId: commander.id,
-    ...(commander.id === 'vainamoinen-el-cantor-eterno' ? { runo: 0 } : {}),
+    ...(commander.faction === 'kalevala' ? { runo: 0 } : {}),
     ...(commander.id === 'el-hombre-de-las-mil-marcas' ? { infamia: 2 } : {}),
     nexusHealth: commander.nexusHealth,
     hand: shuffled.slice(0, OPENING_HAND_SIZE),
@@ -568,8 +572,8 @@ const movementReach = (state: MatchState, piece: BoardPiece): { readonly steps: 
   const swamp = state.board.some((enemy) => enemy.owner !== piece.owner && speaksAs(enemy, 'cienaga-de-cicadas')
     && distance(enemy.position, piece.position) === 1) ? 1 : 0;
   const gale = state.ambient === 'gale' ? 1 : 0;
-  const budget = (definition.movement ?? 1) - (piece.movementModifier ?? 0) + movementAura + tracks + gale;
-  const flies = hasKeyword(piece, 'flying');
+  const budget = (definition.movement ?? 1) - (piece.movementModifier ?? 0) + movementAura + tracks + gale + leaderMovement(state, piece);
+  const flies = hasKeyword(piece, 'flying') || takesShortcut(state, piece.owner);
   const held = !flies && hasRule(state, 'guard-zones') && adjacentEnemyGuards(state, piece).size > 0;
   const limited = (base: number): number => held ? Math.min(1, base) : piece.colososAfterAttackMove ? 1 : piece.formationMarch ? 1
     : swamp ? Math.max(Math.min(1, base), base - 1) : base;
@@ -686,7 +690,7 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
   // Sacar una carta de la mano, del mazo o del descarte a una casilla concreta.
   if (decision.kind === 'deploy') {
     const cells = decision.reason === 'pile-return' ? (state.spoils ?? []).filter((position) => !pieceAt(state, position) && !isBlocked(state, position))
-      : decision.reason === 'ambush' ? ambushCells(state, decision.owner) : homeCells(state, decision.owner);
+      : leaderDecisionCells(state, decision) ?? (decision.reason === 'ambush' ? ambushCells(state, decision.owner) : homeCells(state, decision.owner));
     const { hand, deck, discard } = state.players[decision.owner];
     const stock = decision.reason === 'pile-return' ? discard : [...hand, ...deck];
     return (decision.candidateIds ?? []).filter((id) => stock.some((entry) => entry.instanceId === id))
@@ -722,6 +726,11 @@ export const decisionOptions = (state: MatchState, decision: BoardDecision): rea
   if (decision.kind === 'line') {
     return (decision.rowsOnly ? ['row'] as const : ['row', 'column'] as const).flatMap((axis) =>
       Array.from({ length: BOARD_SIZE }, (_, index) => ({ axis, index })));
+  }
+  if (decision.kind === 'move' && decision.reason === 'gate-exit') {
+    const exits = leaderDecisionCells(state, decision) ?? [];
+    return state.board.filter((piece) => piece.owner === decision.owner && pieceDefinition(piece)?.type === 'unit')
+      .flatMap(({ instanceId: pieceId }) => exits.map((to) => ({ pieceId, to })));
   }
   const units = state.board.filter((piece) => pieceDefinition(piece)?.type === 'unit' && !decision.chosenIds.includes(piece.instanceId)
     && (!decision.onlyPieceId || piece.instanceId === decision.onlyPieceId)
@@ -979,9 +988,9 @@ const desertTo = (state: MatchState, pieceId: string, owner: PlayerId): MatchSta
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   if (!piece || piece.owner === owner) return state;
   const moved = updatePiece(state, pieceId, (unit) => ({ ...unit, owner, desertedFrom: unit.desertedFrom === owner ? undefined : unit.owner,
-    enteredOnTurn: state.turn, oathTo: undefined, grantedKeywords: undefined }));
-  return stabilizeFormation(enqueue(moved, { type: 'spell', actorId: owner, targetId: pieceId, to: piece.position, cardId: piece.cardId,
-    faction: 'grillete', effectId: 'grillete-desercion', durationMs: 420 }));
+    enteredOnTurn: state.turn, oathTo: undefined, grantedKeywords: undefined, grantedGuard: undefined }));
+  return leaderAfterDesertion(stabilizeFormation(enqueue(moved, { type: 'spell', actorId: owner, targetId: pieceId, to: piece.position, cardId: piece.cardId,
+    faction: 'grillete', effectId: 'grillete-desercion', durationMs: 420 })), owner, LEADER_TOOLS);
 };
 
 /** Habilidades de Saqueo: se activan una vez por turno y copia al destruir una unidad enemiga en tu turno. */
@@ -1062,6 +1071,10 @@ const damagePieceDetailed = (
       && piece.colososTriggeredOnTurn !== state.turn && distance(piece.position, target.position) === 1
       && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-guard-ally')) : undefined;
   if (guardian) reducedBy = Math.min(amount, reducedBy + 1);
+  // Melanto: el barro quita 1 a cada golpe, pero ninguno se queda en nada por él.
+  const softened = !loseHealthDirectly && amount - reducedBy > 1 ? leaderSoftens(state, target) : 0;
+  const spentReduction = reducedBy;
+  reducedBy += softened;
   const shield = target.statuses.find((status) => status.kind === 'shielded');
   const absorbedByShield = !loseHealthDirectly && shield?.kind === 'shielded' ? Math.min(amount - reducedBy, shield.amount) : 0;
   let finalAmount = amount - reducedBy - absorbedByShield;
@@ -1070,7 +1083,7 @@ const damagePieceDetailed = (
   const protectedFormation = state.players[target.owner].formationInvulnerableTurn === state.turn && hasFormation(target) && formationActive(state, target);
   if (lastSquare || protectedFormation) finalAmount = Math.min(finalAmount, Math.max(0, target.currentHealth - 1));
   let next: MatchState =
-    reducedBy > (guardian ? 1 : 0)
+    spentReduction > (guardian ? 1 : 0)
       ? updatePiece(state, pieceId, (piece) => ({ ...piece, reductionUsedOnTurn: state.turn }))
       : state;
   if (guardian) next = updatePiece(next, guardian.instanceId, (piece) => ({ ...piece, colososTriggeredOnTurn: state.turn }));
@@ -1292,7 +1305,7 @@ const damagePieceDetailed = (
       }
       // Infamia al destruir una unidad enemiga que ya estaba dañada antes del golpe.
       if (sourceOwner && sourceOwner !== target.owner && target.currentHealth < maximumPieceHealth(target)) {
-        const hasGrillete = next.players[sourceOwner].commanderId === 'el-hombre-de-las-mil-marcas'
+        const hasGrillete = COMMANDER_BY_ID[next.players[sourceOwner].commanderId]?.faction === 'grillete'
           || next.board.some((piece) => isProscritoPiece(piece, sourceOwner, CARD_BY_ID));
         if (hasGrillete) next = addInfamia(next, sourceOwner, 1);
         const bounties = next.board.filter((piece) => piece.owner === sourceOwner && speaksAs(piece, 'tablon-de-recompensas')).length;
@@ -1307,6 +1320,7 @@ const damagePieceDetailed = (
       next = withPlayer(next, sourceOwner, { ...next.players[sourceOwner], maeraPreyTurn: next.turn });
       next = healNexus({ ...next, mist: createMist(next.mist ?? [], target.position, sourceOwner) }, sourceOwner, 2);
     }
+    if (dyingDefinition) next = leaderAfterDeath(next, target, dyingDefinition, LEADER_TOOLS);
     // Borrán, Yunque Vivo: la primera unidad que destruye cada turno, sea a golpes, respondiendo o con un hechizo.
     if (dyingDefinition?.type === 'unit' && sourceOwner && sourceOwner !== target.owner
       && next.players[sourceOwner].commanderId === 'borran-yunque-vivo' && !next.players[sourceOwner].commanderKillHealUsedThisTurn) {
@@ -1424,7 +1438,7 @@ const damagePieceDetailed = (
     if (petardazo?.kind === 'passive' || (target.grantedPetardazo && !target.statuses.some((status) => status.kind === 'silenced'))) {
       const splash = petardazo?.kind === 'passive' ? petardazo.value ?? 2 : 2;
       const neighbors = next.board.filter((piece) => distance(piece.position, target.position) === 1
-        && pieceDefinition(piece)?.type === 'unit');
+        && pieceDefinition(piece)?.type === 'unit' && !(piece.owner === target.owner && sparesOwnFromBlast(next, target.owner)));
       for (const neighbor of neighbors) {
         next = damagePiece(next, neighbor.instanceId, splash, target.owner, 'goblin-petardazo', target.position, dyingDefinition);
       }
@@ -1433,6 +1447,7 @@ const damagePieceDetailed = (
     if (nexusBlast?.kind === 'passive' && dyingDefinition) next = damageEnemyNexus(next, target.owner, nexusBlast.value ?? 3, dyingDefinition, target.instanceId);
   }
   if (target.currentHealth - finalAmount > 0) next = growAfterSurvivingHit(next, pieceId);
+  if (target.currentHealth - finalAmount > 0 && !loseHealthDirectly) next = leaderAfterHit(next, pieceId, LEADER_TOOLS);
   return { state: target.currentHealth - finalAmount <= 0 ? stabilizeFormation(next) : next, dealt: finalAmount, healthBefore: target.currentHealth };
 };
 
@@ -1834,7 +1849,7 @@ const summonBlockReason = (state: MatchState, owner: PlayerId, effects: CardDefi
     if (!championsToCall(state, owner).length) return 'No te queda en el mazo ningún Campeón de coste 4 o menos.';
     if (!homeCells(state, owner).length) return 'No hay ninguna casilla libre junto a tu Nexo.';
   }
-  return undefined;
+  return leaderPowerBlock(state, owner, effects);
 };
 const homeCells = (state: MatchState, owner: PlayerId): readonly Position[] => Array.from({ length: BOARD_SIZE }, (_, x) => ({ x, y: deploymentRow(owner) }))
   .filter((cell) => !pieceAt(state, cell) && !isBlocked(state, cell));
@@ -2041,7 +2056,10 @@ const resolveSpell = (
     } else if (effect.kind === 'choose-formation') {
       next = queueDecision(next, caster, card.id, { kind: 'formation', remaining: effect.count, optional: false });
     } else if (effect.kind === 'choose-moves') {
-      next = queueDecision(next, caster, card.id, { kind: 'move', remaining: effect.count, optional: true, distance: effect.distance });
+      next = queueDecision(next, caster, card.id, { kind: 'move', remaining: effect.count, optional: true, distance: effect.distance,
+        ...(effect.shield ? { reason: 'escorted-move', amount: effect.shield } : {}) });
+    } else if (effect.kind === 'passive' && effect.id.startsWith('leader-')) {
+      next = resolveLeaderPower(next, caster, effect.id, effect.value ?? 1, LEADER_TOOLS);
     } else if (effect.kind === 'choose-sinks') {
       next = queueDecision(next, caster, card.id, { kind: 'sink', remaining: effect.count, optional: true, adjacent: effect.adjacent });
     } else if (effect.kind === 'choose-line') {
@@ -2156,9 +2174,8 @@ const resolveSpell = (
         ...next,
         board: next.board.map((piece) => {
           if (piece.owner !== caster) return piece;
-          const definition = CARD_BY_ID[piece.cardId];
-          if (definition?.type !== 'structure') return piece;
-          return { ...piece, currentHealth: definition.resistance ?? piece.currentHealth };
+          // Hasta su máximo de verdad: contra la carta impresa, a las de Torvald les quitaba el punto de más.
+          return pieceDefinition(piece)?.type === 'structure' ? { ...piece, currentHealth: Math.max(piece.currentHealth, maximumPieceHealth(piece)) } : piece;
         }),
       };
     } else if (effect.kind === 'push-target' && targetPiece) {
@@ -2182,6 +2199,9 @@ const resolveSpell = (
         type: 'shield', actorId: caster, targetId: targetPiece.instanceId,
         to: targetPiece.position, amount, effectId: 'linen-wrap', durationMs: 300,
       });
+    } else if (effect.kind === 'grant-keyword' && effect.keyword === 'guard' && targetPiece?.owner === caster) {
+      // Guardia protege en el turno del rival: si se borrara al acabar el propio, no serviría de nada.
+      next = updatePiece(next, targetPiece.instanceId, (piece) => ({ ...piece, grantedGuard: effect.permanent || piece.grantedGuard === 'permanent' ? 'permanent' : 'round' }));
     } else if (effect.kind === 'grant-keyword' && targetPiece?.owner === caster) {
       const keyword = effect.keyword;
       next = updatePiece(next, targetPiece.instanceId, (piece) => ({
@@ -3077,7 +3097,7 @@ const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position)
   const moved = state.board.find((piece) => piece.instanceId === pieceId);
   if (!moved || moved.owner !== state.activePlayer || pieceDefinition(moved)?.type !== 'unit') return state;
   const straight = (origin.x === moved.position.x || origin.y === moved.position.y)
-    && distance(origin, moved.position) >= 2 && pathIsClear(state, origin, moved.position, pieceId);
+    && distance(origin, moved.position) >= 2 && (takesShortcut(state, moved.owner) || pathIsClear(state, origin, moved.position, pieceId));
   let next = updatePiece(state, pieceId, (piece) => ({ ...piece, ownMoveOnTurn: state.turn,
     chargeOnTurn: straight ? state.turn : undefined, chargeUsedOnTurn: undefined,
     ...(straight ? { chargedOnTurn: state.turn } : {}) }));
@@ -3126,7 +3146,7 @@ const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position)
       next = enqueue(next, { type: 'shield', actorId: pieceId, targetId: pieceId, amount: 1, effectId: 'commander-order-shield', durationMs: 260 });
     }
   }
-  return welcomeToNetwork(next, pieceId, origin);
+  return leaderAfterMove(welcomeToNetwork(next, pieceId, origin), pieceId, LEADER_TOOLS);
 };
 
 const hasHordePierce = (state: MatchState, piece: BoardPiece): boolean =>
@@ -3332,6 +3352,8 @@ const deployPiece = (
   const firstOfTurn = card.type === 'unit' && !player.firstUnitDeployedThisTurn;
   const nyxarisRush = firstOfTurn && commanderId === 'nyxaris-heraldo-vacio';
   const zephRush = firstOfTurn && commanderId === 'zeph-sin-orilla';
+  const naraRush = leaderGrantsImpulse(state, playerId, card);
+  if (naraRush) next = spendLeader(next, playerId);
   // Samsara — Renacer/Karma: bonos permanentes que la copia trae de vuelta de la mano.
   const renacerBonusAttack = instance.bonusAttack ?? 0;
   const renacerBonusHealth = instance.bonusHealth ?? 0;
@@ -3393,7 +3415,7 @@ const deployPiece = (
     enteredOnTurn: nyxarisRush ? state.turn - 1 : state.turn,
     statuses: asterinShield ? [{ kind: 'shielded', amount: shieldAmount }] : [],
     ...(eggs !== undefined ? { nestEggs: eggs } : {}),
-    ...(zephRush ? { grantedKeywords: ['impulse' as const] } : {}),
+    ...(zephRush || naraRush ? { grantedKeywords: ['impulse' as const] } : {}),
     ...(extraHealth > 0 ? { permanentHealthBonus: extraHealth } : {}),
     ...(permanentBonus > 0 ? { permanentAttackBonus: permanentBonus } : {}),
     ...(instance.renacerSpent ? { renacerSpent: true } : {}),
@@ -3720,7 +3742,7 @@ export const playCard = (
       ...(card.faction === 'marea' ? { spellTide: tidePhase(next) } : {}),
       effectId: card.vfx.impactEffect ?? card.vfx.persistentEffect, durationMs: 420,
     });
-    next = resolveSpell(next, playerId, card, target, paysOffering);
+    next = leaderAfterSpell(resolveSpell(next, playerId, card, target, paysOffering), playerId, LEADER_TOOLS);
     const afterSpell = next.players[playerId];
     const tower = next.board.find(
       (piece) => piece.owner === playerId && hasPassive(piece, 'loot-after-spell'),
@@ -5110,7 +5132,7 @@ const returnFromThePile = (state: MatchState, owner: PlayerId): MatchState => {
 };
 
 const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState => {
-  let next = returnFromThePile(state, owner);
+  let next = leaderTurnStart(returnFromThePile(state, owner), owner, LEADER_TOOLS);
   for (const source of state.board.filter((piece) => piece.owner === owner)) {
     if (!next.board.some((piece) => piece.instanceId === source.instanceId)) continue;
     const effects = pieceDefinition(source)?.effects ?? [];
@@ -5422,8 +5444,9 @@ export const endTurn = (state: MatchState, playerId: PlayerId): ActionResult => 
   if (turnError) return turnError;
   // Las estructuras cobran ANTES de que el turno pase: su texto dice «al final
   // de tu turno», no «al principio del turno del rival».
-  const afterUpkeep = resolveStructureUpkeep(state, playerId);
-  if (afterUpkeep.phase === 'finished') return success(afterUpkeep);
+  const upkept = resolveStructureUpkeep(state, playerId);
+  if (upkept.phase === 'finished') return success(upkept);
+  const afterUpkeep = leaderTurnEnd(upkept, playerId, LEADER_TOOLS);
   // «Al final de tu turno, escruta 1»: se contesta en ese turno, y al contestar pasa solo.
   return afterUpkeep.pendingDecisions?.length ? success({ ...afterUpkeep, endingTurn: true }) : closeTurn(afterUpkeep, playerId);
 };
@@ -5536,6 +5559,7 @@ const closeTurn = (state: MatchState, playerId: PlayerId): ActionResult => {
       colososMigrationTurn: piece.owner === playerId ? undefined : piece.colososMigrationTurn,
       // Las palabras clave prestadas caducan con el turno de quien las recibió.
       grantedKeywords: piece.owner === playerId ? undefined : piece.grantedKeywords,
+      grantedGuard: piece.owner === nextPlayerId && piece.grantedGuard === 'round' ? undefined : piece.grantedGuard,
       grantedPetardazo: piece.owner === playerId && piece.grantedPetardazo === 'turn' ? undefined : piece.grantedPetardazo,
       formationMarch: piece.owner === playerId ? undefined : piece.formationMarch,
       // Horror Abisal: la ralentización dura exactamente el siguiente turno del enemigo.
@@ -5699,13 +5723,15 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
     if (decision.reason === 'ally-move') next = updatePiece(next, piece.instanceId, (unit) => ({ ...unit, movementModifier: (unit.movementModifier ?? 0) - amount }));
     if (decision.reason === 'hatchling-health') next = feedHatchling(next, piece.instanceId);
     if (decision.reason === 'law-prey' && decision.actorPieceId) next = feedPredator(next, decision.actorPieceId, piece);
+    next = resolveLeaderChoice(next, decision, piece, LEADER_TOOLS);
   } else if (decision.kind === 'spoils' && action.to) {
     const burnt = action.to;
     next = { ...next, spoils: (next.spoils ?? []).filter((position) => position.x !== burnt.x || position.y !== burnt.y) };
     next = healNexus(next, decision.owner, decision.amount ?? 2);
   } else if (decision.kind === 'deploy' && action.pieceId && action.to) {
     next = putIntoPlay(next, decision.owner, action.pieceId, action.to, decision.reason === 'ambush' ? { grantedKeywords: ['impulse'] }
-      : decision.reason === 'pile-return' ? {} : { gestaCount: 1, gestaTurn: next.turn });
+      : decision.reason === 'open-cell' ? { grantedKeywords: ['impulse', 'swift-strike'] }
+        : decision.reason === 'pile-return' || decision.reason === 'beast-call' ? {} : { gestaCount: 1, gestaTurn: next.turn });
   } else if (decision.kind === 'enemy' && piece) {
     next = resolveEnemyChoice(next, decision.owner, source, decision.reason, piece, decision.amount);
   } else if (decision.kind === 'gate' && action.to) {
@@ -5754,6 +5780,7 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
     next = consumeSpoilsOnArrival(next, piece.instanceId, pieceDefinition(piece));
     if (piece.owner === decision.owner && (to.x !== piece.position.x || to.y !== piece.position.y)) next = offerLeaveMist(next, piece);
     next = applyMistArrival(next, piece.instanceId);
+    if (decision.reason === 'escorted-move' || decision.reason === 'gate-exit') next = LEADER_TOOLS.shield(next, piece.instanceId, decision.amount ?? 1);
     // Escape entre Arrecifes: Niebla en la casilla final.
     if (decision.reason === 'corsair-escape') next = { ...next, mist: createMist(next.mist ?? [], to, decision.owner) };
     next = enqueue(next, { type: 'move', actorId: piece.instanceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360 });
@@ -5769,7 +5796,8 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
   next = stabilizeFormation(next);
   if (decision.remaining > 1) {
     const updated: BoardDecision = { ...decision, remaining: decision.remaining - 1, chosenIds: [...decision.chosenIds, ...(piece ? [piece.instanceId] : []), ...(decision.kind === 'mist' && action.to ? [`${action.to.x},${action.to.y}`] : [])], anchor: decision.anchor ?? piece?.position };
-    if (decisionOptions(next, updated).length) next = { ...next, pendingDecisions: [updated, ...rest] };
+    // Lo que se haya abierto entre medias (escrutar, dejar Niebla) espera detrás, no se pierde.
+    if (decisionOptions(next, updated).length) next = { ...next, pendingDecisions: [updated, ...(next.pendingDecisions ?? [])] };
   }
   return success(next);
 };
@@ -5944,6 +5972,28 @@ const dropSpentDecisions = (result: ActionResult): ActionResult => {
 export const applyAction = (state: MatchState, action: GameAction): ActionResult => {
   const result = dropSpentDecisions(applyActionBase(state, action));
   return result.ok ? { ...result, state: refillEmptyHands(state, recordContributions(state, action, breakOaths(result.state))) } : result;
+};
+
+/** Lo que las reglas de los segundos comandantes necesitan del motor. */
+const LEADER_TOOLS: LeaderTools = {
+  shield: (state, pieceId, amount) => {
+    const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
+    return piece ? enqueue(grantShield(state, pieceId, amount), { type: 'shield', actorId: pieceId, targetId: pieceId, to: piece.position, amount, effectId: 'commander-order-shield', durationMs: 260 }) : state;
+  },
+  heal: healPiece,
+  healNexus,
+  draw: (state, owner, amount) => resolveDrawAndDiscard(state, owner, amount, 0),
+  scry: (state, owner, amount) => queueScry(state, owner, state.players[owner].commanderId, amount),
+  damage: (state, pieceId, amount, owner) => damagePiece(state, pieceId, amount, owner, COMMANDER_BY_ID[state.players[owner].commanderId]?.vfx.impactEffect),
+  freeze: (state, pieceId) => addStatus(state, pieceId, 1),
+  infect: addInfection,
+  gesta: (state, pieceId) => grantChampionGesta(state, pieceId, true),
+  hatch: (state, nestId) => hatchNest(state, nestId, true),
+  ask: (state, owner, question) => queueDecision(state, owner, state.players[owner].commanderId, question),
+  place: (state, pieceId, to) => {
+    const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
+    return piece ? enqueue(updatePiece(state, pieceId, (unit) => ({ ...unit, position: to })), { type: 'move', actorId: pieceId, from: piece.position, to, effectId: 'card-slide', durationMs: 360 }) : state;
+  },
 };
 
 export const clearAnimationQueue = (state: MatchState): MatchState => ({ ...state, animations: [] });

@@ -70,9 +70,7 @@ const makePiece = (
 
 describe('elección de comandante', () => {
   it('cada facción con dos líderes deja quedarse con el elegido', () => {
-    // Las expansiones posteriores aún no tienen comandante alternativo.
-    const soloCommanderFactions = new Set(['duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'hongos', 'enanos', 'minotauros', 'colosos', 'alba', 'grillete']);
-    for (const deck of STARTER_DECKS.filter((candidate) => !soloCommanderFactions.has(candidate.faction))) {
+    for (const deck of STARTER_DECKS) {
       const leaders = COMMANDERS.filter((commander) => commander.faction === deck.faction);
       expect(leaders, deck.id).toHaveLength(2);
       const alternativo = leaders.find((commander) => commander.id !== deck.commanderId)!;

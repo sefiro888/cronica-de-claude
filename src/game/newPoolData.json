@@ -1627,7 +1627,7 @@
       }
     },
     "keywords": [],
-    "rules": "Una unidad aliada gana +1/+1 permanentes. Además, gana Guardia hasta el final del turno.",
+    "rules": "Una unidad aliada gana +1/+1 permanentes. Además, gana Guardia hasta tu próximo turno.",
     "flavor": "«Forjada en las crónicas de Nature.»",
     "unique": false,
     "effects": [
@@ -16607,7 +16607,7 @@
       }
     },
     "keywords": [],
-    "rules": "Una unidad aliada gana +1/+1 permanentes. Además, gana Guardia hasta el final del turno.",
+    "rules": "Una unidad aliada gana +1/+1 permanentes. Además, gana Guardia hasta tu próximo turno.",
     "flavor": "«De la cadena más vieja sale el oro más flexible.»",
     "unique": false,
     "effects": [

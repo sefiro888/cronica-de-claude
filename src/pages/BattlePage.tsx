@@ -1007,7 +1007,7 @@ export function BattlePage() {
     if (exchange.defender.triggered.includes('shield')) add('shield', defenderAt)
     if (exchange.attacker.triggered.includes('shield')) add('shield', attackerAt)
     const defenderCard = exchange.defender.cardId ? CARD_BY_ID[exchange.defender.cardId] : undefined
-    if (defenderCard?.keywords.includes('guard') || exchange.defender.piece?.grantedKeywords?.includes('guard')) add('guard', defenderAt)
+    if (defenderCard?.keywords.includes('guard') || exchange.defender.piece?.grantedKeywords?.includes('guard') || exchange.defender.piece?.grantedGuard) add('guard', defenderAt)
     if (found.length === 0) return
     const show = window.setTimeout(() => setTraitFx((list) => [...list, ...found]), 0)
     const hide = window.setTimeout(() => setTraitFx((list) => list.filter((fx) => !found.includes(fx))), TRAIT_FX_MS + 200)
