@@ -78,7 +78,7 @@ Juramento Solemne · hechizo
 
 Primera Gesta · hechizo
   «Un Campeón aliado gana 1 Gesta (cuenta para el límite de una por turno).»
-  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.gestas +1
+  entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.vida +1, aliada.gestas +1
 
 Relevo de la Guardia · hechizo
   «Dos unidades aliadas adyacentes intercambian sus casillas. La que queda más adelantada gana Escudo 1.»

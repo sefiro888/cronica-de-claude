@@ -82,7 +82,7 @@ criaturas un punto por encima de su coste durante toda la partida.
 - **Nombre**: Xiwangmu · **Título**: La Reina Madre de Occidente
 - **Facción**: Jade · **Vida del Nexo**: 35
 - **Pasiva**: Mientras tengas el Mandato, la primera carta que juegas cada
-  turno cuesta 1 genérico menos.
+  turno cuesta 1 genérico menos y, si es una unidad, entra con escudo 1.
 - **Poder (una vez por partida, 2 genérico + 1 jade)**: «Melocotón de la
   Inmortalidad» — cura 8 a tu Nexo, robas 1 carta y reclamas el Mandato.
 - **Sabor**: «Su jardín da fruta cada tres mil años. Sabe esperar.»

@@ -16,7 +16,7 @@ const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<Bo
 const node = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'hongos-caminante-de-raices', x, y, extra);
 const bridge = (id: string, x: number, y: number) => mine(id, 'hongos-puente-de-filamentos', x, y);
 const stranger = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'oso-otso', x, y, extra);
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const life = (state: MatchState, id: string) => get(state, id).currentHealth;
 const drawn = (state: MatchState) => handIds(state).length - 1;
 const nexus = (state: MatchState, id: PlayerId = 'player') => state.players[id].nexusHealth;
@@ -122,11 +122,13 @@ describe('Hongos · al entrar', () => {
     expect(drawn(deploy(hongos({ hand: ['restauradora-de-memorias'], deck }), 'restauradora-de-memorias', 3))).toBe(1);
   });
 
-  it('Lumino: la primera unidad que entra conectada en tu turno cura 1 al Nexo, una vez', () => {
+  it('Lumino: la primera unidad que entra conectada en tu turno gana escudo 1 y cura 1 al Nexo, una vez', () => {
     const state = hongos({ hand: ['babosa-de-los-filamentos', 'babosa-de-los-filamentos'], player: { commanderId: 'lumino-voz-de-la-red', nexusHealth: 15 }, board: [bridge('p', 3, 6)] });
     expect(nexus(deploy(state, 'babosa-de-los-filamentos', 6))).toBe(15);
     const first = deploy(state, 'babosa-de-los-filamentos', 3);
-    expect([nexus(first), nexus(deploy(first, 'babosa-de-los-filamentos', 4))]).toEqual([16, 16]);
+    const second = deploy(first, 'babosa-de-los-filamentos', 4);
+    expect([nexus(first), nexus(second)]).toEqual([16, 16]);
+    expect(second.board.filter((piece) => piece.cardId === 'babosa-de-los-filamentos').map((piece) => shieldOf(second, piece.instanceId))).toEqual([1, 0]);
   });
 });
 

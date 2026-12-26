@@ -86,11 +86,11 @@ sueltas.
 
 - **Nombre**: Kessra · **Título**: La Paciente Cero
 - **Facción**: Plaga · **Vida del Nexo**: 35
-- **Pasiva**: La primera vez cada turno que infectas a una unidad enemiga,
+- **Pasiva**: Cuando infectas a la segunda unidad enemiga en un mismo turno,
   robas 1 carta.
 - **Poder (una vez por partida, 2 genérico + 1 pútrido)**: «Brote Final» —
   infecta a todas las unidades enemigas y todas las unidades Infectadas
-  pierden 3 de Vida de inmediato.
+  pierden 2 de Vida de inmediato.
 - **Sabor**: «No recuerda haber estado enferma. Recuerda que dejó de
   importarle.»
 - **Prompt de retrato**: *Retrato en tres cuartos de una mujer de piel

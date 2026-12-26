@@ -522,6 +522,8 @@ export interface PlayerState {
   readonly ascension?: AscensionId;
   readonly saironMoveTurn?: number;
   readonly sairaMoveTurn?: number;
+  /** Grillete: último turno en que el rival cobró el precio por su cabeza. */
+  readonly bountyTurn?: number;
   /** Turno propio en que Maera cobró su primera presa. */
   readonly maeraPreyTurn?: number;
   readonly dhorakChargeTurn?: number;
@@ -602,8 +604,8 @@ export interface PlayerState {
   readonly sacrificesThisTurn?: number;
   /** Pasiva de Itzpapálotl: ya se aplicó el daño al Nexo enemigo por el primer Sacrificio de este turno. */
   readonly firstSacrificeDamageUsedThisTurn?: boolean;
-  /** Pasiva de Kessra: ya se robó por la primera infección de este turno. */
-  readonly firstInfectionDrawUsedThisTurn?: boolean;
+  /** Pasiva de Kessra: enemigas que ha infectado este turno; la segunda le da una carta. */
+  readonly infectionsThisTurn?: number;
   /** Plaga — Monumento a la Plaga: si una Infectada enemiga suya murió así este turno. */
   readonly infectedEnemyDiedThisTurn?: boolean;
   /** Proscritos del Grillete: Infamia acumulada (0..9). */
@@ -843,7 +845,7 @@ export interface BoardDecision {
   readonly reason?: 'centaur-retreat' | 'mycelium-heal' | 'mycelium-buff' | 'mycelium-attack' | 'mycelium-move' | 'mycelium-repair' | 'mycelium-link' | 'ally-attack' | 'ally-heal' | 'ally-mist' | 'ally-shift' | 'ally-shield' | 'ally-move' | 'ally-buff' | 'orc-buff' | 'tower-strike' | 'dwarf-safe-path' | 'corsair-escape' | 'corsair-boarding' | 'corsair-leave-mist' | 'colosos-migration' | 'colosos-stampede'
     | 'oath' | 'solemn-oath' | 'guard-swap' | 'enemy-destroy' | 'enemy-silence' | 'enemy-pick-lock' | 'enemy-stun' | 'enemy-freeze' | 'enemy-damage' | 'ambush' | 'champion-call' | 'hatchling-health' | 'law-prey' | 'ally-cleanse' | 'ally-petardazo' | 'pile-return'
     // Segundos comandantes (`secondCommanders.ts`).
-    | 'escorted-move' | 'gate-exit' | 'frost-anchor' | 'swap-first' | 'swap-second' | 'clay-bull' | 'eclipse' | 'evacuate' | 'names' | 'beast-call' | 'open-cell';
+    | 'escorted-move' | 'gate-exit' | 'frost-anchor' | 'swap-first' | 'swap-second' | 'clay-bull' | 'eclipse' | 'evacuate' | 'names' | 'beast-call' | 'open-cell' | 'shoreless' | 'deep-root';
   /** Pieza propia que actúa en la elección: la que jura o la que cambia de sitio. */
   readonly actorPieceId?: string;
   /** Pieza que no puede elegirse (la que provoca la elección, cuando dice «otra»). */

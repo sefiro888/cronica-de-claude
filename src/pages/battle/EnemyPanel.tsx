@@ -1,4 +1,4 @@
-import { COMMANDER_BY_ID, summarizeMana, type PlayerState } from '../../game'
+import { COMMANDER_BY_ID, headStartEssence, summarizeMana, type PlayerState } from '../../game'
 import { withBase } from '../../utils/assets'
 import { HABIT_GAMES } from '../../progress/rivalMemory'
 import { useRivalPast } from '../../progress/useRivalPast'
@@ -19,7 +19,8 @@ interface EnemyPanelProps {
 export function EnemyPanel({ rival, veiled = false, human = false, onClose, onInspectDiscard }: EnemyPanelProps) {
   const commander = veiled ? undefined : COMMANDER_BY_ID[rival.commanderId]
   const { habit } = useRivalPast(commander?.faction)
-  const mana = summarizeMana(rival.resources)
+  const extra = headStartEssence(rival)
+  const mana = summarizeMana(extra.own)
   return (
     <aside className={styles.enemyPanel} role="dialog" aria-label="Datos del rival">
       <button className={styles.enemyPanelClose} onClick={onClose} aria-label="Cerrar">×</button>
@@ -39,6 +40,11 @@ export function EnemyPanel({ rival, veiled = false, human = false, onClose, onIn
       <p className={styles.essenceNote} title={commander && ESSENCE_LABELS[commander.faction]}>
         Esencia: <strong>{mana.available} / {mana.total}</strong>{mana.exhausted > 0 ? ` · ${mana.exhausted} agotadas` : ''}
       </p>
+      {extra.turnsLeft > 0 && (
+        <p className={styles.headStartNote}>
+          <strong>+1 por jugar segundo.</strong> En sus primeros turnos tiene una Esencia más de las fuentes que ves: le {extra.turnsLeft === 1 ? 'queda 1 turno' : `quedan ${extra.turnsLeft} turnos`} así.
+        </p>
+      )}
       {commander && !human && (habit
         ? <p className={styles.habit} data-testid="mania-del-rival"><strong>Su manía.</strong> {habit.tell} <em>{habit.answer}</em></p>
         : <p className={styles.habit}><strong>Su manía.</strong> Todavía no se la has pillado: la sabrás tras {HABIT_GAMES} partidas contra este pueblo.</p>)}

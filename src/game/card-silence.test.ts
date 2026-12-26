@@ -13,7 +13,7 @@ vi.mock('./cards', async (importOriginal) => {
   return { ...real, CARD_BY_ID: { ...real.CARD_BY_ID, ...Object.fromEntries(blanks) } };
 });
 
-const plain = (id: string, owner: PlayerId, x: number, y: number, currentHealth: number): BoardPiece => unit(id, 'lancero-voluntario', owner, x, y, { currentHealth, permanentHealthBonus: 12 });
+const plain = (id: string, owner: PlayerId, x: number, y: number, currentHealth: number): BoardPiece => unit(id, 'rodelero', owner, x, y, { currentHealth, permanentHealthBonus: 12 });
 const silenced = { statuses: [{ kind: 'silenced' as const, expiresOnTurn: 99 }] };
 const settle = (state: MatchState): MatchState => {
   const decision = pending(state);

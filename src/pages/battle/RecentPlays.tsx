@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
-import type { RecentPlay } from '../../battle/presentation'
+import { paidLabel, type RecentPlay } from '../../battle/presentation'
 import { miniArt, withBase } from '../../utils/assets'
 import styles from './RecentPlays.module.css'
 
@@ -35,7 +35,8 @@ export function RecentPlays({ plays, me, onInspect }: RecentPlaysProps) {
         const accent = faction ? FACTION_BY_ID[faction].accentColor : '#d8b46a'
         const name = card?.name ?? commander?.power.name ?? 'Jugada'
         const target = play.targetCardId ? CARD_BY_ID[play.targetCardId]?.name : play.targetLabel
-        const description = `${play.owner === me ? 'Tú' : 'Rival'} · ${KIND_LABEL[play.kind]}: ${name}${target ? ` → ${target}` : ''}`
+        const price = paidLabel(play, me)
+        const description = `${play.owner === me ? 'Tú' : 'Rival'} · ${KIND_LABEL[play.kind]}: ${name}${target ? ` → ${target}` : ''}${price ? `. ${price}` : ''}`
         return (
           <li key={play.id} data-owner={play.owner === me ? 'own' : 'rival'} style={{ '--accent': accent } as CSSProperties}>
             <button
@@ -43,14 +44,15 @@ export function RecentPlays({ plays, me, onInspect }: RecentPlaysProps) {
               className={styles.chip}
               onClick={() => (card ? onInspect(card.id) : undefined)}
               aria-label={description}
-              title={description}
             >
               {art && <img src={miniArt(art.webp)} alt="" onError={(event) => { event.currentTarget.src = withBase(art.fallback) }} />}
               <span className={styles.kind} aria-hidden="true">{KIND_ICON[play.kind]}</span>
+              {play.paid !== undefined && <span className={styles.paid} aria-hidden="true">{play.paid}</span>}
               <span className={styles.tip} aria-hidden="true">
                 <small>{play.owner === me ? 'Tú' : 'Rival'} · {KIND_LABEL[play.kind]}</small>
                 <strong>{name}</strong>
                 {target && <em>→ {target}</em>}
+                {price && <span className={styles.price}>{price}</span>}
               </span>
             </button>
           </li>

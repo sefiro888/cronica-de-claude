@@ -14,7 +14,7 @@ type Options = Omit<FieldOptions, 'faction'>;
 const alba = (options: Options) => field({ faction: 'alba', rival: 'grillete', ...options });
 const grillete = (options: Options) => field({ faction: 'grillete', rival: 'alba', ...options });
 /** Blanco de prácticas: 3 de Ataque, sin texto y con Vida de sobra. */
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'lancero-voluntario', 'ai', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'rodelero', 'ai', x, y, { currentHealth: 30, ...extra });
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'lancero-voluntario', 'player', x, y, extra);
 const mine = (cardId: string, x = 3, y = 4, extra: Partial<BoardPiece> = {}) => unit('c', cardId, 'player', x, y, extra);
 const life = (state: MatchState, id: string) => find(state, id)?.currentHealth;

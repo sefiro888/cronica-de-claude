@@ -81,7 +81,7 @@ el combate, que es justo lo contrario de lo que pasa con las demás facciones.
 - **Nombre**: Hildr · **Título**: La que Elige a los Caídos
 - **Facción**: Fimbul · **Vida del Nexo**: 35
 - **Pasiva**: La primera vez cada turno que una unidad tuya ataca a otra con
-  más Ataque que ella, robas 1 carta.
+  más Ataque que ella, robas 1 carta y la tuya gana escudo 1.
 - **Poder (una vez por partida, 2 genérico + 1 escarcha)**: «Elección del
   Campo» — todas tus unidades ganan +2 de Ataque hasta el final del turno y
   pueden volver a atacar.

@@ -1,5 +1,5 @@
 import { CommanderDefinitionSchema, DeckDefinitionSchema } from './schemas';
-import { cardsForFaction } from './cards';
+import { } from './cards';
 import { nextRandom } from './random';
 import { SECOND_COMMANDERS } from './secondCommanderData';
 import type { CommanderDefinition, DeckDefinition } from './types';
@@ -33,7 +33,7 @@ export const COMMANDERS = [
     title: 'Custodio de la Séptima Runa',
     faction: 'arcane',
     nexusHealth: 35,
-    rules: 'La primera vez que lances tu segundo hechizo cada turno, observa la primera carta de tu mazo.',
+    rules: 'La primera vez que lances tu segundo hechizo cada turno, robas 1 carta.',
     flavor: 'Las respuestas son puertas; las preguntas deciden cuál abrir.',
     art: {
       webp: '/assets/cards/art/oriel-custodio-septima-runa.webp',
@@ -88,9 +88,9 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-order-aura', impactEffect: 'commander-order-hit' },
     power: {
       name: 'Égida Eterna',
-      description: 'Inflige 3 de daño a todas las unidades enemigas y cura 3 a tu Nexo.',
-      cost: { generic: 2, colored: { order: 1 } },
-      effects: [{ kind: 'damage-all-enemies', amount: 3 }, { kind: 'heal-nexus', amount: 3 }],
+      description: 'Inflige 1 de daño a todas las unidades enemigas y cura 3 a tu Nexo.',
+      cost: { generic: 1, colored: { order: 1 } },
+      effects: [{ kind: 'damage-all-enemies', amount: 1 }, { kind: 'heal-nexus', amount: 3 }],
       effectId: 'commander-order-power',
     },
   }) as CommanderDefinition,
@@ -122,7 +122,7 @@ export const COMMANDERS = [
     title: 'Heraldo del Vacío',
     faction: 'void',
     nexusHealth: 35,
-    rules: 'La primera unidad que despliegues cada turno entra sin mareo de invocación.',
+    rules: 'La primera unidad que despliegues cada turno entra con Golpe veloz: puede atacar ese turno.',
     flavor: 'Donde el espacio se pliega, Nyxaris ya estaba esperando.',
     art: {
       webp: '/assets/cards/art/nyxaris-heraldo-vacio.webp',
@@ -132,10 +132,10 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-void-aura', impactEffect: 'commander-void-hit' },
     power: {
       name: 'Fractura del Heraldo',
-      description: 'Inflige 4 de daño a una unidad enemiga.',
+      description: 'Inflige 3 de daño a una unidad enemiga.',
       cost: { generic: 2, colored: { void: 1 } },
       needsEnemyTarget: true,
-      effects: [{ kind: 'damage', amount: 4, target: 'enemy-piece' }],
+      effects: [{ kind: 'damage', amount: 3, target: 'enemy-piece' }],
       effectId: 'commander-void-power',
     },
   }) as CommanderDefinition,
@@ -159,10 +159,10 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-caldera-aura', impactEffect: 'commander-fury-hit' },
     power: {
       name: 'Temple del Yunque',
-      description: 'Inflige 5 de daño a una unidad enemiga y cura 2 a tu Nexo.',
+      description: 'Inflige 4 de daño a una unidad enemiga y cura 2 a tu Nexo.',
       cost: { generic: 2, colored: { fury: 1 } },
       needsEnemyTarget: true,
-      effects: [{ kind: 'damage', amount: 5, target: 'enemy-piece' }, { kind: 'heal-nexus', amount: 2 }],
+      effects: [{ kind: 'damage', amount: 4, target: 'enemy-piece' }, { kind: 'heal-nexus', amount: 2 }],
       effectId: 'commander-fury-power',
     },
   }) as CommanderDefinition,
@@ -182,10 +182,10 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-rune-aura', impactEffect: 'commander-arcane-hit' },
     power: {
       name: 'Palabra de Escarcha',
-      description: 'Aturde a una unidad enemiga y robas 2 cartas.',
+      description: 'Aturde a una unidad enemiga y robas 1 carta.',
       cost: { generic: 1, colored: { arcane: 1 } },
       needsEnemyTarget: true,
-      effects: [{ kind: 'stun' }, { kind: 'draw', amount: 2 }],
+      effects: [{ kind: 'stun' }, { kind: 'draw', amount: 1 }],
       effectId: 'commander-arcane-power',
     },
   }) as CommanderDefinition,
@@ -195,7 +195,7 @@ export const COMMANDERS = [
     title: 'Raíz Profunda',
     faction: 'nature',
     nexusHealth: 35,
-    rules: 'Tus unidades con Guardia entran en juego con un escudo de 2.',
+    rules: 'Tus unidades con Guardia entran en juego con un escudo de 2. Al final de tu turno, tu unidad con menos Vida que no se haya movido gana escudo 1.',
     flavor: 'Lleva tanto tiempo quieto que ya no distingue dónde acaba él y empieza el bosque.',
     art: {
       webp: '/assets/cards/art/marnak-raiz-profunda.webp',
@@ -207,7 +207,7 @@ export const COMMANDERS = [
       name: 'Raíz que Sostiene',
       description: 'Cura 5 a tu Nexo y una unidad aliada gana +2 de Ataque hasta el final del turno.',
       cost: { generic: 1, colored: { nature: 1 } },
-      effects: [{ kind: 'heal-nexus', amount: 5 }, { kind: 'passive', id: 'target-attack-until-end', value: 2 }],
+      effects: [{ kind: 'heal-nexus', amount: 5 }, { kind: 'passive', id: 'leader-deep-root', value: 2 }],
       effectId: 'commander-nature-power',
     },
   }) as CommanderDefinition,
@@ -217,7 +217,7 @@ export const COMMANDERS = [
     title: 'Espada Consagrada',
     faction: 'order',
     nexusHealth: 35,
-    rules: 'Tus unidades voladoras tienen Vínculo vital.',
+    rules: 'Tus unidades voladoras entran con escudo 1 y tienen Vínculo vital.',
     flavor: 'El juramento no se pronuncia: se sostiene.',
     art: {
       webp: '/assets/cards/art/veyra-espada-consagrada.webp',
@@ -227,9 +227,9 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-order-aura', impactEffect: 'commander-order-hit' },
     power: {
       name: 'Voto de Luz',
-      description: 'Cura 6 a tu Nexo y escruta 1.',
+      description: 'Cura 6 a tu Nexo y todas tus unidades ganan escudo 1.',
       cost: { generic: 1, colored: { order: 1 } },
-      effects: [{ kind: 'heal-nexus', amount: 6 }, { kind: 'scry', amount: 1 }],
+      effects: [{ kind: 'heal-nexus', amount: 6 }, { kind: 'shield-all-allies', amount: 1 }],
       effectId: 'commander-order-power',
     },
   }) as CommanderDefinition,
@@ -239,7 +239,7 @@ export const COMMANDERS = [
     title: 'el Tercer Luto',
     faction: 'shadow',
     nexusHealth: 35,
-    rules: 'Cada vez que tu Nexo se cura, el Nexo enemigo pierde 1 de Vida (como mucho 2 por turno).',
+    rules: 'Cada vez que tu Nexo se cura, el Nexo enemigo pierde 1 de Vida y tu unidad sin escudo con menos Vida gana escudo 1 (como mucho 2 veces por turno).',
     flavor: 'Guarda tres lutos: el que llevó, el que lleva y el que ya tiene preparado.',
     art: {
       webp: '/assets/cards/art/oren-el-tercer-luto.webp',
@@ -249,9 +249,9 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-shadow-aura', impactEffect: 'commander-shadow-hit' },
     power: {
       name: 'Tercer Luto',
-      description: 'Cura 6 a tu Nexo y el rival descarta 1 carta.',
+      description: 'Inflige 1 de daño a todas las unidades enemigas, cura 6 a tu Nexo y el rival descarta 1 carta.',
       cost: { generic: 1, colored: { shadow: 1 } },
-      effects: [{ kind: 'heal-nexus', amount: 6 }, { kind: 'discard', amount: 1, target: 'enemy-hand' }],
+      effects: [{ kind: 'damage-all-enemies', amount: 1 }, { kind: 'heal-nexus', amount: 6 }, { kind: 'discard', amount: 1, target: 'enemy-hand' }],
       effectId: 'commander-shadow-power',
     },
   }) as CommanderDefinition,
@@ -261,7 +261,7 @@ export const COMMANDERS = [
     title: 'Sin Orilla',
     faction: 'void',
     nexusHealth: 35,
-    rules: 'La primera unidad que despliegues cada turno puede moverse el turno en que entra.',
+    rules: 'La primera unidad que despliegues cada turno entra con escudo 1 y puede moverse ese mismo turno.',
     flavor: 'No llegó de ninguna parte. Solo dejó de no estar.',
     art: {
       webp: '/assets/cards/art/zeph-sin-orilla.webp',
@@ -271,9 +271,9 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-void-aura', impactEffect: 'commander-void-hit' },
     power: {
       name: 'Marea sin Orilla',
-      description: 'Una unidad aliada puede volver a moverse y gana Perforar hasta el final del turno.',
+      description: 'Una unidad aliada puede volver a moverse y a atacar, y gana Perforar hasta el final del turno.',
       cost: { generic: 1, colored: { void: 1 } },
-      effects: [{ kind: 'refresh-move' }, { kind: 'grant-keyword', keyword: 'pierce' }],
+      effects: [{ kind: 'passive', id: 'leader-shoreless' }],
       effectId: 'commander-void-power',
     },
   }) as CommanderDefinition,
@@ -284,7 +284,7 @@ export const COMMANDERS = [
     title: 'La Balanza',
     faction: 'duna',
     nexusHealth: 35,
-    rules: 'La primera vez cada turno que pagas una Ofrenda, robas 1 carta.',
+    rules: 'La primera vez cada turno que pagas una Ofrenda, robas 1 carta y tu unidad sin escudo con menos Vida gana escudo 1.',
     flavor: 'No juzga lo que hiciste. Pesa lo que queda de ti.',
     art: {
       webp: '/assets/cards/art/khaeris-la-balanza.webp',
@@ -307,7 +307,7 @@ export const COMMANDERS = [
     title: 'La que Elige a los Caídos',
     faction: 'fimbul',
     nexusHealth: 35,
-    rules: 'La primera vez cada turno que una unidad tuya ataca a otra con más Ataque, robas 1 carta.',
+    rules: 'La primera vez cada turno que una unidad tuya ataca a otra con más Ataque, robas 1 carta y la tuya gana escudo 1.',
     flavor: 'No decide quién gana. Decide a quién se lleva.',
     art: {
       webp: '/assets/cards/art/hildr-la-que-elige.webp',
@@ -353,7 +353,7 @@ export const COMMANDERS = [
     title: 'La Reina Madre de Occidente',
     faction: 'jade',
     nexusHealth: 35,
-    rules: 'Mientras tengas el Mandato, la primera carta que juegas cada turno cuesta 1 genérico menos.',
+    rules: 'Mientras tengas el Mandato, la primera carta que juegas cada turno cuesta 1 genérico menos y, si es una unidad, entra con escudo 1.',
     flavor: 'Su jardín da fruta cada tres mil años. Sabe esperar.',
     art: {
       webp: '/assets/cards/art/xiwangmu-la-reina-madre.webp',
@@ -445,7 +445,7 @@ export const COMMANDERS = [
     title: 'La Paciente Cero',
     faction: 'plaga',
     nexusHealth: 35,
-    rules: 'La primera vez cada turno que infectas a una unidad enemiga, robas 1 carta.',
+    rules: 'Cuando infectas a la segunda unidad enemiga en un mismo turno, robas 1 carta.',
     flavor: 'No recuerda haber estado enferma. Recuerda que dejó de importarle.',
     art: {
       webp: '/assets/cards/art/kessra-paciente-cero.webp',
@@ -455,11 +455,11 @@ export const COMMANDERS = [
     vfx: { persistentEffect: 'commander-plaga-aura', impactEffect: 'commander-plaga-hit' },
     power: {
       name: 'Brote Final',
-      description: 'Infecta a todas las unidades enemigas y todas las unidades Infectadas pierden 3 de Vida de inmediato.',
+      description: 'Infecta a todas las unidades enemigas y todas las unidades Infectadas pierden 2 de Vida de inmediato.',
       cost: { generic: 2, colored: { plaga: 1 } },
       effects: [
         { kind: 'passive', id: 'infect-all-enemies' },
-        { kind: 'passive', id: 'damage-all-infected-enemies', value: 3 },
+        { kind: 'passive', id: 'damage-all-infected-enemies', value: 2 },
       ],
       effectId: 'commander-plaga-power',
     },
@@ -497,7 +497,7 @@ export const COMMANDERS = [
     title: 'Maestro del Yunque',
     faction: 'forja',
     nexusHealth: 35,
-    rules: 'Tus estructuras entran en juego con +1 de Resistencia.',
+    rules: 'Tus estructuras cuestan 1 genérico menos y entran en juego con +1 de Resistencia.',
     flavor: 'Una pieza bien hecha no necesita que la animen. Solo que la dejen girar.',
     art: {
       webp: '/assets/cards/art/torvald-maestro-del-yunque.webp',
@@ -522,7 +522,7 @@ export const COMMANDERS = [
     flavor: 'Ha perdido tres dedos, dos cejas y un ayudante. Dice que va ganando.',
     art: { webp: '/assets/cards/art/bromuro-el-afortunado.webp', fallback: '/assets/cards/art/bromuro-el-afortunado.svg', alt: 'Bromuro ante su taller de chatarra' },
     vfx: { impactEffect: 'goblins-impact' },
-    power: { name: '¿Y si…?', description: 'Todas tus unidades ganan Petardazo hasta el final del turno.', cost: { generic: 2, colored: { goblins: 1 } }, effects: [{ kind: 'grant-petardazo-all' }], effectId: 'goblins-power' },
+    power: { name: '¿Y si…?', description: 'Todas tus unidades ganan Petardazo hasta tu próximo turno y +2 de Ataque hasta el final del turno.', cost: { generic: 2, colored: { goblins: 1 } }, effects: [{ kind: 'grant-petardazo-all' }, { kind: 'buff-all-allies-attack', amount: 2 }], effectId: 'goblins-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'farnesio-duque-de-parma', name: 'Alejandro Farnesio', title: 'Duque de Parma', faction: 'tercios', nexusHealth: 34,
@@ -565,7 +565,7 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'lumino-voz-de-la-red', name: 'Lumino', title: 'Voz de la Red', faction: 'hongos', nexusHealth: 35,
-    rules: 'La primera vez en cada uno de tus turnos que una unidad aliada entra conectada a otra pieza de Hongos, cura 1 a tu Nexo.',
+    rules: 'La primera vez en cada uno de tus turnos que una unidad aliada entra conectada a otra pieza de Hongos, gana escudo 1 y cura 1 a tu Nexo.',
     flavor: 'Un pueblo entero responde a cada llamada.',
     art: { webp: '/assets/cards/art/lumino-voz-de-la-red.webp', fallback: '/assets/cards/art/lumino-voz-de-la-red.svg', alt: 'Lumino, voz del micelio' },
     vfx: { impactEffect: 'nature-impact' },
@@ -573,11 +573,11 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'brottor-guardian-del-umbral', name: 'Brottor', title: 'Guardián del Umbral', faction: 'enanos', nexusHealth: 35,
-    rules: 'La primera vez en cada uno de tus turnos que creas una puerta, cura 1 de Vida a tu Nexo.',
+    rules: 'La primera vez en cada uno de tus turnos que creas una puerta, tus unidades junto a ella ganan escudo 1 y tu Nexo se cura 1.',
     flavor: 'Una puerta abierta también es una promesa.',
     art: { webp: '/assets/cards/art/brottor-guardian-del-umbral.webp', fallback: '/assets/cards/art/brottor-guardian-del-umbral.svg', alt: 'Brottor ante la fortaleza' },
     vfx: { impactEffect: 'heavy-impact' },
-    power: { name: 'Las puertas resisten', description: 'Crea hasta dos puertas cerradas en casillas vacías y tus unidades ganan escudo 1.', cost: { generic: 2, colored: { enanos: 1 } }, effects: [{ kind: 'passive', id: 'dwarf-spell-gates-optional', value: 2 }, { kind: 'shield-all-allies', amount: 1 }], effectId: 'forge-power' },
+    power: { name: 'Las puertas resisten', description: 'Crea hasta dos puertas cerradas en casillas vacías y tus unidades ganan escudo 2.', cost: { generic: 2, colored: { enanos: 1 } }, effects: [{ kind: 'passive', id: 'dwarf-spell-gates-optional', value: 2 }, { kind: 'shield-all-allies', amount: 2 }], effectId: 'forge-power' },
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'sairon-explorador-del-horizonte', name: 'Sairon', title: 'Explorador del Horizonte', faction: 'centauros', nexusHealth: 35,
@@ -597,7 +597,7 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'saira-flecha-del-ocaso', name: 'Saira', title: 'Flecha del Ocaso', faction: 'centauros', nexusHealth: 34,
-    rules: 'La primera unidad tuya que mueves en cada uno de tus turnos gana Retirada: después de atacar puede moverse una casilla.',
+    rules: 'La primera unidad tuya que mueves en cada uno de tus turnos gana escudo 1 y Retirada: después de atacar puede moverse una casilla.',
     flavor: 'Cuando oyes el arco, ella ya está en la colina siguiente.',
     art: { webp: '/assets/cards/art/saira-flecha-del-ocaso.webp', fallback: '/assets/cards/art/saira-flecha-del-ocaso.svg', alt: 'Saira, centáuride de trenzas al viento, galopa con el arco en la mano bajo la tormenta' },
     vfx: { impactEffect: 'heavy-impact' },
@@ -613,7 +613,7 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'turia-la-madre-de-la-manada', name: 'Turia', title: 'La Madre de la Manada', faction: 'colosos', nexusHealth: 35,
-    rules: 'Tus Herbívoros tienen +0/+1. Tus Nidos tienen +2 de Resistencia.',
+    rules: 'Tus Herbívoros tienen +1/+1. Tus Nidos tienen +2 de Resistencia.',
     flavor: 'Ha visto pasar cuarenta inviernos. Últimamente mira más al cielo que al suelo.',
     art: { webp: '/assets/cards/art/turia-la-madre-de-la-manada.webp', fallback: '/assets/cards/art/turia-la-madre-de-la-manada.svg', alt: 'Turia protege a las crías bajo el cielo del presagio' },
     vfx: { impactEffect: 'heavy-impact' },
@@ -621,7 +621,7 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'ysolde-la-que-reune-pueblos', name: 'Ysolde', title: 'La que Reúne Pueblos', faction: 'alba', nexusHealth: 34,
-    rules: 'Cada Gesta que gana un Campeón tuyo le da también escudo 1. Cuando se convierte en Leyenda, robas 1 carta.',
+    rules: 'Cada Gesta que gana un Campeón tuyo le da también escudo 2. Cuando se convierte en Leyenda, robas 1 carta.',
     flavor: 'No les pido que olviden de dónde vienen. Les pido que vengan.',
     art: { webp: '/assets/cards/art/ysolde-la-que-reune-pueblos.webp', fallback: '/assets/cards/art/ysolde-la-que-reune-pueblos.svg', alt: 'Ysolde en lo alto de la colina al amanecer' },
     vfx: { impactEffect: 'order-hit' },
@@ -629,11 +629,11 @@ export const COMMANDERS = [
   }) as CommanderDefinition,
   CommanderDefinitionSchema.parse({
     id: 'el-hombre-de-las-mil-marcas', name: 'Corvan', title: 'El Hombre de las Mil Marcas', faction: 'grillete', nexusHealth: 30,
-    rules: 'Empiezas la partida con 2 Infamia.',
+    rules: 'Empiezas la partida con 3 Infamia.',
     flavor: 'Cada pueblo le marcó la piel al echarlo. Ya no queda sitio.',
     art: { webp: '/assets/cards/art/el-hombre-de-las-mil-marcas.webp', fallback: '/assets/cards/art/el-hombre-de-las-mil-marcas.svg', alt: 'Corvan en el cruce de caminos bajo la luna' },
     vfx: { impactEffect: 'shadow-hit' },
-    power: { name: 'Saldar cuentas', description: 'Gasta toda tu Infamia e inflige ese mismo daño a la unidad enemiga que elijas.', cost: { generic: 3, colored: { grillete: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'commander-corvan-reckoning' }], effectId: 'shadow-power' },
+    power: { name: 'Saldar cuentas', description: 'Inflige a la unidad enemiga que elijas tanto daño como tu Infamia. Después, tu Infamia baja a 3.', cost: { generic: 2, colored: { grillete: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'commander-corvan-reckoning' }], effectId: 'shadow-power' },
   }) as CommanderDefinition,
   ...SECOND_COMMANDERS,
 ] as const;
@@ -677,23 +677,28 @@ const arcaneDeck = DeckDefinitionSchema.parse({
   faction: 'arcane',
   commanderId: 'oriel-custodio-septima-runa',
   cards: [
+    // Equilibrio (26 dic): ganaba el 81 %, el que más. Pierde cuatro de sus mejores cuerpos y
+    // gana control: sigue siendo el pueblo de los hechizos, pero ya no lo hace todo.
     { cardId: 'fuente-arcana', count: 20 },
     { cardId: 'centinela-cristal', count: 3 },
-    { cardId: 'tejedora-escarcha', count: 3 },
+    { cardId: 'tejedora-escarcha', count: 2 },
     { cardId: 'duelista-prisma', count: 2 },
     { cardId: 'golem-azur', count: 3 },
     { cardId: 'archivo-viviente', count: 1 },
-    { cardId: 'dragon-escarcha', count: 2 },
-    { cardId: 'mago-celestial', count: 2 },
+    { cardId: 'dragon-escarcha', count: 1 },
+    { cardId: 'mago-celestial', count: 1 },
     { cardId: 'custodio-del-solsticio', count: 1 },
     { cardId: 'garza-de-escarcha', count: 3 },
-    { cardId: 'guardian-escarchado', count: 2 },
+    { cardId: 'guardian-escarchado', count: 3 },
     { cardId: 'prision-glacial', count: 1 },
     { cardId: 'cometa-arcano', count: 1 },
-    { cardId: 'destello-runico', count: 2 },
+    { cardId: 'destello-runico', count: 1 },
     { cardId: 'silencio-prismatico', count: 2 },
     { cardId: 'torre-horizonte', count: 1 },
     { cardId: 'biblioteca-sumergida', count: 1 },
+    { cardId: 'convergencia-astral', count: 1 },
+    { cardId: 'congelacion-rapida', count: 1 },
+    { cardId: 'eco-cronomante', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -703,23 +708,24 @@ const natureDeck = DeckDefinitionSchema.parse({
   faction: 'nature',
   commanderId: 'verdania-guardiana-raices',
   cards: [
+    // Equilibrio (26 dic): ganaba el 34 %. Con cuerpos de 2/2 no aguantaba. Menos cura del Nexo
+    // y un Oso, un Guardabosques y un Guardián del Robledal que sostengan la línea.
     // Equilibrio (25 jul): segunda más fuerte; se le recortan Guardias
     // (de 5 copias a 3) que es la palabra clave que más desnivela.
     { cardId: 'fuente-naturaleza', count: 20 },
-    { cardId: 'ciervo-sagrado', count: 3 },
+    { cardId: 'ciervo-sagrado', count: 2 },
     { cardId: 'lobo-salvaje', count: 3 },
     { cardId: 'driada-manantial', count: 3 },
     { cardId: 'jabali-embestida', count: 2 },
-    { cardId: 'guardian-robledal', count: 2 },
+    { cardId: 'guardian-robledal', count: 3 },
     { cardId: 'crecimiento-salvaje', count: 3 },
-    { cardId: 'oso-forestal', count: 1 },
+    { cardId: 'oso-forestal', count: 2 },
     { cardId: 'centauro-cazador', count: 2 },
     { cardId: 'elfo-ancestral', count: 2 },
     { cardId: 'arboleda-sagrada', count: 2 },
-    { cardId: 'savia-restauradora', count: 2 },
     { cardId: 'muralla-zarzas', count: 1 },
     { cardId: 'aliento-primavera', count: 1 },
-    { cardId: 'guardabosques-tenaz', count: 2 },
+    { cardId: 'guardabosques-tenaz', count: 3 },
     { cardId: 'corazon-del-manantial', count: 1 },
   ],
 }) as DeckDefinition;
@@ -730,6 +736,7 @@ const orderDeck = DeckDefinitionSchema.parse({
   faction: 'order',
   commanderId: 'asterin-protector-luz',
   cards: [
+    // Equilibrio (26 dic): un retoque: un Paladín por un Pegaso. Cuesta uno más y no vuela.
     // Equilibrio (25 jul): dominaba con un 95% de victorias por acumular 7
     // copias de Guardia (Lancero, Paladín y Grifo). Guardia obliga a atacar
     // al muro y bloquea el Nexo, y con el combate mutuo romperlo cuesta aún
@@ -748,8 +755,8 @@ const orderDeck = DeckDefinitionSchema.parse({
     { cardId: 'centinela-solar', count: 1 },
     { cardId: 'angel-celestial', count: 2 },
     { cardId: 'bendicion-escudo', count: 3 },
-    { cardId: 'pegaso-celestial', count: 3 },
-    { cardId: 'paladin-glorioso', count: 1 },
+    { cardId: 'pegaso-celestial', count: 2 },
+    { cardId: 'paladin-glorioso', count: 2 },
     { cardId: 'grifo-orden', count: 1 },
     { cardId: 'heraldo-juicio', count: 2 },
     { cardId: 'columna-luz', count: 2 },
@@ -765,21 +772,21 @@ const shadowDeck = DeckDefinitionSchema.parse({
   faction: 'shadow',
   commanderId: 'malachar-reidor-sombra',
   cards: [
+    // Equilibrio (26 dic): ganaba el 33 %. Curarse no gana partidas: sale el Diezmo y entran la
+    // Guadaña, el Señor del Osario y dos hechizos que quitan de en medio a alguien.
     { cardId: 'fuente-sombra', count: 20 },
     { cardId: 'nigromante-oscuro', count: 3 },
     { cardId: 'vampiro-siniestro', count: 3 },
-    { cardId: 'pesadilla-mortal', count: 2 },
-    { cardId: 'sacerdote-carrona', count: 2 },
-    { cardId: 'senor-osario', count: 2 },
+    { cardId: 'pesadilla-mortal', count: 3 },
+    { cardId: 'sacerdote-carrona', count: 1 },
+    { cardId: 'senor-osario', count: 3 },
     { cardId: 'senora-de-la-mortaja', count: 1 },
-    { cardId: 'carronero-del-osario', count: 3 },
+    { cardId: 'carronero-del-osario', count: 2 },
     { cardId: 'sabueso-tumba', count: 3 },
     { cardId: 'murcielago-sombra', count: 2 },
     { cardId: 'esqueleto-guerrero', count: 2 },
-    { cardId: 'maldicion-sombra', count: 2 },
-    { cardId: 'guadana-espectral', count: 1 },
-    { cardId: 'diezmo-de-sangre', count: 2 },
-    { cardId: 'cripta-olvidada', count: 1 },
+    { cardId: 'maldicion-sombra', count: 3 },
+    { cardId: 'guadana-espectral', count: 3 },
     { cardId: 'mausoleo-hambriento', count: 1 },
   ],
 }) as DeckDefinition;
@@ -822,6 +829,8 @@ const dunaDeck = DeckDefinitionSchema.parse({
   faction: 'duna',
   commanderId: 'khaeris-la-balanza',
   cards: [
+    // Equilibrio (26 dic): alargaba las batallas sin ganarlas. Menos pozos y templos, y dos
+    // cuerpos que pelean con una Tormenta de Arena detrás.
     { cardId: 'fuente-duna', count: 20 },
     { cardId: 'escriba-del-tribunal', count: 3 },
     { cardId: 'lancero-de-arena', count: 2 },
@@ -830,21 +839,19 @@ const dunaDeck = DeckDefinitionSchema.parse({
     { cardId: 'embalsamador', count: 2 },
     { cardId: 'guardiana-de-la-tumba', count: 1 },
     { cardId: 'sacerdote-solar', count: 2 },
-    { cardId: 'momia-funcionaria', count: 2 },
+    { cardId: 'momia-funcionaria', count: 3 },
     { cardId: 'arquera-del-nilo', count: 2 },
-    { cardId: 'escorpion-de-basalto', count: 1 },
+    { cardId: 'escorpion-de-basalto', count: 2 },
     { cardId: 'heraldo-con-cabeza-de-ibis', count: 1 },
     { cardId: 'devoradora-del-inframundo', count: 1 },
     { cardId: 'visir-de-la-arena', count: 1 },
     { cardId: 'leon-de-la-sequia', count: 1 },
     { cardId: 'plegaria-al-sol', count: 1 },
-    { cardId: 'crecida-del-rio', count: 1 },
     { cardId: 'vendaje-ritual', count: 1 },
     { cardId: 'maldicion-del-sello', count: 1 },
     { cardId: 'obelisco', count: 1 },
-    { cardId: 'pozo-escalonado', count: 1 },
-    { cardId: 'templo-del-veredicto', count: 1 },
     { cardId: 'balanza-de-maat', count: 1 },
+    { cardId: 'tormenta-de-arena', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -860,32 +867,29 @@ const fimbulDeck = DeckDefinitionSchema.parse({
   faction: 'fimbul',
   commanderId: 'hildr-la-que-elige',
   cards: [
+    // Equilibrio (26 dic): una de cada diez batallas no terminaba: barría la mesa una y otra
+    // vez sin tener con qué rematar. Salen el Ocaso, el Fresno, el Salón y el Muro y entran la
+    // Arquera, el Jinete, la Valquiria y quien empuja.
     { cardId: 'fuente-fimbul', count: 20 },
     { cardId: 'escudero-del-thing', count: 2 },
-    { cardId: 'doncella-escudo', count: 2 },
+    { cardId: 'doncella-escudo', count: 1 },
     { cardId: 'cuervo-de-la-horca', count: 1 },
-    { cardId: 'berserker-de-piel-de-oso', count: 2 },
-    { cardId: 'arquera-de-hielo', count: 2 },
+    { cardId: 'berserker-de-piel-de-oso', count: 3 },
+    { cardId: 'arquera-de-hielo', count: 4 },
     { cardId: 'huscarle-del-rey', count: 2 },
     { cardId: 'skald-de-las-sagas', count: 1 },
-    { cardId: 'jinete-del-drakkar', count: 1 },
-    { cardId: 'draugr-del-tumulo', count: 1 },
+    { cardId: 'jinete-del-drakkar', count: 2 },
+    { cardId: 'draugr-del-tumulo', count: 2 },
     { cardId: 'jarl-de-la-costa', count: 1 },
     { cardId: 'herrero-de-los-enanos', count: 1 },
     { cardId: 'lobo-de-fenrir', count: 1 },
-    { cardId: 'valquiria-de-la-eleccion', count: 1 },
+    { cardId: 'valquiria-de-la-eleccion', count: 2 },
     { cardId: 'gigante-de-la-escarcha', count: 1 },
     { cardId: 'serpiente-del-mundo', count: 1 },
-    { cardId: 'holmgang', count: 1 },
-    { cardId: 'martillo-que-vuelve', count: 1 },
+    { cardId: 'martillo-que-vuelve', count: 2 },
     { cardId: 'runa-de-la-victoria', count: 1 },
     { cardId: 'invierno-de-fimbul', count: 1 },
     { cardId: 'lanza-que-no-falla', count: 1 },
-    { cardId: 'ocaso-de-los-dioses', count: 1 },
-    { cardId: 'muro-de-escudos', count: 1 },
-    { cardId: 'salon-de-los-caidos', count: 1 },
-    { cardId: 'piedra-runica', count: 1 },
-    { cardId: 'fresno-del-mundo', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -900,17 +904,19 @@ const samsaraDeck = DeckDefinitionSchema.parse({
   faction: 'samsara',
   commanderId: 'indrayani-la-rueda',
   cards: [
+    // Equilibrio (26 dic): curaba más de lo que pegaba. El Estanque, la Vaca y el Karma dejan
+    // sitio al Arquero, la Tigresa y el Elefante.
     { cardId: 'fuente-samsara', count: 20 },
     { cardId: 'peregrino-del-ganges', count: 1 },
     { cardId: 'guardian-de-la-puerta', count: 2 },
-    { cardId: 'tigresa-de-la-diosa', count: 2 },
+    { cardId: 'tigresa-de-la-diosa', count: 3 },
     { cardId: 'mono-saltarin', count: 1 },
     { cardId: 'bailarina-de-los-cien-brazos', count: 1 },
     { cardId: 'naga-del-pozo', count: 2 },
     { cardId: 'asceta-de-la-ceniza', count: 1 },
-    { cardId: 'arquero-del-arco-de-cuerno', count: 2 },
-    { cardId: 'vaca-de-la-abundancia', count: 2 },
-    { cardId: 'elefante-de-guerra', count: 1 },
+    { cardId: 'arquero-del-arco-de-cuerno', count: 3 },
+    { cardId: 'vaca-de-la-abundancia', count: 1 },
+    { cardId: 'elefante-de-guerra', count: 2 },
     { cardId: 'garuda-de-alas-de-sol', count: 1 },
     { cardId: 'rakshasa-de-la-noche', count: 1 },
     { cardId: 'nino-de-la-flauta', count: 1 },
@@ -918,14 +924,12 @@ const samsaraDeck = DeckDefinitionSchema.parse({
     { cardId: 'danzante-de-la-destruccion', count: 1 },
     { cardId: 'flecha-de-brahma', count: 1 },
     { cardId: 'rueda-que-gira', count: 1 },
-    { cardId: 'bendicion-del-rio', count: 1 },
     { cardId: 'ofrenda-de-fuego', count: 1 },
     { cardId: 'monzon', count: 1 },
-    { cardId: 'karma', count: 1 },
     { cardId: 'templo-de-la-rueda', count: 1 },
     { cardId: 'pira-del-ghat', count: 1 },
-    { cardId: 'estanque-de-loto', count: 1 },
     { cardId: 'montana-batida', count: 1 },
+    { cardId: 'veneno-de-la-serpiente', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -981,14 +985,15 @@ const olimpoDeck = DeckDefinitionSchema.parse({
   faction: 'olimpo',
   commanderId: 'nemesis-la-que-mide',
   cards: [
+    // Equilibrio (26 dic): ganaba el 69 %. Tenía alcance y peso a la vez: cede tres tiradores y
+    // la Tempestad.
     { cardId: 'fuente-olimpo', count: 20 },
-    { cardId: 'hoplita-de-la-falange', count: 2 },
-    { cardId: 'corredor-de-maraton', count: 2 },
-    { cardId: 'arquera-de-creta', count: 2 },
+    { cardId: 'hoplita-de-la-falange', count: 3 },
+    { cardId: 'corredor-de-maraton', count: 3 },
+    { cardId: 'arquera-de-creta', count: 1 },
     { cardId: 'oraculo-de-delfos', count: 2 },
-    { cardId: 'sirena-de-las-rocas', count: 2 },
+    { cardId: 'sirena-de-las-rocas', count: 1 },
     { cardId: 'escultor-de-marmol', count: 1 },
-    { cardId: 'centauro-del-pelion', count: 1 },
     { cardId: 'pegaso-de-corinto', count: 1 },
     { cardId: 'medusa-de-mirada-fija', count: 1 },
     { cardId: 'minotauro-del-laberinto', count: 1 },
@@ -1000,13 +1005,13 @@ const olimpoDeck = DeckDefinitionSchema.parse({
     { cardId: 'rayo-del-olimpo', count: 1 },
     { cardId: 'ambrosia', count: 1 },
     { cardId: 'hilo-de-las-moiras', count: 1 },
-    { cardId: 'canto-de-las-musas', count: 1 },
-    { cardId: 'tempestad-del-egeo', count: 1 },
+    { cardId: 'canto-de-las-musas', count: 2 },
     { cardId: 'hybris', count: 1 },
     { cardId: 'templo-de-columnas', count: 1 },
     { cardId: 'muralla-ciclopea', count: 1 },
     { cardId: 'agora', count: 1 },
     { cardId: 'altar-de-los-doce', count: 1 },
+    { cardId: 'juicio-de-paris', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -1022,32 +1027,30 @@ const solDeck = DeckDefinitionSchema.parse({
   faction: 'sol',
   commanderId: 'itzpapalotl-mariposa-obsidiana',
   cards: [
+    // Equilibrio (26 dic): ganaba el 27 %. El Muro de Cráneos y la Calzada ocupaban el turno
+    // sin acercar el Nexo rival; entran arcos, el Guerrero Águila y la Lluvia de Obsidiana.
     { cardId: 'fuente-sol', count: 20 },
     { cardId: 'cargador-de-tributo', count: 2 },
-    { cardId: 'guerrero-aguila', count: 2 },
-    { cardId: 'guerrero-jaguar', count: 2 },
+    { cardId: 'guerrero-aguila', count: 3 },
+    { cardId: 'guerrero-jaguar', count: 1 },
     { cardId: 'perro-guia-del-inframundo', count: 1 },
-    { cardId: 'arquero-de-chinampa', count: 2 },
-    { cardId: 'portador-del-cuchillo', count: 2 },
+    { cardId: 'arquero-de-chinampa', count: 3 },
+    { cardId: 'portador-del-cuchillo', count: 3 },
     { cardId: 'tejedora-de-plumas', count: 1 },
     { cardId: 'mensajero-de-obsidiana', count: 1 },
     { cardId: 'sacerdote-del-templo-mayor', count: 1 },
     { cardId: 'colibri-del-sur', count: 1 },
     { cardId: 'danzante-del-fuego-nuevo', count: 1 },
     { cardId: 'senora-de-la-falda-de-jade', count: 1 },
-    { cardId: 'monolito-viviente', count: 1 },
+    { cardId: 'monolito-viviente', count: 2 },
     { cardId: 'serpiente-emplumada', count: 1 },
     { cardId: 'tzitzimitl-estrella-caida', count: 1 },
-    { cardId: 'corazon-ofrecido', count: 1 },
-    { cardId: 'canto-de-guerra', count: 1 },
-    { cardId: 'lluvia-de-obsidiana', count: 1 },
+    { cardId: 'lluvia-de-obsidiana', count: 2 },
     { cardId: 'fuego-nuevo', count: 1 },
     { cardId: 'espejo-humeante', count: 1 },
     { cardId: 'cuenta-de-los-dias', count: 1 },
     { cardId: 'templo-mayor', count: 1 },
     { cardId: 'piedra-del-sol', count: 1 },
-    { cardId: 'muro-de-craneos', count: 1 },
-    { cardId: 'calzada-de-la-laguna', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -1062,12 +1065,14 @@ const bestiarioDeck = DeckDefinitionSchema.parse({
   faction: 'bestiario',
   commanderId: 'vaelith-la-guardabestias',
   cards: [
+    // Equilibrio (26 dic): ganaba el 77 %. Menos quitar de en medio sin esfuerzo y menos muro
+    // con alcance.
     { cardId: 'fuente-bestiario', count: 20 },
     { cardId: 'chupacabras', count: 3 },
     { cardId: 'yeti-de-la-cumbre', count: 2 },
     { cardId: 'viborno-alado', count: 2 },
     { cardId: 'manticora-del-desfiladero', count: 2 },
-    { cardId: 'esfinge-del-umbral', count: 2 },
+    { cardId: 'esfinge-del-umbral', count: 1 },
     { cardId: 'cancerbero', count: 1 },
     { cardId: 'anzu-tormenta', count: 1 },
     { cardId: 'roc-de-las-cumbres', count: 1 },
@@ -1078,7 +1083,6 @@ const bestiarioDeck = DeckDefinitionSchema.parse({
     { cardId: 'aspidoquelone', count: 1 },
     { cardId: 'kraken-del-abismo', count: 1 },
     { cardId: 'behemot', count: 1 },
-    { cardId: 'aliento-feroz', count: 1 },
     { cardId: 'coraza-de-escamas', count: 1 },
     { cardId: 'presa-debilitada', count: 1 },
     { cardId: 'instinto-de-manada', count: 1 },
@@ -1087,6 +1091,8 @@ const bestiarioDeck = DeckDefinitionSchema.parse({
     { cardId: 'guarida-profunda', count: 1 },
     { cardId: 'osario-de-huesos', count: 1 },
     { cardId: 'fosa-de-alimentacion', count: 1 },
+    { cardId: 'nido-en-lo-alto', count: 1 },
+    { cardId: 'aullido-que-paraliza', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -1101,6 +1107,8 @@ const plagaDeck = DeckDefinitionSchema.parse({
   faction: 'plaga',
   commanderId: 'kessra-paciente-cero',
   cards: [
+    // Equilibrio (26 dic): ganaba el 74 %. Una Avalancha menos: con los infectados bastaba para
+    // limpiar la mesa.
     { cardId: 'fuente-plaga', count: 20 },
     { cardId: 'mordedor-recien-alzado', count: 3 },
     { cardId: 'zombi-contagiado', count: 3 },
@@ -1120,11 +1128,11 @@ const plagaDeck = DeckDefinitionSchema.parse({
     { cardId: 'mordisco-infeccioso', count: 1 },
     { cardId: 'niebla-infecciosa', count: 1 },
     { cardId: 'saqueo-de-tumbas', count: 1 },
-    { cardId: 'avalancha-podrida', count: 1 },
     { cardId: 'resurreccion-forzada', count: 1 },
     { cardId: 'foso-comun', count: 1 },
     { cardId: 'campana-de-cuarentena', count: 1 },
     { cardId: 'criadero-de-horda', count: 1 },
+    { cardId: 'cuarentena', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -1156,7 +1164,8 @@ const plagaDeck = DeckDefinitionSchema.parse({
  * sobreajustarlo: el valor de esta facción es POSICIONAL, y la IA valora
  * presencia y daño pero no reposicionamiento, así que su plan le resulta
  * invisible. Le pasa lo mismo que a Duna (29%) y al Quinto Sol (20%). Antes de
- * seguir tocando números hace falta jugarla a mano.
+ * seguir tocando números hace falta jugarla a mano. (Cifras de entonces: con
+ * el reparto de cinco cartas y la IA del 26 de diciembre anda por el 50 %.)
  *
  * Las cartas de Bajamar van por delante de las de Pleamar porque el primer
  * turno de la partida es impar, y una facción que solo despertara en los pares
@@ -1168,14 +1177,16 @@ const mareaDeck = DeckDefinitionSchema.parse({
   faction: 'marea',
   commanderId: 'nerith-voz-de-la-resaca',
   cards: [
+    // Equilibrio (26 dic): iba justo (43 %). Dos cuerpos que no hacían nada por dos que dan
+    // cartas y aguante.
     { cardId: 'fuente-marea', count: 20 },
-    { cardId: 'ahogado-rencoroso', count: 3 },
+    { cardId: 'ahogado-rencoroso', count: 2 },
     { cardId: 'remora-oportunista', count: 3 },
     { cardId: 'nadadora-de-arrecife', count: 3 },
     { cardId: 'mensajera-de-espuma', count: 2 },
     { cardId: 'heraldo-de-la-corriente', count: 2 },
     { cardId: 'lanzarredes', count: 2 },
-    { cardId: 'crustaceo-acorazado', count: 2 },
+    { cardId: 'crustaceo-acorazado', count: 1 },
     { cardId: 'arponera-de-la-fosa', count: 2 },
     { cardId: 'guardiana-del-faro', count: 1 },
     { cardId: 'coloso-de-marea', count: 1 },
@@ -1185,6 +1196,8 @@ const mareaDeck = DeckDefinitionSchema.parse({
     { cardId: 'marea-viva', count: 1 },
     { cardId: 'nautilo-blindado', count: 2 },
     { cardId: 'resaca-subita', count: 1 },
+    { cardId: 'oraculo-de-las-mareas', count: 1 },
+    { cardId: 'tejedora-de-algas', count: 1 },
   ],
 });
 
@@ -1202,6 +1215,7 @@ const forjaDeck = DeckDefinitionSchema.parse({
   faction: 'forja',
   commanderId: 'torvald-maestro-del-yunque',
   cards: [
+    // Equilibrio (26 dic): un retoque: el Cronista rinde más que la segunda Muralla.
     { cardId: 'fuente-forja', count: 20 },
     { cardId: 'automata-de-taller', count: 4 },
     { cardId: 'chatarrero', count: 2 },
@@ -1218,84 +1232,114 @@ const forjaDeck = DeckDefinitionSchema.parse({
     { cardId: 'yunque-del-gremio', count: 3 },
     { cardId: 'torre-de-vapor', count: 2 },
     { cardId: 'deposito-de-piezas', count: 1 },
-    { cardId: 'muralla-remachada', count: 1 },
     { cardId: 'dar-cuerda', count: 1 },
     { cardId: 'sobrecarga', count: 1 },
     { cardId: 'martillo-de-precision', count: 1 },
+    { cardId: 'cronista-de-laton', count: 1 },
   ],
 });
 
 const goblinsDeck = DeckDefinitionSchema.parse({
   id: 'gremio-chispa', name: 'El Gremio de la Chispa', faction: 'goblins', commanderId: 'bromuro-el-afortunado',
   cards: [
+    // Equilibrio (26 dic): ganaba el 19 %. Con un coste medio de 1,80 se quedaba sin fuerza en
+    // cuanto la mesa crecía. Mazo nuevo alrededor de la Máquina andante, la Ingeniera y las
+    // Chispas de daño.
     { cardId: 'fuente-goblin', count: 20 },
-    { cardId: 'pinche-de-polvora', count: 3 },
-    { cardId: 'buscachatarra', count: 2 },
-    { cardId: 'artillero-chapucero', count: 1 },
-    { cardId: 'probador-voluntario', count: 2 },
+    { cardId: 'pinche-de-polvora', count: 1 },
+    { cardId: 'artillero-chapucero', count: 3 },
     { cardId: 'jinete-de-jabali', count: 4 },
-    { cardId: 'lanzabombas', count: 2 },
+    { cardId: 'lanzabombas', count: 4 },
     { cardId: 'coheteador', count: 2 },
-    { cardId: 'cuadrilla-de-sabotaje', count: 1 },
-    { cardId: 'capataz-griton', count: 1 },
-    { cardId: 'ingeniera-jefa', count: 1 },
-    { cardId: 'maquina-andante', count: 1 },
-    { cardId: 'acorazado-de-latas', count: 1 },
+    { cardId: 'ingeniera-jefa', count: 3 },
+    { cardId: 'maquina-andante', count: 4 },
     { cardId: 'el-gran-petardo', count: 1 },
-    { cardId: 'chispazo', count: 2 },
+    { cardId: 'chispazo', count: 4 },
     { cardId: 'mecha-corta', count: 1 },
     { cardId: 'invento-sin-probar', count: 1 },
-    { cardId: 'tobogan-de-tubos', count: 1 },
-    { cardId: 'barril-de-polvora', count: 2 },
-    { cardId: 'torreta-de-chatarra', count: 1 },
+    { cardId: 'torreta-de-chatarra', count: 2 },
   ],
 }) as DeckDefinition;
 
 const terciosDeck = DeckDefinitionSchema.parse({
   id: 'cuadro-tercios', name: 'El Cuadro de Picas', faction: 'tercios', commanderId: 'farnesio-duque-de-parma',
   cards: [
+    // Equilibrio (26 dic): ganaba el 35 %. Más mando y menos aparejo: la Formación necesita
+    // quien la mantenga en pie.
     { cardId: 'fuente-tercios', count: 20 }, { cardId: 'piquero-de-flandes', count: 4 }, { cardId: 'arcabucero-bisono', count: 4 },
-    { cardId: 'rodelero', count: 2 }, { cardId: 'mosquetero-veterano', count: 2 }, { cardId: 'cabo-de-escuadra', count: 2 },
-    { cardId: 'tambor-del-tercio', count: 1 }, { cardId: 'alferez-de-la-cruz', count: 1 }, { cardId: 'coselete', count: 2 },
-    { cardId: 'gastador', count: 1 }, { cardId: 'sargento-mayor', count: 1 }, { cardId: 'jinete-herreruelo', count: 1 },
-    { cardId: 'capitan-de-infanteria', count: 1 }, { cardId: 'maestre-de-campo', count: 1 }, { cardId: 'el-ultimo-cuadro', count: 1 },
-    { cardId: 'el-gran-capitan', count: 1 }, { cardId: 'descarga-cerrada', count: 1 }, { cardId: 'a-la-pica', count: 1 },
-    { cardId: 'cuerda-encendida', count: 1 }, { cardId: 'trinchera', count: 1 }, { cardId: 'camino-espanol', count: 1 },
+    { cardId: 'rodelero', count: 2 }, { cardId: 'mosquetero-veterano', count: 3 },
+    { cardId: 'tambor-del-tercio', count: 1 }, { cardId: 'alferez-de-la-cruz', count: 2 }, { cardId: 'coselete', count: 2 },
+    { cardId: 'sargento-mayor', count: 1 }, { cardId: 'jinete-herreruelo', count: 1 },
+    { cardId: 'capitan-de-infanteria', count: 2 }, { cardId: 'maestre-de-campo', count: 3 }, { cardId: 'el-ultimo-cuadro', count: 1 },
+    { cardId: 'el-gran-capitan', count: 1 }, { cardId: 'descarga-cerrada', count: 1 },
+    { cardId: 'camino-espanol', count: 1 },
+    { cardId: 'el-brulote', count: 1 },
   ],
 }) as DeckDefinition;
 
 const kalevalaDeck = DeckDefinitionSchema.parse({
   id: 'cantores-pohjola', name: 'Los Cantores de Pohjola', faction: 'kalevala', commanderId: 'vainamoinen-el-cantor-eterno',
   cards: [
+    // Equilibrio (26 dic): ganaba el 70 %. Menos cuerpos gratis por la vía de los versos y más
+    // canto.
     { cardId: 'fuente-kalevala', count: 20 }, { cardId: 'pescador-del-lago', count: 4 }, { cardId: 'cantor-de-aldea', count: 3 },
     { cardId: 'tejedora-de-patrones', count: 2 }, { cardId: 'cazador-de-lapones', count: 2 }, { cardId: 'ilmarinen-el-herrero', count: 1 },
-    { cardId: 'lemminkainen', count: 1 }, { cardId: 'doncella-del-arcoiris', count: 1 }, { cardId: 'oso-otso', count: 2 },
-    { cardId: 'cisne-de-tuonela', count: 1 }, { cardId: 'louhi-senora-de-pohjola', count: 1 }, { cardId: 'kullervo', count: 1 },
+    { cardId: 'lemminkainen', count: 1 }, { cardId: 'oso-otso', count: 2 },
+    { cardId: 'louhi-senora-de-pohjola', count: 1 }, { cardId: 'kullervo', count: 1 },
     { cardId: 'antero-vipunen', count: 1 }, { cardId: 'lucio-de-tuonela', count: 1 }, { cardId: 'aguila-de-pohjola', count: 1 },
-    { cardId: 'vieja-madre-del-agua', count: 1 }, { cardId: 'verso-de-apertura', count: 2 }, { cardId: 'hundirlo-en-la-cienaga', count: 2 },
+    { cardId: 'vieja-madre-del-agua', count: 1 }, { cardId: 'verso-de-apertura', count: 1 }, { cardId: 'hundirlo-en-la-cienaga', count: 2 },
     { cardId: 'casa-de-troncos', count: 1 }, { cardId: 'piedra-de-ofrendas', count: 1 }, { cardId: 'fragua-de-ilmarinen', count: 1 },
+    { cardId: 'canto-de-la-helada', count: 1 },
+    { cardId: 'la-barca-de-un-tronco', count: 1 },
+    { cardId: 'el-duelo-de-versos', count: 1 },
   ],
 }) as DeckDefinition;
 
 const orcosDeck = DeckDefinitionSchema.parse({
   id: 'horda-ceniza-prueba', name: 'La Horda de Ceniza', faction: 'orcos', commanderId: 'ghorak-el-que-cuenta-cascos',
   cards: [
+    // Equilibrio (26 dic): ganaba el 19 %. Era una copia de cada carta, sin plan: salen seis
+    // que no hacen nada sin Trofeos guardados y se repiten las que pegan por sí solas.
     { cardId: 'fuente-orcos', count: 20 },
-    ...cardsForFaction('orcos').filter((card) => card.type !== 'mana' && !card.set.startsWith('NEX-EXP')).map((card) => ({ cardId: card.id, count: 1 })),
+    { cardId: 'chamana-de-la-ceniza', count: 1 },
+    { cardId: 'el-que-vuelve-de-la-pila', count: 1 },
+    { cardId: 'golpe-al-caido', count: 2 },
+    { cardId: 'la-ultima-carga', count: 1 },
+    { cardId: 'hoguera-del-campamento', count: 1 },
+    { cardId: 'pozo-de-despojos', count: 1 },
+    { cardId: 'arena-de-desafios', count: 1 },
+    { cardId: 'rufian-de-primera-linea', count: 1 },
+    { cardId: 'cachorro-de-la-horda', count: 1 },
+    { cardId: 'arquera-de-colmillo', count: 2 },
+    { cardId: 'jinete-de-hiena-gris', count: 1 },
+    { cardId: 'tamborilero-de-guerra', count: 1 },
+    { cardId: 'comedor-de-despojos', count: 1 },
+    { cardId: 'portador-de-cascos', count: 1 },
+    { cardId: 'bruto-de-hierro-viejo', count: 1 },
+    { cardId: 'rastreadora-de-sangre', count: 1 },
+    { cardId: 'berserker-de-la-pira', count: 2 },
+    { cardId: 'matriarca-del-hueso', count: 2 },
+    { cardId: 'verdugo-de-la-horda', count: 2 },
+    { cardId: 'rinoceronte-de-guerra', count: 2 },
+    { cardId: 'grito-de-guerra', count: 1 },
+    { cardId: 'banquete-tras-la-batalla', count: 1 },
+    { cardId: 'empalizada-de-huesos', count: 1 },
+    { cardId: 'estandarte-de-cascos', count: 1 },
   ],
 }) as DeckDefinition;
 
 const corsariosDeck = DeckDefinitionSchema.parse({
   id: 'corsarios-niebla-prueba', name: 'Corsarios de la Niebla', faction: 'corsarios', commanderId: 'marek-el-sin-puerto',
   cards: [
+    // Equilibrio (26 dic): iba justo (41 %). Tres cartas de preparación por tres que cobran
+    // presa.
     { cardId: 'corsarios-fuente-de-bruma', count: 20 },
     { cardId: 'corsarios-vigia-de-la-niebla', count: 1 },
     { cardId: 'corsarios-timonel-del-arrecife', count: 1 },
-    { cardId: 'corsarios-cartografo-de-mareas-viejas', count: 1 },
-    { cardId: 'corsarios-artillero-de-la-bruma', count: 2 },
+    { cardId: 'corsarios-artillero-de-la-bruma', count: 3 },
     { cardId: 'corsarios-buzo-del-naufragio', count: 1 },
     { cardId: 'corsarios-navegante-del-faro-roto', count: 2 },
-    { cardId: 'corsarios-cazador-de-recompensas', count: 2 },
+    { cardId: 'corsarios-cazador-de-recompensas', count: 3 },
     { cardId: 'corsarios-observatorio-de-las-rocas', count: 1 },
     { cardId: 'corsarios-corsario-de-las-mil-tormentas', count: 1 },
     { cardId: 'corsarios-abordador-del-velo', count: 3 },
@@ -1303,56 +1347,52 @@ const corsariosDeck = DeckDefinitionSchema.parse({
     { cardId: 'corsarios-guardian-del-botin', count: 1 },
     { cardId: 'corsarios-capitan-de-la-quilla-negra', count: 3 },
     { cardId: 'corsarios-contramaestre-del-puerto-oculto', count: 1 },
-    { cardId: 'corsarios-abordaje-entre-brumas', count: 1 },
-    { cardId: 'corsarios-emboscada-del-faro', count: 1 },
+    { cardId: 'corsarios-emboscada-del-faro', count: 2 },
     { cardId: 'corsarios-la-ultima-travesia', count: 2 },
     { cardId: 'corsarios-faro-del-puerto-oculto', count: 1 },
     { cardId: 'corsarios-grumete-de-la-campana', count: 1 },
-    { cardId: 'corsarios-almacen-de-botin', count: 1 },
   ],
 }) as DeckDefinition;
 
 const hongosDeck = DeckDefinitionSchema.parse({
   id: 'hongos-red-prueba', name: 'Pueblo de los Hongos', faction: 'hongos', commanderId: 'lumino-voz-de-la-red',
   cards: [
+    // Equilibrio (26 dic): ganaba el 37 %. Tenía red, pero nadie que pegara: entran los
+    // Ancianos, otro Vigía y el segundo Coloso.
     { cardId: 'hongos-fuente-de-micelio', count: 20 },
-    { cardId: 'hongos-explorador-de-las-geodas', count: 2 },
     { cardId: 'hongos-guardian-del-micelio', count: 2 },
     { cardId: 'hongos-caminante-de-raices', count: 3 },
     { cardId: 'hongos-corredor-del-estanque', count: 4 },
     { cardId: 'hongos-portador-de-luz-esporada', count: 2 },
-    { cardId: 'hongos-vigia-del-puente-vivo', count: 3 },
+    { cardId: 'hongos-vigia-del-puente-vivo', count: 4 },
     { cardId: 'hongos-tejedor-de-filamentos', count: 3 },
     { cardId: 'hongos-defensor-de-las-laminas', count: 2 },
-    { cardId: 'hongos-anciano-de-las-geodas', count: 1 },
-    { cardId: 'hongos-coloso-de-la-caverna', count: 1 },
+    { cardId: 'hongos-anciano-de-las-geodas', count: 3 },
+    { cardId: 'hongos-coloso-de-la-caverna', count: 2 },
     { cardId: 'hongos-luz-entre-sombras', count: 3 },
-    { cardId: 'hongos-ecos-de-la-comunidad', count: 1 },
     { cardId: 'hongos-corazon-del-micelio', count: 1 },
     { cardId: 'hongos-santuario-de-esporas', count: 1 },
-    { cardId: 'hongos-observatorio-de-geodas', count: 1 },
   ],
 }) as DeckDefinition;
 
 const enanosDeck = DeckDefinitionSchema.parse({
   id: 'enanos-puertas-prueba', name: 'Enanos de las Puertas', faction: 'enanos', commanderId: 'brottor-guardian-del-umbral',
   cards: [
+    // Equilibrio (26 dic): ganaba el 36 %. Más lanzas y vigías que golpean por encima de su
+    // puerta, y menos piezas que solo la esperan.
     { cardId: 'enanos-fuente-del-umbral', count: 20 },
-    { cardId: 'enanos-explorador-del-umbral', count: 1 },
-    { cardId: 'enanos-heraldo-del-porton', count: 2 },
-    { cardId: 'enanos-cantero-del-porton', count: 1 },
+    { cardId: 'enanos-heraldo-del-porton', count: 1 },
     { cardId: 'enanos-centinela-del-salon', count: 4 },
     { cardId: 'enanos-maestro-de-llaves', count: 2 },
-    { cardId: 'enanos-lancero-del-pasadizo', count: 3 },
-    { cardId: 'enanos-vigia-de-las-murallas', count: 2 },
-    { cardId: 'enanos-constructor-de-murallas', count: 2 },
-    { cardId: 'enanos-defensor-de-los-ancestros', count: 3 },
+    { cardId: 'enanos-lancero-del-pasadizo', count: 4 },
+    { cardId: 'enanos-vigia-de-las-murallas', count: 4 },
+    { cardId: 'enanos-constructor-de-murallas', count: 3 },
+    { cardId: 'enanos-defensor-de-los-ancestros', count: 2 },
     { cardId: 'enanos-coloso-de-las-puertas', count: 2 },
-    { cardId: 'enanos-atalaya-de-piedra', count: 2 },
+    { cardId: 'enanos-atalaya-de-piedra', count: 3 },
     { cardId: 'enanos-juramento-del-portero', count: 2 },
     { cardId: 'enanos-ultima-linea', count: 2 },
     { cardId: 'enanos-gran-puerta-profunda', count: 1 },
-    { cardId: 'enanos-alarma-del-baluarte', count: 1 },
   ],
 }) as DeckDefinition;
 
@@ -1414,9 +1454,11 @@ const minotaurosDeck = DeckDefinitionSchema.parse({
 const colososDeck = DeckDefinitionSchema.parse({
   id: 'colosos-ecosistema', name: 'La Era de los Colosos', faction: 'colosos', commanderId: 'turia-la-madre-de-la-manada',
   cards: [
+    // Equilibrio (26 dic): salen las criaturas de coste 1 y la Caza en manada, que pedía tres
+    // cazadores juntos, y entran cuerpos grandes y el Mosasaurio: cuestan más, así que tardan
+    // más en llenar la mesa.
     { cardId: 'fuente-colosos', count: 20 },
-    { cardId: 'pelecanimimo-de-las-hoyas', count: 3 },
-    { cardId: 'repenomamo-ladron-de-huevos', count: 1 },
+    { cardId: 'pelecanimimo-de-las-hoyas', count: 2 },
     { cardId: 'iberomesornis-de-cuenca', count: 1 },
     { cardId: 'demandasaurio-de-la-sierra', count: 1 },
     { cardId: 'proa-de-teruel', count: 2 },
@@ -1429,17 +1471,22 @@ const colososDeck = DeckDefinitionSchema.parse({
     { cardId: 'arquelon-escudo-del-mar', count: 1 },
     { cardId: 'xiphactinus-fauces-de-plata', count: 2 },
     { cardId: 'megalodon-sombra-del-abismo', count: 1 },
-    { cardId: 'la-caza-en-manada', count: 3 },
-    { cardId: 'bajo-los-helechos', count: 1 },
     { cardId: 'nido-de-raptores', count: 2 },
     { cardId: 'nido-de-la-manada', count: 1 },
     { cardId: 'smilodon-colmillos-del-ocaso', count: 2 },
+    { cardId: 'aragosaurio-joven', count: 1 },
+    { cardId: 'lohuecotitan-el-gigante-de-cuenca', count: 1 },
+    { cardId: 'elasmosaurio-del-estrecho', count: 2 },
+    { cardId: 'mamut-el-viejo-colmillo', count: 1 },
+    { cardId: 'el-mosasaurio-emerge', count: 1 },
   ],
 }) as DeckDefinition;
 
 const albaDeck = DeckDefinitionSchema.parse({
   id: 'campeones-alba', name: 'Los Campeones del Alba', faction: 'alba', commanderId: 'ysolde-la-que-reune-pueblos',
   cards: [
+    // Equilibrio (26 dic): ganaba el 22 %. Menos preparativos y más golpe: el Campeón que ya
+    // está en pie decide el combate.
     { cardId: 'fuente-alba', count: 20 },
     { cardId: 'vesna-la-que-apaga-velas', count: 1 },
     { cardId: 'lysandre-la-del-ultimo-indice', count: 1 },
@@ -1456,13 +1503,11 @@ const albaDeck = DeckDefinitionSchema.parse({
     { cardId: 'escudero-del-alba', count: 3 },
     { cardId: 'aprendiz-de-heroe', count: 3 },
     { cardId: 'lancero-voluntario', count: 4 },
-    { cardId: 'juramento-solemne', count: 1 },
     { cardId: 'primera-gesta', count: 1 },
-    { cardId: 'estocada-justa', count: 2 },
-    { cardId: 'luz-del-amanecer', count: 1 },
-    { cardId: 'consejo-de-heroes', count: 1 },
+    { cardId: 'estocada-justa', count: 3 },
+    { cardId: 'luz-del-amanecer', count: 2 },
     { cardId: 'salon-de-las-gestas', count: 1 },
-    { cardId: 'campamento-de-voluntarios', count: 1 },
+    { cardId: 'torre-del-alba', count: 1 },
   ],
 }) as DeckDefinition;
 

@@ -23,6 +23,8 @@ import {
   FACTION_BY_ID,
   canPlayHandCard,
   chooseNextAiAction,
+  HEAD_START_PREFIX,
+  headStartEssence,
   handCardCost,
   handCardBlockReason,
   handCardCostDetails,
@@ -853,7 +855,8 @@ export function BattlePage() {
     return hazards
   }, [match, selectedPiece, selectedCard, ME, moves])
   const mana = summarizeMana(player?.resources ?? [])
-  const rivalMana = summarizeMana(rival?.resources ?? [])
+  const rivalExtra = headStartEssence(rival ?? { resources: [] })
+  const rivalMana = summarizeMana(rivalExtra.own)
   const selectedCost = match && selectedCard && selectedInstance
     ? handCardCost(match, ME, selectedCard, selectedInstance) : undefined
   const selectedPlayable = match && selectedCard && selectedInstance
@@ -1768,6 +1771,15 @@ export function BattlePage() {
             <div className={styles.enemyChips}>
               <span className={styles.enemyChip} data-kind="mana" title="Esencia disponible del rival">
                 <GameIcon name="mana" /> {rivalMana.available}/{rivalMana.total}
+                {rivalExtra.turnsLeft > 0 && (
+                  <b
+                    className={styles.headStartBadge}
+                    data-spent={rivalExtra.spent || undefined}
+                    title={`Juega segundo: tiene 1 de Esencia más en sus primeros turnos. Le ${rivalExtra.turnsLeft === 1 ? 'queda 1' : `quedan ${rivalExtra.turnsLeft}`}.`}
+                  >
+                    +1
+                  </b>
+                )}
               </span>
               <span className={styles.enemyChip} data-kind="hand" title="Cartas en la mano del rival">
                 <GameIcon name="hand" /> {rival.hand.length}
@@ -2406,7 +2418,7 @@ export function BattlePage() {
             <span className={styles.essenceChannel} aria-hidden="true"><i /></span>
           </div>
           <small className={styles.sourceStatus} data-used={player.resourcePlayedThisTurn || undefined}>
-            {player.resources.some(({ instanceId }) => instanceId.startsWith('ventaja-'))
+            {player.resources.some(({ instanceId }) => instanceId.startsWith(HEAD_START_PREFIX))
               ? `+1 de Esencia por jugar segundo${player.headStart ? `: ${player.headStart} ${player.headStart === 1 ? 'turno' : 'turnos'} más` : ': último turno'}`
               : player.resourcePlayedThisTurn ? 'Fuente del turno utilizada' : player.hand.some(({ cardId }) => CARD_BY_ID[cardId]?.type === 'mana') ? 'Puedes jugar una fuente' : 'Sin fuentes en la mano'}
           </small>

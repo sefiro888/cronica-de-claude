@@ -9,7 +9,7 @@ const table = (hand: string[], board: ReturnType<typeof kit.unit>[] = []) => kit
   // La mano de reserva y un comandante ajeno aíslan el texto de las pasivas por mano vacía.
   player: { commanderId: 'kaela-corazon-caldera', nexusHealth: 15 },
 });
-const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') => kit.unit(id, card, 'ai', x, y, { currentHealth: 20 });
+const enemy = (id: string, x: number, y: number, card = 'rodelero') => kit.unit(id, card, 'ai', x, y, { currentHealth: 20 });
 
 describe('order · cartas', () => {
   it.each([
@@ -99,10 +99,10 @@ describe('order · cartas', () => {
     expect(kit.handIds(after)).toContain('altar-combustion');
   });
 
-  it("Asterin · Inflige 3 de daño a todas las unidades enemigas y cura 3 a tu Nexo.", () => {
+  it("Asterin · Inflige 1 de daño a todas las unidades enemigas y cura 3 a tu Nexo.", () => {
     const after = kit.act(kit.field({ faction: 'order', player: { nexusHealth: 15, commanderId: 'asterin-protector-luz' }, board: [enemy('r', 4, 4)] }), { type: 'commander-power', playerId: 'player' });
     expect(after.players.player.nexusHealth).toBe(18);
-    expect(kit.get(after, 'r').currentHealth).toBe(17);
+    expect(kit.get(after, 'r').currentHealth).toBe(19);
   });
 
   it.each([

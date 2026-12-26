@@ -12,7 +12,7 @@ const kalevala = ({ hand = [], player, ...options }: Omit<FieldOptions, 'faction
 const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'player', x, y, extra);
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'oso-otso', x, y, extra);
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const life = (state: MatchState, id: string) => get(state, id).currentHealth;
 const drawn = (state: MatchState) => handIds(state).length - 1;
 const runo = (state: MatchState) => state.players.player.runo ?? 0;
@@ -20,7 +20,7 @@ const nexus = (state: MatchState, id: PlayerId = 'player') => state.players[id].
 const nextTurn = (state: MatchState) => act(endTurn(state), { type: 'end-turn', playerId: 'ai' });
 const sunk = (state: MatchState) => (state.sunkenUnits ?? []).map(({ instanceId }) => instanceId).sort();
 const targeted = (state: MatchState, cardId: string, pieceId: string) => refusal(state, castAction(state, cardId, pieceId));
-const HEALTH = CARD_BY_ID['lancero-voluntario']!.health!;
+const HEALTH = CARD_BY_ID['rodelero']!.health!;
 
 describe('Kalevala · Runo', () => {
   it('cada hechizo suma 1, y cada 3 dan +1 de Ataque a todas tus unidades', () => {
@@ -103,8 +103,8 @@ describe('Kalevala · Canto', () => {
 
   it('Río de Tuonela: vuelven con 1 de Vida menos para siempre; sin Vida, no vuelven', () => {
     const river = (cardId: string, extra: Partial<BoardPiece> = {}) => nextTurn(cast(kalevala({ hand: ['hundirlo-en-la-cienaga'], board: [foe('d', cardId, 3, 3), mine('r', 'el-rio-de-tuonela', 0, 7, extra)] }), 'hundirlo-en-la-cienaga', 'd'));
-    expect(life(river('lancero-voluntario'), 'd')).toBe(HEALTH - 1);
-    expect(life(river('lancero-voluntario', { statuses: [{ kind: 'silenced', expiresOnTurn: 9 }] }), 'd')).toBe(HEALTH);
+    expect(life(river('rodelero'), 'd')).toBe(HEALTH - 1);
+    expect(life(river('rodelero', { statuses: [{ kind: 'silenced', expiresOnTurn: 9 }] }), 'd')).toBe(HEALTH);
     const frail = Object.values(CARD_BY_ID).find((card) => card.type === 'unit' && card.health === 1)!;
     const lost = river(frail.id);
     expect([find(lost, 'd'), sunk(lost), lost.players.ai.discard.map(({ instanceId }) => instanceId)]).toEqual([undefined, [], ['d']]);

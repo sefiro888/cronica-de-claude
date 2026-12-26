@@ -56,7 +56,23 @@
   font-weight: 800;
 }
 
-/* Ficha ampliada al pasar: nombre, tipo y a quién afectó. */
+/* Esencia pagada: se lee sin pasar el ratón, que es cuando surge la duda. */
+.paid {
+  position: absolute;
+  left: -5px;
+  top: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #06202f;
+  background: radial-gradient(circle at 35% 28%, #e8f8ff, #7fd0ff 60%, #3f9fd8);
+  box-shadow: 0 0 0 2px #120f0c;
+  font: 800 12px/1 var(--display);
+}
+
+/* Ficha ampliada al pasar: nombre, tipo, a quién afectó y lo que ha costado. */
 .tip {
   position: absolute;
   top: 50%;
@@ -85,6 +101,7 @@
   text-transform: uppercase;
 }
 .tip strong { font: 600 14px var(--display); }
+.price { color: #9ddaff; font: 600 12px var(--display); }
 .tip em {
   color: #b8ad92;
   font: italic 500 12px var(--display);

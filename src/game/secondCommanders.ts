@@ -6,6 +6,7 @@ import { myceliumNetwork } from './mycelium';
 import { hasKeyword, pieceDefinition } from './pieceRules';
 import { growForever } from './pieceText';
 import { isBlocked } from './terrain';
+import { formationActive, hasFormation } from './tercios';
 import type { BoardDecision, BoardPiece, CardDefinition, CardEffect, MatchState, PlayerId, PlayerState, Position } from './types';
 
 /**
@@ -42,8 +43,10 @@ export type LeaderKey = keyof typeof LEADER;
 
 /** Hybris desde la que el barro de Melanto cuece más duro. */
 export const MELANTO_HYBRIS = 4;
-/** Coste máximo de lo que llaman Odran y Nara. */
-export const LEADER_CALL_COST = 4;
+/** Coste máximo de lo que saca Nara de su celda. */
+export const LEADER_CALL_COST = 3;
+/** Y de lo que acude al silbido de Odran: sale del mazo, no de la mano, y suele llegar en el turno cinco. */
+export const BEAST_CALL_COST = 3;
 
 type Question = Omit<BoardDecision, 'id' | 'owner' | 'sourceCardId' | 'chosenIds'>;
 
@@ -72,9 +75,13 @@ const hasShield = (piece: BoardPiece): boolean => piece.statuses.some((status) =
 const isInfected = (piece: BoardPiece): boolean => piece.statuses.some((status) => status.kind === 'infected');
 const isNest = (piece: BoardPiece): boolean => pieceDefinition(piece)?.subtype === 'Nido';
 const isHatchling = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hatchling'));
+/** Superdepredador: el que pasa hambre. Es su especie, no un texto que se pueda silenciar. */
+const isApex = (piece: BoardPiece): boolean => Boolean(pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-hunger'));
 /** Orden estable por la Vida que les queda: la misma partida se resuelve siempre igual. */
 const frailest = (pieces: readonly BoardPiece[]): BoardPiece | undefined =>
   [...pieces].sort((a, b) => a.currentHealth - b.currentHealth || a.instanceId.localeCompare(b.instanceId))[0];
+/** La más frágil de las suyas que aún no lleva escudo. */
+export const frailestBare = (state: MatchState, owner: PlayerId): BoardPiece | undefined => frailest(unitsOf(state, owner).filter((piece) => !hasShield(piece)));
 const editPiece = (state: MatchState, pieceId: string, change: (piece: BoardPiece) => BoardPiece): MatchState => ({
   ...state, board: state.board.map((piece) => piece.instanceId === pieceId ? change(piece) : piece),
 });
@@ -112,7 +119,7 @@ export const leaderAfterMove = (state: MatchState, pieceId: string, tools: Leade
   }
   if (leads(state, owner, 'tecuan')) return tools.shield(spendLeader(state, owner), pieceId, eclipseShield(state.players[owner].sunCount ?? 0));
   if (leads(state, owner, 'ardea') && besideWall(state, position)) {
-    return editPiece(spendLeader(state, owner), pieceId, (unit) => ({ ...unit, attackModifier: unit.attackModifier + 1 }));
+    return tools.shield(editPiece(spendLeader(state, owner), pieceId, (unit) => ({ ...unit, attackModifier: unit.attackModifier + 1 })), pieceId, 1);
   }
   return state;
 };
@@ -136,7 +143,8 @@ export const leaderAfterDeath = (state: MatchState, fallen: BoardPiece, card: Ca
     const champions = unitsOf(next, owner).filter((piece) => isAlbaChampion(pieceDefinition(piece)));
     const heir = [...champions].sort((a, b) => Number(isLegend(a)) - Number(isLegend(b)) || (b.gestaCount ?? 0) - (a.gestaCount ?? 0)
       || b.currentHealth - a.currentHealth || a.instanceId.localeCompare(b.instanceId))[0];
-    if (heir) next = tools.gesta(spendLeader(next, owner), heir.instanceId);
+    next = tools.draw(spendLeader(next, owner), owner, 1);
+    if (heir) next = tools.gesta(next, heir.instanceId);
   }
   const infection = fallen.statuses.find((status) => status.kind === 'infected');
   if (infection?.kind === 'infected' && leads(next, infection.infectorId, 'morbel') && leaderIsFresh(next, infection.infectorId)) {
@@ -150,7 +158,7 @@ export const leaderAfterDeath = (state: MatchState, fallen: BoardPiece, card: Ca
 export const leaderAfterHit = (state: MatchState, pieceId: string, tools: LeaderTools): MatchState => {
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   return piece && isUnit(piece) && leads(state, piece.owner, 'eldrik') && leaderIsFresh(state, piece.owner)
-    ? tools.shield(spendLeader(state, piece.owner), pieceId, 2) : state;
+    ? tools.shield(spendLeader(state, piece.owner), pieceId, 1) : state;
 };
 
 export const leaderTurnStart = (state: MatchState, owner: PlayerId, tools: LeaderTools): MatchState => {
@@ -162,17 +170,22 @@ export const leaderTurnStart = (state: MatchState, owner: PlayerId, tools: Leade
   }
   if (leads(state, owner, 'sigrun')) {
     const alarm = (state.gates ?? []).some((gate) => gate.owner === owner && unitsOf(state, rivalOf(owner)).some((foe) => steps(foe.position, gate.position) === 1));
-    return alarm ? tools.scry(tools.healNexus(state, owner, 1), owner, 1) : state;
+    const exposed = alarm ? frailestBare(state, owner) : undefined;
+    return alarm ? tools.scry(exposed ? tools.shield(state, exposed.instanceId, 1) : state, owner, 1) : state;
   }
   if (leads(state, owner, 'kirr') && state.board.some((piece) => piece.owner === owner && isNest(piece))) return tools.scry(state, owner, 1);
   return state;
 };
 
-/** Al acabar el turno, Yrsa cubre de cristal a la más frágil: tanto como den sus hornos. */
+/** Al acabar el turno: Márnak arropa a quien echó raíces y Yrsa cubre de cristal a la más frágil, tanto como den sus hornos. */
 export const leaderTurnEnd = (state: MatchState, owner: PlayerId, tools: LeaderTools): MatchState => {
+  if (state.players[owner].commanderId === 'marnak-raiz-profunda') {
+    const rooted = frailest(unitsOf(state, owner).filter((piece) => !piece.movedThisTurn));
+    return rooted ? tools.shield(state, rooted.instanceId, 1) : state;
+  }
   if (!leads(state, owner, 'yrsa')) return state;
   const ovens = state.board.filter((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'structure').length;
-  const bare = ovens ? frailest(unitsOf(state, owner).filter((piece) => !hasShield(piece))) : undefined;
+  const bare = ovens ? frailestBare(state, owner) : undefined;
   return bare ? tools.shield(state, bare.instanceId, ovens >= 3 ? 2 : 1) : state;
 };
 
@@ -183,10 +196,6 @@ export const leaderAfterSpell = (state: MatchState, owner: PlayerId, tools: Lead
   return exposed ? tools.shield(state, exposed.instanceId, 2) : state;
 };
 
-/** Una enemiga se ha pasado a este bando. */
-export const leaderAfterDesertion = (state: MatchState, owner: PlayerId, tools: LeaderTools): MatchState =>
-  leads(state, owner, 'nara') ? tools.draw(state, owner, 1) : state;
-
 /** Nara: el primer Secuaz de cada turno ya trae la llave puesta. */
 export const leaderGrantsImpulse = (state: MatchState, owner: PlayerId, card: CardDefinition): boolean =>
   leads(state, owner, 'nara') && leaderIsFresh(state, owner) && card.type === 'unit' && card.subtype === 'Secuaz';
@@ -194,7 +203,8 @@ export const leaderGrantsImpulse = (state: MatchState, owner: PlayerId, card: Ca
 /** Pasos de más que da el comandante. */
 export const leaderMovement = (state: MatchState, piece: BoardPiece): number =>
   (leads(state, piece.owner, 'brum') && tidePhase(state) === 'low')
-  || (leads(state, piece.owner, 'kirr') && (hasKeyword(piece, 'flying') || isHatchling(piece)))
+  || (leads(state, piece.owner, 'ines') && hasFormation(piece) && formationActive(state, piece))
+  || (leads(state, piece.owner, 'kirr') && (hasKeyword(piece, 'flying') || isHatchling(piece) || isApex(piece)))
   || takesShortcut(state, piece.owner) ? 1 : 0;
 
 /** El Atajo de Ardea: este turno los suyos pasan por donde no hay paso. */
@@ -217,17 +227,17 @@ export const flankCells = (state: MatchState, owner: PlayerId): readonly Positio
 };
 
 /** Una por nombre: elegir entre tres copias iguales no es elegir. */
-const callable = (cards: PlayerState['deck'], faction: CardDefinition['faction']): readonly string[] => {
+const callable = (cards: PlayerState['deck'], faction: CardDefinition['faction'], most: number): readonly string[] => {
   const seen = new Set<string>();
   return cards.filter(({ cardId }) => {
     const card = CARD_BY_ID[cardId];
-    if (!card || card.type !== 'unit' || card.faction !== faction || totalCardCost(card) > LEADER_CALL_COST || seen.has(cardId)) return false;
+    if (!card || card.type !== 'unit' || card.faction !== faction || totalCardCost(card) > most || seen.has(cardId)) return false;
     seen.add(cardId);
     return true;
   }).map(({ instanceId }) => instanceId);
 };
-const beasts = (state: MatchState, owner: PlayerId): readonly string[] => callable(state.players[owner].deck, 'bestiario');
-const inmates = (state: MatchState, owner: PlayerId): readonly string[] => callable(state.players[owner].hand, 'grillete');
+const beasts = (state: MatchState, owner: PlayerId): readonly string[] => callable(state.players[owner].deck, 'bestiario', BEAST_CALL_COST);
+const inmates = (state: MatchState, owner: PlayerId): readonly string[] => callable(state.players[owner].hand, 'grillete', LEADER_CALL_COST);
 const foeSides = (state: MatchState, owner: PlayerId): readonly Position[] => {
   const cells = new Map<string, Position>();
   for (const foe of unitsOf(state, rivalOf(owner))) for (const cell of besides(foe.position)) if (isFree(state, cell)) cells.set(`${cell.x},${cell.y}`, cell);
@@ -245,7 +255,7 @@ const namelessChampions = (state: MatchState, owner: PlayerId): readonly BoardPi
 const hasEffect = (effects: readonly CardEffect[], id: string): boolean => effects.some((effect) => effect.kind === 'passive' && effect.id === id);
 
 /** Poderes que sin una unidad propia en la mesa no harían nada. */
-const NEEDS_UNIT: ReadonlySet<string> = new Set(['leader-anchor', 'leader-bull', 'leader-eclipse', 'leader-evacuate', 'leader-shortcut']);
+const NEEDS_UNIT: ReadonlySet<string> = new Set(['leader-anchor', 'leader-bull', 'leader-eclipse', 'leader-evacuate', 'leader-shortcut', 'leader-shoreless']);
 
 /** Por qué no se puede usar ahora un poder, dicho antes de pagarlo. */
 export const leaderPowerBlock = (state: MatchState, owner: PlayerId, effects: readonly CardEffect[]): string | undefined => {
@@ -259,7 +269,7 @@ export const leaderPowerBlock = (state: MatchState, owner: PlayerId, effects: re
   if (hasEffect(effects, 'leader-hatch') && !state.board.some((piece) => piece.owner === owner && (isNest(piece) || isHatchling(piece)))) return 'No controlas ningún Nido ni ninguna Cría.';
   if (hasEffect(effects, 'leader-names') && !namelessChampions(state, owner).length) return 'No tienes en el tablero ningún Campeón que aún no sea Leyenda.';
   if (hasEffect(effects, 'leader-beast-call')) {
-    if (!beasts(state, owner).length) return `No te queda en el mazo ninguna criatura del Bestiario de coste ${LEADER_CALL_COST} o menos.`;
+    if (!beasts(state, owner).length) return `No te queda en el mazo ninguna criatura del Bestiario de coste ${BEAST_CALL_COST} o menos.`;
     if (!flankCells(state, owner).length) return 'No hay ninguna casilla lateral libre en tu mitad del tablero.';
   }
   if (hasEffect(effects, 'leader-open-cell')) {
@@ -275,6 +285,9 @@ export const resolveLeaderPower = (state: MatchState, owner: PlayerId, id: strin
     tools.ask(state, owner, { kind: 'ally', remaining: 1, optional: false, reason, amount: value, ...extra });
   switch (id) {
     case 'leader-anchor': return ally('frost-anchor');
+    // Zeph y Márnak son de antes, pero señalan a una de las suyas igual que estos.
+    case 'leader-shoreless': return ally('shoreless');
+    case 'leader-deep-root': return ally('deep-root');
     case 'leader-swap': return ally('swap-first');
     case 'leader-bull': return ally('clay-bull', { amount: value + Math.floor((state.players[owner].hybris ?? 0) / 2) });
     case 'leader-eclipse': return ally('eclipse', { remaining: value, optional: true });
@@ -331,6 +344,10 @@ export const resolveLeaderChoice = (state: MatchState, decision: BoardDecision, 
       // Viren cobra el pasaje al revés: a quien cruza, lo cura y lo cubre.
       return amount <= 0 ? next : [first, piece].reduce((current, { instanceId }) => tools.shield(tools.heal(current, instanceId, 3), instanceId, amount), next);
     }
+    case 'shoreless':
+      return editPiece(state, piece.instanceId, (unit) => ({ ...unit, movedThisTurn: false, attackedThisTurn: false, grantedKeywords: [...(unit.grantedKeywords ?? []), 'pierce'] }));
+    case 'deep-root':
+      return editPiece(state, piece.instanceId, (unit) => ({ ...unit, attackModifier: unit.attackModifier + amount }));
     case 'clay-bull':
       return tools.shield(editPiece(state, piece.instanceId, (unit) => ({ ...unit, grantedGuard: 'permanent' })), piece.instanceId, amount);
     case 'eclipse':

@@ -3,6 +3,7 @@ import { act, byCard, cast, castAction, choose, deploy, endTurn, field, find, fu
 import type { FieldOptions } from './cardTestKit';
 import { CARDS, CARD_BY_ID } from './cards';
 import { getValidAttacks, getValidMoves, previewAttackPiece } from './engine';
+import { currentAttack } from './attack';
 import type { BoardPiece, MatchState } from './types';
 
 /** La Era de los Colosos, carta a carta: cada prueba sale del TEXTO de la carta, no del código. */
@@ -14,7 +15,7 @@ const drawn = (state: MatchState) => handIds(state).length - 1;
 const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'player', x, y, extra);
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 /** Muñeco sin texto ni Guardia, 3 de Ataque y Vida de sobra. */
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const wall = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'nidal-de-coll-de-nargo', x, y, extra);
 const moves = (state: MatchState, id: string) => getValidMoves(state, id).map(({ x, y }) => `${x},${y}`);
 const targets = (state: MatchState, id: string) => getValidAttacks(state, id).pieceIds;
@@ -251,7 +252,7 @@ describe('Colosos · unidades', () => {
   });
 
   it('Smilodon llega una casilla más lejos si acaba junto a una unidad enemiga herida', () => {
-    const board = (extra: Partial<BoardPiece>) => colosos({ board: [mine('s', 'smilodon-colmillos-del-ocaso', 3, 6), foe('d', 'lancero-voluntario', 3, 2, extra)] });
+    const board = (extra: Partial<BoardPiece>) => colosos({ board: [mine('s', 'smilodon-colmillos-del-ocaso', 3, 6), foe('d', 'rodelero', 3, 2, extra)] });
     expect(moves(board({}), 's')).not.toContain('3,3');
     expect(moves(board({ currentHealth: 1 }), 's')).toContain('3,3');
     expect(moves(colosos({ board: [mine('s', 'smilodon-colmillos-del-ocaso', 3, 6), wall('w', 3, 2, { currentHealth: 1 })] }), 's')).not.toContain('3,3');
@@ -409,11 +410,12 @@ describe('Colosos · nidos, sendas y presagios', () => {
     expect(waiting.board.some((piece) => piece.cardId === 'cria-de-cazador')).toBe(false);
   });
 
-  it('el Nido de la Manada tarda 3 y Turia le da +2 de Resistencia y +1 de Vida a sus Crías', () => {
+  it('el Nido de la Manada tarda 3 y Turia le da +2 de Resistencia y +1/+1 a sus Crías', () => {
     const nest = deploy(colosos({ hand: ['nido-de-la-manada'] }), 'nido-de-la-manada', 3);
     expect(byCard(nest, 'nido-de-la-manada')).toMatchObject({ nestEggs: 3, currentHealth: 6 });
     const hatched = fullRound(fullRound(fullRound(nest)));
     expect(byCard(hatched, 'cria-de-herbivoro').currentHealth).toBe(4);
+    expect(currentAttack(hatched, byCard(hatched, 'cria-de-herbivoro'))).toBe(atk('cria-de-herbivoro') + 1);
   });
 
   it('el Nidal de Coll de Nargo adelanta una Eclosión, a los Nidos que ya estaban y a los que llegan', () => {
@@ -460,7 +462,7 @@ describe('Colosos · nidos, sendas y presagios', () => {
   });
 
   it('La Estrella que Cae cuenta 4 turnos, arrasa a las de 5 o más de Vida y se apaga en cuanto la destruyen', () => {
-    let state = deploy(colosos({ hand: ['la-estrella-que-cae'], board: [mine('grande', 'mamut-el-viejo-colmillo', 1, 6), mine('nido', 'nido-de-la-manada', 6, 6, { nestEggs: 3 }), foe('coloso', 'lohuecotitan-el-gigante-de-cuenca', 3, 1), foe('justa', 'lancero-voluntario', 5, 1, { currentHealth: 4 }), foe('nidoRival', 'nido-de-la-manada', 0, 1, { nestEggs: 3 })] }), 'la-estrella-que-cae', 3);
+    let state = deploy(colosos({ hand: ['la-estrella-que-cae'], board: [mine('grande', 'mamut-el-viejo-colmillo', 1, 6), mine('nido', 'nido-de-la-manada', 6, 6, { nestEggs: 3 }), foe('coloso', 'lohuecotitan-el-gigante-de-cuenca', 3, 1), foe('justa', 'rodelero', 5, 1, { currentHealth: 4 }), foe('nidoRival', 'nido-de-la-manada', 0, 1, { nestEggs: 3 })] }), 'la-estrella-que-cae', 3);
     const star = byCard(state, 'la-estrella-que-cae').instanceId;
     expect(state.extinction).toMatchObject({ remaining: 4, owner: 'player' });
     for (let turn = 0; turn < 3; turn += 1) state = endTurn(state);
@@ -499,9 +501,10 @@ describe('Colosos · nidos, sendas y presagios', () => {
     expect([life(resin, 'cerca'), life(resin, 'lejos')]).toEqual([29, 30]);
   });
 
-  it('Turia: Herbívoros con +0/+1, Nidos con +2 de Resistencia, y nadie más', () => {
+  it('Turia: Herbívoros con +1/+1, Nidos con +2 de Resistencia, y nadie más', () => {
     const board = colosos({ hand: ['iguanodon-de-la-ribera', 'raptor-emplumado', 'nido-de-raptores', 'bosque-de-helechos'] });
     const all = deploy(deploy(deploy(deploy(board, 'iguanodon-de-la-ribera', 0), 'raptor-emplumado', 2), 'nido-de-raptores', 4), 'bosque-de-helechos', 6);
     expect(['iguanodon-de-la-ribera', 'raptor-emplumado', 'nido-de-raptores', 'bosque-de-helechos'].map((id) => byCard(all, id).currentHealth)).toEqual([5, hp('raptor-emplumado'), 5, 4]);
+    expect(['iguanodon-de-la-ribera', 'raptor-emplumado'].map((id) => currentAttack(all, byCard(all, id)))).toEqual([atk('iguanodon-de-la-ribera') + 1, atk('raptor-emplumado')]);
   });
 });

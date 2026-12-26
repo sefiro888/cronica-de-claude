@@ -12,7 +12,7 @@ const enanos = ({ hand = [], player, ...options }: Omit<FieldOptions, 'faction'>
 const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'player', x, y, extra);
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'oso-otso', x, y, extra);
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const gate = (id: string, x: number, y: number, extra: Partial<GateState> = {}): GateState => ({ id, owner: 'player', open: false, position: { x, y }, ...extra });
 const life = (state: MatchState, id: string) => get(state, id).currentHealth;
 const drawn = (state: MatchState) => handIds(state).length - 1;
@@ -147,10 +147,12 @@ describe('Enanos · turno a turno', () => {
     }
   });
 
-  it('Brottor: la primera puerta de cada turno cura 1 al Nexo', () => {
+  it('Brottor: la primera puerta de cada turno cura 1 al Nexo y da escudo 1 a las tuyas que tenga al lado', () => {
     const start = enanos({ hand: ['enanos-sellar-el-umbral', 'enanos-sellar-el-umbral'], player: { commanderId: 'brottor-guardian-del-umbral', nexusHealth: 10 }, board: [ally('a', 3, 6)] });
     const one = choose(cast(start, 'enanos-sellar-el-umbral'), { to: { x: 0, y: 4 } });
     const two = choose(cast(one, 'enanos-sellar-el-umbral'), { to: { x: 1, y: 4 } });
     expect([nexus(one), nexus(two), closed(two), find(two, 'a') !== undefined]).toEqual([11, 11, 2, true]);
+    const beside = choose(cast(start, 'enanos-sellar-el-umbral'), { to: { x: 3, y: 5 } });
+    expect([shieldOf(one, 'a'), shieldOf(beside, 'a')]).toEqual([0, 1]);
   });
 });

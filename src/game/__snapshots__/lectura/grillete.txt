@@ -10,6 +10,7 @@ Espino, el que Envenena Raíces · 2/4
 
 Sir Edmar, el Perjuro · 4/5
   «Guardia. Perforar con 3 Infamia. Tiene +2 de Ataque si hay una unidad enemiga con Guardia o Escudo adyacente.»
+  mata → tu.infamia +1, rival.nexo -3
   mata+ → rival.nexo -3
 
 Oszar, el que Abrió sin Permiso · 3/4
@@ -100,7 +101,7 @@ Tablón de Recompensas · estructura 3
 
 Mercado Negro · estructura 4
   «Al comienzo de tu turno, si tienes 3 Infamia o más, ganas 1 Esencia del Grillete hasta el final del turno.»
-  comienzo+ → tu.esencia +1
+  comienzo, comienzo+ → tu.esencia +1
 
 Vorak, el Rompepuertas · 6/5
   «Perforar. Infamia y Deserción. Inflige 2 de daño adicional a las estructuras.»

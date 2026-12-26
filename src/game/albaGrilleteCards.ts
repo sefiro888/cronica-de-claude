@@ -179,8 +179,8 @@ const ALBA_SEEDS: readonly SimpleSeed[] = [
   },
   {
     id: 'lancero-voluntario', name: 'Lancero Voluntario', faction: 'alba', type: 'unit', subtype: 'Compañero', rarity: 'common',
-    generic: 1, colored: 1, attack: 3, health: 2, range: 1, movement: 2,
-    rules: 'Vanguardia del Alba lista para sostener la línea junto a cualquier Campeón.',
+    generic: 1, colored: 1, attack: 3, health: 2, range: 2, movement: 2,
+    rules: 'Su lanza es larga: golpea a dos casillas.',
     flavor: 'Nadie le llamó. Vino igual.',
     effects: [],
   },

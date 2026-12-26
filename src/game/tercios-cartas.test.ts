@@ -14,7 +14,7 @@ const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<B
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 /** Aliada y enemiga de relleno: 3 de Ataque y sin texto. */
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'rodelero', x, y, { currentHealth: 9, permanentHealthBonus: 7, ...extra });
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const wall = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'nidal-de-coll-de-nargo', x, y, { currentHealth: 20, ...extra });
 const settle = (state: MatchState): MatchState => {
   // Un movimiento cualquiera de una pieza lejana hace que el motor recalcule las Formaciones del tablero montado a mano.

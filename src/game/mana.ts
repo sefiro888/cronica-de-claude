@@ -1,5 +1,5 @@
 import { FACTION_IDS } from './types';
-import type { FactionId, ManaCost, PaymentPlan, ResourceState } from './types';
+import type { FactionId, ManaCost, PaymentPlan, PlayerState, ResourceState } from './types';
 
 export interface ManaPoolSummary {
   readonly available: number;
@@ -71,6 +71,27 @@ export const payMana = (
     resources: resources.map((resource) =>
       spent.has(resource.instanceId) ? { ...resource, exhausted: true } : resource,
     ),
+  };
+};
+
+/** Cuánta Esencia pide un coste, juntando la genérica y la de cada pueblo. */
+export const costTotal = (cost: ManaCost): number =>
+  cost.generic + Object.values(cost.colored).reduce((sum, amount) => sum + (amount ?? 0), 0);
+
+export const HEAD_START_PREFIX = 'ventaja-';
+
+/**
+ * La Esencia de más de quien juega segundo llega al empezar su turno y se va
+ * al terminarlo. Quien mira desde el turno siguiente ya no la ve, y parece que
+ * el rival ha pagado una carta de 2 con una sola fuente: por eso se cuenta
+ * aparte y se dice cuántos turnos le quedan, el que está jugando incluido.
+ */
+export const headStartEssence = (player: Pick<PlayerState, 'resources' | 'headStart'>) => {
+  const extra = player.resources.find(({ instanceId }) => instanceId.startsWith(HEAD_START_PREFIX));
+  return {
+    own: player.resources.filter((resource) => resource !== extra),
+    turnsLeft: (player.headStart ?? 0) + (extra ? 1 : 0),
+    spent: extra?.exhausted ?? false,
   };
 };
 

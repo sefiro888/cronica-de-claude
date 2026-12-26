@@ -14,7 +14,7 @@ import type { BoardPiece, CardDefinition, GameAction, MatchState, PlayerId, Posi
  */
 const PLAYABLE = CARDS.filter((card) => card.type !== 'mana' && (card.effects.length > 0 || card.keywords.length > 0));
 
-const plain = (id: string, owner: PlayerId, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'lancero-voluntario', owner, x, y, { currentHealth: 12, permanentHealthBonus: 12, ...extra });
+const plain = (id: string, owner: PlayerId, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'rodelero', owner, x, y, { currentHealth: 12, permanentHealthBonus: 12, ...extra });
 
 /** Lo que nunca puede pasar en una mesa, sea cual sea la carta. */
 const broken = (state: MatchState): string[] => {

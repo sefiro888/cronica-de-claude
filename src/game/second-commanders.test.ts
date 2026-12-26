@@ -57,11 +57,11 @@ describe('Nebet, Cartógrafa de las Dunas', () => {
 });
 
 describe('Eldrik, Herrero de la Escarcha', () => {
-  it('la primera que resiste un golpe cada turno gana escudo 2', () => {
+  it('la primera que resiste un golpe cada turno gana escudo 1', () => {
     const board = [unit('a', 'escudero-del-thing', 'player', 3, 4), unit('b', 'escudero-del-thing', 'player', 5, 4),
       unit('r', 'remora-oportunista', 'ai', 3, 3), unit('s', 'remora-oportunista', 'ai', 5, 3)];
     const once = hit(led('eldrik', { board, state: { activePlayer: 'ai' } }), 'r', 'a');
-    expect(shieldOf(once, 'a')).toBe(2);
+    expect(shieldOf(once, 'a')).toBe(1);
     expect(shieldOf(hit(once, 's', 'b'), 'b')).toBe(0);
   });
   it('El Ancla del Drakkar da escudo 3 y congela a las enemigas de al lado', () => {
@@ -103,12 +103,13 @@ describe('Shen Luo, Maestro de las Esclusas', () => {
     expect(shieldOf(step(claimed, 'g', 3, 5), 'g')).toBe(0);
     expect(shieldOf(step(led('shenLuo', { board, state: { mandate: 'player' } }), 'g', 3, 5), 'g')).toBe(2);
   });
-  it('Abrir las Esclusas mueve hasta tres con escudo 2, reclama el Mandato y roba 1', () => {
+  it('Abrir las Esclusas mueve hasta tres con escudo 1, reclama el Mandato y roba 1', () => {
     let state = power(led('shenLuo', { board, state: { mandate: 'ai' } }));
     expect(state.mandate).toBe('player');
     expect(handIds(state)).toHaveLength(1);
     state = choose(choose(state, { pieceId: 'u', to: { x: 6, y: 6 } }), { pieceId: 'g', to: { x: 3, y: 5 } });
-    expect([shieldOf(state, 'u'), shieldOf(state, 'g')]).toEqual([2, 2]);
+    // La primera que se mueve, con el Mandato ya suyo, lleva además el escudo 2 de siempre: se queda el mayor.
+    expect([shieldOf(state, 'u'), shieldOf(state, 'g')]).toEqual([2, 1]);
     expect(pending(state)).toBeUndefined();
   });
 });
@@ -169,6 +170,8 @@ describe('Odran, Pastor de Grifos', () => {
     expect(get(done, 'mazo-1').position).toEqual({ x: 7, y: 4 });
     expect(refusal(state, { type: 'resolve-choice', playerId: 'player', decisionId: pending(state)!.id, pieceId: 'mazo-1', to: { x: 3, y: 5 } })).toBeDefined();
     expect(powerRefusal(led('odran', { deck: ['oso-forestal'] }))).toMatch(/Bestiario/);
+    // Una de coste 4 ya no acude al silbido.
+    expect(powerRefusal(led('odran', { deck: ['simurgh-de-plumas-de-cobre'] }))).toMatch(/coste 3 o menos/);
   });
 });
 
@@ -199,10 +202,11 @@ describe('Brum, Piloto de Arrecifes', () => {
     expect([tidePhase(low), tidePhase(high)]).toEqual(['low', 'high']);
     expect([reach(low, 'a'), reach(high, 'a')]).toEqual([base + 1, base]);
   });
-  it('Contracorriente cambia la marea para los dos y deja volver a mover', () => {
+  it('Contracorriente cambia la marea para los dos, da escudo 1 y deja volver a mover', () => {
     const moved = step(led('brum', { board, state: { turn: 7 } }), 'a', 3, 5);
     const state = power(moved);
     expect(tidePhase(state)).toBe('low');
+    expect(shieldOf(state, 'a')).toBe(1);
     expect(reach(state, 'a')).toBe(base + 1);
     expect(tidePhase(fullRound(state))).toBe('high');
   });
@@ -255,13 +259,19 @@ describe('Inés de Luján, Maestra de Puentes', () => {
     expect(square('ines', [5, 6])).toBe(false);
     expect(square('nara', [4, 6], [5, 6])).toBe(false);
   });
-  it('Puente de Barcas mueve hasta tres unidades distintas hasta 2 casillas con escudo 1', () => {
+  it('las que están en Formación dan un paso más; las sueltas y las que no la tienen, no', () => {
+    const board = [unit('p', 'piquero-de-flandes', 'player', 4, 5), unit('a', 'rodelero', 'player', 4, 6), unit('b', 'rodelero', 'player', 5, 6), unit('solo', 'piquero-de-flandes', 'player', 0, 6)];
+    const state = led('ines', { board });
+    const base = (id: string) => CARD_BY_ID[get(state, id).cardId]!.movement ?? 1;
+    expect(['p', 'a', 'solo'].map((id) => reach(state, id) - base(id))).toEqual([1, 0, 0]);
+  });
+  it('Puente de Barcas mueve hasta tres unidades distintas hasta 2 casillas con escudo 2', () => {
     const board = [unit('a', 'rodelero', 'player', 1, 6), unit('b', 'rodelero', 'player', 4, 6)];
     let state = power(led('ines', { board }));
     state = choose(state, { pieceId: 'a', to: { x: 1, y: 4 } });
     expect(options(state)).toEqual(['b']);
     state = choose(state, { pieceId: 'b', to: { x: 4, y: 4 } });
-    expect([shieldOf(state, 'a'), shieldOf(state, 'b')]).toEqual([1, 1]);
+    expect([shieldOf(state, 'a'), shieldOf(state, 'b')]).toEqual([2, 2]);
     expect(powerRefusal(led('ines'))).toMatch(/Necesitas una unidad/);
   });
 });
@@ -311,13 +321,15 @@ describe('Velo, Mensajera de las Esporas', () => {
 
 describe('Sigrun, Escucha de las Vetas', () => {
   const gates = [{ id: 'g1', owner: 'player', position: { x: 3, y: 4 }, open: false }] as unknown as MatchState['gates'];
-  it('con una enemiga junto a su puerta, cura 1 al Nexo y escruta 1 al empezar el turno', () => {
-    const near = led('sigrun', { board: [unit('r', 'gran-muralla', 'ai', 7, 0), unit('s', 'oso-forestal', 'ai', 3, 3, { statuses: [{ kind: 'frozen', expiresOnTurn: 99 }] })], state: { gates, activePlayer: 'ai' }, player: { nexusHealth: 20 } });
+  it('con una enemiga junto a su puerta, escruta 1 y arropa a la más débil al empezar el turno', () => {
+    const post = unit('mia', 'enanos-veterano-de-las-profundidades', 'player', 0, 7);
+    const near = led('sigrun', { board: [post, unit('r', 'gran-muralla', 'ai', 7, 0), unit('s', 'oso-forestal', 'ai', 3, 3, { statuses: [{ kind: 'frozen', expiresOnTurn: 99 }] })], state: { gates, activePlayer: 'ai' }, player: { nexusHealth: 20 } });
     const alarmed = act(near, { type: 'end-turn', playerId: 'ai' });
-    expect(alarmed.players.player.nexusHealth).toBe(21);
+    expect(shieldOf(alarmed, 'mia')).toBe(1);
     expect(pending(alarmed)).toMatchObject({ kind: 'scry', owner: 'player' });
-    const calm = act(led('sigrun', { board: [unit('s', 'oso-forestal', 'ai', 0, 0)], state: { gates, activePlayer: 'ai' }, player: { nexusHealth: 20 } }), { type: 'end-turn', playerId: 'ai' });
-    expect(calm.players.player.nexusHealth).toBe(20);
+    const calm = act(led('sigrun', { board: [post, unit('s', 'oso-forestal', 'ai', 0, 0)], state: { gates, activePlayer: 'ai' }, player: { nexusHealth: 20 } }), { type: 'end-turn', playerId: 'ai' });
+    expect(shieldOf(calm, 'mia')).toBe(0);
+    expect(pending(calm)).toBeUndefined();
   });
   it('La Galería Oculta saca a una unidad junto a su puerta con escudo 2', () => {
     const state = power(led('sigrun', { board: [unit('a', 'enanos-veterano-de-las-profundidades', 'player', 0, 7)], state: { gates } }));
@@ -330,10 +342,11 @@ describe('Sigrun, Escucha de las Vetas', () => {
 
 describe('Ardea, Trazadora del Laberinto', () => {
   const runner = 'minotauros-caminante-del-laberinto';
-  it('quien acaba junto a un muro o en el borde gana +1 de Ataque este turno, una vez', () => {
+  it('quien acaba junto a un muro o en el borde gana escudo 1 y +1 de Ataque este turno, una vez', () => {
     const board = [unit('a', runner, 'player', 1, 5), unit('b', runner, 'player', 6, 5), unit('c', runner, 'player', 3, 6)];
     const state = step(step(step(led('ardea', { board }), 'c', 3, 5), 'a', 0, 5), 'b', 7, 5);
     expect([get(state, 'c').attackModifier, get(state, 'a').attackModifier, get(state, 'b').attackModifier]).toEqual([0, 1, 0]);
+    expect(['a', 'b', 'c'].map((id) => shieldOf(state, id))).toEqual([1, 0, 0]);
     expect(get(endTurn(state), 'a').attackModifier).toBe(0);
   });
   it('El Atajo deja atravesar obstáculos y piezas, con +1 Movimiento y contando como Carga', () => {
@@ -350,12 +363,14 @@ describe('Ardea, Trazadora del Laberinto', () => {
 });
 
 describe('Kirr, Vigía del Risco', () => {
-  it('Crías y voladoras tienen +1 Movimiento, y con un Nido escruta 1 al empezar', () => {
+  it('Crías, Superdepredadores y voladoras tienen +1 Movimiento, y con un Nido escruta 1 al empezar', () => {
     const baby = 'cria-de-herbivoro';
-    const board = [unit('cria', baby, 'player', 0, 6), unit('nido', 'nido-de-la-manada', 'player', 7, 7), unit('grande', 'demandasaurio-de-la-sierra', 'player', 4, 6)];
+    const board = [unit('cria', baby, 'player', 0, 6), unit('nido', 'nido-de-la-manada', 'player', 7, 7), unit('grande', 'demandasaurio-de-la-sierra', 'player', 4, 6),
+      unit('rey', 'tiranosaurio-rex-el-ultimo-rey', 'player', 2, 4)];
     const state = led('kirr', { board });
     expect(reach(state, 'cria')).toBe((CARD_BY_ID[baby]!.movement ?? 1) + 1);
     expect(reach(state, 'grande')).toBe(CARD_BY_ID['demandasaurio-de-la-sierra']!.movement ?? 1);
+    expect(reach(state, 'rey')).toBe(CARD_BY_ID['tiranosaurio-rex-el-ultimo-rey']!.movement! + 1);
     const rival = act(state, { type: 'end-turn', playerId: 'player' });
     expect(pending(act(rival, { type: 'end-turn', playerId: 'ai' }))).toMatchObject({ kind: 'scry', owner: 'player' });
   });
@@ -370,13 +385,14 @@ describe('Kirr, Vigía del Risco', () => {
 
 describe('Beltrán, Custodio de los Nombres', () => {
   const [first, second] = ['bran-pastor-de-robles', 'ser-aldric-escudo-de-la-puerta'];
-  it('el primer Campeón suyo que cae cada turno deja 1 Gesta a otro; el segundo, no', () => {
+  it('el primer Campeón suyo que cae cada turno deja 1 carta y 1 Gesta a otro; el segundo, nada', () => {
     const board = [unit('cae', first, 'player', 3, 4, { currentHealth: 1 }), unit('cae2', 'nefru-la-escriba-justa', 'player', 5, 4, { currentHealth: 1 }),
       unit('otro', second, 'player', 6, 6), unit('r', 'oso-forestal', 'ai', 3, 3), unit('s', 'oso-forestal', 'ai', 5, 3)];
     const state = hit(led('beltran', { board, state: { activePlayer: 'ai' } }), 'r', 'cae');
     // Con las mismas Gestas, hereda quien tiene más Vida.
-    expect([get(state, 'otro').gestaCount ?? 0, get(state, 'cae2').gestaCount ?? 0]).toEqual([1, 0]);
-    expect(get(hit(state, 's', 'cae2'), 'otro').gestaCount).toBe(1);
+    expect([get(state, 'otro').gestaCount ?? 0, get(state, 'cae2').gestaCount ?? 0, handIds(state).length]).toEqual([1, 0, 1]);
+    const both = hit(state, 's', 'cae2');
+    expect([get(both, 'otro').gestaCount, handIds(both).length]).toEqual([1, 1]);
   });
   it('Los Nombres en Voz Alta da 2 Gestas y escudo 3 a un Campeón que no sea Leyenda', () => {
     const board = [unit('a', first, 'player', 3, 6, { gestaCount: 1 }), unit('leyenda', second, 'player', 6, 6, { gestaCount: 3 })];
@@ -400,6 +416,8 @@ describe('Nara, Cerrajera del Motín', () => {
     const start = led('nara', { hand: [thug.id, 'oso-forestal'], board: [unit('r', 'oso-forestal', 'ai', 3, 2)] });
     const state = choose(power(start), { pieceId: 'mano-0', to: { x: 3, y: 3 } });
     expect(getValidAttacks(state, 'mano-0').pieceIds).toEqual(['r']);
+    // Una Proscrita de coste 4 ya no cabe por la puerta de la celda.
+    expect(powerRefusal(led('nara', { hand: ['ghul-mak-el-desertor-de-la-horda'], board: [unit('r', 'oso-forestal', 'ai', 3, 2)] }))).toMatch(/coste 3 o menos/);
     expect(powerRefusal(led('nara', { hand: ['oso-forestal'], board: [unit('r', 'oso-forestal', 'ai', 3, 2)] }))).toMatch(/Proscrita/);
   });
 });

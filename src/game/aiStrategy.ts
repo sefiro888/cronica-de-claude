@@ -1,3 +1,4 @@
+import { deserterWeight, findDesertionTarget, isProscritoPiece, isUnderOath, totalCardCost } from './albaGrillete'
 import { BOARD_SIZE, distanceToEnemyNexusRow, nexusRow } from './board'
 import { CARD_BY_ID } from './cards'
 import { canPayOffering, offeringOf } from './duna'
@@ -10,7 +11,7 @@ import { sacrificeOrder, settleHandChoices } from './aiChoices'
 import { currentAttack } from './attack'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
 import { givesCover, isBlocked } from './terrain'
-import { textActive } from './pieceText'
+import { healthOverPrinted, textActive } from './pieceText'
 import type { AiMemory, BoardPiece, GameAction, MatchState, PlayerId, Position } from './types'
 
 /**
@@ -47,6 +48,9 @@ export const STRATEGY = {
   /** Un golpe al Nexo que llegará el turno que viene, para mí y para el rival. */
   siege: 0.9, besieged: 0.8,
   nexus: 1.4, nexusLast: 12,
+  gesta: 1.6,
+  /** Cada pieza de Hongos unida a otra, y a dos o más. */
+  linked: 0.8, woven: 1.2,
 }
 
 /** Cuánto vale un Nexo con esa Vida: los últimos puntos pesan mucho más que los primeros. */
@@ -88,6 +92,8 @@ const readPiece = (state: MatchState, piece: BoardPiece, me: PlayerId, memory: A
     if ((card.range ?? 1) > 1) worth += 1.2
     // Una pasiva que sigue en la mesa vale algo aunque no salga en los números.
     worth += Math.min(3, card.effects.filter((effect) => effect.kind === 'passive').length * 0.8)
+    // Cada Gesta es un tercio de Leyenda: sin contarla, Alba daba el golpe de gracia con cualquiera.
+    worth += (piece.gestaCount ?? 0) * STRATEGY.gesta
   }
   // Quien ya se está muriendo sola no merece un golpe más, ni protegerla.
   if (drain >= piece.currentHealth) worth *= 0.15
@@ -147,6 +153,43 @@ const siegePower = (state: MatchState, side: readonly Read[], seat: PlayerId): n
     total += open ? read.power : read.stride > 1 ? read.power * 0.5 : 0
   }
   return total
+}
+
+/**
+ * Deserción: al cerrar el turno, la enemiga herida y rodeada se cambia de bando.
+ * Como pasa después de la última jugada, la búsqueda no lo veía, y la IA llevaba
+ * a Grillete sin su arma: no rodeaba a nadie. Vale por dos, porque una pierde el
+ * rival y otra gana ella; quedarse a un paso de conseguirlo también vale algo.
+ */
+const DESERTION = { flips: 1.6, almost: 0.2 }
+const desertionValue = (state: MatchState, me: PlayerId, mine: readonly Read[], theirs: readonly Read[]): number => {
+  const outlaws = mine.filter((read) => isProscritoPiece(read.piece, me, CARD_BY_ID))
+  if (!outlaws.length) return 0
+  const caught = findDesertionTarget(state, me, CARD_BY_ID)
+  if (caught) return (theirs.find((read) => read.piece.instanceId === caught.instanceId)?.worth ?? 0) * DESERTION.flips
+  let best = 0
+  for (const { piece, worth } of theirs) {
+    const card = CARD_BY_ID[piece.cardId]
+    if (worth <= best || card?.type !== 'unit' || totalCardCost(card) > 4 || isUnderOath(piece, state.board)) continue
+    const around = outlaws.reduce((sum, read) => sum + (reach(read.piece.position, piece.position) === 1 ? deserterWeight(read.piece) : 0), 0)
+    if (around >= 2 || (around === 1 && piece.currentHealth < (card.health ?? 0) + healthOverPrinted(piece))) best = worth
+  }
+  return best * DESERTION.almost
+}
+
+/** Micelio: casi todo lo que dan los Hongos lo dan estando unidos, y eso no sale en los números de cada pieza. */
+const networkValue = (side: readonly Read[]): number => {
+  const nodes = side.filter((read) => CARD_BY_ID[read.piece.cardId]?.faction === 'hongos')
+  let value = 0
+  const seen = new Set<Read>()
+  for (const root of nodes) {
+    if (seen.has(root)) continue
+    const web = [root]
+    seen.add(root)
+    for (const from of web) for (const to of nodes) if (!seen.has(to) && reach(from.piece.position, to.piece.position) === 1) { seen.add(to); web.push(to) }
+    value += web.length > 2 ? web.length * STRATEGY.woven : web.length === 2 ? 2 * STRATEGY.linked : 0
+  }
+  return value
 }
 
 /** Carácter y costumbres: inclinan la balanza, sin llegar a decidir por sí solos. */
@@ -260,7 +303,7 @@ export const strategicValue = (state: MatchState, me: PlayerId, memory?: AiMemor
   if (siege >= own.nexusHealth) value -= 60
   else if (siege && siege + reserve >= own.nexusHealth) value -= 12
   if (state.rules?.length) value += optionalValue(state, me)
-  return value
+  return value + desertionValue(state, me, mine, theirs) + networkValue(mine) - networkValue(theirs)
 }
 
 export interface StrategyBudget {
@@ -382,7 +425,13 @@ export interface StrategicPlan {
   /** `undefined`: nada mejora la posición; conviene cerrar el turno. */
   readonly action?: GameAction
   readonly gain: number
+  /** Lo que vale la mesa a la que lleva, sin el Ataque prestado que se va al cerrar el turno. */
+  readonly outcome: number
 }
+
+/** Ataque prestado hasta el final del turno: la mesa lo enseña, pero no se queda. */
+const borrowedPower = (state: MatchState, me: PlayerId): number => state.board.reduce((sum, piece) => piece.owner === me
+  ? sum + Math.max(0, piece.attackModifier - (piece.permanentAttackBonus ?? 0)) * STRATEGY.attack : sum, 0)
 
 /**
  * Busca la mejor continuación del turno y devuelve solo su primera acción: la
@@ -420,7 +469,7 @@ export const planStrategicAction = (
         const after = simulate(node.state, action)
         if (!after || after.combatRandomState !== node.state.combatRandomState || after.pendingSpark) continue
         const first = node.first ?? action
-        if (after.winner === me) return { action: first, gain: 100_000 }
+        if (after.winner === me) return { action: first, gain: 100_000, outcome: 100_000 }
         const score = strategicValue(after, me, memory, mood) - (depth + 1) * 0.05
         const child: Node = { state: after, first, score }
         leaves.push(child)
@@ -460,7 +509,7 @@ export const planStrategicAction = (
       if (value > bestValue) { bestValue = value; best = leaf }
     }
   }
-  return { action: best.first, gain: best.score - root.score }
+  return { action: best.first, gain: best.score - root.score, outcome: best.score - borrowedPower(best.state, me) }
 }
 
 /** ¿Cambia algo más que la Esencia gastada? Evita repetir jugadas que no hacen nada. */

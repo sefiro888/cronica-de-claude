@@ -331,8 +331,8 @@ habría que revisar esta decisión más adelante.
 | Comandante | Efecto | Estado | Test |
 |---|---|---|---|
 | Kaela (Furia) | Descuento tras daño al Nexo | ✅ | effects.test.ts |
-| Oriel (Arcano) | Scry tras 2º hechizo del turno | ✅ | effects.test.ts |
+| Oriel (Arcano) | Roba 1 tras el 2º hechizo del turno | ✅ | effects.test.ts, comandantes.test.ts |
 | Verdania (Naturaleza) | Aliado +1 Vida al entrar | ✅ | engine.test.ts |
 | Asterin (Orden) | Escudo preventivo al entrar | ✅ | engine.test.ts |
 | Malachar (Sombra) | Drena 1 Vida extra al atacar | ✅ | engine.test.ts |
-| Nyxaris (Vacío) | Primera unidad sin mareo de invocación | ✅ | engine.test.ts |
+| Nyxaris (Vacío) | La primera unidad de cada turno entra con Golpe veloz | ✅ | comandantes.test.ts |

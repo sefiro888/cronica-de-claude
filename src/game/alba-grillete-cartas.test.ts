@@ -12,7 +12,7 @@ import type { BoardPiece, MatchState } from './types';
  */
 const LEGEND = { gestaCount: 3 } as const;
 /** Muñeco de prácticas: sin texto, sin Guardia y con Vida de sobra. */
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'lancero-voluntario', 'ai', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'rodelero', 'ai', x, y, { currentHealth: 30, ...extra });
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, 'lancero-voluntario', 'player', x, y, extra);
 const alba = (options: Omit<FieldOptions, 'faction'>) => field({ faction: 'alba', ...options });
 const grillete = (options: Omit<FieldOptions, 'faction'>) => field({ faction: 'grillete', rival: 'alba', ...options });
@@ -40,18 +40,23 @@ describe('Campeones del Alba · Gesta y Leyenda', () => {
     expect(get(after, 'c').gestaCount).toBe(1);
   });
 
-  it('a la tercera se hace Leyenda: +1/+1 permanente, Ysolde roba 1 y el Salón cura 3', () => {
+  it('cada Gesta le cura 1, sin pasar de su Vida', () => {
+    const after = (currentHealth: number) => get(cast(alba({ hand: ['primera-gesta'], board: [unit('c', 'nefru-la-escriba-justa', 'player', 3, 6, { currentHealth })] }), 'primera-gesta', 'c'), 'c').currentHealth;
+    expect([after(1), after(3)]).toEqual([2, 3]);
+  });
+
+  it('a la tercera se hace Leyenda: +2/+2 permanente, Ysolde roba 1 y el Salón cura 3', () => {
     const state = alba({ hand: ['primera-gesta'], board: [unit('c', 'nefru-la-escriba-justa', 'player', 3, 6, { gestaCount: 2 }), unit('s', 'salon-de-las-gestas', 'player', 6, 6)], player: { nexusHealth: 20 } });
     const after = cast(state, 'primera-gesta', 'c');
-    expect(get(after, 'c')).toMatchObject({ gestaCount: 3, permanentAttackBonus: 1, permanentHealthBonus: 1, currentHealth: 4 });
+    expect(get(after, 'c')).toMatchObject({ gestaCount: 3, permanentAttackBonus: 2, permanentHealthBonus: 2, currentHealth: 5 });
     expect(after.players.player.nexusHealth).toBe(23);
     expect(handIds(after)).toEqual(['oso-forestal']);
   });
 
-  it('con Ysolde, cada Gesta da además escudo 1; con otro comandante, no', () => {
+  it('con Ysolde, cada Gesta da además escudo 2; con otro comandante, no', () => {
     const strike = (state: MatchState) => shieldOf(act(state, { type: 'attack-nexus', playerId: 'player', attackerId: 'c' }), 'c');
     const board = [unit('c', 'kyros-el-que-salio-del-laberinto', 'player', 3, 0)];
-    expect(strike(alba({ board }))).toBe(1);
+    expect(strike(alba({ board }))).toBe(2);
     expect(strike(alba({ board, player: { commanderId: 'beltran-custodio-de-los-nombres' } }))).toBe(0);
   });
 
@@ -79,20 +84,22 @@ describe('Campeones del Alba · Juramento', () => {
   const sworn = (cardId: string, extra: Partial<BoardPiece> = {}) => alba({ state: { activePlayer: 'ai' }, board: [
     unit('c', cardId, 'player', 3, 6, { oathTo: 'w', ...extra }), ally('w', 3, 5), unit('e', 'mercenario-sin-bandera', 'ai', 3, 4)] });
 
-  it('el Campeón recibe el golpe de la jurada y, si aguanta, gana Gesta', () => {
+  it('el Campeón recibe el golpe de la jurada y, si aguanta, gana Gesta y se cura 1', () => {
     const after = hit(sworn('hjordis-portadora-del-fuego-de-invierno'), 'e', 'w');
     expect(get(after, 'w').currentHealth).toBe(2);
-    expect(get(after, 'c')).toMatchObject({ currentHealth: 1, gestaCount: 1 });
+    expect(get(after, 'c')).toMatchObject({ currentHealth: 2, gestaCount: 1 });
   });
 
   it('el Escudo del protector también para el golpe desviado', () => {
     const after = hit(sworn('hjordis-portadora-del-fuego-de-invierno', { statuses: [{ kind: 'shielded', amount: 2 }] }), 'e', 'w');
-    expect(get(after, 'c').currentHealth).toBe(3);
+    expect(get(after, 'c').currentHealth).toBe(4);
   });
 
   it('Ser Aldric Leyenda recibe 1 menos por Juramento', () => {
     expect(get(hit(sworn('ser-aldric-escudo-de-la-puerta', LEGEND), 'e', 'w'), 'c').currentHealth).toBe(4);
-    expect(get(hit(sworn('ser-aldric-escudo-de-la-puerta'), 'e', 'w'), 'c').currentHealth).toBe(3);
+    // Con la Gesta de este turno ya ganada: si no, la cura de la nueva taparía la diferencia.
+    const { turn } = sworn('ser-aldric-escudo-de-la-puerta');
+    expect(get(hit(sworn('ser-aldric-escudo-de-la-puerta', { gestaCount: 1, gestaTurn: turn }), 'e', 'w'), 'c').currentHealth).toBe(3);
   });
 
   it('se rompe al separarse y no vuelve al juntarse otra vez', () => {
@@ -105,7 +112,7 @@ describe('Campeones del Alba · Juramento', () => {
     const state = alba({ state: { activePlayer: 'ai' }, board: [unit('c', 'garran-domador-sin-latigo', 'player', 3, 6, { oathTo: 'w' }),
       unit('w', 'hjordis-portadora-del-fuego-de-invierno', 'player', 3, 5, { oathTo: 'c' }), unit('e', 'mercenario-sin-bandera', 'ai', 3, 4)] });
     const after = hit(state, 'e', 'w');
-    expect([get(after, 'c').currentHealth, get(after, 'w').currentHealth]).toEqual([2, 4]);
+    expect([get(after, 'c').currentHealth, get(after, 'w').currentHealth]).toEqual([3, 4]);
   });
 
   it('Juramento Solemne: cualquier unidad jura por otra adyacente y ambas ganan +1 de Vida', () => {
@@ -380,6 +387,13 @@ describe('Proscritos del Grillete · Infamia y Deserción', () => {
     };
     expect([draws(5), draws(6)]).toEqual([0, 1]);
   });
+
+  it('Precio por su cabeza: solo se cobra la primera que cae cada turno', () => {
+    const state = grillete({ state: { activePlayer: 'ai' }, player: { infamia: 6 }, board: [unit('p', 'ratero-del-muelle', 'player', 3, 5), unit('q', 'ratero-del-muelle', 'player', 6, 5),
+      unit('e', 'mercenario-sin-bandera', 'ai', 3, 4), unit('f', 'mercenario-sin-bandera', 'ai', 6, 4)] });
+    const both = hit(hit(state, 'e', 'p'), 'f', 'q');
+    expect(handIds(both, 'ai').length - handIds(state, 'ai').length).toBe(1);
+  });
 });
 
 describe('Proscritos del Grillete · villanos y secuaces', () => {
@@ -561,11 +575,13 @@ describe('Proscritos del Grillete · hechizos y estructuras', () => {
     expect([start(2), start(3)]).toEqual([0, 1]);
   });
 
-  it('Saldar cuentas gasta toda la Infamia y hace ese daño; sin Infamia no se puede', () => {
+  it('Saldar cuentas hace tanto daño como la Infamia y la deja en 3; sin Infamia no se puede', () => {
     const power = { type: 'commander-power' as const, playerId: 'player' as const, target: { kind: 'piece' as const, pieceId: 'e' } };
     const after = act(grillete({ player: { infamia: 5 }, board: [dummy('e', 3, 3)] }), power);
     expect(get(after, 'e').currentHealth).toBe(25);
-    expect(after.players.player.infamia).toBe(0);
+    expect(after.players.player.infamia).toBe(3);
+    // Nunca la sube: con 1, se queda en 1.
+    expect(act(grillete({ player: { infamia: 1 }, board: [dummy('e', 3, 3)] }), power).players.player.infamia).toBe(1);
     expect(refusal(grillete({ player: { infamia: 0 }, board: [dummy('e', 3, 3)] }), power)).toMatch(/Infamia/);
   });
 });

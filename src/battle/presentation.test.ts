@@ -12,7 +12,7 @@ import {
   type PlayerId,
 } from '../game'
 import { eventDuration } from './eventTiming'
-import { clashExchange, combatTraits, duelStory, type CombatExchange, duelIntroDuration, endsExchange, foldExchange, openExchange, pushRecentPlay, recentPlayFor, spotlightFor, spotlightHeading } from './presentation'
+import { clashExchange, combatTraits, duelStory, type CombatExchange, duelIntroDuration, endsExchange, foldExchange, openExchange, paidLabel, pushRecentPlay, recentPlayFor, spotlightFor, spotlightHeading } from './presentation'
 
 const freshMatch = (): MatchState => ({ ...createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42), terrain: [] })
 
@@ -266,6 +266,20 @@ describe('historial de jugadas', () => {
     const first = recentPlayFor({ id: 'f', type: 'summon', targetId: 'nueva', durationMs: 1 }, [piece])!
     const second = recentPlayFor({ id: 'g', type: 'summon', targetId: 'nueva', effectId: 'otro-sello', durationMs: 1 }, [piece])!
     expect(pushRecentPlay(pushRecentPlay([], first), second)).toHaveLength(1)
+  })
+
+  it('dice cuánta Esencia ha pagado el rival y no se la apunta a lo que trae otra carta', () => {
+    const pago = (actorId: string, amount: number) => ({ id: 'p', type: 'mana-flow' as const, actorId, amount, durationMs: 1 })
+    const entra = { id: 'b', type: 'summon' as const, targetId: 'nueva', durationMs: 1 }
+    expect(paidLabel(recentPlayFor(entra, [piece], pago('ai', 2))!, 'player')).toBe('Ha pagado 2 de Esencia')
+    expect(paidLabel(recentPlayFor(entra, [piece], pago('ai', 2))!, 'ai')).toBe('Has pagado 2 de Esencia')
+    // El cobro del otro bando no es suyo, y sin cobro la figura la ha traído otra carta.
+    for (const play of [recentPlayFor(entra, [piece], pago('player', 2))!, recentPlayFor(entra, [piece])!]) {
+      expect(play.paid).toBeUndefined()
+      expect(paidLabel(play, 'player')).toBe('No cuesta Esencia: la trae otra carta')
+    }
+    const golpe = recentPlayFor({ id: 'c', type: 'attack', actorId: 'nueva', cardId: unit.id, targetId: 'player-nexus', durationMs: 1 }, [piece])!
+    expect(paidLabel(golpe, 'player')).toBeUndefined()
   })
 
   it('ignora consecuencias y auras de comandante', () => {

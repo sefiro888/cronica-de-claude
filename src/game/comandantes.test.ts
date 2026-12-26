@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { act, byCard, cast, choose, deploy, endTurn, field, find, get, handIds, hit, pending, refusal, shieldOf, status, step, unit } from './cardTestKit';
+import { act, byCard, cast, choose, deploy, endTurn, field, find, get, handIds, hit, options, pending, refusal, shieldOf, status, step, unit } from './cardTestKit';
 import { COMMANDER_BY_ID } from './decks';
 import type { FactionId, MatchState, PlayerId } from './types';
 
@@ -69,9 +69,9 @@ describe('Borrán', () => {
     expect(find(after, 'casa')).toBeUndefined();
     expect(nexus(after)).toBe(20);
   });
-  it('Temple del Yunque: 5 a una enemiga y 2 de cura', () => {
+  it('Temple del Yunque: 4 a una enemiga y 2 de cura', () => {
     const after = power(base({ board: [unit('a', LISA, 'ai', 3, 2, { currentHealth: 9 })] }), 'a');
-    expect([get(after, 'a').currentHealth, nexus(after)]).toEqual([4, 22]);
+    expect([get(after, 'a').currentHealth, nexus(after)]).toEqual([5, 22]);
   });
 });
 
@@ -81,21 +81,22 @@ describe('Oriel y Síalu', () => {
     expect(status(after, 'a', 'frozen')).toBeDefined();
     expect(hand(after)).toBe(1);
   });
-  it('Oriel solo observa con el segundo hechizo del turno', () => {
-    const seen = (state: MatchState) => state.animations.some((event) => event.effectId === 'commander-scry');
-    const state = table('arcane', 'oriel-custodio-septima-runa', { hand: ['congelacion-rapida', 'congelacion-rapida'], board: [unit('a', LISA, 'ai', 3, 2), unit('b', LISA, 'ai', 5, 2)] });
-    const one = cast(state, 'congelacion-rapida', 'a');
-    expect(seen(one)).toBe(false);
-    expect(seen(cast(one, 'congelacion-rapida', 'b'))).toBe(true);
+  it('Oriel roba con el segundo hechizo del turno, y solo con el segundo', () => {
+    const quick = 'congelacion-rapida';
+    const state = table('arcane', 'oriel-custodio-septima-runa', { hand: [quick, quick, quick],
+      board: [unit('a', LISA, 'ai', 3, 2), unit('b', LISA, 'ai', 5, 2), unit('c', LISA, 'ai', 7, 2)] });
+    const one = cast(state, quick, 'a');
+    const two = cast(one, quick, 'b');
+    expect([one, two, cast(two, quick, 'c')].map((after) => hand(after))).toEqual([2, 2, 1]);
   });
-  it('Síalu roba la primera vez que congela, y su palabra roba dos más', () => {
+  it('Síalu roba la primera vez que congela, y su palabra roba otra más', () => {
     const state = table('arcane', 'sialu-lengua-de-hielo', { hand: ['congelacion-rapida', 'congelacion-rapida'], board: [unit('a', LISA, 'ai', 3, 2), unit('b', LISA, 'ai', 5, 2)] });
     const one = cast(state, 'congelacion-rapida', 'a');
     expect(hand(one)).toBe(2);
     expect(hand(cast(one, 'congelacion-rapida', 'b'))).toBe(1);
     const stunned = power(state, 'a');
     expect(status(stunned, 'a', 'stunned')).toBeDefined();
-    expect(hand(stunned)).toBe(2 + 2 + 1);
+    expect(hand(stunned)).toBe(2 + 1 + 1);
   });
 });
 
@@ -114,24 +115,41 @@ describe('Verdania y Márnak', () => {
     const state = table('nature', 'marnak-raiz-profunda', { hand: ['oso-forestal', 'ciervo-sagrado'], board: [unit('mia', LISA, 'player', 3, 6)] });
     const both = deploy(deploy(state, 'oso-forestal', 2), 'ciervo-sagrado', 5);
     expect(['oso-forestal', 'ciervo-sagrado'].map((id) => shieldOf(both, byCard(both, id).instanceId))).toEqual([2, 0]);
-    const after = power(state, 'mia');
+    // Se elige a quién en el tablero: antes el botón curaba y el +2 no llegaba a nadie.
+    const after = choose(power(state), { pieceId: 'mia' });
     expect([nexus(after), get(after, 'mia').attackModifier]).toEqual([25, 2]);
     expect(get(endTurn(after), 'mia').attackModifier).toBe(0);
+  });
+  it('Márnak: al acabar el turno, escudo 1 para la más débil de las que no se han movido', () => {
+    const state = table('nature', 'marnak-raiz-profunda', { board: [unit('anda', LISA, 'player', 1, 6, { currentHealth: 1 }), unit('herida', LISA, 'player', 3, 6, { currentHealth: 2 }), unit('sana', LISA, 'player', 5, 6)] });
+    const after = endTurn(step(state, 'anda', 1, 5));
+    expect(['anda', 'herida', 'sana'].map((id) => shieldOf(after, id))).toEqual([0, 1, 0]);
   });
 });
 
 describe('Asterin y Veyra', () => {
-  it('Asterin: cada unidad entra con escudo 1; Égida hiere 3 y cura 3', () => {
+  it('Asterin: cada unidad entra con escudo 1; Égida hiere 1 y cura 3', () => {
     const state = deploy(table('order', 'asterin-protector-luz', { hand: ['aguila-celestial'], board: [unit('a', LISA, 'ai', 3, 2, { currentHealth: 5 })] }), 'aguila-celestial', 1);
     expect(shieldOf(state, byCard(state, 'aguila-celestial').instanceId)).toBe(1);
     const after = power(state);
-    expect([get(after, 'a').currentHealth, nexus(after)]).toEqual([2, 23]);
+    expect([get(after, 'a').currentHealth, nexus(after)]).toEqual([4, 23]);
+  });
+  it('Veyra: las voladoras entran con escudo 1 y las que van a pie no', () => {
+    const enter = (cardId: string) => {
+      const after = deploy(table('order', 'veyra-espada-consagrada', { hand: [cardId] }), cardId, 1);
+      return shieldOf(after, byCard(after, cardId).instanceId);
+    };
+    expect([enter('aguila-celestial'), enter('lancero-alba')]).toEqual([1, 0]);
   });
   it('Veyra: solo las voladoras curan al golpear', () => {
     const state = table('order', 'veyra-espada-consagrada', { board: [unit('vuela', 'aguila-celestial', 'player', 3, 3), unit('anda', LISA, 'player', 5, 3),
       unit('a', LISA, 'ai', 3, 2, { currentHealth: 9 }), unit('b', LISA, 'ai', 5, 2, { currentHealth: 9 })] });
     expect(nexus(hit(state, 'vuela', 'a'))).toBe(22);
     expect(nexus(hit(state, 'anda', 'b'))).toBe(20);
+  });
+  it('Voto de Luz cura 6 y cubre a todas las suyas, no a las del rival', () => {
+    const after = power(table('order', 'veyra-espada-consagrada', { board: [unit('una', LISA, 'player', 3, 3), unit('otra', LISA, 'player', 5, 3), unit('a', LISA, 'ai', 3, 2)] }));
+    expect([nexus(after), shieldOf(after, 'una'), shieldOf(after, 'otra'), shieldOf(after, 'a')]).toEqual([26, 1, 1, 0]);
   });
 });
 
@@ -150,49 +168,70 @@ describe('Malachar y Orén', () => {
     const two = cast(one, 'diezmo-de-sangre');
     const three = power(two);
     expect([one, two, three].map((step) => rival - nexus(step, 'ai'))).toEqual([1, 2, 2]);
-    const full = table('shadow', 'oren-el-tercer-luto', { player: { nexusHealth: COMMANDER_BY_ID['oren-el-tercer-luto']!.nexusHealth }, ai: { hand: [] } });
+    const full = table('shadow', 'oren-el-tercer-luto', { player: { nexusHealth: COMMANDER_BY_ID['oren-el-tercer-luto']!.nexusHealth } });
     expect(nexus(power(full), 'ai')).toBe(rival);
+  });
+  it('con cada cura Orén arropa a la más débil de las suyas que va sin escudo', () => {
+    const state = table('shadow', 'oren-el-tercer-luto', { hand: ['diezmo-de-sangre', 'diezmo-de-sangre'], ai: { hand: [] },
+      board: [unit('sana', LISA, 'player', 1, 6), unit('herida', LISA, 'player', 3, 6, { currentHealth: 1 }), unit('a', LISA, 'ai', 0, 0, { currentHealth: 1 })] });
+    const one = cast(state, 'diezmo-de-sangre');
+    expect([shieldOf(one, 'herida'), shieldOf(one, 'sana'), shieldOf(one, 'a')]).toEqual([1, 0, 0]);
+    expect(shieldOf(cast(one, 'diezmo-de-sangre'), 'sana')).toBe(1);
+  });
+  it('Tercer Luto hiere 1 a todas las enemigas, cura 6 y hace descartar 1', () => {
+    const after = power(table('shadow', 'oren-el-tercer-luto', { board: [unit('mia', LISA, 'player', 3, 6), unit('a', LISA, 'ai', 0, 0), unit('b', LISA, 'ai', 7, 3)] }));
+    expect([get(after, 'a').currentHealth, get(after, 'b').currentHealth, get(after, 'mia').currentHealth, nexus(after), hand(after, 'ai')]).toEqual([2, 2, 3, 26, 1]);
   });
 });
 
 describe('Nyxaris y Zeph', () => {
   const VACIO = 'devorador-de-ecos';
   const open = (commanderId: string) => table('void', commanderId, { hand: [VACIO, VACIO], board: [unit('a', LISA, 'ai', 3, 6), unit('b', LISA, 'ai', 6, 6)] });
-  it('Nyxaris: la primera del turno se mueve y ataca; la segunda espera', () => {
+  it('Nyxaris: la primera del turno ataca, pero no camina; la segunda espera', () => {
     const one = deploy(open('nyxaris-heraldo-vacio'), VACIO, 3);
     const id = byCard(one, VACIO).instanceId;
     expect(refusal(one, { type: 'attack-piece', playerId: 'player', attackerId: id, defenderId: 'a' })).toBeUndefined();
-    expect(refusal(one, { type: 'move', playerId: 'player', pieceId: id, to: { x: 2, y: 7 } })).toBeUndefined();
+    expect(refusal(one, { type: 'move', playerId: 'player', pieceId: id, to: { x: 2, y: 7 } })).toBeDefined();
     const two = deploy(one, VACIO, 6);
     const second = two.board.find((piece) => piece.cardId === VACIO && piece.instanceId !== id)!.instanceId;
     expect(refusal(two, { type: 'attack-piece', playerId: 'player', attackerId: second, defenderId: 'b' })).toBeDefined();
   });
-  it('Zeph: la primera del turno se mueve, pero no ataca', () => {
+  it('Zeph: la primera del turno entra con escudo 1 y se mueve, pero no ataca', () => {
     const one = deploy(open('zeph-sin-orilla'), VACIO, 3);
     const id = byCard(one, VACIO).instanceId;
     expect(refusal(one, { type: 'attack-piece', playerId: 'player', attackerId: id, defenderId: 'a' })).toBeDefined();
     expect(refusal(one, { type: 'move', playerId: 'player', pieceId: id, to: { x: 2, y: 7 } })).toBeUndefined();
+    const two = deploy(one, VACIO, 6);
+    expect([shieldOf(two, id), shieldOf(two, two.board.find((piece) => piece.cardId === VACIO && piece.instanceId !== id)!.instanceId)]).toEqual([1, 0]);
     const later = endTurn(endTurn(one));
     expect(get(later, id).grantedKeywords ?? []).not.toContain('impulse');
   });
-  it('Fractura hiere 4; Marea sin Orilla devuelve el movimiento y da Perforar', () => {
+  it('Fractura hiere 3; Marea sin Orilla devuelve el paso y el golpe a quien elijas y le da Perforar', () => {
     const state = table('void', 'nyxaris-heraldo-vacio', { board: [unit('a', LISA, 'ai', 3, 2, { currentHealth: 9 })] });
-    expect(get(power(state, 'a'), 'a').currentHealth).toBe(5);
-    const zeph = step(table('void', 'zeph-sin-orilla', { board: [unit('mia', LISA, 'player', 3, 6)] }), 'mia', 3, 5);
-    const again = power(zeph, 'mia');
+    expect(get(power(state, 'a'), 'a').currentHealth).toBe(6);
+    // El botón no señala a nadie: pregunta. Antes se gastaba el poder entero y no pasaba nada.
+    const zeph = hit(step(table('void', 'zeph-sin-orilla', { board: [unit('mia', LISA, 'player', 3, 6, { currentHealth: 9 }), unit('otra', LISA, 'player', 6, 6), unit('a', LISA, 'ai', 3, 4, { currentHealth: 20 })] }), 'mia', 3, 5), 'mia', 'a');
+    expect(refusal(zeph, { type: 'attack-piece', playerId: 'player', attackerId: 'mia', defenderId: 'a' })).toBeDefined();
+    expect(options(power(zeph))).toEqual(['mia', 'otra']);
+    const again = choose(power(zeph), { pieceId: 'mia' });
     expect(get(again, 'mia').grantedKeywords).toContain('pierce');
-    expect(refusal(again, { type: 'move', playerId: 'player', pieceId: 'mia', to: { x: 3, y: 4 } })).toBeUndefined();
+    expect(refusal(again, { type: 'attack-piece', playerId: 'player', attackerId: 'mia', defenderId: 'a' })).toBeUndefined();
+    expect(refusal(again, { type: 'move', playerId: 'player', pieceId: 'mia', to: { x: 2, y: 5 } })).toBeUndefined();
+    expect(refusal(table('void', 'zeph-sin-orilla'), { type: 'commander-power', playerId: 'player' })).toMatch(/Necesitas una unidad/);
   });
 });
 
 describe('Khaeris', () => {
-  it('la primera Ofrenda del turno roba 1; la segunda, no', () => {
-    const state = table('duna', 'khaeris-la-balanza', { hand: ['el-escarabajo-y-la-piedra-roja', 'el-escarabajo-y-la-piedra-roja'] });
+  it('la primera Ofrenda del turno roba 1 y arropa a la más débil; la segunda, no', () => {
+    const state = table('duna', 'khaeris-la-balanza', { hand: ['el-escarabajo-y-la-piedra-roja', 'el-escarabajo-y-la-piedra-roja'],
+      board: [unit('sana', LISA, 'player', 5, 5), unit('herida', LISA, 'player', 6, 5, { currentHealth: 1 })] });
     const pay = (current: MatchState, x: number) => act(current, { type: 'play-card', playerId: 'player', offering: true, position: { x, y: 7 },
       cardInstanceId: current.players.player.hand.find((card) => card.cardId === 'el-escarabajo-y-la-piedra-roja')!.instanceId });
     const one = pay(state, 1);
     expect(hand(one)).toBe(2);
-    expect(hand(pay(one, 2))).toBe(1);
+    expect([shieldOf(one, 'herida'), shieldOf(one, 'sana')]).toEqual([1, 0]);
+    const two = pay(one, 2);
+    expect([hand(two), shieldOf(two, 'sana')]).toEqual([1, 0]);
   });
   it('Pesaje cura 8 y hace descartar 1', () => {
     const after = power(table('duna', 'khaeris-la-balanza'));
@@ -203,10 +242,11 @@ describe('Khaeris', () => {
 describe('Hildr', () => {
   const base = () => table('fimbul', 'hildr-la-que-elige', { board: [unit('mia', 'arquera-de-hielo', 'player', 3, 3), unit('otra', 'arquera-de-hielo', 'player', 5, 3),
     unit('a', LISA, 'ai', 3, 2, { currentHealth: 9 }), unit('b', LISA, 'ai', 5, 2, { currentHealth: 9 })] });
-  it('roba con el primer ataque a una más fuerte, no con el segundo', () => {
+  it('roba y da escudo 1 a la que ataca primero a una más fuerte, no a la segunda', () => {
     const one = hit(base(), 'mia', 'a');
-    expect(hand(one)).toBe(1);
-    expect(hand(hit(one, 'otra', 'b'))).toBe(1);
+    const two = hit(one, 'otra', 'b');
+    expect([hand(one), shieldOf(one, 'mia')]).toEqual([1, 1]);
+    expect([hand(two), shieldOf(two, 'otra')]).toEqual([1, 0]);
   });
   it('Elección del Campo: +2 a todas y pueden volver a atacar', () => {
     const after = power(hit(base(), 'mia', 'a'));
@@ -238,6 +278,13 @@ describe('Xiwangmu', () => {
     const first = deploy({ ...base, mandate: 'player' }, 'qilin-de-buen-augurio', 1);
     expect(spent(first)).toBe(without - 1);
     expect(spent(deploy(first, 'qilin-de-buen-augurio', 2))).toBe(spent(first) + without);
+  });
+  it('con el Mandato, si la primera carta es una unidad entra con escudo 1; la segunda, no', () => {
+    const base = table('jade', 'xiwangmu-la-reina-madre', { hand: ['guardia-de-terracota', 'guardia-de-terracota'] });
+    const shields = (state: MatchState) => state.board.map((piece) => shieldOf(state, piece.instanceId));
+    const two = deploy(deploy({ ...base, mandate: 'player' }, 'guardia-de-terracota', 1), 'guardia-de-terracota', 5);
+    expect(shields(two)).toEqual([1, 0]);
+    expect(shields(deploy(base, 'guardia-de-terracota', 1))).toEqual([0]);
   });
   it('Melocotón cura 8, roba 1 y reclama el Mandato', () => {
     const after = power(table('jade', 'xiwangmu-la-reina-madre', { state: { mandate: 'ai' } }));
@@ -293,20 +340,23 @@ describe('Vaelith', () => {
 describe('Kessra', () => {
   const base = () => table('plaga', 'kessra-paciente-cero', { board: [unit('mia', 'verdugo-podrido', 'player', 3, 3), unit('otra', 'verdugo-podrido', 'player', 5, 3),
     unit('a', LISA, 'ai', 3, 2, { currentHealth: 9 }), unit('b', LISA, 'ai', 5, 2, { currentHealth: 9 })] });
-  it('la primera infección del turno roba 1', () => {
+  it('la segunda infección del turno roba 1; la primera, no', () => {
     const one = hit(base(), 'mia', 'a');
     expect(status(one, 'a', 'infected')).toBeDefined();
-    expect(hand(one)).toBe(1);
-    expect(hand(hit(one, 'otra', 'b'))).toBe(1);
+    const two = hit(one, 'otra', 'b');
+    expect([hand(one), hand(two)]).toEqual([0, 1]);
+    // La cuenta es de cada turno: al siguiente hacen falta otras dos.
+    expect(two.players.player.infectionsThisTurn).toBe(2);
+    expect(endTurn(two).players.player.infectionsThisTurn).toBe(0);
   });
-  it('volver a infectar a quien ya lo estaba no roba', () => {
+  it('volver a infectar a quien ya lo estaba no cuenta', () => {
     const state = base();
     const sick = { ...state, board: state.board.map((piece) => piece.instanceId === 'a' ? { ...piece, statuses: [{ kind: 'infected' as const, infectorId: 'player' as const }] } : piece) };
-    expect(hand(hit(sick, 'mia', 'a'))).toBe(0);
+    expect(hand(hit(hit(sick, 'mia', 'a'), 'otra', 'b'))).toBe(0);
   });
-  it('Brote Final infecta a todas y les quita 3', () => {
+  it('Brote Final infecta a todas, les quita 2 y con dos o más da la carta', () => {
     const after = power(base());
-    expect([get(after, 'a').currentHealth, get(after, 'b').currentHealth]).toEqual([6, 6]);
+    expect([get(after, 'a').currentHealth, get(after, 'b').currentHealth, hand(after)]).toEqual([7, 7, 1]);
     expect(status(after, 'b', 'infected')).toBeDefined();
   });
 });
@@ -334,6 +384,12 @@ describe('Torvald', () => {
     const state = deploy(table('forja', 'torvald-maestro-del-yunque', { hand: ['deposito-de-piezas'] }), 'deposito-de-piezas', 2);
     expect(byCard(state, 'deposito-de-piezas').currentHealth).toBe(6);
   });
+  it('y cuestan 1 menos; las unidades, lo de siempre', () => {
+    const forge = (commanderId: string) => table('forja', commanderId, { hand: ['deposito-de-piezas', 'remachadora'] });
+    const paid = (commanderId: string, card: string) => spent(deploy(forge(commanderId), card, 2));
+    expect(['deposito-de-piezas', 'remachadora'].map((card) => paid('torvald-maestro-del-yunque', card))).toEqual([1, 2]);
+    expect(paid('yrsa-sopladora-de-corazones', 'deposito-de-piezas')).toBe(2);
+  });
   it('Dar cuerda: +2 de Ataque y otra vez a moverse', () => {
     const moved = step(table('forja', 'torvald-maestro-del-yunque', { board: [unit('mia', LISA, 'player', 3, 6)] }), 'mia', 3, 5);
     const after = power(moved);
@@ -346,5 +402,12 @@ describe('Todos los poderes', () => {
   it('se usan una sola vez por partida', () => {
     const after = power(table('jade', 'xiwangmu-la-reina-madre'));
     expect(refusal(after, { type: 'commander-power', playerId: 'player' })).toMatch(/ya ha usado su poder/);
+  });
+  it('no se gastan si ahora mismo no harían nada', () => {
+    // Hybris a cero, Cuenta del Sol a cero, nadie que Renacer y nadie a quien herir.
+    for (const [faction, commanderId] of [['olimpo', 'nemesis-la-que-mide'], ['sol', 'itzpapalotl-mariposa-obsidiana'], ['samsara', 'indrayani-la-rueda'], ['fury', 'kaela-corazon-caldera']] as const) {
+      const state = table(faction, commanderId, { board: [unit('mia', LISA, 'player', 3, 6)] });
+      expect(refusal(state, { type: 'commander-power', playerId: 'player' }), commanderId).toMatch(/no haría nada ahora mismo/);
+    }
   });
 });

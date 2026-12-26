@@ -63,7 +63,7 @@ desmontarte la máquina si acierta a tiempo.
 ### `torvald-maestro-del-yunque`
 - **Nombre**: Torvald · **Título**: Maestro del Yunque · **Facción**: Forja
 - **Vida del Nexo**: 35
-- **Pasiva**: Tus estructuras entran en juego con +1 de Resistencia. La primera estructura que juegues cada turno cuesta 1 genérico menos.
+- **Pasiva**: Tus estructuras entran en juego con +1 de Resistencia. Todas tus estructuras cuestan 1 genérico menos.
 - **Poder (una vez por partida, 2 genérico + 1 ámbar)**: «Dar cuerda» — todas tus unidades ganan +2 de Ataque hasta el final del turno y pueden volver a moverse.
 - **Sabor**: «Una pieza bien hecha no necesita que la animen. Solo que la dejen girar.»
 - **Prompt de retrato**: *Retrato en tres cuartos de un artesano corpulento de mediana edad, gafas de soldador levantadas sobre la frente, delantal de cuero lleno de herramientas, un brazo mecánico de latón articulado con engranajes visibles. Fondo: taller en penumbra con maquinaria en marcha y chispas. Expresión concentrada, manos grandes y capaces. Paleta Forja.*

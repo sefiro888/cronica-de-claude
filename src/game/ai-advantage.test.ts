@@ -64,6 +64,15 @@ describe('la IA aprovecha su ventaja', () => {
     expect(standoffNerve(300)).toBe(3);
   });
 
+  it('con Grillete rodea a la herida para que deserte, en vez de pegarle por pegar', () => {
+    // Le queda Vida para aguantar los dos golpes: matarla no se puede, llevársela sí.
+    const board = [piece('m1', 'mercenario-sin-bandera', 'ai', { x: 3, y: 3 }), piece('m2', 'mercenario-sin-bandera', 'ai', { x: 6, y: 4 }),
+      { ...piece('herida', 'rodelero', 'player', { x: 3, y: 4 }), currentHealth: 9, permanentHealthBonus: 10 }];
+    const start = createMatch(STARTER_DECKS[0]!, STARTER_DECKS.find((deck) => deck.faction === 'grillete')!, 7);
+    const after = playTurn({ ...start, terrain: [], activePlayer: 'ai', board, players: { ...start.players, ai: { ...start.players.ai, hand: [] } } }, 'hard');
+    expect(after.board.find(({ instanceId }) => instanceId === 'herida')?.owner).toBe('ai');
+  });
+
   it('si no hay remate, no se lo inventa', () => {
     expect(lethalAction(aiTurn([piece('sabueso', 'sabueso-brasa', 'ai', { x: 3, y: 1 })], 30), 'ai')).toBeUndefined();
   });

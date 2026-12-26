@@ -9,7 +9,7 @@ const table = (hand: string[], board: ReturnType<typeof kit.unit>[] = []) => kit
   // La mano de reserva y un comandante ajeno aíslan el texto de las pasivas por mano vacía.
   player: { commanderId: 'kaela-corazon-caldera', nexusHealth: 15 },
 });
-const enemy = (id: string, x: number, y: number, card = 'lancero-voluntario') => kit.unit(id, card, 'ai', x, y, { currentHealth: 20 });
+const enemy = (id: string, x: number, y: number, card = 'rodelero') => kit.unit(id, card, 'ai', x, y, { currentHealth: 20 });
 
 describe('sol · cartas', () => {
   it.each([

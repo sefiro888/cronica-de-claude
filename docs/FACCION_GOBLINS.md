@@ -162,7 +162,7 @@ pierdes el combate.
 - **Nombre**: Bromuro · **Título**: El Afortunado · **Facción**: Goblins
 - **Vida del Nexo**: 35
 - **Pasiva**: La primera Chispa de cada turno se lanza dos veces: te quedas con el resultado que prefieras.
-- **Poder (una vez por partida, 2 genérico + 1 chispeante)**: «¿Y si…?» — todas tus unidades ganan Petardazo hasta el final del turno.
+- **Poder (una vez por partida, 2 genérico + 1 chispeante)**: «¿Y si…?» — todas tus unidades ganan Petardazo hasta tu próximo turno y +2 de Ataque hasta el final del turno.
 - **Sabor**: «Ha perdido tres dedos, dos cejas y un ayudante. Dice que va ganando.»
 - **Prompt de retrato**: *Retrato en tres cuartos de un goblin viejo y menudo, piel verde cetrina llena de cicatrices pequeñas, una ceja quemada y la otra no, gafas de soldador levantadas sobre la frente con un cristal rajado. Lleva un chaleco de cuero cubierto de herramientas, bolsillos y cables, y sostiene con las dos manos un artefacto de latón lleno de tubos del que ya sale humo. Sonríe enseñando los dientes, encantado. Detrás, un taller caótico con chatarra apilada hasta el techo. Luz cálida de soplete desde abajo. Paleta Goblins.*
 
@@ -272,7 +272,7 @@ pierdes el combate.
 
 #### `maquina-andante`
 - **Tipo**: Unidad — Artefacto · **Rareza**: Rara · **Coste**: 2 gen + 2 chispeante
-- **ATQ/VID**: 5/5 · **Alcance** 1 · **Movimiento** 1
+- **ATQ/VID**: 5/5 · **Alcance** 1 · **Movimiento** 2
 - **Reglas**: Petardazo.
 - **Sabor**: «Dos pilotos: uno para andar y otro para frenar. Discuten.»
 - **Prompt**: *Un caminante bípedo improvisado de dos pisos de alto, hecho con calderas, tubos y patas de chatarra, con una cabina abierta arriba donde se ven dos goblins peleándose por las palancas. Vapor saliendo de las juntas. Visto en contrapicado. Paleta Goblins.*

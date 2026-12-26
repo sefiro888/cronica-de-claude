@@ -65,6 +65,6 @@ El tablero puede dibujar enlaces dorados provisionales entre piezas de Hongos ve
 
 ## Comandante
 
-**Lumino, voz de la red** · Nexo 35. Pasiva: la primera vez en cada uno de tus turnos que una unidad aliada entra conectada a otra pieza de Hongos, cura 1 a tu Nexo. **Poder único — Comunidad floreciente:** 2G+1M; elige una unidad aliada; ella y las demás unidades aliadas de su red ganan +1/+1 permanente. «Un pueblo entero responde a cada llamada».
+**Lumino, voz de la red** · Nexo 35. Pasiva: la primera vez en cada uno de tus turnos que una unidad aliada entra conectada a otra pieza de Hongos, gana escudo 1 y cura 1 a tu Nexo. **Poder único — Comunidad floreciente:** 2G+1M; elige una unidad aliada; ella y las demás unidades aliadas de su red ganan +1/+1 permanente. «Un pueblo entero responde a cada llamada».
 
 Pendiente: implementar conectividad, bonos continuos y máximos de Vida, decisiones de objetivos y comportamiento de IA. La separación de redes y la pérdida de Vida máxima deben resolver destrucciones con las mismas reglas que el motor existente.

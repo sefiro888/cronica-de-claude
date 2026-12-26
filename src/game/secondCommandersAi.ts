@@ -1,5 +1,7 @@
 import { isAlbaChampion, isLegend, totalCardCost } from './albaGrillete';
+import { nexusRow } from './board';
 import { CARD_BY_ID } from './cards';
+import { COMMANDER_BY_ID } from './decks';
 import { myceliumNetwork } from './mycelium';
 import { pieceDefinition } from './pieceRules';
 import { LEADER } from './secondCommanders';
@@ -14,6 +16,9 @@ const steps = (a: BoardPiece, b: BoardPiece): number => Math.abs(a.position.x - 
 const isUnit = (piece: BoardPiece): boolean => pieceDefinition(piece)?.type === 'unit';
 const attackOf = (piece: BoardPiece): number => Math.max(0, (CARD_BY_ID[piece.cardId]?.attack ?? 0) + piece.attackModifier);
 const missing = (piece: BoardPiece): number => Math.max(0, (CARD_BY_ID[piece.cardId]?.health ?? 0) + (piece.permanentHealthBonus ?? 0) - piece.currentHealth);
+/** ¿Llega al Nexo rival desde donde está? */
+const reachesNexus = (piece: BoardPiece): boolean =>
+  Math.abs(piece.position.y - nexusRow(piece.owner === 'player' ? 'ai' : 'player')) <= (pieceDefinition(piece)?.range ?? 1);
 const passive = (piece: BoardPiece, id: string): boolean => Boolean(pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === id));
 
 /** ¿Ha llegado el momento? `undefined` si ese comandante no es de los nuevos. */
@@ -23,7 +28,12 @@ export const leaderPowerIsRipe = (state: MatchState, me: PlayerId): boolean | un
   const foes = state.board.filter((piece) => piece.owner !== me && isUnit(piece));
   const crowd = (piece: BoardPiece): number => foes.filter((foe) => steps(foe, piece) === 1).length;
   const engaged = mine.filter((piece) => crowd(piece) > 0);
+  const strikes = (piece: BoardPiece): boolean => crowd(piece) > 0 || reachesNexus(piece);
   switch (player.commanderId) {
+    // Zeph: otra vez la que acaba de pegar fuerte, si aún le queda a quién.
+    case 'zeph-sin-orilla': return mine.some((piece) => piece.attackedThisTurn && attackOf(piece) >= 3 && strikes(piece));
+    case 'marnak-raiz-profunda': return player.nexusHealth <= (COMMANDER_BY_ID[player.commanderId]?.nexusHealth ?? 35) - 5
+      && mine.some((piece) => !piece.attackedThisTurn && piece.enteredOnTurn < state.turn && strikes(piece));
     // Una criatura gratis vale más cuanto antes llega.
     case LEADER.odran: return true;
     case LEADER.beltran: return mine.some((piece) => isAlbaChampion(pieceDefinition(piece)) && !isLegend(piece) && (piece.gestaCount ?? 0) >= 1);
@@ -72,6 +82,8 @@ export const leaderFavour = (state: MatchState, decision: BoardDecision, piece: 
     case 'swap-first': return missing(piece) + foes * 2;
     case 'swap-second': return piece.currentHealth * 0.5 - missing(piece) - foes * 2;
     case 'clay-bull': return piece.currentHealth * 0.5 + foes * 2;
+    case 'shoreless': return (piece.attackedThisTurn ? 2 : piece.movedThisTurn ? 0.5 : 0) * attackOf(piece) + (foes || reachesNexus(piece) ? 4 : 0);
+    case 'deep-root': return piece.attackedThisTurn || piece.enteredOnTurn === state.turn ? 0 : (foes || reachesNexus(piece) ? 6 : 1) + attackOf(piece) * 0.3;
     case 'eclipse': return attackOf(piece) + foes * 2;
     case 'names': return attackOf(piece) + piece.currentHealth * 0.5 + (piece.gestaCount === 1 ? 6 : 0);
     // Vuelve a la mano: no se pierde, pero hay que pagarla otra vez.

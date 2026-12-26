@@ -12,7 +12,7 @@ const centauros = ({ hand = [], player, ...options }: Omit<FieldOptions, 'factio
 const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'player', x, y, extra);
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'oso-otso', x, y, extra);
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const life = (state: MatchState, id: string) => get(state, id).currentHealth;
 const drawn = (state: MatchState) => handIds(state).length - 1;
 const nexus = (state: MatchState, id: PlayerId = 'player') => state.players[id].nexusHealth;
@@ -81,9 +81,10 @@ describe('Centauros · En marcha y Retirada', () => {
     expect(banner({ player: { commanderId: 'sairon-explorador-del-horizonte' } })).toEqual([1, 0, 0]);
   });
 
-  it('Saira: solo la primera que mueves gana Retirada', () => {
+  it('Saira: solo la primera que mueves gana escudo 1 y Retirada', () => {
     const start = centauros({ player: { commanderId: 'saira-flecha-del-ocaso' }, board: [ally('a', 3, 5, { currentHealth: 20 }), ally('b', 5, 5, { currentHealth: 20 }), dummy('d', 3, 3), dummy('e', 5, 3)] });
     const moved = step(step(start, 'a', 3, 4), 'b', 5, 4);
+    expect([shieldOf(moved, 'a'), shieldOf(moved, 'b')]).toEqual([1, 0]);
     expect([pending(hit(moved, 'a', 'd'))?.kind, pending(hit(moved, 'b', 'e'))]).toEqual(['move', undefined]);
   });
 });

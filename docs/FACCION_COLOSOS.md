@@ -255,7 +255,7 @@ se rehace desde sus Nidos y sus criaturas pequeñas.
 ### `turia-la-madre-de-la-manada`
 - **Nombre**: Turia · **Título**: La Madre de la Manada · **Facción**: La Era de los Colosos
 - **Vida del Nexo**: 35
-- **Pasiva**: Tus Herbívoros tienen +0/+1. Tus Nidos tienen +2 de Resistencia.
+- **Pasiva**: Tus Herbívoros tienen +1/+1 (hasta el 26 dic., +0/+1). Tus Nidos tienen +2 de Resistencia.
 - **Poder (una vez por partida, 2 genérico + 1 ámbar)**: «La Extinción» — empieza una cuenta atrás de 3 turnos.
 - **Sabor**: «Ha visto pasar cuarenta inviernos. Últimamente mira más al cielo que al suelo.»
 - **Inspiración**: el *Turiasaurus* de Riodeva (Teruel), el dinosaurio más grande hallado en Europa.

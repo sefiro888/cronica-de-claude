@@ -125,7 +125,7 @@ export function factionReadouts(match: MatchState, me: PlayerId, ownFaction?: Fa
       const missing = closest ? MAX_GESTA - (closest.gestaCount ?? 0) : 0
       out.push({
         key: `alba-${side}`, faction: 'alba', label: 'Leyendas', value: legends.length ? String(legends.length) : closest ? `${closest.gestaCount ?? 0}/${MAX_GESTA} Gestas` : '0', side,
-        what: 'Un Campeón gana 1 Gesta al destruir una unidad enemiga, al dañar el Nexo rival o al aguantar un golpe por Juramento, como mucho una por turno. Con 3 se hace Leyenda: +1/+1 y un texto nuevo.',
+        what: 'Un Campeón gana 1 Gesta al destruir una unidad enemiga, al dañar el Nexo rival o al aguantar un golpe por Juramento, como mucho una por turno. Con 3 se hace Leyenda: +2/+2 y un texto nuevo.',
         now: legends.length ? `${mine ? 'Tienes' : 'El rival tiene'} ${legends.length} ${legends.length === 1 ? 'Leyenda' : 'Leyendas'}: ${legends.map((piece) => CARD_BY_ID[piece.cardId]?.name.split(',')[0]).join(', ')}.`
           : champions.length ? `${champions.length} ${champions.length === 1 ? 'Campeón' : 'Campeones'} en juego, ninguna Leyenda todavía.` : 'Sin Campeones en juego.',
         next: closest ? `A ${CARD_BY_ID[closest.cardId]?.name.split(',')[0]} ${missing === 1 ? 'le falta 1 Gesta' : `le faltan ${missing} Gestas`}.` : undefined,
@@ -141,7 +141,7 @@ export function factionReadouts(match: MatchState, me: PlayerId, ownFaction?: Fa
       out.push({
         key: `grillete-${side}`, faction: 'grillete', label: 'Infamia', value: `${infamia}/9`, side,
         what: 'Sube 1 al destruir a una enemiga que ya estaba herida y 1, una vez por turno, al dañar el Nexo rival con una Proscrita. Muchas cartas mejoran con 3, 6 o 9.',
-        now: hunted ? `Precio por ${mine ? 'tu' : 'su'} cabeza: cada vez que cae una unidad ${mine ? 'tuya, el rival roba' : 'suya, tú robas'} 1 carta.`
+        now: hunted ? `Precio por ${mine ? 'tu' : 'su'} cabeza: por la primera unidad ${mine ? 'tuya que cae cada turno, el rival roba' : 'suya que cae cada turno, tú robas'} 1 carta.`
           : `${mine ? 'Tus' : 'Sus'} cartas con Infamia ${infamia >= 3 ? 'ya dan su primer extra' : 'aún no dan su extra'}.`,
         next: nextStep === undefined ? 'Infamia al máximo.' : `${mine ? 'Te faltan' : 'Le faltan'} ${nextStep - infamia} para el umbral de ${nextStep}.${nextStep === 6 ? ` Desde ahí, ${mine ? 'tu' : 'su'} cabeza tiene precio.` : ''}`,
         tone: hunted ? mine ? 'warn' : 'good' : infamia >= 3 ? mine ? 'good' : 'warn' : 'neutral',

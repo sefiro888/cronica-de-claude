@@ -2,6 +2,7 @@ import {
   addInfamia,
   awardGesta,
   BOUNTY_INFAMIA_THRESHOLD,
+  CORVAN_KEEPS,
   findDesertionTarget,
   isAlbaChampion,
   isLegend,
@@ -31,11 +32,11 @@ import { createGate, extraGateSource, hasGateSpace } from './gates';
 import { grantPetardazoAll, sparkEffects, startSpark, type SparkFace } from './goblins';
 import { besideLegend, hasGuard, hasKeyword, pieceDefinition } from './pieceRules';
 import {
-  leaderAfterDeath, leaderAfterDesertion, leaderAfterHit, leaderAfterMove, leaderAfterSpell, leaderDecisionCells, leaderEntryShield, leaderGrantsImpulse, leaderMovement,
+  frailestBare, leaderAfterDeath, leaderAfterHit, leaderAfterMove, leaderAfterSpell, leaderDecisionCells, leaderEntryShield, leaderGrantsImpulse, leaderMovement,
   leaderPowerBlock, leaderTurnEnd, leaderTurnStart, resolveLeaderChoice, resolveLeaderPower, sparesOwnFromBlast, spendLeader, takesShortcut, type LeaderTools,
 } from './secondCommanders';
 import { HEALTH_AURAS, continuousHealthBonus, dischargeLine, formationActive, hasDischarge, hasFormation } from './tercios';
-import { payMana, planManaPayment, restoreMana } from './mana';
+import { HEAD_START_PREFIX, payMana, planManaPayment, restoreMana } from './mana';
 import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
 import { ELEMENTS } from './types';
 import type { ManaCost } from './types';
@@ -156,7 +157,7 @@ const createPlayer = (
     id,
     commanderId: commander.id,
     ...(commander.faction === 'kalevala' ? { runo: 0 } : {}),
-    ...(commander.id === 'el-hombre-de-las-mil-marcas' ? { infamia: 2 } : {}),
+    ...(commander.id === 'el-hombre-de-las-mil-marcas' ? { infamia: 3 } : {}),
     nexusHealth: commander.nexusHealth,
     hand: shuffled.slice(0, OPENING_HAND_SIZE),
     deck: shuffled.slice(OPENING_HAND_SIZE),
@@ -994,8 +995,8 @@ const desertTo = (state: MatchState, pieceId: string, owner: PlayerId): MatchSta
   if (!piece || piece.owner === owner) return state;
   const moved = updatePiece(state, pieceId, (unit) => ({ ...unit, owner, desertedFrom: unit.desertedFrom === owner ? undefined : unit.owner,
     enteredOnTurn: state.turn, oathTo: undefined, grantedKeywords: undefined, grantedGuard: undefined }));
-  return leaderAfterDesertion(stabilizeFormation(enqueue(moved, { type: 'spell', actorId: owner, targetId: pieceId, to: piece.position, cardId: piece.cardId,
-    faction: 'grillete', effectId: 'grillete-desercion', durationMs: 420 })), owner, LEADER_TOOLS);
+  return stabilizeFormation(enqueue(moved, { type: 'spell', actorId: owner, targetId: pieceId, to: piece.position, cardId: piece.cardId,
+    faction: 'grillete', effectId: 'grillete-desercion', durationMs: 420 }));
 };
 
 /** Habilidades de Saqueo: se activan una vez por turno y copia al destruir una unidad enemiga en tu turno. */
@@ -1017,8 +1018,9 @@ const grantChampionGesta = (state: MatchState, pieceId: string, ignoreTurnLimit 
   }
   next = enqueue(next, { type: 'spell', actorId: pieceId, targetId: pieceId, to: target.position, cardId: target.cardId, faction: 'alba',
     effectId: result.becameLegend ? 'alba-leyenda' : 'alba-gesta', durationMs: result.becameLegend ? 420 : 260 });
+  next = healPiece(next, pieceId, 1);
   const ysolde = next.players[target.owner].commanderId === 'ysolde-la-que-reune-pueblos';
-  if (ysolde) next = LEADER_TOOLS.shield(next, pieceId, 1);
+  if (ysolde) next = LEADER_TOOLS.shield(next, pieceId, 2);
   if (result.becameLegend) {
     if (ysolde) next = resolveDrawAndDiscard(next, target.owner, 1, 0);
     const halls = next.board.filter((piece) => piece.owner === target.owner && speaksAs(piece, 'salon-de-las-gestas')).length;
@@ -1300,10 +1302,12 @@ const damagePieceDetailed = (
         ...next.players[target.owner], trophies: (next.players[target.owner].trophies ?? 0) + (extraTrophy.value ?? 1),
       });
       // Proscritos del Grillete — Precio por su cabeza: con 6 Infamia o más (sin
-      // Ciudad de los Desterrados), el rival roba 1 carta cuando muere una tuya.
+      // Ciudad de los Desterrados), el rival roba 1 carta por la primera tuya que
+      // muere cada turno. Cobrar todas le llenaba la mano justo cuando iba ganando.
       const ownerInfamia = next.players[target.owner].infamia ?? 0;
       const hasSanctuary = next.board.some((piece) => piece.owner === target.owner && speaksAs(piece, 'la-ciudad-de-los-desterrados'));
-      if (ownerInfamia >= BOUNTY_INFAMIA_THRESHOLD && !hasSanctuary) {
+      if (ownerInfamia >= BOUNTY_INFAMIA_THRESHOLD && !hasSanctuary && next.players[target.owner].bountyTurn !== next.turn) {
+        next = withPlayer(next, target.owner, { ...next.players[target.owner], bountyTurn: next.turn });
         next = resolveDrawAndDiscard(next, opponentOf(target.owner), 1, 0);
       }
       // Infamia al destruir una unidad enemiga que ya estaba dañada antes del golpe.
@@ -1675,7 +1679,7 @@ const OREN_TOLL_CAP = 2;
 
 /**
  * Pasiva de Orén, el Tercer Luto: cada cura de tu Nexo le cuesta 1 de Vida al
- * enemigo, hasta dos veces por turno.
+ * enemigo y arropa a la más débil de las tuyas, hasta dos veces por turno.
  *
  * Resta directamente en lugar de pasar por `applyNexusDrain` a propósito: ese
  * helper CURA al atacante por lo drenado, y curar dentro de la propia cura
@@ -1698,6 +1702,8 @@ const applyOrenToll = (state: MatchState, playerId: PlayerId): MatchState => {
     type: 'nexus-damage', actorId: playerId, targetId: `${enemyId}-nexus`,
     amount: 1, effectId: 'commander-shadow-drain', durationMs: 320,
   });
+  const mourner = frailestBare(next, playerId);
+  if (mourner) next = LEADER_TOOLS.shield(next, mourner.instanceId, 1);
   if (next.players[enemyId].nexusHealth <= 0) {
     next = { ...next, winner: playerId, phase: 'finished' };
     next = enqueue(next, {
@@ -2356,7 +2362,7 @@ const resolveSpell = (
     } else if (effect.kind === 'commander-corvan-reckoning') {
       const spent = next.players[caster].infamia ?? 0;
       if (spent > 0) {
-        next = withPlayer(next, caster, { ...next.players[caster], infamia: 0 });
+        next = withPlayer(next, caster, { ...next.players[caster], infamia: Math.min(spent, CORVAN_KEEPS) });
         if (targetPiece && targetPiece.owner !== caster) {
           next = damagePiece(next, targetPiece.instanceId, spent, caster, card.vfx.impactEffect, undefined, card);
         }
@@ -3165,7 +3171,7 @@ const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position)
   // Saira, Flecha del Ocaso: la primera en moverse cada turno podrá retirarse tras atacar.
   if (state.players[moved.owner].commanderId === 'saira-flecha-del-ocaso' && state.players[moved.owner].sairaMoveTurn !== state.turn) {
     next = withPlayer(next, moved.owner, { ...next.players[moved.owner], sairaMoveTurn: state.turn });
-    next = updatePiece(next, pieceId, (piece) => ({ ...piece, grantedRetreatTurn: state.turn }));
+    next = LEADER_TOOLS.shield(updatePiece(next, pieceId, (piece) => ({ ...piece, grantedRetreatTurn: state.turn })), pieceId, 1);
   }
   const banners = state.board.filter((piece) => FIRST_MOVE_BUFF_CARDS.has(piece.cardId) && piece.owner === moved.owner
     && piece.centaurBannerUsedTurn !== state.turn
@@ -3220,11 +3226,16 @@ const effectiveCostWithReasons = (state: MatchState, playerId: PlayerId, card: C
     discountBy(hordeThresholdCount(state, playerId), 'Umbrales de Trofeos');
   }
   if (card.type === 'unit' && state.players[playerId].unitDiscountPending) discountBy(1, 'Descuento de unidad preparado');
+  if (card.type === 'structure' && state.players[playerId].commanderId === 'torvald-maestro-del-yunque') discountBy(1, 'Torvald · Maestro del Yunque');
   return { cost: { generic, colored: card.cost.colored }, reasons };
 };
 
 export const effectiveCost = (state: MatchState, playerId: PlayerId, card: CardDefinition): ManaCost =>
   effectiveCostWithReasons(state, playerId, card).cost;
+
+/** Xiwangmu: con el Mandato en su mano, la primera carta de cada turno sale más barata y, si es una unidad, a cubierto. */
+const xiwangmuFavours = (state: MatchState, playerId: PlayerId): boolean => state.players[playerId].commanderId === 'xiwangmu-la-reina-madre'
+  && state.mandate === playerId && !state.players[playerId].firstCardDiscountUsedThisTurn;
 
 const handCardPayment = (
   state: MatchState,
@@ -3234,20 +3245,15 @@ const handCardPayment = (
 ) => {
   // Samsara — Pira del Ghat: una copia que ha vuelto por Renacer puede traer
   // consigo un descuento de coste genérico para este despliegue.
-  const player = state.players[playerId];
   const { cost: baseCost, reasons } = effectiveCostWithReasons(state, playerId, card);
   const renacerDiscount = Math.min(baseCost.generic, instance.costDiscount ?? 0);
   // Xiwangmu (Jade): mientras tengas el Mandato, la primera carta de cada turno cuesta 1 menos.
-  const xiwangmuDiscount =
-    player.commanderId === 'xiwangmu-la-reina-madre'
-    && state.mandate === playerId
-    && !player.firstCardDiscountUsedThisTurn
-      ? Math.min(baseCost.generic - renacerDiscount, 1)
-      : 0;
+  const xiwangmuFavour = xiwangmuFavours(state, playerId);
+  const xiwangmuDiscount = xiwangmuFavour ? Math.min(baseCost.generic - renacerDiscount, 1) : 0;
   const totalDiscount = renacerDiscount + xiwangmuDiscount;
   if (renacerDiscount > 0) reasons.push('Renacer · Pira del Ghat');
   if (xiwangmuDiscount > 0) reasons.push('Xiwangmu · Mandato Celestial');
-  return { cost: { ...baseCost, generic: baseCost.generic - totalDiscount }, xiwangmuDiscount, reasons };
+  return { cost: { ...baseCost, generic: baseCost.generic - totalDiscount }, xiwangmuFavour, reasons };
 };
 
 // La mano y el cobro consultan los descuentos de la misma copia.
@@ -3378,7 +3384,12 @@ const deployPiece = (
   // Nerith (Marea): con el agua alta, la primera unidad del turno entra a cubierto.
   const nerithShield = commanderId === 'nerith-voz-de-la-resaca' && card.type === 'unit'
     && !player.firstUnitDeployedThisTurn && tidePhase(state) === 'high' ? 2 : 0;
+  const veyraShield = commanderId === 'veyra-espada-consagrada' && card.keywords.includes('flying') ? 1 : 0;
+  const zephShield = commanderId === 'zeph-sin-orilla' && card.type === 'unit' && !player.firstUnitDeployedThisTurn ? 1 : 0;
   const shieldAmount = Math.max(
+    zephShield,
+    veyraShield,
+    card.type === 'unit' && xiwangmuFavours(state, playerId) ? 1 : 0,
     commanderId === 'asterin-protector-luz' && card.type === 'unit' ? 1 : 0,
     nerithShield,
     ownShieldEffect?.kind === 'passive' ? ownShieldEffect.value ?? 1 : 0,
@@ -3388,8 +3399,9 @@ const deployPiece = (
   const asterinShield = shieldAmount > 0;
   // Borrán, Yunque Vivo: sus estructuras entran más duras de lo que dice la carta.
   const borranReinforcement = commanderId === 'borran-yunque-vivo' && card.type === 'structure' ? 2 : 0;
-  // Nyxaris: la primera unidad del turno entra sin mareo y puede mover y
-  // atacar. Zeph solo le da pies: se mueve, pero no ataca hasta el siguiente.
+  // Nyxaris: la primera unidad del turno entra golpeando, pero no camina: con
+  // las dos cosas cruzaba el tablero y caía sobre cualquiera antes de que se
+  // la viera venir. Zeph le da pies y un escudo; atacar, hasta el siguiente.
   const firstOfTurn = card.type === 'unit' && !player.firstUnitDeployedThisTurn;
   const nyxarisRush = firstOfTurn && commanderId === 'nyxaris-heraldo-vacio';
   const zephRush = firstOfTurn && commanderId === 'zeph-sin-orilla';
@@ -3441,7 +3453,8 @@ const deployPiece = (
   // Lo que se entra por encima de la carta es Vida máxima, no un adelanto: así se puede curar.
   const extraHealth = verdaniaBonus + nemesisBonus + vaelithBonus + alliedAuraBonus + borranReinforcement + renacerBonusHealth + elementBonus + hordaPermanentBonus + forjaAssembly + forjaStructureBonus
     + (commanderId === 'turia-la-madre-de-la-manada' && (card.subtype === 'Herbívoro' || card.subtype === 'Nido') ? (card.subtype === 'Nido' ? 2 : 1) : 0);
-  const permanentBonus = renacerBonusAttack + elementBonus + hordaPermanentBonus + forjaAssembly + forjaAnvilBonus;
+  const permanentBonus = renacerBonusAttack + elementBonus + hordaPermanentBonus + forjaAssembly + forjaAnvilBonus
+    + (commanderId === 'turia-la-madre-de-la-manada' && card.subtype === 'Herbívoro' ? 1 : 0);
   const eggs = nestCycle(state, playerId, card);
   const piece: BoardPiece = {
     sparkFace,
@@ -3453,10 +3466,10 @@ const deployPiece = (
     attackModifier: (receivesForgeBuff ? 1 : 0) + permanentBonus,
     movedThisTurn: false,
     attackedThisTurn: false,
-    enteredOnTurn: nyxarisRush ? state.turn - 1 : state.turn,
+    enteredOnTurn: state.turn,
     statuses: asterinShield ? [{ kind: 'shielded', amount: shieldAmount }] : [],
     ...(eggs !== undefined ? { nestEggs: eggs } : {}),
-    ...(zephRush || naraRush ? { grantedKeywords: ['impulse' as const] } : {}),
+    ...(nyxarisRush ? { grantedKeywords: ['swift-strike' as const] } : zephRush || naraRush ? { grantedKeywords: ['impulse' as const] } : {}),
     ...(extraHealth > 0 ? { permanentHealthBonus: extraHealth } : {}),
     ...(permanentBonus > 0 ? { permanentAttackBonus: permanentBonus } : {}),
     ...(instance.renacerSpent ? { renacerSpent: true } : {}),
@@ -3551,7 +3564,7 @@ const deployPiece = (
     if (network.length >= 2) {
       if (next.players[playerId].commanderId === 'lumino-voz-de-la-red' && next.players[playerId].luminoNetworkTurn !== next.turn) {
         next = withPlayer(next, playerId, { ...next.players[playerId], luminoNetworkTurn: next.turn });
-        next = healNexus(next, playerId, 1);
+        next = LEADER_TOOLS.shield(healNexus(next, playerId, 1), arriving.instanceId, 1);
       }
       next = welcomeToNetwork(next, arriving.instanceId);
     }
@@ -3707,7 +3720,7 @@ export const playCard = (
     return fail(state, 'target-required', 'Solo puedes sacrificar una unidad tuya que esté en el tablero.');
   }
 
-  const { cost, xiwangmuDiscount } = handCardPayment(state, playerId, card, instance);
+  const { cost, xiwangmuFavour } = handCardPayment(state, playerId, card, instance);
   const payment = payMana(player.resources, cost);
   if (!payment.plan.payable) return fail(state, 'insufficient-mana', 'No hay Esencia disponible suficiente.');
   if (card.effects.some((effect) => effect.kind === 'spark') && sparkFace === undefined) {
@@ -3741,7 +3754,7 @@ export const playCard = (
     } : {}),
     forgeBuffUsedThisTurn: player.forgeBuffUsedThisTurn || receivesForgeBuff,
     unitDiscountPending: player.unitDiscountPending && !usedUnitDiscount,
-    firstCardDiscountUsedThisTurn: player.firstCardDiscountUsedThisTurn || xiwangmuDiscount > 0,
+    firstCardDiscountUsedThisTurn: player.firstCardDiscountUsedThisTurn || xiwangmuFavour,
     stats: { ...player.stats, cardsPlayed: player.stats.cardsPlayed + 1 },
   };
   let next = withPlayer(state, playerId, nextPlayer);
@@ -3750,9 +3763,11 @@ export const playCard = (
       type: 'nexus-damage', actorId: playerId, targetId: `${playerId}-nexus`,
       amount: offeringToll, effectId: 'duna-offering', durationMs: 320,
     });
-    // Pasiva de Khaeris: la primera Ofrenda de cada turno le devuelve una carta.
+    // Pasiva de Khaeris: la primera Ofrenda de cada turno le devuelve una carta y arropa a la más débil.
     if (player.commanderId === 'khaeris-la-balanza' && (player.offeringsPaidThisTurn ?? 0) === 0) {
       next = drawInternal(next, playerId);
+      const weighed = frailestBare(next, playerId);
+      if (weighed) next = LEADER_TOOLS.shield(next, weighed.instanceId, 1);
     }
   }
   if (payment.plan.resourceIds.length > 0) {
@@ -3801,13 +3816,7 @@ export const playCard = (
     }
     const commander = COMMANDER_BY_ID[next.players[playerId].commanderId];
     if (commander?.id === 'oriel-custodio-septima-runa' && next.players[playerId].spellsCastThisTurn === 2) {
-      const topCard = next.players[playerId].deck[0];
-      if (topCard) {
-        next = enqueue(next, {
-          type: 'reveal', actorId: playerId, targetId: topCard.instanceId,
-          amount: 1, effectId: 'commander-scry', durationMs: 900,
-        });
-      }
+      next = resolveDrawAndDiscard(next, playerId, 1, 0);
     }
   }
   return success(next);
@@ -3994,7 +4003,7 @@ const applyOnAttackExtras = (
     next = withPlayer(next, playerId, { ...next.players[playerId], challengedThisTurn: true });
     // Hildr: solo la PRIMERA vez cada turno, no cada Desafío que se gane.
     if (!alreadyChallengedThisTurn && next.players[playerId].commanderId === 'hildr-la-que-elige') {
-      next = resolveDrawAndDiscard(next, playerId, 1, 0);
+      next = resolveDrawAndDiscard(LEADER_TOOLS.shield(next, attackerId, 1), playerId, 1, 0);
     }
     const shieldOnAttack = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'challenge-shield-on-attack');
     if (shieldOnAttack?.kind === 'passive') {
@@ -4508,6 +4517,16 @@ const resolveAttackOnPiece = (
 };
 
 
+/** Lo que se ve de una partida, sin la Esencia pagada ni las marcas de uso: si no cambia, la jugada no ha servido de nada. */
+export const battleSignature = (state: MatchState): string => JSON.stringify({
+  players: Object.values(state.players).map((player) => Object.fromEntries(
+    Object.entries(player).filter(([key]) => !['resources', 'commanderPowerUsed', 'stats'].includes(key)),
+  )),
+  board: state.board, gates: state.gates, mist: state.mist,
+  tileEffects: state.tileEffects, pendingDecisions: state.pendingDecisions,
+  mandate: state.mandate, sunkenUnits: state.sunkenUnits, extinction: state.extinction, tideShift: state.tideShift,
+});
+
 /**
  * Poder del comandante: una jugada grande, pagada con Esencia, que solo se
  * puede usar UNA vez por partida.
@@ -4598,6 +4617,9 @@ export const activateCommanderPower = (
     sfx: { play: `${commander.faction}-play`, impact: `${commander.faction}-impact` },
   } as unknown as CardDefinition;
   next = resolveSpell(next, playerId, virtual, target);
+  // Solo hay uno por partida: con la Hybris a cero, la Cuenta del Sol a cero o
+  // nadie a quien herir se perdía entero sin que pasara nada.
+  if (battleSignature(next) === battleSignature(state)) return fail(state, 'target-required', `${power.name} no haría nada ahora mismo. Guárdalo para otro momento.`);
   // No hace falta comprobar la victoria aquí: los efectos que tocan un Nexo la
   // declaran ellos mismos al aplicar el daño.
   return success(next);
@@ -4683,7 +4705,7 @@ const performSacrifice = (state: MatchState, playerId: PlayerId, chosenId?: stri
 
 /**
  * Plaga — Contagio: marca una pieza como Infectada por `infectorId`. Cubre
- * también la pasiva de Kessra (la primera infección de cada turno roba 1),
+ * también la pasiva de Kessra (la segunda infección de cada turno roba 1),
  * así que toda vía de infectar pasa por aquí en vez de repetir el chequeo en
  * cada sitio que la dispara.
  */
@@ -4697,9 +4719,10 @@ const addInfection = (state: MatchState, pieceId: string, infectorId: PlayerId):
   const infector = next.players[infectorId];
   // Volver a infectar a quien ya lo estaba no es una infección nueva, ni cuenta la de una aliada.
   const fresh = target.owner !== infectorId && !target.statuses.some((status) => status.kind === 'infected');
-  if (fresh && infector.commanderId === 'kessra-paciente-cero' && !infector.firstInfectionDrawUsedThisTurn) {
-    next = withPlayer(next, infectorId, { ...infector, firstInfectionDrawUsedThisTurn: true });
-    next = resolveDrawAndDiscard(next, infectorId, 1, 0);
+  if (fresh && infector.commanderId === 'kessra-paciente-cero') {
+    const infectionsThisTurn = (infector.infectionsThisTurn ?? 0) + 1;
+    next = withPlayer(next, infectorId, { ...infector, infectionsThisTurn });
+    if (infectionsThisTurn === 2) next = resolveDrawAndDiscard(next, infectorId, 1, 0);
   }
   return next;
 };
@@ -5358,8 +5381,8 @@ const hatchNest = (state: MatchState, nestId: string, force = false): MatchState
   // Una Cría también entra en juego: le alcanzan las auras de «tus unidades entran con más Vida».
   const born = (turia ? 1 : 0) + entryHealthAura(state, nest.owner);
   const child: BoardPiece = { instanceId: `colosos-cria-${state.nextId}`, cardId: hatchlingId, owner: nest.owner, position,
-    currentHealth: (hatchling.health ?? 1) + born, attackModifier: 0,
-    ...(born ? { permanentHealthBonus: born } : {}), movedThisTurn: false, attackedThisTurn: false,
+    currentHealth: (hatchling.health ?? 1) + born, attackModifier: turia ? 1 : 0,
+    ...(born ? { permanentHealthBonus: born } : {}), ...(turia ? { permanentAttackBonus: 1 } : {}), movedThisTurn: false, attackedThisTurn: false,
     enteredOnTurn: state.turn, statuses: [], created: true };
   let next = stabilizeFormation({ ...state, nextId: state.nextId + 1,
     board: [...state.board.map((piece) => piece.instanceId === nestId ? { ...piece, nestEggs: cycle } : piece), child] });
@@ -5428,7 +5451,7 @@ const grantHeadStart = (state: MatchState, playerId: PlayerId): MatchState => {
   if (!headStart || !source) return state;
   return withPlayer({ ...state, nextId: state.nextId + 1 }, playerId, {
     ...player, ...(headStart > 1 ? { headStart: headStart - 1 } : {}),
-    resources: [...player.resources, { instanceId: `ventaja-${state.nextId}`, cardId: source.cardId, faction, exhausted: false, temporary: true }],
+    resources: [...player.resources, { instanceId: `${HEAD_START_PREFIX}${state.nextId}`, cardId: source.cardId, faction, exhausted: false, temporary: true }],
   });
 };
 
@@ -5581,7 +5604,7 @@ const closeTurn = (state: MatchState, playerId: PlayerId): ActionResult => {
         firstCardDiscountUsedThisTurn: false,
         sacrificesThisTurn: 0,
         firstSacrificeDamageUsedThisTurn: false,
-        firstInfectionDrawUsedThisTurn: false,
+        infectionsThisTurn: 0,
         infectedEnemyDiedThisTurn: false,
       },
       [nextPlayerId]: {
@@ -5603,7 +5626,7 @@ const closeTurn = (state: MatchState, playerId: PlayerId): ActionResult => {
         firstCardDiscountUsedThisTurn: false,
         sacrificesThisTurn: 0,
         firstSacrificeDamageUsedThisTurn: false,
-        firstInfectionDrawUsedThisTurn: false,
+        infectionsThisTurn: 0,
         infectedEnemyDiedThisTurn: false,
       },
     },
@@ -5620,7 +5643,8 @@ const closeTurn = (state: MatchState, playerId: PlayerId): ActionResult => {
       // Las palabras clave prestadas caducan con el turno de quien las recibió.
       grantedKeywords: piece.owner === playerId ? undefined : piece.grantedKeywords,
       grantedGuard: piece.owner === nextPlayerId && piece.grantedGuard === 'round' ? undefined : piece.grantedGuard,
-      grantedPetardazo: piece.owner === playerId && piece.grantedPetardazo === 'turn' ? undefined : piece.grantedPetardazo,
+      // El Petardazo prestado aguanta el turno del rival: es entonces cuando caen las tuyas.
+      grantedPetardazo: piece.owner === nextPlayerId && piece.grantedPetardazo === 'turn' ? undefined : piece.grantedPetardazo,
       formationMarch: piece.owner === playerId ? undefined : piece.formationMarch,
       // Horror Abisal: la ralentización dura exactamente el siguiente turno del enemigo.
       movementModifier: piece.owner === playerId ? 0 : piece.movementModifier,
@@ -5800,6 +5824,10 @@ const resolveBoardChoice = (state: MatchState, action: ChoiceAction): ActionResu
     next = created;
     if (next.players[decision.owner].commanderId === 'brottor-guardian-del-umbral' && next.players[decision.owner].brottorGateTurn !== next.turn) {
       next = withPlayer(next, decision.owner, { ...next.players[decision.owner], brottorGateTurn: next.turn });
+      const threshold = action.to;
+      for (const guard of next.board.filter((unit) => unit.owner === decision.owner && distance(unit.position, threshold) === 1 && pieceDefinition(unit)?.type === 'unit')) {
+        next = LEADER_TOOLS.shield(next, guard.instanceId, 1);
+      }
       next = healNexus(next, decision.owner, 1);
     }
   } else if (decision.kind === 'mycelium' && piece) {
@@ -5891,11 +5919,11 @@ const prepareReaction = (state: MatchState, playerId: PlayerId, cardInstanceId: 
   const blocked = reactionBlockReason(state, playerId, instance);
   if (blocked) return fail(state, 'cannot-attack', blocked);
   const card = CARD_BY_ID[instance.cardId]!;
-  const { cost, xiwangmuDiscount } = handCardPayment(state, playerId, card, instance);
+  const { cost, xiwangmuFavour } = handCardPayment(state, playerId, card, instance);
   const next = withPlayer(state, playerId, {
     ...player, resources: payMana(player.resources, cost).resources,
     hand: player.hand.filter((candidate) => candidate.instanceId !== cardInstanceId), preparedReaction: instance,
-    firstCardDiscountUsedThisTurn: player.firstCardDiscountUsedThisTurn || xiwangmuDiscount > 0,
+    firstCardDiscountUsedThisTurn: player.firstCardDiscountUsedThisTurn || xiwangmuFavour,
     stats: { ...player.stats, cardsPlayed: player.stats.cardsPlayed + 1 },
   });
   return success(enqueue(next, { type: 'spell', actorId: playerId, effectId: 'reaction-set', durationMs: 360 }));

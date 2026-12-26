@@ -13,7 +13,7 @@ const goblins = ({ hand = [], player, ...options }: Omit<FieldOptions, 'faction'
 const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'player', x, y, extra);
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'oso-otso', x, y, extra);
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const life = (state: MatchState, id: string) => get(state, id).currentHealth;
 const lives = (state: MatchState, ...ids: string[]) => ids.map((id) => find(state, id)?.currentHealth ?? 0);
 const drawn = (state: MatchState) => handIds(state).length - 1;
@@ -137,11 +137,16 @@ describe('Goblins · Petardazo', () => {
     }
   });
 
-  it('Plan B lo da a una aliada y roba 1; el poder de Bromuro, a todas hasta el final del turno', () => {
+  it('Plan B lo da a una aliada y roba 1; el poder de Bromuro, a todas hasta su próximo turno y con +2 de Ataque este', () => {
     const plan = cast(goblins({ hand: ['plan-b-escrito-con-humo'], board: [ally('a', 3, 5)] }), 'plan-b-escrito-con-humo', 'a');
     expect([get(plan, 'a').grantedPetardazo, drawn(plan)]).toEqual(['permanent', 1]);
     const power = act(goblins({ player: { commanderId: 'bromuro-el-afortunado' }, board: [ally('a', 3, 5), dummy('d', 1, 1)] }), { type: 'commander-power', playerId: 'player' });
-    expect([get(power, 'a').grantedPetardazo, get(power, 'd').grantedPetardazo, get(endTurn(power), 'a').grantedPetardazo]).toEqual(['turn', undefined, undefined]);
+    expect([get(power, 'a').grantedPetardazo, get(power, 'd').grantedPetardazo]).toEqual(['turn', undefined]);
+    expect([get(power, 'a').attackModifier, get(power, 'd').attackModifier]).toEqual([2, 0]);
+    // En el turno del rival, que es cuando caen los tuyos, sigue puesto.
+    const rival = endTurn(power);
+    expect([get(rival, 'a').grantedPetardazo, get(endTurn(rival), 'a').grantedPetardazo]).toEqual(['turn', undefined]);
+    expect(get(rival, 'a').attackModifier).toBe(0);
   });
 });
 

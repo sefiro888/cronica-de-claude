@@ -85,13 +85,15 @@ describe('Petardazo', () => {
     expect(sunken.players.ai.discard).toEqual(state.players.ai.discard);
   });
 
-  it('caduca al terminar el turno solo si el Petardazo fue prestado temporalmente', () => {
+  it('el prestado aguanta el turno del rival, que es cuando caen los tuyos, y caduca al volver el tuyo; el permanente se queda', () => {
     const base = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 42);
     const temporary = { ...unit('temporal', 'player', 1, 3), grantedPetardazo: 'turn' as const };
     const permanent = { ...unit('permanente', 'player', 2, 3), grantedPetardazo: 'permanent' as const };
     const result = applyAction({ ...base, terrain: [], board: [temporary, permanent] }, { type: 'end-turn', playerId: 'player' });
-    expect(result.state.board.find((piece) => piece.instanceId === 'temporal')?.grantedPetardazo).toBeUndefined();
-    expect(result.state.board.find((piece) => piece.instanceId === 'permanente')?.grantedPetardazo).toBe('permanent');
+    const granted = (state: MatchState, id: string) => state.board.find((piece) => piece.instanceId === id)?.grantedPetardazo;
+    expect([granted(result.state, 'temporal'), granted(result.state, 'permanente')]).toEqual(['turn', 'permanent']);
+    const back = applyAction(result.state, { type: 'end-turn', playerId: 'ai' });
+    expect([granted(back.state, 'temporal'), granted(back.state, 'permanente')]).toEqual([undefined, 'permanent']);
   });
 
   it('el poder solo afecta unidades propias y conserva el Petardazo permanente', () => {

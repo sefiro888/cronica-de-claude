@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { COMMANDER_BY_ID, REFILL_EFFECT, type PlayerId } from '../../game'
+import { COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type PlayerId } from '../../game'
 import { unlockedVoices } from '../../progress/commanderVoices'
 import { useProgress } from '../../progress/store'
 import { HURT_QUOTE_DAMAGE, quoteFor, type QuoteMoment } from '../commanderQuotes'
@@ -131,6 +131,8 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
   /** Intercambios cuyo parte ya se dejó leer: la pausa de lectura no se repite. */
   const readRef = useRef(new Set<string>())
   const [recentPlays, setRecentPlays] = useState<readonly RecentPlay[]>([])
+  /** Último cobro de Esencia aún sin apuntar: se lo lleva la primera jugada que llega detrás. */
+  const paymentRef = useRef<AnimationEvent | undefined>(undefined)
   /**
    * Ataques encadenados por el mismo bando en un turno. A partir del segundo
    * se enseña «Combo ×N» y los efectos del duelo crecen: el propietario quería
@@ -330,8 +332,14 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
         setExchange((open) => (open ? foldExchange(open, currentEvent) : open))
       }
       // Una jugada repetida no vuelve a entrar en el historial.
-      const play = currentEvent.id.includes(REPLAY_MARK) ? undefined : recentPlayFor(currentEvent, state.match?.board ?? [])
-      if (play) setRecentPlays((list) => pushRecentPlay(list, play))
+      if (!currentEvent.id.includes(REPLAY_MARK)) {
+        if (currentEvent.type === 'mana-flow') paymentRef.current = currentEvent
+        const play = recentPlayFor(currentEvent, state.match?.board ?? [], paymentRef.current)
+        if (play) {
+          paymentRef.current = undefined
+          setRecentPlays((list) => pushRecentPlay(list, play))
+        }
+      }
       const amount = currentEvent.amount ?? 0
       if (currentEvent.type === 'destroy' || currentEvent.type === 'nexus-damage' || (currentEvent.type === 'damage' && amount > 0)) {
         const heavy = currentEvent.type === 'destroy' || currentEvent.type === 'nexus-damage' || amount >= 4

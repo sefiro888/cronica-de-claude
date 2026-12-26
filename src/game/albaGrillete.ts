@@ -4,6 +4,8 @@ import type { BoardPiece, CardDefinition, MatchState, PlayerId, Position } from 
 export const MAX_GESTA = 3;
 export const MAX_INFAMIA = 9;
 export const BOUNTY_INFAMIA_THRESHOLD = 6;
+/** Infamia con que se queda Corvan después de saldar cuentas: el primer extra de sus cartas, y sin precio por su cabeza. */
+export const CORVAN_KEEPS = 3;
 
 const adjacent = (a: Position, b: Position): boolean =>
   Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
@@ -55,8 +57,14 @@ export const totalCardCost = (card: CardDefinition): number =>
   card.cost.generic + Object.values(card.cost.colored).reduce((sum, n) => sum + (n ?? 0), 0);
 
 /**
+ * Lo que crece un Campeón al hacerse Leyenda. Son tres Gestas, a una por turno
+ * como mucho: con +1/+1 casi nunca compensaba el riesgo de llevarlo tan lejos.
+ */
+export const LEGEND_GROWTH = 2;
+
+/**
  * Concede +1 Gesta a un Campeón (máximo 1 por turno salvo `ignoreTurnLimit`,
- * techo 3). Al llegar a 3 se vuelve Leyenda y recibe +1/+1 permanente.
+ * techo 3). Al llegar a 3 se vuelve Leyenda y crece para siempre.
  */
 export const awardGesta = (
   piece: BoardPiece,
@@ -71,7 +79,7 @@ export const awardGesta = (
   if (!ignoreTurnLimit && piece.gestaTurn === turn) return { piece, becameLegend: false, gained: false };
   const nextCount = Math.min(MAX_GESTA, current + 1);
   const becameLegend = current < MAX_GESTA && nextCount >= MAX_GESTA;
-  const nextPiece: BoardPiece = { ...(becameLegend ? growForever(piece, 1) : piece), gestaCount: nextCount, gestaTurn: turn };
+  const nextPiece: BoardPiece = { ...(becameLegend ? growForever(piece, LEGEND_GROWTH) : piece), gestaCount: nextCount, gestaTurn: turn };
   return { piece: nextPiece, becameLegend, gained: true };
 };
 

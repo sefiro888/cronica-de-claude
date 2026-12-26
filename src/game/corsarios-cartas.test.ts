@@ -14,7 +14,7 @@ const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<B
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 /** Aliada sin texto (4/4) y enemiga sin texto (3 de Ataque) que aguanta lo que le echen. */
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'oso-otso', x, y, extra);
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const prey = (id: string, x: number, y: number) => dummy(id, x, y, { currentHealth: 1 });
 const fog = (...cells: readonly (readonly [number, number])[]): Partial<MatchState> => ({ mist: cells.map(([x, y]) => ({ position: { x, y }, creator: 'player' as PlayerId })) });
 const misty = (state: MatchState) => (state.mist ?? []).map(({ position }) => `${position.x},${position.y}`).sort();

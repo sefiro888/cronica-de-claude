@@ -328,10 +328,10 @@ galería coherente.
 | --- | --- | --- | --- |
 | `borran-yunque-vivo` | Borrán, Yunque Vivo | Furia | Tus estructuras entran con +2 de Resistencia. La primera unidad que destruyas cada turno cura 1 a tu Nexo. |
 | `sialu-lengua-de-hielo` | Síalu, Lengua de Hielo | Arcano | La primera vez que congelas o aturdes cada turno, robas 1 carta. |
-| `marnak-raiz-profunda` | Márnak, Raíz Profunda | Naturaleza | Tus unidades con Guardia entran con un escudo de 2. |
-| `veyra-espada-consagrada` | Veyra, Espada Consagrada | Orden | Tus unidades voladoras tienen Vínculo vital. |
-| `oren-el-tercer-luto` | Orén, el Tercer Luto | Sombra | Cada vez que tu Nexo se cura, el enemigo pierde 1 de Vida (máximo 2 por turno). |
-| `zeph-sin-orilla` | Zeph, Sin Orilla | Vacío | La primera unidad que despliegues cada turno puede moverse el turno en que entra. |
+| `marnak-raiz-profunda` | Márnak, Raíz Profunda | Naturaleza | Tus unidades con Guardia entran con un escudo de 2. Al final de tu turno, tu unidad con menos Vida que no se haya movido gana escudo 1. |
+| `veyra-espada-consagrada` | Veyra, Espada Consagrada | Orden | Tus unidades voladoras entran con escudo 1 y tienen Vínculo vital. |
+| `oren-el-tercer-luto` | Orén, el Tercer Luto | Sombra | Cada vez que tu Nexo se cura, el enemigo pierde 1 de Vida y tu unidad sin escudo con menos Vida gana escudo 1 (máximo 2 por turno). |
+| `zeph-sin-orilla` | Zeph, Sin Orilla | Vacío | La primera unidad que despliegues cada turno entra con escudo 1 y puede moverse ese mismo turno. |
 
 ### Prompts de retrato
 

@@ -40,7 +40,7 @@ const CASES: readonly Case[] = [
 ];
 
 const table = ({ faction, card, piece, board = [], state, player }: Case, turn: 'player' | 'ai'): MatchState => field({ faction,
-  hand: ['oso-otso'], board: [mine('x', card, 3, 4, piece), foe('d', 'lancero-voluntario', 3, 3, { currentHealth: 40 }), ...board],
+  hand: ['oso-otso'], board: [mine('x', card, 3, 4, piece), foe('d', 'rodelero', 3, 3, { currentHealth: 40 }), ...board],
   player: { commanderId: 'kaela-voz-caldera', ...player }, state: { ...state, activePlayer: turn } });
 
 describe('el Ataque de ahora', () => {
@@ -111,7 +111,7 @@ describe('el Ataque de ahora', () => {
 
   it('«la unidad con más Ataque» y el Desafío miran esa misma cifra', () => {
     const state = field({ faction: 'fimbul', hand: ['cometa-de-la-noche-eterna', 'oso-otso'], player: { commanderId: 'kaela-voz-caldera' }, rival: 'jade', state: { mandate: 'ai' },
-      board: [mine('a', 'oso-otso', 3, 4), foe('monje', 'monje-de-la-montana', 3, 3), foe('b', 'lancero-voluntario', 5, 3)] });
+      board: [mine('a', 'oso-otso', 3, 4), foe('monje', 'monje-de-la-montana', 3, 3), foe('b', 'rodelero', 5, 3)] });
     expect([currentAttack(state, get(state, 'monje')), currentAttack(state, get(state, 'b'))]).toEqual([CARD_BY_ID['monje-de-la-montana']!.attack! + 2, 3]);
     expect([isChallenge(state, get(state, 'a'), get(state, 'monje')), isChallenge({ ...state, mandate: undefined }, get(state, 'a'), get(state, 'monje'))]).toEqual([true, false]);
     const doom = Object.values(CARD_BY_ID).find((card) => card.type === 'instant' && card.effects.length === 1 && card.effects[0]?.kind === 'destroy-strongest-enemy')!;

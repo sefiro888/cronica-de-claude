@@ -25,7 +25,7 @@ export const DECK_SHOWCASE: Record<string, readonly string[]> = {
   kalevala: ['aguila-de-pohjola', 'ilmarinen-el-herrero', 'louhi-senora-de-pohjola'],
   corsarios: ['corsarios-capitan-de-la-quilla-negra', 'corsarios-abordador-del-velo', 'corsarios-navio-de-la-quilla-negra'],
   hongos: ['hongos-coloso-de-la-caverna', 'hongos-tejedor-de-filamentos', 'hongos-santuario-de-esporas'],
-  enanos: ['enanos-coloso-de-las-puertas', 'enanos-cantero-del-porton', 'enanos-bastion-del-umbral'],
+  enanos: ['enanos-coloso-de-las-puertas', 'enanos-lancero-del-pasadizo', 'enanos-bastion-del-umbral'],
   centauros: ['centauros-senor-de-las-grandes-llanuras', 'centauros-jinete-de-la-tormenta', 'centauros-arquero-de-la-luna'],
   minotauros: ['minotauros-titan-de-los-pasajes', 'minotauros-campeon-de-bronce', 'minotauros-desafio-de-honor'],
   orcos: ['portador-de-cascos', 'berserker-de-la-pira', 'rinoceronte-de-guerra'],

@@ -1,6 +1,6 @@
 import { protectionEffect } from './resolvedEffects'
 import type { CastImpact } from './castImpact'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type AnimationEvent, type BoardPiece, type CardDefinition, type Keyword, type MatchState, type PlayerId } from '../game'
+import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, costTotal, type AnimationEvent, type BoardPiece, type CardDefinition, type Keyword, type MatchState, type PlayerId } from '../game'
 
 /**
  * Ritmo de la presentación. No cambia reglas: solo cuánto se detiene la
@@ -462,6 +462,15 @@ export interface RecentPlay {
   readonly targetLabel?: string
   /** Pieza invocada: una misma entrada puede traer dos 'summon' (sello y aura). */
   readonly pieceId?: string
+  /** Esencia que se ha pagado por ella. Si falta, no ha costado nada: la ha traído otra carta. */
+  readonly paid?: number
+}
+
+/** Lo que ha costado una jugada, dicho a quien mira. Atacar no cuesta Esencia, así que no se dice nada. */
+export const paidLabel = (play: Pick<RecentPlay, 'kind' | 'owner' | 'paid'>, me: PlayerId): string | undefined => {
+  if (play.kind === 'attack') return undefined
+  if (play.paid === undefined) return play.kind === 'summon' ? 'No cuesta Esencia: la trae otra carta' : 'Rebajada: no ha costado Esencia'
+  return `${play.owner === me ? 'Has pagado' : 'Ha pagado'} ${play.paid} de Esencia`
 }
 
 /** Cuántas jugadas guarda la tira: más no cabe a 1366 × 768 sin tapar el tablero. */
@@ -471,17 +480,27 @@ export const RECENT_PLAYS_LIMIT = 7
  * Convierte un evento del motor en una jugada para el historial. Solo las
  * acciones que alguien decidió: cartas, poderes, invocaciones y ataques. Los
  * daños, robos y fuentes son consecuencias y llenarían la tira de ruido.
+ *
+ * `payment` es el último cobro visto y aún sin dueño: el motor cobra justo
+ * antes de que la carta entre. Se enseña porque el rival sacaba figuras y no
+ * había forma de saber si las había pagado.
  */
-export const recentPlayFor = (event: AnimationEvent, board: readonly BoardPiece[]): RecentPlay | undefined => {
+export const recentPlayFor = (event: AnimationEvent, board: readonly BoardPiece[], payment?: AnimationEvent): RecentPlay | undefined => {
+  const paidBy = (owner: PlayerId) => (payment?.actorId === owner && payment.amount !== undefined ? { paid: payment.amount } : {})
   if (event.cast) {
     const owner = event.actorId as PlayerId
     if (owner !== 'player' && owner !== 'ai') return undefined
     if (event.cast.kind === 'power') {
-      return { id: event.id, kind: 'power', owner, commanderId: event.cast.sourceId, targetCardId: event.targetCardId }
+      const power = COMMANDER_BY_ID[event.cast.sourceId]?.power
+      return {
+        id: event.id, kind: 'power', owner, commanderId: event.cast.sourceId, targetCardId: event.targetCardId,
+        ...(power ? { paid: costTotal(power.cost) } : {}),
+      }
     }
     return {
       id: event.id, kind: event.cast.kind, owner, cardId: event.cast.sourceId, targetCardId: event.targetCardId,
       targetLabel: event.targetId?.endsWith('-nexus') && !event.targetCardId ? 'Nexo' : undefined,
+      ...paidBy(owner),
     }
   }
   if (event.type === 'summon' && event.targetId) {
@@ -489,7 +508,7 @@ export const recentPlayFor = (event: AnimationEvent, board: readonly BoardPiece[
     // Las auras de comandante también llegan como 'summon' sobre la misma
     // pieza; solo cuenta la invocación con sello de facción propio.
     if (!piece || event.effectId?.startsWith('commander-')) return undefined
-    return { id: event.id, kind: 'summon', owner: piece.owner, cardId: piece.cardId, pieceId: piece.instanceId }
+    return { id: event.id, kind: 'summon', owner: piece.owner, cardId: piece.cardId, pieceId: piece.instanceId, ...paidBy(piece.owner) }
   }
   if (event.type === 'attack' && event.actorId && event.cardId) {
     const attacker = board.find((candidate) => candidate.instanceId === event.actorId)

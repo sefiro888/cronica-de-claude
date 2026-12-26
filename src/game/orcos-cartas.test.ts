@@ -14,7 +14,7 @@ const mine = (id: string, cardId: string, x: number, y: number, extra: Partial<B
 const foe = (id: string, cardId: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => unit(id, cardId, 'ai', x, y, extra);
 const ally = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'oso-otso', x, y, extra);
 const orc = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => mine(id, 'grak-el-guarda-del-colmillo', x, y, extra);
-const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'lancero-voluntario', x, y, { currentHealth: 30, ...extra });
+const dummy = (id: string, x: number, y: number, extra: Partial<BoardPiece> = {}) => foe(id, 'rodelero', x, y, { currentHealth: 30, ...extra });
 const prey = (id: string, x: number, y: number) => dummy(id, x, y, { currentHealth: 1 });
 const life = (state: MatchState, id: string) => get(state, id).currentHealth;
 const dealt = (state: MatchState, attacker: string, defender: string) => life(state, defender) - life(hit(state, attacker, defender), defender);

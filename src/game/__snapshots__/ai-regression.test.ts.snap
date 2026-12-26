@@ -7,7 +7,7 @@ exports[`banco de regresión de la IA por facción > alba 1`] = `
     "void": 0,
   },
   "rival": "void",
-  "turn": 69,
+  "turn": 49,
   "winner": "player",
 }
 `;
@@ -15,12 +15,12 @@ exports[`banco de regresión de la IA por facción > alba 1`] = `
 exports[`banco de regresión de la IA por facción > arcane 1`] = `
 {
   "nexus": {
-    "arcane": 7,
+    "arcane": 0,
     "samsara": 35,
   },
   "rival": "samsara",
-  "turn": 81,
-  "winner": "sin terminar",
+  "turn": 52,
+  "winner": "ai",
 }
 `;
 
@@ -31,7 +31,7 @@ exports[`banco de regresión de la IA por facción > bestiario 1`] = `
     "orcos": 0,
   },
   "rival": "orcos",
-  "turn": 41,
+  "turn": 35,
   "winner": "player",
 }
 `;
@@ -43,7 +43,7 @@ exports[`banco de regresión de la IA por facción > centauros 1`] = `
     "nature": 0,
   },
   "rival": "nature",
-  "turn": 39,
+  "turn": 45,
   "winner": "player",
 }
 `;
@@ -55,7 +55,7 @@ exports[`banco de regresión de la IA por facción > colosos 1`] = `
     "shadow": 35,
   },
   "rival": "shadow",
-  "turn": 48,
+  "turn": 54,
   "winner": "ai",
 }
 `;
@@ -63,12 +63,12 @@ exports[`banco de regresión de la IA por facción > colosos 1`] = `
 exports[`banco de regresión de la IA por facción > corsarios 1`] = `
 {
   "nexus": {
-    "corsarios": 0,
-    "grillete": 17,
+    "corsarios": 33,
+    "grillete": 0,
   },
   "rival": "grillete",
-  "turn": 54,
-  "winner": "ai",
+  "turn": 40,
+  "winner": "player",
 }
 `;
 
@@ -87,12 +87,12 @@ exports[`banco de regresión de la IA por facción > duna 1`] = `
 exports[`banco de regresión de la IA por facción > enanos 1`] = `
 {
   "nexus": {
-    "arcane": 35,
-    "enanos": 0,
+    "arcane": 0,
+    "enanos": 35,
   },
   "rival": "arcane",
-  "turn": 44,
-  "winner": "ai",
+  "turn": 61,
+  "winner": "player",
 }
 `;
 
@@ -111,11 +111,11 @@ exports[`banco de regresión de la IA por facción > fimbul 1`] = `
 exports[`banco de regresión de la IA por facción > forja 1`] = `
 {
   "nexus": {
-    "enanos": 35,
+    "enanos": 26,
     "forja": 0,
   },
   "rival": "enanos",
-  "turn": 56,
+  "turn": 64,
   "winner": "ai",
 }
 `;
@@ -124,7 +124,7 @@ exports[`banco de regresión de la IA por facción > fury 1`] = `
 {
   "nexus": {
     "fimbul": 35,
-    "fury": 35,
+    "fury": 2,
   },
   "rival": "fimbul",
   "turn": 81,
@@ -136,10 +136,10 @@ exports[`banco de regresión de la IA por facción > goblins 1`] = `
 {
   "nexus": {
     "centauros": 0,
-    "goblins": 25,
+    "goblins": 35,
   },
   "rival": "centauros",
-  "turn": 75,
+  "turn": 57,
   "winner": "player",
 }
 `;
@@ -147,11 +147,11 @@ exports[`banco de regresión de la IA por facción > goblins 1`] = `
 exports[`banco de regresión de la IA por facción > grillete 1`] = `
 {
   "nexus": {
-    "duna": 26,
+    "duna": 32,
     "grillete": 0,
   },
   "rival": "duna",
-  "turn": 69,
+  "turn": 40,
   "winner": "ai",
 }
 `;
@@ -159,11 +159,11 @@ exports[`banco de regresión de la IA por facción > grillete 1`] = `
 exports[`banco de regresión de la IA por facción > hongos 1`] = `
 {
   "nexus": {
-    "fury": 33,
+    "fury": 31,
     "hongos": 0,
   },
   "rival": "fury",
-  "turn": 48,
+  "turn": 54,
   "winner": "ai",
 }
 `;
@@ -171,24 +171,24 @@ exports[`banco de regresión de la IA por facción > hongos 1`] = `
 exports[`banco de regresión de la IA por facción > jade 1`] = `
 {
   "nexus": {
-    "goblins": 0,
-    "jade": 31,
+    "goblins": 31,
+    "jade": 0,
   },
   "rival": "goblins",
-  "turn": 47,
-  "winner": "player",
+  "turn": 56,
+  "winner": "ai",
 }
 `;
 
 exports[`banco de regresión de la IA por facción > kalevala 1`] = `
 {
   "nexus": {
-    "colosos": 0,
-    "kalevala": 20,
+    "colosos": 35,
+    "kalevala": 0,
   },
   "rival": "colosos",
-  "turn": 31,
-  "winner": "player",
+  "turn": 32,
+  "winner": "ai",
 }
 `;
 
@@ -211,7 +211,7 @@ exports[`banco de regresión de la IA por facción > minotauros 1`] = `
     "order": 35,
   },
   "rival": "order",
-  "turn": 34,
+  "turn": 46,
   "winner": "ai",
 }
 `;
@@ -223,7 +223,7 @@ exports[`banco de regresión de la IA por facción > nature 1`] = `
     "nature": 0,
   },
   "rival": "jade",
-  "turn": 64,
+  "turn": 36,
   "winner": "ai",
 }
 `;
@@ -231,11 +231,11 @@ exports[`banco de regresión de la IA por facción > nature 1`] = `
 exports[`banco de regresión de la IA por facción > olimpo 1`] = `
 {
   "nexus": {
-    "olimpo": 28,
+    "olimpo": 25,
     "tercios": 0,
   },
   "rival": "tercios",
-  "turn": 29,
+  "turn": 43,
   "winner": "player",
 }
 `;
@@ -243,23 +243,23 @@ exports[`banco de regresión de la IA por facción > olimpo 1`] = `
 exports[`banco de regresión de la IA por facción > orcos 1`] = `
 {
   "nexus": {
-    "alba": 20,
-    "orcos": 0,
+    "alba": 0,
+    "orcos": 34,
   },
   "rival": "alba",
-  "turn": 56,
-  "winner": "ai",
+  "turn": 47,
+  "winner": "player",
 }
 `;
 
 exports[`banco de regresión de la IA por facción > order 1`] = `
 {
   "nexus": {
-    "olimpo": 24,
+    "olimpo": 23,
     "order": 0,
   },
   "rival": "olimpo",
-  "turn": 42,
+  "turn": 28,
   "winner": "ai",
 }
 `;
@@ -268,10 +268,10 @@ exports[`banco de regresión de la IA por facción > plaga 1`] = `
 {
   "nexus": {
     "corsarios": 0,
-    "plaga": 35,
+    "plaga": 19,
   },
   "rival": "corsarios",
-  "turn": 39,
+  "turn": 49,
   "winner": "player",
 }
 `;
@@ -283,7 +283,7 @@ exports[`banco de regresión de la IA por facción > samsara 1`] = `
     "samsara": 35,
   },
   "rival": "forja",
-  "turn": 39,
+  "turn": 61,
   "winner": "player",
 }
 `;
@@ -291,36 +291,36 @@ exports[`banco de regresión de la IA por facción > samsara 1`] = `
 exports[`banco de regresión de la IA por facción > shadow 1`] = `
 {
   "nexus": {
-    "shadow": 0,
-    "sol": 35,
+    "shadow": 17,
+    "sol": 33,
   },
   "rival": "sol",
-  "turn": 80,
-  "winner": "ai",
+  "turn": 81,
+  "winner": "sin terminar",
 }
 `;
 
 exports[`banco de regresión de la IA por facción > sol 1`] = `
 {
   "nexus": {
-    "kalevala": 26,
-    "sol": 0,
+    "kalevala": 0,
+    "sol": 9,
   },
   "rival": "kalevala",
-  "turn": 34,
-  "winner": "ai",
+  "turn": 49,
+  "winner": "player",
 }
 `;
 
 exports[`banco de regresión de la IA por facción > tercios 1`] = `
 {
   "nexus": {
-    "minotauros": 0,
-    "tercios": 32,
+    "minotauros": 35,
+    "tercios": 0,
   },
   "rival": "minotauros",
-  "turn": 43,
-  "winner": "player",
+  "turn": 42,
+  "winner": "ai",
 }
 `;
 
@@ -331,7 +331,7 @@ exports[`banco de regresión de la IA por facción > void 1`] = `
     "void": 0,
   },
   "rival": "bestiario",
-  "turn": 38,
+  "turn": 52,
   "winner": "ai",
 }
 `;

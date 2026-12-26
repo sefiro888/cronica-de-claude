@@ -243,13 +243,13 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'gesta',
     terms: ['Gesta', 'Gestas'],
     label: 'Gesta',
-    definition: 'Alba. Un Campeón gana 1 Gesta al destruir una unidad enemiga, al dañar el Nexo rival o al aguantar un golpe por Juramento: como mucho una por turno. Con 3 se convierte en Leyenda.',
+    definition: 'Alba. Un Campeón gana 1 Gesta al destruir una unidad enemiga, al dañar el Nexo rival o al aguantar un golpe por Juramento: como mucho una por turno. Cada Gesta le cura 1 de Vida, y con 3 se convierte en Leyenda.',
   },
   {
     id: 'leyenda',
     terms: ['Leyenda'],
     label: 'Leyenda',
-    definition: 'Alba. Lo que llega a ser un Campeón al reunir 3 Gestas: gana +1/+1 para siempre y despierta el texto que sigue a esa palabra en su carta.',
+    definition: 'Alba. Lo que llega a ser un Campeón al reunir 3 Gestas: gana +2/+2 para siempre y despierta el texto que sigue a esa palabra en su carta.',
   },
   {
     id: 'juramento',
@@ -261,7 +261,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'infamia',
     terms: ['Infamia'],
     label: 'Infamia',
-    definition: 'Grillete. Contador de 0 a 9. Sube 1 al destruir a una enemiga que ya estaba herida y 1 (una vez por turno) al dañar el Nexo rival con una Proscrita. Desde 6 tu cabeza tiene precio: el rival roba 1 carta cada vez que destruye una unidad tuya.',
+    definition: 'Grillete. Contador de 0 a 9. Sube 1 al destruir a una enemiga que ya estaba herida y 1 (una vez por turno) al dañar el Nexo rival con una Proscrita. Desde 6 tu cabeza tiene precio: el rival roba 1 carta por la primera unidad tuya que cae cada turno.',
   },
   {
     id: 'desercion',

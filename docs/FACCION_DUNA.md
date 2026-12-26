@@ -69,7 +69,7 @@ sea simplemente «pagar vida por poder».
 ### `khaeris-la-balanza`
 - **Nombre**: Khaeris · **Título**: La Balanza · **Facción**: Duna
 - **Vida del Nexo**: 35
-- **Pasiva**: La primera vez cada turno que pagas una Ofrenda, robas 1 carta.
+- **Pasiva**: La primera vez cada turno que pagas una Ofrenda, robas 1 carta y tu unidad sin escudo con menos Vida gana escudo 1.
 - **Poder (una vez por partida, 2 genérico + 1 dorado de arena)**: «Pesaje del corazón» — inflige a cada Nexo la mitad de la diferencia entre ambos; si el tuyo tenía menos Vida, la mitad de esa diferencia la recuperas tú en su lugar.
 - **Sabor**: «No juzga lo que hiciste. Pesa lo que queda de ti.»
 - **Prompt de retrato**: *Retrato en tres cuartos de una figura hierática de porte real, cabeza con máscara ceremonial de chacal en oro batido y lapislázuli, cuerpo envuelto en lino blanquísimo plisado, sosteniendo una balanza pequeña de oro con una pluma en un platillo. Fondo: sala hipóstila con columnas gigantes y luz vertical de mediodía entrando por un tragaluz. Solemne, sereno, imponente. Paleta Duna.*

@@ -845,7 +845,7 @@ describe('habilidades de comandante', () => {
     expect(result.state.players.ai.nexusHealth).toBe(34);
   });
 
-  it('Nyxaris libra del mareo de invocación solo a la primera unidad del turno', () => {
+  it('Nyxaris da Golpe veloz, y no pies, solo a la primera unidad del turno', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
       commanderId: 'nyxaris-heraldo-vacio',
@@ -856,12 +856,14 @@ describe('habilidades de comandante', () => {
       type: 'play-card', playerId: 'player', cardInstanceId: 'first', position: { x: 2, y: 7 },
     });
     expect(first.ok).toBe(true);
-    expect(getValidMoves(first.state, 'first').length).toBeGreaterThan(0);
+    expect(first.state.board.find((piece) => piece.instanceId === 'first')?.grantedKeywords).toEqual(['swift-strike']);
+    expect(getValidMoves(first.state, 'first')).toHaveLength(0);
 
     const second = applyAction(first.state, {
       type: 'play-card', playerId: 'player', cardInstanceId: 'second', position: { x: 4, y: 7 },
     });
     expect(second.ok).toBe(true);
+    expect(second.state.board.find((piece) => piece.instanceId === 'second')?.grantedKeywords).toBeUndefined();
     expect(getValidMoves(second.state, 'second')).toHaveLength(0);
   });
 

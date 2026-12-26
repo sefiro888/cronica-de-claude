@@ -779,7 +779,7 @@ describe('Singularidad — congela 2 turnos y daña', () => {
   });
 });
 
-describe('Niebla Espejada y Oriel — observación del mazo', () => {
+describe('Niebla Espejada — observación del mazo, y Oriel', () => {
   it('Niebla Espejada emite el evento de escrutinio y roba una carta', () => {
     let state = freshMatch();
     state = withPlayer(state, 'player', {
@@ -799,7 +799,7 @@ describe('Niebla Espejada y Oriel — observación del mazo', () => {
     expect(settleHandChoices(result.state).players.player.hand).toHaveLength(before);
   });
 
-  it('Oriel revela la primera carta del mazo tras el segundo hechizo del turno', () => {
+  it('Oriel roba 1 carta tras el segundo hechizo del turno', () => {
     let state = freshMatch();
     state = { ...state, activePlayer: 'ai' };
     state = withPlayer(state, 'ai', {
@@ -819,8 +819,9 @@ describe('Niebla Espejada y Oriel — observación del mazo', () => {
       type: 'play-card', playerId: 'ai', cardInstanceId: 'eco-3', target: { kind: 'none' },
     });
     expect(second.ok).toBe(true);
-    const reveal = second.state.animations.find((event) => event.type === 'reveal');
-    expect(reveal).toBeDefined();
-    expect(reveal?.targetId).toBe(second.state.players.ai.deck[0]?.instanceId);
+    const deck = (at: MatchState) => at.players.ai.deck.length;
+    // Cada Eco roba la suya; el segundo trae además la de Oriel.
+    const perSpell = deck(state) - deck(first.state);
+    expect(deck(first.state) - deck(second.state)).toBe(perSpell + 1);
   });
 });

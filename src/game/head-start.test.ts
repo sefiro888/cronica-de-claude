@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { settleHandChoices } from './aiChoices';
 import { STARTER_DECKS } from './decks';
 import { HEAD_START_TURNS, applyAction, createMatch } from './engine';
+import { headStartEssence } from './mana';
 import type { MatchState, PlayerId } from './types';
 
 const pass = (state: MatchState): MatchState => {
@@ -29,6 +30,18 @@ describe('compensación por jugar segundo', () => {
     const { player, ai } = gifts(createMatch(mine!, theirs!, 77), HEAD_START_TURNS + 2);
     expect(player.every((count) => count === 0)).toBe(true);
     expect(ai).toEqual([...Array.from({ length: HEAD_START_TURNS }, () => 1), 0, 0]);
+  });
+
+  it('se cuenta aparte de las fuentes, con los turnos que le quedan, también cuando ya ha pasado su turno', () => {
+    const opening = createMatch(mine!, theirs!, 77);
+    expect(headStartEssence(opening.players.player).turnsLeft).toBe(0);
+    expect(headStartEssence(opening.players.ai)).toMatchObject({ own: [], turnsLeft: HEAD_START_TURNS, spent: false });
+    const inTurn = pass(opening);
+    expect(headStartEssence(inTurn.players.ai)).toMatchObject({ own: [], turnsLeft: HEAD_START_TURNS });
+    // De vuelta a tu turno la de más ya no está en su reserva: es cuando parecía que había hecho trampa.
+    const after = pass(inTurn);
+    expect(after.players.ai.resources.some(({ temporary }) => temporary)).toBe(false);
+    expect(headStartEssence(after.players.ai).turnsLeft).toBe(HEAD_START_TURNS - 1);
   });
 
   it('en las lecciones no se da: ahí el guion ya está medido', () => {

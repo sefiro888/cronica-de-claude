@@ -22,6 +22,8 @@
 .enemyChips { display: flex; gap: 6px; }
 .enemyChip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border: 1px solid rgba(255,255,255,.1); border-radius: 99px; background: rgba(255,255,255,.035); color: #c9c4b8; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .enemyChip[data-kind='mana'] { border-color: rgba(121,200,255,.28); color: #9ddaff; }
+.headStartBadge { padding: 0 5px; border-radius: 99px; background: #9ddaff; color: #06202f; font-size: 10px; line-height: 1.4; }
+.headStartBadge[data-spent] { opacity: .5; }
 .enemyChip[data-kind='hand'] { border-color: rgba(228,192,105,.28); color: #e8d9ab; }
 .enemyChip[data-kind='deck'] { border-color: rgba(255,255,255,.14); }
 .nexusOrb { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(104,205,255,.55); border-radius: 50%; color: #bcecff; background: radial-gradient(circle, rgba(66,184,245,.42), rgba(18,48,76,.18)); box-shadow: 0 0 20px rgba(59,176,242,.18); font-family: var(--display); font-size: 13px; font-weight: 600; }
@@ -135,6 +137,8 @@
 .discardEmpty, .discardFootnote { color: #aaa59d; font-size: 12px; }
 .discardFootnote { margin: 18px 0 0; }
 .essenceNote { margin: 12px 0 0; color: #918e86; font-size: 10px; }
+.headStartNote { margin: 6px 0 0; color: #c3dff0; font-size: 13px; line-height: 1.4; text-wrap: pretty; }
+.headStartNote strong { color: #9ddaff; }
 .habit { margin: 12px 0 0; color: #d8d0bd; font-size: 14px; line-height: 1.45; text-wrap: pretty; }
 .habit strong { color: #a9efc4; }
 .habit em { display: block; margin-top: 4px; color: #cfe9d8; }
@@ -1321,6 +1325,10 @@
 .dangerVignette[data-warning-style='subtle'] { animation: none; opacity: .3; box-shadow: inset 0 0 55px #b02e2055; background: none; }
 .dangerVignette[data-warning-style='pulse'] { animation: dangerPulse 3.2s ease-in-out infinite alternate; }
 @media (min-width: 761px) and (max-width: 1400px) { .topbar { grid-template-columns: minmax(105px, .75fr) minmax(125px, .7fr) minmax(300px, 1.25fr); padding-inline: 12px; gap: 10px; } .headerRight { gap: 8px; } .battleTools { padding-left: 8px; gap: 5px; } .enemyName strong { font-size: 13px; } }
+/* En una ventana pequeña manda el resumen del rival: el hueco lo cede el
+   centro, que solo lleva el turno. Con la Esencia de más, sus cuatro datos se
+   metían debajo del orbe de Vida. */
+@media (min-width: 761px) and (max-width: 1100px) { .topbar { grid-template-columns: auto minmax(125px, 1fr) auto; } .enemyStats { flex: 0 0 auto; } .enemyName strong { max-width: 160px; } }
 .dangerVignette[data-reduced-motion] { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .dangerVignette { animation: none !important; } }
 .factionHint, .hybrisNotice { margin: 6px 0; padding: 5px 8px; border-inline-start: 2px solid #d8ad58; background: #171810; color: #f6dfac; font-size: 12px; line-height: 1.35; }

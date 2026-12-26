@@ -6,7 +6,7 @@ import { applyAction, createMatch, endTurn } from './engine';
 import type { BoardPiece, MatchState } from './types';
 
 describe('Campeones del Alba y Proscritos del Grillete', () => {
-  it('Gesta y Leyenda: un Campeón sube hasta 3 (máx 1 por turno) y gana +1/+1 permanente', () => {
+  it('Gesta y Leyenda: un Campeón sube hasta 3 (máx 1 por turno) y gana +2/+2 permanente', () => {
     const piece: BoardPiece = {
       instanceId: 'champ-1',
       cardId: 'vesna-la-que-apaga-velas',
@@ -27,8 +27,8 @@ describe('Campeones del Alba y Proscritos del Grillete', () => {
     const r3 = awardGesta(r2.piece, 4, CARD_BY_ID);
     expect(r3.becameLegend).toBe(true);
     expect(isLegend(r3.piece)).toBe(true);
-    expect(r3.piece.permanentAttackBonus).toBe(1);
-    expect(r3.piece.permanentHealthBonus).toBe(1);
+    expect(r3.piece.permanentAttackBonus).toBe(2);
+    expect(r3.piece.permanentHealthBonus).toBe(2);
   });
 
   it('Juramento desvía el daño al Campeón adyacente y le otorga 1 Gesta si sobrevive', () => {
@@ -84,13 +84,14 @@ describe('Campeones del Alba y Proscritos del Grillete', () => {
     const nextWard = res.state.board.find((p) => p.instanceId === 'ward-1')!;
     const nextChamp = res.state.board.find((p) => p.instanceId === 'champ-oath')!;
     expect(nextWard.currentHealth).toBe(2);
-    expect(nextChamp.currentHealth).toBe(3);
+    // Recibe 3 y la Gesta que gana le cura 1.
+    expect(nextChamp.currentHealth).toBe(4);
     expect(nextChamp.gestaCount).toBe(1);
   });
 
-  it('Infamia y Deserción: Corvan empieza con 2 Infamia y una unidad herida rodeada deserta al final del turno', () => {
+  it('Infamia y Deserción: Corvan empieza con 3 Infamia y una unidad herida rodeada deserta al final del turno', () => {
     const base = createMatch(DECK_BY_ID['proscritos-grillete']!, DECK_BY_ID['furia-caldera']!, 11);
-    expect(base.players.player.infamia).toBe(2);
+    expect(base.players.player.infamia).toBe(3);
     const boosted = addInfamia(base, 'player', 9);
     expect(boosted.players.player.infamia).toBe(9);
 

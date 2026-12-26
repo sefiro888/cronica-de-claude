@@ -34,7 +34,7 @@ Se ha preparado también `dwarf-first-move-shield` para la primera unidad que mu
 | Guardián del Umbral | Infrecuente | 2G+1U | 2/5 | 1 | 1 | Guardián. Mientras esté adyacente a una puerta propia cerrada tiene +1 Ataque. | «Nadie cruza sin dar su nombre». |
 | Tallador de Runas de Piedra | Infrecuente | 2G+1U | 2/3 | 1 | 2 | Al entrar, una estructura aliada recupera 2 de Resistencia. | «Cada marca sostiene otra piedra». |
 | Constructor de Murallas | Infrecuente | 2G+1U | 2/4 | 1 | 1 | Al entrar, crea una puerta cerrada en una casilla vacía adyacente. | «Levanta caminos para quienes vendrán». |
-| Lancero del Pasadizo | Común | 1G+1U | 3/2 | 2 | 1 | Si está adyacente a una puerta propia cerrada, tiene +1 Ataque. | «El pasillo estrecho favorece su lanza». |
+| Lancero del Pasadizo | Común | 1G+1U | 3/2 | 2 | 2 | Si está adyacente a una puerta propia cerrada, tiene +1 Ataque. | «El pasillo estrecho favorece su lanza». |
 | Centinela del Salón | Infrecuente | 2G+1U | 3/3 | 1 | 2 | Al entrar, gana escudo 1. | «Su puesto nunca queda vacío». |
 | Portador del Gran Escudo | Rara | 3G+1U | 2/6 | 1 | 1 | Guardián. Al entrar, otra unidad aliada adyacente gana escudo 1. | «Su sombra protege a tres». |
 | Defensor de los Ancestros | Rara | 3G+1U | 4/5 | 1 | 1 | Mientras controles una puerta cerrada, tiene +1 Ataque. | «Recuerda a quienes sostuvieron el umbral». |
@@ -67,6 +67,6 @@ Se ha preparado también `dwarf-first-move-shield` para la primera unidad que mu
 
 ## Comandante
 
-**Brottor, guardián del umbral** · Nexo 35. Pasiva: la primera vez en cada uno de tus turnos que creas una puerta, cura 1 de Vida a tu Nexo. **Poder único — Las puertas resisten:** 2G+1U; crea hasta dos puertas cerradas en casillas vacías y tus unidades ganan escudo 1. «Una puerta abierta también es una promesa».
+**Brottor, guardián del umbral** · Nexo 35. Pasiva: la primera vez en cada uno de tus turnos que creas una puerta, tus unidades junto a ella ganan escudo 1 y tu Nexo se cura 1. **Poder único — Las puertas resisten:** 2G+1U; crea hasta dos puertas cerradas en casillas vacías y tus unidades ganan escudo 2. «Una puerta abierta también es una promesa».
 
 Pendiente: decidir cómo seleccionar puertas y casillas en interfaz y enseñar a la IA a abrir, cerrar y destruir; implementar y probar todas las reglas antes de activar las cartas.

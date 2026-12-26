@@ -11,6 +11,23 @@ export interface ReleaseNote {
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     date: '26 de diciembre de 2026',
+    title: 'Los veintiocho pueblos, de igual a igual',
+    items: [
+      'Los pueblos están mucho más parejos. Con el reparto de cinco cartas había mazos que ganaban una de cada cinco batallas y otros que ganaban cuatro; ahora casi todos rondan la mitad. Veintidós mazos iniciales cambian alguna carta y el de Goblins es casi nuevo.',
+      'Se ve lo que paga cada uno. En las últimas jugadas, cada carta lleva en azul la Esencia que ha costado, y si la ha traído otra carta, lo dice.',
+      'Quien juega segundo tiene 1 de Esencia más en sus cuatro primeros turnos. Ahora lo ves junto a su Esencia, con un «+1»: por eso el rival puede sacar una carta de 2 con una sola fuente.',
+      'Los dos comandantes de cada pueblo pesan parecido. Hay retoques en más de veinte: repasa el tuyo al preparar la batalla.',
+      'Tu rival guarda el poder de su comandante para cuando le sirve de verdad. Antes lo gastaba en cuanto podía. Y con Grillete ya sabe rodear a una unidad herida para que cambie de bando.',
+      'Las batallas que se quedaban atascadas, sobre todo contra Fimbul, ahora terminan.',
+      'Un poder que no haría nada ya no se gasta: el juego te avisa y lo conservas. Zeph y Márnak lo perdían siempre en balde; ahora eliges a quién se lo das.',
+      'En el Quinto Sol eliges tú a quién sacrificas. Si no dices nada, se ofrece la más débil.',
+      '«Resolver carta» y las preguntas de la partida quedan siempre a la vista, sin bajar por el panel.',
+      'Alba: una Leyenda crece +2/+2 y cada Gesta cura 1. Grillete: el precio por tu cabeza se cobra una vez por turno, no por cada baja.',
+      'La Máquina andante y el Lancero del Pasadizo dan un paso más, y la lanza del Lancero Voluntario llega a dos casillas.',
+    ],
+  },
+  {
+    date: '26 de diciembre de 2026',
     title: 'Los cazadores tienen que acercarse',
     items: [
       'Hatzegopteryx de la Isla ya no ataca desde cualquier punto del tablero. Vuela lejos y pega fuerte, pero solo golpea a la casilla de al lado.',

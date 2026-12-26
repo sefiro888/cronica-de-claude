@@ -1,5 +1,5 @@
 import { BATTLE_TACTICAL_BUDGET, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
-import { STRATEGY_BUDGET, actionGain, changesTheBattle, growingHaste, lethalAction, planStrategicAction, pressAdvantage, standoffNerve, strategyMood } from './aiStrategy';
+import { STRATEGY_BUDGET, actionGain, changesTheBattle, growingHaste, lethalAction, planStrategicAction, pressAdvantage, standoffNerve, strategyMood, type StrategicPlan } from './aiStrategy';
 import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
 import { givesCover, isBlocked } from './terrain';
 import { CARD_BY_ID } from './cards';
@@ -7,6 +7,7 @@ import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
 import {
   applyAction,
+  battleSignature,
   imagineAction,
   canPlayHandCard,
   canStrikeNexus,
@@ -776,15 +777,7 @@ const powerTargetValue = (piece: BoardPiece): number => {
 const powerChangesBattle = (state: MatchState, action: GameAction): boolean => {
   const outcome = imagineAction(state, action);
   if (!outcome.ok) return false;
-  const signature = (position: MatchState) => JSON.stringify({
-    players: Object.values(position.players).map((player) => Object.fromEntries(
-      Object.entries(player).filter(([key]) => !['resources', 'commanderPowerUsed', 'stats'].includes(key)),
-    )),
-    board: position.board, gates: position.gates, mist: position.mist,
-    tileEffects: position.tileEffects, pendingDecisions: position.pendingDecisions,
-    mandate: position.mandate, sunkenUnits: position.sunkenUnits, extinction: position.extinction,
-  });
-  return signature(outcome.state) !== signature(state);
+  return battleSignature(outcome.state) !== battleSignature(state);
 };
 
 /**
@@ -810,7 +803,12 @@ export const shouldUseHordeRally = (state: MatchState, me: PlayerId, cost: numbe
   });
 };
 
-const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
+/**
+ * El poder del comandante cuando su momento se reconoce a simple vista. Con
+ * `habit` se añaden las costumbres de la IA base: barrer en cuanto hay dos,
+ * curarse a media Vida y, pasado el turno ocho, gastarlo en lo que haya.
+ */
+const choosePowerAction = (state: MatchState, me: PlayerId, habit = true): GameAction | undefined => {
   const player = state.players[me];
   if (player.commanderPowerUsed) return undefined;
   const power = COMMANDER_BY_ID[player.commanderId]?.power;
@@ -837,9 +835,9 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
 
   const efecto = (kind: string) => power.effects.find((candidate) => candidate.kind === kind);
   const ownUnits = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit');
-  if (efecto('choose-sinks') && enemyUnits.length >= 2) return { type: 'commander-power', playerId: me };
+  if (habit && efecto('choose-sinks') && enemyUnits.length >= 2) return { type: 'commander-power', playerId: me };
   if (efecto('formation-protection') && enemyUnits.length && ownUnits.filter((piece) => formationAttackBonus(state, piece) > 0).length >= 2) return { type: 'commander-power', playerId: me };
-  if (efecto('grant-petardazo-all') && ownUnits.length >= 2 && ownUnits.some((own) => enemyUnits.some((enemy) => Math.abs(own.position.x - enemy.position.x) + Math.abs(own.position.y - enemy.position.y) === 1))) return { type: 'commander-power', playerId: me };
+  if (habit && efecto('grant-petardazo-all') && ownUnits.length >= 2 && ownUnits.some((own) => enemyUnits.some((enemy) => Math.abs(own.position.x - enemy.position.x) + Math.abs(own.position.y - enemy.position.y) === 1))) return { type: 'commander-power', playerId: me };
   // Ysolde: un Campeón gratis de coste 4 o menos con una Gesta; cuanto antes, mejor.
   if (efecto('commander-ysolde-call')) {
     const action: GameAction = { type: 'commander-power', playerId: me };
@@ -857,6 +855,7 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
     const action: GameAction = { type: 'commander-power', playerId: me };
     if (powerChangesBattle(state, action)) return action;
   }
+  if (!habit) return undefined;
   const barrido = efecto('damage-all-enemies');
   const cura = efecto('heal-nexus');
   const golpe = efecto('damage');
@@ -905,6 +904,48 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
   return undefined;
 };
 
+/**
+ * Cuánto tiene que mejorar el turno para gastar algo que solo hay una vez por
+ * partida. Al principio se pide mucho; conforme se acaba la partida, guardarlo
+ * vale cada vez menos. Antes se iba en el turno ocho, sirviera o no, y encima
+ * con la Esencia de las cartas (26 de diciembre de 2026).
+ */
+const POWER_WORTH = { start: 12, step: 0.35, least: 2 };
+
+/** Poderes con regla propia: lo que hacen no se ve comparando la mesa de este turno. */
+const OWN_RULE_POWERS: ReadonlySet<string> = new Set(['horde-spend-refresh-attacks', 'colosos-extinction']);
+const OWN_RULE_KINDS: ReadonlySet<string> = new Set(['commander-ysolde-call', 'commander-corvan-reckoning']);
+
+/** Compara el turno tal como está pensado con el mismo turno empezado por el poder. */
+const weighPower = (state: MatchState, me: PlayerId, before: StrategicPlan, think: (from: MatchState, unseen: readonly string[]) => StrategicPlan): GameAction | undefined => {
+  const player = state.players[me];
+  const power = COMMANDER_BY_ID[player.commanderId]?.power;
+  if (player.commanderPowerUsed || !power || before.outcome >= 50_000 || !planManaPayment(player.resources, power.cost).payable) return undefined;
+  if (power.effects.some((effect) => OWN_RULE_KINDS.has(effect.kind) || effect.kind === 'passive' && OWN_RULE_POWERS.has(effect.id))) return undefined;
+  const targets = power.needsEnemyTarget
+    ? state.board.filter((piece) => piece.owner !== me && CARD_BY_ID[piece.cardId]?.type === 'unit')
+      .sort((a, b) => powerTargetValue(b) - powerTargetValue(a) || a.instanceId.localeCompare(b.instanceId)).slice(0, 3).map(({ instanceId }) => instanceId)
+    : [undefined];
+  let best: { readonly action: GameAction; readonly gain: number } | undefined;
+  for (const pieceId of targets) {
+    const action: GameAction = { type: 'commander-power', playerId: me, ...(pieceId ? { target: { kind: 'piece' as const, pieceId } } : {}) };
+    const used = imagineAction(state, action);
+    if (!used.ok) continue;
+    let next = used.state;
+    for (let guard = 0; guard < 8 && next.pendingDecisions?.[0]?.owner === me; guard += 1) {
+      const choice = chooseBoardAction(next, me);
+      const answered = choice ? imagineAction(next, choice) : undefined;
+      if (!answered?.ok) break;
+      next = answered.state;
+    }
+    // Lo que robe el poder no se conoce todavía: vale como carta, pero no se planea con ella.
+    const unseen = next.players[me].hand.filter((card) => !player.hand.some((held) => held.instanceId === card.instanceId)).map((card) => card.instanceId);
+    const gain = think(next, unseen).outcome - before.outcome;
+    if (!best || gain > best.gain) best = { action, gain };
+  }
+  return best && best.gain >= Math.max(POWER_WORTH.least, POWER_WORTH.start - state.turn * POWER_WORTH.step) ? best.action : undefined;
+};
+
 /** Lo que vale el Ataque de una ficha al comparar mesas: parada por hielo o aturdimiento, bastante menos. */
 const attackValue = (state: MatchState, piece: BoardPiece): number => {
   const held = piece.statuses.some((status) => (status.kind === 'stunned' || status.kind === 'frozen') && status.expiresOnTurn > state.turn);
@@ -916,6 +957,26 @@ const oathValue = (state: MatchState, protectorId: string | undefined, wardId: s
   const protector = state.board.find((piece) => piece.instanceId === protectorId);
   const ward = state.board.find((piece) => piece.instanceId === wardId);
   return protector && ward && isAlbaChampion(CARD_BY_ID[protector.cardId]) ? (protector.currentHealth - ward.currentHealth) * .5 + (protector.currentHealth >= 4 ? 1 : -1) : 0;
+};
+
+/**
+ * Dónde levantar una puerta: pegada a cuantas más de las suyas (varias de sus
+ * cartas valen más con una al lado), que corte la columna por la que baja un
+ * enemigo y que no le cierre el paso a nadie propio. Antes ganaba la primera
+ * casilla de la lista, que solía ser la de delante.
+ */
+const gateValue = (state: MatchState, me: PlayerId, cell: Position): number => {
+  const home = nexusRow(me);
+  let value = 0;
+  for (const piece of state.board) {
+    if (CARD_BY_ID[piece.cardId]?.type !== 'unit') continue;
+    const { x, y } = piece.position;
+    const between = x === cell.x && Math.abs(y - home) > Math.abs(cell.y - home);
+    if (piece.owner !== me) value += between ? 1.2 - Math.abs(y - cell.y) * 0.1 : 0;
+    else if (Math.abs(x - cell.x) + Math.abs(y - cell.y) === 1) value += x === cell.x && !between ? 0.3 : 1;
+    else if (x === cell.x && !between) value -= 0.4;
+  }
+  return value;
 };
 
 const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
@@ -938,7 +999,7 @@ const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefi
       return sum + (piece.owner === me ? .5 : -.5);
     }, 0) : 0;
     const favoured = decision.kind === 'ally' ? state.board.find((piece) => piece.instanceId === option.pieceId) : undefined;
-    const value = score(result.state) + mistValue + (favoured ? leaderFavour(state, decision, favoured) ?? allyFavour(state, decision, favoured) * 0.01 : 0) + (decision.reason === 'oath' && option.pieceId ? oathValue(state, decision.actorPieceId, option.pieceId) : 0);
+    const value = score(result.state) + mistValue + (decision.kind === 'gate' && option.to ? gateValue(state, me, option.to) : 0) + (favoured ? leaderFavour(state, decision, favoured) ?? allyFavour(state, decision, favoured) * 0.01 : 0) + (decision.reason === 'oath' && option.pieceId ? oathValue(state, decision.actorPieceId, option.pieceId) : 0);
     if (!best || value > best.value) best = { action, value };
   }
   return best?.action ?? skip;
@@ -1124,7 +1185,7 @@ const chooseStrategicAction = (
   }
   const lethal = lethalAction(state, me);
   if (lethal) return lethal;
-  const power = choosePowerAction(state, me);
+  const power = choosePowerAction(state, me, false);
   if (power) return power;
   const memory = state.aiMemory;
   const temper = strategyMood((me === 'ai' && state.aiPersonality) || aiPersonality(seatFaction(state, me)), memory);
@@ -1137,7 +1198,14 @@ const chooseStrategicAction = (
   // Lo que hacen estas cartas no se ve en la mesa: las apunta la IA base, cuando ya no hay nada mejor.
   const aimed = state.players[me].hand.filter((instance) => !skipped.has(instance.instanceId) && hasNaturalAim(CARD_BY_ID[instance.cardId]));
   const planned = aimed.length ? new Set([...skipped, ...aimed.map((instance) => instance.instanceId)]) : skipped;
-  const plan = planStrategicAction(state, me, planned, timed ? budget : { ...budget, maxMs: undefined }, memory, mood);
+  const think = (from: MatchState, unseen: readonly string[] = []): StrategicPlan => planStrategicAction(from, me,
+    unseen.length ? new Set([...planned, ...unseen]) : planned, timed ? budget : { ...budget, maxMs: undefined }, memory, mood);
+  const plan = think(state);
+  // El poder se piensa dos veces por turno: al abrirlo, con todo por hacer, y al acabarlo, con la Esencia que sobre.
+  const untouched = !state.players[me].spellsCastThisTurn && !state.board.some((piece) => piece.owner === me && (piece.movedThisTurn || piece.attackedThisTurn || piece.enteredOnTurn === state.turn));
+  const nothingLeft = !plan.action || plan.gain <= 0.01;
+  const timely = untouched || nothingLeft ? weighPower(state, me, plan, think) : undefined;
+  if (timely) return timely;
   // Una amenaza mortal que piden dos golpes: el primero, solo, no arregla nada, y la
   // búsqueda lo descarta antes de ver el segundo. Se mira aparte, salvo si ya se gana.
   const defense = plan.gain < 50_000 ? chooseEndgameDefense(state, me) : undefined;

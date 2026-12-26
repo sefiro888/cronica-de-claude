@@ -138,6 +138,9 @@ test('el panel del rival muestra su vida, esencia, mano, mazo y descarte', async
   await expect(panel.getByText('Mazo')).toBeVisible()
   await expect(panel.getByText('Descarte')).toBeVisible()
   await expect(panel.getByText(/Esencia:/)).toBeVisible()
+  // La Esencia de más de quien va segundo se dice: sin eso parecía que el rival sacaba cartas sin pagarlas.
+  await expect(panel.getByText(/\+1 por jugar segundo/)).toBeVisible()
+  await expect(panel.getByText(/quedan 4 turnos así/)).toBeVisible()
   await panel.getByRole('button', { name: 'Cerrar' }).click()
   await expect(page.getByRole('dialog', { name: 'Datos del rival' })).toBeHidden()
 })
