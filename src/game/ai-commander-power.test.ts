@@ -75,7 +75,7 @@ describe('la IA y el poder de su comandante', () => {
   });
 
   it('el golpe dirigido va a la unidad que mata, no a la primera que encuentra', () => {
-    // Nyxaris: 4 de daño a una unidad enemiga.
+    // Nyxaris: 3 de daño a una unidad enemiga.
     let state = listo(matchFor('void'), 'void');
     state = {
       ...state,
@@ -94,7 +94,7 @@ describe('la IA y el poder de su comandante', () => {
     let state = listo(matchFor('void'), 'void');
     state = { ...state, turn: 3, board: [makePiece('presa', 'sabueso-brasa', 'player', { x: 3, y: 4 })] };
     expect(chooseNextAiAction(state, new Set(), 'normal', 'ai').type).not.toBe('commander-power');
-    state = { ...state, board: [makePiece('amenaza', 'gigante-magma', 'player', { x: 3, y: 4 }, { currentHealth: 4 })] };
+    state = { ...state, board: [makePiece('amenaza', 'gigante-magma', 'player', { x: 3, y: 4 }, { currentHealth: 3 })] };
     expect(chooseNextAiAction(state, new Set(), 'normal', 'ai')).toEqual({
       type: 'commander-power', playerId: 'ai', target: { kind: 'piece', pieceId: 'amenaza' },
     });

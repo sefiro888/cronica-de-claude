@@ -2,7 +2,7 @@ import { CARD_BY_ID } from './cards'
 import { COMMANDER_BY_ID, STARTER_DECKS } from './decks'
 import { createMatch, getValidAttacks } from './engine'
 import { FACTION_BY_ID } from './factions'
-import { FACTION_IDS, type BoardPiece, type CardDefinition, type CardInstance, type FactionId, type MatchState, type PlayerId, type ResourceState } from './types'
+import { FACTION_IDS, type BoardPiece, type CardDefinition, type CardInstance, type FactionId, type MatchState, type PlayerId, type PlayerState, type ResourceState } from './types'
 
 /**
  * Tutorial jugable en tres lecciones cortas.
@@ -183,6 +183,33 @@ export const LESSONS: readonly Lesson[] = [
 const totalCost = (card: CardDefinition) => card.cost.generic + Object.values(card.cost.colored).reduce((sum, value) => sum + (value ?? 0), 0)
 
 /**
+ * Con qué empieza la guía de un pueblo para que el poder de su líder sirva de
+ * algo: una de las metas es usarlo y el juego no deja gastarlo en vano.
+ */
+const lessonOpening = (faction: FactionId, cardsOf: readonly CardDefinition[]): {
+  readonly player?: Partial<PlayerState>
+  /** Vida que le falta ya a tu Nexo. */
+  readonly wound?: number
+  /** Cartas en la mano del rival. */
+  readonly rivalHand?: number
+  /** Unidad que acompaña a la adelantada. */
+  readonly companion?: string
+} => {
+  const having = (passive: string) => cardsOf
+    .filter((card) => card.effects.some((effect) => effect.kind === 'passive' && effect.id === passive)).map((card) => card.id)
+  switch (faction) {
+    case 'orcos': return { player: { trophies: 5 } }
+    case 'olimpo': return { player: { hybris: 4 }, wound: 6 }
+    case 'sol': return { player: { sunCount: 3 } }
+    case 'samsara': return { player: { discard: cards('leccion-caida', having('revive-on-death').slice(0, 2)) } }
+    case 'tercios': return { companion: having('formation')[0] }
+    // Curar un Nexo entero o descartar de una mano vacía no enseña nada.
+    case 'shadow': case 'duna': return { wound: 6, rivalHand: 1 }
+    default: return {}
+  }
+}
+
+/**
  * Guía de una facción: una partida corta con su propio mazo inicial, su
  * comandante y su poder listo, que recorre lo que la hace distinta. Se
  * construye a partir de los datos (mazo, comandante y descripción), así que
@@ -201,6 +228,7 @@ export const factionLessonMatch = (faction: FactionId): MatchState => {
     .sort((a, b) => totalCost(a) - totalCost(b) || a.id.localeCompare(b.id))
   const spell = cardsOf.filter((card) => card.type === 'instant').sort((a, b) => totalCost(a) - totalCost(b) || a.id.localeCompare(b.id))[0]
   const base = createMatch(deck, rivalDeck, 2026, { noHeadStart: true })
+  const opening = lessonOpening(faction, cardsOf)
   const fuentes = (prefix: string, count: number, cardId: string, owner: FactionId): ResourceState[] =>
     Array.from({ length: count }, (_, index) => ({ instanceId: `${prefix}-${index}`, cardId, faction: owner, exhausted: false }))
   const build = (striker: CardDefinition): MatchState => ({
@@ -215,6 +243,7 @@ export const factionLessonMatch = (faction: FactionId): MatchState => {
       // Una unidad propia ya pegada al Nexo rival y un defensor débil, para
       // que el poder y los hechizos tengan a quién apuntar.
       piece('leccion-avanzada', striker.id, 'player', 3, 0),
+      ...(opening.companion ? [piece('leccion-companera', opening.companion, 'player', 2, 0)] : []),
       piece('leccion-rival-1', rivalDeck.cards.map(({ cardId }) => CARD_BY_ID[cardId]).find((card) => card?.type === 'unit')!.id, 'ai', 5, 1, { currentHealth: 1 }),
     ],
     players: {
@@ -228,14 +257,14 @@ export const factionLessonMatch = (faction: FactionId): MatchState => {
         resources: fuentes('leccion-fuente', 5, mana.id, faction),
         resourcePlayedThisTurn: false,
         commanderPowerUsed: false,
-        // El poder de la Horda gasta 5 Trofeos: la guía los da para poder probarlo.
-        ...(faction === 'orcos' ? { trophies: 5 } : {}),
+        nexusHealth: base.players.player.nexusHealth - (opening.wound ?? 0),
+        ...opening.player,
       },
       ai: {
         ...base.players.ai,
         mulliganTaken: true,
         nexusHealth: 8,
-        hand: [],
+        hand: cards('leccion-rival-mano', Array.from({ length: opening.rivalHand ?? 0 }, () => rivalMana.id)),
         deck: cards('leccion-rival', Array.from({ length: 12 }, () => rivalMana.id)),
         resources: fuentes('leccion-rival-fuente', 2, rivalMana.id, rivalFaction),
         commanderPowerUsed: true,

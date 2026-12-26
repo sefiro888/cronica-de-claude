@@ -64,6 +64,8 @@ const setup = (card: CardDefinition, essence: number, board: readonly BoardPiece
       ...base.players,
       player: {
         ...player,
+        // Torvald rebaja las estructuras de Forja: aquí las levanta la otra comandante.
+        ...(card.faction === 'forja' ? { commanderId: 'yrsa-sopladora-de-vidrio' } : {}),
         // Emboscada saca un Secuaz de la mano: sin él no hay nada que jugar.
         hand: [{ instanceId: 'probada', cardId: card.id }, ...(card.id === 'emboscada' ? [{ instanceId: 'secuaz', cardId: 'ratero-del-muelle' }] : [])],
         resources,

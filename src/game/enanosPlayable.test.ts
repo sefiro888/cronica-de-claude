@@ -32,7 +32,7 @@ describe('Enanos jugables', () => {
       players: { ...base.players, player: { ...base.players.player, resources: [resource(1), resource(2), resource(3)] } } };
     const used = activateCommanderPower(state, 'player');
     expect(used.ok).toBe(true);
-    expect(used.state.board[0]?.statuses).toContainEqual({ kind: 'shielded', amount: 1 });
+    expect(used.state.board[0]?.statuses).toContainEqual({ kind: 'shielded', amount: 2 });
     expect(used.state.pendingDecisions?.[0]).toMatchObject({ kind: 'gate', remaining: 2, optional: true });
   });
 });
