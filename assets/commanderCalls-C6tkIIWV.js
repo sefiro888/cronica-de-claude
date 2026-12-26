@@ -1,0 +1,1 @@
+import{r as e}from"./audio-B4tt-6Xi.js";var t=e=>`llamadas/${e.id}.ogg`,n=1.75,r={own:.62,rival:.46,power:.7,choose:.5},i=()=>void 0,a=n=>{i(),i=e(t(n),r.choose)};export{t as i,n,a as r,r as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./assets-D71c5jan.js";var t=t=>e(t.art.webp.replace(`/cards/art/`,`/cards/art-full/`)),n=e=>e.id===`ghorza-memoria-de-la-pila`?`50% 44%`:void 0,r=t=>e(`/assets/commanders/${t.id}-cara.webp`);export{n,t as r,r as t};
