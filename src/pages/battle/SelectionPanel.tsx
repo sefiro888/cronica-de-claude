@@ -47,28 +47,7 @@ export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, 
   return (
     <section className={`${styles.panelSection} ${styles.context}`} data-empty={!card || undefined}>
       <span className={styles.panelLabel}>{heading}</span>
-      {card && (
-        <>
-          <div className={styles.contextArt}>
-            <img src={withBase(card.art.webp)} alt="" loading="lazy" />
-          </div>
-          <h3>{card.name}</h3>
-          <p className={styles.contextType}>
-            {FACTION_LABELS[card.faction]} · {TYPE_LABELS[card.type]}{card.subtype ? ` — ${card.subtype}` : ''} · {RARITY_LABELS[card.rarity]}
-          </p>
-          <p className={styles.contextCost}>Coste: {formatManaCost(cost ?? card.cost)}</p>
-          {stats && <p className={styles.contextStats}>{stats.split(' · ').map((part) => <span key={part}>{part}</span>)}</p>}
-          <p className={styles.contextRules}>{card.rules}</p>
-          {card.keywords.length > 0 && (
-            <div className={styles.contextKeywords}>
-              {card.keywords.map((keyword) => (
-                <span key={keyword}>{BATTLE_KEYWORD_LABELS[keyword] ?? keyword}</span>
-              ))}
-            </div>
-          )}
-          <p className={styles.contextFlavor}>«{card.flavor}»</p>
-        </>
-      )}
+      {/* Lo que hay que decidir antes de jugarla va arriba: debajo de la ficha se salía del panel en pantallas bajas. */}
       {offering && (
         <button
           className={styles.offering}
@@ -98,7 +77,7 @@ export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, 
       {sacrifice && (
         <div className={styles.sacrifice} role="group" aria-label="A quién sacrificas">
           <strong>¿A quién sacrificas?</strong>
-          <small>Púlsala aquí o en el tablero. Cae al jugar la carta.</small>
+          <small>Púlsala aquí o en el tablero.</small>
           <div className={styles.sacrificeList}>
             {sacrifice.options.map((unit) => (
               <button key={unit.id} type="button" className={styles.offering} aria-pressed={unit.id === sacrifice.chosen}
@@ -111,16 +90,42 @@ export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, 
           </div>
         </div>
       )}
-      {factionHint && <p className={styles.factionHint}>{factionHint}</p>}
-      {hint && (
-        <p key={hint} className={styles.actionHint} data-warning={hint.startsWith('No tienes') || undefined} role="status">
-          {hint}
-        </p>
+      {card && (
+        <>
+          <div className={styles.contextArt}>
+            <img src={withBase(card.art.webp)} alt="" loading="lazy" />
+          </div>
+          <h3>{card.name}</h3>
+          <p className={styles.contextType}>
+            {FACTION_LABELS[card.faction]} · {TYPE_LABELS[card.type]}{card.subtype ? ` — ${card.subtype}` : ''} · {RARITY_LABELS[card.rarity]}
+          </p>
+          <p className={styles.contextCost}>Coste: {formatManaCost(cost ?? card.cost)}</p>
+          {stats && <p className={styles.contextStats}>{stats.split(' · ').map((part) => <span key={part}>{part}</span>)}</p>}
+          <p className={styles.contextRules}>{card.rules}</p>
+          {card.keywords.length > 0 && (
+            <div className={styles.contextKeywords}>
+              {card.keywords.map((keyword) => (
+                <span key={keyword}>{BATTLE_KEYWORD_LABELS[keyword] ?? keyword}</span>
+              ))}
+            </div>
+          )}
+          <p className={styles.contextFlavor}>«{card.flavor}»</p>
+        </>
       )}
-      {canCast && (
-        <button className={styles.cast} onClick={onCast} title="Lanza este hechizo, que no necesita objetivo en el tablero.">
-          Resolver carta
-        </button>
+      {factionHint && <p className={styles.factionHint}>{factionHint}</p>}
+      {(hint || canCast) && (
+        <div className={styles.contextAction}>
+          {hint && (
+            <p key={hint} className={styles.actionHint} data-warning={hint.startsWith('No tienes') || undefined} role="status">
+              {hint}
+            </p>
+          )}
+          {canCast && (
+            <button className={styles.cast} onClick={onCast} title="Lanza este hechizo, que no necesita objetivo en el tablero.">
+              Resolver carta
+            </button>
+          )}
+        </div>
       )}
     </section>
   )

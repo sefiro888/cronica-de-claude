@@ -95,11 +95,11 @@
 .offering small { color: inherit; opacity: .75; font-size: 10px; }
 .offering:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 /* Sacrificio del Quinto Sol: con la mesa llena la lista se desplaza en vez de empujar el botón de fin de turno. */
-.sacrifice { display: grid; gap: 4px; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.07); }
+.sacrifice { display: grid; gap: 4px; margin-top: 9px; padding-bottom: 11px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .sacrifice > strong { color: #f0cbb8; font-family: var(--display); font-size: 12px; }
 .sacrifice > small { color: #97948c; font-size: 10px; line-height: 1.4; }
-.sacrificeList { display: grid; gap: 4px; max-height: 176px; overflow-y: auto; }
-.sacrificeList .offering { margin-top: 0; padding: 6px 9px; min-height: 32px; text-align: left; }
+.sacrificeList { display: grid; gap: 4px; max-height: 150px; overflow-y: auto; }
+.sacrificeList .offering { margin-top: 0; padding: 6px 9px; min-height: 32px; text-align: left; letter-spacing: 0; }
 
 .panelLabel { color: #77746d; font-size: 8px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
 /* El retrato manda: el arte del comandante ocupa todo el ancho del panel. */
@@ -174,6 +174,10 @@
 }
 .actionHint[data-warning] { border-left-color: var(--danger); color: #ffb9ae; background: rgba(255, 104, 91, 0.08); }
 @keyframes hintIn { from { opacity: 0; transform: translateY(3px); } }
+/* La guía y «Resolver carta» no se van nunca de la vista: si la ficha no cabe, se desplaza por detrás. */
+.contextAction { position: sticky; bottom: -16px; z-index: 1; margin: 0 -4px -16px; padding: 12px 4px 18px; background: linear-gradient(#0d111900, #0d1119 12px); }
+.contextAction .actionHint { margin: 0; background-color: #1b1a1c; }
+.contextAction .actionHint + .cast { margin-top: 8px; }
 .cast { width: 100%; margin-top: 12px; padding: 9px; border: 1px solid var(--line-bright); color: #161006; background: linear-gradient(#dfc06f,#a97931); font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; cursor: var(--cursor-press, pointer); }
 .cast:hover { filter: brightness(1.08); }
 .devourChoices { display: grid; gap: 7px; padding: 12px 14px; border-top: 1px solid #b97f4055; background: linear-gradient(135deg, #312019, #11161a); }
