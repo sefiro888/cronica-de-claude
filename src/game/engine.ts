@@ -10,6 +10,7 @@ import {
   oathProtectorFor,
   totalCardCost,
 } from './albaGrillete';
+import { cardsWithPassive } from './passiveCards';
 import { growForever, healthOverPrinted, speaksAs, textActive } from './pieceText';
 import { applyMarekMistArrival } from './corsarios';
 import { recordContributions } from './contributions';
@@ -33,7 +34,7 @@ import {
   leaderAfterDeath, leaderAfterDesertion, leaderAfterHit, leaderAfterMove, leaderAfterSpell, leaderDecisionCells, leaderEntryShield, leaderGrantsImpulse, leaderMovement,
   leaderPowerBlock, leaderTurnEnd, leaderTurnStart, resolveLeaderChoice, resolveLeaderPower, sparesOwnFromBlast, spendLeader, takesShortcut, type LeaderTools,
 } from './secondCommanders';
-import { continuousHealthBonus, dischargeLine, formationActive, hasDischarge, hasFormation } from './tercios';
+import { HEALTH_AURAS, continuousHealthBonus, dischargeLine, formationActive, hasDischarge, hasFormation } from './tercios';
 import { payMana, planManaPayment, restoreMana } from './mana';
 import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
 import { ELEMENTS } from './types';
@@ -1500,14 +1501,15 @@ const springAmbush = (state: MatchState, pieceId: string): MatchState => {
   return next;
 };
 
-/** Cartas con una pasiva concreta. Se pregunta varias veces por jugada y por ficha: mejor una lista hecha que recorrer efectos. */
-const cardsWithPassive = (id: string): ReadonlySet<string> => new Set(Object.values(CARD_BY_ID).filter((card) => card.effects.some(
-  (effect) => effect.kind === 'passive' && effect.id === id)).map((card) => card.id));
 const HERD_CARDS = cardsWithPassive('colosos-herd');
 const HERBIVORE_CARDS = cardsWithPassive('colosos-herbivore');
 const NETWORK_HEALTH_CARDS = cardsWithPassive('mycelium-network-health');
 const HORDE_SCALING_CARDS = cardsWithPassive('horde-threshold-scaling');
 const SHELTER_CARDS = cardsWithPassive('adjacent-allies-health');
+/** Las que hacen que la Vida de la mesa dependa de quién tengan al lado. Si no hay ninguna, no hay nada que estabilizar. */
+const LEANING_CARDS: ReadonlySet<string> = new Set([
+  ...cardsWithPassive('formation'), ...HERD_CARDS, ...NETWORK_HEALTH_CARDS, ...HORDE_SCALING_CARDS, ...SHELTER_CARDS, ...HEALTH_AURAS,
+]);
 
 /** Guardiana del Faro, Arrecife Vivo: la Vida de más que da tener al lado a quien te cobija. */
 const shelterHealth = (state: MatchState, piece: BoardPiece): number => pieceDefinition(piece)?.type !== 'unit' ? 0
@@ -1525,11 +1527,12 @@ export const stabilizeFormation = (state: MatchState): MatchState => {
   const hasHerd = (piece: BoardPiece): boolean => HERD_CARDS.has(piece.cardId) && textActive(piece);
   const hasMyceliumHealth = (piece: BoardPiece): boolean => NETWORK_HEALTH_CARDS.has(piece.cardId) && textActive(piece);
   const hasHordeScaling = (piece: BoardPiece): boolean => HORDE_SCALING_CARDS.has(piece.cardId) && textActive(piece);
-  if (!state.board.some((piece) => piece.currentHealth <= 0 || hasFormation(piece) || hasHerd(piece) || hasMyceliumHealth(piece) || hasHordeScaling(piece)
+  if (!state.board.some((piece) => piece.currentHealth <= 0
     || (piece.formationHealthApplied ?? 0) !== 0 || (piece.herdHealthApplied ?? 0) !== 0
     || (piece.myceliumHealthApplied ?? 0) !== 0
-    || (piece.hordeHealthApplied ?? 0) !== 0 || (piece.shelterHealthApplied ?? 0) !== 0 || SHELTER_CARDS.has(piece.cardId)
-    || ['fragua-de-ilmarinen', 'el-pino-que-llega-al-cielo', 'fuerte-de-estrella', 'faro-del-juramento'].includes(piece.cardId))) return state;
+    || (piece.hordeHealthApplied ?? 0) !== 0 || (piece.shelterHealthApplied ?? 0) !== 0
+    || ((LEANING_CARDS.has(piece.cardId) || piece.grantedFormation) && (hasFormation(piece) || hasHerd(piece) || hasMyceliumHealth(piece)
+      || hasHordeScaling(piece) || SHELTER_CARDS.has(piece.cardId) || HEALTH_AURAS.has(piece.cardId))))) return state;
   // La clasificación es intrínseca a la carta: el silencio quita habilidades,
   // pero no convierte un herbívoro en otra clase de criatura.
   const collapsing: string[] = [];
@@ -3122,6 +3125,10 @@ const welcomeToNetwork = (state: MatchState, pieceId: string, origin?: Position)
   return next;
 };
 
+const FIRST_CHARGE_CARDS = cardsWithPassive('minotaur-first-charge-buff');
+const FIRST_MOVE_BUFF_CARDS = cardsWithPassive('centaur-first-move-buff');
+const FIRST_MOVE_SHIELD_CARDS = cardsWithPassive('dwarf-first-move-shield');
+
 /** Lo que deja apuntado un movimiento propio de este turno: Carga, En marcha y la bienvenida de la red a la que llega. */
 const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position): MatchState => {
   const moved = state.board.find((piece) => piece.instanceId === pieceId);
@@ -3132,7 +3139,8 @@ const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position)
     chargeOnTurn: straight ? state.turn : undefined, chargeUsedOnTurn: undefined,
     ...(straight ? { chargedOnTurn: state.turn } : {}) }));
   if (straight) {
-    const arenaSources = state.board.filter((piece) => piece.owner === moved.owner && piece.minotaurArenaUsedTurn !== state.turn
+    const arenaSources = state.board.filter((piece) => FIRST_CHARGE_CARDS.has(piece.cardId) && piece.owner === moved.owner
+      && piece.minotaurArenaUsedTurn !== state.turn
       && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'minotaur-first-charge-buff'));
     for (const arena of arenaSources) {
       next = updatePiece(next, arena.instanceId, (piece) => ({ ...piece, minotaurArenaUsedTurn: state.turn }));
@@ -3159,14 +3167,16 @@ const recordOwnMovement = (state: MatchState, pieceId: string, origin: Position)
     next = withPlayer(next, moved.owner, { ...next.players[moved.owner], sairaMoveTurn: state.turn });
     next = updatePiece(next, pieceId, (piece) => ({ ...piece, grantedRetreatTurn: state.turn }));
   }
-  const banners = state.board.filter((piece) => piece.owner === moved.owner && piece.centaurBannerUsedTurn !== state.turn
+  const banners = state.board.filter((piece) => FIRST_MOVE_BUFF_CARDS.has(piece.cardId) && piece.owner === moved.owner
+    && piece.centaurBannerUsedTurn !== state.turn
     && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-first-move-buff'));
   for (const banner of banners) {
     moveBuff += 1;
     next = updatePiece(next, banner.instanceId, (piece) => ({ ...piece, centaurBannerUsedTurn: state.turn }));
   }
   if (moveBuff) next = updatePiece(next, pieceId, (piece) => ({ ...piece, attackModifier: piece.attackModifier + moveBuff }));
-  const dwarfPaths = state.board.filter((piece) => piece.owner === moved.owner && piece.dwarfMoveShieldUsedTurn !== state.turn
+  const dwarfPaths = state.board.filter((piece) => FIRST_MOVE_SHIELD_CARDS.has(piece.cardId) && piece.owner === moved.owner
+    && piece.dwarfMoveShieldUsedTurn !== state.turn
     && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'dwarf-first-move-shield'));
   for (const path of dwarfPaths) next = updatePiece(next, path.instanceId, (piece) => ({ ...piece, dwarfMoveShieldUsedTurn: state.turn }));
   if (dwarfPaths.length || pieceDefinition(moved)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-move-shield')) {
@@ -6010,6 +6020,15 @@ const dropSpentDecisions = (result: ActionResult): ActionResult => {
 export const applyAction = (state: MatchState, action: GameAction): ActionResult => {
   const result = dropSpentDecisions(applyActionBase(state, action));
   return result.ok ? { ...result, state: refillEmptyHands(state, recordContributions(state, action, breakOaths(result.state))) } : result;
+};
+
+/**
+ * Las mismas reglas para una jugada que solo se imagina: la IA prueba cientos
+ * por turno y no hay que apuntar a quién le tocarían los méritos de cada una.
+ */
+export const imagineAction = (state: MatchState, action: GameAction): ActionResult => {
+  const result = dropSpentDecisions(applyActionBase(state, action));
+  return result.ok ? { ...result, state: refillEmptyHands(state, breakOaths(result.state)) } : result;
 };
 
 /** Lo que las reglas de los segundos comandantes necesitan del motor. */

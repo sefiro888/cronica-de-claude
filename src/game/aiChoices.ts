@@ -1,5 +1,5 @@
 import { CARD_BY_ID } from './cards'
-import { applyAction, decisionOptions } from './engine'
+import { imagineAction, decisionOptions } from './engine'
 import type { BoardDecision, BoardPiece, CardInstance, GameAction, MatchState, PlayerId } from './types'
 
 /**
@@ -73,7 +73,7 @@ export const settleHandChoices = (state: MatchState): MatchState => {
     const decision = next.pendingDecisions?.[0]
     if (!decision || (decision.kind !== 'scry' && decision.kind !== 'discard')) return next
     const first = decision.kind === 'discard' ? decisionOptions(next, decision)[0] : undefined
-    const result = applyAction(next, { ...choiceFor(decision), ...(first ?? { skip: true }) })
+    const result = imagineAction(next, { ...choiceFor(decision), ...(first ?? { skip: true }) })
     if (!result.ok) return next
     next = result.state
   }

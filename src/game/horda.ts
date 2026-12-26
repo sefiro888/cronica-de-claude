@@ -51,11 +51,15 @@ export const hordeDrummerImpulse = (state: MatchState, piece: BoardPiece): boole
   (adjacentDrummers(state, piece).length > 0 || hordeCampDrums(state, piece) > 0)
   && hordeThresholdCount(state, piece.owner) >= 2;
 
+/** El Grito de guerra vale para toda unidad suya este turno, sea del pueblo que sea. */
+export const warCryBonus = (state: MatchState, piece: BoardPiece): number => {
+  const player = state.players[piece.owner];
+  return player.hordeWarCryTurn === state.turn && CARD_BY_ID[piece.cardId]?.type === 'unit' ? player.hordeWarCryBonus ?? 0 : 0;
+};
+
 /** Bonos continuos visibles; no incluye modificadores que solo existen al atacar. */
 export const hordeContinuousAttackBonus = (state: MatchState, piece: BoardPiece): number => {
-  const player = state.players[piece.owner];
-  const warCry = CARD_BY_ID[piece.cardId]?.type === 'unit' && player.hordeWarCryTurn === state.turn ? player.hordeWarCryBonus ?? 0 : 0;
-  const aura = adjacentDrummers(state, piece).length + warCry;
+  const aura = adjacentDrummers(state, piece).length + warCryBonus(state, piece);
   const effects = !textActive(piece) ? [] : CARD_BY_ID[piece.cardId]?.effects ?? [];
   const attack = effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-threshold-attack');
   const scaling = effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-threshold-scaling');

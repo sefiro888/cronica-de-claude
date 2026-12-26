@@ -6,7 +6,7 @@ import { CARD_BY_ID } from './cards';
 import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
 import {
-  applyAction,
+  imagineAction,
   canPlayHandCard,
   canStrikeNexus,
   effectiveCost,
@@ -419,7 +419,7 @@ const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolea
     if (piece.owner === me || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue;
     const nexusDamage = (positioned: MatchState): number => {
       if (!canStrikeNexus(positioned, piece.instanceId)) return 0;
-      const hit = applyAction(positioned, {
+      const hit = imagineAction(positioned, {
         type: 'attack-nexus', playerId: piece.owner, attackerId: piece.instanceId,
       });
       return hit.ok ? Math.max(0, positioned.players[me].nexusHealth - hit.state.players[me].nexusHealth) : 0;
@@ -428,7 +428,7 @@ const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolea
     for (const to of getValidMoves(next, piece.instanceId)) {
       if (expired?.()) break;
       if (nexusOutOfReach(piece, to.y)) continue;
-      const moved = applyAction(next, { type: 'move', playerId: piece.owner, pieceId: piece.instanceId, to });
+      const moved = imagineAction(next, { type: 'move', playerId: piece.owner, pieceId: piece.instanceId, to });
       if (moved.ok) best = Math.max(best, nexusDamage(moved.state));
     }
     damage += best;
@@ -441,13 +441,13 @@ const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolea
  * cierras el turno ahora. Misma cota conservadora que usa la IA.
  */
 export const incomingNexusDamage = (state: MatchState, me: PlayerId): number => {
-  const ended = applyAction(state, { type: 'end-turn', playerId: me });
+  const ended = imagineAction(state, { type: 'end-turn', playerId: me });
   if (!ended.ok || ended.state.phase === 'finished') return 0;
   return rivalNexusDamage(settleHandChoices(ended.state), me);
 };
 
 const nextNexusThreat = (state: MatchState, me: PlayerId, expired?: () => boolean): number => {
-  const ended = applyAction(state, { type: 'end-turn', playerId: me });
+  const ended = imagineAction(state, { type: 'end-turn', playerId: me });
   if (!ended.ok) return 0;
   const next = settleHandChoices(ended.state);
   if (next.phase === 'finished') return next.winner === me ? -1000 : 1000;
@@ -499,7 +499,7 @@ const chooseDisplacement = (
   for (const target of targets) {
     if (expired?.()) break;
     const action: GameAction = { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, target };
-    const result = applyAction(state, action);
+    const result = imagineAction(state, action);
     if (!result.ok) continue;
     const value = positionalValue(settleHandChoices(result.state), me, expired) - baseline;
     if (expired?.()) break;
@@ -549,7 +549,7 @@ const chooseEndgameDefense = (state: MatchState, me: PlayerId): GameAction | und
   for (const piece of pieces) {
     const valid = getValidAttacks(state, piece.instanceId);
     if (valid.canAttackNexus) {
-      const hit = applyAction(state, { type: 'attack-nexus', playerId: me, attackerId: piece.instanceId });
+      const hit = imagineAction(state, { type: 'attack-nexus', playerId: me, attackerId: piece.instanceId });
       if (hit.ok && hit.state.winner === me) return undefined;
     }
     for (const defenderId of valid.pieceIds) attacks.push({ type: 'attack-piece', playerId: me, attackerId: piece.instanceId, defenderId });
@@ -564,7 +564,7 @@ const chooseEndgameDefense = (state: MatchState, me: PlayerId): GameAction | und
   };
   let best: { action: GameAction; total: number; target: number } | undefined;
   for (const action of attacks) {
-    const result = applyAction(state, action);
+    const result = imagineAction(state, action);
     if (!result.ok) continue;
     const after = { ...result.state, animations: [] };
     let total = replyTotal(after);
@@ -575,7 +575,7 @@ const chooseEndgameDefense = (state: MatchState, me: PlayerId): GameAction | und
       for (const second of pieces) {
         if (action.type === 'attack-piece' && second.instanceId === action.attackerId) continue;
         for (const defenderId of after.board.some((entry) => entry.instanceId === second.instanceId) ? getValidAttacks(after, second.instanceId).pieceIds : []) {
-          const follow = applyAction(after, { type: 'attack-piece', playerId: me, attackerId: second.instanceId, defenderId });
+          const follow = imagineAction(after, { type: 'attack-piece', playerId: me, attackerId: second.instanceId, defenderId });
           if (!follow.ok) continue;
           const followTotal = replyTotal({ ...follow.state, animations: [] });
           if (followTotal !== undefined && followTotal < total) total = followTotal;
@@ -680,9 +680,9 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
     // de ai-puzzles.test.ts). Se simula solo con el Nexo rival bajo.
     const lethal = state.players[rival].nexusHealth <= 10
       ? new Set(moves.filter((cell) => {
-        const moved = applyAction(state, { type: 'move', playerId: me, pieceId, to: cell });
+        const moved = imagineAction(state, { type: 'move', playerId: me, pieceId, to: cell });
         if (!moved.ok || !getValidAttacks(moved.state, pieceId).canAttackNexus) return false;
-        const hit = applyAction(moved.state, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
+        const hit = imagineAction(moved.state, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
         return hit.ok && hit.state.winner === me;
       }))
       : new Set<Position>();
@@ -717,7 +717,7 @@ const actWithPiece = (state: MatchState, pieceId: string, me: PlayerId): MatchSt
   let next = state;
   let attacks = getValidAttacks(next, pieceId);
   if (attacks.canAttackNexus) {
-    const result = applyAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
+    const result = imagineAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
     return result.ok ? result.state : next;
   }
   if (attacks.pieceIds.length > 0) {
@@ -725,25 +725,25 @@ const actWithPiece = (state: MatchState, pieceId: string, me: PlayerId): MatchSt
       (left, right) => targetScore(next, right) - targetScore(next, left) || left.localeCompare(right),
     )[0];
     if (targetId) {
-      const result = applyAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
+      const result = imagineAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
       return result.ok ? result.state : next;
     }
   }
   const move = chooseMove(next, pieceId, me);
   if (move) {
-    const result = applyAction(next, { type: 'move', playerId: me, pieceId, to: move });
+    const result = imagineAction(next, { type: 'move', playerId: me, pieceId, to: move });
     if (result.ok) next = result.state;
   }
   attacks = getValidAttacks(next, pieceId);
   if (attacks.canAttackNexus) {
-    const result = applyAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
+    const result = imagineAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
     return result.ok ? result.state : next;
   }
   const targetId = [...attacks.pieceIds].sort(
     (left, right) => targetScore(next, right) - targetScore(next, left) || left.localeCompare(right),
   )[0];
   if (targetId) {
-    const result = applyAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
+    const result = imagineAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
     if (result.ok) next = result.state;
   }
   return next;
@@ -771,7 +771,7 @@ const powerTargetValue = (piece: BoardPiece): number => {
 
 /** Descarta el pago de un poder que solo agota Esencia y marca su uso. */
 const powerChangesBattle = (state: MatchState, action: GameAction): boolean => {
-  const outcome = applyAction(state, action);
+  const outcome = imagineAction(state, action);
   if (!outcome.ok) return false;
   const signature = (position: MatchState) => JSON.stringify({
     players: Object.values(position.players).map((player) => Object.fromEntries(
@@ -840,7 +840,7 @@ const choosePowerAction = (state: MatchState, me: PlayerId): GameAction | undefi
   // Ysolde: un Campeón gratis de coste 4 o menos con una Gesta; cuanto antes, mejor.
   if (efecto('commander-ysolde-call')) {
     const action: GameAction = { type: 'commander-power', playerId: me };
-    return applyAction(state, action).ok ? action : undefined;
+    return imagineAction(state, action).ok ? action : undefined;
   }
   // Corvan: se cobra una pieza que valga la pena, o descarga antes de seguir pagando su propio precio.
   if (efecto('commander-corvan-reckoning')) {
@@ -928,7 +928,7 @@ const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefi
   let best: { action: GameAction; value: number } | undefined = decision.optional ? { action: skip, value: score(state) } : undefined;
   for (const option of decisionOptions(state, decision)) {
     const action: GameAction = { type: 'resolve-choice', playerId: me, decisionId: decision.id, ...option };
-    const result = applyAction(state, action);
+    const result = imagineAction(state, action);
     if (!result.ok) continue;
     const mistValue = decision.kind === 'mist' ? result.state.board.reduce((sum, piece) => {
       if (CARD_BY_ID[piece.cardId]?.type !== 'unit' || !result.state.mist?.some((marker) => marker.position.x === piece.position.x && marker.position.y === piece.position.y)) return sum;
@@ -958,7 +958,7 @@ const chooseSparkAction = (state: MatchState, me: PlayerId, tactical = false): G
       : [undefined];
     for (const target of options) {
       const action: GameAction = { type: 'choose-spark', playerId: me, face, target };
-      const result = applyAction(state, action);
+      const result = imagineAction(state, action);
       if (!result.ok) continue;
       const next = result.state;
       const material = next.board.reduce((sum, piece) => sum + ((CARD_BY_ID[piece.cardId]?.attack ?? 0) * 2 + piece.currentHealth) * (piece.owner === me ? 1 : -1), 0);
@@ -1052,7 +1052,7 @@ export const chooseBaselineAiAction = (
   for (const gate of state.gates ?? []) {
     if (gate.owner !== me || gate.open || gate.toggledOnTurn === state.turn) continue;
     const action: GameAction = { type: 'toggle-gate', playerId: me, gateId: gate.id };
-    const opened = applyAction(state, action);
+    const opened = imagineAction(state, action);
     if (!opened.ok) continue;
     const gainsAttack = pieces.some((piece) => {
       const before = getValidAttacks(state, piece.instanceId);
@@ -1240,7 +1240,7 @@ const settleDecisions = (state: MatchState, me: PlayerId): MatchState => {
   let next = state;
   for (let guard = 0; guard < 12 && next.phase !== 'finished' && next.pendingDecisions?.[0]?.owner === me; guard += 1) {
     const choice = chooseBoardAction(next, me);
-    const chosen = choice ? applyAction(next, choice) : undefined;
+    const chosen = choice ? imagineAction(next, choice) : undefined;
     if (!chosen?.ok) break;
     next = chosen.state;
   }
@@ -1253,7 +1253,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
   let actions = 0;
   const resource = next.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');
   if (resource && !next.players[me].resourcePlayedThisTurn && !next.pendingSpark && !next.pendingDecisions?.length) {
-    const result = applyAction(next, { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId });
+    const result = imagineAction(next, { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId });
     if (result.ok) {
       next = result.state;
       actions += 1;
@@ -1265,7 +1265,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
     if (next.pendingDecisions?.length) {
       const choice = chooseBoardAction(next, me);
       if (!choice) break;
-      const chosen = applyAction(next, choice);
+      const chosen = imagineAction(next, choice);
       if (!chosen.ok) break;
       next = chosen.state;
       actions += 1;
@@ -1274,7 +1274,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
     if (next.pendingSpark) {
       const choice = chooseSparkAction(next, me);
       if (!choice) break;
-      const chosen = applyAction(next, choice);
+      const chosen = imagineAction(next, choice);
       if (!chosen.ok) break;
       next = chosen.state;
       actions += 1;
@@ -1282,7 +1282,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
     }
     const action = chooseCardAction(next, skipped, me);
     if (!action || action.type !== 'play-card') break;
-    const result = applyAction(next, action);
+    const result = imagineAction(next, action);
     if (!result.ok) {
       skipped.add(action.cardInstanceId);
     } else {
@@ -1303,7 +1303,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
   }
   next = settleDecisions(next, me);
   if (next.phase === 'finished') return next;
-  const ended = applyAction(next, { type: 'end-turn', playerId: me });
+  const ended = imagineAction(next, { type: 'end-turn', playerId: me });
   // «Al final de tu turno, escruta 1»: el turno no pasa hasta contestar.
   return ended.ok ? settleDecisions(ended.state, me) : next;
 };

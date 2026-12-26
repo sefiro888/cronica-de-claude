@@ -2,9 +2,10 @@ import { albaGrilleteAttackBonus } from './albaGrillete';
 import { corsairContinuousAttackBonus } from './corsarios';
 import { judgementAttackBonus } from './duna';
 import { isFurious } from './fimbul';
-import { hordeContinuousAttackBonus } from './horda';
+import { hordeContinuousAttackBonus, warCryBonus } from './horda';
 import { runoAttackBonus } from './kalevala';
 import { myceliumNetwork } from './mycelium';
+import { cardsWithPassive } from './passiveCards';
 import { hasGuard, pieceDefinition } from './pieceRules';
 import { speaksAs } from './pieceText';
 import { formationAttackBonus } from './tercios';
@@ -57,12 +58,43 @@ const auraBonus = (state: MatchState, piece: BoardPiece): number => {
   return bonus;
 };
 
+/** Cartas que, mientras están en la mesa, dan o quitan Ataque a OTRAS fichas. */
+const AURA_CARDS: ReadonlySet<string> = new Set([
+  ...cardsWithPassive('weaken-adjacent-enemies', 'horde-drummer-aura', 'horde-camp-drum'),
+  'general-de-los-mil-estandartes', 'capitan-de-infanteria', 'cabo-de-escuadra', 'el-pino-que-llega-al-cielo',
+  'escudero-del-alba', 'hjordis-portadora-del-fuego-de-invierno', 'el-sin-cuernos',
+]);
+
+/** Cartas cuyo propio Ataque cambia según cómo esté la mesa. */
+const WATCHFUL_CARDS: ReadonlySet<string> = new Set([
+  ...cardsWithPassive('furor-attack-bonus', 'mandate-attack-bonus', 'horda-attack-bonus', 'mycelium-large-network-attack',
+    'dwarf-adjacent-gate-attack', 'dwarf-closed-gate-attack', 'judgement-attack-bonus', 'horde-threshold-attack',
+    'horde-threshold-scaling', 'formation'),
+  'sir-edmar-el-perjuro', 'kyros-el-que-salio-del-laberinto', 'ghul-mak-el-desertor-de-la-horda',
+]);
+
+/** Cada mesa se mira una sola vez: nunca se modifica, se sustituye por otra. */
+const boardAuras = new WeakMap<MatchState['board'], boolean>();
+const hasAura = (board: MatchState['board']): boolean => {
+  let found = boardAuras.get(board);
+  if (found === undefined) {
+    found = board.some((piece) => AURA_CARDS.has(piece.cardId));
+    boardAuras.set(board, found);
+  }
+  return found;
+};
+
 /** Como `currentAttack`, pero sin recortar en cero: lo que se sume después parte de la cifra real. */
 export const standingAttack = (state: MatchState, piece: BoardPiece): number => {
   const card = pieceDefinition(piece);
   if (card?.attack === undefined) return 0;
   const own = card.attack + piece.attackModifier;
   if (card.type !== 'unit') return own;
+  // Lo corriente: ni esta carta mira la mesa ni nadie en ella le da o le quita. La IA
+  // pregunta esto por cada ficha y cada jugada que imagina; `attack.test.ts` vigila las listas.
+  if (!piece.grantedFormation && !WATCHFUL_CARDS.has(piece.cardId) && !hasAura(state.board)) {
+    return own + runoAttackBonus(state.players[piece.owner].runo ?? 0) + warCryBonus(state, piece) + corsairContinuousAttackBonus(state, piece);
+  }
   return own + ownBonus(state, piece, card) + auraBonus(state, piece)
     + runoAttackBonus(state.players[piece.owner].runo ?? 0) + formationAttackBonus(state, piece)
     + hordeContinuousAttackBonus(state, piece) + corsairContinuousAttackBonus(state, piece)

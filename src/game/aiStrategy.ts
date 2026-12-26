@@ -2,7 +2,7 @@ import { BOARD_SIZE, distanceToEnemyNexusRow, nexusRow } from './board'
 import { CARD_BY_ID } from './cards'
 import { canPayOffering, offeringOf } from './duna'
 import {
-  applyAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves,
+  imagineAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves,
   spellNeedsPiece, validSpellTargets,
 } from './engine'
 import { withUnseenRefill } from './unseenDraws'
@@ -398,7 +398,7 @@ export const planStrategicAction = (
   const simulate = (from: MatchState, action: GameAction) => {
     remaining -= 1
     studied += 1
-    const result = applyAction(from, action)
+    const result = imagineAction(from, action)
     return result.ok ? { ...withUnseenRefill(from, settleHandChoices(result.state), me), animations: [] } : undefined
   }
   // Tras robar se sigue pensando, pero solo con las cartas que ya estaban en la mano.
@@ -461,7 +461,7 @@ export const planStrategicAction = (
 
 /** ¿Cambia algo más que la Esencia gastada? Evita repetir jugadas que no hacen nada. */
 export const changesTheBattle = (state: MatchState, action: GameAction): boolean => {
-  const result = applyAction(state, action)
+  const result = imagineAction(state, action)
   if (!result.ok) return false
   const sign = (position: MatchState) => JSON.stringify([position.board, position.gates, position.mist, position.tileEffects,
     position.pendingDecisions, position.pendingSpark, position.mandate, position.sunkenUnits, position.extinction,
@@ -494,9 +494,9 @@ export const lethalAction = (state: MatchState, me: PlayerId): GameAction | unde
       : [...getValidMoves(now, instanceId)].sort((a, b) => distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y)).slice(0, 4)
     for (const to of walks) {
       const step: GameAction | undefined = to && { type: 'move', playerId: me, pieceId: instanceId, to }
-      const walked = step ? applyAction(now, step) : undefined
+      const walked = step ? imagineAction(now, step) : undefined
       if (step && !walked?.ok) continue
-      const hit = applyAction(walked?.ok ? walked.state : now, strike)
+      const hit = imagineAction(walked?.ok ? walked.state : now, strike)
       if (!hit.ok) continue
       first ??= step ?? strike
       now = { ...hit.state, animations: [] }
@@ -509,7 +509,7 @@ export const lethalAction = (state: MatchState, me: PlayerId): GameAction | unde
 
 /** Ganancia inmediata de una jugada según la valoración estratégica. */
 export const actionGain = (state: MatchState, action: GameAction, me: PlayerId, memory?: AiMemory, mood: StrategyMood = CALM): number => {
-  const result = applyAction(state, action)
+  const result = imagineAction(state, action)
   return result.ok ? strategicValue(withUnseenRefill({ ...state, animations: [] }, result.state, me), me, memory, mood) - strategicValue(state, me, memory, mood) : Number.NEGATIVE_INFINITY
 }
 

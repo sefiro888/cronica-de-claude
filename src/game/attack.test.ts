@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentAttack, isChallenge } from './attack';
+import { currentAttack, isChallenge, standingAttack } from './attack';
 import { CARD_BY_ID } from './cards';
 import { cast, endTurn, field, find, get, hit, unit } from './cardTestKit';
 import { previewAttackPiece } from './engine';
@@ -52,6 +52,44 @@ describe('el Ataque de ahora', () => {
     const defending = table(entry, 'ai');
     expect(previewAttackPiece(defending, 'd', 'x')?.retaliationToAttacker).toBe(expected);
     expect(40 - get(hit(defending, 'd', 'x'), 'd').currentHealth).toBe(expected);
+  });
+
+  /**
+   * `standingAttack` descarta deprisa a quien no mira la mesa ni tiene cerca a
+   * nadie que dé o quite Ataque. Si una carta nueva lo hace y no está en sus
+   * listas, aquí se nota: un Escudero en la otra punta, que no toca a nadie,
+   * obliga a echar la cuenta entera y las dos cifras tienen que ser la misma.
+   */
+  const everyBonus = field({ faction: 'orcos', state: { ...gate(4, 4), mandate: 'player' },
+    player: { commanderId: 'kaela-voz-caldera', trophies: 12, infamia: 12, runo: 4, sunCount: 9 } });
+  const witness = foe('testigo', 'escudero-del-alba', 7, 0);
+  const attackBeside = (subject: BoardPiece, ...others: readonly BoardPiece[]): readonly [number, number] => [
+    standingAttack({ ...everyBonus, board: [subject, ...others] }, subject), standingAttack({ ...everyBonus, board: [subject, ...others, witness] }, subject)];
+
+  it('el atajo no se deja a nadie que dé o quite Ataque a otra', () => {
+    const subjects = ['oso-otso', 'vesna-la-que-apaga-velas', 'rufian-de-primera-linea', 'cisne-de-tuonela', 'hongos-corredor-del-estanque', 'zombi-contagiado',
+      'enanos-heraldo-del-porton', 'jinete-de-jabali'].map((id) => mine('x', id, 3, 4));
+    const wrong: string[] = [];
+    for (const card of Object.values(CARD_BY_ID)) {
+      if (card.type !== 'unit' && card.type !== 'structure') continue;
+      for (const subject of subjects) for (const other of [mine('y', card.id, 3, 5), foe('y', card.id, 3, 3)]) {
+        const [quick, whole] = attackBeside(subject, other);
+        if (quick !== whole) wrong.push(`${card.name} junto a ${subject.cardId}: ${quick} y no ${whole}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('el atajo no se deja a nadie cuyo Ataque dependa de la mesa', () => {
+    const wrong: string[] = [];
+    for (const card of Object.values(CARD_BY_ID)) {
+      if (card.type !== 'unit') continue;
+      for (const extra of [{}, { currentHealth: 1 }, { grantedFormation: true as const }, { gesta: 9 }]) {
+        const [quick, whole] = attackBeside(mine('x', card.id, 3, 4, extra), mine('a', 'oso-otso', 3, 5), mine('b', card.id, 2, 4), foe('c', 'oso-otso', 3, 3));
+        if (quick !== whole) wrong.push(`${card.name}: ${quick} y no ${whole}`);
+      }
+    }
+    expect(wrong).toEqual([]);
   });
 
   it('en silencio se pierde lo propio; un aura silenciada deja de contar', () => {

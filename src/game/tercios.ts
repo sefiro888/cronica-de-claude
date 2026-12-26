@@ -43,7 +43,7 @@ export const formationAttackBonus = (state: MatchState, piece: BoardPiece): numb
 };
 
 /** Las únicas cartas que dan Vida a otras mientras están en mesa. Sin ninguna, no hay nada que sumar. */
-const HEALTH_AURAS: ReadonlySet<string> = new Set(['fragua-de-ilmarinen', 'el-pino-que-llega-al-cielo', 'fuerte-de-estrella', 'faro-del-juramento']);
+export const HEALTH_AURAS: ReadonlySet<string> = new Set(['fragua-de-ilmarinen', 'el-pino-que-llega-al-cielo', 'fuerte-de-estrella', 'faro-del-juramento']);
 
 export const continuousHealthBonus = (state: MatchState, piece: BoardPiece): number => {
   const card = CARD_BY_ID[piece.cardId];

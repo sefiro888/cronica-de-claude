@@ -1,6 +1,6 @@
 import { distanceToEnemyNexusRow } from './board'
 import { CARD_BY_ID } from './cards'
-import { applyAction, getValidAttacks, getValidMoves, previewAttackNexus } from './engine'
+import { imagineAction, getValidAttacks, getValidMoves, previewAttackNexus } from './engine'
 import { settleHandChoices } from './aiChoices'
 import { formationAttackBonus } from './tercios'
 import { textActive } from './pieceText'
@@ -24,7 +24,7 @@ const opponent = (seat: PlayerId): PlayerId => seat === 'player' ? 'ai' : 'playe
 export const replyNexusDamage = (
   from: MatchState, me: PlayerId,
   simulate: (state: MatchState, action: GameAction) => MatchState | undefined = (state, action) => {
-    const result = applyAction(state, action)
+    const result = imagineAction(state, action)
     return result.ok ? { ...settleHandChoices(result.state), animations: [] } : undefined
   },
 ): { readonly total: number; readonly winner?: PlayerId; readonly nexusHealth: number } | undefined => {
