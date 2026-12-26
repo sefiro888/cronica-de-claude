@@ -6,6 +6,7 @@ import { CARD_BY_ID } from './cards';
 import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
 import {
+  applyAction,
   imagineAction,
   canPlayHandCard,
   canStrikeNexus,
@@ -717,7 +718,7 @@ const actWithPiece = (state: MatchState, pieceId: string, me: PlayerId): MatchSt
   let next = state;
   let attacks = getValidAttacks(next, pieceId);
   if (attacks.canAttackNexus) {
-    const result = imagineAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
+    const result = applyAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
     return result.ok ? result.state : next;
   }
   if (attacks.pieceIds.length > 0) {
@@ -725,25 +726,25 @@ const actWithPiece = (state: MatchState, pieceId: string, me: PlayerId): MatchSt
       (left, right) => targetScore(next, right) - targetScore(next, left) || left.localeCompare(right),
     )[0];
     if (targetId) {
-      const result = imagineAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
+      const result = applyAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
       return result.ok ? result.state : next;
     }
   }
   const move = chooseMove(next, pieceId, me);
   if (move) {
-    const result = imagineAction(next, { type: 'move', playerId: me, pieceId, to: move });
+    const result = applyAction(next, { type: 'move', playerId: me, pieceId, to: move });
     if (result.ok) next = result.state;
   }
   attacks = getValidAttacks(next, pieceId);
   if (attacks.canAttackNexus) {
-    const result = imagineAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
+    const result = applyAction(next, { type: 'attack-nexus', playerId: me, attackerId: pieceId });
     return result.ok ? result.state : next;
   }
   const targetId = [...attacks.pieceIds].sort(
     (left, right) => targetScore(next, right) - targetScore(next, left) || left.localeCompare(right),
   )[0];
   if (targetId) {
-    const result = imagineAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
+    const result = applyAction(next, { type: 'attack-piece', playerId: me, attackerId: pieceId, defenderId: targetId });
     if (result.ok) next = result.state;
   }
   return next;
@@ -1240,7 +1241,7 @@ const settleDecisions = (state: MatchState, me: PlayerId): MatchState => {
   let next = state;
   for (let guard = 0; guard < 12 && next.phase !== 'finished' && next.pendingDecisions?.[0]?.owner === me; guard += 1) {
     const choice = chooseBoardAction(next, me);
-    const chosen = choice ? imagineAction(next, choice) : undefined;
+    const chosen = choice ? applyAction(next, choice) : undefined;
     if (!chosen?.ok) break;
     next = chosen.state;
   }
@@ -1253,7 +1254,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
   let actions = 0;
   const resource = next.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');
   if (resource && !next.players[me].resourcePlayedThisTurn && !next.pendingSpark && !next.pendingDecisions?.length) {
-    const result = imagineAction(next, { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId });
+    const result = applyAction(next, { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId });
     if (result.ok) {
       next = result.state;
       actions += 1;
@@ -1265,7 +1266,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
     if (next.pendingDecisions?.length) {
       const choice = chooseBoardAction(next, me);
       if (!choice) break;
-      const chosen = imagineAction(next, choice);
+      const chosen = applyAction(next, choice);
       if (!chosen.ok) break;
       next = chosen.state;
       actions += 1;
@@ -1274,7 +1275,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
     if (next.pendingSpark) {
       const choice = chooseSparkAction(next, me);
       if (!choice) break;
-      const chosen = imagineAction(next, choice);
+      const chosen = applyAction(next, choice);
       if (!chosen.ok) break;
       next = chosen.state;
       actions += 1;
@@ -1282,7 +1283,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
     }
     const action = chooseCardAction(next, skipped, me);
     if (!action || action.type !== 'play-card') break;
-    const result = imagineAction(next, action);
+    const result = applyAction(next, action);
     if (!result.ok) {
       skipped.add(action.cardInstanceId);
     } else {
@@ -1303,7 +1304,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
   }
   next = settleDecisions(next, me);
   if (next.phase === 'finished') return next;
-  const ended = imagineAction(next, { type: 'end-turn', playerId: me });
+  const ended = applyAction(next, { type: 'end-turn', playerId: me });
   // «Al final de tu turno, escruta 1»: el turno no pasa hasta contestar.
   return ended.ok ? settleDecisions(ended.state, me) : next;
 };

@@ -61,7 +61,8 @@ describe('Colosos jugables', () => {
 
   it('la IA completa turnos de una partida con Colosos', () => {
     let state = createMatch(colosos, opponent, 31);
-    for (let i = 0; i < 100 && !state.winner; i += 1) {
+    // Con esta IA, la de los partidos simulados de la Liga, una partida dura entre 35 y 142 turnos: el tope solo caza la que no acaba nunca.
+    for (let i = 0; i < 200 && !state.winner; i += 1) {
       const next = runAiTurn(state, state.activePlayer);
       expect(next.turn > state.turn || Boolean(next.winner), `turno ${state.turn}; fase ${next.phase}; pendientes ${JSON.stringify(next.pendingDecisions)}`).toBe(true);
       state = next;
