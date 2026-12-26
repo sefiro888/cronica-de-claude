@@ -60,11 +60,9 @@ El tirano de las marismas · 7/7
   mata, mata+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 Hatzegopteryx de la isla · 6/5
-  «Volador. Superdepredador. Puede atacar a cualquier Cría o unidad de coste 2 o menos del tablero, sin importar la distancia.»
+  «Volador. Superdepredador.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → yo.vida -1
   mata, mata+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
-  tira de lejos, tira de lejos+ → solo se puede gracias a su texto
-  tira una aliada, tira una aliada+, cae la torre, cae la torre+, cae una infectada, cae una infectada+ → yo.puede atacar +1
 
 Estampida del rebaño · hechizo
   «Cada Herbívoro aliado puede moverse hasta 2 casillas en línea recta. Inflige 2 de daño a cada unidad enemiga contra la que choque, y se detiene ahí.»

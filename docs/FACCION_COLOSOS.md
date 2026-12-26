@@ -391,7 +391,8 @@ se rehace desde sus Nidos y sus criaturas pequeñas.
 #### `hatzegopteryx-de-la-isla`
 - **Tipo**: Unidad — Cazador · Pterosaurio · **Rareza**: Mítica · **Coste**: 3 gen + 1 ámbar
 - **ATQ/VID**: 5/4 · **Alcance** 1 · **Movimiento** 3
-- **Reglas**: Volador. Superdepredador. Puede atacar a cualquier Cría o unidad de coste 2 o menos del tablero, sin importar la distancia.
+- **Reglas**: Volador. Superdepredador.
+- **Cambio del 26 de diciembre de 2026** (decisión del propietario): ya no ataca a cualquier distancia. Podía cazar a toda Cría o unidad de coste 2 o menos del tablero sin acercarse; ahora solo golpea a la casilla de al lado, como marca su Alcance.
 - **Sabor**: «En su isla no había nada más grande. Caminaba. Volaba cuando le apetecía.»
 - **Inspiración**: *Hatzegopteryx*, el superdepredador de la antigua isla de Hațeg (Rumanía).
 - **Prompt**: *ARCHIVO: hatzegopteryx-de-la-isla. Un pterosaurio colosal, alto como una jirafa, apoyado a cuatro patas en el borde de un acantilado con las alas plegadas, mirando hacia abajo, hacia una manada de dinosaurios pequeños en el valle. Su pico enorme y robusto. Viento que mueve la hierba. Visto desde detrás y un poco por encima, el valle entero abajo. Sol bajo de atardecer. Paleta Colosos.*

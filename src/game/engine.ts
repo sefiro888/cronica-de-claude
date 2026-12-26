@@ -859,9 +859,6 @@ const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: Board
   // Un golpe cuerpo a cuerpo no atraviesa el hueco entre cubierta y puente.
   if (state.boardLayout === 'goblin-illustrated' && range === 1 && targetDistance === 1
     && !hasKeyword(attacker, 'flying') && !goblinRouteConnected(attacker.position, defender.position)) return false;
-  if (definition.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-sky-hunter')
-    && pieceDefinition(defender)?.type === 'unit'
-    && (isHatchling(defender) || totalCardCost(CARD_BY_ID[defender.cardId]!) <= 2)) return true;
   // Forja — la Artillera de Riel no dispara a bocajarro: tiene alcance MÍNIMO
   // además de máximo, que es lo que la obliga a mantener las distancias.
   const minRange = definition.effects.find(

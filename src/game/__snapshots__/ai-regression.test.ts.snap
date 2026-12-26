@@ -55,7 +55,7 @@ exports[`banco de regresión de la IA por facción > colosos 1`] = `
     "shadow": 35,
   },
   "rival": "shadow",
-  "turn": 44,
+  "turn": 48,
   "winner": "ai",
 }
 `;

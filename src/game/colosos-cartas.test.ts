@@ -152,9 +152,11 @@ describe('Colosos · unidades', () => {
     expect(targets(board('dimetrodon-vela-del-permico'), 'x')).toEqual(['igua']);
   });
 
-  it('Hatzegopteryx alcanza en todo el tablero a las Crías y a las de coste 2 o menos', () => {
-    const board = colosos({ board: [mine('h', 'hatzegopteryx-de-la-isla', 0, 7), foe('cria', 'cria-de-herbivoro', 7, 0), foe('barata', 'raptor-emplumado', 5, 1), foe('cara', 'dimetrodon-vela-del-permico', 4, 1), wall('muro', 2, 1)] });
-    expect([...targets(board, 'h')].sort()).toEqual(['barata', 'cria']);
+  // Llegaba a cualquier Cría o unidad pequeña del tablero y no había dónde esconderse de ella: el propietario la dejó en la casilla de al lado.
+  it('Hatzegopteryx solo golpea a la casilla de al lado, también a las Crías y a las pequeñas', () => {
+    const board = colosos({ board: [mine('h', 'hatzegopteryx-de-la-isla', 3, 4), foe('cria', 'cria-de-herbivoro', 7, 0), foe('barata', 'raptor-emplumado', 3, 2),
+      foe('diagonal', 'raptor-emplumado', 4, 3), foe('vecina', 'cria-de-herbivoro', 3, 3), foe('cara', 'dimetrodon-vela-del-permico', 2, 4)] });
+    expect([...targets(board, 'h')].sort()).toEqual(['cara', 'vecina']);
   });
 
   it('Dimetrodon gana +1 solo si empieza el turno sin otra unidad aliada al lado', () => {

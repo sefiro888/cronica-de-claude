@@ -10,6 +10,15 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    date: '26 de diciembre de 2026',
+    title: 'Los cazadores tienen que acercarse',
+    items: [
+      'Hatzegopteryx de la Isla ya no ataca desde cualquier punto del tablero. Vuela lejos y pega fuerte, pero solo golpea a la casilla de al lado.',
+      'Tu rival tarda un tercio menos en pensar cada jugada: se nota sobre todo con la mesa llena.',
+      'Las ilustraciones de la mesa pesan menos y las batallas cargan antes. Al abrir una carta la sigues viendo a tamaño completo.',
+    ],
+  },
+  {
     date: '25 de diciembre de 2026',
     title: 'Cada carta hace lo que dice',
     items: [

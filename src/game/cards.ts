@@ -4505,7 +4505,7 @@ const colososCards: readonly CardDefinition[] = colososData.map((entry) => {
     'repenomamo-ladron-de-huevos': 'colosos-double-vs-nest', 'proa-de-teruel': 'colosos-protect-herbivore',
     'lohuecosuco-de-la-orilla': 'colosos-ambush', 'europejara-de-cresta': 'colosos-after-attack-move',
     'rana-del-diablo': 'colosos-small-prey', 'sanajeh-la-que-espera-en-el-nido': 'colosos-nest-hunter',
-    'lohuecotitan-el-gigante-de-cuenca': 'colosos-shelter', 'hatzegopteryx-de-la-isla': 'colosos-sky-hunter',
+    'lohuecotitan-el-gigante-de-cuenca': 'colosos-shelter',
     'estampida-del-rebano': 'colosos-stampede', 'bajo-los-helechos': 'colosos-hide',
     'la-caza-en-manada': 'colosos-pack-hunt', 'el-ambar-que-atrapa': 'colosos-amber-lock',
     'el-mosasaurio-emerge': 'colosos-edge-kill', 'la-ley-del-mas-grande': 'colosos-sacrifice-buff',
