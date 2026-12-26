@@ -295,7 +295,7 @@ exports[`banco de regresión de la IA por facción > shadow 1`] = `
     "sol": 35,
   },
   "rival": "sol",
-  "turn": 76,
+  "turn": 80,
   "winner": "ai",
 }
 `;
@@ -303,11 +303,11 @@ exports[`banco de regresión de la IA por facción > shadow 1`] = `
 exports[`banco de regresión de la IA por facción > sol 1`] = `
 {
   "nexus": {
-    "kalevala": 29,
+    "kalevala": 26,
     "sol": 0,
   },
   "rival": "kalevala",
-  "turn": 26,
+  "turn": 34,
   "winner": "ai",
 }
 `;

@@ -1,5 +1,6 @@
 import { CARD_BY_ID } from './cards'
-import { imagineAction, decisionOptions } from './engine'
+import { currentAttack } from './attack'
+import { imagineAction, decisionOptions, sacrificeCandidates } from './engine'
 import type { BoardDecision, BoardPiece, CardInstance, GameAction, MatchState, PlayerId } from './types'
 
 /**
@@ -43,6 +44,18 @@ export const allyFavour = (state: MatchState, decision: BoardDecision, piece: Bo
   if (decision.reason === 'ally-shield') return attack + foes * 2 - (piece.statuses.some(({ kind }) => kind === 'shielded') ? 20 : 0)
   if (decision.reason === 'ally-petardazo') return foes * 4 - (beside.length - foes) * 3 - piece.currentHealth
   return 0
+}
+
+/**
+ * A quién entrega la IA para pagar un Sacrificio, de la que menos duele a la
+ * que más: antes las que dan algo al caer y las que este turno ya han hecho lo
+ * suyo; lo último, un cuerpo entero que todavía puede golpear.
+ */
+export const sacrificeOrder = (state: MatchState, me: PlayerId): readonly BoardPiece[] => {
+  const price = (piece: BoardPiece): number => currentAttack(state, piece) + piece.currentHealth
+    - (CARD_BY_ID[piece.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id.startsWith('on-sacrifice')) ? 4 : 0)
+    - (piece.attackedThisTurn ? 1 : 0)
+  return [...sacrificeCandidates(state, me)].sort((a, b) => price(a) - price(b) || a.instanceId.localeCompare(b.instanceId))
 }
 
 const choiceFor = (decision: BoardDecision) => ({ type: 'resolve-choice' as const, playerId: decision.owner, decisionId: decision.id })

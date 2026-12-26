@@ -34,10 +34,16 @@ interface SelectionPanelProps {
     readonly affordable: boolean
     readonly onToggle: () => void
   }
+  /** Quinto Sol — Sacrificio: tus unidades, de menos a más Vida, y la que caerá al jugar la carta. */
+  sacrifice?: {
+    readonly chosen: string
+    readonly options: readonly { readonly id: string; readonly name: string; readonly attack: number; readonly health: number }[]
+    readonly onChoose: (id: string) => void
+  }
 }
 
 /** Panel lateral derecho: detalle de la carta o unidad activa y la guía de acción. */
-export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, canCast, onCast, offering }: SelectionPanelProps) {
+export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, canCast, onCast, offering, sacrifice }: SelectionPanelProps) {
   return (
     <section className={`${styles.panelSection} ${styles.context}`} data-empty={!card || undefined}>
       <span className={styles.panelLabel}>{heading}</span>
@@ -88,6 +94,22 @@ export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, 
             ? offering.health < offering.rivalHealth ? ' Juicio ya se cumple.' : ' El pago cumple Juicio.'
             : ' Con ese pago, Juicio sigue inactivo.')}
         </p>
+      )}
+      {sacrifice && (
+        <div className={styles.sacrifice} role="group" aria-label="A quién sacrificas">
+          <strong>¿A quién sacrificas?</strong>
+          <small>Púlsala aquí o en el tablero. Cae al jugar la carta.</small>
+          <div className={styles.sacrificeList}>
+            {sacrifice.options.map((unit) => (
+              <button key={unit.id} type="button" className={styles.offering} aria-pressed={unit.id === sacrifice.chosen}
+                aria-label={`${unit.name}, ${unit.attack} de Ataque y ${unit.health} de Vida`}
+                data-paying={unit.id === sacrifice.chosen || undefined} onClick={() => sacrifice.onChoose(unit.id)}>
+                <span>{unit.id === sacrifice.chosen ? '◆ ' : '◇ '}{unit.name}</span>
+                <small>{unit.attack}/{unit.health}</small>
+              </button>
+            ))}
+          </div>
+        </div>
       )}
       {factionHint && <p className={styles.factionHint}>{factionHint}</p>}
       {hint && (

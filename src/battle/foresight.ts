@@ -17,11 +17,11 @@ const VERDICT_TONE: Readonly<Record<ImpactTone, PreviewVerdict['tone']>> = { har
  * enseñar el resultado sería mirar el futuro.
  */
 export const cardReach = (match: MatchState, me: PlayerId, card: CardDefinition, instanceId: string, aim: {
-  readonly position?: Position; readonly targetId?: string; readonly offering?: boolean
+  readonly position?: Position; readonly targetId?: string; readonly offering?: boolean; readonly sacrificeId?: string
 }): CastImpact | undefined => {
   if (isChancy(card)) return undefined
   const result = applyAction({ ...match, animations: [] }, {
-    type: 'play-card', playerId: me, cardInstanceId: instanceId, position: aim.position, offering: aim.offering,
+    type: 'play-card', playerId: me, cardInstanceId: instanceId, position: aim.position, offering: aim.offering, sacrificeId: aim.sacrificeId,
     target: aim.targetId ? { kind: 'piece', pieceId: aim.targetId } : { kind: 'none' },
   })
   if (!result.ok) return undefined

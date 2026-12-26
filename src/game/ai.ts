@@ -17,6 +17,7 @@ import {
   getValidDeploymentPositions,
   getValidMoves,
   getWorksPositions,
+  needsSacrifice,
   nexusOutOfReach,
   reactionBlockReason,
   spellNeedsPiece,
@@ -29,7 +30,7 @@ import { planManaPayment } from './mana';
 import { attackSinksDefender } from './kalevala';
 import { standingAttack } from './attack';
 import { sparkEffects } from './goblins';
-import { allyFavour, chooseHandAction, settleHandChoices } from './aiChoices';
+import { allyFavour, chooseHandAction, sacrificeOrder, settleHandChoices } from './aiChoices';
 import { leaderFavour, leaderPowerIsRipe } from './secondCommandersAi';
 import { spendTrophies, spoilsMoveValue } from './horda';
 import { dischargeLine, formationAttackBonus, hasDischarge } from './tercios';
@@ -299,15 +300,16 @@ const actionForCard = (state: MatchState, instance: CardInstance, me: PlayerId):
   // El campo solo se añade cuando de verdad se ofrenda: así las acciones de
   // las otras seis facciones salen exactamente igual que antes.
   const offering = shouldOffer(state, card, me) ? { offering: true } : {};
+  const tribute = needsSacrifice(card) ? { sacrificeId: sacrificeOrder(state, me)[0]?.instanceId } : {};
   if (card.type === 'unit' || card.type === 'structure') {
     const position = chooseDeployment(state, me, card);
     return position
-      ? { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, position, ...offering }
+      ? { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, position, ...offering, ...tribute }
       : undefined;
   }
   const target = targetForCard(state, card, me);
   if (spellNeedsPiece(card) && (!target || target.kind !== 'piece')) return undefined;
-  return { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, target, ...offering };
+  return { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, target, ...offering, ...tribute };
 };
 
 const chooseCardAction = (state: MatchState, skipped: ReadonlySet<string>, me: PlayerId, expired?: () => boolean): GameAction | undefined => {

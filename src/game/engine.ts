@@ -3269,7 +3269,7 @@ export const handCardBlockReason = (state: MatchState, playerId: PlayerId, card:
   const player = state.players[playerId];
   if (card.type === 'mana') return player.resourcePlayedThisTurn ? 'Ya has jugado una fuente este turno.' : undefined;
   if (!planManaPayment(player.resources, handCardCost(state, playerId, card, instance)).payable) return 'Falta Esencia disponible del tipo requerido.';
-  if (card.effects.some((effect) => effect.kind === 'sacrifice') && !hasSacrificeAvailable(state, playerId)) return 'Necesitas una unidad propia que sacrificar.';
+  if (needsSacrifice(card) && !hasSacrificeAvailable(state, playerId)) return 'Necesitas una unidad propia que sacrificar.';
   const trophyCost = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-spend-refresh-attacks');
   if (trophyCost?.kind === 'passive' && (player.trophies ?? 0) < (trophyCost.value ?? 5)) return 'No tienes suficientes Trofeos.';
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'dwarf-spell-gate') && !hasGateSpace(state, playerId)) return 'No hay espacio para otra puerta.';
@@ -3661,6 +3661,7 @@ export const playCard = (
   target?: SpellTarget,
   offering = false,
   sparkFace?: SparkFace,
+  sacrificeId?: string,
 ): ActionResult => {
   const turnError = validateTurn(state, playerId);
   if (turnError) return turnError;
@@ -3698,9 +3699,12 @@ export const playCard = (
   // Quinto Sol — Sacrificio: coste OBLIGATORIO, a diferencia de la Ofrenda de
   // Duna (que es opcional). Sin una unidad propia que ofrecer, ni siquiera se
   // llega a pagar la Esencia.
-  const requiresSacrifice = card.effects.some((effect) => effect.kind === 'sacrifice');
+  const requiresSacrifice = needsSacrifice(card);
   if (requiresSacrifice && !hasSacrificeAvailable(state, playerId)) {
     return fail(state, 'target-required', 'Necesitas una unidad propia que sacrificar para jugar esta carta.');
+  }
+  if (requiresSacrifice && sacrificeId !== undefined && !sacrificeCandidates(state, playerId).some((piece) => piece.instanceId === sacrificeId)) {
+    return fail(state, 'target-required', 'Solo puedes sacrificar una unidad tuya que esté en el tablero.');
   }
 
   const { cost, xiwangmuDiscount } = handCardPayment(state, playerId, card, instance);
@@ -3758,7 +3762,7 @@ export const playCard = (
     });
   }
   if (requiresSacrifice) {
-    next = performSacrifice(next, playerId);
+    next = performSacrifice(next, playerId, sacrificeId);
     if (next.phase === 'finished') return success(next);
   }
 
@@ -4617,23 +4621,31 @@ const applyHybrisGain = (state: MatchState, playerId: PlayerId, attackerId: stri
   return next;
 };
 
+/** Cartas que se pagan, además de con Esencia, entregando una unidad propia. */
+export const needsSacrifice = (card: CardDefinition): boolean => card.effects.some((effect) => effect.kind === 'sacrifice');
+
 /** ¿Tiene el jugador alguna unidad propia que ofrecer para pagar un Sacrificio? */
 const hasSacrificeAvailable = (state: MatchState, playerId: PlayerId): boolean =>
   state.board.some((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit');
 
+/** A quién se puede sacrificar, de menos a más Vida: la primera es la que cae si nadie elige. */
+export const sacrificeCandidates = (state: MatchState, playerId: PlayerId): readonly BoardPiece[] => state.board
+  .filter((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit')
+  .sort((left, right) => left.currentHealth - right.currentHealth || left.instanceId.localeCompare(right.instanceId));
+
 /**
- * Quinto Sol — Sacrificio: destruye la unidad propia más expuesta (menos
- * Vida) para pagar el coste adicional de la carta que se está jugando.
+ * Quinto Sol — Sacrificio: destruye la unidad propia elegida (o, si nadie
+ * eligió, la de menos Vida) para pagar el coste adicional de la carta que se
+ * está jugando.
  * Dispara sus dos dependencias: los «cuando esta unidad es sacrificada» de
  * la propia víctima, y la Cuenta del Sol del jugador (el Sacerdote del
  * Templo Mayor la duplica mientras esté en juego). Se resuelve ANTES que la
  * carta que se está pagando, así que sus efectos de entrada ya ven la
  * Cuenta actualizada.
  */
-const performSacrifice = (state: MatchState, playerId: PlayerId): MatchState => {
-  const victim = state.board
-    .filter((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit')
-    .sort((left, right) => left.currentHealth - right.currentHealth || left.instanceId.localeCompare(right.instanceId))[0];
+const performSacrifice = (state: MatchState, playerId: PlayerId, chosenId?: string): MatchState => {
+  const candidates = sacrificeCandidates(state, playerId);
+  const victim = candidates.find((piece) => piece.instanceId === chosenId) ?? candidates[0];
   if (!victim) return state;
   const victimCard = pieceDefinition(victim)!;
   let next = destroyPiece(state, victim.instanceId, playerId, victimCard.vfx.impactEffect, undefined, victimCard);
@@ -5974,7 +5986,7 @@ const applyActionBase = (state: MatchState, action: GameAction): ActionResult =>
     case 'play-resource':
       return playResource(state, action.playerId, action.cardInstanceId);
     case 'play-card':
-      return playCard(state, action.playerId, action.cardInstanceId, action.position, action.target, action.offering);
+      return playCard(state, action.playerId, action.cardInstanceId, action.position, action.target, action.offering, undefined, action.sacrificeId);
     case 'move':
       return movePiece(state, action.playerId, action.pieceId, action.to);
     case 'break-obstacle':

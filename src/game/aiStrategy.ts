@@ -2,11 +2,11 @@ import { BOARD_SIZE, distanceToEnemyNexusRow, nexusRow } from './board'
 import { CARD_BY_ID } from './cards'
 import { canPayOffering, offeringOf } from './duna'
 import {
-  imagineAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves,
+  imagineAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves, needsSacrifice,
   spellNeedsPiece, validSpellTargets,
 } from './engine'
 import { withUnseenRefill } from './unseenDraws'
-import { settleHandChoices } from './aiChoices'
+import { sacrificeOrder, settleHandChoices } from './aiChoices'
 import { currentAttack } from './attack'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
 import { givesCover, isBlocked } from './terrain'
@@ -287,9 +287,12 @@ const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlyS
     seen.add(instance.cardId)
     const offering = offeringOf(card)
     for (const paid of offering !== undefined && canPayOffering(state, me, offering) ? [false, true] : [false]) {
-      const action: Extract<GameAction, { type: 'play-card' }> = { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId, ...(paid ? { offering: true } : {}) }
+      // Quinto Sol: a quién se entrega también se piensa, pero sin probar cada casilla con cada una.
+      const [victim, ...others] = needsSacrifice(card) ? sacrificeOrder(state, me).slice(0, 3).map((piece) => piece.instanceId) : []
+      const action: Extract<GameAction, { type: 'play-card' }> = { type: 'play-card', playerId: me, cardInstanceId: instance.instanceId,
+        ...(paid ? { offering: true } : {}), ...(victim ? { sacrificeId: victim } : {}) }
       if (card.type === 'instant') {
-        if (!spellNeedsPiece(card)) spells.push({ ...action, target: { kind: 'none' as const } })
+        if (!spellNeedsPiece(card)) for (const sacrificeId of [victim, ...others]) spells.push({ ...action, ...(sacrificeId ? { sacrificeId } : {}), target: { kind: 'none' as const } })
         else for (const target of validSpellTargets(state, me, card)) spells.push({ ...action, target: { kind: 'piece' as const, pieceId: target.instanceId } })
         continue
       }
@@ -300,6 +303,7 @@ const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlyS
       const close = [...cells].sort((a, b) => lure(a) - lure(b) || offCentre(a) - offCentre(b)).slice(0, 3)
       const far = [...cells].sort((a, b) => lure(b) - lure(a) || offCentre(a) - offCentre(b)).slice(0, 2)
       for (const position of new Set([...ahead, ...close, ...far])) deploys.push({ ...action, position })
+      if (ahead[0]) for (const sacrificeId of others) deploys.push({ ...action, sacrificeId, position: ahead[0] })
     }
   }
   for (const piece of state.board) {

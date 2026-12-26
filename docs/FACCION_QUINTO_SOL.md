@@ -45,7 +45,8 @@ selva ni de exploradores: la ciudad está encalada, viva y llena de gente.
 ### Sacrificio
 
 > **Sacrificio** — Algunas cartas piden, como coste adicional, destruir una
-> unidad aliada. Si no tienes ninguna, la carta no se puede jugar.
+> unidad aliada **a tu elección**. Si no tienes ninguna, la carta no se puede
+> jugar. (Hasta el 26 de diciembre de 2026 caía siempre la de menos Vida.)
 
 Es la mecánica insignia y es un coste de verdad, no un adorno: le entregas al
 rival la ventaja de tablero que él estaba intentando conseguir, y a cambio

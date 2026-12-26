@@ -32,10 +32,12 @@ import {
   getValidDeploymentPositions,
   getValidMoves,
   mulliganOpeningHand,
+  needsSacrifice,
   planManaPayment,
   previewAttackNexus,
   incomingNexusDamage,
   previewAttackPiece,
+  sacrificeCandidates,
   healthOverPrinted,
   STARTER_DECKS,
   commanderForDeck,
@@ -882,6 +884,21 @@ export function BattlePage() {
     return result.state.animations.find((event) => event.effectId === 'olimpo-hybris-backlash' && event.targetId === `${ME}-nexus`)?.amount
   }, [match, ME])
   const offering = Boolean(selectedInstance && offeringFor === selectedInstance.instanceId && offeringAffordable)
+  /**
+   * Quinto Sol — Sacrificio: a quién se entrega para pagar la carta elegida.
+   * Va atado a esa carta por lo mismo que la Ofrenda. Hasta que se elige otra,
+   * cae la que tiene menos Vida.
+   */
+  const [tribute, setTribute] = useState<{ readonly handId: string; readonly pieceId: string }>()
+  const sacrificeOptions = useMemo(() => (match && match.activePlayer === ME && selectedCard && needsSacrifice(selectedCard)
+    ? sacrificeCandidates(match, ME) : []), [match, selectedCard, ME])
+  const sacrificeId = (sacrificeOptions.find((piece) => tribute?.handId === selectedInstance?.instanceId && piece.instanceId === tribute?.pieceId)
+    ?? sacrificeOptions[0])?.instanceId
+  const chooseSacrifice = (pieceId: string): boolean => {
+    if (!selectedInstance || !sacrificeOptions.some((piece) => piece.instanceId === pieceId)) return false
+    setTribute({ handId: selectedInstance.instanceId, pieceId })
+    return true
+  }
   const commander = player ? COMMANDER_BY_ID[player.commanderId] : undefined
   // Rival tapado: hasta su primer turno, la pantalla no sabe más que el jugador.
   const hiddenRival = preferences.opponentDeckId === HIDDEN_RIVAL && !room && !isTowerMatch && !isLeagueMatch && !lesson
@@ -1145,14 +1162,14 @@ export function BattlePage() {
       // Los hechizos con objetivo siguen pidiendo clic sobre la ficha: una
       // casilla vacía no les dice a quién apuntar.
       if (!isBoardCard(card)) return
-      if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: instanceId, position, target: { kind: 'none' }, offering })) {
+      if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: instanceId, position, target: { kind: 'none' }, offering, sacrificeId })) {
         finishSelection()
       }
     }
     // `offering` entra en las dependencias a propósito: sin él, marcar la
     // Ofrenda y soltar la carta arrastrándola la jugaría sin pagarla, en
     // silencio y sin que el jugador se enterase.
-  }, [player, match, ME, doAction, finishSelection, offering])
+  }, [player, match, ME, doAction, finishSelection, offering, sacrificeId])
 
   const consumeDragged = drag.consumeDragged
   const onHandSelect = useCallback((instanceId: string) => {
@@ -1241,8 +1258,9 @@ export function BattlePage() {
     // Pulsar la losa de un objetivo es pulsar el objetivo (ver hoveredOccupantId).
     const occupant = match?.board.find((piece) => piece.position.x === position.x && piece.position.y === position.y)
     if (occupant && match?.activePlayer === ME) {
+      if (chooseSacrifice(occupant.instanceId)) return
       if (selectedInstance && selectedCard && !isBoardCard(selectedCard)) {
-        if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'piece', pieceId: occupant.instanceId }, offering })) finishSelection()
+        if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'piece', pieceId: occupant.instanceId }, offering, sacrificeId })) finishSelection()
         return
       }
       if (selectedPiece && attacks.pieceIds.includes(occupant.instanceId)) {
@@ -1251,7 +1269,7 @@ export function BattlePage() {
       }
     }
     if (selectedInstance && selectedCard && isBoardCard(selectedCard)) {
-      if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, position, target: { kind: 'none' }, offering })) finishSelection()
+      if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, position, target: { kind: 'none' }, offering, sacrificeId })) finishSelection()
       return
     }
     if (works) {
@@ -1283,8 +1301,9 @@ export function BattlePage() {
         return
       }
     } else if (match.activePlayer === ME) {
+      if (chooseSacrifice(pieceId)) return
       if (selectedInstance && selectedCard && !isBoardCard(selectedCard)) {
-        if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'piece', pieceId }, offering })) finishSelection()
+        if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'piece', pieceId }, offering, sacrificeId })) finishSelection()
         return
       }
       if (selectedPiece && attacks.pieceIds.includes(pieceId)) {
@@ -1368,8 +1387,8 @@ export function BattlePage() {
       ? focusedCell && deployCells.find(({ x, y }) => x === focusedCell.x && y === focusedCell.y) : undefined
     const targetId = requiresPieceTarget(selectedCard) && spellAim && spellTargets.includes(spellAim) ? spellAim : undefined
     if (isBoardCard(selectedCard) ? !position : requiresPieceTarget(selectedCard) && !targetId) return undefined
-    return cardReach(match, ME, selectedCard, selectedInstance.instanceId, { position, targetId, offering })
-  }, [match, selectedCard, selectedInstance, selectedPlayable, queueBusy, cursorEnabled, ME, focusedCell, deployCells, spellAim, spellTargets, offering])
+    return cardReach(match, ME, selectedCard, selectedInstance.instanceId, { position, targetId, offering, sacrificeId })
+  }, [match, selectedCard, selectedInstance, selectedPlayable, queueBusy, cursorEnabled, ME, focusedCell, deployCells, spellAim, spellTargets, offering, sacrificeId])
   const pieceVerdicts = useMemo(() => {
     const verdicts = new Map<string, readonly PreviewVerdict[]>()
     for (const loss of focusedMovement?.losses ?? []) {
@@ -1387,8 +1406,9 @@ export function BattlePage() {
         detail: end ? `${factionPreview.route.length} de ${factionPreview.limit} casillas${factionPreview.falls ? ' · Cae' : ''}` : undefined }])
     }
     if (reach) for (const [id, marks] of reachVerdicts(reach)) if (!verdicts.has(id)) verdicts.set(id, marks)
+    if (sacrificeId && !queueBusy) verdicts.set(sacrificeId, [{ tone: 'kill', title: 'Sacrificada' }])
     return verdicts
-  }, [focusedMovement, factionPreview, reach])
+  }, [focusedMovement, factionPreview, reach, sacrificeId, queueBusy])
   const sure = useMemo(() => (match && !plan && !queueBusy && !canTakeMulligan(match, ME) ? sureAttacks(match, ME) : []), [match, plan, queueBusy, ME])
   const foresight = useMemo(() => (match && !queueBusy && !canTakeMulligan(match, ME) ? turnForesight(match, ME) : undefined), [match, queueBusy, ME])
 
@@ -1506,7 +1526,7 @@ export function BattlePage() {
 
   const playSelectedWithoutTarget = () => {
     if (!selectedInstance || !selectedCard) return
-    if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'none' } , offering })) finishSelection()
+    if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'none' }, offering, sacrificeId })) finishSelection()
   }
 
   const abandonMatch = () => {
@@ -2233,6 +2253,11 @@ export function BattlePage() {
               onToggle: () => setOfferingFor(
                 offering ? undefined : selectedInstance?.instanceId,
               ),
+            }}
+            sacrifice={sacrificeId === undefined || viewedBoardCard ? undefined : {
+              chosen: sacrificeId,
+              options: sacrificeOptions.map((piece) => ({ id: piece.instanceId, name: CARD_BY_ID[piece.cardId]?.name ?? 'Unidad', attack: currentAttack(match, piece), health: piece.currentHealth })),
+              onChoose: chooseSacrifice,
             }}
           />
           {selectedPiece && <DevourChoices

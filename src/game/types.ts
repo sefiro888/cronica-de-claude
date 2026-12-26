@@ -793,6 +793,8 @@ export type GameAction =
        * acción y no en la definición de la carta.
        */
       readonly offering?: boolean;
+      /** Quinto Sol — Sacrificio: a quién se entrega para pagarlo. Sin elegir, la unidad propia con menos Vida. */
+      readonly sacrificeId?: string;
     }
   | { readonly type: 'move'; readonly playerId: PlayerId; readonly pieceId: string; readonly to: Position }
   | {

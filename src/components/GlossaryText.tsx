@@ -75,7 +75,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'sacrificio-sol',
     terms: ['Sacrificio', 'Sacrificios'],
     label: 'Sacrificio',
-    definition: 'Quinto Sol. Efecto que se activa entregando algo propio (tu propia Vida o una unidad tuya) al jugar la carta. Cada Sacrificio suma a tu Cuenta del Sol.',
+    definition: 'Quinto Sol. Además de Esencia, la carta pide una unidad tuya, y eliges tú cuál: púlsala en el tablero antes de jugarla. Sin unidades no se puede jugar. Cada Sacrificio suma a tu Cuenta del Sol.',
   },
   {
     id: 'cuenta-del-sol',

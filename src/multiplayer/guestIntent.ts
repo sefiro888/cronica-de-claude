@@ -16,7 +16,7 @@ const action = z.discriminatedUnion('type', [
   z.object({ type: z.literal('choose-spark'), playerId: guest, face: z.enum(['cara', 'cruz']), target: target.optional() }).strict(),
   z.object({ type: z.literal('draw'), playerId: guest }).strict(),
   z.object({ type: z.literal('play-resource'), playerId: guest, cardInstanceId: id }).strict(),
-  z.object({ type: z.literal('play-card'), playerId: guest, cardInstanceId: id, position: position.optional(), target: target.optional(), offering: z.boolean().optional() }).strict(),
+  z.object({ type: z.literal('play-card'), playerId: guest, cardInstanceId: id, position: position.optional(), target: target.optional(), offering: z.boolean().optional(), sacrificeId: id.optional() }).strict(),
   z.object({ type: z.literal('move'), playerId: guest, pieceId: id, to: position }).strict(),
   z.object({ type: z.literal('attack-piece'), playerId: guest, attackerId: id, defenderId: id }).strict(),
   z.object({ type: z.literal('break-obstacle'), playerId: guest, attackerId: id, position }).strict(),
