@@ -13,6 +13,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) 
   for (const { faction, commanderId, power, unit, title } of CASES) {
     test(`${commanderId}: el poder pregunta a quién y lo cumple a ${width} × ${height}`, async ({ page }) => {
       const deck = STARTER_DECKS.find((candidate) => candidate.faction === faction)!
+      const source = deck.cards.find(({ cardId }) => CARD_BY_ID[cardId]?.type === 'mana')!.cardId
       const base = createMatch({ ...deck, commanderId }, STARTER_DECKS[0]!, 42)
       const board: BoardPiece[] = [2, 5].map((x, index) => ({
         instanceId: `mia-${index}`, cardId: unit, owner: 'player', position: { x, y: 5 }, currentHealth: CARD_BY_ID[unit]!.health!,
@@ -20,14 +21,14 @@ for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) 
       }))
       const match: MatchState = { ...base, turn: 5, activePlayer: 'player', terrain: [], board, players: { ...base.players, player: {
         ...base.players.player, mulliganTaken: true, nexusHealth: 20,
-        resources: Array.from({ length: 6 }, (_, n) => ({ instanceId: `r-${n}`, cardId: `fuente-${faction}`, faction, exhausted: false })),
+        resources: Array.from({ length: 6 }, (_, n) => ({ instanceId: `r-${n}`, cardId: source, faction, exhausted: false })),
       } } }
       await page.setViewportSize({ width, height })
-      await page.addInitScript(({ match, deckId }) => {
+      await page.addInitScript(({ match, deckId, leader }) => {
         localStorage.setItem('cronicas-nexo-howto-visto', '1')
-        localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { selectedDeckId: deckId, muted: true, reducedMotion: true, graphicsQuality: 'medium', confirmEndTurn: false }, version: 7 }))
+        localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { selectedDeckId: deckId, commanderByDeck: { [deckId]: leader }, muted: true, reducedMotion: true, graphicsQuality: 'medium', confirmEndTurn: false }, version: 7 }))
         localStorage.setItem('cronicas-nexo-match', JSON.stringify({ state: { match, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0 }, version: 2 }))
-      }, { match, deckId: deck.id })
+      }, { match, deckId: deck.id, leader: commanderId })
       await page.goto('/battle')
       await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
       await page.getByRole('button', { name: /Saltar guía/i }).click({ timeout: 2000 }).catch(() => {})

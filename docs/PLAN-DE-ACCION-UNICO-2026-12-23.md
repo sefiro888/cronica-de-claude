@@ -416,7 +416,7 @@ esquiva animada mentiría sobre lo que ha pasado.
 
 ## FASE 11 · Calidad y entrega
 
-- 🟡 11.1 (F92–F99) Calidad que se comprueba sola:
+- 🟢 11.1 (F92–F99) Calidad que se comprueba sola:
   - prueba de una partida completa contra la IA (hecha: `e2e/partida-completa.spec.ts`);
   - capturas de referencia por escenario (**hecho el 25 dic.**: 28 fotos a hora fija, `e2e/escenarios-referencia.spec.ts`);
   - versión visible en Ajustes;

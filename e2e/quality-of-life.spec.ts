@@ -79,7 +79,7 @@ test('modo foto muestra el aviso y bloquea el despliegue en el tablero', async (
   await board.click({ position: { x: 640, y: 380 } })
   await page.waitForTimeout(400)
   // La frase de la crónica, no la de las cartas de la mano que la llevan en su texto.
-  const deployed = page.getByText(/^[^.,:]+ entra en juego\.$/)
+  const deployed = page.getByText(/^[^.,:]+ entra en juego por \d+ de Esencia\.$/)
   await expect(deployed).toHaveCount(0)
 
   // Al salir, el mismo clic sí despliega la unidad seleccionada.
