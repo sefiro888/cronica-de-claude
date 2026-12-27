@@ -168,3 +168,21 @@ El propietario retira el bloque 9 del alcance. La ejecución anterior de Orden s
 ## Traspaso para Claude
 
 Las ampliaciones de efectos de catorce facciones quedaron en commits separados. Pasaron 1309 pruebas en 27 archivos. TRASPASO-CODEX-PARA-CLAUDE.md reúne los entregables y pendientes. El bloque 9 queda retirado del alcance.
+
+## 27 de diciembre · Encargo de imágenes, bloque 1
+
+Se generaron 22 láminas del bestiario a partir de las cartas de referencia con el generador integrado. Se extrajo el alfa del fondo magenta y se normalizaron los márgenes y la línea inferior con `tools/arte/preparar_laminas_bestiario.py`. Los maestros PNG están en `docs/arte-conceptual/bestiario` y los WebP de calidad 86 en `public/assets/bestiario`. La hoja `hoja-control.png` muestra las 22 siluetas sobre fondo claro y oscuro. La revisión visual de la hoja no mostró halos magenta evidentes.
+
+## 27 de diciembre · Encargo de imágenes, bloque 3
+
+Se compararon las dimensiones y el contenido de `art` y `art-full` para las 76 cartas de Orcos, Minotauros, Centauros, Enanos, Hongos y Corsarios. Tras incorporar el proyecto principal, 75 ya tenían láminas verticales. La única copia cuadrada restante era `corsarios-fuente-de-bruma` (1254 × 1254). Se amplió su escena del farol y la brújula a 1024 × 1536 y se guardó en `public/assets/cards/art-full/corsarios-fuente-de-bruma.webp`. Se conservó el arte cuadrado existente. No se modificó `src`.
+
+Verificación final de ambos bloques `npm run test` (3948 pruebas aprobadas, 11 omitidas), `npm run build` y `npm run lint` finalizaron con código 0. Se usó el generador de imágenes integrado con las cartas como referencia y las posturas de la tabla del encargo. Para Corsarios se pidió ampliar el farol, la brújula y el puerto nocturno a 2:3 conservando su paleta.
+
+## 27 de diciembre · Corrección de imágenes, bloques 1 y 3
+
+La corrección del proyecto principal sustituye el inventario anterior del bloque 3. Se regeneraron `oso-otso` y `monolito-viviente` sin alas. Se actualizaron sus maestros PNG, WebP con alfa y la hoja de control de las 22 siluetas.
+
+Se generaron las 61 láminas verticales de la lista corregida a partir de sus referencias. Se guardaron a 1024 × 1536 en `public/assets/cards/art-full` con los mismos identificadores. Se conservaron los cuadrados de `art`. Se revisaron las ampliaciones en hojas de contacto y las siluetas sobre fondo claro y oscuro. No se modificó `src`.
+
+Verificación de la corrección `build` y `lint` correctos. La batería general aprobó 3947 pruebas y agotó el tiempo de una prueba de miniaturas. La repetición aislada de `miniArt.test.ts` aprobó sus tres pruebas.

@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test'
 
 test('el bestiario se recorre de menor a mayor y vuelve al Atlas', async ({ page }) => {
   await page.setViewportSize({ width: 975, height: 810 })
-  // Aún no se anuncia en el Atlas: espera sus láminas de cuerpo entero.
   await page.goto('/atlas?bestiario=1')
   const plate = page.getByTestId('bestiario')
   await expect(plate).toBeVisible()
