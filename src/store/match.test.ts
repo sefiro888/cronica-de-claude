@@ -159,7 +159,7 @@ describe('store de partida: descripciones del historial', () => {
       history: [],
     })
     useMatchStore.getState().dispatch({ type: 'play-card', playerId: 'player', cardInstanceId: 'unit', position: { x: 3, y: 7 } })
-    expect(latest()).toBe('Sabueso de Brasa entra en juego.')
+    expect(latest()).toBe('Sabueso de Brasa entra en juego por 1 de Esencia.')
   })
 
   it('lanzar un hechizo sobre una unidad nombra a ambas cartas', () => {

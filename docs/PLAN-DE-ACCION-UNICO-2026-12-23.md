@@ -453,7 +453,8 @@ esquiva animada mentiría sobre lo que ha pasado.
 - 🟢 13.2 Cartas útiles para los dos: turnos en blanco, y diferencia de cartas entre un bando y el otro.
 - 🟢 13.3 Partidas que se deciden jugando: que ir perdiendo tenga remedio y ganar no sea una bola de nieve.
 - 🟢 13.4 Pueblos descolgados: revisar los que ganan mucho más o mucho menos que el resto, primero por fallos y textos y después por cifras.
-  Hecho: costes de 1 en 1 en pocas cartas por pueblo y diez mazos iniciales retocados. Conviene volver a medir cuando se añadan cartas.
+  Hecho dos veces: el 24 de diciembre y, con la mano de cinco, el 26: 27 de 28 pueblos ganan entre el 40 y el 60 % (de 38 a 60;
+  antes, de 19 a 81). Cambian 22 mazos y más de veinte líderes, sin abaratar criaturas. Volver a medir cuando se añadan cartas.
 - 🟢 13.5 Pensar tiene premio: comprobar que quien juega mejor gana casi siempre, con cualquier pueblo. **Medido el 24 de diciembre**: Difícil gana a Normal 2 de cada 3 y Normal a Fácil, 9 de cada 10; la IA normal es nueva.
 
 ---

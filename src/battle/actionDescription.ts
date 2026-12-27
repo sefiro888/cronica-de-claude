@@ -39,7 +39,11 @@ export const actionDescription = (state: MatchState, action: GameAction, events:
     const card = instance ? CARD_BY_ID[instance.cardId] : undefined
     const name = card?.name ?? 'Una carta'
     if (card?.effects.some((effect) => effect.kind === 'spark')) return `${name}: se lanza la Chispa.`
-    if (card && (card.type === 'unit' || card.type === 'structure')) return `${name} entra en juego.`
+    if (card && (card.type === 'unit' || card.type === 'structure')) {
+      // Se dice lo pagado: al ver aparecer una figura del rival, la duda es si le daba la Esencia.
+      const paid = events.find((event) => event.type === 'mana-flow')?.amount
+      return `${name} entra en juego${paid ? ` por ${paid} de Esencia` : ''}.`
+    }
     // Hechizo inmediato: se anuncia como tal (el usuario pedía que quedara
     // claro que ES un hechizo, no solo "se resuelve") y con la cifra real de
     // daño si la tuvo, sumando TODOS los objetivos (cubre efectos de área).

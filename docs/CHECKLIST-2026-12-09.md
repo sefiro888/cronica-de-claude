@@ -50,7 +50,7 @@ Reúne el plan de 22 mejoras, las [100 ideas visuales](100-IDEAS-VISUALES-2026-1
 
 ## Equilibrio y facciones
 38. 🟢 Medir el equilibrio de las 26 facciones
-39. 🟡 Subir a Enanos (2 %), Centauros (9 %), Corsarios (17 %) y Minotauros (19 %)
+39. 🟢 Subir a Enanos (2 %), Centauros (9 %), Corsarios (17 %) y Minotauros (19 %) — al 26 de diciembre: 38, 48, 48 y 60 %
 40. 🔴 Partidas humanas con las siete facciones nuevas
 41. 🟢 Mecánicas distintivas del dosier en vez de adaptaciones — Hongos (20), Corsarios (22), Enanos (20), Centauros (20), Minotauros (20) y Orcos (8) hechos. Publicado.
 42. 🔴 Revisar costes, curvas, textos e historias tras jugar
@@ -397,6 +397,18 @@ lista por prioridad: se pregunta al propietario antes de empezar cualquiera.
 322. 🟢 307 cartas con frase de relleno o repetida: cada una tiene la suya
 323. 🟢 El duelo decía que a una voladora solo la alcanzan voladoras o tiradores: no es verdad y ya no lo dice
 324. 🟢 El rival alterna a sus dos líderes, y repetir una batalla la repite con los mismos
-325. 🟡 Equilibrio con la mano de cinco: medido (de 19 % a 81 % según el pueblo), falta corregir mazos y líderes
-326. 🟡 La mesa deja de cargar láminas de medio mega: hecho en local, falta publicarlo
+325. 🟢 Equilibrio con la mano de cinco: 27 de 28 pueblos ganan entre el 40 y el 60 % (antes 9; de 19 a 81). Cambian 22 mazos y más de veinte líderes
+326. 🟢 La mesa deja de cargar láminas de medio mega
 327. 🔴 Jugar en navegador los 21 pueblos que faltan de la ronda
+328. 🟢 Hatzegopteryx de la Isla solo golpea a la casilla de al lado (pedido el 26 de diciembre)
+329. 🟢 El rival piensa cada jugada en dos tercios del tiempo de antes
+330. 🟢 En el Quinto Sol eliges tú a quién sacrificas
+331. 🟢 «Resolver carta» y las preguntas de la partida, siempre a la vista en el panel
+332. 🟢 Zeph y Márnak gastaban su poder sin que hiciera nada: ahora eliges a quién se lo das, y ningún poder se gasta en vano
+333. 🟢 El rival guarda el poder de su comandante para cuando le sirve
+334. 🟢 El rival sabe rodear a una herida con Grillete y cuenta las Gestas de Alba y la red de Hongos
+335. 🟢 Alba: Leyenda +2/+2 y cada Gesta cura 1 · Grillete: el precio por la cabeza se cobra una vez por turno
+336. 🟢 Batallas que no terminaban: una de cada diez con Fimbul, ahora menos de una de cada cien
+337. 🟢 «La IA saca figuras con poca Esencia» (aviso del 26 de diciembre): paga siempre; ahora se ve lo que cuesta cada jugada y el «+1» de quien juega segundo
+338. 🟢 Una prueba fija vigila que nadie juegue una carta sin pagarla
+339. 🟢 Las guías de seis pueblos pedían un poder que no servía de nada en su primer turno
