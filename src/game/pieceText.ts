@@ -15,7 +15,7 @@ export const textActive = (piece: BoardPiece): boolean => piece.desertedFrom ===
 export const speaksAs = (piece: BoardPiece, cardId: string): boolean => piece.cardId === cardId && textActive(piece);
 
 /** Lo que una ficha lleva de Vida por encima (o por debajo) de la impresa en su carta. */
-export const healthOverPrinted = (piece: BoardPiece): number => (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0)
+export const healthOverPrinted = (piece: BoardPiece): number => piece.commander ? 0 : (piece.formationHealthApplied ?? 0) + (piece.herdHealthApplied ?? 0)
   + (piece.myceliumHealthApplied ?? 0) + (piece.hordeHealthApplied ?? 0) + (piece.shelterHealthApplied ?? 0)
   + (piece.permanentHealthBonus ?? 0) - (piece.permanentHealthPenalty ?? 0);
 

@@ -1,5 +1,5 @@
 import {
-  CARD_BY_ID, STARTER_DECKS, applyAction, createMatch, decisionOptions, getValidAttacks, getValidDeploymentPositions,
+  BATTLE_CARD_BY_ID as CARD_BY_ID, STARTER_DECKS, applyAction, createMatch, decisionOptions, getValidAttacks, getValidDeploymentPositions,
   spellNeedsPiece, validSpellTargets, isAlbaChampion,
   type BoardPiece, type CardDefinition, type GameAction, type MatchState, type PlayerId, type Position,
 } from '../game'

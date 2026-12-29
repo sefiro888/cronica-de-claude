@@ -1,5 +1,5 @@
 import {
-  CARD_BY_ID,
+  BATTLE_CARD_BY_ID as CARD_BY_ID,
   canPlayHandCard,
   getValidAttacks,
   getValidMoves,

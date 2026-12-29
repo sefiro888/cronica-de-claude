@@ -190,7 +190,8 @@ describe('Colosos · unidades', () => {
     const first = hit(board, 'a', 'e');
     const back = atk('estegosaurio-guardian-de-las-placas');
     expect(life(first, 'a')).toBe(30 - 1 - back);
-    expect(life(hit(first, 'b', 'e'), 'b')).toBe(30 - back);
+    // El segundo golpe llega por el lado y la espina ya se gastó.
+    expect(life(hit(first, 'b', 'e'), 'b')).toBe(30);
     const pricked = hit(board, 'debil', 'e');
     expect(find(pricked, 'debil')).toBeUndefined();
     expect(life(pricked, 'e')).toBe(hp('estegosaurio-guardian-de-las-placas'));

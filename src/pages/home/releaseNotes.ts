@@ -9,6 +9,13 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { date: '30 de diciembre de 2026', title: 'El comandante entra en la batalla', items: [
+    'Seis criaturas por bando y el comandante aparte. Sale gratis en tu fila inicial, con Ataque 2, alcance 1 y movimiento 1. Comparte la Vida del Nexo; mientras está fuera, el Nexo vacío es inmune.',
+    'Estandarte: +1 al primer ataque propio por turno de una criatura aliada pegada por un lado. Regresar consume movimiento y no cura ni reinicia usos.',
+    'Defensa frontal fija: hay contragolpe normal cuerpo a cuerpo por delante y sus diagonales. Los flancos y la espalda quedan expuestos.',
+    'Puedes desplegar junto a aliados asentados en campo rival salvo sus dos últimas filas. Al cerrar sin cartas recibes cinco, como máximo dos veces por bando; sigues robando una por turno.',
+    'La ayuda y una cuarta lección, Comandante y Estandarte, explican las reglas. Las partidas anteriores y los ejercicios básicos mantienen al comandante dentro del Nexo.',
+  ] },
   {
     date: '26 de diciembre de 2026',
     title: 'Los veintiocho pueblos, de igual a igual',

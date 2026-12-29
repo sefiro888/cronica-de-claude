@@ -88,6 +88,7 @@ const PlainNexus = () => (
 )
 
 export interface NexusProps {
+  readonly empty?: boolean
   readonly playerId: PlayerId
   readonly elevation?: number
   /** Si este Nexo es el de quien mira la pantalla (no siempre coincide con el bando 'player' del motor: en multijugador el invitado es 'ai'). */
@@ -124,7 +125,7 @@ const PLAQUE_BELOW = new Vector3(0, 0.74, 0.5)
 const PLAQUE_FACTOR = 7
 
 export function Nexus({
-  playerId, elevation = 0, mine, health, maxHealth, targetable, onClick, onHover, preview, commanderArt, faction,
+  empty = false, playerId, elevation = 0, mine, health, maxHealth, targetable, onClick, onHover, preview, commanderArt, faction,
   activeEvent, attackerAt, terrainStyle, reducedMotion, reduceFlashes, terminal, alert, units = 0,
 }: NexusProps) {
   const [hovered, setHovered] = useState(false)
@@ -205,13 +206,13 @@ export function Nexus({
             data-integrity={damage > 0.65 ? 'critical' : damage > 0.2 ? 'wounded' : undefined}
             data-collapsed={fall ? true : undefined} data-reduced-motion={reducedMotion || fall?.settled || undefined}
             style={fall ? { '--rupture-duration': `${fall.durationMs}ms` } as CSSProperties : undefined}>
-            <img src={withBase(commanderArt)} alt="" />
+            {!empty && <img src={withBase(commanderArt)} alt="" />}
           </div>
         </div>
         <div className={styles.nexusLabel} data-targetable={targetable || undefined} data-hit={justHit || undefined} data-fallen={fall ? true : undefined} data-alert={!fall && alert ? alert : undefined}>
           {/* Texto principal en su propio elemento: el recuento y los avisos van
               aparte y no cambian lo que se lee (ni lo que buscan las pruebas). */}
-          <span>{mine ? 'TU NEXO' : 'NEXO RIVAL'} · {fall ? 'CAÍDO' : health}</span>
+          <span>{mine ? 'TU NEXO' : 'NEXO RIVAL'} · {fall ? 'CAÍDO' : empty ? 'VACÍO · INMUNE' : health}</span>
           {!fall && <span className={styles.nexusUnits} title={`${units} ${units === 1 ? 'unidad' : 'unidades'} en el tablero`}> · ⚔{units}</span>}
           {!fall && alert === 'lethal' && <span className={styles.nexusAlertTag}>¡Puedes rematarlo!</span>}
           {!fall && alert === 'danger' && <span className={styles.nexusAlertTag}>¡En peligro!</span>}

@@ -1,4 +1,4 @@
-import { CARD_BY_ID } from './cards'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { FACTION_IDS } from './types'
 import type { CardDefinition, FactionId } from './types'
 

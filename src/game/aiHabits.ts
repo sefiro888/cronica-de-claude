@@ -1,7 +1,7 @@
 import { actionGain } from './aiStrategy';
 import { currentAttack } from './attack';
 import { distanceToEnemyNexusRow } from './board';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { getValidAttacks, getValidDeploymentPositions } from './engine';
 import type { BoardPiece, FactionId, GameAction, MatchState, PlayerId, Position } from './types';
 

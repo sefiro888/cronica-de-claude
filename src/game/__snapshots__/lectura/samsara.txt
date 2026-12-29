@@ -144,7 +144,7 @@ Kiran, Tejedor de Ciclos · 2/5
 
 La Campana del Renacer · estructura 5
   «La primera vez cada turno que muere una unidad aliada, cura 2 a tu Nexo.»
-  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +2
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +2
 
 Polilla de la Segunda Luz · 1/2
   «Volador. Cuando es destruida, roba 1 carta.»

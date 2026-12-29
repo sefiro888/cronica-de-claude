@@ -1,4 +1,4 @@
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { connectedMycelium } from './newFactionMechanics';
 import type { BoardPiece, MatchState } from './types';
 

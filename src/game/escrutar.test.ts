@@ -83,11 +83,11 @@ describe('Descartar', () => {
     expect(passed.activePlayer).toBe('ai')
   })
 
-  it('si al descartar te quedas sin cartas, la mano nueva llega entera', () => {
+  it('si al descartar te quedas sin cartas, la mano permanece vacía', () => {
     const casted = deploy(field({ faction: 'arcane', deck: ['fuente-goblin', ...DECK, ...DECK], hand: ['merek-el-lector-del-deshielo'] }), 'merek-el-lector-del-deshielo', 3)
     expect(pending(casted)).toBeUndefined()
     expect(casted.players.player.discard.map(({ cardId }) => cardId)).toContain('fuente-goblin')
-    expect(handOf(casted)).toEqual([...DECK, ...DECK].slice(0, 5))
+    expect(handOf(casted)).toEqual([])
   })
 })
 

@@ -1,5 +1,5 @@
 import {
-  CARD_BY_ID, applyAction, getValidAttacks, hidePreparedReaction, previewAttackNexus, previewAttackPiece,
+  BATTLE_CARD_BY_ID as CARD_BY_ID, applyAction, getValidAttacks, hidePreparedReaction, previewAttackNexus, previewAttackPiece,
   type GameAction, type MatchState, type PlayerId,
 } from '../game'
 

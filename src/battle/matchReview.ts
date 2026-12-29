@@ -1,4 +1,4 @@
-import { CARD_BY_ID, applyAction, chooseNextAiAction, settleHandChoices, type GameAction, type MatchState, type PlayerId } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, applyAction, chooseNextAiAction, settleHandChoices, type GameAction, type MatchState, type PlayerId } from '../game'
 import { strategicValue } from '../game/aiStrategy'
 import { playTape, type MatchTape, type TapeMove } from '../game/tape'
 import { actionDescription } from './actionDescription'

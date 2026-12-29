@@ -1,6 +1,6 @@
 import { protectionEffect } from './resolvedEffects'
 import type { CastImpact } from './castImpact'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, costTotal, type AnimationEvent, type BoardPiece, type CardDefinition, type Keyword, type MatchState, type PlayerId } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, costTotal, type AnimationEvent, type BoardPiece, type CardDefinition, type Keyword, type MatchState, type PlayerId } from '../game'
 
 /**
  * Ritmo de la presentación. No cambia reglas: solo cuánto se detiene la

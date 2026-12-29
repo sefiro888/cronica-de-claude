@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import type { CSSProperties } from 'react'
 import { Card } from '../../components'
-import { CARD_BY_ID, canPlayHandCard, handCardBlockReason, handCardCost, planManaPayment, type MatchState, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, canPlayHandCard, handCardBlockReason, handCardCost, planManaPayment, type MatchState, type PlayerId } from '../../game'
 import styles from './HandFan.module.css'
 
 interface HandFanProps {

@@ -1,4 +1,4 @@
-import { CARD_BY_ID, type AnimationEvent, type FactionId } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type AnimationEvent, type FactionId } from '../game'
 
 /**
  * De qué está hecha una criatura, para que al recibir un golpe o morir

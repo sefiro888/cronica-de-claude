@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '../../game'
 import { FactionSigil } from '../../components/FactionSigil'
 import { SCENARIO_ENVIRONMENTS, type SceneId } from '../../battle/scenarioEnvironments'
 import { withBase } from '../../utils/assets'

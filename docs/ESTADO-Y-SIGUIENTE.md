@@ -1,5 +1,12 @@
 # Estado del proyecto y por dónde seguir
 
+## 30-12-2026 · Codex · Entrega autorizada del comandante y el tutorial
+
+El propietario autoriza sustituir la web por las reglas probadas: seis criaturas más comandante, Ataque 2/alcance 1/movimiento 1, Vida compartida, Estandarte cercano y Nexo vacío inmune; defensa frontal fija, despliegue salvo dos filas finales y reposición de cinco al cierre como máximo dos veces. El barajado equilibrado se conserva; el robo ya no adelanta una carta de acción al tener solo fuentes. Tutorial actualizado y cuarta lección añadida. Nuevas escarmuzas/duelos activan comandante; los guardados anteriores y ejercicios básicos no lo activan.
+
+Entrega selectiva desde la carpeta de pruebas, sin rutas experimentales, arte pendiente, modelos 3D de prueba ni herramientas locales. Base pública a733d6c4. La copia de pruebas pasó 3981 pruebas, build/lint y nueve e2e finales en las tres ventanas PC; el paquete seleccionado pasó 3978 pruebas y 12 omitidas, build/lint y 15 e2e. Simulación: 56 partidas por sistema y una cuarta condición de diagnóstico; los resultados no demuestran diversión humana ni equilibrio cerrado. Se detectan partidas largas con la IA y el comandante móvil, pendiente mejorar su persecución. No cambiar las reglas aprobadas sin pedirlo. Falta valorar partidas reales entre dos equipos.
+
+
 Inventario consolidado: [pendientes y 50 propuestas adicionales del 8 de diciembre](PENDIENTES-Y-50-IDEAS-2026-12-08.md).
 
 ## A medias: equilibrio con la regla nueva de la mano (25 de diciembre de 2026, 23:45, Claude) — VIGENTE

@@ -1,3 +1,4 @@
+import { commanderCardId } from './battleCards'
 import { CARD_BY_ID } from './cards'
 import { COMMANDER_BY_ID, STARTER_DECKS } from './decks'
 import { createMatch, getValidAttacks } from './engine'
@@ -5,7 +6,7 @@ import { FACTION_BY_ID } from './factions'
 import { FACTION_IDS, type BoardPiece, type CardDefinition, type CardInstance, type FactionId, type MatchState, type PlayerId, type PlayerState, type ResourceState } from './types'
 
 /**
- * Tutorial jugable en tres lecciones cortas.
+ * Tutorial jugable en cuatro lecciones cortas.
  *
  * El coach de la primera partida (`GuidedTutorial`) enseña a mover las manos
  * dentro de una escaramuza normal de 35 de Vida: útil, pero la partida sigue
@@ -18,7 +19,7 @@ import { FACTION_IDS, type BoardPiece, type CardDefinition, type CardInstance, t
  * igual con clic, arrastre o teclado.
  */
 
-export type LessonId = 'primeros-pasos' | 'el-choque' | 'magia-y-mando' | `faccion-${FactionId}`
+export type LessonId = 'primeros-pasos' | 'el-choque' | 'magia-y-mando' | 'comandante-y-estandarte' | `faccion-${FactionId}`
 
 export interface LessonGoal {
   readonly id: string
@@ -33,7 +34,7 @@ export interface Lesson {
   readonly summary: string
   readonly goals: readonly LessonGoal[]
   readonly build: () => MatchState
-  /** Mejora 76: las guías de facción van aparte de las tres lecciones básicas. */
+  /** Mejora 76: las guías de facción van aparte de las cuatro lecciones básicas. */
   readonly faction?: FactionId
 }
 
@@ -104,9 +105,19 @@ const rivalLost = (start: MatchState, now: MatchState) => start.board
   .filter((unit) => !now.board.some((other) => other.instanceId === unit.instanceId)).length
 
 const deployed = (start: MatchState, now: MatchState) => now.board
-  .some((unit) => unit.owner === 'player' && !start.board.some((other) => other.instanceId === unit.instanceId))
+  .some((unit) => unit.owner === 'player' && !unit.commander && !start.board.some((other) => other.instanceId === unit.instanceId))
 
 const won = (_start: MatchState, now: MatchState) => now.winner === 'player'
+
+/** La escolta y el rival están cerca: se practica el Estandarte sin cruzar ocho filas. */
+const commanderLessonMatch = (): MatchState => {
+  const base = lessonMatch({ hand: ['fuente-furia', 'sabueso-brasa'], playerSources: 1,
+    board: [piece('leccion-escolta', 'lancera-magma', 'player', 2, 6, { currentHealth: 6, permanentHealthBonus: 4 })], rivalNexus: 3 })
+  const commander: BoardPiece = { instanceId: 'commander-ai', cardId: commanderCardId(base.players.ai.commanderId),
+    owner: 'ai', commander: true, position: { x: 2, y: 5 }, currentHealth: 3, attackModifier: 0,
+    enteredOnTurn: 0, movedThisTurn: false, attackedThisTurn: false, statuses: [] }
+  return { ...base, commanderTrial: true, board: [...base.board, commander] }
+}
 
 export const LESSONS: readonly Lesson[] = [
   {
@@ -175,6 +186,22 @@ export const LESSONS: readonly Lesson[] = [
       rivalNexus: 7,
       // El poder de Kaela (2 de daño a todas las unidades enemigas) barre a los tres defensores.
     }),
+  },
+  {
+    id: 'comandante-y-estandarte', number: 4, title: 'Comandante y Estandarte',
+    summary: 'Seis criaturas más comandante, movimiento 1, Vida compartida y Nexo vacío inmune.',
+    goals: [
+      { id: 'salir', label: 'Saca al comandante en D8: salir gasta su movimiento y el Nexo queda inmune',
+        done: (_start, now) => now.board.some(unit => unit.owner === 'player' && unit.commander) },
+      { id: 'mover', label: 'En tu siguiente turno muévelo una casilla, a D7, junto a la Lancera',
+        done: (_start, now) => now.board.some(unit => unit.owner === 'player' && unit.commander && unit.position.y < 7) },
+      { id: 'estandarte', label: 'Ataca con una criatura pegada al comandante: el primer ataque propio gana +1',
+        done: (_start, now) => now.players.player.bannerUsedOnTurn !== undefined },
+      { id: 'vida', label: 'Hiere al comandante rival: su figura y su Nexo comparten la misma Vida',
+        done: (start, now) => now.players.ai.nexusHealth < start.players.ai.nexusHealth },
+      { id: 'gana', label: 'Deja su Vida compartida a cero para ganar', done: won },
+    ],
+    build: commanderLessonMatch,
   },
 ]
 

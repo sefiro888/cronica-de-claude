@@ -12,6 +12,9 @@
 }
 
 .panel {
+  max-height: calc(100dvh - clamp(2rem, 6vw, 6rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   width: min(640px, 100%);
   padding: clamp(1.5rem, 3vw, 2.4rem);
   border: 1px solid rgba(228,193,113,.5);

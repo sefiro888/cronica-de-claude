@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ComponentProps, type PointerEvent, type WheelEvent } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, type Position } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, type Position } from '../game'
 import { isGoblinVoid } from '../game/terrain'
 import { withBase } from '../utils/assets'
 import type { Board3D } from './Board3D'

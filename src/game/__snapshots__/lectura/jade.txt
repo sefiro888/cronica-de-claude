@@ -45,8 +45,8 @@ General de los Mil Estandartes · 6/7
   entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, ataca+, mata+, asalta+, acorrala a una sola+, carga y ataca+, sufre+, nexo+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, la empujan+, la aturden+, hielan a su vecina+ → aliada.ataque +1, otra.ataque +1
   entra con el favor en el otro lado → aliada.ataque +1, otra.ataque +1, tu.mandato +1, rival.mandato -1
   refuerzo+ → aliada.ataque +1, otra.ataque +1, nueva.ataque +1
-  baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+ → otra.ataque +1, cerca.vida -1
-  tira una aliada+ → aliada.ataque +1, otra.ataque +1, cerca.vida -1
+  baja una aliada atacando+, tira una aliada+ → aliada.ataque +1, otra.ataque +1, cerca.vida -1
+  baja una aliada al lado+, baja una con Renacer+ → otra.ataque +1, cerca.vida -1
   cae una infectada+ → aliada.ataque +1, otra.ataque +1, ficha zombi-contagiado.ataque +1
 
 Sello Imperial · hechizo

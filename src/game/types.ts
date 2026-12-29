@@ -396,7 +396,12 @@ export interface GateState {
   readonly toggledOnTurn?: number;
 }
 
+export type Facing = 'north' | 'east' | 'south' | 'west';
+
 export interface BoardPiece {
+  readonly commander?: true;
+  /** Dato heredado de la prueba de giro; el frente actual depende solo del bando. */
+  readonly facing?: Facing;
   readonly damagedOnTurn?: number;
   readonly colososTriggeredOnTurn?: number;
   readonly colososAfterAttackMove?: boolean;
@@ -509,6 +514,12 @@ export interface PlayerStats {
 }
 
 export interface PlayerState {
+  readonly shelteredCommander?: BoardPiece;
+  readonly commanderMovedOnTurn?: number;
+  readonly commanderAttackedOnTurn?: number;
+  readonly bannerUsedOnTurn?: number;
+  /** Reposiciones de fin de turno ya gastadas; ausente en guardados anteriores equivale a cero. */
+  readonly handRefillsUsed?: number;
   readonly id: PlayerId;
   /** Regla opcional «Fatiga»: robos con el mazo vacío. */
   readonly fatigue?: number;
@@ -695,6 +706,8 @@ export interface AiMemory {
 }
 
 export interface MatchState {
+  /** Variante local: seis criaturas y comandante con Vida compartida. */
+  readonly commanderTrial?: true;
   /** Reglas opcionales con las que se creó la partida; sin ellas, el juego de siempre. */
   readonly rules?: readonly OptionalRuleId[];
   readonly ambient?: AmbientId;
@@ -777,6 +790,8 @@ export type SpellTarget =
   | { readonly kind: 'none' };
 
 export type GameAction =
+  | { readonly type: 'deploy-commander'; readonly playerId: PlayerId; readonly position: Position }
+  | { readonly type: 'return-commander'; readonly playerId: PlayerId }
   | { readonly type: 'resolve-choice'; readonly playerId: PlayerId; readonly decisionId: string; readonly pieceId?: string; readonly to?: Position; readonly axis?: 'row' | 'column'; readonly index?: number; readonly skip?: boolean;
     /** Escrutar: las que se quedan arriba, en el orden en que se robarán, y las que van al fondo. */
     readonly order?: readonly string[]; readonly bottom?: readonly string[] }

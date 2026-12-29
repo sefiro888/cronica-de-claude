@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type MatchState, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type MatchState, type PlayerId } from '../../game'
 import { finaleMark, finaleText, HAIR_HEALTH, type Finale } from '../../battle/finale'
 import { idleKindOf } from '../../battle/idlePose'
 import { NEXUS_CHARGE, NEXUS_FALL } from '../../battle/nexus/nexusTimeline'

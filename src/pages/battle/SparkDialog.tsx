@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { CARD_BY_ID, validSpellTargets, type GameAction, type MatchState } from '../../game';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, validSpellTargets, type GameAction, type MatchState } from '../../game';
 import { sparkEffects, type SparkFace } from '../../game/goblins';
 import { withBase } from '../../utils/assets';
 import styles from '../BattlePage.module.css';

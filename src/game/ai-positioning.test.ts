@@ -84,7 +84,7 @@ describe('IA: valor del reposicionamiento real', () => {
     ['borde', 'oso-forestal', 3, 7],
   ] as const)('conserva Resaca Súbita si el objetivo está %s', (_name, cardId, x, y) => {
     const state = scenario(['resaca-subita'], [piece('enemy', cardId, 'player', x, y)]);
-    expect(chooseNextAiAction(state)).toEqual({ type: 'end-turn', playerId: 'ai' });
+    expect(chooseNextAiAction(state)).toMatchObject({ type: 'end-turn', playerId: 'ai' });
   });
 
   it('conserva el empuje si una pieza bloquea el retroceso', () => {
@@ -92,13 +92,13 @@ describe('IA: valor del reposicionamiento real', () => {
       piece('enemy', 'oso-forestal', 'player', 3, 0),
       piece('wall', 'torre-horizonte', 'player', 3, 1),
     ]);
-    expect(chooseNextAiAction(state)).toEqual({ type: 'end-turn', playerId: 'ai' });
+    expect(chooseNextAiAction(state)).toMatchObject({ type: 'end-turn', playerId: 'ai' });
   });
 
   it('no atrae una unidad que puede rematar el Nexo después de moverse', () => {
     const base = scenario(['canto-de-la-sirena'], [piece('enemy', 'sabueso-brasa', 'player', 3, 4)]);
     const state = { ...base, players: { ...base.players, ai: { ...base.players.ai, nexusHealth: 2 } } };
-    expect(chooseNextAiAction(state)).toEqual({ type: 'end-turn', playerId: 'ai' });
+    expect(chooseNextAiAction(state)).toMatchObject({ type: 'end-turn', playerId: 'ai' });
   });
 
   it('atrae una presa cuando habilita un intercambio favorable lejos del Nexo', () => {

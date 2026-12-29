@@ -46,6 +46,24 @@ describe('tutorial jugable', () => {
   })
 })
 
+describe('cuarta lección del comandante', () => {
+  it('se completan todas las metas con las reglas reales', () => {
+    const lesson = LESSON_BY_ID['comandante-y-estandarte']
+    const start = lesson.build()
+    expect(start.commanderTrial).toBe(true)
+    let now = act(start, { type: 'deploy-commander', playerId: 'player', position: { x: 3, y: 7 } })
+    expect(lessonProgress(lesson, start, now)).toEqual([true, false, false, false, false])
+    expect(getValidAttacks(now, 'leccion-escolta').canAttackNexus).toBe(false)
+    now = act(now, { type: 'end-turn', playerId: 'player' })
+    now = act(now, { type: 'end-turn', playerId: 'ai' })
+    now = act(now, { type: 'move', playerId: 'player', pieceId: 'commander-player', to: { x: 3, y: 6 } })
+    now = act(now, { type: 'attack-piece', playerId: 'player', attackerId: 'leccion-escolta', defenderId: 'commander-ai' })
+    expect(lessonProgress(lesson, start, now)).toEqual([true, true, true, true, true])
+    expect(now.players.ai.nexusHealth).toBe(0)
+    expect(now.board.find(piece => piece.instanceId === 'commander-ai')?.currentHealth).toBe(0)
+  })
+})
+
 describe('guías por facción (mejora 76)', async () => {
   const { FACTION_LESSONS, isLessonMatch } = await import('./tutorialLessons')
   const { applyAction, getValidAttacks } = await import('./engine')

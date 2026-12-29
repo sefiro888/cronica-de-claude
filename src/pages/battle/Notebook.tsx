@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CARD_BY_ID, type MatchState, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type MatchState, type PlayerId } from '../../game'
 import { currentTape } from '../../store/matchTape'
 import { downloadNotebook, REPORT_LIMIT, usePlayNotes, VERDICTS } from '../../store/playNotes'
 import styles from './Notebook.module.css'

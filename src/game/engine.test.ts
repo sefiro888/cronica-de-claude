@@ -512,8 +512,8 @@ describe('combate, daño y destrucción', () => {
     const state: MatchState = {
       ...freshMatch(),
       board: [
-        makePiece('atacante', 'gigante-magma', 'player', { x: 2, y: 2 }),
-        makePiece('defensora', 'sabueso-brasa', 'ai', { x: 2, y: 3 }, { currentHealth: 5 }),
+        makePiece('atacante', 'gigante-magma', 'player', { x: 2, y: 3 }),
+        makePiece('defensora', 'sabueso-brasa', 'ai', { x: 2, y: 2 }, { currentHealth: 5 }),
       ],
     };
     const result = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'atacante', defenderId: 'defensora' });
@@ -558,8 +558,8 @@ describe('combate, daño y destrucción', () => {
     const state: MatchState = {
       ...freshMatch(),
       board: [
-        makePiece('atacante', 'sabueso-brasa', 'player', { x: 2, y: 2 }, { currentHealth: 1 }),
-        makePiece('defensora', 'sabueso-tumba', 'ai', { x: 2, y: 3 }, { currentHealth: 1 }),
+        makePiece('atacante', 'sabueso-brasa', 'player', { x: 2, y: 3 }, { currentHealth: 1 }),
+        makePiece('defensora', 'sabueso-tumba', 'ai', { x: 2, y: 2 }, { currentHealth: 1 }),
       ],
     };
     const result = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'atacante', defenderId: 'defensora' });

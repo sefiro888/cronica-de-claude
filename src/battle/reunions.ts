@@ -1,4 +1,4 @@
-import { CARD_BY_ID, type MatchState } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type MatchState } from '../game'
 
 /**
  * Cartas que se conocen (idea G32): si las dos están en la mesa en bandos

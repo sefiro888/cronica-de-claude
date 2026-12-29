@@ -1,5 +1,5 @@
 import { pushOne } from '../../game/marea'
-import { applyAction, CARD_BY_ID, type MatchState, type PlayerId, type Position } from '../../game'
+import { applyAction, BATTLE_CARD_BY_ID as CARD_BY_ID, type MatchState, type PlayerId, type Position } from '../../game'
 
 /** Ensaya el mismo lanzamiento que confirmaría el jugador, sobre una copia del estado. */
 export function previewFactionSpell(state: MatchState, playerId: PlayerId, instanceId: string, cardId: string, position?: Position, targetId?: string) {

@@ -72,7 +72,7 @@ Gradas de los Clanes · estructura 4
 
 Tumba de los Campeones · estructura 5
   «La primera vez cada turno que muere una unidad aliada, cura 1 de Vida a tu Nexo.»
-  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +1
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +1
 
 Corazón del Laberinto · estructura 6
   «Al comienzo de tu turno, una unidad aliada elegida gana +1/+1 permanente.»

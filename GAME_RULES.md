@@ -9,7 +9,7 @@ falla.
 - [El mazo](#el-mazo)
 - [Cómo empieza una partida](#cómo-empieza-una-partida)
 - [Tu turno](#tu-turno)
-- [La mano no se acaba](#la-mano-no-se-acaba)
+- [El robo de cartas](#el-robo-de-cartas)
 - [Esencia](#esencia)
 - [El tablero y el despliegue](#el-tablero-y-el-despliegue)
 - [Mover y atacar](#mover-y-atacar)
@@ -53,18 +53,18 @@ quien lo deja a cero.**
 ## Tu turno
 
 1. Se restauran tus fuentes y tus piezas recuperan su movimiento y su ataque.
-2. Robas **1 carta**. Si en la mano solo te quedan fuentes, te llega la primera
-   carta de acción de tu mazo.
+2. Robas **1 carta** de la parte superior del mazo.
 3. En el orden que quieras: jugar **una fuente**, desplegar, lanzar hechizos,
    mover, atacar y usar el poder del comandante.
 4. Cedes el turno.
 
-## La mano no se acaba
+## El robo de cartas
 
-- Si **te quedas sin ninguna carta en la mano**, robas **5 en el acto**, en tu
-  turno o en el del rival. Las fuentes cuentan como cartas: mientras te quede
-  una, no se reparte nada.
-- Cuando se agota el mazo, **se baraja tu cementerio** y sigues robando.
+- Si terminas tu turno con la mano vacía, recibes **5 cartas al finalizar el turno**.
+  Puedes recibir esta reposición **como máximo 2 veces por bando** en cada partida.
+  Las fuentes cuentan como cartas; con una fuente en la mano no se activa.
+  El robo normal de una carta por turno y los efectos de robo se conservan.
+- Si el mazo se agota, se baraja el cementerio para seguir robando.
 - No hay límite de cartas en la mano ni daño por quedarse sin mazo (salvo con
   la regla opcional «Fatiga»).
 
@@ -82,8 +82,9 @@ quien lo deja a cero.**
 - Puedes desplegar en **tu primera fila** y en las **ocho casillas que rodean a
   una unidad tuya** que lleve al menos un turno en la mesa o que ya haya
   actuado este turno.
-- **Nunca más allá de la mitad del tablero.** Si esa unidad ya ha cruzado,
-  abre la última fila de tu campo a su altura y los refuerzos llegan andando.
+- **También en campo contrario, salvo sus dos últimas filas.** Los aliados
+  asentados permiten desplegar refuerzos a su alrededor, pero las dos filas
+  del fondo enemigo se alcanzan moviendo las figuras.
 - **Ruinas:** no se pisan, no se cruzan y cortan el tiro. Una unidad terrestre
   pegada a ellas puede gastar su ataque en derribarlas.
 - **Cobertura:** quien está encima recibe **1 de daño menos** de los ataques a
@@ -132,13 +133,26 @@ explicación con un ejemplo animado.
 
 ## El comandante
 
-Cada pueblo tiene **dos**. No pisan el tablero: dirigen desde detrás del Nexo
-con una **pasiva**, que está siempre en marcha, y un **poder**, que se paga con
+Cada pueblo tiene **dos**, con una **pasiva**, que está siempre en marcha,
+y un **poder**, que se paga con
 Esencia y se usa **una vez por partida**. Si el poder no fuese a hacer nada, el
 juego avisa y no lo gasta.
 
 En la escaramuza, el rival sale unas veces con un comandante y otras con el
 otro.
+
+**Comandante móvil (escarmuzas nuevas y duelos nuevos):**
+
+- Máximo **6 criaturas por bando**, más **1 comandante aparte**. Las estructuras no gastan plaza de criatura.
+- El comandante empieza dentro del Nexo. Sale gratis a una casilla libre de tu fila inicial, gastando su movimiento.
+- Su carta tiene **Ataque 2, alcance 1 y movimiento 1**. Mantiene su pasiva y su poder único.
+- Comandante y Nexo comparten una sola Vida: las heridas y las curas se conservan. A cero, pierdes la partida.
+- Fuera, el Nexo queda vacío e inmune a ataques, daño y drenajes enemigos dirigidos al Nexo. Hay que atacar al comandante. Los costes propios y la Fatiga siguen quitando Vida compartida.
+- **Estandarte:** el primer ataque propio por turno de una criatura aliada pegada por un lado recibe +1 de Ataque. No se aplica al contraataque ni al propio comandante.
+- Desde tu fila inicial puede volver al Nexo gastando su movimiento. No cura ni recupera ataques o poderes; no puede salir y volver en el mismo turno.
+- No se puede sacrificar, destruir de golpe, hundir ni cambiar de dueño al comandante. El daño normal sí le afecta; conserva la defensa frontal habitual.
+- Los guardados anteriores y los ejercicios básicos conservan al comandante dentro del Nexo. La cuarta lección, **Comandante y Estandarte**, permite practicar esta variante.
+
 
 ## Los 28 pueblos
 
@@ -272,3 +286,14 @@ cambia a mitad de partida.
 
 La misma semilla con los mismos mazos da siempre la misma partida: por eso se
 puede repetir una batalla desde el historial.
+
+## Orientación y defensa frontal · prueba local
+
+Las unidades tienen un frente fijo hacia el campo rival: norte para el bando
+player y sur para el bando ai, también en multijugador. Una flecha junto a la
+carta indica su frente, que cubre las dos diagonales delanteras. Solo pueden
+contraatacar un golpe cuerpo a cuerpo que llegue por ese frente, con las demás
+condiciones de combate habituales. Por los lados y por detrás reciben el daño
+sin contraataque normal. No se añade daño extra. Los efectos especiales escritos
+en las cartas se conservan. No hay giro manual ni revisión al finalizar turno.
+Mover o atacar no cambia el frente. Los giros de guardados anteriores se ignoran.

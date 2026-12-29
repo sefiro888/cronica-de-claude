@@ -115,7 +115,8 @@ export const attackPiecePreviewLines = (preview: AttackPiecePreview): readonly s
   const lines: string[] = []
   lines.push(preview.defenderDies ? `💀 Destruye (−${preview.damageToDefender})` : `−${preview.damageToDefender} → ${preview.defenderHealthAfter} Vida`)
   if (preview.retaliationToAttacker > 0) {
-    lines.push(preview.attackerDies ? `Contragolpe: mueres (−${preview.retaliationToAttacker})` : `Contragolpe: −${preview.retaliationToAttacker}`)
+    const response = preview.exposedSide ? 'Efecto defensivo' : 'Contragolpe'
+      lines.push(preview.attackerDies ? `${response}: mueres (−${preview.retaliationToAttacker})` : `${response}: −${preview.retaliationToAttacker}`)
   }
   if (preview.pierceOverkill > 0) lines.push(`Perfora +${preview.pierceOverkill} al Nexo`)
   return lines

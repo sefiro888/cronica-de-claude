@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
 import { paidLabel, type RecentPlay } from '../../battle/presentation'
 import { miniArt, withBase } from '../../utils/assets'
 import styles from './RecentPlays.module.css'

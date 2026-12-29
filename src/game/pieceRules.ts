@@ -1,5 +1,5 @@
 import { isLegend } from './albaGrillete';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { isFurious } from './fimbul';
 import { sparkEffects } from './goblins';
 import { speaksAs, textActive } from './pieceText';

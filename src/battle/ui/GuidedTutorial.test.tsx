@@ -29,6 +29,29 @@ const makePiece = (owner: 'player' | 'ai', position: Position, overrides: Partia
 })
 
 describe('GuidedTutorial', () => {
+  it('enseña la salida antes de pedir actuar, sin contar al comandante como criatura desplegada', async () => {
+    const refs = { ...makeRefs(), onFinish: vi.fn() }
+    const base: MatchState = { ...baseMatch(), commanderTrial: true }
+    const view = render(<GuidedTutorial {...refs} match={base} />)
+    const source: MatchState = { ...base, players: { ...base.players, player: { ...base.players.player, resourcePlayedThisTurn: true } } }
+    view.rerender(<GuidedTutorial {...refs} match={source} />)
+    const leader = makePiece('player', { x: 3, y: 7 }, { instanceId: 'commander-player', commander: true, movedThisTurn: true })
+    view.rerender(<GuidedTutorial {...refs} match={{ ...source, board: [leader] }} />)
+    expect(screen.getByText('Despliega una unidad')).toBeInTheDocument()
+    const regular = makePiece('player', { x: 1, y: 7 })
+    const deployed = { ...source, board: [regular] }
+    view.rerender(<GuidedTutorial {...refs} match={deployed} />)
+    expect(screen.getByText('Saca al comandante')).toBeInTheDocument()
+    expect(screen.getByText(/Nexo vacío queda inmune/)).toBeInTheDocument()
+    const exited = { ...deployed, board: [regular, leader] }
+    view.rerender(<GuidedTutorial {...refs} match={exited} />)
+    expect(await screen.findByText('Muévela o atácala')).toBeInTheDocument()
+    const acted = { ...exited, board: [{ ...regular, movedThisTurn: true }, leader] }
+    view.rerender(<GuidedTutorial {...refs} match={acted} />)
+    expect(screen.getByText('Termina tu turno')).toBeInTheDocument()
+    expect(refs.onFinish).not.toHaveBeenCalled()
+  })
+
   it('empieza pidiendo jugar una fuente', () => {
     const { handBarRef, endTurnRef } = makeRefs()
     render(<GuidedTutorial match={baseMatch()} handBarRef={handBarRef} endTurnRef={endTurnRef} onFinish={vi.fn()} />)

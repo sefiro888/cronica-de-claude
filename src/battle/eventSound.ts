@@ -1,4 +1,4 @@
-import { CARD_BY_ID, type AnimationEvent, type PlayerId } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type AnimationEvent, type PlayerId } from '../game'
 import { playSynthCue, type SoundCue } from '../services/audio'
 import { attackKindFor } from './attackStyle'
 import { idleKindOf } from './idlePose'

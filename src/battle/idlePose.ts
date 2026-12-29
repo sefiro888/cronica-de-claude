@@ -1,4 +1,4 @@
-import { CARD_BY_ID } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from '../game'
 import { creatureKind } from './creatureFx'
 
 /**

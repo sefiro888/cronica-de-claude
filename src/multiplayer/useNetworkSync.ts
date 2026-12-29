@@ -66,6 +66,7 @@ const sowDuel = (room: Room, hostDeck: PeerDeck, guestDeck: PeerDeck, choice: { 
   network.setScenario(arena)
   useDuel.getState().setArena(arena)
   useMatchStore.getState().startFromMatch(createMatch(host.deck, guest.deck, seed, {
+    commanderTrial: true,
     boardLayout: boardLayoutForScenario(arena),
     playerCommanderId: hostDeck.commanderId,
     aiCommanderId: guestDeck.commanderId,

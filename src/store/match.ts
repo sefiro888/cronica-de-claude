@@ -91,7 +91,7 @@ const withFreshHands = (entries: readonly ChronicleEntry[], turn: number, events
   (['player', 'ai'] as const).reduce((list, owner) => {
     const amount = events.filter((event) => event.effectId === REFILL_EFFECT && event.actorId === owner).length
     if (!amount) return list
-    const text = owner === 'player' ? `Te quedas sin cartas en la mano y robas ${amount}.` : `Se queda sin cartas en la mano y roba ${amount}.`
+    const text = owner === 'player' ? `Terminas tu turno sin cartas y recibes ${amount}.` : `Termina su turno sin cartas y recibe ${amount}.`
     return chronicled(list, { turn, by: owner, text })
   }, entries)
 
@@ -385,6 +385,7 @@ export const useMatchStore = create<MatchStore>()(
     if (!playerDeck || !aiDeck) throw new Error('Faltan mazos iniciales para crear la partida.')
     const chosenScenario = resolveScenario(usePreferences.getState().scenario, playerDeck.faction)
     const match = createMatch(resolvePlayerDeck(playerDeck), aiDeck, matchSeed, {
+      commanderTrial: true,
       ...setup,
       ...(mirror && setup?.playerCommanderId ? { aiCommanderId: setup.playerCommanderId } : {}),
       // El rival también alterna a sus dos líderes. Con una semilla pedida a mano

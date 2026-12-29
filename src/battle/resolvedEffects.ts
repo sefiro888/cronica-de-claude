@@ -1,4 +1,4 @@
-import { CARD_BY_ID, COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type FactionId, type MatchState } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type FactionId, type MatchState } from '../game'
 
 export type ProtectionEffect = 'absorb' | 'grant' | 'vitality'
 export const protectionEffect = (event: Pick<AnimationEvent, 'effectId'>): ProtectionEffect => {

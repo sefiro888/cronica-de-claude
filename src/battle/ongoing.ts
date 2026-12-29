@@ -1,4 +1,4 @@
-import { CARD_BY_ID, type BoardPiece, type MatchState, type PlayerId } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type BoardPiece, type MatchState, type PlayerId } from '../game'
 import { cellName } from './hooks/useBoardCursor'
 
 /**

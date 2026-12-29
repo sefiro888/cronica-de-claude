@@ -90,7 +90,8 @@ describe('Sobres del Alba · compañeros y santuarios', () => {
       const once = hit(state, 'd', 'c');
       const blow = cardId.startsWith('gigante') ? 4 : 3;
       expect(life(once, 'd'), cardId).toBe(30 - 1 - blow);
-      expect(life(hit(once, 'e', 'c'), 'e'), cardId).toBe(30 - blow);
+      // La segunda figura ataca por el flanco: sin contraataque ni otra espina este turno.
+      expect(life(hit(once, 'e', 'c'), 'e'), cardId).toBe(30);
       expect(hasKeyword(bare, 'guard')).toBe(true);
     }
   });

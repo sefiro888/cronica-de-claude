@@ -33,7 +33,7 @@ export function LearnPage() {
     </ModeHero>
     <div className={styles.page}>
       <section className={styles.panel} aria-labelledby="lecciones">
-        <h2 id="lecciones">Tres partidas cortas</h2>
+        <h2 id="lecciones">Cuatro partidas cortas</h2>
         <div className={styles.lessons}>
           {LESSONS.map((lesson) => (
             <Link key={lesson.id} to={`/battle?leccion=${lesson.id}`} data-done={done.includes(lesson.id) || undefined}>
@@ -62,7 +62,7 @@ function SampleMatchPanel() {
       <div className={styles.panelHead}>
         <div>
           <h2 id="ejemplo">Mira una partida</h2>
-          <p>Dos comandantes juegan de principio a fin y cada palabra nueva se explica al aparecer.</p>
+          <p>Ejemplo abreviado con 12 de Vida y comandantes dentro del Nexo. Para practicar su salida, juega «Comandante y Estandarte».</p>
         </div>
         <label>
           <span>Facción</span>

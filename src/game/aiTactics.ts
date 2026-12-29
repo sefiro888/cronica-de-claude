@@ -1,6 +1,7 @@
+import { fieldCommander } from './commanderTrial'
 import { distanceToEnemyNexusRow } from './board'
-import { CARD_BY_ID } from './cards'
-import { imagineAction, getValidAttacks, getValidMoves, previewAttackNexus } from './engine'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
+import { imagineAction, getValidAttacks, getValidMoves, previewAttackNexus, previewAttackPiece } from './engine'
 import { settleHandChoices } from './aiChoices'
 import { formationAttackBonus } from './tercios'
 import { textActive } from './pieceText'
@@ -34,8 +35,24 @@ export const replyNexusDamage = (
   let direct = 0
   let approach = 0
   const enemy = opponent(me)
+  const commander = fieldCommander(next, me)
   for (const piece of next.board) {
     if (piece.owner !== enemy || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue
+    if (commander && next.commanderTrial) {
+      if (getValidAttacks(next, piece.instanceId).pieceIds.includes(commander.instanceId)) {
+        direct += previewAttackPiece(next, piece.instanceId, commander.instanceId)?.damageToDefender ?? 0
+        continue
+      }
+      const moves = [...getValidMoves(next, piece.instanceId)].sort((a, b) =>
+        Math.abs(a.x - commander.position.x) + Math.abs(a.y - commander.position.y)
+        - Math.abs(b.x - commander.position.x) - Math.abs(b.y - commander.position.y))
+      for (const to of moves.slice(0, 5)) {
+        const moved = simulate(next, { type: 'move', playerId: enemy, pieceId: piece.instanceId, to })
+        if (moved && getValidAttacks(moved, piece.instanceId).pieceIds.includes(commander.instanceId))
+          approach = Math.max(approach, previewAttackPiece(moved, piece.instanceId, commander.instanceId)?.damageToDefender ?? 0)
+      }
+      continue
+    }
     if (getValidAttacks(next, piece.instanceId).canAttackNexus) {
       direct += previewAttackNexus(next, piece.instanceId)?.damage ?? 0
       continue

@@ -1,8 +1,10 @@
+import { canReturnCommander, getCommanderDeploymentPositions } from './engine';
+import { creatureCount, fieldCommander, isCommander } from './commanderTrial';
 import { BATTLE_TACTICAL_BUDGET, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
 import { STRATEGY_BUDGET, actionGain, changesTheBattle, growingHaste, lethalAction, planStrategicAction, pressAdvantage, standoffNerve, strategyMood, type StrategicPlan } from './aiStrategy';
 import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
 import { givesCover, isBlocked } from './terrain';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
 import {
@@ -1239,6 +1241,8 @@ export const chooseNextAiAction = (
   me: PlayerId = 'ai',
   budget: TacticalBudget = BATTLE_TACTICAL_BUDGET,
 ): GameAction => {
+  const leaderAction = commanderTrialAction(state, me);
+  if (leaderAction) return leaderAction;
   if (!state.rules?.length || state.activePlayer !== me || state.phase === 'finished' || state.pendingSpark || state.pendingDecisions?.length) {
     return chooseCoreAction(state, skipped, difficulty, me, budget);
   }
@@ -1246,6 +1250,22 @@ export const chooseNextAiAction = (
   const seen = hidePreparedReaction(state, me);
   return ascendAction(seen, me)
     ?? withOptionalPlans(seen, chooseCoreAction(seen, skipped, difficulty, me, budget), skipped, difficulty, me);
+};
+
+/** Sale para acompañar tropas, sin regalar la Vida compartida a una emboscada. */
+const commanderTrialAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
+  if (!state.commanderTrial || state.activePlayer !== me || state.phase === 'finished' || state.pendingSpark || state.pendingDecisions?.length) return undefined;
+  const leader = fieldCommander(state, me);
+  if (leader && state.players[me].nexusHealth <= 10 && canReturnCommander(state, me)) return { type: 'return-commander', playerId: me };
+  const troops = state.board.filter(piece => piece.owner === me && !isCommander(piece) && CARD_BY_ID[piece.cardId]?.type === 'unit');
+  if (!leader && creatureCount(state, me) >= 2 && state.players[me].nexusHealth > 10) {
+    const positions = getCommanderDeploymentPositions(state, me).filter(cell => !state.board.some(piece => piece.owner !== me
+      && Math.abs(piece.position.x - cell.x) + Math.abs(piece.position.y - cell.y) <= 3));
+    const near = (cell: Position) => Math.min(...troops.map(piece => Math.abs(piece.position.x - cell.x) + Math.abs(piece.position.y - cell.y)));
+    positions.sort((a, b) => near(a) - near(b) || a.x - b.x);
+    if (positions[0]) return { type: 'deploy-commander', playerId: me, position: positions[0] };
+  }
+  return undefined;
 };
 
 const ascendAction = (state: MatchState, me: PlayerId): GameAction | undefined => {

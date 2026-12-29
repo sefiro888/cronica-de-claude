@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import { Card, FactionSigil, RARITY_LABELS } from '../../components'
 import { BattlePlate } from './BattlePlate'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type FactionId, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type FactionId, type PlayerId } from '../../game'
 import { inspectionStatuses } from '../../battle/inspectionStatuses'
 import { combatTraits, type CombatExchange, type CombatSide } from '../../battle/presentation'
 import { CombatReport } from './CombatReport'

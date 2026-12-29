@@ -1,5 +1,5 @@
 import { carriesOath } from './albaGrillete';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { speaksAs, textActive } from './pieceText';
 import { isBlocked } from './terrain';
 import type { BoardPiece, MatchState, Position } from './types';

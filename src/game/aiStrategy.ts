@@ -1,6 +1,6 @@
 import { deserterWeight, findDesertionTarget, isProscritoPiece, isUnderOath, totalCardCost } from './albaGrillete'
 import { BOARD_SIZE, distanceToEnemyNexusRow, nexusRow } from './board'
-import { CARD_BY_ID } from './cards'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { canPayOffering, offeringOf } from './duna'
 import {
   imagineAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves, needsSacrifice,

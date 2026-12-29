@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { STARTER_DECKS, createMatch } from '../src/game'
 
-for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
+for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) {
   test(`la interfaz deja respirar al escenario y conserva los controles a ${width} × ${height}`, async ({ page }) => {
     test.setTimeout(90000)
     const errors: string[] = []

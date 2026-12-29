@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, type MatchState, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, type MatchState, type PlayerId } from '../../game'
 import type { MatchTape } from '../../game/tape'
 import { alternativeFor, nextDraws, reviewMatch, type Alternative, type MatchReview, type ReviewMoment, type ReviewTurn } from '../../battle/matchReview'
 import { MiniBoard } from '../../learning/MiniReel'

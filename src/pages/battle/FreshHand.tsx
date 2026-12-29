@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from 'react'
-import { CARD_BY_ID, FACTION_BY_ID, type FactionId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID, type FactionId } from '../../game'
 import { FactionSigil } from '../../components/FactionSigil'
 import { activeBack } from '../../progress/cardBacks'
 import { useProgress } from '../../progress/store'
@@ -8,7 +8,7 @@ import { withBase } from '../../utils/assets'
 import styles from './FreshHand.module.css'
 
 /**
- * Quien se queda sin ninguna carta en la mano roba cinco. Se anuncia junto a su
+ * Al terminar el turno sin cartas se reparten cinco, hasta dos veces por bando. Se anuncia junto a su
  * lado de la mesa con el abanico que se está repartiendo: cada carta que sale
  * del mazo se va de aquí, así que se ve de un vistazo cuántas quedan por llegar.
  */
@@ -38,7 +38,7 @@ export function FreshHand({ mine, total, left, faction, reducedMotion }: {
     </span>
     <span className={styles.copy}>
       <strong>Mano nueva</strong>
-      <small>{mine ? `Te has quedado sin cartas: robas ${total}` : `El rival se queda sin cartas y roba ${total}`}</small>
+      <small>{mine ? `Terminas sin cartas y recibes ${total}` : `El rival termina sin cartas y recibe ${total}`}</small>
     </span>
   </div>
 }

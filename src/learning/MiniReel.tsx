@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
-import { BOARD_SIZE, CARD_BY_ID, FACTION_BY_ID } from '../game'
+import { BOARD_SIZE, BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID } from '../game'
 import { usePreferences } from '../store/preferences'
 import { miniArt } from '../utils/assets'
 import type { MiniFrame } from './miniFrame'

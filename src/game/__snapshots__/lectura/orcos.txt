@@ -27,7 +27,7 @@ Hoguera del Campamento · estructura 3
 
 Pozo de Despojos · estructura 4
   «Cuando una unidad es destruida en cualquier parte del tablero, crea también Despojos en una casilla libre adyacente a esta estructura (una vez por turno).»
-  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+, cae una infectada, cae una infectada+ → Despojos +1
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+, cae una infectada, cae una infectada+ → Despojos +1
 
 Arena de Desafíos · estructura 5
   «Tus unidades de las ocho casillas de alrededor tienen +1/+1 mientras atacan a unidades enemigas que también estén alrededor de esta estructura.»
@@ -53,7 +53,7 @@ Tamborilero de guerra · 1/4
 
 Comedor de despojos · 2/4
   «Devora también los Despojos de las casillas adyacentes.»
-  entra+, entra entre moribundas+, mata+, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, cae una infectada+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1, Despojos -1
+  entra+, entra entre moribundas+, mata+, baja una aliada al lado+, baja una con Renacer+, cae una infectada+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1, Despojos -1
 
 Portador de cascos · 2/3
   «+1/+1 por cada umbral de Trofeos alcanzado (3, 6 y 10).»
@@ -107,7 +107,8 @@ Tambor de la horda · estructura 4
   «Con 3 Trofeos: tus unidades Orco tienen +1 de Ataque. Con 6: también tienen Impulso.»
   entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, sufre+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, hielan a su vecina+ → aliada.ataque +1, otra.ataque +1
   refuerzo+ → aliada.ataque +1, otra.ataque +1, nueva.ataque +1
-  baja una aliada atacando+, baja una aliada al lado+ → otra.ataque +1, cerca.vida -1
+  baja una aliada atacando+ → aliada.ataque +1, otra.ataque +1, cerca.vida -1
+  baja una aliada al lado+ → otra.ataque +1, cerca.vida -1
   baja una con Renacer+, tira una aliada+ → otra.ataque +1
 
 Empalizada de huesos · estructura 5
