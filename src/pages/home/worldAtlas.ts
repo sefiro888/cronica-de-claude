@@ -11,10 +11,10 @@ export const WORLD_CHAPTERS = [
     image: 'territorios-imperios-v1', color: '#e6cf92', factions: ['order', 'duna', 'jade', 'olimpo', 'sol', 'minotauros', 'alba'] },
   { id: 'salvajes', title: 'Lo indomable te llama.', label: 'Más allá de las fronteras',
     description: 'El bosque recuerda. El hielo desafía. En las profundidades, algo inmenso se mueve.',
-    image: 'territorios-salvajes-v1', color: '#97d6b8', factions: ['nature', 'bestiario', 'fimbul', 'marea', 'kalevala', 'centauros', 'colosos', 'corsarios'] },
+    image: 'territorios-salvajes-v1', color: '#97d6b8', factions: ['nature', 'bestiario', 'fimbul', 'marea', 'kalevala', 'centauros', 'colosos', 'corsarios', 'licantropos'] },
   { id: 'umbrales', title: 'Nada termina al caer.', label: 'Al otro lado del velo',
     description: 'Cruza el umbral de lo imposible: cristal, sombras, renacimiento y mundos que se fracturan.',
-    image: 'territorios-umbrales-v1', color: '#bab5f4', factions: ['arcane', 'shadow', 'void', 'plaga', 'samsara', 'hongos', 'grillete'] },
+    image: 'territorios-umbrales-v1', color: '#bab5f4', factions: ['arcane', 'shadow', 'void', 'plaga', 'samsara', 'hongos', 'grillete', 'genios'] },
 ] as const satisfies readonly {
   id: string; title: string; label: string; description: string;
   image: string; color: string; factions: readonly FactionId[];
@@ -37,4 +37,7 @@ export const WORLD_CREATURES: Readonly<Record<FactionId, string>> = {
   orcos: 'rufian-de-primera-linea',
   tercios: 'piquero-de-flandes', kalevala: 'aguila-de-pohjola',
   alba: 'kyros-el-que-salio-del-laberinto', grillete: 'el-sin-cuernos',
+
+  genios: "genios-genio-de-las-nueve-puertas",
+  licantropos: "licantropos-lobo-blanco-ancestral",
 }

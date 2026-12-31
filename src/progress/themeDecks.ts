@@ -17,6 +17,8 @@ export interface ThemeDeck {
 }
 
 export const THEME_DECKS: Readonly<Partial<Record<FactionId, ThemeDeck>>> = {
+  genios: { name: 'Contratos de Medianoche', motto: 'Escruta las cláusulas y prepara tus Deseos antes de pagar su precio.', focus: /deseo|escruta|roba|contrato/i },
+  licantropos: { name: 'Lobos del Eclipse', motto: 'Una manada de lobos permanentes sostiene a quienes aún necesitan transformarse.', focus: /lobo|transformación|perforar/i },
   fury: { name: 'La Jauría de la Caldera', motto: 'Bestias que salen corriendo de la lava y no esperan a que termine el humo.', focus: /bestia|dragón|impulso/i },
   arcane: { name: 'Invierno de Cristal', motto: 'Congela, aturde y espera. Lo que no se mueve no puede ganarte.', focus: /congela|aturde|escarcha|guardia/i },
   nature: { name: 'La Manada Verde', motto: 'Un bosque entero de colmillos que se cuidan entre ellos.', focus: /bestia|árbol|recupera/i },

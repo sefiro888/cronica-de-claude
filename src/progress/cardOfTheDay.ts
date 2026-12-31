@@ -7,6 +7,10 @@ import { CARD_BY_ID, type CardDefinition } from '../game'
  * Vida: esas cambian al equilibrar y el consejo tiene que seguir valiendo.
  */
 export const DAILY_TRICKS: readonly (readonly [cardId: string, trick: string])[] = [
+  ['genios-deseo-de-arena', 'El daño no depende de la distancia de tus criaturas. Guarda un Deseo para abrir el paso y recuerda que la reserva no vuelve al cambiar de turno.'],
+  ['genios-tres-golpes-a-la-lampara', 'Recuperar tiene más valor después de gastar un Deseo. También roba una carta, pero usarlo con la reserva llena desperdicia la recuperación.'],
+  ['licantropos-fiebre-de-luna', 'Transforma antes de moverte o atacar: cambiar de forma no devuelve las acciones que ya hayas gastado. La herida tampoco desaparece.'],
+  ['licantropos-soberano-del-eclipse', 'Su llamada beneficia a las otras unidades al comenzar tu turno. Rodéalo de compañeros que puedan aprovechar el Ataque, pero protege sus flancos.'],
   ['temblor-rojo', 'La réplica busca sola a la enemiga con menos Vida. Apunta primero a la grande y deja que la segunda sacudida remate a la que ya estaba tocada: dos bajas con una carta.'],
   ['prision-glacial', 'No la gastes en la unidad más fuerte, sino en la que iba a llegar a tu Nexo. Un turno sin moverse vale tanto como un muro. Y si después cae un Cometa Arcano, pega más.'],
   ['aliento-primavera', 'Mueve, ataca y luego lánzala: la unidad recupera el paso. Sirve para llegar al Nexo cuando el rival ya había contado tus casillas, o para retirarte después de golpear.'],

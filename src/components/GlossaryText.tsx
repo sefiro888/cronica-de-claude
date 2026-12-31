@@ -11,6 +11,8 @@ export interface GlossaryEntry {
 }
 
 export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
+  { id: 'deseo', terms: ['Deseos', 'Deseo'], label: 'Deseo', definition: 'Genios dispone de tres Deseos por partida. Gastan uno las cartas que lo dicen expresamente, además de su coste de Esencia. Algunos contratos y poderes recuperan los gastados, sin superar tres; cambiar de turno no los repone.' },
+  { id: 'transformacion', terms: ['Transformación', 'forma bestial'], label: 'Transformación', definition: 'Al comienzo de tu turno, una unidad con esta habilidad adopta su forma bestial si su Vida actual es la mitad de su Vida máxima o menos; por encima vuelve humana. Cambia su perfil y su ilustración, conservando heridas, bonos y acciones gastadas. Algunos hechizos adelantan el cambio hasta la siguiente comprobación. Los lobos permanentes nunca cambian.' },
   {
     id: 'esencia',
     terms: ['Esencia Carmesí', 'Esencia Celeste', 'Esencia'],

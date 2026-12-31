@@ -15,7 +15,7 @@ falla.
 - [Mover y atacar](#mover-y-atacar)
 - [Palabras clave y estados](#palabras-clave-y-estados)
 - [El comandante](#el-comandante)
-- [Los 28 pueblos](#los-28-pueblos)
+- [Los 30 pueblos](#los-30-pueblos)
 - [Mecánicas de cada pueblo](#mecánicas-de-cada-pueblo)
 - [Elecciones: quién decide qué](#elecciones-quién-decide-qué)
 - [Reglas opcionales](#reglas-opcionales)
@@ -141,7 +141,7 @@ juego avisa y no lo gasta.
 En la escaramuza, el rival sale unas veces con un comandante y otras con el
 otro.
 
-**Comandante móvil (escarmuzas nuevas y duelos nuevos):**
+**Prueba local de comandante móvil (partidas nuevas normales y duelos nuevos):**
 
 - Máximo **6 criaturas por bando**, más **1 comandante aparte**. Las estructuras no gastan plaza de criatura.
 - El comandante empieza dentro del Nexo. Sale gratis a una casilla libre de tu fila inicial, gastando su movimiento.
@@ -154,7 +154,7 @@ otro.
 - Los guardados anteriores y los ejercicios básicos conservan al comandante dentro del Nexo. La cuarta lección, **Comandante y Estandarte**, permite practicar esta variante.
 
 
-## Los 28 pueblos
+## Los 30 pueblos
 
 Entre paréntesis, la Vida con la que empieza el Nexo de cada comandante.
 
@@ -188,6 +188,8 @@ Entre paréntesis, la Vida con la que empieza el Nexo de cada comandante.
 | **La Era de los Colosos** | Cría una manada en sus Nidos, alimenta a los superdepredadores y decide cuándo desencadenar la Extinción. | **Turia, La Madre de la Manada** (35)<br>**Kirr, Vigía del Risco** (34) |
 | **Campeones del Alba** | Protege a tus héroes con Juramentos mientras suman Gestas: a la tercera se convierten en Leyenda. | **Ysolde, La que Reúne Pueblos** (34)<br>**Beltrán, Custodio de los Nombres** (34) |
 | **Proscritos del Grillete** | Hiere, rodea y sube la Infamia: las unidades acorraladas del rival acaban desertando a tu bando. | **Corvan, El Hombre de las Mil Marcas** (30)<br>**Nara, Cerrajera del Motín** (30) |
+| **Genios** | Administra tres Deseos por partida y recupera lo gastado con contratos. | **La Guardiana, de la Lámpara** (35)<br>**El Visir, del Trato** (34) |
+| **Licántropos** | Los heridos se transforman; los lobos permanentes nunca cambian. | **La Vieja Alfa, Voz de la Manada** (35)<br>**El Cazador Mordido, El Rastro Interior** (34) |
 
 ## Mecánicas de cada pueblo
 
@@ -297,3 +299,18 @@ condiciones de combate habituales. Por los lados y por detrás reciben el daño
 sin contraataque normal. No se añade daño extra. Los efectos especiales escritos
 en las cartas se conservan. No hay giro manual ni revisión al finalizar turno.
 Mover o atacar no cambia el frente. Los giros de guardados anteriores se ignoran.
+
+
+### Genios · La Corte de las Lámparas
+
+Cada bando dispone de **tres Deseos por partida**. Las cartas que dicen «Deseo: gasta 1» consumen uno además de su Esencia; con cero no se pueden jugar y no se pierde carta ni Esencia por intentarlo. Otros contratos recuperan los gastados, sin superar tres. El cambio de turno no repone la reserva. El contador propio y el rival se ven en Poderes de facción.
+
+La Guardiana cura 2 al Nexo cada vez que gastas un Deseo; su poder recupera hasta uno y roba dos cartas. El Visir rebaja en uno el coste genérico de las cartas con Deseo, conservando el color; su poder recupera hasta dos y cura tres. Ambos poderes cuestan 2 genéricos y 1 de Genios, una vez por partida.
+
+### Licántropos · La Manada de la Luna
+
+**Transformación** se comprueba una sola vez al comienzo de tu turno propio, después del robo normal. Con Vida actual igual o inferior a la mitad de su Vida máxima, la unidad adopta la forma bestial; por encima vuelve humana. Su ilustración, Ataque, Movimiento y Alcance corresponden a esa forma. Conserva su identidad, heridas, bonos y acciones gastadas: cambiar no cura ni concede un segundo movimiento o ataque. Los aumentos de Vida máxima cuentan para el umbral. Silencio impide un nuevo cambio mientras dura. Los lobos permanentes tienen un solo perfil y no cambian.
+
+Los hechizos pueden adelantar una forma hasta la próxima comprobación. La Vieja Alfa cura uno al Nexo al comenzar el turno si, después de comprobar las formas, controlas alguna bestia transformada. Su poder transforma y da Escudo 2. El Cazador Mordido roba una carta por la primera transformación a bestia de cada turno; su poder hace cuatro de daño a una unidad enemiga elegida y transforma la manada. Ambos poderes cuestan 2 genéricos y 1 Lunar, una vez por partida.
+
+En el inspector se pueden ver ambas formas. El cambio durante el combate se representa automáticamente en la carta del tablero, sus cifras, la inspección y el duelo. Estas facciones mantienen seis criaturas por bando más comandante aparte, defensa frontal fija y el mismo reparto de cartas que las demás.

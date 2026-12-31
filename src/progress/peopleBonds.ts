@@ -14,6 +14,10 @@ export interface Bond {
 }
 
 export const BONDS: readonly Bond[] = [
+  { between: ['genios', 'arcane'], kind: 'amistad', why: 'La Corte presta lámparas a quienes estudian las runas. Los sabios devuelven cada una con una pregunta nueva grabada en su base.', talk: ['Traigo una respuesta con tres cláusulas.', 'Me basta con entender la primera.'] },
+  { between: ['genios', 'void'], kind: 'odio', why: 'Un contrato exige que las palabras permanezcan. El Vacío borra las promesas antes de que llegue la hora de cumplirlas.', talk: ['Lo prometiste por escrito.', 'Ya no existe aquel papel.'] },
+  { between: ['licantropos', 'nature'], kind: 'amistad', why: 'La Arboleda esconde a los heridos cuando las campanas del valle llaman a la caza. La Manada protege sus raíces al regresar.', talk: ['Guardasteis nuestro rastro.', 'El bosque también reconoce a su familia.'] },
+  { between: ['licantropos', 'plaga'], kind: 'odio', why: 'La mordedura de la Manada conserva a quien cambia. El Contagio pretende borrar incluso su nombre, y el valle no lo tolera.', talk: ['La herida sigue siendo mía.', 'Pronto no recordarás de quién era.'] },
   { between: ['alba', 'order'], kind: 'amistad', why: 'El Bastión les prestó las primeras tiendas y nunca las ha pedido. La Compañía hace guardia junto a la vela una noche al año.', talk: ['Vuestra vela se ve desde nuestra torre.', 'Y vuestra torre, desde la vela. Empecemos con cuidado.'] },
   { between: ['alba', 'hongos'], kind: 'amistad', why: 'La red guía a los que llegan heridos de noche hasta la Ciudadela. Nadie se lo pidió. Alguien dejó una seta luminosa en la puerta y así empezó.', talk: ['Anoche trajisteis a tres de los nuestros. Gracias.', 'Eran cuatro. El cuarto se quedó a cenar.'] },
   { between: ['order', 'tercios'], kind: 'amistad', why: 'Defendieron la misma muralla durante un invierno. Unos ponían la fe y otros la pólvora, y descubrieron que compartían sopa.', talk: ['¿Aún os falta un hombre en el centro del cuadro?', 'Aún. Y a vosotros, dormir.'] },

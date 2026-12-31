@@ -12,6 +12,10 @@ export const VOICE_STEPS: readonly { readonly moment: QuoteMoment; readonly wins
 
 /** En el orden de VOICE_STEPS: al ganar, al usar su poder y al recibir un golpe. */
 export const COMMANDER_VOICES: Readonly<Record<string, readonly [string, string, string]>> = {
+  'genios-la-guardiana-de-la-lampara': ['Has pedido lo justo. Eso también es sabiduría.', 'Lámpara antigua, recuerda nuestra promesa.', 'Ninguna herida borra un trato cumplido.'],
+  'genios-el-visir-del-trato': ['La última cláusula estaba de nuestra parte.', 'Renegociemos lo que llamas imposible.', 'Anotaré este golpe entre tus deudas.'],
+  'licantropos-la-vieja-alfa': ['El valle dormirá con todos sus nombres.', 'Que cada herida encuentre su aullido.', 'He sobrevivido a lunas más oscuras.'],
+  'licantropos-el-cazador-mordido': ['Por fin conozco el rastro que llevaba dentro.', 'Hoy la presa decide cuándo empieza la caza.', 'La cicatriz me enseñará otra vez.'],
   'kaela-corazon-caldera': ['La montaña ha hablado. Tú has escuchado.', 'Corazón mío, sube a la superficie.', 'He dormido en lava. Esto es una brisa.'],
   'oriel-custodio-septima-runa': ['Buena pregunta la tuya. Esta era la respuesta.', 'Seis runas guardan silencio. La séptima, no.', 'Apunta eso: el rival también sabe leer.'],
   'verdania-guardiana-raices': ['Aquí crecerá algo bonito. Ya lo verás.', 'Despertad, abuelos de corteza.', 'He visto caer montañas. Sigo aquí.'],

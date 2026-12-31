@@ -173,6 +173,8 @@ export const FACTIONS = [
   { id: 'colosos', name: 'La Era de los Colosos', description: 'Forma rebaños, caza en manada y prepara la Extinción para cambiar el ecosistema.', color: '#3f5a2e', accentColor: '#f0b45a', icon: 'nature', unlocked: true, themes: ['rebaño', 'depredadores', 'nidos', 'extinción'] },
   { id: 'alba', name: 'Campeones del Alba', description: 'Héroes de todos los pueblos reunidos: juran protegerse y alcanzan la Leyenda con sus Gestas.', color: '#7c2638', accentColor: '#f4c96b', icon: 'sun-shield', unlocked: true, themes: ['gesta', 'leyenda', 'juramento'] },
   { id: 'grillete', name: 'Proscritos del Grillete', description: 'Renegados y desterrados: suben Infamia, hieren y rodean para provocar la Deserción.', color: '#292d33', accentColor: '#c9414a', icon: 'eclipse', unlocked: true, themes: ['infamia', 'deserción', 'precio'] },
+  { id: 'genios', name: 'Genios', description: 'La Corte de las Lámparas: tres Deseos por partida y contratos que devuelven lo gastado.', color: '#147c85', accentColor: '#dfb35b', icon: 'lamp', unlocked: true, themes: ['deseos', 'contratos', 'magia'] },
+  { id: 'licantropos', name: 'Licántropos', description: 'La Manada de la Luna: los heridos revelan su forma bestial; los lobos permanentes nunca cambian.', color: '#39445f', accentColor: '#ced9ed', icon: 'wolf', unlocked: true, themes: ['transformación', 'manada', 'luna'] },
 ] as const satisfies readonly FactionDefinition[];
 
 export const FACTION_BY_ID = Object.freeze({
@@ -204,6 +206,8 @@ export const FACTION_BY_ID = Object.freeze({
   colosos: FACTIONS[25],
   alba: FACTIONS[26],
   grillete: FACTIONS[27],
+  genios: FACTIONS[28],
+  licantropos: FACTIONS[29],
 }) satisfies Readonly<Record<FactionId, FactionDefinition>>;
 
 export const PLAYABLE_FACTIONS = FACTIONS.filter((faction) => faction.unlocked);

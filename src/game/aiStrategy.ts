@@ -1,6 +1,9 @@
+import { lycanFromRegistry } from './geniosLicantropos';
 import { deserterWeight, findDesertionTarget, isProscritoPiece, isUnderOath, totalCardCost } from './albaGrillete'
 import { BOARD_SIZE, distanceToEnemyNexusRow, nexusRow } from './board'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
+
+const aiCardOf = (entry: { readonly cardId: string; readonly lycanBeast?: boolean }) => lycanFromRegistry(entry, CARD_BY_ID);
 import { canPayOffering, offeringOf } from './duna'
 import {
   imagineAction, canPlayHandCard, getBreakableObstacles, getValidAttacks, getValidDeploymentPositions, getValidMoves, needsSacrifice,
@@ -12,6 +15,8 @@ import { currentAttack } from './attack'
 import { CENTER_GOAL, isCenter, isHighGround } from './optionalRules'
 import { givesCover, isBlocked } from './terrain'
 import { healthOverPrinted, textActive } from './pieceText'
+import { enemyCommander, objectiveDistance } from './aiObjective'
+import { genieCardIsUseful } from './aiGenios'
 import type { AiMemory, BoardPiece, GameAction, MatchState, PlayerId, Position } from './types'
 
 /**
@@ -57,7 +62,7 @@ export const STRATEGY = {
 const nexusWorth = (health: number): number => health * STRATEGY.nexus + STRATEGY.nexusLast * (1 - Math.exp(-health / 6))
 
 const strikePower = (state: MatchState, piece: BoardPiece): number => {
-  return CARD_BY_ID[piece.cardId]?.attack === undefined ? 0 : currentAttack(state, piece)
+  return aiCardOf(piece)?.attack === undefined ? 0 : currentAttack(state, piece)
 }
 
 /** Vida que pierde sola antes de volver a servirle a su dueño. */
@@ -77,13 +82,14 @@ interface Read {
 }
 
 const readPiece = (state: MatchState, piece: BoardPiece, me: PlayerId, memory: AiMemory | undefined): Read | undefined => {
-  const card = CARD_BY_ID[piece.cardId]
+  const card = aiCardOf(piece)
   if (!card) return undefined
   const silenced = !textActive(piece)
   const shield = piece.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0
   const power = strikePower(state, piece)
   const drain = drainOf(piece)
-  let worth = STRATEGY.body + power * STRATEGY.attack + piece.currentHealth * STRATEGY.health + shield * 0.6
+  // La Vida del comandante ya vale como Vida del Nexo; contarla como otra criatura duplicaba el premio por dañarlo.
+  let worth = STRATEGY.body + power * STRATEGY.attack + (piece.commander ? 0 : piece.currentHealth) * STRATEGY.health + shield * 0.6
   if (!silenced) {
     if (card.keywords.includes('guard')) worth += 1.5
     if (card.keywords.includes('flying')) worth += 1
@@ -138,6 +144,9 @@ const exposure = (targets: readonly Read[], hunters: readonly Read[]): number =>
 
 /** Daño que un bando puede llevar al Nexo contrario en un turno, por columnas libres. */
 const siegePower = (state: MatchState, side: readonly Read[], seat: PlayerId): number => {
+  const commander = enemyCommander(state, seat)
+  if (commander) return side.reduce((total, read) => total + (read.power && read.mobile
+    && reach(read.piece.position, commander.position) <= read.stride + read.range ? read.power : 0), 0)
   const goal = nexusRow(opponent(seat))
   const step = Math.sign(goal - nexusRow(seat))
   let total = 0
@@ -169,7 +178,7 @@ const desertionValue = (state: MatchState, me: PlayerId, mine: readonly Read[], 
   if (caught) return (theirs.find((read) => read.piece.instanceId === caught.instanceId)?.worth ?? 0) * DESERTION.flips
   let best = 0
   for (const { piece, worth } of theirs) {
-    const card = CARD_BY_ID[piece.cardId]
+    const card = aiCardOf(piece)
     if (worth <= best || card?.type !== 'unit' || totalCardCost(card) > 4 || isUnderOath(piece, state.board)) continue
     const around = outlaws.reduce((sum, read) => sum + (reach(read.piece.position, piece.position) === 1 ? deserterWeight(read.piece) : 0), 0)
     if (around >= 2 || (around === 1 && piece.currentHealth < (card.health ?? 0) + healthOverPrinted(piece))) best = worth
@@ -228,7 +237,7 @@ export const pressAdvantage = (state: MatchState, me: PlayerId): number => {
   let mine = 0
   let theirs = 0
   for (const piece of state.board) {
-    const card = CARD_BY_ID[piece.cardId]
+    const card = aiCardOf(piece)
     if (card?.type !== 'unit') continue
     const body = Math.max(0, (card.attack ?? 0) + piece.attackModifier) + piece.currentHealth
     if (piece.owner === me) mine += body
@@ -260,7 +269,7 @@ const optionalValue = (state: MatchState, me: PlayerId): number => {
     value += pull(state.centerPoints[me]) - pull(state.centerPoints[foe])
   }
   for (const piece of state.board) {
-    if (CARD_BY_ID[piece.cardId]?.type !== 'unit') continue
+    if (aiCardOf(piece)?.type !== 'unit') continue
     const side = piece.owner === me ? 1 : -1
     if (state.centerPoints && isCenter(piece.position)) value += side * 2.5
     if (isHighGround(state, piece.position)) value += side * 1.2
@@ -285,7 +294,7 @@ export const strategicValue = (state: MatchState, me: PlayerId, memory?: AiMemor
     if (!read) continue
     const side = piece.owner === me ? 1 : -1
     ;(side === 1 ? mine : theirs).push(read)
-    value += side * (read.worth + (read.mobile ? (7 - distanceToEnemyNexusRow(piece.owner, piece.position.y)) * STRATEGY.advance * (side === 1 ? push : 1) : 0))
+    value += side * (read.worth + (read.mobile ? (7 - objectiveDistance(state, piece.owner, piece.position)) * STRATEGY.advance * (side === 1 ? push : 1) : 0))
   }
   // Un parapeto solo vale algo si enfrente hay quien dispare.
   const sheltered = (side: readonly Read[], shooters: readonly Read[]) => shooters.some((read) => read.range > 1)
@@ -324,9 +333,9 @@ const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlyS
   const foes = state.board.filter((piece) => piece.owner !== me)
   const seen = new Set<string>()
   for (const instance of state.players[me].hand) {
-    const card = CARD_BY_ID[instance.cardId]
+    const card = aiCardOf(instance)
     if (!card || card.type === 'mana' || skipped.has(instance.instanceId) || !known.has(instance.instanceId) || seen.has(instance.cardId)) continue
-    if (card.effects.some((effect) => effect.kind === 'spark') || !canPlayHandCard(state, me, card, instance)) continue
+    if (card.effects.some((effect) => effect.kind === 'spark') || !canPlayHandCard(state, me, card, instance) || !genieCardIsUseful(state, me, card)) continue
     seen.add(instance.cardId)
     const offering = offeringOf(card)
     for (const paid of offering !== undefined && canPayOffering(state, me, offering) ? [false, true] : [false]) {
@@ -342,7 +351,7 @@ const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlyS
       const lure = (cell: Position) => foes.length ? Math.min(...foes.map((piece) => reach(piece.position, cell))) : 0
       const cells = [...getValidDeploymentPositions(state, me)]
       // A igualdad, el centro: por orden de casilla se amontonaba todo en la columna izquierda.
-      const ahead = [...cells].sort((a, b) => distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y) || lure(a) - lure(b) || offCentre(a) - offCentre(b)).slice(0, 3)
+      const ahead = [...cells].sort((a, b) => objectiveDistance(state, me, a) - objectiveDistance(state, me, b) || lure(a) - lure(b) || offCentre(a) - offCentre(b)).slice(0, 3)
       const close = [...cells].sort((a, b) => lure(a) - lure(b) || offCentre(a) - offCentre(b)).slice(0, 3)
       const far = [...cells].sort((a, b) => lure(b) - lure(a) || offCentre(a) - offCentre(b)).slice(0, 2)
       for (const position of new Set([...ahead, ...close, ...far])) deploys.push({ ...action, position })
@@ -354,9 +363,11 @@ const strategicCandidates = (state: MatchState, me: PlayerId, skipped: ReadonlyS
     const valid = getValidAttacks(state, piece.instanceId)
     if (valid.canAttackNexus) attacks.unshift({ type: 'attack-nexus', playerId: me, attackerId: piece.instanceId })
     for (const defenderId of valid.pieceIds) attacks.push({ type: 'attack-piece', playerId: me, attackerId: piece.instanceId, defenderId })
-    for (const to of getValidMoves(state, piece.instanceId)) moves.push({ type: 'move', playerId: me, pieceId: piece.instanceId, to })
+    const walks = [...getValidMoves(state, piece.instanceId)]
+    if (enemyCommander(state, me)) walks.sort((a, b) => objectiveDistance(state, me, a) - objectiveDistance(state, me, b) || offCentre(a) - offCentre(b))
+    for (const to of walks) moves.push({ type: 'move', playerId: me, pieceId: piece.instanceId, to })
     const wall = getBreakableObstacles(state, piece.instanceId)
-      .find((cell) => distanceToEnemyNexusRow(me, cell.y) < distanceToEnemyNexusRow(me, piece.position.y)
+      .find((cell) => objectiveDistance(state, me, cell) < objectiveDistance(state, me, piece.position)
         && !(state.gates ?? []).some((gate) => gate.owner === me && gate.position.x === cell.x && gate.position.y === cell.y))
     if (wall && !attacks.length) breaks.push({ type: 'break-obstacle', playerId: me, attackerId: piece.instanceId, position: wall })
   }
@@ -398,7 +409,7 @@ const answerTurn = (from: MatchState, me: PlayerId, simulate: (state: MatchState
       if (tryFrom(here)) continue
       // Sin nadie a tiro: solo los pasos que le dan un blanco.
       const near = getValidMoves(here, piece.instanceId).filter((to) => {
-        const range = CARD_BY_ID[piece.cardId]?.range ?? 1
+        const range = aiCardOf(piece)?.range ?? 1
         return distanceToEnemyNexusRow(foe, to.y) <= range || here.board.some((other) => other.owner === me && reach(other.position, to) <= range)
       }).slice(0, 3)
       for (const to of near) {
@@ -530,21 +541,27 @@ export const changesTheBattle = (state: MatchState, action: GameAction): boolean
  * recién robadas diez cartas, podía no llegar a probar el paso que ganaba.
  */
 export const lethalAction = (state: MatchState, me: PlayerId): GameAction | undefined => {
-  const goal = nexusRow(opponent(me))
+  const commander = enemyCommander(state, me)
   const strikers = state.board.filter((piece) => {
-    const card = CARD_BY_ID[piece.cardId]
-    return piece.owner === me && !piece.attackedThisTurn && Math.abs(goal - piece.position.y) <= (card?.movement ?? 1) + (card?.range ?? 1) + 1
+    const card = aiCardOf(piece)
+    return piece.owner === me && !piece.attackedThisTurn && objectiveDistance(state, me, piece.position) <= (card?.movement ?? 1) + (card?.range ?? 1) + 1
       && strikePower(state, piece) > 0
   })
   // Dos de margen: hay unidades que suben de Ataque al moverse o al golpear.
   if (strikers.reduce((sum, piece) => sum + strikePower(state, piece), 0) + 2 < state.players[opponent(me)].nexusHealth) return undefined
-  const ready = new Set(strikers.filter((piece) => getValidAttacks(state, piece.instanceId).canAttackNexus).map((piece) => piece.instanceId))
+  const readyToHit = (from: MatchState, id: string) => {
+    const valid = getValidAttacks(from, id)
+    return commander ? valid.pieceIds.includes(commander.instanceId) : valid.canAttackNexus
+  }
+  const ready = new Set(strikers.filter((piece) => readyToHit(state, piece.instanceId)).map((piece) => piece.instanceId))
   let now = state
   let first: GameAction | undefined
   for (const { instanceId } of [...strikers].sort((a, b) => Number(ready.has(b.instanceId)) - Number(ready.has(a.instanceId)))) {
-    const strike: GameAction = { type: 'attack-nexus', playerId: me, attackerId: instanceId }
-    const walks: readonly (Position | undefined)[] = getValidAttacks(now, instanceId).canAttackNexus ? [undefined]
-      : [...getValidMoves(now, instanceId)].sort((a, b) => distanceToEnemyNexusRow(me, a.y) - distanceToEnemyNexusRow(me, b.y)).slice(0, 4)
+    const strike: GameAction = commander
+      ? { type: 'attack-piece', playerId: me, attackerId: instanceId, defenderId: commander.instanceId }
+      : { type: 'attack-nexus', playerId: me, attackerId: instanceId }
+    const walks: readonly (Position | undefined)[] = readyToHit(now, instanceId) ? [undefined]
+      : [...getValidMoves(now, instanceId)].sort((a, b) => objectiveDistance(now, me, a) - objectiveDistance(now, me, b)).slice(0, 4)
     for (const to of walks) {
       const step: GameAction | undefined = to && { type: 'move', playerId: me, pieceId: instanceId, to }
       const walked = step ? imagineAction(now, step) : undefined

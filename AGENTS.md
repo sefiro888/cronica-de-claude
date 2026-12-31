@@ -1,6 +1,6 @@
 # Guía de trabajo del repositorio
 
-**Si acabas de llegar, empieza por «Traspaso vigente» en `docs/ESTADO-Y-SIGUIENTE.md`.**
+**Si acabas de llegar, empieza por «Cómo está hoy» en `docs/ESTADO-Y-SIGUIENTE.md`.**
 Ahí está el estado real del proyecto, las trampas que ya han costado tiempo y
 una lista de ideas de mejora de la que puedes tirar. Este archivo son las
 reglas; aquel es el mapa.
@@ -77,3 +77,7 @@ siguiente que pase lo «arregla» y vuelve a romperlo.
 
 Lo mismo en los mensajes de commit: cuentan el problema y el porqué de la
 solución, no la lista de archivos tocados.
+
+## Entrega del 31-12-2026
+
+El propietario autoriza publicar Genios, Licántropos, IA y Atlas equilibrado. El juego incluye 30 pueblos, 60 comandantes y 1492 cartas. Consultar docs/ESTADO-Y-SIGUIENTE.md y docs/TAREAS.md al empezar. No equilibrar abaratando criaturas. Comprobar también a 975×810. Los maestros y prototipos de la copia de pruebas del propietario no forman parte de esta entrega.

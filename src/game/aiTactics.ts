@@ -1,6 +1,10 @@
+import { lycanFromRegistry } from './geniosLicantropos';
 import { fieldCommander } from './commanderTrial'
+import { objectiveDistance } from './aiObjective'
 import { distanceToEnemyNexusRow } from './board'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
+
+const aiCardOf = (entry: { readonly cardId: string; readonly lycanBeast?: boolean }) => lycanFromRegistry(entry, CARD_BY_ID);
 import { imagineAction, getValidAttacks, getValidMoves, previewAttackNexus, previewAttackPiece } from './engine'
 import { settleHandChoices } from './aiChoices'
 import { formationAttackBonus } from './tercios'
@@ -37,7 +41,7 @@ export const replyNexusDamage = (
   const enemy = opponent(me)
   const commander = fieldCommander(next, me)
   for (const piece of next.board) {
-    if (piece.owner !== enemy || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue
+    if (piece.owner !== enemy || aiCardOf(piece)?.type !== 'unit') continue
     if (commander && next.commanderTrial) {
       if (getValidAttacks(next, piece.instanceId).pieceIds.includes(commander.instanceId)) {
         direct += previewAttackPiece(next, piece.instanceId, commander.instanceId)?.damageToDefender ?? 0
@@ -57,7 +61,7 @@ export const replyNexusDamage = (
       direct += previewAttackNexus(next, piece.instanceId)?.damage ?? 0
       continue
     }
-    if (distanceToEnemyNexusRow(enemy, piece.position.y) > (CARD_BY_ID[piece.cardId]?.movement ?? 0) + (CARD_BY_ID[piece.cardId]?.range ?? 1)) continue
+    if (distanceToEnemyNexusRow(enemy, piece.position.y) > (aiCardOf(piece)?.movement ?? 0) + (aiCardOf(piece)?.range ?? 1)) continue
     const moves = getValidMoves(next, piece.instanceId)
     for (const to of moves.slice(0, 5)) {
       const moved = simulate(next, { type: 'move', playerId: enemy, pieceId: piece.instanceId, to })
@@ -79,15 +83,15 @@ export const tacticalValue = (state: MatchState, me: PlayerId): number => {
     + (own.hand.length - enemy.hand.length) * 1.9
     + (own.resources.length - enemy.resources.length) * 2.2
   for (const piece of state.board) {
-    const card = CARD_BY_ID[piece.cardId]
+    const card = aiCardOf(piece)
     if (!card) continue
-    const distance = distanceToEnemyNexusRow(piece.owner, piece.position.y)
+    const distance = objectiveDistance(state, piece.owner, piece.position)
     const blast = piece.grantedPetardazo || card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'petardazo')
     const silenced = !textActive(piece)
     const blastValue = blast && !silenced ? state.board.filter((target) => target.owner !== piece.owner
       && Math.abs(target.position.x - piece.position.x) + Math.abs(target.position.y - piece.position.y) === 1).length * 1.6 : 0
     const shield = piece.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0
-    const material = 3 + (card.attack ?? 0) * 1.6 + piece.attackModifier + piece.currentHealth * 1.15
+    const material = 3 + (card.attack ?? 0) * 1.6 + piece.attackModifier + (piece.commander ? 0 : piece.currentHealth) * 1.15
       + formationAttackBonus(state, piece) * 1.25 + blastValue + shield * .6
       + (!silenced && card.keywords.includes('guard') ? 1.5 : 0)
     const position = card.type === 'unit' ? (7 - distance) * .28 : 0

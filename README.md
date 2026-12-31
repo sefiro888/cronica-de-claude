@@ -9,17 +9,17 @@ el Nexo rival. Contra la IA o contra un amigo por internet.
 
 ## Qué trae
 
-- **28 pueblos** con sus reglas, su escenario en 3D, su música y su forma de
+- **30 pueblos** con sus reglas, su escenario en 3D, su música y su forma de
   jugar. Todos abiertos desde el primer día.
-- **56 comandantes**, dos por pueblo, cada uno con su pasiva, su poder de una
+- **60 comandantes**, dos por pueblo, cada uno con su pasiva, su poder de una
   vez por partida y su voz.
 - **Escaramuza** contra la IA en cuatro dificultades, con reglas opcionales.
 - **Torre del Nexo**: combates encadenados en los que las heridas se arrastran.
-- **Liga** de 28 equipos y Copa del Nexo para los ocho mejores.
+- **Liga** de 30 equipos y Copa del Nexo para los ocho mejores.
 - **Duelo con un amigo**: sala con código de cinco letras. Sin cuentas ni
   registros.
 - **Colección**: sobres de cartas, álbum, mazos propios con un pueblo aliado y
-  un visor con las 1.387 cartas.
+  un visor con las 1.492 cartas.
 - **Aprender**: lecciones y mesas de prueba para cada mecánica.
 - Repetición de partidas, crónica de la batalla, historial y logros.
 

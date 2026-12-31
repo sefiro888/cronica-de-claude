@@ -1,3 +1,4 @@
+import { lycanDefinition } from '../game/geniosLicantropos'
 import { canReturnCommander, getCommanderDeploymentPositions, creatureCount, fieldCommander } from '../game'
 import { DiscardFlight, EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
 import { EssenceBursts } from '../battle/ui/EssenceBursts'
@@ -766,11 +767,15 @@ export function BattlePage() {
   const selectedInstance = player?.hand.find((instance) => instance.instanceId === activeHandId)
   const selectedCard = selectedInstance ? CARD_BY_ID[selectedInstance.cardId] : undefined
   const selectedPiece = match?.board.find((piece) => piece.instanceId === store.selectedPieceId)
-  const selectedBoardCard = selectedPiece ? CARD_BY_ID[selectedPiece.cardId] : undefined
+  const selectedBoardBase = selectedPiece ? CARD_BY_ID[selectedPiece.cardId] : undefined
+  const selectedBeast = Boolean(selectedPiece?.lycanBeast)
+  const selectedBoardCard = useMemo(() => selectedBoardBase ? lycanDefinition({ lycanBeast: selectedBeast }, selectedBoardBase) : undefined, [selectedBeast, selectedBoardBase])
   // Ficha "consultada" con un clic normal, propia o rival: solo para verla,
   // no implica poder actuar con ella (eso sigue siendo selectedPiece).
   const viewedPiece = match?.board.find((piece) => piece.instanceId === store.viewedPieceId)
-  const viewedBoardCard = viewedPiece ? CARD_BY_ID[viewedPiece.cardId] : undefined
+  const viewedBoardBase = viewedPiece ? CARD_BY_ID[viewedPiece.cardId] : undefined
+  const viewedBeast = Boolean(viewedPiece?.lycanBeast)
+  const viewedBoardCard = useMemo(() => viewedBoardBase ? lycanDefinition({ lycanBeast: viewedBeast }, viewedBoardBase) : undefined, [viewedBeast, viewedBoardBase])
   const moves = useMemo(
     () => (match && selectedPiece ? getValidMoves(match, selectedPiece.instanceId) : []),
     [match, selectedPiece],
@@ -914,7 +919,10 @@ export function BattlePage() {
     && COMMANDER_BY_ID[match.players.player.commanderId] && COMMANDER_BY_ID[match.players.ai.commanderId])
   const rivalVeiled = Boolean(hiddenRival && match && match.turn <= 1 && !match.winner)
   const rivalCommander = rival && !rivalVeiled ? COMMANDER_BY_ID[rival.commanderId] : undefined
-  const inspected = store.inspectedCardId ? CARD_BY_ID[store.inspectedCardId] : undefined
+  const inspectedBase = store.inspectedCardId ? CARD_BY_ID[store.inspectedCardId] : undefined
+  const currentInspectedPiece = match?.board.find((piece) => piece.instanceId === store.inspectedPieceId)
+  const inspectedBeast = Boolean(currentInspectedPiece?.lycanBeast)
+  const inspected = useMemo(() => inspectedBase ? lycanDefinition({ lycanBeast: inspectedBeast }, inspectedBase) : undefined, [inspectedBeast, inspectedBase])
   const [inspectedHandId, setInspectedHandId] = useState<string>()
   const inspectedHand = player?.hand.find(({ instanceId }) => instanceId === inspectedHandId)
   const inspectedCost = match && inspected && inspectedHand && inspectedHand.cardId === inspected.id

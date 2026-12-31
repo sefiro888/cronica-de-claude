@@ -31,6 +31,9 @@ export const NEXUS_FORMS = {
   colosos: { name: 'Huevo de Ámbar', tint: '#ffd98a', metal: '#3f5a2e', outline: '0,1 .42,.83 .73,.32 .76,-.21 .51,-.73 0,-1 -.51,-.73 -.76,-.21 -.73,.32 -.42,.83' },
   alba: { name: 'Faro del Juramento', tint: '#f4c96b', metal: '#7c2638', outline: '0,1 .26,.45 .86,.35 .38,-.15 .54,-.82 0,-.48 -.54,-.82 -.38,-.15 -.86,.35 -.26,.45' },
   grillete: { name: 'Grillete Roto', tint: '#c9414a', metal: '#292d33', outline: '0,.95 .68,.62 .95,.05 .65,-.62 .18,-.95 -.18,-.95 -.65,-.62 -.95,.05 -.68,.62', hole: .38 },
+
+  genios: {name: 'Lámpara de la Corte',tint: '#4ad6ce',metal: '#9d713b',outline: '-1,.2 -.7,.12 -.52,-.25 -.25,-.45 -.25,-.72 .25,-.72 .25,-.45 .52,-.25 .68,.12 1,.3 .52,.1 .3,.48 .15,.58 -.15,.58 -.3,.48 -.52,.1'},
+  licantropos: {name: 'Menhir de la Luna',tint: '#ced9ed',metal: '#4c5063',outline: '0,1 .4,.7 .5,.15 .35,-.65 0,-1 -.35,-.65 -.5,.15 -.4,.7'},
 } as const satisfies Record<FactionId, { readonly name: string; readonly tint: string; readonly metal: string; readonly outline: string; readonly hole?: number }>
 
 export type NexusForm = { readonly name: string; readonly tint: string; readonly metal: string; readonly outline: string; readonly hole?: number }

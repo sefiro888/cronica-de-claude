@@ -77,6 +77,9 @@ const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonl
   colosos: { color: '#f0b45a', glow: 'nature' },
   alba: { color: '#f4c96b', glow: 'gold' },
   grillete: { color: '#c9414a', glow: 'shadow' },
+
+  genios: { color: '#55d5d0', glow: 'arcane' },
+  licantropos: { color: '#b98ee0', glow: 'shadow' },
 }
 
 /**

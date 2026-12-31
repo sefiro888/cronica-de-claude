@@ -68,6 +68,8 @@ const GLYPHS = {
 export type GlyphId = keyof typeof GLYPHS
 
 const IDENTITY: Readonly<Record<string, KeywordIdentity>> = {
+  deseo: { glyph: 'star', color: '#62d8c8', family: 'faccion' },
+  transformacion: { glyph: 'spiral', color: '#c4d2ec', family: 'faccion' },
   'vida-combate': { glyph: 'heart', color: '#ff917c', family: 'defensa' },
   contraataque: { glyph: 'blade', color: '#8ed5ff', family: 'ataque' },
   impacto: { glyph: 'sword', color: '#ff866b', family: 'ataque' },

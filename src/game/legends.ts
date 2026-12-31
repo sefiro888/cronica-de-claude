@@ -42,6 +42,9 @@ export const LEGENDS: Readonly<Record<FactionId, Legend>> = {
   colosos: { cardId: 'tiranosaurio-rex-el-ultimo-rey', epithet: 'La calma antes de la estrella' },
   alba: { cardId: 'la-ciudad-que-vuelve-a-encenderse', epithet: 'Una lámpara en cada ventana' },
   grillete: { cardId: 'el-desterrado-del-monte', epithet: 'El nombre borrado del mármol' },
+
+  genios: {"cardId":"genios-genio-de-las-nueve-puertas","epithet":"Quien abre el último umbral"},
+  licantropos: {"cardId":"licantropos-lobo-blanco-ancestral","epithet":"La primera sombra del valle"},
 }
 
 export const LEGEND_CARDS: readonly CardDefinition[] = FACTION_IDS.map((faction) => CARD_BY_ID[LEGENDS[faction].cardId]!)

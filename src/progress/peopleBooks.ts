@@ -176,4 +176,41 @@ export const PEOPLE_BOOKS: Readonly<Record<FactionId, readonly [BookPage, BookPa
     { title: 'La noche de las puertas', text: 'Un ejército rodeó la cárcel y exigió que se rindieran. Corvan abrió y sacó mesas, vino y una lista con lo que cobraban los soldados de fuera y lo que cobrarían dentro. Al amanecer el general seguía firme en su puesto. Estaba solo.' },
     { title: 'Lo que no cuentan', text: 'Corvan tiene la piel llena de marcas, una por cada pueblo que lo expulsó. Hay una más clara que las otras, en la muñeca, con forma de cinta. Cuando alguien quiere marcharse del Grillete, él la mira un momento y siempre deja la puerta abierta.' },
   ],
+
+  genios: [
+  {
+    "title": "La Corte suspendida",
+    "text": "Los puentes de latón unen patios que flotan sobre un mar de niebla. Ningún palacio ocupa el mismo lugar dos noches seguidas. Para volver a casa, sus habitantes siguen el sonido de la lámpara que dejaron encendida."
+  },
+  {
+    "title": "Tres promesas",
+    "text": "La lámpara concede tres Deseos y guarda memoria de cada uno. Recuperar una promesa exige un nuevo trato: no basta esperar otra noche. Los aprendices descubren pronto que saber callar también puede salvar una vida."
+  },
+  {
+    "title": "El último contrato",
+    "text": "La Guardiana custodia las lámparas y el Visir sus cláusulas. Ninguno puede devolver lo que no se ha gastado. Entre ambos conservan un acuerdo sin firmar, reservado para el día en que la Corte deje de flotar."
+  },
+  {
+    "title": "El precio del reflejo",
+    "text": "En los mosaicos se refleja cuanto falta. Quien compra una respuesta debe aprender a reconocer la ausencia que deja. Hay un patio donde nadie se mira desde que un mercader pidió olvidar la persona a la que esperaba."
+  }
+],
+  licantropos: [
+  {
+    "title": "El valle que escucha",
+    "text": "Entre abedules muertos y muros de pizarra, cada casa conserva dos puertas: una para quienes regresan andando y otra para quienes vuelven con la luna. Ninguna se cierra mientras quede un nombre sin responder en el claro."
+  },
+  {
+    "title": "La herida y la forma",
+    "text": "La transformación no cierra heridas. Cambia la fuerza y el paso de la misma criatura, que conserva su lugar en la manada. Por eso los veteranos protegen a los recién cambiados: la furia nunca ha servido de vendaje."
+  },
+  {
+    "title": "La Vieja Alfa",
+    "text": "No dirige a la manada desde un trono. Camina junto a los heridos y sabe qué aullido necesita una respuesta. Cada invierno escucha los nombres de quienes faltan y guarda para ellos un lugar junto a la hoguera más pequeña."
+  },
+  {
+    "title": "Los que nunca cambian",
+    "text": "Algunos lobos nacieron bajo un eclipse y permanecen siempre como bestias. Nunca necesitan una forma humana para reconocer a los suyos. Cuando el valle se pierde en la niebla, son ellos quienes encuentran primero la puerta de casa."
+  }
+],
 }

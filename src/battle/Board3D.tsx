@@ -1,3 +1,4 @@
+import { lycanDefinition } from '../game/geniosLicantropos'
 import { emptyNexus } from '../game/commanderTrial'
 import { facingOf, FACING_LABELS, FACING_VECTORS } from '../game/facing'
 import { factionForScenario } from './scenarioForFaction'
@@ -512,6 +513,8 @@ const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   samsara: 'suelo-samsara-v2.webp',
   sol: 'suelo-sol-v2.webp',
   shadow: 'suelo-shadow-v1.webp',
+  genios: 'suelo-genios-v1.webp',
+  licantropos: 'suelo-licantropos-v1.webp',
   tercios: 'suelo-tercios-v1.webp',
   void: 'suelo-void-v1.webp',
 }
@@ -911,7 +914,8 @@ const GLARE_MS = 1100
 const TREMOR_MS = 700
 
 const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, attack, selected, targetable, pointed, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; attack: number; selected: boolean; targetable: boolean; pointed: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
-  const card = CARD_BY_ID[piece.cardId]
+  const baseCard = CARD_BY_ID[piece.cardId]
+  const card = baseCard && lycanDefinition(piece, baseCard)
   const factionFrame = cardFrameFor(card?.faction)
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
   // Venganza (V36): cuándo empieza a girarse hacia el asesino de una aliada.

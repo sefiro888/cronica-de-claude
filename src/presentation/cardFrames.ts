@@ -74,6 +74,20 @@ const MODELLED: Omit<CardFrame, 'id' | 'asset'> = {
 }
 
 const FRAMES: Partial<Record<FactionId, CardFrame>> = {
+  genios: {
+    id: 'genios', asset: '/assets/cards/frames/genios-v2.webp',
+    art: { x: .089, y: .1393, width: .8232, height: .4076 },
+    window: [[1, 0], [99, 0], [100, 2], [100, 98], [99, 100], [1, 100], [0, 98], [0, 2]],
+    title: [57, 8.7, 70], cost: [12, 8.7], ribbon: [50, 60, 73],
+    rules: [13.5, 66, 73, 16], attack: [13, 91], health: [87, 91],
+  },
+  licantropos: {
+    id: 'licantropos', asset: '/assets/cards/frames/licantropos-v2.webp',
+    art: { x: .095, y: .146, width: .81, height: .411 },
+    window: [[8, 0], [92, 0], [100, 7], [100, 92], [94, 100], [6, 100], [0, 93], [0, 8]],
+    title: [57, 8.7, 70], cost: [12, 8.7], ribbon: [50, 60, 73],
+    rules: [13.5, 65.8, 73, 16.4], attack: [11, 90.5], health: [89, 90.5],
+  },
   alba: { id: 'alba', asset: '/assets/cards/frames/alba-v1.webp', ...MODELLED },
   grillete: { id: 'grillete', asset: '/assets/cards/frames/grillete-v1.webp', ...MODELLED },
   colosos: {

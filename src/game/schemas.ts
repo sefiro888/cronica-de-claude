@@ -38,8 +38,13 @@ export const CardSfxSchema = z
   .strict();
 
 export const CardEffectSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('spend-wish') }),
+  z.object({ kind: z.literal('restore-wish'), amount: z.number().int().positive() }),
+  z.object({ kind: z.literal('damage-own-nexus'), amount: z.number().int().positive() }),
+  z.object({ kind: z.literal('lycan-form-all'), beast: z.boolean() }),
+  z.object({ kind: z.literal('lycan-form-target'), beast: z.boolean() }),
   z.object({ kind: z.literal('spark'), face: z.enum(['cara', 'cruz']) }),
-  z.object({ kind: z.literal('damage'), amount: z.number().int().positive(), target: z.enum(['enemy-piece', 'any-piece']), trigger: z.enum(['entry', 'attack']).optional() }),
+  z.object({ kind: z.literal('damage'), amount: z.number().int().positive(), target: z.enum(['enemy-piece', 'any-piece']), unitsOnly: z.boolean().optional(), trigger: z.enum(['entry', 'attack']).optional() }),
   z.object({ kind: z.literal('sink') }),
   z.object({ kind: z.literal('gain-runo'), amount: z.number().int().positive() }),
   z.object({ kind: z.literal('damage-enemy-nexus'), amount: z.number().int().positive() }),
@@ -144,6 +149,10 @@ export const CardEffectSchema = z.discriminatedUnion('kind', [
 
 export const CardDefinitionSchema = z
   .object({
+    beastForm: z.object({
+      attack: z.number().int().nonnegative(), health: z.number().int().positive(),
+      range: z.number().int().min(1).max(3), movement: z.number().int().nonnegative(), art: CardArtSchema,
+    }).strict().optional(),
     id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     name: z.string().min(1),
     faction: z.enum(FACTION_IDS),
@@ -174,6 +183,9 @@ export const CardDefinitionSchema = z
   })
   .strict()
   .superRefine((card, context) => {
+    if (card.beastForm && (card.type !== 'unit' || card.health !== card.beastForm.health)) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: 'Transformación conserva la Vida máxima impresa de la misma unidad.' });
+    }
     if (card.type === 'unit' && (card.attack === undefined || card.health === undefined)) {
       context.addIssue({ code: z.ZodIssueCode.custom, message: 'Las unidades necesitan ataque y vida.' });
     }

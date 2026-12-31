@@ -36,6 +36,8 @@ const ATMOSPHERE: Readonly<Record<Exclude<ScenarioId, 'auto'>, Atmosphere>> = {
   'desguace-goblin': { background: '#383940', fog: ['#555351', 18, 55] },
   'lago-kalevala': { background: '#344c67', fog: ['#58778e', 18, 55] },
   'ciudadela-alba': { background: '#9e8f77', fog: ['#cdb796', 20, 58] },
+  'corte-de-las-lamparas': {background: '#15263a', fog: ['#29435b', 18, 54]},
+  'claro-de-la-luna': {background: '#101824', fog: ['#253447', 15, 48]},
   'carcel-grillete': { background: '#1c2430', fog: ['#334154', 18, 52] },
 }
 

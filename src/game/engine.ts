@@ -25,6 +25,7 @@ import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offering
 import { pushAll, pushOne, tidePhase } from './marea';
 import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structureEntryBonus, windUpAutomata } from './forja';
 import { currentAttack, isChallenge, standingAttack } from './attack';
+import { lycanFormAtStart, spendsWish, wishesRemaining } from './geniosLicantropos';
 import { isFurious } from './fimbul';
 import { attackSinksDefender, gainRuno, returnSunkenUnits, runoFromSpell, sinkUnit } from './kalevala';
 import { consumeAdjacentSpoils, consumeSpoilsOnArrival, hordeDrummerImpulse, hordeThresholdCount, isHordeCommander, registerHordeUnitDeath, spendTrophies } from './horda';
@@ -1753,7 +1754,7 @@ const ENEMY_AIMED: ReadonlySet<string> = new Set(['alba-gesta-strike', 'grillete
 export const spellNeedsPiece = (card: CardDefinition): boolean =>
   !card.effects.some((effect) => effect.kind === 'spark') && card.effects.some(
     (effect) =>
-      effect.kind === 'damage' ||
+      effect.kind === 'damage' || effect.kind === 'lycan-form-target' ||
       effect.kind === 'sink' ||
       effect.kind === 'freeze' ||
       effect.kind === 'scorch' ||
@@ -1868,6 +1869,20 @@ const summonBlockReason = (state: MatchState, owner: PlayerId, effects: CardDefi
 const homeCells = (state: MatchState, owner: PlayerId): readonly Position[] => Array.from({ length: BOARD_SIZE }, (_, x) => ({ x, y: deploymentRow(owner) }))
   .filter((cell) => !pieceAt(state, cell) && !isBlocked(state, cell));
 
+/** Transformar conserva heridas y acciones; el Cazador premia solo la entrada real en bestia. */
+const changeLycanForm = (state: MatchState, pieceId: string, beast: boolean): MatchState => {
+  const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
+  if (!piece || !CARD_BY_ID[piece.cardId]?.beastForm || !textActive(piece) || Boolean(piece.lycanBeast) === beast) return state;
+  let next = updatePiece(state, pieceId, (current) => ({ ...current, lycanBeast: beast }));
+  next = enqueue(next, { type: 'reveal', actorId: piece.owner, targetId: pieceId, cardId: piece.cardId, faction: 'licantropos', effectId: 'lycan-transform', durationMs: 480 });
+  const player = next.players[piece.owner];
+  if (beast && player.commanderId === 'licantropos-el-cazador-mordido' && player.lycanTransformDrawTurn !== next.turn) {
+    next = withPlayer(next, piece.owner, { ...player, lycanTransformDrawTurn: next.turn });
+    next = resolveDrawAndDiscard(next, piece.owner, 1, 0);
+  }
+  return next;
+};
+
 const resolveSpell = (
   state: MatchState,
   caster: PlayerId,
@@ -1889,7 +1904,24 @@ const resolveSpell = (
     if (next.phase === 'finished') break;
     const chosenPiece = requireTargetPiece(next, target);
     const targetPiece = chosenPiece && !(isCommander(chosenPiece) && commanderForbiddenTarget(card)) ? chosenPiece : undefined;
-    if (effect.kind === 'passive' && effect.id === 'colosos-hatch-advance') {
+    if (effect.kind === 'spend-wish') {
+      if (wishesRemaining(next.players[caster]) === 0) break;
+      next = withPlayer(next, caster, { ...next.players[caster], wishesUsed: (next.players[caster].wishesUsed ?? 0) + 1 });
+      if (next.players[caster].commanderId === 'genios-la-guardiana-de-la-lampara') next = healNexus(next, caster, 2);
+      next = enqueue(next, { type: 'spell', actorId: caster, faction: 'genios', effectId: 'genios-wish', amount: wishesRemaining(next.players[caster]), durationMs: 450 });
+    } else if (effect.kind === 'restore-wish') {
+      next = withPlayer(next, caster, { ...next.players[caster], wishesUsed: Math.max(0, (next.players[caster].wishesUsed ?? 0) - effect.amount) });
+    } else if (effect.kind === 'damage-own-nexus') {
+      // El precio se paga después de robar, tal como está escrito, incluso si ese robo agota el mazo.
+      next = resolveDrawAndDiscard(next, caster, draws, 0);
+      draws = 0;
+      if (next.phase === 'finished') break;
+      next = applyNexusLoss(next, caster, effect.amount, 'genios-precio');
+    } else if (effect.kind === 'lycan-form-all') {
+      for (const piece of next.board.filter((piece) => piece.owner === caster)) next = changeLycanForm(next, piece.instanceId, effect.beast);
+    } else if (effect.kind === 'lycan-form-target' && targetPiece?.owner === caster) {
+      next = changeLycanForm(next, targetPiece.instanceId, effect.beast);
+    } else if (effect.kind === 'passive' && effect.id === 'colosos-hatch-advance') {
       for (const nest of next.board.filter((piece) => piece.owner === caster && pieceDefinition(piece)?.effects.some((candidate) => candidate.kind === 'passive' && candidate.id === 'colosos-nest'))) {
         next = hatchNest(next, nest.instanceId);
       }
@@ -2964,6 +2996,9 @@ const cardTargetRejectionReason = (
   if (!spellNeedsPiece(card)) return undefined;
   const piece = requireTargetPiece(state, target);
   if (!piece) return 'Selecciona una ficha del tablero como objetivo.';
+  if (card.effects.some((effect) => effect.kind === 'lycan-form-target')
+    && (piece.owner !== playerId || !pieceDefinition(piece)?.beastForm || !textActive(piece))) return 'Selecciona una unidad aliada con Transformación activa.';
+  if (card.effects.some((effect) => effect.kind === 'damage' && effect.unitsOnly) && pieceDefinition(piece)?.type !== 'unit') return 'Selecciona una unidad enemiga, no una estructura.';
   if (isCommander(piece) && commanderForbiddenTarget(card)) return 'El comandante no se puede destruir, sacrificar, copiar, hundir ni cambiar de dueño o de carta.';
   if (card.faction === 'colosos') {
     if (card.id === 'bajo-los-helechos' && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Selecciona una unidad aliada.';
@@ -3214,6 +3249,7 @@ const effectiveCostWithReasons = (state: MatchState, playerId: PlayerId, card: C
   }
   if (card.type === 'unit' && state.players[playerId].unitDiscountPending) discountBy(1, 'Descuento de unidad preparado');
   if (card.type === 'structure' && state.players[playerId].commanderId === 'torvald-maestro-del-yunque') discountBy(1, 'Torvald · Maestro del Yunque');
+  if (spendsWish(card) && state.players[playerId].commanderId === 'genios-el-visir-del-trato') discountBy(1, 'El Visir · Deseo');
   return { cost: { generic, colored: card.cost.colored }, reasons };
 };
 
@@ -3256,6 +3292,7 @@ export const canPlayHandCard = (
 
 /** Comparte el mismo orden de validación que la señal de carta jugable. */
 export const handCardBlockReason = (state: MatchState, playerId: PlayerId, card: CardDefinition, instance: CardInstance): string | undefined => {
+  if (spendsWish(card) && wishesRemaining(state.players[playerId]) === 0) return 'Has gastado tus tres Deseos. Recupera uno antes de lanzar otro.';
   if (state.pendingSpark) return 'Resuelve la Chispa antes de continuar.';
   const turnError = validateTurn(state, playerId);
   if (turnError) return turnError.error?.message ?? 'Esta fase no permite jugar cartas.';
@@ -3674,6 +3711,7 @@ export const playCard = (
   if (originalCard?.type === 'unit' && !hasCreatureSpace(state, playerId) && !needsSacrifice(originalCard)) return fail(state, 'cannot-attack', 'Ya tienes seis criaturas. El comandante tiene su propia plaza.');
   const card = originalCard && sparkFace ? { ...originalCard, effects: sparkEffects(originalCard.effects, sparkFace) } : originalCard;
   if (!card) return fail(state, 'card-not-found', 'La definición de la carta no existe.');
+  if (spendsWish(card) && wishesRemaining(player) === 0) return fail(state, 'target-required', 'Has gastado tus tres Deseos. Recupera uno antes de lanzar otro.');
   if (card.type === 'mana') return fail(state, 'invalid-card-type', 'Usa la acción de jugar fuente.');
   const trophyCost = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-spend-refresh-attacks');
   if (trophyCost?.kind === 'passive' && (player.trophies ?? 0) < (trophyCost.value ?? 5)) return fail(state, 'target-required', 'No tienes suficientes Trofeos.');
@@ -5213,6 +5251,13 @@ const returnFromThePile = (state: MatchState, owner: PlayerId): MatchState => {
 
 const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState => {
   let next = leaderTurnStart(returnFromThePile(state, owner), owner, LEADER_TOOLS);
+  for (const piece of next.board.filter((piece) => piece.owner === owner)) {
+    const beast = lycanFormAtStart(piece, CARD_BY_ID[piece.cardId]);
+    if (beast !== undefined) next = changeLycanForm(next, piece.instanceId, beast);
+  }
+  if (next.players[owner].commanderId === 'licantropos-la-vieja-alfa' && next.board.some((piece) => piece.owner === owner && piece.lycanBeast)) {
+    next = healNexus(next, owner, 1);
+  }
   for (const source of state.board.filter((piece) => piece.owner === owner)) {
     if (!next.board.some((piece) => piece.instanceId === source.instanceId)) continue;
     const effects = pieceDefinition(source)?.effects ?? [];
@@ -5278,6 +5323,15 @@ const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState =
         if (current && myceliumNetwork(next, current).length >= 2) next = queueScry(next, owner, source.cardId, value, source.instanceId);
       } else if (effect.id === 'start-heal-nexus') {
         next = healNexus(next, owner, value);
+      } else if (effect.id === 'start-draw-below-five') {
+        if (next.players[owner].hand.length < 5) next = resolveDrawAndDiscard(next, owner, value, 0);
+      } else if (effect.id === 'start-shield-allies') {
+        for (const ally of next.board.filter((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit')) next = grantShield(next, ally.instanceId, value);
+      } else if (effect.id === 'start-allies-attack' || effect.id === 'start-other-allies-attack') {
+        for (const ally of next.board.filter((piece) => piece.owner === owner && pieceDefinition(piece)?.type === 'unit'
+          && (effect.id !== 'start-other-allies-attack' || piece.instanceId !== source.instanceId))) {
+          next = updatePiece(next, ally.instanceId, (piece) => ({ ...piece, attackModifier: piece.attackModifier + value }));
+        }
       } else if (effect.id === 'grillete-mercado-mana') {
         if ((next.players[owner].infamia ?? 0) >= 3) next = giveTemporaryEssence(next, owner, 1);
       } else if (effect.id === 'alba-ilyan-shield') {

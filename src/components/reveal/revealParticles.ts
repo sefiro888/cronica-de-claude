@@ -48,6 +48,9 @@ const FLIGHTS: Readonly<Record<FactionId, Flight>> = {
   colosos: { shape: 'shard', lift: 26, size: 9, glow: true },
   alba: { shape: 'feather', lift: 30, wind: 10, size: 24, glow: false, colors: ['#fffdf0', '#ffe9b8', '#ffffff'] },
   grillete: { shape: 'link', lift: 300, size: 9, glow: false, colors: ['#aab4bd', '#6c757e', '#d6dde2'] },
+
+  genios: { shape: 'glint', lift: -18, size: 7, glow: true },
+  licantropos: { shape: 'wisp', lift: -30, size: 30, glow: true },
 }
 
 interface Piece { x: number; y: number; vx: number; vy: number; turn: number; spin: number; size: number; age: number; life: number; sway: number; color: string }

@@ -3,6 +3,7 @@ import { BOARD_SIZE, BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID } from '../g
 import { usePreferences } from '../store/preferences'
 import { miniArt } from '../utils/assets'
 import type { MiniFrame } from './miniFrame'
+import { lycanFromRegistry } from '../game/geniosLicantropos'
 import styles from './MiniReel.module.css'
 
 const CELLS = Array.from({ length: BOARD_SIZE * BOARD_SIZE }, (_, index) => ({ x: index % BOARD_SIZE, y: Math.floor(index / BOARD_SIZE) }))
@@ -33,7 +34,7 @@ export function MiniBoard({ frame, moment = 0 }: { readonly frame: MiniFrame; re
       <div className={styles.board} role="img" aria-label={`${frame.title}. ${frame.caption}`}>
         {CELLS.map(({ x, y }) => <i key={`${x}-${y}`} data-odd={(x + y) % 2 === 1 || undefined} />)}
         {pieces.map((piece) => {
-          const card = CARD_BY_ID[piece.cardId]
+          const card = lycanFromRegistry(piece, CARD_BY_ID)
           return (
             <span
               key={piece.id}

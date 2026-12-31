@@ -38,6 +38,8 @@ export const LEADER = {
   kirr: 'kirr-vigia-del-risco',
   beltran: 'beltran-custodio-de-los-nombres',
   nara: 'nara-cerrajera-del-motin',
+  visir: 'genios-el-visir-del-trato',
+  cazador: 'licantropos-el-cazador-mordido',
 } as const;
 export type LeaderKey = keyof typeof LEADER;
 

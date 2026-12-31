@@ -14,4 +14,7 @@ export const FACTION_ORNAMENT: Readonly<Record<FactionId, OrnamentKind>> = {
   kalevala: 'runestone', orcos: 'totem', corsarios: 'banner', hongos: 'crystal', enanos: 'runestone',
   centauros: 'banner', minotauros: 'idol', colosos: 'crystal',
   alba: 'banner', grillete: 'brazier',
+
+  genios: 'crystal',
+  licantropos: 'runestone',
 }

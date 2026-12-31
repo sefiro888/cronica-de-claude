@@ -1,10 +1,16 @@
 import { canReturnCommander, getCommanderDeploymentPositions } from './engine';
+import { lycanFromRegistry, spendsWish } from './geniosLicantropos';
 import { creatureCount, fieldCommander, isCommander } from './commanderTrial';
+import { enemyCommander, objectiveDistance } from './aiObjective';
+import { genieCardIsUseful } from './aiGenios';
+import { hasKeyword } from './pieceRules';
 import { BATTLE_TACTICAL_BUDGET, replyNexusDamage, tacticalValue, type TacticalBudget } from './aiTactics';
 import { STRATEGY_BUDGET, actionGain, changesTheBattle, growingHaste, lethalAction, planStrategicAction, pressAdvantage, standoffNerve, strategyMood, type StrategicPlan } from './aiStrategy';
 import { BOARD_SIZE, distanceToCenter, distanceToEnemyNexusRow, nexusRow } from './board';
 import { givesCover, isBlocked } from './terrain';
 import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
+
+const aiCardOf = (entry: { readonly cardId: string; readonly lycanBeast?: boolean }) => lycanFromRegistry(entry, CARD_BY_ID);
 import { canPayOffering, offeringCost, offeringOf } from './duna';
 import { COMMANDER_BY_ID } from './decks';
 import {
@@ -141,8 +147,8 @@ const chooseEnemyTarget = (state: MatchState, card: CardDefinition, me: PlayerId
   // bucle que tuvo Maldición Sombra.
   const allowed = validSpellTargets(state, me, card).filter((piece) => piece.owner !== me);
   return [...allowed].sort((left, right) => {
-    const leftCard = CARD_BY_ID[left.cardId];
-    const rightCard = CARD_BY_ID[right.cardId];
+    const leftCard = aiCardOf(left);
+    const rightCard = aiCardOf(right);
     const leftThreat = (leftCard?.attack ?? 0) * 3 - left.currentHealth;
     const rightThreat = (rightCard?.attack ?? 0) * 3 - right.currentHealth;
     return rightThreat - leftThreat || left.currentHealth - right.currentHealth || left.instanceId.localeCompare(right.instanceId);
@@ -151,10 +157,15 @@ const chooseEnemyTarget = (state: MatchState, card: CardDefinition, me: PlayerId
 
 const enemiesBeside = (state: MatchState, piece: BoardPiece): number => state.board.filter((foe) => foe.owner !== piece.owner && textActive(foe)
   && Math.abs(foe.position.x - piece.position.x) + Math.abs(foe.position.y - piece.position.y) === 1).length;
-const attackOf = (piece: BoardPiece): number => (CARD_BY_ID[piece.cardId]?.attack ?? 0) + piece.attackModifier;
+const attackOf = (piece: BoardPiece): number => (aiCardOf(piece)?.attack ?? 0) + piece.attackModifier;
 
 /** A quién señala la IA con los hechizos de Alba y Grillete sobre una unidad propia; con 0, mejor guardarlo. */
 const ALLY_AIMS: Readonly<Record<string, (state: MatchState, piece: BoardPiece) => number>> = {
+  'lycan-form-target': (_, piece) => {
+    const card = aiCardOf(piece);
+    return !piece.lycanBeast && card?.beastForm && textActive(piece)
+      ? card.beastForm.attack - (card.attack ?? 0) + (piece.attackedThisTurn ? 0 : 2) + (piece.movedThisTurn ? 0 : 1) : 0;
+  },
   // Al que esté más cerca de ser Leyenda.
   'alba-gesta': (_, piece) => 1 + (piece.gestaCount ?? 0) * 10 + attackOf(piece),
   // Jura quien más aguanta.
@@ -164,7 +175,7 @@ const ALLY_AIMS: Readonly<Record<string, (state: MatchState, piece: BoardPiece) 
     && enemiesBeside(state, ally) > 0 && Math.abs(ally.position.x - piece.position.x) + Math.abs(ally.position.y - piece.position.y) === 1) ? piece.currentHealth : 0,
   // Se rescata a la que está a punto de caer, no a una Leyenda ni a una sana.
   'alba-bounce-draw': (_, piece) => {
-    const full = (CARD_BY_ID[piece.cardId]?.health ?? 1) + healthOverPrinted(piece);
+    const full = (aiCardOf(piece)?.health ?? 1) + healthOverPrinted(piece);
     return isLegend(piece) || piece.currentHealth * 2 > full ? 0 : 1 + full;
   },
   // Golpe veloz solo rinde en una recién llegada que ya tenga a quién pegar.
@@ -176,17 +187,25 @@ const hasNaturalAim = (card: CardDefinition | undefined): boolean => Boolean(car
   effect.kind in ALLY_AIMS || (effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed')));
 
 const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): SpellTarget | undefined => {
+  // Impulso solo desbloquea a una recién llegada; dárselo a una veterana desperdiciaba Favor Prestado.
+  if (card.effects.some(effect => effect.kind === 'grant-keyword' && effect.keyword === 'impulse')) {
+    const ally = validSpellTargets(state, me, card).filter(piece => piece.owner === me
+      && piece.enteredOnTurn === state.turn && !hasKeyword(piece, 'impulse')
+      && (!piece.attackedThisTurn || !piece.movedThisTurn))
+      .sort((a, b) => attackOf(b) - attackOf(a) || a.instanceId.localeCompare(b.instanceId))[0];
+    return ally ? { kind: 'piece', pieceId: ally.instanceId } : undefined;
+  }
   // Carne para la Horda sacrifica a la aliada elegida: la IA entrega a la más débil.
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-sacrifice-buff-orcs')) {
     const victim = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
-      .sort((a, b) => ((CARD_BY_ID[a.cardId]?.attack ?? 0) + a.currentHealth) - ((CARD_BY_ID[b.cardId]?.attack ?? 0) + b.currentHealth) || a.instanceId.localeCompare(b.instanceId))[0];
+      .sort((a, b) => ((aiCardOf(a)?.attack ?? 0) + a.currentHealth) - ((aiCardOf(b)?.attack ?? 0) + b.currentHealth) || a.instanceId.localeCompare(b.instanceId))[0];
     return victim ? { kind: 'piece', pieceId: victim.instanceId } : undefined;
   }
   // Rueda que Gira y Resurrección Forzada: vuelve a la mano, más fuerte, la que
   // ya está malherida. Sin este caso la IA buscaba una enemiga, el motor lo
   // rechazaba y la carta se quedaba en la mano toda la partida.
   if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'sacrifice-return-buffed')) {
-    const wounds = (piece: BoardPiece) => (CARD_BY_ID[piece.cardId]?.health ?? 0) + healthOverPrinted(piece) - piece.currentHealth;
+    const wounds = (piece: BoardPiece) => (aiCardOf(piece)?.health ?? 0) + healthOverPrinted(piece) - piece.currentHealth;
     const hurt = validSpellTargets(state, me, card).filter((piece) => piece.owner === me && wounds(piece) > 0)
       .sort((a, b) => wounds(b) - wounds(a) || a.instanceId.localeCompare(b.instanceId))[0];
     return hurt ? { kind: 'piece', pieceId: hurt.instanceId } : undefined;
@@ -194,7 +213,7 @@ const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): S
   if (card.id === 'bajo-los-helechos' || card.id === 'la-ley-del-mas-grande'
     || card.effects.some((effect) => effect.kind === 'passive' && ['corsair-boarding', 'corsair-signal', 'corsair-escape', 'dwarf-open-gates-move', 'dwarf-safe-path', 'dwarf-oath', 'repair-target-structure', 'target-move-until-end', 'ally-reposition', 'grant-retreat-turn'].includes(effect.id))) {
     const ally = validSpellTargets(state, me, card).filter((piece) => piece.owner === me)
-      .sort((a, b) => (CARD_BY_ID[b.cardId]?.attack ?? 0) - (CARD_BY_ID[a.cardId]?.attack ?? 0))[0];
+      .sort((a, b) => (aiCardOf(b)?.attack ?? 0) - (aiCardOf(a)?.attack ?? 0))[0];
     return ally ? { kind: 'piece', pieceId: ally.instanceId } : undefined;
   }
   // Alba y Grillete: cada hechizo sobre una propia tiene su candidata natural.
@@ -210,7 +229,7 @@ const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): S
     const movedAlly = state.board
       .filter(
         (piece) =>
-          piece.owner === me && piece.movedThisTurn && CARD_BY_ID[piece.cardId]?.type === 'unit',
+          piece.owner === me && piece.movedThisTurn && aiCardOf(piece)?.type === 'unit',
       )
       .sort((left, right) => left.instanceId.localeCompare(right.instanceId))[0];
     return movedAlly ? { kind: 'piece', pieceId: movedAlly.instanceId } : undefined;
@@ -220,9 +239,9 @@ const targetForCard = (state: MatchState, card: CardDefinition, me: PlayerId): S
   );
   if (friendlyBuff) {
     const ally = state.board
-      .filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit')
+      .filter((piece) => piece.owner === me && aiCardOf(piece)?.type === 'unit')
       .sort((left, right) => {
-        const attackDifference = (CARD_BY_ID[right.cardId]?.attack ?? 0) - (CARD_BY_ID[left.cardId]?.attack ?? 0);
+        const attackDifference = (aiCardOf(right)?.attack ?? 0) - (aiCardOf(left)?.attack ?? 0);
         return attackDifference || left.instanceId.localeCompare(right.instanceId);
       })[0];
     return ally ? { kind: 'piece', pieceId: ally.instanceId } : undefined;
@@ -262,7 +281,7 @@ const chooseDeployment = (state: MatchState, me: PlayerId, card?: CardDefinition
   // unidad justo detrás de una estructura propia; se taparían el paso.
   const siege = besieger(state, me) && card ? forwardStep(me) : 0;
   const ownAt = (x: number, y: number, structure: boolean) => state.board.some((piece) => piece.owner === me
-    && piece.position.x === x && piece.position.y === y && (CARD_BY_ID[piece.cardId]?.type === 'structure') === structure);
+    && piece.position.x === x && piece.position.y === y && (aiCardOf(piece)?.type === 'structure') === structure);
   const blocking = (position: Position): number => !siege ? 0
     : card!.type === 'structure' ? (ownAt(position.x, position.y - siege, false) ? 1 : 0)
     : ownAt(position.x, position.y + siege, true) ? 1 : 0;
@@ -293,13 +312,14 @@ const shouldOffer = (state: MatchState, card: CardDefinition, me: PlayerId): boo
 };
 
 const actionForCard = (state: MatchState, instance: CardInstance, me: PlayerId): GameAction | undefined => {
-  const card = CARD_BY_ID[instance.cardId];
+  const card = aiCardOf(instance);
   if (!card || card.type === 'mana') return undefined;
   if (!planManaPayment(state.players[me].resources, effectiveCost(state, me, card)).payable) return undefined;
   // Las demás condiciones del motor (Sacrificio sin unidad que ofrecer,
   // Trofeos, puertas…). Sin esto, el Quinto Sol intentaba jugar sus cartas de
   // Sacrificio con el tablero vacío y el jugador veía el error del motor.
   if (!canPlayHandCard(state, me, card, instance)) return undefined;
+  if (!genieCardIsUseful(state, me, card)) return undefined;
   // El campo solo se añade cuando de verdad se ofrenda: así las acciones de
   // las otras seis facciones salen exactamente igual que antes.
   const offering = shouldOffer(state, card, me) ? { offering: true } : {};
@@ -320,7 +340,7 @@ const chooseCardAction = (state: MatchState, skipped: ReadonlySet<string>, me: P
   let baseline: number | undefined;
   const candidates = state.players[me].hand
     .filter((instance) => !skipped.has(instance.instanceId))
-    .map((instance) => ({ instance, card: CARD_BY_ID[instance.cardId] }))
+    .map((instance) => ({ instance, card: aiCardOf(instance) }))
     .filter((candidate): candidate is { instance: CardInstance; card: CardDefinition } => Boolean(candidate.card))
     .sort((left, right) =>
       cardScore(right.card, faction) - cardScore(left.card, faction) ||
@@ -351,14 +371,14 @@ const chooseCardAction = (state: MatchState, skipped: ReadonlySet<string>, me: P
 const targetScore = (state: MatchState, pieceId: string): number => {
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
   if (!piece) return Number.NEGATIVE_INFINITY;
-  const definition = CARD_BY_ID[piece.cardId];
+  const definition = aiCardOf(piece);
   const doomed = piece.statuses.filter((s) => s.kind === 'infected' || s.kind === 'cursed').length >= piece.currentHealth;
   return (definition?.attack ?? 0) * 4 + (definition?.type === 'structure' ? 2 : 0) - piece.currentHealth - (doomed ? 25 : 0);
 };
 
 /** Lo que vale una ficha en el tablero: perderla o matarla pesa esto. */
 const pieceValue = (piece: BoardPiece): number => {
-  const definition = CARD_BY_ID[piece.cardId];
+  const definition = aiCardOf(piece);
   if (!definition) return 0;
   const keywordBonus =
     (definition.keywords.includes('guard') ? 2 : 0) +
@@ -371,7 +391,7 @@ const pieceValue = (piece: BoardPiece): number => {
 
 /** Daño que reparte `piece` al atacar, con sus modificadores ya aplicados. */
 const attackPower = (state: MatchState, piece: BoardPiece, target?: Position): number => {
-  const source = CARD_BY_ID[piece.cardId];
+  const source = aiCardOf(piece);
   const definition = source && !textActive(piece)
     ? { ...source, effects: [] }
     : source && piece.sparkFace ? { ...source, effects: sparkEffects(source.effects, piece.sparkFace) } : source;
@@ -394,7 +414,7 @@ const tradeValue = (state: MatchState, attacker: BoardPiece, defender: BoardPiec
   // La retirada es temporal: conserva valor táctico, pero no equivale a
   // destruir definitivamente ni permite contar un contragolpe inexistente.
   if (attackSinksDefender(state, attacker, defender)) return pieceValue(defender) * 0.65;
-  const attackerCard = CARD_BY_ID[attacker.cardId];
+  const attackerCard = aiCardOf(attacker);
   const damage = attackPower(state, attacker, defender.position);
   const defenderDies = damage >= defender.currentHealth;
   // El contragolpe solo existe cuerpo a cuerpo y si la defensora tiene Ataque.
@@ -420,10 +440,16 @@ const tradeValue = (state: MatchState, attacker: BoardPiece, defender: BoardPiec
 /** Daño que el rival podría hacer al Nexo de `me` en su turno, unidad a unidad (sin combinar). */
 const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolean): number => {
   let damage = 0;
+  const commander = next.commanderTrial ? fieldCommander(next, me) : undefined;
   for (const piece of next.board) {
     if (expired?.()) break;
-    if (piece.owner === me || CARD_BY_ID[piece.cardId]?.type !== 'unit') continue;
+    if (piece.owner === me || aiCardOf(piece)?.type !== 'unit') continue;
     const nexusDamage = (positioned: MatchState): number => {
+      if (commander) {
+        const hit = imagineAction(positioned, { type: 'attack-piece', playerId: piece.owner,
+          attackerId: piece.instanceId, defenderId: commander.instanceId });
+        return hit.ok ? Math.max(0, positioned.players[me].nexusHealth - hit.state.players[me].nexusHealth) : 0;
+      }
       if (!canStrikeNexus(positioned, piece.instanceId)) return 0;
       const hit = imagineAction(positioned, {
         type: 'attack-nexus', playerId: piece.owner, attackerId: piece.instanceId,
@@ -433,7 +459,7 @@ const rivalNexusDamage = (next: MatchState, me: PlayerId, expired?: () => boolea
     let best = nexusDamage(next);
     for (const to of getValidMoves(next, piece.instanceId)) {
       if (expired?.()) break;
-      if (nexusOutOfReach(piece, to.y)) continue;
+      if (!commander && nexusOutOfReach(piece, to.y)) continue;
       const moved = imagineAction(next, { type: 'move', playerId: piece.owner, pieceId: piece.instanceId, to });
       if (moved.ok) best = Math.max(best, nexusDamage(moved.state));
     }
@@ -472,7 +498,7 @@ const positionalValue = (state: MatchState, me: PlayerId, expired?: () => boolea
     if (piece.owner !== me) {
       // Un empuje que aún no evita daño compra distancia para turnos futuros,
       // pero ese valor pequeño no debe imponerse a una defensa inmediata.
-      if (CARD_BY_ID[piece.cardId]?.type === 'unit') {
+      if (aiCardOf(piece)?.type === 'unit') {
         value += distanceToEnemyNexusRow(piece.owner, piece.position.y) * 0.5;
       }
       continue;
@@ -550,7 +576,7 @@ const ENDGAME_NEXUS = 10;
  */
 const chooseEndgameDefense = (state: MatchState, me: PlayerId): GameAction | undefined => {
   if (state.players[me].nexusHealth > ENDGAME_NEXUS) return undefined;
-  const pieces = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit');
+  const pieces = state.board.filter((piece) => piece.owner === me && aiCardOf(piece)?.type === 'unit');
   const attacks: GameAction[] = [];
   for (const piece of pieces) {
     const valid = getValidAttacks(state, piece.instanceId);
@@ -659,7 +685,7 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
   const moves = getValidMoves(state, pieceId);
   const rival = rivalOf(me);
   const piece = state.board.find((candidate) => candidate.instanceId === pieceId);
-  const card = piece ? CARD_BY_ID[piece.cardId] : undefined;
+  const card = piece ? aiCardOf(piece) : undefined;
   const personality = (me === 'ai' && state.aiPersonality) || aiPersonality(seatFaction(state, me));
   const enemies = state.board.filter((candidate) => candidate.owner === rival);
   const intruders = personality === 'guarded' ? enemies.filter((enemy) => inOwnHalf(me, enemy.position.y)) : [];
@@ -672,13 +698,16 @@ const chooseMove = (state: MatchState, pieceId: string, me: PlayerId): Position 
   const targetsNear = (cell: Position) => enemies.filter((enemy) => near(cell, enemy) === 1).length;
   // Mejora 32: la cobertura resta daño a los disparos. Si el rival tiene
   // tiradores, a igual avance se prefiere la casilla parapetada.
-  const rivalShoots = enemies.some((enemy) => (CARD_BY_ID[enemy.cardId]?.range ?? 1) > 1);
+  const rivalShoots = enemies.some((enemy) => (aiCardOf(enemy)?.range ?? 1) > 1);
   const covered = (cell: Position) => Number(rivalShoots && givesCover(state, cell));
+  if (enemyCommander(state, me)) return [...moves].sort((a, b) =>
+    objectiveDistance(state, me, a) - objectiveDistance(state, me, b)
+    || targetsNear(b) - targetsNear(a) || covered(b) - covered(a) || a.x - b.x)[0];
   if (piece && besieger(state, me)) {
     // Asedio: cruzar a la mitad rival solo con escolta (otra unidad propia
     // a 2 casillas o menos del destino), salvo que haya presa al lado o ya
     // se haya esperado bastante. Y nada de pasos que no acercan ni dan presa.
-    const mobile = state.board.filter((ally) => ally.owner === me && ally.instanceId !== pieceId && CARD_BY_ID[ally.cardId]?.type === 'unit');
+    const mobile = state.board.filter((ally) => ally.owner === me && ally.instanceId !== pieceId && aiCardOf(ally)?.type === 'unit');
     const escorted = (cell: Position) => mobile.filter((ally) => near(cell, ally) <= 2).length >= SIEGE_ESCORT;
     const here = distanceToEnemyNexusRow(me, piece.position.y);
     // Mejora 37: el Nexo rival también es presa. Sin esto, Enanos y Centauros
@@ -769,7 +798,7 @@ const actWithPiece = (state: MatchState, pieceId: string, me: PlayerId): MatchSt
 const POWER_PATIENCE_TURN = 8;
 
 const powerTargetValue = (piece: BoardPiece): number => {
-  const card = CARD_BY_ID[piece.cardId];
+  const card = aiCardOf(piece);
   if (!card) return 0;
   const cost = card.cost.generic + Object.values(card.cost.colored).reduce<number>((sum, amount) => sum + (amount ?? 0), 0);
   return cost + Math.max(0, (card.attack ?? 0) + piece.attackModifier) * 0.5;
@@ -816,18 +845,22 @@ const choosePowerAction = (state: MatchState, me: PlayerId, habit = true): GameA
   const power = COMMANDER_BY_ID[player.commanderId]?.power;
   if (!power) return undefined;
   if (!planManaPayment(player.resources, power.cost).payable) return undefined;
+  if (power.effects.some((effect) => effect.kind === 'restore-wish') && (player.wishesUsed ?? 0) > 0
+    && ((player.wishesUsed ?? 0) >= 2 || player.hand.some((entry) => aiCardOf(entry) && spendsWish(aiCardOf(entry)!)))) {
+    return { type: 'commander-power', playerId: me };
+  }
   const rally = power.effects.find((effect) => effect.kind === 'passive' && effect.id === 'horde-spend-refresh-attacks');
   if (rally?.kind === 'passive') return shouldUseHordeRally(state, me, rally.value ?? 5)
     ? { type: 'commander-power', playerId: me } : undefined;
 
   const enemyId: PlayerId = me === 'player' ? 'ai' : 'player';
   const enemyUnits = state.board.filter(
-    (piece) => piece.owner === enemyId && CARD_BY_ID[piece.cardId]?.type === 'unit',
+    (piece) => piece.owner === enemyId && aiCardOf(piece)?.type === 'unit',
   );
   if (power.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-extinction')) {
     const enemyLarge = enemyUnits.filter((piece) => piece.currentHealth >= 5).length;
-    const ownLarge = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit' && piece.currentHealth >= 5).length;
-    const nests = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.subtype === 'Nido').length;
+    const ownLarge = state.board.filter((piece) => piece.owner === me && aiCardOf(piece)?.type === 'unit' && piece.currentHealth >= 5).length;
+    const nests = state.board.filter((piece) => piece.owner === me && aiCardOf(piece)?.subtype === 'Nido').length;
     return !state.extinction && enemyLarge >= 2 && enemyLarge > ownLarge + (nests ? 0 : 1)
       ? { type: 'commander-power', playerId: me } : undefined;
   }
@@ -836,7 +869,7 @@ const choosePowerAction = (state: MatchState, me: PlayerId, habit = true): GameA
   const tarde = state.turn >= POWER_PATIENCE_TURN;
 
   const efecto = (kind: string) => power.effects.find((candidate) => candidate.kind === kind);
-  const ownUnits = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit');
+  const ownUnits = state.board.filter((piece) => piece.owner === me && aiCardOf(piece)?.type === 'unit');
   if (habit && efecto('choose-sinks') && enemyUnits.length >= 2) return { type: 'commander-power', playerId: me };
   if (efecto('formation-protection') && enemyUnits.length && ownUnits.filter((piece) => formationAttackBonus(state, piece) > 0).length >= 2) return { type: 'commander-power', playerId: me };
   if (habit && efecto('grant-petardazo-all') && ownUnits.length >= 2 && ownUnits.some((own) => enemyUnits.some((enemy) => Math.abs(own.position.x - enemy.position.x) + Math.abs(own.position.y - enemy.position.y) === 1))) return { type: 'commander-power', playerId: me };
@@ -876,8 +909,8 @@ const choosePowerAction = (state: MatchState, me: PlayerId, habit = true): GameA
       const muereL = left.currentHealth <= golpe.amount ? 1 : 0;
       const muereR = right.currentHealth <= golpe.amount ? 1 : 0;
       if (muereL !== muereR) return muereR - muereL;
-      const atkL = (CARD_BY_ID[left.cardId]?.attack ?? 0) + left.attackModifier;
-      const atkR = (CARD_BY_ID[right.cardId]?.attack ?? 0) + right.attackModifier;
+      const atkL = (aiCardOf(left)?.attack ?? 0) + left.attackModifier;
+      const atkR = (aiCardOf(right)?.attack ?? 0) + right.attackModifier;
       return atkR - atkL;
     })[0];
     if (objetivo && powerTargetValue(objetivo) >= 4 && (objetivo.currentHealth <= golpe.amount || tarde)) {
@@ -925,7 +958,7 @@ const weighPower = (state: MatchState, me: PlayerId, before: StrategicPlan, thin
   if (player.commanderPowerUsed || !power || before.outcome >= 50_000 || !planManaPayment(player.resources, power.cost).payable) return undefined;
   if (power.effects.some((effect) => OWN_RULE_KINDS.has(effect.kind) || effect.kind === 'passive' && OWN_RULE_POWERS.has(effect.id))) return undefined;
   const targets = power.needsEnemyTarget
-    ? state.board.filter((piece) => piece.owner !== me && CARD_BY_ID[piece.cardId]?.type === 'unit')
+    ? state.board.filter((piece) => piece.owner !== me && aiCardOf(piece)?.type === 'unit')
       .sort((a, b) => powerTargetValue(b) - powerTargetValue(a) || a.instanceId.localeCompare(b.instanceId)).slice(0, 3).map(({ instanceId }) => instanceId)
     : [undefined];
   let best: { readonly action: GameAction; readonly gain: number } | undefined;
@@ -951,14 +984,14 @@ const weighPower = (state: MatchState, me: PlayerId, before: StrategicPlan, thin
 /** Lo que vale el Ataque de una ficha al comparar mesas: parada por hielo o aturdimiento, bastante menos. */
 const attackValue = (state: MatchState, piece: BoardPiece): number => {
   const held = piece.statuses.some((status) => (status.kind === 'stunned' || status.kind === 'frozen') && status.expiresOnTurn > state.turn);
-  return (CARD_BY_ID[piece.cardId]?.attack ?? 0) * (held ? 1 : 2);
+  return (aiCardOf(piece)?.attack ?? 0) * (held ? 1 : 2);
 };
 
 /** Jurar compensa cuando el Campeón aguanta más que la que protege, o cuando le queda Vida de sobra para sumar Gestas. */
 const oathValue = (state: MatchState, protectorId: string | undefined, wardId: string): number => {
   const protector = state.board.find((piece) => piece.instanceId === protectorId);
   const ward = state.board.find((piece) => piece.instanceId === wardId);
-  return protector && ward && isAlbaChampion(CARD_BY_ID[protector.cardId]) ? (protector.currentHealth - ward.currentHealth) * .5 + (protector.currentHealth >= 4 ? 1 : -1) : 0;
+  return protector && ward && isAlbaChampion(aiCardOf(protector)) ? (protector.currentHealth - ward.currentHealth) * .5 + (protector.currentHealth >= 4 ? 1 : -1) : 0;
 };
 
 /**
@@ -971,7 +1004,7 @@ const gateValue = (state: MatchState, me: PlayerId, cell: Position): number => {
   const home = nexusRow(me);
   let value = 0;
   for (const piece of state.board) {
-    if (CARD_BY_ID[piece.cardId]?.type !== 'unit') continue;
+    if (aiCardOf(piece)?.type !== 'unit') continue;
     const { x, y } = piece.position;
     const between = x === cell.x && Math.abs(y - home) > Math.abs(cell.y - home);
     if (piece.owner !== me) value += between ? 1.2 - Math.abs(y - cell.y) * 0.1 : 0;
@@ -997,7 +1030,7 @@ const chooseBoardAction = (state: MatchState, me: PlayerId): GameAction | undefi
     const result = imagineAction(state, action);
     if (!result.ok) continue;
     const mistValue = decision.kind === 'mist' ? result.state.board.reduce((sum, piece) => {
-      if (CARD_BY_ID[piece.cardId]?.type !== 'unit' || !result.state.mist?.some((marker) => marker.position.x === piece.position.x && marker.position.y === piece.position.y)) return sum;
+      if (aiCardOf(piece)?.type !== 'unit' || !result.state.mist?.some((marker) => marker.position.x === piece.position.x && marker.position.y === piece.position.y)) return sum;
       return sum + (piece.owner === me ? .5 : -.5);
     }, 0) : 0;
     const favoured = decision.kind === 'ally' ? state.board.find((piece) => piece.instanceId === option.pieceId) : undefined;
@@ -1011,7 +1044,7 @@ const chooseSparkAction = (state: MatchState, me: PlayerId, tactical = false): G
   const pending = state.pendingSpark;
   if (!pending || pending.owner !== me) return undefined;
   const instance = state.players[me].hand.find((card) => card.instanceId === pending.cardInstanceId);
-  const card = instance ? CARD_BY_ID[instance.cardId] : undefined;
+  const card = instance ? aiCardOf(instance) : undefined;
   if (!card) return undefined;
   let best: { action: GameAction; value: number } | undefined;
   for (const face of [...new Set(pending.faces)]) {
@@ -1027,7 +1060,7 @@ const chooseSparkAction = (state: MatchState, me: PlayerId, tactical = false): G
       const result = imagineAction(state, action);
       if (!result.ok) continue;
       const next = result.state;
-      const material = next.board.reduce((sum, piece) => sum + ((CARD_BY_ID[piece.cardId]?.attack ?? 0) * 2 + piece.currentHealth) * (piece.owner === me ? 1 : -1), 0);
+      const material = next.board.reduce((sum, piece) => sum + ((aiCardOf(piece)?.attack ?? 0) * 2 + piece.currentHealth) * (piece.owner === me ? 1 : -1), 0);
       const value = next.winner ? (next.winner === me ? 1e6 : -1e6) : material + (next.players[me].nexusHealth - next.players[rivalOf(me)].nexusHealth) * 3 + (next.players[me].hand.length - next.players[rivalOf(me)].hand.length) * 2;
       const score = tactical ? tacticalValue(next, me) : value;
       if (!best || score > best.value) best = { action, value: score };
@@ -1052,7 +1085,7 @@ export const chooseBaselineAiAction = (
   if (state.pendingSpark) return chooseSparkAction(state, me) ?? endTurn;
   if (state.pendingDecisions?.length) return chooseBoardAction(state, me) ?? endTurn;
 
-  const resource = state.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');
+  const resource = state.players[me].hand.find((instance) => aiCardOf(instance)?.type === 'mana');
   if (resource && !state.players[me].resourcePlayedThisTurn && !skippedCardIds.has(resource.instanceId)) {
     return { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId };
   }
@@ -1101,7 +1134,7 @@ export const chooseBaselineAiAction = (
   // Solo sacrifica una presa pequeña si la curación es sustancial y no había
   // un ataque disponible: alimentarse no debe convertirse en la jugada por defecto.
   for (const predator of pieces) {
-    const card = CARD_BY_ID[predator.cardId];
+    const card = aiCardOf(predator);
     if (!card || predator.currentHealth > 2) continue;
     const maxHealth = (card.health ?? 0) + healthOverPrinted(predator);
     const recovered = maxHealth - predator.currentHealth;
@@ -1181,7 +1214,7 @@ const chooseStrategicAction = (
   if ((state.activePlayer !== me && !isAsked(state, me)) || state.phase === 'finished') return endTurn;
   if (state.pendingSpark) return chooseSparkAction(state, me, true) ?? endTurn;
   if (state.pendingDecisions?.length) return chooseBoardAction(state, me) ?? endTurn;
-  const resource = state.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');
+  const resource = state.players[me].hand.find((instance) => aiCardOf(instance)?.type === 'mana');
   if (resource && !state.players[me].resourcePlayedThisTurn && !skipped.has(resource.instanceId)) {
     return { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId };
   }
@@ -1198,7 +1231,7 @@ const chooseStrategicAction = (
   // reponiéndose a la par, y mirando poco Normal no encuentra la rendija por la que romperlo.
   const budget = STRATEGY_BUDGET[level === 'normal' && state.turn > 50 ? 'hard' : level];
   // Lo que hacen estas cartas no se ve en la mesa: las apunta la IA base, cuando ya no hay nada mejor.
-  const aimed = state.players[me].hand.filter((instance) => !skipped.has(instance.instanceId) && hasNaturalAim(CARD_BY_ID[instance.cardId]));
+  const aimed = state.players[me].hand.filter((instance) => !skipped.has(instance.instanceId) && hasNaturalAim(aiCardOf(instance)));
   const planned = aimed.length ? new Set([...skipped, ...aimed.map((instance) => instance.instanceId)]) : skipped;
   const think = (from: MatchState, unseen: readonly string[] = []): StrategicPlan => planStrategicAction(from, me,
     unseen.length ? new Set([...planned, ...unseen]) : planned, timed ? budget : { ...budget, maxMs: undefined }, memory, mood);
@@ -1257,7 +1290,7 @@ const commanderTrialAction = (state: MatchState, me: PlayerId): GameAction | und
   if (!state.commanderTrial || state.activePlayer !== me || state.phase === 'finished' || state.pendingSpark || state.pendingDecisions?.length) return undefined;
   const leader = fieldCommander(state, me);
   if (leader && state.players[me].nexusHealth <= 10 && canReturnCommander(state, me)) return { type: 'return-commander', playerId: me };
-  const troops = state.board.filter(piece => piece.owner === me && !isCommander(piece) && CARD_BY_ID[piece.cardId]?.type === 'unit');
+  const troops = state.board.filter(piece => piece.owner === me && !isCommander(piece) && aiCardOf(piece)?.type === 'unit');
   if (!leader && creatureCount(state, me) >= 2 && state.players[me].nexusHealth > 10) {
     const positions = getCommanderDeploymentPositions(state, me).filter(cell => !state.board.some(piece => piece.owner !== me
       && Math.abs(piece.position.x - cell.x) + Math.abs(piece.position.y - cell.y) <= 3));
@@ -1282,9 +1315,9 @@ const ascendAction = (state: MatchState, me: PlayerId): GameAction | undefined =
  */
 const withOptionalPlans = (state: MatchState, action: GameAction, skipped: ReadonlySet<string>, difficulty: AiDifficulty, me: PlayerId): GameAction => {
   if ((action.type !== 'move' && action.type !== 'end-turn') || (difficulty !== 'easy' && lethalAction(state, me))) return action;
-  const units = state.board.filter((piece) => piece.owner === me && CARD_BY_ID[piece.cardId]?.type === 'unit');
+  const units = state.board.filter((piece) => piece.owner === me && aiCardOf(piece)?.type === 'unit');
   if (hasRule(state, 'center')) {
-    const holders = (owner: PlayerId) => state.board.filter((piece) => piece.owner === owner && isCenter(piece.position) && CARD_BY_ID[piece.cardId]?.type === 'unit').length;
+    const holders = (owner: PlayerId) => state.board.filter((piece) => piece.owner === owner && isCenter(piece.position) && aiCardOf(piece)?.type === 'unit').length;
     // Con uno más que el rival basta: el resto del ejército sigue a lo suyo.
     if (holders(me) <= holders(rivalOf(me))) {
       const entry = units.filter((piece) => !isCenter(piece.position)).sort((a, b) => b.currentHealth - a.currentHealth || a.instanceId.localeCompare(b.instanceId))
@@ -1342,7 +1375,7 @@ export const runAiTurn = (state: MatchState, me: PlayerId = 'ai'): MatchState =>
   if (state.activePlayer !== me || state.phase === 'finished') return state;
   let next = state;
   let actions = 0;
-  const resource = next.players[me].hand.find((instance) => CARD_BY_ID[instance.cardId]?.type === 'mana');
+  const resource = next.players[me].hand.find((instance) => aiCardOf(instance)?.type === 'mana');
   if (resource && !next.players[me].resourcePlayedThisTurn && !next.pendingSpark && !next.pendingDecisions?.length) {
     const result = applyAction(next, { type: 'play-resource', playerId: me, cardInstanceId: resource.instanceId });
     if (result.ok) {

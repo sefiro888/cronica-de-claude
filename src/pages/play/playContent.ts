@@ -2,6 +2,8 @@ import type { RivalPersonality } from '../../store/preferences'
 
 /** Tres cartas insignia por facción: lo primero que se ve de cada mazo. */
 export const DECK_SHOWCASE: Record<string, readonly string[]> = {
+  genios: ['genios-genio-de-las-nueve-puertas', 'genios-ave-roc', 'genios-deseo-de-poder'],
+  licantropos: ['licantropos-lobo-blanco-ancestral', 'licantropos-soberano-del-eclipse', 'licantropos-luna-adelantada'],
   fury:   ['sabueso-brasa', 'dragon-caldera', 'lluvia-ceniza'],
   arcane: ['centinela-cristal', 'tejedora-escarcha', 'cometa-arcano'],
   nature: ['ciervo-sagrado', 'oso-forestal', 'crecimiento-salvaje'],
@@ -61,6 +63,8 @@ export const DECK_DESCRIPTIONS: Readonly<Record<string, string>> = {
   colosos: 'Cría una manada en sus Nidos, alimenta a los superdepredadores y decide cuándo desencadenar la Extinción.',
   alba: 'Protege a tus héroes con Juramentos mientras suman Gestas: a la tercera se convierten en Leyenda.',
   grillete: 'Hiere, rodea y sube la Infamia: las unidades acorraladas del rival acaban desertando a tu bando.',
+  genios: 'Administra tres Deseos por partida y recupera los gastados con contratos. Combina genios de alcance y estructuras de apoyo.',
+  licantropos: 'Los heridos se transforman al comenzar tu turno. Conservan sus heridas; los lobos permanentes sostienen la manada sin cambiar de forma.',
 }
 
 /** Mejora 24 · carácter del rival: cómo mueve las piezas que no tienen un golpe a mano. */

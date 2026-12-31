@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent, ReactNode } from 'react';
 
 import type { CardDefinition, ManaCost } from '../game/types';
+import { CARD_BY_ID } from '../game/cards';
+import { lycanDefinition } from '../game/geniosLicantropos';
 import { Card, CARD_TYPE_LABELS, formatManaCost } from './Card';
 import type { CardStatus, CardStatValues } from './Card';
 import { FactionSigil, FACTION_LABELS } from './FactionSigil';
@@ -108,7 +110,7 @@ export interface CardInspectorNavigation {
 }
 
 export function CardInspector({
-  card,
+  card: inputCard,
   open,
   isOpen,
   playable,
@@ -124,6 +126,11 @@ export function CardInspector({
   extra,
   onClose,
 }: CardInspectorProps) {
+  const [formChoice, setFormChoice] = useState<{ readonly id: string; readonly beast: boolean }>();
+  const showBeast = formChoice?.id === inputCard?.id ? formChoice?.beast
+    : Boolean(inputCard?.beastForm && inputCard.art.webp === inputCard.beastForm.art.webp);
+  const baseCard = inputCard?.beastForm ? CARD_BY_ID[inputCard.id] ?? inputCard : inputCard;
+  const card = baseCard ? lycanDefinition({ lycanBeast: showBeast }, baseCard) : baseCard;
   const visible = (open ?? isOpen ?? true) && card !== null;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -246,6 +253,7 @@ export function CardInspector({
         </div>
 
         <div className={styles.viewControls} role="group" aria-label="Vista de la carta">
+          {card.beastForm && <button type="button" aria-pressed={showBeast} onClick={() => setFormChoice({ id: card.id, beast: !showBeast })}>{showBeast ? 'Ver forma humana' : 'Ver forma bestial'}</button>}
           <button type="button" aria-pressed={view === 'art'} onClick={() => show('art')}><ToolIcon name="art" />Ilustración</button>
           <button type="button" aria-pressed={view === 'card'} onClick={() => show('card')}><ToolIcon name="card" />Carta completa</button>
           {card.type !== 'mana' && <button type="button" aria-pressed={view === 'demo'} onClick={() => toggle('demo')}><ToolIcon name="demo" filled />Cómo funciona</button>}

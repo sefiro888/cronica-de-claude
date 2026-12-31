@@ -13,6 +13,7 @@ import { StoneColumns, StoneMasonry, StoneVault } from './architecture/StoneArch
 import { masonryBlockGeometry } from './architecture/stoneGeometry'
 import { gearGeometry } from './architecture/foundryGeometry'
 import type { FactionStageId } from './factionStages'
+import { DjinnCourt, LycanValley } from './VeilStages'
 
 type Point = [number, number, number]
 const SIDES = [-1, 1] as const
@@ -349,6 +350,8 @@ const STAGES = {
   'lago-kalevala': { model: SampoLake, key: '#bcd8e7', fill: '#92c6b9', ambient: '#a1b8c3', mote: '#8cd8c6' },
   'ciudadela-alba': { model: AlbaCitadel, key: '#ffe6ba', fill: '#b8cbe0', ambient: '#c4b89f', mote: '#ffd77a' },
   'carcel-grillete': { model: GrilletePrison, key: '#9db7d6', fill: '#4e637d', ambient: '#5c6978', mote: '#8ca7c4' },
+  'corte-de-las-lamparas': { model: DjinnCourt, key: '#e5cda7', fill: '#68c6cb', ambient: '#688895', mote: '#53d9cc' },
+  'claro-de-la-luna': { model: LycanValley, key: '#bdcee5', fill: '#657f9d', ambient: '#617084', mote: '#b6c8df' },
 } satisfies Record<FactionStageId, { model: (props: { quality: GraphicsQuality; reducedMotion: boolean }) => React.JSX.Element; key: string; fill: string; ambient: string; mote: string }>
 
 export default function FactionStage({ scenario, quality, reducedMotion }: {

@@ -1,5 +1,5 @@
 import type { AmbientId, AscensionId, OptionalRuleId } from './optionalRules';
-export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete'] as const;
+export const FACTION_IDS = ['fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga', 'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete', 'genios', 'licantropos'] as const;
 export type FactionId = (typeof FACTION_IDS)[number];
 
 export const CARD_TYPES = [
@@ -65,9 +65,14 @@ export interface CardSfx {
 }
 
 export type CardEffect =
+  | { readonly kind: 'spend-wish' }
+  | { readonly kind: 'restore-wish'; readonly amount: number }
+  | { readonly kind: 'damage-own-nexus'; readonly amount: number }
+  | { readonly kind: 'lycan-form-all'; readonly beast: boolean }
+  | { readonly kind: 'lycan-form-target'; readonly beast: boolean }
   | { readonly kind: 'spark'; readonly face: 'cara' | 'cruz' }
   /** En una unidad, `trigger` dice cuándo: al entrar en juego (por defecto) o en cada ataque. */
-  | { readonly kind: 'damage'; readonly amount: number; readonly target: 'enemy-piece' | 'any-piece'; readonly trigger?: 'entry' | 'attack' }
+  | { readonly kind: 'damage'; readonly amount: number; readonly target: 'enemy-piece' | 'any-piece'; readonly unitsOnly?: boolean; readonly trigger?: 'entry' | 'attack' }
   | { readonly kind: 'sink' }
   | { readonly kind: 'gain-runo'; readonly amount: number }
   | { readonly kind: 'damage-enemy-nexus'; readonly amount: number }
@@ -231,6 +236,14 @@ export const ELEMENTS = ['madera', 'fuego', 'tierra', 'metal', 'agua'] as const;
 export type Element = (typeof ELEMENTS)[number];
 
 export interface CardDefinition {
+  /** Dos ilustraciones y dos perfiles de la misma carta, no otra copia en el mazo. */
+  readonly beastForm?: {
+    readonly attack: number;
+    readonly health: number;
+    readonly range: number;
+    readonly movement: number;
+    readonly art: CardArt;
+  };
   readonly id: string;
   readonly name: string;
   readonly faction: FactionId;
@@ -399,6 +412,8 @@ export interface GateState {
 export type Facing = 'north' | 'east' | 'south' | 'west';
 
 export interface BoardPiece {
+  /** Forma elegida por la comprobación de comienzo de turno o por un hechizo. */
+  readonly lycanBeast?: boolean;
   readonly commander?: true;
   /** Dato heredado de la prueba de giro; el frente actual depende solo del bando. */
   readonly facing?: Facing;
@@ -514,6 +529,9 @@ export interface PlayerStats {
 }
 
 export interface PlayerState {
+  /** Deseos gastados: persisten entre turnos; recuperar no puede bajar de cero. */
+  readonly wishesUsed?: number;
+  readonly lycanTransformDrawTurn?: number;
   readonly shelteredCommander?: BoardPiece;
   readonly commanderMovedOnTurn?: number;
   readonly commanderAttackedOnTurn?: number;

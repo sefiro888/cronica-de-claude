@@ -51,6 +51,7 @@ const enemyHealth = (card: CardDefinition) => {
 
 /** Tableros variados para las instantáneas con lógica propia: cada una debe hacer algo en alguno. */
 const BOARDS: readonly (readonly BoardPiece[])[] = [
+  [piece('licántropa', 'licantropos-campanera-de-hierro', 'player', 3, 5, 2), piece('enemiga', ENEMY, 'ai', 3, 2, ENEMY_HEALTH)],
   [piece('aliada', ALLY, 'player', 3, 5, ALLY_HEALTH), piece('enemiga', ENEMY, 'ai', 3, 2, ENEMY_HEALTH), piece('vecina', ALLY, 'player', 4, 5, 6)],
   [piece('aliada', ALLY, 'player', 3, 3, 6), { ...piece('enemiga', ENEMY, 'ai', 0, 2, 2), statuses: [{ kind: 'infected', infectorId: 'player' }] }],
   [piece('aliada', 'concavenator-el-jorobado', 'player', 3, 5, 6), piece('otra', ALLY, 'player', 4, 5, 6),

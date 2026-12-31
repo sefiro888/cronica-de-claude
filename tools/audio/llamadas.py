@@ -182,6 +182,10 @@ def hall(x, wet, length):
 # id: (nota base MIDI, segundos por tiempo, capas). Cada capa: instrumento, volumen,
 # octavas y notas «semitono:tiempos»; «-» calla. El dibujo es lo que se recuerda.
 LLAMADAS = {
+    'genios-la-guardiana-de-la-lampara': (60, .30, [(arpa, .9, 0, '0:.7 3:.4 1:.4 8:1.8'), (campana, .3, 1, '-:1.5 8:1.8')]),
+    'genios-el-visir-del-trato': (55, .28, [(cuenco, .85, 0, '0:.4 6:.4 1:.8 9:1.8'), (arpa, .4, -1, '-:.8 1:.8 9:1.8')]),
+    'licantropos-la-vieja-alfa': (43, .35, [(coro, .85, 0, '0:.7 -4:.35 2:.6 -7:1.5'), (tambor, .45, -1, '0:.7 -:.35 2:.6 -7:1.5')]),
+    'licantropos-el-cazador-mordido': (50, .27, [(chelo, .9, 0, '0:.35 5:.35 -3:.6 2:1.7'), (flauta, .3, 1, '-:.7 -3:.6 2:1.7')]),
     'kaela-corazon-caldera': (50, .27, [(cuerno, 1, 0, '0:1 1:.5 7:1.5 12:3'), (tambor, .8, -1, '0:1 -:.5 0:1.5 0:3')]),
     'borran-yunque-vivo': (43, .30, [(yunque, .55, 1, '0:.75 0:.75 -:1 0:3'), (trompa, 1, 0, '-:1.5 1:1 -5:3')]),
     'oriel-custodio-septima-runa': (64, .30, [(cristal, 1, 0, '0:1 4:1 6:1 11:3'), (coro, .28, -1, '0:3 4:3')]),

@@ -22,9 +22,9 @@ const reach = (state: MatchState, id: string) => Math.max(0, ...getValidMoves(st
 const wall = (x: number, y: number): MatchState['terrain'][number] => ({ kind: 'rubble', position: { x, y } });
 
 describe('Segundos comandantes · ficha', () => {
-  it('son diecinueve, uno por cada pueblo que solo tenía el suyo, y sus reglas les reconocen', () => {
-    expect(SECOND_COMMANDERS).toHaveLength(19);
-    expect(new Set(SECOND_COMMANDERS.map(({ faction }) => faction)).size).toBe(19);
+  it('reconoce los diecinueve originales y los dos de Genios y Licántropos', () => {
+    expect(SECOND_COMMANDERS).toHaveLength(21);
+    expect(new Set(SECOND_COMMANDERS.map(({ faction }) => faction)).size).toBe(21);
     expect(SECOND_COMMANDERS.map(({ id }) => id).sort()).toEqual(Object.values(LEADER).sort());
   });
 

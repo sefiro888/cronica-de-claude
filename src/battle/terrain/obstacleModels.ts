@@ -31,6 +31,8 @@ export const TERRAIN_STYLE: Readonly<Record<Exclude<ScenarioId, 'auto'>, BoardTi
   'lago-kalevala': 'forest',
   'ciudadela-alba': 'stone',
   'carcel-grillete': 'basalt',
+  'corte-de-las-lamparas': 'glaze',
+  'claro-de-la-luna': 'forest',
 }
 
 /** Ruina que bloquea el paso o parapeto que cubre. */

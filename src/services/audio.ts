@@ -929,6 +929,9 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, MotifVoice>> = {
   colosos: voice('inSen', 131, 'sine', 900, 7),
   alba: voice('ionian', 330, 'triangle', 2300, 12),
   grillete: voice('hungarianMinor', 196, 'sawtooth', 1100, 0),
+
+  genios: voice('lydian', 349, 'sine', 2400, 10),
+  licantropos: voice('harmonicMinor', 196, 'triangle', 1500, 8),
 }
 
 type ScenarioAmbience = {
@@ -993,6 +996,8 @@ export const SCENARIO_AMBIENCE: Readonly<Record<Exclude<ScenarioId, 'auto'>, Sce
   // Ciudadela del Alba: viento limpio en la colina y campanillas doradas.
   'ciudadela-alba': { air: { cutoff: 1100, breath: 0.04 }, echo: { time: 0.44, feedback: 0.22, mix: 0.16 }, detail: { kind: 'chime', everyMin: 9, everyMax: 20, gain: 0.08 }, extra: { kind: 'chime', everyMin: 18, everyMax: 34, gain: 0.05 } },
   // Cárcel del Grillete: viento frío entre rejas y crujidos de hierro.
+  'corte-de-las-lamparas': {air: {cutoff:650,gain:.13},echo:{time:.7,feedback:.3,mix:.22},detail:{kind:'chime',everyMin:8,everyMax:18,gain:.08},extra:{kind:'whisper',everyMin:18,everyMax:30,gain:.05}},
+  'claro-de-la-luna': {air:{cutoff:400,gain:.16},echo:{time:.6,feedback:.25,mix:.18},detail:{kind:'howl',everyMin:14,everyMax:28,gain:.07},extra:{kind:'creak',everyMin:9,everyMax:20,gain:.06}},
   'carcel-grillete': { air: { color: 'brown', cutoff: 340, gain: 0.15 }, echo: { time: 0.72, feedback: 0.36, mix: 0.28 }, detail: { kind: 'creak', everyMin: 6, everyMax: 14, gain: 0.08 }, extra: { kind: 'drip', everyMin: 8, everyMax: 18, gain: 0.06 } },
 }
 

@@ -1,3 +1,4 @@
+import { lycanDefinition } from '../../game/geniosLicantropos'
 import { useEffect, type CSSProperties } from 'react'
 import { Card, FactionSigil, RARITY_LABELS } from '../../components'
 import { BattlePlate } from './BattlePlate'
@@ -170,7 +171,8 @@ function Fighter({ side, role, me, commanderIds, nexusHealth, nexusMaxHealth, ph
   foeFaction?: FactionId
   reducedMotion: boolean
 }) {
-  const card = side.cardId ? CARD_BY_ID[side.cardId] : undefined
+  const baseCard = side.cardId ? CARD_BY_ID[side.cardId] : undefined
+  const card = baseCard && side.piece ? lycanDefinition(side.piece, baseCard) : baseCard
   const owner = side.owner === me ? 'own' : 'rival'
   const commander = COMMANDER_BY_ID[commanderIds[side.owner]]
   const faction = card?.faction ?? commander?.faction
