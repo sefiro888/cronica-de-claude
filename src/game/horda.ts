@@ -1,4 +1,4 @@
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { textActive } from './pieceText';
 import type { BoardPiece, CardDefinition, MatchState, PlayerId, Position } from './types';
 

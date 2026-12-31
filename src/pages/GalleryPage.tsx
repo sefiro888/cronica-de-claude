@@ -148,7 +148,7 @@ export function GalleryPage() {
   return (
     <>
     <ModeHero compact painting="territorios-umbrales-v1" focus={[0.5, 0.5]} emblem="coleccion" light="#9fb8ff" eyebrow={`Archivo del Nexo · ${setCount} conjuntos`} title="Galería de cartas">
-      <p>Cada criatura, hechizo y ruina de los 28 pueblos. Pulsa una carta para verla en su mundo.</p>
+      <p>Cada criatura, hechizo y ruina de los 30 pueblos. Pulsa una carta para verla en su mundo.</p>
     </ModeHero>
     <div className={styles.page}>
       {/* El rótulo se deriva de las cartas: decía «NEX-01 · Despertar» a mano y

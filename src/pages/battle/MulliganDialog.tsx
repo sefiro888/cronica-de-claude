@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react'
-import { CARD_BY_ID, type CardInstance, type CommanderDefinition } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type CardInstance, type CommanderDefinition } from '../../game'
 import type { ScenarioId } from '../../store/preferences'
 import type { Feat } from '../../progress/feats'
 import { FactionSigil } from '../../components/FactionSigil'

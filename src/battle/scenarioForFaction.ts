@@ -39,6 +39,9 @@ const HOME: Readonly<Record<FactionId, Exclude<ScenarioId, 'auto'>>> = {
   colosos: 'valle-colosos',
   alba: 'ciudadela-alba',
   grillete: 'carcel-grillete',
+
+  genios: "corte-de-las-lamparas",
+  licantropos: "claro-de-la-luna",
 }
 
 /**

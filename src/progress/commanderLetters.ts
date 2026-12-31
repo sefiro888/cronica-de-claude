@@ -188,4 +188,17 @@ export const COMMANDER_LETTERS: Readonly<Record<FactionId, Letters>> = {
     slump: 'Tres trabajos sin cobrar. Pasa. Aquí hemos perdido todos algo peor. No vayas a por el que está entero: ve a por el que ya cojea. No es bonito. Funciona. La puerta sigue abierta, por si lo estabas pensando. Para salir y para volver.',
     legend: 'No doy medallas. Las que hay en los clavos las trajo cada uno. Pero hay una marca que no me hizo un pueblo, y tiene forma de cinta. Ayer fui a ver un poste. No estaba en mis planes. Es culpa tuya. Doble paga este mes.',
   },
+
+  genios: {
+  "from": "Desde la Corte de las Lámparas",
+  "first": "Has cumplido tu primer contrato. No olvides qué parte has pagado: un Deseo a tiempo vale más que una mano llena de promesas. La Corte reconoce a quien aprende a pedir sin olvidar lo que queda detrás.",
+  "slump": "Los acuerdos difíciles enseñan a leer despacio. Conserva tus Deseos para abrir una brecha y apoya a tus genios con sus estructuras. Una cláusula bien guardada puede cambiar el rumbo de la próxima batalla.",
+  "legend": "La novena puerta se ha abierto. No porque hubieras pedido más, sino porque aprendiste cuándo bastaba con un solo Deseo. Hemos dejado una lámpara encendida al otro lado; sabrás reconocer su luz."
+},
+  licantropos: {
+  "from": "Desde la Manada de la Luna",
+  "first": "Tu nombre ya se oye junto a las hogueras. Has aprendido que una herida puede despertar fuerza, pero no devuelve la Vida perdida. Regresa al claro antes del alba: la manada quiere escuchar cómo encontraste el camino.",
+  "slump": "La luna no exige precipitarse. Protege a los heridos hasta su transformación y recuerda que la bestia también necesita llegar al enemigo. Mañana caminaremos otra vez; nadie aprende todas sus huellas en una noche.",
+  "legend": "La Vieja Alfa ha callado para escuchar tu aullido. Hay quien domina una batalla; tú has aprendido a mantener unida a la manada. Cuando vuelvas al valle, encontrarás sitio junto a quienes guardan sus nombres más antiguos."
+},
 }

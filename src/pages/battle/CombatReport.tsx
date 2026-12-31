@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
 import { attackOfSide, combatTraits, duelStory, type CombatExchange, type CombatSide } from '../../battle/presentation'
 import { withBase } from '../../utils/assets'
 import styles from './CombatReport.module.css'

@@ -1,6 +1,6 @@
 import { isAlbaChampion, isLegend, totalCardCost } from './albaGrillete';
 import { nexusRow } from './board';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { COMMANDER_BY_ID } from './decks';
 import { myceliumNetwork } from './mycelium';
 import { pieceDefinition } from './pieceRules';

@@ -1,6 +1,7 @@
+import { hasCreatureSpace, isCommander } from './commanderTrial';
 import { BOARD_SIZE } from './board';
 import { isBlocked } from './terrain';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { textActive } from './pieceText';
 import type { BoardPiece, CardInstance, MatchState, PlayerId, Position } from './types';
 
@@ -11,7 +12,7 @@ export const runoAttackBonus = (counters: number): number => Math.floor(Math.max
 /** El ataque sustituido por Canto no causa daño ni contragolpe. Compartir
  * esta condición evita que la previsión y la IA anuncien una muerte falsa. */
 export const attackSinksDefender = (state: MatchState, attacker: BoardPiece, defender: BoardPiece): boolean =>
-  (state.players[attacker.owner].runo ?? 0) >= 9
+  !isCommander(defender) && (state.players[attacker.owner].runo ?? 0) >= 9
   && CARD_BY_ID[defender.cardId]?.type === 'unit'
   && textActive(attacker)
   && Boolean(CARD_BY_ID[attacker.cardId]?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'attack-canto-at-nine'));
@@ -45,6 +46,7 @@ export const returnPosition = (state: MatchState, origin: Position): Position | 
 /** Hundir no pasa por la ruta de destrucción: no envía la carta al descarte
  * ni activa efectos de muerte o Renacer. */
 export const sinkUnit = (state: MatchState, piece: BoardPiece): MatchState => {
+  if (isCommander(piece)) return state;
   if (!state.board.some((candidate) => candidate.instanceId === piece.instanceId)
       || CARD_BY_ID[piece.cardId]?.type !== 'unit') return state;
   const returnTurn = state.turn + (state.activePlayer === piece.owner ? 2 : 1);
@@ -77,7 +79,7 @@ export const returnSunkenUnits = (state: MatchState, owner: PlayerId): MatchStat
       pending.push({ ...sunk, returnTurn: state.turn + 2, cantoDelayApplied: true });
       continue;
     }
-    const position = returnPosition({ ...state, board }, sunk.origin);
+    const position = hasCreatureSpace({ ...state, board }, owner) ? returnPosition({ ...state, board }, sunk.origin) : undefined;
     if (!position) {
       pending.push(sunk);
       continue;

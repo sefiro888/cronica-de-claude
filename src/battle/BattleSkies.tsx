@@ -60,6 +60,8 @@ const WEATHER: Readonly<Record<SkyStyle, WeatherLook>> = {
  * losa.
  */
 export const SCENARIO_WEATHER: Partial<Record<ScenarioId, WeatherLook>> = {
+  'corte-de-las-lamparas': { color: '#62d8c8', count: 72, size: .035, fall: -.23, drift: .13, glow: true },
+  'claro-de-la-luna': { color: '#aabbd2', count: 86, size: .028, fall: .34, drift: .37, glow: false },
   // Piedra
   'aether-citadel': { color: '#8fd4ff', count: 140, size: 0.08, fall: -0.45, drift: 0.3, glow: true },
   'puerta-profunda': { color: '#a89c8c', count: 160, size: 0.06, fall: 0.35, drift: 0.2, glow: false },

@@ -130,6 +130,17 @@ const SIGNATURES = {
     motif: 'M20 22 C10 22 10 42 20 42 H29 M44 22 C54 22 54 42 44 42 H35 M16 50 L48 14',
     trail: 'M6 40 L48 24 L92 42 L140 22 L194 38',
   },
+
+  genios: {
+    name: 'Cristal arcano', ink: '#55d5d0', light: '#ffe2a6', rhythm: 'assemble',
+    motif: 'M35 6 60 35 35 62 10 35Z M35 6V62 M10 35H60 M23 35 35 20 47 35 35 50Z',
+    trail: 'M4 34 38 34 56 18 83 18 102 34 121 50 148 50 166 34 196 34',
+  },
+  licantropos: {
+    name: 'Velo de tinta', ink: '#a67adb', light: '#f2d7ff', rhythm: 'spiral',
+    motif: 'M46 12Q19 16 22 37Q25 57 53 49Q43 62 28 57Q10 52 12 34Q13 15 34 10Z M36 31Q44 25 56 33Q44 40 36 31Z',
+    trail: 'M4 36Q34 14 57 42T113 38T165 27Q183 26 196 34 M14 46Q36 33 51 49T87 49',
+  },
 } as const satisfies Record<FactionId, Signature>
 
 const ATTACK_TRACES: Record<AttackKind, string> = {

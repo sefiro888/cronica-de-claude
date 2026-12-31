@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece, type MatchState } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, FACTION_BY_ID, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece, type MatchState } from '../../game'
 import { currentAttack } from '../../game/attack'
 import { clashNotes } from '../../battle/ui/battleHints'
 import { withBase } from '../../utils/assets'

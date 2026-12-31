@@ -1,3 +1,6 @@
+import { lycanDefinition } from '../game/geniosLicantropos'
+import { emptyNexus } from '../game/commanderTrial'
+import { facingOf, FACING_LABELS, FACING_VECTORS } from '../game/facing'
 import { factionForScenario } from './scenarioForFaction'
 import { isFactionStage } from './scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
@@ -14,7 +17,7 @@ import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState
 import { AdditiveBlending, Color, DoubleSide, MathUtils, PerspectiveCamera as ThreePerspectiveCamera, Plane, PlaneGeometry, Raycaster, SRGBColorSpace, Vector2, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, Texture } from 'three'
-import { BOARD_CELL_COUNT, BOARD_SIZE, CARD_BY_ID, COMMANDER_BY_ID, healthOverPrinted, isCenter, isLegend } from '../game'
+import { BOARD_CELL_COUNT, BOARD_SIZE, BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, healthOverPrinted, isCenter, isLegend } from '../game'
 import { dwarvenCellElevation, isCorsairWater, isDwarvenVoid, isMyceliumChasm, isNewFactionVoid, NEW_FACTION_ROUTE_ROWS } from '../game/terrain'
 import type { AnimationEvent, BoardPiece, FactionId, MatchState, PlayerId, Position } from '../game'
 import { currentAttack } from '../game/attack'
@@ -510,6 +513,8 @@ const FACTION_FLOORS: Partial<Record<FactionId, string>> = {
   samsara: 'suelo-samsara-v2.webp',
   sol: 'suelo-sol-v2.webp',
   shadow: 'suelo-shadow-v1.webp',
+  genios: 'suelo-genios-v1.webp',
+  licantropos: 'suelo-licantropos-v1.webp',
   tercios: 'suelo-tercios-v1.webp',
   void: 'suelo-void-v1.webp',
 }
@@ -909,7 +914,8 @@ const GLARE_MS = 1100
 const TREMOR_MS = 700
 
 const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, attack, selected, targetable, pointed, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; attack: number; selected: boolean; targetable: boolean; pointed: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
-  const card = CARD_BY_ID[piece.cardId]
+  const baseCard = CARD_BY_ID[piece.cardId]
+  const card = baseCard && lycanDefinition(piece, baseCard)
   const factionFrame = cardFrameFor(card?.faction)
   const texture = useCardFaceTexture(card, card?.art.webp ?? '/assets/cards/art/fuente-furia.webp')
   // Venganza (V36): cuándo empieza a girarse hacia el asesino de una aliada.
@@ -1255,6 +1261,12 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   // atacarla. No toca la carta, que se ve tal cual.
   return (
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
+      {card.type === 'unit' && <group position={[target.x, .13 + cellElevation, target.z]} rotation={[0, -Math.atan2(FACING_VECTORS[facingOf(piece)].y, FACING_VECTORS[facingOf(piece)].x), 0]}>
+        <mesh position={[.46, 0, 0]} rotation={[0, 0, -Math.PI / 2]} raycast={() => null}>
+          <coneGeometry args={[.09, .2, 3]} />
+          <meshBasicMaterial color={mine ? '#ffe4a0' : '#ff827a'} side={DoubleSide} depthWrite={false} toneMapped={false} />
+        </mesh>
+      </group>}
       {card.type === 'structure' && <group ref={plinth} position={[target.x, 0.15 + cellElevation, target.z]}><CardPlinth mine={mine} />
         {structure && <StructureLife kind={structure} faction={card.faction} health={piece.currentHealth} maximum={maxHealth} phase={idlePhase} still={reducedMotion} />}
       </group>}
@@ -1436,8 +1448,9 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
             propaga los data-* al div que crea, así que el atributo tiene que
             vivir aquí dentro para que el CSS pueda usarlo. */}
         <div ref={label} style={{ visibility: !reducedMotion && (waiting || arrival) ? 'hidden' : undefined, '--piece-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties} className={styles.labelInner} data-faction={card.faction} data-selected={selected || hovered || targetable || undefined} data-crowded={crowded || undefined} data-compact={crowded && !selected && !hovered && !targetable || undefined} data-wide={stackSafe && (piece.currentHealth >= 10 || attack >= 10) || undefined}>
-        <div className={styles.cardName} data-mine={mine || undefined} data-frozen={frozen || undefined} data-spent={spent || undefined}>{card.name}</div>
+        <div className={styles.cardName} data-mine={mine || undefined} data-frozen={frozen || undefined} data-spent={spent || undefined}>{piece.commander ? `♛ ${card.name}` : card.name}</div>
         <div className={styles.cardStats} data-unique={card.unique || undefined}>
+          {card.type === 'unit' && <span title={`Frente ${FACING_LABELS[facingOf(piece)]}`} aria-label={`Frente ${FACING_LABELS[facingOf(piece)]}`} data-testid={`frente-${piece.instanceId}`} style={{ fontSize: '.72em', color: mine ? '#ffe4a0' : '#ff827a' }}>{FACING_LABELS[facingOf(piece)][0]}</span>}
           {card.unique && <span className={styles.uniqueMark} role="img" aria-label="Carta única">◆</span>}
           {card.attack !== undefined && <span className={styles.attackStat} aria-label={`Ataque ${attack}`}><GameIcon name="attack" /> {attack}</span>}
           <span className={damaged ? styles.damagedStat : styles.healthStat} data-critical={piece.currentHealth <= 2 || undefined} aria-label={`Vida ${piece.currentHealth} de ${maxHealth}`} title={`Vida actual ${piece.currentHealth} / máxima ${maxHealth} · impresa ${card.health ?? card.resistance ?? 1}`}><GameIcon name={card.type === 'structure' ? 'shield' : 'health'} /> {piece.currentHealth}<small className={styles.maximumHealth}>/{maxHealth}</small></span>
@@ -2225,6 +2238,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       </Suspense>
       </group>
       <Nexus
+        empty={emptyNexus(props.state, 'player')}
         key={`nexus-player-${props.state.seed}`}
         playerId="player"
         elevation={props.state.boardLayout === 'dwarven-gate' ? .42 : 0}
@@ -2248,6 +2262,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       />
       <VeiledNexus key={`velo-${props.state.seed}`} playerId="ai" elevation={props.state.boardLayout === 'dwarven-gate' ? .42 : 0} veiled={Boolean(props.rivalVeiled)} reducedMotion={props.reducedMotion} />
       {!props.rivalVeiled && <Nexus
+        empty={emptyNexus(props.state, 'ai')}
         key={`nexus-ai-${props.state.seed}`}
         playerId="ai"
         elevation={props.state.boardLayout === 'dwarven-gate' ? .42 : 0}

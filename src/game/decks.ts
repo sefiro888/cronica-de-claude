@@ -2,6 +2,7 @@ import { CommanderDefinitionSchema, DeckDefinitionSchema } from './schemas';
 import { } from './cards';
 import { nextRandom } from './random';
 import { SECOND_COMMANDERS } from './secondCommanderData';
+import { GENIOS_LICANTROPOS_COMMANDERS, GENIOS_LICANTROPOS_DECKS } from './geniosLicantroposContent';
 import type { CommanderDefinition, DeckDefinition } from './types';
 
 export const COMMANDERS = [
@@ -635,6 +636,7 @@ export const COMMANDERS = [
     vfx: { impactEffect: 'shadow-hit' },
     power: { name: 'Saldar cuentas', description: 'Inflige a la unidad enemiga que elijas tanto daño como tu Infamia. Después, tu Infamia baja a 3.', cost: { generic: 2, colored: { grillete: 1 } }, needsEnemyTarget: true, effects: [{ kind: 'commander-corvan-reckoning' }], effectId: 'shadow-power' },
   }) as CommanderDefinition,
+  ...GENIOS_LICANTROPOS_COMMANDERS.filter((commander) => commander.id === 'genios-la-guardiana-de-la-lampara' || commander.id === 'licantropos-la-vieja-alfa'),
   ...SECOND_COMMANDERS,
 ] as const;
 
@@ -1546,6 +1548,7 @@ export const STARTER_DECKS = Object.freeze([
   goblinsDeck,
   terciosDeck, kalevalaDeck, orcosDeck, corsariosDeck, hongosDeck, enanosDeck, centaurosDeck, minotaurosDeck, colososDeck,
   albaDeck, grilleteDeck,
+  ...GENIOS_LICANTROPOS_DECKS,
 ]) as readonly DeckDefinition[];
 
 export const DECK_BY_ID: Readonly<Record<string, DeckDefinition>> = Object.freeze(

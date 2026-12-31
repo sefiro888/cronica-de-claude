@@ -19,6 +19,7 @@ export function inspectionStatuses(piece?: BoardPiece): readonly CardStatus[] {
     }
   })
   // No es la Guardia impresa en la carta: se la ha dado un hechizo o un comandante.
+  if (piece.lycanBeast) statuses.push({ id: 'forma-bestial', label: 'Forma bestial', icon: '☾', tone: 'positive' })
   if (piece.grantedGuard) statuses.push({ id: 'granted-guard', label: piece.grantedGuard === 'permanent' ? 'Guardia ganada' : 'Guardia prestada', tone: 'positive' })
   if (piece.attackedThisTurn) statuses.push('exhausted')
   return statuses

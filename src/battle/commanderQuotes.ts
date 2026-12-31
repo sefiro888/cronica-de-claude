@@ -129,6 +129,9 @@ export const FACTION_QUOTES: Readonly<Record<FactionId, Quotes>> = {
     hurt: ['Una cicatriz más no cambia el trato.', 'Todo tiene un precio, incluso este golpe.'],
     win: ['Hasta sus propios hombres nos abrieron la puerta.', 'Sin bandera, pero vencedores.'],
   },
+
+  genios: {"power":["Abre la lámpara.","El trato sigue en pie."],"hurt":["También esto tiene un precio.","Aún queda una cláusula."],"win":["Deseo concedido.","Hemos cumplido el contrato."]},
+  licantropos: {"power":["La luna nos reclama.","Que responda la manada."],"hurt":["Las heridas despiertan al lobo.","Aún queda un aullido."],"win":["El valle vuelve a estar en silencio.","La manada permanece."]},
 }
 
 /**

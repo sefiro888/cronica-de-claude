@@ -35,6 +35,9 @@ export const ENTRY_CRIES: Readonly<Record<FactionId, readonly string[]>> = {
   colosos: ['El suelo recuerda mis pasos.', 'Soy más antiguo que tus murallas.'],
   alba: ['Por todos los pueblos bajo el mismo sol.', 'Mi juramento sigue en pie.'],
   grillete: ['Las cadenas ya están rotas.', 'Cada pueblo tiene un precio.'],
+
+  genios: ["Toda promesa tiene un precio.","La lámpara recuerda tu nombre."],
+  licantropos: ["El valle conoce mis dos voces.","Sigue el rastro de la manada."],
 }
 
 /** Frase estable para un suceso: la misma invocación dice siempre lo mismo. */

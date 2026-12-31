@@ -1,5 +1,6 @@
+import { facingOf, FACING_LABELS } from '../../game/facing'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { BOARD_SIZE, CARD_BY_ID, type BoardPiece, type PlayerId, type Position } from '../../game'
+import { BOARD_SIZE, BATTLE_CARD_BY_ID as CARD_BY_ID, type BoardPiece, type PlayerId, type Position } from '../../game'
 
 export interface BoardCursorOptions {
   /** El cursor solo responde mientras haya partida jugable (sin modales encima). */
@@ -48,7 +49,7 @@ export const describeCell = (
   const stats = attack === undefined
     ? `${piece.currentHealth} de vida`
     : `${attack} de ataque y ${piece.currentHealth} de vida`
-  return `${cellName(cell)}, ${card?.name ?? 'unidad'}, ${side}, ${stats}.`
+  return `${cellName(cell)}, ${card?.name ?? 'unidad'}, ${side}, ${stats}${card?.type === 'unit' ? `, mira al ${FACING_LABELS[facingOf(piece)].toLowerCase()}` : ''}.`
 }
 
 /**

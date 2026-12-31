@@ -52,6 +52,9 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, Motif>> = {
   colosos: { color: '#3f5a2e', accent: '#ffd98a', texture: 'nature', motion: 'rise', glow: true, ring: true },
   alba: { color: '#7c2638', accent: '#f4c96b', texture: 'gold', motion: 'rise', glow: true, ring: true },
   grillete: { color: '#292d33', accent: '#c9414a', texture: 'shadow', motion: 'swirl', glow: true },
+
+  genios: { color: '#41d1ce', accent: '#f3d695', texture: 'arcane', motion: 'swirl', glow: true, ring: true },
+  licantropos: { color: '#8a5ad8', accent: '#d8c2ff', texture: 'shadow', motion: 'swirl', glow: true },
 }
 
 const COUNT: Readonly<Record<'summon' | 'hit' | 'death', number>> = { summon: 14, hit: 9, death: 18 }

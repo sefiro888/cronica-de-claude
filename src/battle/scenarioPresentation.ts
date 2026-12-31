@@ -35,4 +35,6 @@ export const SCENARIO_PRESENTATION: Readonly<Record<Exclude<ScenarioId, 'auto'>,
   'lago-kalevala': { name: 'Lago del Sampo', setting: 'Santuario lacustre · Crepúsculo azul', accent: '#83cbd1' },
   'ciudadela-alba': { name: 'Ciudadela del Alba', setting: 'Colina dorada · Amanecer', accent: '#f0cc74' },
   'carcel-grillete': { name: 'Cárcel del Grillete', setting: 'Fortaleza de hierro · Medianoche', accent: '#8a9bae' },
+  'corte-de-las-lamparas': { name: 'Corte de las Lámparas', setting: 'Palacios suspendidos · Noche de los Deseos', accent: '#52d1c5' },
+  'claro-de-la-luna': { name: 'Claro de la Luna', setting: 'Valle de la Manada · Medianoche', accent: '#bbcce7' },
 }

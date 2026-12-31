@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { CARD_BY_ID, type MatchState } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type MatchState } from '../../game'
 import styles from './GuidedTutorial.module.css'
 
-type StepId = 'source' | 'unit' | 'act' | 'endTurn' | 'done'
+type StepId = 'source' | 'unit' | 'act' | 'commander' | 'endTurn' | 'done'
 
 interface Step {
   readonly id: StepId
@@ -10,11 +10,12 @@ interface Step {
   readonly body: string
 }
 
-const STEPS: readonly Step[] = [
+const stepsFor = (commanderTrial: boolean): readonly Step[] => [
   { id: 'source', title: 'Juega una fuente', body: 'Toca una fuente de Esencia de tu mano para añadirla a tu reserva. La necesitas para pagar el resto de tus cartas.' },
-  { id: 'unit', title: 'Despliega una unidad', body: 'Elige una unidad de tu mano y colócala en tu fila, marcada en dorado sobre el tablero.' },
-  { id: 'act', title: 'Muévela o atácala', body: 'Selecciona esa unidad en el tablero para ver a dónde puede moverse o a quién puede atacar.' },
-  { id: 'endTurn', title: 'Termina tu turno', body: 'Cuando no te queden más jugadas, cede el turno al rival. Tus fuentes se recargarán en tu próximo turno.' },
+  { id: 'unit', title: 'Despliega una unidad', body: `Elige una criatura y colócala en tu fila dorada. Después puedes reforzar junto a aliados asentados, salvo las dos últimas filas enemigas.${commanderTrial ? ' Caben seis criaturas; el comandante va aparte.' : ''}` },
+  ...(commanderTrial ? [{ id: 'commander' as const, title: 'Saca al comandante', body: 'Pulsa «Sacar comandante» y elige tu fila inicial. Comparte Vida, mueve 1 y salir gasta su movimiento. El Nexo vacío queda inmune. Estandarte da +1 al primer ataque de una criatura pegada por un lado cada turno.' }] : []),
+  { id: 'act', title: 'Muévela o atácala', body: 'Selecciona tu criatura. Mira la previsión: de frente hay contragolpe cuerpo a cuerpo; de lado o por detrás, no. El frente siempre apunta al rival y no se gira.' },
+  { id: 'endTurn', title: 'Termina tu turno', body: 'Cede el turno. Si tu mano está vacía, recibes cinco cartas al cerrar, como máximo dos veces por partida. En tu siguiente turno recargas las fuentes y robas una carta.' },
 ]
 
 interface Rect {
@@ -68,11 +69,12 @@ interface GuidedTutorialProps {
  */
 export function GuidedTutorial({ match, handBarRef, endTurnRef, onFinish, suspended = false }: GuidedTutorialProps) {
   const [index, setIndex] = useState(0)
-  const step = STEPS[index]
+  const steps = useMemo(() => stepsFor(Boolean(match.commanderTrial)), [match.commanderTrial])
+  const step = steps[index]
   const player = match.players.player
 
   const startedResourcePlayed = useRef(player.resourcePlayedThisTurn)
-  const startedBoardCount = useRef(match.board.filter((piece) => piece.owner === 'player').length)
+  const startedBoardCount = useRef(match.board.filter((piece) => piece.owner === 'player' && !piece.commander).length)
   const startedActedIds = useRef(new Set(match.board.filter((piece) => piece.owner === 'player' && (piece.movedThisTurn || piece.attackedThisTurn)).map((piece) => piece.instanceId)))
   const startedTurn = useRef(match.turn)
 
@@ -93,13 +95,19 @@ export function GuidedTutorial({ match, handBarRef, endTurnRef, onFinish, suspen
     if (step.id === 'source' && player.resourcePlayedThisTurn && !startedResourcePlayed.current) {
       setIndex((current) => current + 1)
     } else if (step.id === 'unit') {
-      const ownedNow = match.board.filter((piece) => piece.owner === 'player').length
+      const ownedNow = match.board.filter((piece) => piece.owner === 'player' && !piece.commander).length
       if (ownedNow > startedBoardCount.current) setIndex((current) => current + 1)
     } else if (step.id === 'act') {
       const acted = match.board.some(
-        (piece) => piece.owner === 'player' && (piece.movedThisTurn || piece.attackedThisTurn) && !startedActedIds.current.has(piece.instanceId),
+        (piece) => piece.owner === 'player' && !piece.commander && (piece.movedThisTurn || piece.attackedThisTurn) && !startedActedIds.current.has(piece.instanceId),
       )
       if (acted) setIndex((current) => current + 1)
+    } else if (step.id === 'commander' && match.board.some(piece => piece.owner === 'player' && piece.commander)) {
+      // El botón resuelve la salida fuera del coach. Avanzar después de ese
+      // cambio evita encadenar la selección de casilla con otro render síncrono.
+      let active = true
+      queueMicrotask(() => { if (active) setIndex((current) => current + 1) })
+      return () => { active = false }
     }
   }, [match, player.resourcePlayedThisTurn, step, onFinish])
 
@@ -121,12 +129,13 @@ export function GuidedTutorial({ match, handBarRef, endTurnRef, onFinish, suspen
       if (targetsHand && targetCardId) {
         return handBarRef.current?.querySelector<HTMLElement>(`[data-card-id="${targetCardId}"]`) ?? undefined
       }
+      if (step?.id === 'commander') return document.querySelector<HTMLElement>('[data-testid="commander-deploy"]') ?? undefined
       if (step?.id === 'endTurn') return endTurnRef.current ?? undefined
       return undefined
     }, [targetsHand, targetCardId, handBarRef, step?.id, endTurnRef])
   const rect = useTrackedRect(
     getTargetElement,
-    Boolean(!suspended && step && (targetsHand || step.id === 'endTurn')),
+    Boolean(!suspended && step && (targetsHand || step.id === 'endTurn' || step.id === 'commander')),
   )
 
   // Mantener el componente conserva el paso y sus referencias de inicio al
@@ -141,7 +150,7 @@ export function GuidedTutorial({ match, handBarRef, endTurnRef, onFinish, suspen
     <div className={styles.layer} aria-live="polite">
       {rect && <div className={styles.ring} style={{ top: rect.top - 6, left: rect.left - 6, width: rect.width + 12, height: rect.height + 12 }} />}
       <div className={rect ? styles.calloutAnchored : styles.calloutFloating} style={calloutStyle}>
-        <span className={styles.stepDot}>{index + 1}/{STEPS.length}</span>
+        <span className={styles.stepDot}>{index + 1}/{steps.length}</span>
         <h4>{step.title}</h4>
         <p>{step.body}</p>
         <button type="button" className={styles.skip} onClick={onFinish}>Saltar guía</button>

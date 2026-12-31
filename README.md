@@ -9,32 +9,32 @@ el Nexo rival. Contra la IA o contra un amigo por internet.
 
 ## Qué trae
 
-- **28 pueblos** con sus reglas, su escenario en 3D, su música y su forma de
+- **30 pueblos** con sus reglas, su escenario en 3D, su música y su forma de
   jugar. Todos abiertos desde el primer día.
-- **56 comandantes**, dos por pueblo, cada uno con su pasiva, su poder de una
+- **60 comandantes**, dos por pueblo, cada uno con su pasiva, su poder de una
   vez por partida y su voz.
 - **Escaramuza** contra la IA en cuatro dificultades, con reglas opcionales.
 - **Torre del Nexo**: combates encadenados en los que las heridas se arrastran.
-- **Liga** de 28 equipos y Copa del Nexo para los ocho mejores.
+- **Liga** de 30 equipos y Copa del Nexo para los ocho mejores.
 - **Duelo con un amigo**: sala con código de cinco letras. Sin cuentas ni
   registros.
 - **Colección**: sobres de cartas, álbum, mazos propios con un pueblo aliado y
-  un visor con las 1.387 cartas.
+  un visor con las 1.492 cartas.
 - **Aprender**: lecciones y mesas de prueba para cada mecánica.
 - Repetición de partidas, crónica de la batalla, historial y logros.
 
 Las reglas completas están en **[GAME_RULES.md](GAME_RULES.md)**.
 
-## Cómo está el proyecto (27 de diciembre de 2026)
+## Cómo está el proyecto (31 de diciembre de 2026)
 
 **Funciona y está publicado:** el juego completo descrito arriba.
 
 | Zona | Estado |
 | --- | --- |
-| Equilibrio | Cerrado el 26 de diciembre: 27 de 28 pueblos ganan entre el 40 y el 60 % (ordenador contra ordenador) |
+| Equilibrio | Por revisar con las reglas nuevas del comandante |
 | Duelo por internet | Activo, con Supabase gratuito. Si no conecta, mirar si el proyecto se ha pausado por falta de uso |
-| Imágenes | Faltan 22 láminas del bestiario y 62 láminas grandes |
-| Bestiario del Atlas | Apagado hasta tener sus láminas |
+| Imágenes | Completas, también las láminas del bestiario |
+| Bestiario del Atlas | Encendido, con sus láminas |
 
 Lo último guardado puede no estar publicado todavía: `git log origin/main..HEAD`.
 

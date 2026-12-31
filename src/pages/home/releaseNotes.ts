@@ -9,6 +9,31 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { date: '31 de diciembre de 2026', title: 'Treinta pueblos y un Atlas renovado', items: [
+    'Dos pueblos nuevos con sus mazos, dos comandantes por pueblo, escenarios y arte propios. Su equilibrio sigue en pruebas.',
+    'Genios dispone de tres Deseos por partida: algunas cartas los gastan y otras recuperan los usados.',
+    'Los Licántropos con Transformación cambian al comenzar tu turno según sus heridas. El cambio conserva Vida y acciones; la ficha permite ver las dos formas.',
+    'El Atlas reúne los treinta pueblos con territorios equilibrados, incluido Genios y Licántropos. Usa Ampliar para recorrer el mapa.',
+    'La IA persigue al comandante cuando abandona el Nexo y aprovecha mejor los Deseos. El mazo inicial de Genios tiene más alcance y control, sin abaratar criaturas.',
+  ] },
+  { date: '28 de diciembre de 2026', title: 'Prueba local de defensa frontal', items: [
+    'Cada unidad tiene un frente. Solo devuelve el golpe si la atacan por delante o por las diagonales delanteras. Los flancos y la espalda quedan expuestos.',
+    'El frente siempre apunta al campo rival. Al finalizar el turno se continúa directamente, sin elegir orientaciones.',
+  ] },
+  {
+    date: '28 de diciembre de 2026', title: 'Prueba local de refuerzos limitados',
+    items: ['Las dos filas del fondo enemigo quedan protegidas frente al despliegue. Los refuerzos llegan junto a aliados asentados hasta la fila anterior.',
+      'Si terminas tu turno sin ninguna carta, recibes cinco. Cada bando puede hacerlo como máximo dos veces en la partida. El robo normal de una carta por turno se mantiene.'],
+  },
+  {
+    date: '27 de diciembre de 2026',
+    title: 'Prueba local del combate anterior',
+    items: [
+      'Empiezas con diez cartas y robas una por turno. Agotar la mano ya no reparte cinco cartas adicionales.',
+      'Puedes desplegar refuerzos junto a aliados asentados incluso en campo enemigo. Los recién llegados deben esperar o actuar antes de abrir nuevas posiciones.',
+      'Estas reglas se aplican a ambos bandos, también en las partidas con un amigo que use esta versión.',
+    ],
+  },
   {
     date: '26 de diciembre de 2026',
     title: 'Los veintiocho pueblos, de igual a igual',

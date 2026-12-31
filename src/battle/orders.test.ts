@@ -35,7 +35,7 @@ describe('F11 · ataques que no tienen duda', () => {
     const free = table([piece('a', HOUND, 'player', { x: 1, y: 0 }), piece('c', HOUND, 'player', { x: 5, y: 0 })])
     expect(sureAttacks(free, 'player').map(({ type }) => type)).toEqual(['attack-nexus', 'attack-nexus'])
     const contested = table([piece('a', HOUND, 'player', { x: 1, y: 0 }), piece('b', HOUND, 'ai', { x: 1, y: 1 })])
-    expect(sureAttacks(contested, 'player')).toEqual([])
+    expect(sureAttacks(contested, 'player')).toEqual([{ type: 'attack-piece', playerId: 'player', attackerId: 'a', defenderId: 'b' }])
   })
 
   it('no hace nada fuera de tu turno', () => {

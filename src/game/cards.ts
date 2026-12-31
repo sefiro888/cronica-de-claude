@@ -1,4 +1,5 @@
 import { ALBA_GRILLETE_CARDS } from './albaGrilleteCards';
+import { GENIOS_LICANTROPOS_CARDS } from './geniosLicantroposCards';
 import { bareQuote } from './cardText';
 import { NEW_POOL_CARDS } from './newPoolCards';
 import { FACTION_BY_ID } from './factions';
@@ -4558,11 +4559,12 @@ export const CARDS = Object.freeze([
   ...forjaCards,
   ...READY_EXPANSION_CARDS,
   ...ALBA_GRILLETE_CARDS,
+  ...GENIOS_LICANTROPOS_CARDS,
   ...NEW_POOL_CARDS,
 ]) as readonly CardDefinition[];
 
-if (CARDS.length !== 1387 || new Set(CARDS.map((card) => card.id)).size !== 1387) {
-  throw new Error('El catálogo debe contener 1387 cartas con identificadores únicos.');
+if (CARDS.length !== 1492 || new Set(CARDS.map((card) => card.id)).size !== 1492) {
+  throw new Error('El catálogo debe contener 1492 cartas con identificadores únicos.');
 }
 
 export const CARD_BY_ID: Readonly<Record<string, CardDefinition>> = Object.freeze(

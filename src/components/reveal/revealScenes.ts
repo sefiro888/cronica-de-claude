@@ -51,6 +51,9 @@ export const REVEAL_PALETTE: Readonly<Record<FactionId, readonly [string, string
   hongos: ['#120a24', '#9a4be0', '#7dfff0'], enanos: ['#15100d', '#ef9a3a', '#ffe7ad'], centauros: ['#2b1c0c', '#d6a13f', '#fff0c0'],
   minotauros: ['#1c0e08', '#d9732b', '#ffd38f'], colosos: ['#241304', '#e08a1c', '#ffe09a'], alba: ['#3a1420', '#f3bf55', '#fffdf0'],
   grillete: ['#0b0d10', '#b3202c', '#c9d3da'],
+
+  genios: ["#071b25","#27b8b2","#e4c578"],
+  licantropos: ["#11131f","#56647d","#d2dcf0"],
 }
 
 const scene = (body: string) => `vec4 fx(vec2 p,float d,float t,float g,float k){ vec4 o=vec4(0.); float a=atan(p.y,p.x), r=length(p); ${body} return o; }`
@@ -231,6 +234,21 @@ export const REVEAL_SCENES: Readonly<Record<FactionId, string>> = {
     float s0=fbm(p*2.6+vec2(t*.10,-t*.16)); float R=1.3*g*W; o=paint(mix(A,B*.38,smoothstep(.45,.85,s0)),smoothstep(R,R-.5,d)*.90); o+=lux(B,smoothstep(.55,.9,s0)*.45*smoothstep(R,.0,d));
     for(int i=0;i<7;i++){ float s=float(i); if(s>3.+W*2.6)continue; float z=.35+s*.93+.3*h1(s+4.), of=(h1(s+1.)-.5)*.55; vec2 q=p*rot(z); q.y-=of; float snap=smoothstep(1.6+s*.35,1.9+s*.35,t)*step(3.,s+W); float ten=exp(-t*2.6)*.05*sin(t*38.+s)*sin(q.x*3.); q.y+=ten+snap*(q.x>0.?1.:-1.)*pow(abs(q.x)+.02,.6)*.10*sin(t*1.1+s); float gapx=snap*.13*(1.+.2*sin(t+s)); float x=q.x+(q.x>0.?-gapx:gapx)*1.; float cut=step(gapx,abs(q.x)); float L=.082; x+=t*.012*(mod(s,2.)<.5?1.:-1.); float u=x/L, id=floor(u); vec2 f=vec2((fract(u)-.5)*L,q.y); float a1=abs(box(f,vec2(.022,.0))-.022)-.0088; vec2 f2=vec2((fract(u+.5)-.5)*L,q.y); float a2=box(f2,vec2(.036,.0052))-.0042; float reach=step(abs(q.x),1.5*g); float i1=smoothstep(.002,-.002,a1), i2=smoothstep(.002,-.002,a2); vec3 me=mix(vec3(.12,.13,.15),vec3(.74,.79,.84),.30+.55*smoothstep(-.03,.03,q.y+f.x*.3)+.25*noise(q*70.)); me=mix(me,vec3(.36,.15,.08),smoothstep(.5,.75,fbm(q*9.+s))*.75); me*=.55+.45*smoothstep(0.,-.006,a1); vec3 m2=mix(vec3(.10,.11,.13),vec3(.88,.92,.95),smoothstep(.007,-.004,abs(q.y-.002)))*.8; o=over(o,vec4(vec3(0.),smoothstep(.028,0.,min(a1,a2))*.55*cut*reach)); o=over(o,paint(me,i1*cut*reach)); o=over(o,paint(m2,i2*cut*reach)); o+=lux(mix(B,C,.35),snap*halo(length(vec2(abs(q.x)-gapx,q.y)),.006)*exp(-max(t-1.75-s*.35,0.)*2.)*2.2); }
     o+=lux(B,exp(-max(d,0.)*6.)*(.5+k*1.2));`),
+
+  genios: scene(/* glsl */ `
+    for(int i=0;i<4;i++){ float s=float(i), R=(.50+s*.135)*g*(.85+.15*W), w=a+t*(mod(s,2.)<.5?.16:-.11)*(1.+s*.2); float n=24.+s*12.;
+      float ring=line(r-R,.0035)+line(r-R-.042,.002); float c=fract(w/(2.*PI)*n), id=floor(w/(2.*PI)*n);
+      vec2 q=vec2((c-.5)*2.*PI*R/n,r-R-.021); float b=1.; for(int j=0;j<3;j++){ vec2 u=(h22(vec2(id+s*40.,float(j)))-.5)*vec2(.026,.03), z=(h22(vec2(id+s*40.+9.,float(j)))-.5)*vec2(.026,.03); b=min(b,seg(q,u,z)); }
+      float on=.35+.65*smoothstep(.4,1.,sin(t*1.6-id*.35+s)); o+=lux(mix(B,C,on),(ring*.9+smoothstep(.0045,.0015,b)*on*1.3+halo(r-R-.02,.006)*.35)*step(s*.12,g)); }
+    vec2 hx=p*rot(t*.05); float tri=1.; for(int i=0;i<6;i++){ float z=float(i)*PI/3.; vec2 u=vec2(cos(z),sin(z))*.77*g, v=vec2(cos(z+2.*PI/3.),sin(z+2.*PI/3.))*.77*g; tri=min(tri,seg(hx,u,v)); } o+=lux(B,line(tri,.003)*.7+halo(tri,.004)*.25);
+    for(int i=0;i<3;i++){ float s=float(i), z=h1(floor(t*7.+s*3.3)+s)*6.28; vec2 q=p*rot(-z); float y=q.y-(fbm(vec2(q.x*9.,t*9.+s*7.))-.5)*.13; o+=lux(C,halo(y,.0022)*smoothstep(0.,.05,q.x)*smoothstep(.95*g*W,.3,q.x)*step(.35,h1(floor(t*7.)+s*5.))*.9); }
+    o+=lux(B,exp(-max(d,0.)*5.)*(.35+k));`),
+  licantropos: scene(/* glsl */ `
+    float R=g*.75*W; vec2 q=p*2.6; q+=vec2(fbm(q+t*.22),fbm(q.yx-t*.18))*1.3; float s=fbm(q*1.5-normalize(p+.001)*t*.35), m=smoothstep(.25,.75,s+smoothstep(R,0.,d)*.75-.28);
+    o=paint(mix(A*.6,B*.55,smoothstep(.45,.85,s)),m*.96*smoothstep(R+.25,R-.15,d)); o+=lux(B,pow(1.-abs(s-.5)*2.,9.)*.55*smoothstep(R,0.,d));
+    vec2 lp=p*vec2(3.4,4.2)+vec2(.3,.1), id=floor(lp), e=h22(id), u=(fract(lp)-.5-(e-.5)*.4)/vec2(3.4,4.2); float bl=smoothstep(.0,.25,sin(t*.7+e.x*30.)+.25)*step(.36,e.y)*smoothstep(.6,1.,g)*smoothstep(R,R-.2,length(p)-.4)*smoothstep(.02,.06,d);
+    float open=.017*bl*(1.-smoothstep(.96,1.,sin(t*2.3+e.y*40.))); for(int i=-1;i<=1;i+=2){ vec2 z=u-vec2(float(i)*.030,0.); z*=rot(float(i)*.28); float lid=abs(z.y)-open*(1.-pow(abs(z.x)/.024,2.)); float ey=smoothstep(.002,-.003,lid)*step(abs(z.x),.024)*step(.002,open); float pu=smoothstep(.0035,.0018,abs(z.x)+abs(z.y)*.22); o+=lux(mix(C,B,abs(z.x)/.03),ey*1.7); o=over(o,paint(A,pu*ey)); o+=lux(B,bl*.007/(length(z*vec2(1.,1.6))+.012)*.55); }
+    o+=lux(B,exp(-max(d,0.)*7.)*(.5+k));`),
 }
 
 /** Programa completo: la carga común, la escena de la facción y la onda. */

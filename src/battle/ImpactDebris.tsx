@@ -1,7 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, CanvasTexture, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TetrahedronGeometry, WebGLRenderTarget } from 'three'
-import { CARD_BY_ID } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from '../game'
 import { glowTexture } from './textures'
 import { choreographyWarmup } from './SpellChoreography'
 import { emblematicWarmup } from './EmblematicSpell'

@@ -9,6 +9,8 @@ import type { RivalMoment } from './rivalVoices'
 export type LeaderQuotes = Readonly<Record<QuoteMoment, readonly [string, string]> & Record<RivalMoment, string>>
 
 export const LEADER_QUOTES: Readonly<Record<string, LeaderQuotes>> = {
+  'genios-el-visir-del-trato': { power: ['Volvamos a leer el contrato.', 'Incluso lo imposible puede renegociarse.'], hurt: ['Eso no figuraba entre tus derechos.', 'Anotado en la cuenta pendiente.'], win: ['El último sello lleva mi firma.', 'Un trato impecablemente cumplido.'], back: 'He añadido una cláusula.', proud: 'Tu deuda vuelve a crecer.', yields: 'Aceptaré el precio de esta derrota.' },
+  'licantropos-el-cazador-mordido': { power: ['La caza empieza dentro.', 'Ahora conozco ambas huellas.'], hurt: ['Esta herida también me enseñará.', 'Aún reconozco mi nombre.'], win: ['El rastro terminaba aquí.', 'Hoy vuelvo con la manada.'], back: 'He cambiado de rastro.', proud: 'La presa ya conoce el camino.', yields: 'Volveré cuando calle la luna.' },
   'borran-yunque-vivo': {
     power: ['¡Martillo arriba! Y ahora, abajo.', 'Al rojo vivo. Ahora sí.'],
     hurt: ['Más fuerte me han templado.', '¿Lo has oído? Ha sonado a campana.'],

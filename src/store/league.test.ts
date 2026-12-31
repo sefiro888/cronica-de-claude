@@ -7,11 +7,11 @@ const TEAMS = STARTER_DECKS.map((deck) => deck.id)
 const PLAYER = TEAMS[3]!
 
 describe('temporada de liga guardada', () => {
-  it('simula los trece partidos ajenos y espera al del jugador', () => {
+  it('simula los catorce partidos ajenos y espera al del jugador', () => {
     let season = createSeason(TEAMS, PLAYER, 2024)
     while (nextSimulation(season)) season = applySimulation(season)
     const round = roundFixtures(season)
-    expect(round.filter((fixture) => fixture.result)).toHaveLength(13)
+    expect(round.filter((fixture) => fixture.result)).toHaveLength(14)
     expect(season.round).toBe(0)
     const mine = playerMatchUp(season)!
     expect([mine.home, mine.away]).toContain(PLAYER)

@@ -4,7 +4,7 @@ import { useMemo, useRef } from 'react'
 import { AdditiveBlending, DoubleSide, MathUtils } from 'three'
 import type { Group, Mesh, MeshBasicMaterial, PointLight, Sprite } from 'three'
 import type { AnimationEvent, FactionId, Position } from '../game'
-import { CARD_BY_ID, COMMANDER_BY_ID } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID } from '../game'
 import {
   gridToWorldX as boardX,
   gridToWorldZ as boardZ,
@@ -77,6 +77,9 @@ const FACTION_TONE: Readonly<Record<FactionId, { readonly color: string; readonl
   colosos: { color: '#f0b45a', glow: 'nature' },
   alba: { color: '#f4c96b', glow: 'gold' },
   grillete: { color: '#c9414a', glow: 'shadow' },
+
+  genios: { color: '#55d5d0', glow: 'arcane' },
+  licantropos: { color: '#b98ee0', glow: 'shadow' },
 }
 
 /**

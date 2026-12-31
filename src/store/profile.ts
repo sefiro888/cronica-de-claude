@@ -39,6 +39,9 @@ const COLLECTOR_TITLE_LABELS: Readonly<Record<FactionId, string>> = {
   goblins: 'Mecha Corta', tercios: 'Última Pica en Pie', kalevala: 'Verso del Kalevala', orcos: 'Tambor de la Horda',
   corsarios: 'Farol en la Niebla', hongos: 'Hilo del Micelio', enanos: 'Llave de las Puertas', centauros: 'Viento de la Llanura',
   minotauros: 'Quien Conoce el Laberinto', colosos: 'Paso de Coloso', alba: 'Promesa del Alba', grillete: 'Cadena Rota',
+
+  genios: "Custodio de los Deseos",
+  licantropos: "Memoria de la Manada",
 }
 
 /** Id común del título y el marco de coleccionista de una facción. */

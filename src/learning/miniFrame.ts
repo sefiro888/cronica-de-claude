@@ -8,6 +8,7 @@ export interface MiniPiece {
   readonly x: number
   readonly y: number
   readonly health: number
+  readonly lycanBeast?: boolean
   /** Lo que le acaba de pasar, para pintarlo encima. */
   readonly changes?: readonly ImpactChange[]
 }
@@ -25,6 +26,7 @@ export interface MiniFrame {
 export const miniPieces = (state: MatchState): readonly MiniPiece[] => state.board.map((piece) => ({
   id: piece.instanceId, cardId: piece.cardId, owner: piece.owner,
   x: piece.position.x, y: piece.position.y, health: piece.currentHealth,
+  ...(piece.lycanBeast ? { lycanBeast: true } : {}),
 }))
 
 export const miniNexus = (state: MatchState): Readonly<Record<PlayerId, number>> => ({

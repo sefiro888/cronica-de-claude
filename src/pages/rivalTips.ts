@@ -30,4 +30,7 @@ export const RIVAL_TIPS: Readonly<Record<FactionId, string>> = {
   colosos: 'Aguanta mucho en rebaño, pero es lento: aísla a uno y destrózalo. Si empieza la Extinción, solo sobreviven los de 4 de Vida o menos.',
   alba: 'Sus héroes se hacen leyenda si viven. Elige uno y acaba con él antes de que cumpla su Gesta.',
   grillete: 'Tus unidades heridas y baratas desertan si las rodean dos de los suyos. Cúralas, retíralas o que no se queden solas.',
+
+  genios: "Tiene tres Deseos por partida y puede recuperar los gastados. Vigila su reserva y rompe sus estructuras de apoyo antes de que acumulen ventaja.",
+  licantropos: "La mitad de Vida despierta la forma bestial al comenzar su turno. Remata a los heridos o prepara una defensa: herir sin destruir puede volverlos más peligrosos.",
 }

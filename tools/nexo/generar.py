@@ -317,6 +317,9 @@ def pilares(familia):
     return out + [(gema(.075, .12, 4, loc=(.86, 0, z + .16)), 1)]
 
 
+# La Corte conserva aleros de latón; la Manada, raíces de hierro ennegrecido.
+FAMILIA.update({'genios': 'alero', 'licantropos': 'raiz'})
+
 def nexo(faccion, contorno, hueco):
     """Lista de (malla, trozos, ruido, cuándo empieza a ceder de 0 a 1)."""
     familia = FAMILIA[faccion]; P = []

@@ -16,11 +16,11 @@ Verdugo Podrido · 3/3
 
 Fosa Común Andante · 3/4
   «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
-  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, baja una aliada atacando+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
   ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +2, cerca.vida -2
   muere+ → cerca.vida -2
   nexo+ → yo.ataque +2, rival.nexo -2
-  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
   refuerzo+ → yo.ataque +3
 
 Niño Infectado · 2/2
@@ -137,11 +137,11 @@ Eco del Pulso Contagiado · hechizo
 
 Escarabajo de la Costra Verde · 2/4
   «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
-  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, baja una aliada atacando+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
   ataca+, asalta+, acorrala a una sola+, sufre+ → yo.ataque +2, cerca.vida -2
   muere+ → cerca.vida -2
   nexo+ → yo.ataque +2, rival.nexo -2
-  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
   refuerzo+ → yo.ataque +3
 
 Escarabajo del Muro Enfermo · 1/4
@@ -163,11 +163,11 @@ Marca Sobre Piedra Húmeda · hechizo
 
 Murciélago de las Torres Huecas · 2/1
   «Volador. Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
-  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, baja una aliada atacando+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
   ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
   muere+ → cerca.vida -2
   nexo+ → yo.ataque +2, rival.nexo -2
-  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
   refuerzo+ → yo.ataque +3
 
 Nube de las Tres Esporas · hechizo
@@ -186,11 +186,11 @@ Patio de los Pasos Ausentes · estructura 6
 
 Perro del Umbral Sellado · 3/2
   «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
-  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, baja una aliada atacando+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
   ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
   muere+ → cerca.vida -2
   nexo+ → yo.ataque +2, rival.nexo -2
-  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
   refuerzo+ → yo.ataque +3
 
 Polilla de la Luz Podrida · 1/2
@@ -199,11 +199,11 @@ Polilla de la Luz Podrida · 1/2
 
 Rata de la Campana Oxidada · 1/2
   «Horda: gana +1 de Ataque por cada otra unidad tuya con Horda en el tablero.»
-  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
+  entra+, entra entre moribundas+, fin+, fin con la mano llena+, comienzo+, mata+, se alza un muro+, baja una aliada atacando+, avanza una aliada+, hechizo+, se acerca una enemiga+, cae la torre+, cae una infectada+, la empujan+, la aturden+, hielan a su vecina+ → yo.ataque +2
   ataca+, asalta+, acorrala a una sola+, carga y ataca+, sufre+ → yo.ataque +2, cerca.vida -2
   muere+ → cerca.vida -2
   nexo+ → yo.ataque +2, rival.nexo -2
-  refuerzo, baja una aliada atacando+, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
+  refuerzo, baja una aliada al lado+, baja una con Renacer+, tira una aliada+ → yo.ataque +1
   refuerzo+ → yo.ataque +3
 
 Sapo de la Charca Ciega · 2/4

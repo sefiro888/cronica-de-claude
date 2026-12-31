@@ -1,7 +1,7 @@
 import { actionGain } from './aiStrategy';
 import { currentAttack } from './attack';
 import { distanceToEnemyNexusRow } from './board';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { getValidAttacks, getValidDeploymentPositions } from './engine';
 import type { BoardPiece, FactionId, GameAction, MatchState, PlayerId, Position } from './types';
 
@@ -57,6 +57,9 @@ export const FACTION_HABITS: Readonly<Record<FactionId, { readonly habit: HabitI
   colosos: { habit: 'cluster', tell: 'Turia no separa a la manada: cada coloso aparece junto a otro.' },
   alba: { habit: 'center', tell: 'Ysolde se pone donde todos puedan verla: despliega por el centro.' },
   grillete: { habit: 'cruel', tell: 'Corvan sabe quién está a punto de rendirse: ataca al que menos Vida tiene.' },
+
+  genios: {"habit":"center","tell":"La Corte prepara el centro para lanzar sus Deseos y proteger a sus genios de alcance."},
+  licantropos: {"habit":"center","tell":"La Manada reúne a sus heridos y prepara sus cambios de forma para presionar el campo rival."},
 };
 
 /** Lo que está dispuesto a perder por darse el gusto, en la escala de `strategicValue`. */

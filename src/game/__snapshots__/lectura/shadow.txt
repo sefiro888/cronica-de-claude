@@ -13,7 +13,7 @@ Esqueleto Guerrero · 2/2
 
 Nigromante Oscuro · 3/2
   «Cuando una unidad aliada muere, roba una carta. Tus hechizos drenan Vida.»
-  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.mano +1, tu.mazo -1
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.mano +1, tu.mazo -1
   hechizo, hechizo+ → tu.nexo +4
 
 Maldición Sombra · hechizo
@@ -70,7 +70,7 @@ Araña del Osario entre Lápidas · 2/3
 Cementerio de Ecos · estructura 4
   «La primera vez cada turno que muere una unidad aliada, cura 1 a tu Nexo. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
-  baja una aliada atacando, baja una aliada atacando+, baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +1
+  baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +1
 
 Ciempiés del Osario · 4/3
   «Impulso. Cuando destruye una unidad, cura 1 a tu Nexo.»

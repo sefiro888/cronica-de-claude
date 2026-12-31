@@ -1,4 +1,4 @@
-import { CARD_BY_ID, type BoardPiece, type MatchState, type PlayerId } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type BoardPiece, type MatchState, type PlayerId } from '../game'
 import { playTape, type MatchTape } from '../game/tape'
 
 /** Dos o tres cartas que juntas hicieron algo grande en un solo turno. */

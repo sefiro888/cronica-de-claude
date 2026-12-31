@@ -14,6 +14,10 @@ Aplicar a todas las facciones en preparación y a las futuras: la ilustración d
 
 Comparar siempre una carta real montada con Naturaleza y Orden, a igual tamaño. Como referencia de integración actual: ventana de arte de aproximadamente 80–89 % del ancho y 39–43 % de la altura. No es suficiente ampliar el dibujo dentro de una ventana pequeña: hay que reservar espacio real en el marco. Verificar título, coste, reglas y estadísticas en mano, inspección y ficha 3D, a 1920 × 1080 y 1366 × 768. Conservar propuestas anteriores como alternativas.
 
+## Genios y Licántropos · complementos v2 de pruebas
+
+Maestros y comparación conservados en la copia local del propietario (`buzon/arte/mejora-complementos-v2/`), fuera de esta entrega. Genios: latón cincelado, lapislázuli, esmalte turquesa y estrella de ocho puntas; Licántropos: lobo de hierro, plata lunar, raíces y cadenas. Marcos con ventana de 82,32×40,76 % y 80,96×41,08 %, sin cajas de texto planas. Obstáculos creados con el taller original: ocho trozos, mapas PBR 1K, menos de 16.000 triángulos y 1,6 MB. Originales anteriores conservados. Integrados en el juego: 137 ilustraciones/variantes, suelos, Esencia, marcos, Nexos y escenarios. Atlas único de 30 pueblos, actualizado después en atlas-organico-30.webp; mapa anterior conservado. Revisión visual en las tres ventanas PC correcta; equilibrio aún en pruebas.
+
 ## Propósito visual
 
 La superficie de mármol de Ciudadela y Sol usa una textura original generada
@@ -453,3 +457,7 @@ del comandante: un par de hojas por escalón, de bronce a luz del Nexo.
 
 - **Carta**: SVG, WebP y miniatura. La miniatura sale de `python tools/arte/miniaturas.py`; sin ella, la mano y las listas cargan la lámina entera.
 - **Comandante**: además del retrato, su llamada en `public/assets/audio/llamadas/<id>.ogg`. Se compone añadiéndolo a `LLAMADAS` en `tools/audio/llamadas.py` y se convierte con `tools/audio/a_ogg.py`; una prueba avisa si falta.
+
+## Atlas equilibrado de treinta pueblos · 31-12-2026
+
+La versión actual es public/assets/scenarios/atlas-organico-30.webp. El propietario prefiere el estilo de su imagen adjunta: un mundo continuo con costas irregulares y gran Nexo central. Treinta hitos de escala/superficie equivalente, con Genios y Licántropos como territorios normales; sin franja especial inferior. Marcadores circulares ligeros y nombres cortos, con el escenario completo en ficha/ayuda. Maestro y prompt conservados en la copia local del propietario, fuera de esta entrega. El primer borrador regular 6×5 queda conservado como alternativa, no como Atlas de juego. Versión seleccionada para el juego.

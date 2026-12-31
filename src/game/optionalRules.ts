@@ -100,6 +100,9 @@ const GIFT_BY_FACTION: Readonly<Record<FactionId, SourceGift>> = {
   samsara: 'heal', jade: 'heal', olimpo: 'edge', sol: 'edge', bestiario: 'edge', plaga: 'wither', marea: 'ward', forja: 'ward',
   goblins: 'wither', tercios: 'ward', kalevala: 'heal', orcos: 'edge', corsarios: 'wither', hongos: 'heal', enanos: 'ward',
   centauros: 'edge', minotauros: 'edge', colosos: 'heal', alba: 'ward', grillete: 'wither',
+
+  genios: 'ward',
+  licantropos: 'wither',
 }
 export const giftOf = (faction: FactionId): SourceGift => GIFT_BY_FACTION[faction]
 /** Fuentes que ya hay que tener en juego para que la siguiente traiga su don. */

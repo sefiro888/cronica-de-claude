@@ -1,0 +1,5316 @@
+[
+  {
+    "id": "genios-fuente-genios",
+    "name": "Esencia de las Lámparas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "mana",
+    "subtype": "Fuente",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {}
+    },
+    "rules": "Agota esta fuente: genera 1 de Esencia de las Lámparas.",
+    "flavor": "Bajo el mosaico, cada corriente guarda una promesa.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 1,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "resource"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-fuente-genios.webp",
+      "fallback": "/assets/cards/art/genios-fuente-genios.svg",
+      "alt": "Ilustración original de fuente genios"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": []
+  },
+  {
+    "id": "licantropos-fuente-licantropos",
+    "name": "Esencia Lunar",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "mana",
+    "subtype": "Fuente",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {}
+    },
+    "rules": "Agota esta fuente: genera 1 de Esencia Lunar.",
+    "flavor": "La luna del agua nunca espera a la del cielo.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 2,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "resource"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-fuente-licantropos.webp",
+      "fallback": "/assets/cards/art/licantropos-fuente-licantropos.svg",
+      "alt": "Ilustración original de fuente licantropos"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": []
+  },
+  {
+    "id": "genios-aprendiz-de-la-lampara",
+    "name": "Aprendiz de la Lámpara",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, escruta 1.",
+    "flavor": "Su primera lección fue aprender a no pedir.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 3,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-aprendiz-de-la-lampara.webp",
+      "fallback": "/assets/cards/art/genios-aprendiz-de-la-lampara.svg",
+      "alt": "Ilustración original de aprendiz de la lampara"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "scry",
+        "amount": 1
+      }
+    ],
+    "attack": 1,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-djinn-de-las-brisas",
+    "name": "Djinn de las Brisas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Volador.",
+    "flavor": "Ninguna puerta consigue encerrar al viento.",
+    "keywords": [
+      "flying"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 4,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-djinn-de-las-brisas.webp",
+      "fallback": "/assets/cards/art/genios-djinn-de-las-brisas.svg",
+      "alt": "Ilustración original de djinn de las brisas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 2,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "genios-marid-de-las-cisternas",
+    "name": "Marid de las Cisternas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Vínculo vital.",
+    "flavor": "Ha escuchado juramentos en el fondo de todos los pozos.",
+    "keywords": [
+      "lifelink"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 5,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-marid-de-las-cisternas.webp",
+      "fallback": "/assets/cards/art/genios-marid-de-las-cisternas.svg",
+      "alt": "Ilustración original de marid de las cisternas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 5,
+    "range": 2,
+    "movement": 1
+  },
+  {
+    "id": "genios-ifrit-encadenado",
+    "name": "Ifrit Encadenado",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Perforar.",
+    "flavor": "Cada eslabón recuerda el nombre de quien lo forjó.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 6,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-ifrit-encadenado.webp",
+      "fallback": "/assets/cards/art/genios-ifrit-encadenado.svg",
+      "alt": "Ilustración original de ifrit encadenado"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 4,
+    "health": 4,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-guardia-de-laton",
+    "name": "Guardia de Latón",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Guardia.",
+    "flavor": "No duerme desde que alguien olvidó darle la orden.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 7,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-guardia-de-laton.webp",
+      "fallback": "/assets/cards/art/genios-guardia-de-laton.svg",
+      "alt": "Ilustración original de guardia de laton"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 5,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "genios-ladrona-de-deseos",
+    "name": "Ladrona de Deseos",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, roba 1 carta.",
+    "flavor": "Robó la promesa antes de que terminara la frase.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 8,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-ladrona-de-deseos.webp",
+      "fallback": "/assets/cards/art/genios-ladrona-de-deseos.svg",
+      "alt": "Ilustración original de ladrona de deseos"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ],
+    "attack": 3,
+    "health": 2,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "genios-mercader-de-lamparas",
+    "name": "Mercader de Lámparas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, roba 1 carta.",
+    "flavor": "Nunca vende una lámpara que sepa callar.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 9,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-mercader-de-lamparas.webp",
+      "fallback": "/assets/cards/art/genios-mercader-de-lamparas.svg",
+      "alt": "Ilustración original de mercader de lamparas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ],
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-escriba-de-clausulas",
+    "name": "Escriba de Cláusulas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, escruta 2.",
+    "flavor": "Su tinta pesa más que el oro de la Corte.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 10,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-escriba-de-clausulas.webp",
+      "fallback": "/assets/cards/art/genios-escriba-de-clausulas.svg",
+      "alt": "Ilustración original de escriba de clausulas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "scry",
+        "amount": 2
+      }
+    ],
+    "attack": 1,
+    "health": 4,
+    "range": 2,
+    "movement": 1
+  },
+  {
+    "id": "genios-bailarina-de-humo",
+    "name": "Bailarina de Humo",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Volador.",
+    "flavor": "Solo sus pasos conservan la forma del suelo.",
+    "keywords": [
+      "flying"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 11,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-bailarina-de-humo.webp",
+      "fallback": "/assets/cards/art/genios-bailarina-de-humo.svg",
+      "alt": "Ilustración original de bailarina de humo"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 3,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "genios-halcon-de-fuego",
+    "name": "Halcón de Fuego",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Volador. Impulso.",
+    "flavor": "Al regresar, trae el cielo prendido en las garras.",
+    "keywords": [
+      "flying",
+      "impulse"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 12,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-halcon-de-fuego.webp",
+      "fallback": "/assets/cards/art/genios-halcon-de-fuego.svg",
+      "alt": "Ilustración original de halcon de fuego"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 2,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "genios-serpiente-del-cofre",
+    "name": "Serpiente del Cofre",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Aturdir.",
+    "flavor": "El tesoro aprendió a defenderse sin dueño.",
+    "keywords": [
+      "stun"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 13,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-serpiente-del-cofre.webp",
+      "fallback": "/assets/cards/art/genios-serpiente-del-cofre.svg",
+      "alt": "Ilustración original de serpiente del cofre"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 4,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-sultana-sin-sombra",
+    "name": "Sultana sin Sombra",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Al entrar, congela una unidad enemiga elegida durante 1 turno.",
+    "flavor": "Pagó por un reino con lo único que siempre la seguía.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 14,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-sultana-sin-sombra.webp",
+      "fallback": "/assets/cards/art/genios-sultana-sin-sombra.svg",
+      "alt": "Ilustración original de sultana sin sombra"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "freeze",
+        "duration": 1,
+        "aim": "choose"
+      }
+    ],
+    "attack": 4,
+    "health": 5,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "genios-elefante-de-los-mil-farolillos",
+    "name": "Elefante de los Mil Farolillos",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "rare",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Guardia.",
+    "flavor": "La ciudad entera ve llegar su noche de fiesta.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 15,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-elefante-de-los-mil-farolillos.webp",
+      "fallback": "/assets/cards/art/genios-elefante-de-los-mil-farolillos.svg",
+      "alt": "Ilustración original de elefante de los mil farolillos"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 5,
+    "health": 7,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "genios-ave-roc",
+    "name": "Ave Roc",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 5,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Volador.",
+    "flavor": "Su nido guarda cúpulas que el mar dio por perdidas.",
+    "keywords": [
+      "flying"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 16,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-ave-roc.webp",
+      "fallback": "/assets/cards/art/genios-ave-roc.svg",
+      "alt": "Ilustración original de ave roc"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [],
+    "attack": 6,
+    "health": 6,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-genio-de-las-nueve-puertas",
+    "name": "Genio de las Nueve Puertas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Al entrar, roba 2 cartas.",
+    "flavor": "La última puerta solo se abre desde dentro.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 17,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-genio-de-las-nueve-puertas.webp",
+      "fallback": "/assets/cards/art/genios-genio-de-las-nueve-puertas.svg",
+      "alt": "Ilustración original de genio de las nueve puertas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 2
+      }
+    ],
+    "attack": 4,
+    "health": 6,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "genios-deseo-de-arena",
+    "name": "Deseo de Arena",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Deseo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Deseo: gasta 1 de tus tres Deseos por partida. Inflige 3 de daño a una unidad enemiga elegida.",
+    "flavor": "El desierto cabe en una palabra mal elegida.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 18,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-deseo-de-arena.webp",
+      "fallback": "/assets/cards/art/genios-deseo-de-arena.svg",
+      "alt": "Ilustración original de deseo de arena"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "spend-wish"
+      },
+      {
+        "kind": "damage",
+        "unitsOnly": true,
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ]
+  },
+  {
+    "id": "genios-deseo-de-oro",
+    "name": "Deseo de Oro",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Deseo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Deseo: gasta 1 de tus tres Deseos por partida. Roba 3 cartas.",
+    "flavor": "Lo primero que brilló fue la letra pequeña.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 19,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-deseo-de-oro.webp",
+      "fallback": "/assets/cards/art/genios-deseo-de-oro.svg",
+      "alt": "Ilustración original de deseo de oro"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "spend-wish"
+      },
+      {
+        "kind": "draw",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "genios-deseo-de-vida",
+    "name": "Deseo de Vida",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Deseo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Deseo: gasta 1 de tus tres Deseos por partida. Cura 8 a tu Nexo.",
+    "flavor": "La lámpara devuelve aliento, nunca los años.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 20,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-deseo-de-vida.webp",
+      "fallback": "/assets/cards/art/genios-deseo-de-vida.svg",
+      "alt": "Ilustración original de deseo de vida"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "spend-wish"
+      },
+      {
+        "kind": "heal-nexus",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "genios-deseo-de-poder",
+    "name": "Deseo de Poder",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Deseo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Deseo: gasta 1 de tus tres Deseos por partida. Tus unidades ganan +2 Ataque hasta el final del turno.",
+    "flavor": "La fuerza prestada también conoce su vencimiento.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 21,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-deseo-de-poder.webp",
+      "fallback": "/assets/cards/art/genios-deseo-de-poder.svg",
+      "alt": "Ilustración original de deseo de poder"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "spend-wish"
+      },
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "genios-letra-pequena",
+    "name": "Letra Pequeña",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Silencia una unidad enemiga elegida.",
+    "flavor": "La cláusula más breve fue la que nadie oyó.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 22,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-letra-pequena.webp",
+      "fallback": "/assets/cards/art/genios-letra-pequena.svg",
+      "alt": "Ilustración original de letra pequena"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "silence-unit"
+      }
+    ]
+  },
+  {
+    "id": "genios-de-vuelta-a-la-lampara",
+    "name": "De Vuelta a la Lámpara",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Congela una unidad enemiga elegida 2 turnos. Roba 1 carta.",
+    "flavor": "La tapa recuerda a todos los que quisieron escapar.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 23,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-de-vuelta-a-la-lampara.webp",
+      "fallback": "/assets/cards/art/genios-de-vuelta-a-la-lampara.svg",
+      "alt": "Ilustración original de de vuelta a la lampara"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "freeze",
+        "duration": 2
+      },
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "genios-espejismo",
+    "name": "Espejismo",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Una unidad aliada elegida gana Volador hasta el final del turno.",
+    "flavor": "Hasta la mentira aprende a sostener un puente.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 24,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-espejismo.webp",
+      "fallback": "/assets/cards/art/genios-espejismo.svg",
+      "alt": "Ilustración original de espejismo"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "grant-keyword",
+        "keyword": "flying"
+      }
+    ]
+  },
+  {
+    "id": "genios-tres-golpes-a-la-lampara",
+    "name": "Tres Golpes a la Lámpara",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Recupera hasta 1 Deseo gastado y roba 1 carta.",
+    "flavor": "Al tercero respondió una voz que ya conocía.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 25,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-tres-golpes-a-la-lampara.webp",
+      "fallback": "/assets/cards/art/genios-tres-golpes-a-la-lampara.svg",
+      "alt": "Ilustración original de tres golpes a la lampara"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "restore-wish",
+        "amount": 1
+      },
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "genios-lampara-antigua",
+    "name": "Lámpara Antigua",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "Sus marcas son anteriores al nombre de la Corte.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 26,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-lampara-antigua.webp",
+      "fallback": "/assets/cards/art/genios-lampara-antigua.svg",
+      "alt": "Ilustración original de lampara antigua"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "resistance": 4
+  },
+  {
+    "id": "genios-palacio-flotante",
+    "name": "Palacio Flotante",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 2 a tu Nexo.",
+    "flavor": "Sus cimientos descansan sobre acuerdos olvidados.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 27,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-palacio-flotante.webp",
+      "fallback": "/assets/cards/art/genios-palacio-flotante.svg",
+      "alt": "Ilustración original de palacio flotante"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-nexus",
+        "value": 2
+      }
+    ],
+    "resistance": 7
+  },
+  {
+    "id": "genios-zoco-de-medianoche",
+    "name": "Zoco de Medianoche",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, si tienes menos de 5 cartas en la mano, roba 1 carta.",
+    "flavor": "A esa hora se compra lo que el día no se atreve a vender.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 28,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-zoco-de-medianoche.webp",
+      "fallback": "/assets/cards/art/genios-zoco-de-medianoche.svg",
+      "alt": "Ilustración original de zoco de medianoche"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-draw-below-five",
+        "value": 1
+      }
+    ],
+    "resistance": 4
+  },
+  {
+    "id": "genios-biblioteca-de-contratos",
+    "name": "Biblioteca de Contratos",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 2.",
+    "flavor": "Cada estante custodia una promesa que aún respira.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 29,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-biblioteca-de-contratos.webp",
+      "fallback": "/assets/cards/art/genios-biblioteca-de-contratos.svg",
+      "alt": "Ilustración original de biblioteca de contratos"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 2
+      }
+    ],
+    "resistance": 5
+  },
+  {
+    "id": "genios-puerta-de-los-siete-sellos",
+    "name": "Puerta de los Siete Sellos",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, tus unidades ganan Escudo 1.",
+    "flavor": "Nadie recuerda cuál de los sellos cierra desde fuera.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 30,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-puerta-de-los-siete-sellos.webp",
+      "fallback": "/assets/cards/art/genios-puerta-de-los-siete-sellos.svg",
+      "alt": "Ilustración original de puerta de los siete sellos"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-shield-allies",
+        "value": 1
+      }
+    ],
+    "resistance": 7
+  },
+  {
+    "id": "genios-jardin-suspendido",
+    "name": "Jardín Suspendido",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a tu Nexo.",
+    "flavor": "Las raíces beben de una lluvia que todavía no ha caído.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 31,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-jardin-suspendido.webp",
+      "fallback": "/assets/cards/art/genios-jardin-suspendido.svg",
+      "alt": "Ilustración original de jardin suspendido"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-nexus",
+        "value": 1
+      }
+    ],
+    "resistance": 5
+  },
+  {
+    "id": "genios-trono-de-humo",
+    "name": "Trono de Humo",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.",
+    "flavor": "Quien se sienta descubre qué parte de sí era sólida.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 32,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-trono-de-humo.webp",
+      "fallback": "/assets/cards/art/genios-trono-de-humo.svg",
+      "alt": "Ilustración original de trono de humo"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-allies-move",
+        "value": 1
+      }
+    ],
+    "resistance": 6
+  },
+  {
+    "id": "genios-custodio-del-umbral",
+    "name": "Custodio del Umbral",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Guardia.",
+    "flavor": "La puerta conoce su nombre.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 33,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-custodio-del-umbral.webp",
+      "fallback": "/assets/cards/art/genios-custodio-del-umbral.svg",
+      "alt": "Ilustración original de custodio del umbral"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 1,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-esquirla-del-vendaval",
+    "name": "Esquirla del Vendaval",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Impulso.",
+    "flavor": "El viento no espera permiso.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 34,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-esquirla-del-vendaval.webp",
+      "fallback": "/assets/cards/art/genios-esquirla-del-vendaval.svg",
+      "alt": "Ilustración original de esquirla del vendaval"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 2,
+    "range": 2,
+    "movement": 3
+  },
+  {
+    "id": "genios-tejedora-de-brasas",
+    "name": "Tejedora de Brasas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, cura 2 a tu Nexo.",
+    "flavor": "Cada brasa guarda un hogar.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 35,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-tejedora-de-brasas.webp",
+      "fallback": "/assets/cards/art/genios-tejedora-de-brasas.svg",
+      "alt": "Ilustración original de tejedora de brasas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "heal-nexus",
+        "amount": 2
+      }
+    ],
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-acechador-de-espejos",
+    "name": "Acechador de Espejos",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, inflige 2 de daño a una unidad enemiga.",
+    "flavor": "La imagen llega antes que el cuerpo.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 36,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-acechador-de-espejos.webp",
+      "fallback": "/assets/cards/art/genios-acechador-de-espejos.svg",
+      "alt": "Ilustración original de acechador de espejos"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "unitsOnly": true,
+        "amount": 2,
+        "target": "enemy-piece"
+      }
+    ],
+    "attack": 3,
+    "health": 3,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "genios-portador-del-sello",
+    "name": "Portador del Sello",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, escruta 1.",
+    "flavor": "Toda promesa deja una marca.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 37,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-portador-del-sello.webp",
+      "fallback": "/assets/cards/art/genios-portador-del-sello.svg",
+      "alt": "Ilustración original de portador del sello"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "scry",
+        "amount": 1
+      }
+    ],
+    "attack": 1,
+    "health": 4,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "genios-nayade-de-la-cisterna",
+    "name": "Náyade de la Cisterna",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, roba 1 carta.",
+    "flavor": "El agua recuerda lo que se perdió.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 38,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-nayade-de-la-cisterna.webp",
+      "fallback": "/assets/cards/art/genios-nayade-de-la-cisterna.svg",
+      "alt": "Ilustración original de nayade de la cisterna"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ],
+    "attack": 2,
+    "health": 4,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "genios-verdugo-del-contrato",
+    "name": "Verdugo del Contrato",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Aturdir al entrar en juego, eligiendo una unidad enemiga.",
+    "flavor": "La letra pequeña también tiene filo.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 39,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-verdugo-del-contrato.webp",
+      "fallback": "/assets/cards/art/genios-verdugo-del-contrato.svg",
+      "alt": "Ilustración original de verdugo del contrato"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "stun",
+        "aim": "choose"
+      }
+    ],
+    "attack": 3,
+    "health": 4,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "genios-halcon-de-mercurio",
+    "name": "Halcón de Mercurio",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Volador.",
+    "flavor": "Ningún techo detiene su reflejo.",
+    "keywords": [
+      "flying"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 40,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-halcon-de-mercurio.webp",
+      "fallback": "/assets/cards/art/genios-halcon-de-mercurio.svg",
+      "alt": "Ilustración original de halcon de mercurio"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 2,
+    "range": 3,
+    "movement": 3
+  },
+  {
+    "id": "genios-guardian-de-la-llama-fria",
+    "name": "Guardián de la Llama Fría",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Guardia. Vínculo vital.",
+    "flavor": "Su fuego alimenta a quienes protege.",
+    "keywords": [
+      "guard",
+      "lifelink"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 41,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-guardian-de-la-llama-fria.webp",
+      "fallback": "/assets/cards/art/genios-guardian-de-la-llama-fria.svg",
+      "alt": "Ilustración original de guardian de la llama fria"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 6,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "genios-oraculo-de-las-siete-voces",
+    "name": "Oráculo de las Siete Voces",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al entrar, roba 1 carta y escruta 1.",
+    "flavor": "Ninguna voz dice toda la verdad.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 42,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-oraculo-de-las-siete-voces.webp",
+      "fallback": "/assets/cards/art/genios-oraculo-de-las-siete-voces.svg",
+      "alt": "Ilustración original de oraculo de las siete voces"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 1
+      },
+      {
+        "kind": "scry",
+        "amount": 1
+      }
+    ],
+    "attack": 2,
+    "health": 5,
+    "range": 3,
+    "movement": 1
+  },
+  {
+    "id": "genios-reina-del-humo-negro",
+    "name": "Reina del Humo Negro",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Al entrar, inflige 2 de daño a todas las unidades enemigas.",
+    "flavor": "Su corona no deja cenizas.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 43,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-reina-del-humo-negro.webp",
+      "fallback": "/assets/cards/art/genios-reina-del-humo-negro.svg",
+      "alt": "Ilustración original de reina del humo negro"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [
+      {
+        "kind": "damage-all-enemies",
+        "amount": 2
+      }
+    ],
+    "attack": 5,
+    "health": 5,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "genios-coloso-de-las-cadenas-rotas",
+    "name": "Coloso de las Cadenas Rotas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "unit",
+    "subtype": "Genio",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Perforar.",
+    "flavor": "Por fin encontró un muro que cede.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 44,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-coloso-de-las-cadenas-rotas.webp",
+      "fallback": "/assets/cards/art/genios-coloso-de-las-cadenas-rotas.svg",
+      "alt": "Ilustración original de coloso de las cadenas rotas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 5,
+    "health": 6,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "genios-corte-del-relampago",
+    "name": "Corte del Relámpago",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una unidad enemiga.",
+    "flavor": "La luz firma primero.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 45,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-corte-del-relampago.webp",
+      "fallback": "/assets/cards/art/genios-corte-del-relampago.svg",
+      "alt": "Ilustración original de corte del relampago"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "unitsOnly": true,
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ]
+  },
+  {
+    "id": "genios-favor-prestado",
+    "name": "Favor Prestado",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Una unidad aliada gana Impulso hasta el final del turno.",
+    "flavor": "Un deseo dura lo que tarda un paso.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 46,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-favor-prestado.webp",
+      "fallback": "/assets/cards/art/genios-favor-prestado.svg",
+      "alt": "Ilustración original de favor prestado"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "grant-keyword",
+        "keyword": "impulse"
+      }
+    ]
+  },
+  {
+    "id": "genios-clausula-de-silencio",
+    "name": "Cláusula de Silencio",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Silencia una unidad enemiga.",
+    "flavor": "Una palabra borrada pesa más.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 47,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-clausula-de-silencio.webp",
+      "fallback": "/assets/cards/art/genios-clausula-de-silencio.svg",
+      "alt": "Ilustración original de clausula de silencio"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "silence-unit"
+      }
+    ]
+  },
+  {
+    "id": "genios-precio-del-deseo",
+    "name": "Precio del Deseo",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Roba 2 cartas. Inflige 2 de daño a tu Nexo.",
+    "flavor": "Siempre queda algo por pagar.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 48,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-precio-del-deseo.webp",
+      "fallback": "/assets/cards/art/genios-precio-del-deseo.svg",
+      "alt": "Ilustración original de precio del deseo"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "draw",
+        "amount": 2
+      },
+      {
+        "kind": "damage-own-nexus",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "genios-marea-de-espejos",
+    "name": "Marea de Espejos",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Inflige 2 de daño a todas las unidades enemigas.",
+    "flavor": "El reflejo devuelve cada golpe.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 49,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-marea-de-espejos.webp",
+      "fallback": "/assets/cards/art/genios-marea-de-espejos.svg",
+      "alt": "Ilustración original de marea de espejos"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage-all-enemies",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "genios-santuario-del-ultimo-deseo",
+    "name": "Santuario del Último Deseo",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a tu Nexo.",
+    "flavor": "La última súplica aún encuentra oído.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 50,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-santuario-del-ultimo-deseo.webp",
+      "fallback": "/assets/cards/art/genios-santuario-del-ultimo-deseo.svg",
+      "alt": "Ilustración original de santuario del ultimo deseo"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-nexus",
+        "value": 1
+      }
+    ],
+    "resistance": 5
+  },
+  {
+    "id": "genios-archivo-de-las-deudas",
+    "name": "Archivo de las Deudas",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "genios": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "Cada deuda tiene su estante.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 51,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-archivo-de-las-deudas.webp",
+      "fallback": "/assets/cards/art/genios-archivo-de-las-deudas.svg",
+      "alt": "Ilustración original de archivo de las deudas"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "resistance": 4
+  },
+  {
+    "id": "genios-forja-de-la-llama-azul",
+    "name": "Forja de la Llama Azul",
+    "faction": "genios",
+    "color": "#147c85",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "genios": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, tus unidades ganan +1 Ataque hasta el final del turno.",
+    "flavor": "Ni el agua apaga este juramento.",
+    "keywords": [],
+    "set": "NEX-29 · La Corte de las Lámparas",
+    "collectorNumber": 52,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/genios-forja-de-la-llama-azul.webp",
+      "fallback": "/assets/cards/art/genios-forja-de-la-llama-azul.svg",
+      "alt": "Ilustración original de forja de la llama azul"
+    },
+    "vfx": {
+      "summonEffect": "arcane-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "arcane-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-allies-attack",
+        "value": 1
+      }
+    ],
+    "resistance": 6
+  },
+  {
+    "id": "licantropos-cachorro-del-valle",
+    "name": "Cachorro del Valle",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
+    "flavor": "La primera sombra llegó antes que el primer aullido.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 53,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-cachorro-del-valle.webp",
+      "fallback": "/assets/cards/art/licantropos-cachorro-del-valle.svg",
+      "alt": "Ilustración original de cachorro del valle"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 1,
+    "health": 3,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 3,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-cachorro-del-valle-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-cachorro-del-valle-bestia.svg",
+        "alt": "Ilustración original de cachorro del valle"
+      }
+    }
+  },
+  {
+    "id": "licantropos-pastora-del-valle",
+    "name": "Pastora del Valle",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "flavor": "Su rebaño reconoce ambas formas de volver a casa.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 54,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-pastora-del-valle.webp",
+      "fallback": "/assets/cards/art/licantropos-pastora-del-valle.svg",
+      "alt": "Ilustración original de pastora del valle"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 4,
+      "health": 4,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-pastora-del-valle-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-pastora-del-valle-bestia.svg",
+        "alt": "Ilustración original de pastora del valle"
+      }
+    }
+  },
+  {
+    "id": "licantropos-herrero-insomne",
+    "name": "Herrero Insomne",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 2 Movimiento.",
+    "flavor": "El hierro cede antes de que termine la noche.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 55,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-herrero-insomne.webp",
+      "fallback": "/assets/cards/art/licantropos-herrero-insomne.svg",
+      "alt": "Ilustración original de herrero insomne"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 4,
+    "range": 1,
+    "movement": 1,
+    "beastForm": {
+      "attack": 5,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-herrero-insomne-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-herrero-insomne-bestia.svg",
+        "alt": "Ilustración original de herrero insomne"
+      }
+    }
+  },
+  {
+    "id": "licantropos-lenadora-de-abedules",
+    "name": "Leñadora de Abedules",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "flavor": "El bosque distingue un hacha de una garra.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 56,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-lenadora-de-abedules.webp",
+      "fallback": "/assets/cards/art/licantropos-lenadora-de-abedules.svg",
+      "alt": "Ilustración original de lenadora de abedules"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 5,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-lenadora-de-abedules-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-lenadora-de-abedules-bestia.svg",
+        "alt": "Ilustración original de lenadora de abedules"
+      }
+    }
+  },
+  {
+    "id": "licantropos-mensajero-descalzo",
+    "name": "Mensajero Descalzo",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "flavor": "Los tejados aprendieron a escuchar su prisa.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 57,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-mensajero-descalzo.webp",
+      "fallback": "/assets/cards/art/licantropos-mensajero-descalzo.svg",
+      "alt": "Ilustración original de mensajero descalzo"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 2,
+    "range": 1,
+    "movement": 3,
+    "beastForm": {
+      "attack": 4,
+      "health": 2,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-mensajero-descalzo-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-mensajero-descalzo-bestia.svg",
+        "alt": "Ilustración original de mensajero descalzo"
+      }
+    }
+  },
+  {
+    "id": "licantropos-curandera-de-raices",
+    "name": "Curandera de Raíces",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al entrar, cura 2 a tu Nexo. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "flavor": "Conoce una raíz para cada dolor y ninguna para el suyo.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 58,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-curandera-de-raices.webp",
+      "fallback": "/assets/cards/art/licantropos-curandera-de-raices.svg",
+      "alt": "Ilustración original de curandera de raices"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "heal-nexus",
+        "amount": 2
+      }
+    ],
+    "attack": 2,
+    "health": 4,
+    "range": 2,
+    "movement": 1,
+    "beastForm": {
+      "attack": 4,
+      "health": 4,
+      "range": 2,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-curandera-de-raices-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-curandera-de-raices-bestia.svg",
+        "alt": "Ilustración original de curandera de raices"
+      }
+    }
+  },
+  {
+    "id": "licantropos-tejedora-de-capas",
+    "name": "Tejedora de Capas",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
+    "flavor": "Siempre deja hilo de más para lo que viene después.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 59,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-tejedora-de-capas.webp",
+      "fallback": "/assets/cards/art/licantropos-tejedora-de-capas.svg",
+      "alt": "Ilustración original de tejedora de capas"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 1,
+    "health": 4,
+    "range": 2,
+    "movement": 2,
+    "beastForm": {
+      "attack": 3,
+      "health": 4,
+      "range": 2,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-tejedora-de-capas-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-tejedora-de-capas-bestia.svg",
+        "alt": "Ilustración original de tejedora de capas"
+      }
+    }
+  },
+  {
+    "id": "licantropos-vigia-del-campanario",
+    "name": "Vigía del Campanario",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al entrar, escruta 1. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "flavor": "La última luz del valle cuelga de su mano.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 60,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-vigia-del-campanario.webp",
+      "fallback": "/assets/cards/art/licantropos-vigia-del-campanario.svg",
+      "alt": "Ilustración original de vigia del campanario"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "scry",
+        "amount": 1
+      }
+    ],
+    "attack": 2,
+    "health": 4,
+    "range": 3,
+    "movement": 1,
+    "beastForm": {
+      "attack": 4,
+      "health": 4,
+      "range": 3,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-vigia-del-campanario-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-vigia-del-campanario-bestia.svg",
+        "alt": "Ilustración original de vigia del campanario"
+      }
+    }
+  },
+  {
+    "id": "licantropos-trampero-arrepentido",
+    "name": "Trampero Arrepentido",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al entrar, escruta 1. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "flavor": "Abrió el cepo cuando reconoció su propia huella.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 61,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-trampero-arrepentido.webp",
+      "fallback": "/assets/cards/art/licantropos-trampero-arrepentido.svg",
+      "alt": "Ilustración original de trampero arrepentido"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "scry",
+        "amount": 1
+      }
+    ],
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 5,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-trampero-arrepentido-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-trampero-arrepentido-bestia.svg",
+        "alt": "Ilustración original de trampero arrepentido"
+      }
+    }
+  },
+  {
+    "id": "licantropos-molinero-del-rio",
+    "name": "Molinero del Río",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 2 Movimiento.",
+    "flavor": "La rueda se detuvo al oír crujir sus hombros.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 62,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-molinero-del-rio.webp",
+      "fallback": "/assets/cards/art/licantropos-molinero-del-rio.svg",
+      "alt": "Ilustración original de molinero del rio"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 4,
+    "health": 5,
+    "range": 1,
+    "movement": 1,
+    "beastForm": {
+      "attack": 6,
+      "health": 5,
+      "range": 1,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-molinero-del-rio-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-molinero-del-rio-bestia.svg",
+        "alt": "Ilustración original de molinero del rio"
+      }
+    }
+  },
+  {
+    "id": "licantropos-gemelas-del-umbral",
+    "name": "Gemelas del Umbral",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "flavor": "Ninguna puerta las ha visto entrar solas.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 63,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-gemelas-del-umbral.webp",
+      "fallback": "/assets/cards/art/licantropos-gemelas-del-umbral.svg",
+      "alt": "Ilustración original de gemelas del umbral"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 5,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 5,
+      "health": 5,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-gemelas-del-umbral-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-gemelas-del-umbral-bestia.svg",
+        "alt": "Ilustración original de gemelas del umbral"
+      }
+    }
+  },
+  {
+    "id": "licantropos-novicio-de-la-campana",
+    "name": "Novicio de la Campana",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "flavor": "Cada eslabón sostiene una oración distinta.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 64,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-novicio-de-la-campana.webp",
+      "fallback": "/assets/cards/art/licantropos-novicio-de-la-campana.svg",
+      "alt": "Ilustración original de novicio de la campana"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 5,
+    "range": 1,
+    "movement": 1,
+    "beastForm": {
+      "attack": 4,
+      "health": 5,
+      "range": 1,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-novicio-de-la-campana-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-novicio-de-la-campana-bestia.svg",
+        "alt": "Ilustración original de novicio de la campana"
+      }
+    }
+  },
+  {
+    "id": "licantropos-matriarca-del-clan",
+    "name": "Matriarca del Clan",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 2
+      }
+    },
+    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
+    "flavor": "En su mesa queda un sitio para quien regrese cambiado.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 65,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-matriarca-del-clan.webp",
+      "fallback": "/assets/cards/art/licantropos-matriarca-del-clan.svg",
+      "alt": "Ilustración original de matriarca del clan"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 4,
+    "health": 6,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 6,
+      "health": 6,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-matriarca-del-clan-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-matriarca-del-clan-bestia.svg",
+        "alt": "Ilustración original de matriarca del clan"
+      }
+    }
+  },
+  {
+    "id": "licantropos-errante-sin-manada",
+    "name": "Errante sin Manada",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
+    "flavor": "Su aullido tarda demasiado en encontrar respuesta.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 66,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-errante-sin-manada.webp",
+      "fallback": "/assets/cards/art/licantropos-errante-sin-manada.svg",
+      "alt": "Ilustración original de errante sin manada"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 4,
+    "health": 4,
+    "range": 1,
+    "movement": 3,
+    "beastForm": {
+      "attack": 6,
+      "health": 4,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-errante-sin-manada-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-errante-sin-manada-bestia.svg",
+        "alt": "Ilustración original de errante sin manada"
+      }
+    }
+  },
+  {
+    "id": "licantropos-lobo-blanco-ancestral",
+    "name": "Lobo Blanco Ancestral",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "licantropos": 2
+      }
+    },
+    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 7 Ataque, 3 Movimiento.",
+    "flavor": "El valle era joven cuando dejó allí su primera huella.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 67,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-lobo-blanco-ancestral.webp",
+      "fallback": "/assets/cards/art/licantropos-lobo-blanco-ancestral.svg",
+      "alt": "Ilustración original de lobo blanco ancestral"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [],
+    "attack": 5,
+    "health": 6,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 7,
+      "health": 6,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-lobo-blanco-ancestral-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-lobo-blanco-ancestral-bestia.svg",
+        "alt": "Ilustración original de lobo blanco ancestral"
+      }
+    }
+  },
+  {
+    "id": "licantropos-aullido",
+    "name": "Aullido",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Tus unidades ganan +1 Ataque hasta el final del turno.",
+    "flavor": "La montaña devuelve la voz que el miedo no pudo guardar.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 68,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-aullido.webp",
+      "fallback": "/assets/cards/art/licantropos-aullido.svg",
+      "alt": "Ilustración original de aullido"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "licantropos-luna-adelantada",
+    "name": "Luna Adelantada",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Tus unidades con Transformación adoptan su forma bestial hasta la comprobación al comienzo de tu próximo turno. No cura ni recupera acciones.",
+    "flavor": "Aquella noche nadie esperó a que anocheciera.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 69,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-luna-adelantada.webp",
+      "fallback": "/assets/cards/art/licantropos-luna-adelantada.svg",
+      "alt": "Ilustración original de luna adelantada"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "lycan-form-all",
+        "beast": true
+      }
+    ]
+  },
+  {
+    "id": "licantropos-eclipse-de-calma",
+    "name": "Eclipse de Calma",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Tus unidades con Transformación vuelven a su forma humana hasta la próxima comprobación. Cura 4 a tu Nexo. No recuperan acciones.",
+    "flavor": "Bajo la sombra, reconoció de nuevo sus manos.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 70,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-eclipse-de-calma.webp",
+      "fallback": "/assets/cards/art/licantropos-eclipse-de-calma.svg",
+      "alt": "Ilustración original de eclipse de calma"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "lycan-form-all",
+        "beast": false
+      },
+      {
+        "kind": "heal-nexus",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "licantropos-olor-a-rastro",
+    "name": "Olor a Rastro",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al jugar, escruta 2.",
+    "flavor": "La lluvia borró las huellas, pero no la promesa.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 71,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-olor-a-rastro.webp",
+      "fallback": "/assets/cards/art/licantropos-olor-a-rastro.svg",
+      "alt": "Ilustración original de olor a rastro"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "scry",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "licantropos-salto-de-la-manada",
+    "name": "Salto de la Manada",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Tus unidades pueden volver a moverse este turno.",
+    "flavor": "El barranco contó menos cuerpos que sombras.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 72,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-salto-de-la-manada.webp",
+      "fallback": "/assets/cards/art/licantropos-salto-de-la-manada.svg",
+      "alt": "Ilustración original de salto de la manada"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "refresh-move-all"
+      }
+    ]
+  },
+  {
+    "id": "licantropos-plata-fria",
+    "name": "Plata Fría",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Inflige 3 de daño a una unidad enemiga elegida.",
+    "flavor": "La bala nunca conoció el calor de una mano viva.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 73,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-plata-fria.webp",
+      "fallback": "/assets/cards/art/licantropos-plata-fria.svg",
+      "alt": "Ilustración original de plata fria"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "damage",
+        "unitsOnly": true,
+        "amount": 3,
+        "target": "enemy-piece"
+      }
+    ]
+  },
+  {
+    "id": "licantropos-fiebre-de-luna",
+    "name": "Fiebre de Luna",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "common",
+    "cost": {
+      "generic": 0,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Una unidad aliada elegida con Transformación adopta su forma bestial hasta la próxima comprobación. No cura ni recupera acciones.",
+    "flavor": "La herida llamó por el nombre que aún no tenía.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 74,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-fiebre-de-luna.webp",
+      "fallback": "/assets/cards/art/licantropos-fiebre-de-luna.svg",
+      "alt": "Ilustración original de fiebre de luna"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "lycan-form-target",
+        "beast": true
+      }
+    ]
+  },
+  {
+    "id": "licantropos-gran-caceria",
+    "name": "Gran Cacería",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "instant",
+    "subtype": "Hechizo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 2
+      }
+    },
+    "rules": "Tus unidades ganan +2 Ataque hasta el final del turno y pueden volver a moverse.",
+    "flavor": "Por una noche, todos los caminos llevaron al mismo aullido.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 75,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "spell"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-gran-caceria.webp",
+      "fallback": "/assets/cards/art/licantropos-gran-caceria.svg",
+      "alt": "Ilustración original de gran caceria"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "buff-all-allies-attack",
+        "amount": 2
+      },
+      {
+        "kind": "refresh-move-all"
+      }
+    ]
+  },
+  {
+    "id": "licantropos-claro-del-bosque",
+    "name": "Claro del Bosque",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.",
+    "flavor": "La luna encuentra este lugar incluso con el cielo cerrado.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 76,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-claro-del-bosque.webp",
+      "fallback": "/assets/cards/art/licantropos-claro-del-bosque.svg",
+      "alt": "Ilustración original de claro del bosque"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-allies-move",
+        "value": 1
+      }
+    ],
+    "resistance": 5
+  },
+  {
+    "id": "licantropos-menhir-lunar",
+    "name": "Menhir Lunar",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, escruta 1.",
+    "flavor": "Alguien talló la fase que todavía no había llegado.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 77,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-menhir-lunar.webp",
+      "fallback": "/assets/cards/art/licantropos-menhir-lunar.svg",
+      "alt": "Ilustración original de menhir lunar"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-scry",
+        "value": 1
+      }
+    ],
+    "resistance": 5
+  },
+  {
+    "id": "licantropos-hoguera-del-clan",
+    "name": "Hoguera del Clan",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 2 a tu Nexo.",
+    "flavor": "Sus brasas guardan los nombres de quienes faltan.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 78,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-hoguera-del-clan.webp",
+      "fallback": "/assets/cards/art/licantropos-hoguera-del-clan.svg",
+      "alt": "Ilustración original de hoguera del clan"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-nexus",
+        "value": 2
+      }
+    ],
+    "resistance": 5
+  },
+  {
+    "id": "licantropos-madriguera-honda",
+    "name": "Madriguera Honda",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a tu Nexo.",
+    "flavor": "Las raíces cierran el paso a todo lo que venga cazando.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 79,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-madriguera-honda.webp",
+      "fallback": "/assets/cards/art/licantropos-madriguera-honda.svg",
+      "alt": "Ilustración original de madriguera honda"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-nexus",
+        "value": 1
+      }
+    ],
+    "resistance": 4
+  },
+  {
+    "id": "licantropos-campana-de-plata",
+    "name": "Campana de Plata",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, tus unidades ganan Escudo 1.",
+    "flavor": "No llama a los vivos: les recuerda que deben volver.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 80,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-campana-de-plata.webp",
+      "fallback": "/assets/cards/art/licantropos-campana-de-plata.svg",
+      "alt": "Ilustración original de campana de plata"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-shield-allies",
+        "value": 1
+      }
+    ],
+    "resistance": 5
+  },
+  {
+    "id": "licantropos-casa-de-las-cadenas",
+    "name": "Casa de las Cadenas",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, si tienes menos de 5 cartas en la mano, roba 1 carta.",
+    "flavor": "En las paredes quedó la forma de quienes resistieron.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 81,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-casa-de-las-cadenas.webp",
+      "fallback": "/assets/cards/art/licantropos-casa-de-las-cadenas.svg",
+      "alt": "Ilustración original de casa de las cadenas"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-draw-below-five",
+        "value": 1
+      }
+    ],
+    "resistance": 6
+  },
+  {
+    "id": "licantropos-empalizada-del-valle",
+    "name": "Empalizada del Valle",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "structure",
+    "subtype": "Lugar",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al comienzo de tu turno, cura 1 a tu Nexo.",
+    "flavor": "La madera protege el hogar de ambos lados.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 82,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "support"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-empalizada-del-valle.webp",
+      "fallback": "/assets/cards/art/licantropos-empalizada-del-valle.svg",
+      "alt": "Ilustración original de empalizada del valle"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "spell-cast",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-heal-nexus",
+        "value": 1
+      }
+    ],
+    "resistance": 7
+  },
+  {
+    "id": "licantropos-lobo-del-salitre",
+    "name": "Lobo del Salitre",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Impulso.",
+    "flavor": "La sal conserva hasta los aullidos.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 83,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-lobo-del-salitre.webp",
+      "fallback": "/assets/cards/art/licantropos-lobo-del-salitre.svg",
+      "alt": "Ilustración original de lobo del salitre"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 3,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "licantropos-mastin-de-la-turbera",
+    "name": "Mastín de la Turbera",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "common",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia.",
+    "flavor": "Nadie cruza el paso sin que lo oiga.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 84,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-mastin-de-la-turbera.webp",
+      "fallback": "/assets/cards/art/licantropos-mastin-de-la-turbera.svg",
+      "alt": "Ilustración original de mastin de la turbera"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 5,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "licantropos-loba-del-acantilado",
+    "name": "Loba del Acantilado",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Impulso.",
+    "flavor": "La roca tiembla después de su salto.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 85,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-loba-del-acantilado.webp",
+      "fallback": "/assets/cards/art/licantropos-loba-del-acantilado.svg",
+      "alt": "Ilustración original de loba del acantilado"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "licantropos-acechador-de-ceniza",
+    "name": "Acechador de Ceniza",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Volador.",
+    "flavor": "La ceniza recuerda la forma de sus patas.",
+    "keywords": [
+      "flying"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 86,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-acechador-de-ceniza.webp",
+      "fallback": "/assets/cards/art/licantropos-acechador-de-ceniza.svg",
+      "alt": "Ilustración original de acechador de ceniza"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 2,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "licantropos-lobo-de-la-campana-hundida",
+    "name": "Lobo de la Campana Hundida",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Aturdir.",
+    "flavor": "La campana aún responde bajo el agua.",
+    "keywords": [
+      "stun"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 87,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-lobo-de-la-campana-hundida.webp",
+      "fallback": "/assets/cards/art/licantropos-lobo-de-la-campana-hundida.svg",
+      "alt": "Ilustración original de lobo de la campana hundida"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 5,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "licantropos-quebrantahielos",
+    "name": "Quebrantahielos",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Perforar.",
+    "flavor": "El hielo cede cuando él decide.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 88,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-quebrantahielos.webp",
+      "fallback": "/assets/cards/art/licantropos-quebrantahielos.svg",
+      "alt": "Ilustración original de quebrantahielos"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 4,
+    "health": 5,
+    "range": 1,
+    "movement": 1
+  },
+  {
+    "id": "licantropos-rastreador-de-carbon",
+    "name": "Rastreador de Carbón",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Impulso.",
+    "flavor": "Sus ojos son las últimas brasas de la mina.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 89,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-rastreador-de-carbon.webp",
+      "fallback": "/assets/cards/art/licantropos-rastreador-de-carbon.svg",
+      "alt": "Ilustración original de rastreador de carbon"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 3
+  },
+  {
+    "id": "licantropos-lobo-del-eclipse-ciego",
+    "name": "Lobo del Eclipse Ciego",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "licantropos": 2
+      }
+    },
+    "rules": "Vínculo vital.",
+    "flavor": "No necesita ver la luna para encontrarla.",
+    "keywords": [
+      "lifelink"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 90,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-lobo-del-eclipse-ciego.webp",
+      "fallback": "/assets/cards/art/licantropos-lobo-del-eclipse-ciego.svg",
+      "alt": "Ilustración original de lobo del eclipse ciego"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [],
+    "attack": 5,
+    "health": 6,
+    "range": 1,
+    "movement": 2
+  },
+  {
+    "id": "licantropos-campanera-de-hierro",
+    "name": "Campanera de Hierro",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "flavor": "La campana marca el instante de su cambio.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 91,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-campanera-de-hierro.webp",
+      "fallback": "/assets/cards/art/licantropos-campanera-de-hierro.svg",
+      "alt": "Ilustración original de campanera de hierro"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 4,
+      "health": 4,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-campanera-de-hierro-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-campanera-de-hierro-bestia.svg",
+        "alt": "Ilustración original de campanera de hierro"
+      }
+    }
+  },
+  {
+    "id": "licantropos-forjador-de-colmillos",
+    "name": "Forjador de Colmillos",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "flavor": "El hierro nunca aprende a resistirse.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 92,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-forjador-de-colmillos.webp",
+      "fallback": "/assets/cards/art/licantropos-forjador-de-colmillos.svg",
+      "alt": "Ilustración original de forjador de colmillos"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 5,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-forjador-de-colmillos-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-forjador-de-colmillos-bestia.svg",
+        "alt": "Ilustración original de forjador de colmillos"
+      }
+    }
+  },
+  {
+    "id": "licantropos-vigia-del-estuario",
+    "name": "Vigía del Estuario",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
+    "flavor": "El estuario guarda sus dos reflejos.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 93,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-vigia-del-estuario.webp",
+      "fallback": "/assets/cards/art/licantropos-vigia-del-estuario.svg",
+      "alt": "Ilustración original de vigia del estuario"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 1,
+    "health": 4,
+    "range": 2,
+    "movement": 2,
+    "beastForm": {
+      "attack": 3,
+      "health": 4,
+      "range": 2,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-vigia-del-estuario-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-vigia-del-estuario-bestia.svg",
+        "alt": "Ilustración original de vigia del estuario"
+      }
+    }
+  },
+  {
+    "id": "licantropos-cazadora-de-la-calera",
+    "name": "Cazadora de la Calera",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Aturdir. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "flavor": "La red quedó vacía al amanecer.",
+    "keywords": [
+      "stun"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 94,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-cazadora-de-la-calera.webp",
+      "fallback": "/assets/cards/art/licantropos-cazadora-de-la-calera.svg",
+      "alt": "Ilustración original de cazadora de la calera"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 3,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 5,
+      "health": 3,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-cazadora-de-la-calera-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-cazadora-de-la-calera-bestia.svg",
+        "alt": "Ilustración original de cazadora de la calera"
+      }
+    }
+  },
+  {
+    "id": "licantropos-monje-del-umbral-negro",
+    "name": "Monje del Umbral Negro",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "flavor": "La puerta conoce las dos voces.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 95,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-monje-del-umbral-negro.webp",
+      "fallback": "/assets/cards/art/licantropos-monje-del-umbral-negro.svg",
+      "alt": "Ilustración original de monje del umbral negro"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 5,
+    "range": 2,
+    "movement": 1,
+    "beastForm": {
+      "attack": 4,
+      "health": 5,
+      "range": 2,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-monje-del-umbral-negro-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-monje-del-umbral-negro-bestia.svg",
+        "alt": "Ilustración original de monje del umbral negro"
+      }
+    }
+  },
+  {
+    "id": "licantropos-mensajera-de-las-ruinas",
+    "name": "Mensajera de las Ruinas",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "common",
+    "cost": {
+      "generic": 1,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "flavor": "La noticia llegó antes que el puente cayera.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 96,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-mensajera-de-las-ruinas.webp",
+      "fallback": "/assets/cards/art/licantropos-mensajera-de-las-ruinas.svg",
+      "alt": "Ilustración original de mensajera de las ruinas"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 2,
+    "range": 1,
+    "movement": 3,
+    "beastForm": {
+      "attack": 4,
+      "health": 2,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-mensajera-de-las-ruinas-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-mensajera-de-las-ruinas-bestia.svg",
+        "alt": "Ilustración original de mensajera de las ruinas"
+      }
+    }
+  },
+  {
+    "id": "licantropos-guardabosques-del-fango",
+    "name": "Guardabosques del Fango",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Vínculo vital. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "flavor": "El barro cubre todas sus huellas.",
+    "keywords": [
+      "lifelink"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 97,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-guardabosques-del-fango.webp",
+      "fallback": "/assets/cards/art/licantropos-guardabosques-del-fango.svg",
+      "alt": "Ilustración original de guardabosques del fango"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 4,
+      "health": 4,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-guardabosques-del-fango-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-guardabosques-del-fango-bestia.svg",
+        "alt": "Ilustración original de guardabosques del fango"
+      }
+    }
+  },
+  {
+    "id": "licantropos-herrera-de-la-escarcha",
+    "name": "Herrera de la Escarcha",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 2 Movimiento.",
+    "flavor": "La escarcha afila sus garras.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 98,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-herrera-de-la-escarcha.webp",
+      "fallback": "/assets/cards/art/licantropos-herrera-de-la-escarcha.svg",
+      "alt": "Ilustración original de herrera de la escarcha"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 4,
+    "health": 4,
+    "range": 1,
+    "movement": 1,
+    "beastForm": {
+      "attack": 6,
+      "health": 4,
+      "range": 1,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-herrera-de-la-escarcha-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-herrera-de-la-escarcha-bestia.svg",
+        "alt": "Ilustración original de herrera de la escarcha"
+      }
+    }
+  },
+  {
+    "id": "licantropos-oraculo-de-las-raices",
+    "name": "Oráculo de las Raíces",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 3,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Aturdir. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "flavor": "Las raíces hablan incluso bajo tierra.",
+    "keywords": [
+      "stun"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 99,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-oraculo-de-las-raices.webp",
+      "fallback": "/assets/cards/art/licantropos-oraculo-de-las-raices.svg",
+      "alt": "Ilustración original de oraculo de las raices"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 2,
+    "health": 5,
+    "range": 3,
+    "movement": 1,
+    "beastForm": {
+      "attack": 4,
+      "health": 5,
+      "range": 3,
+      "movement": 2,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-oraculo-de-las-raices-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-oraculo-de-las-raices-bestia.svg",
+        "alt": "Ilustración original de oraculo de las raices"
+      }
+    }
+  },
+  {
+    "id": "licantropos-alfa-de-la-garganta",
+    "name": "Alfa de la Garganta",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "licantropos": 2
+      }
+    },
+    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 7 Ataque, 3 Movimiento.",
+    "flavor": "La garganta devuelve un solo aullido.",
+    "keywords": [
+      "pierce"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 100,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-alfa-de-la-garganta.webp",
+      "fallback": "/assets/cards/art/licantropos-alfa-de-la-garganta.svg",
+      "alt": "Ilustración original de alfa de la garganta"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [],
+    "attack": 5,
+    "health": 5,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 7,
+      "health": 5,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-alfa-de-la-garganta-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-alfa-de-la-garganta-bestia.svg",
+        "alt": "Ilustración original de alfa de la garganta"
+      }
+    }
+  },
+  {
+    "id": "licantropos-custodio-del-osario",
+    "name": "Custodio del Osario",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "flavor": "Cada nicho vigila al siguiente.",
+    "keywords": [
+      "guard"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 101,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-custodio-del-osario.webp",
+      "fallback": "/assets/cards/art/licantropos-custodio-del-osario.svg",
+      "alt": "Ilustración original de custodio del osario"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 3,
+    "health": 4,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 5,
+      "health": 4,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-custodio-del-osario-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-custodio-del-osario-bestia.svg",
+        "alt": "Ilustración original de custodio del osario"
+      }
+    }
+  },
+  {
+    "id": "licantropos-heraldo-de-la-tormenta",
+    "name": "Heraldo de la Tormenta",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "rare",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
+    "flavor": "La tormenta siempre llega detrás de él.",
+    "keywords": [
+      "impulse"
+    ],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 102,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-heraldo-de-la-tormenta.webp",
+      "fallback": "/assets/cards/art/licantropos-heraldo-de-la-tormenta.svg",
+      "alt": "Ilustración original de heraldo de la tormenta"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [],
+    "attack": 4,
+    "health": 5,
+    "range": 2,
+    "movement": 2,
+    "beastForm": {
+      "attack": 6,
+      "health": 5,
+      "range": 2,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-heraldo-de-la-tormenta-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-heraldo-de-la-tormenta-bestia.svg",
+        "alt": "Ilustración original de heraldo de la tormenta"
+      }
+    }
+  },
+  {
+    "id": "licantropos-aullido-del-iceberg",
+    "name": "Aullido del Iceberg",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al entrar, aturde a una unidad enemiga elegida. No puede atacar en su próximo turno y puede moverse.",
+    "flavor": "Su voz llega antes que el frío.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 103,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-aullido-del-iceberg.webp",
+      "fallback": "/assets/cards/art/licantropos-aullido-del-iceberg.svg",
+      "alt": "Ilustración original de aullido del iceberg"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "stun",
+        "aim": "choose"
+      }
+    ],
+    "attack": 2,
+    "health": 4,
+    "range": 2,
+    "movement": 2
+  },
+  {
+    "id": "licantropos-acechante-de-la-bruma",
+    "name": "Acechante de la Bruma",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Licántropo",
+    "rarity": "uncommon",
+    "cost": {
+      "generic": 2,
+      "colored": {
+        "licantropos": 1
+      }
+    },
+    "rules": "Al entrar, escruta 1. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "flavor": "La bruma oculta el rostro, jamás los pasos.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 104,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-acechante-de-la-bruma.webp",
+      "fallback": "/assets/cards/art/licantropos-acechante-de-la-bruma.svg",
+      "alt": "Ilustración original de acechante de la bruma"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": false,
+    "effects": [
+      {
+        "kind": "scry",
+        "amount": 1
+      }
+    ],
+    "attack": 2,
+    "health": 4,
+    "range": 1,
+    "movement": 2,
+    "beastForm": {
+      "attack": 4,
+      "health": 4,
+      "range": 1,
+      "movement": 3,
+      "art": {
+        "webp": "/assets/cards/art/licantropos-acechante-de-la-bruma-bestia.webp",
+        "fallback": "/assets/cards/art/licantropos-acechante-de-la-bruma-bestia.svg",
+        "alt": "Ilustración original de acechante de la bruma"
+      }
+    }
+  },
+  {
+    "id": "licantropos-soberano-del-eclipse",
+    "name": "Soberano del Eclipse",
+    "faction": "licantropos",
+    "color": "#39445f",
+    "type": "unit",
+    "subtype": "Lobo",
+    "rarity": "mythic",
+    "cost": {
+      "generic": 4,
+      "colored": {
+        "licantropos": 2
+      }
+    },
+    "rules": "Al comienzo de tu turno, tus otras unidades ganan +1 Ataque hasta el final del turno.",
+    "flavor": "Cuando alza la cabeza, toda la manada responde.",
+    "keywords": [],
+    "set": "NEX-30 · La Manada de la Luna",
+    "collectorNumber": 105,
+    "artist": "Arte original del proyecto · Codex / ImageGen",
+    "aiTags": [
+      "board"
+    ],
+    "art": {
+      "webp": "/assets/cards/art/licantropos-soberano-del-eclipse.webp",
+      "fallback": "/assets/cards/art/licantropos-soberano-del-eclipse.svg",
+      "alt": "Ilustración original de soberano del eclipse"
+    },
+    "vfx": {
+      "summonEffect": "shadow-summon",
+      "attackEffect": "heavy-impact",
+      "impactEffect": "shadow-impact"
+    },
+    "sfx": {
+      "play": "summon-unit",
+      "impact": "attack-melee"
+    },
+    "unlocked": true,
+    "unique": true,
+    "effects": [
+      {
+        "kind": "passive",
+        "id": "start-other-allies-attack",
+        "value": 1
+      }
+    ],
+    "attack": 5,
+    "health": 6,
+    "range": 1,
+    "movement": 2
+  }
+]

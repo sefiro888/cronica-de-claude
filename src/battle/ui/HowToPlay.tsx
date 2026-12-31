@@ -27,39 +27,31 @@ interface Step {
   readonly body: string
 }
 
-const STEPS: readonly Step[] = [
-  {
-    n: '1',
-    title: 'Canaliza Esencia',
-    body: 'Empiezas con 10 cartas y robas una al comenzar tu turno. Si te quedas sin ninguna carta en la mano, robas 5 al momento; las fuentes también cuentan como cartas. Si el mazo se agota, se baraja tu cementerio para seguir robando. Cada turno puedes jugar una fuente de Esencia: es el maná que paga tus cartas. Quien juega segundo tiene 1 de Esencia más en cada uno de sus cuatro primeros turnos, para que empezar no sea una ventaja.',
-  },
-  {
-    n: '2',
-    title: 'Despliega tus cartas',
-    body: 'Selecciona una unidad de la mano y colócala en tu fila inicial, o junto a una tuya que ya haya actuado, sin pasar de la mitad del tablero. Cuesta Esencia; el número del círculo es su precio. Las unidades luchan; los hechizos resuelven un efecto y se descartan.',
-  },
-  {
-    n: '3',
-    title: 'Mueve y ataca',
-    body: 'Selecciona una unidad del tablero para ver a dónde puede moverse y a quién puede atacar. Las unidades recién invocadas suelen esperar un turno, salvo que tengan Impulso o Golpe Veloz.',
-  },
-  {
-    n: '4',
-    title: 'Quiebra el Nexo',
-    body: 'Cada bando tiene un Nexo con 35 de Vida. Lleva tus unidades hasta el borde rival y golpea su Nexo. El primero en reducir el Nexo enemigo a cero gana la crónica.',
-  },
+const stepsFor = (commanderTrial: boolean): readonly Step[] => [
+  { n: '1', title: 'Cartas y Esencia', body: 'En una partida normal empiezas con 10 cartas y robas una al comenzar tu turno. Puedes jugar una fuente de Esencia por turno; las fuentes pagan tus cartas y se recargan al volver tu turno. Quien juega segundo recibe 1 de Esencia temporal extra en sus cuatro primeros turnos.' },
+  { n: '2', title: 'Repón la mano al cerrar', body: 'Si terminas tu turno sin cartas, recibes cinco, como máximo dos veces por bando. No llegan en mitad del turno. Después sigues robando una por turno. El robo sigue el orden del mazo: tener solo Esencia no garantiza una criatura. Si se agota, se baraja el descarte para seguir, salvo que actives Fatiga.' },
+  { n: '3', title: 'Despliega y avanza', body: `Coloca tus criaturas en tu fila inicial o junto a un aliado asentado: de un turno anterior o que ya haya actuado. Puedes entrar en campo contrario salvo sus dos últimas filas. ${commanderTrial ? 'Máximo seis criaturas por bando, más el comandante aparte. Las estructuras no gastan plaza de criatura. ' : ''}Cada criatura suele mover y atacar una vez por turno; al entrar espera, salvo Impulso para mover o Golpe Veloz para atacar.` },
+  { n: '4', title: 'Ataque y defensa frontal', body: 'Mira la previsión antes de atacar. El frente apunta siempre al rival: no se gira. Cuerpo a cuerpo, la defensora devuelve el golpe si la atacan por delante o por las diagonales delanteras, aunque el golpe la mate, salvo habilidades que lo impidan. De lado o por detrás no hay contragolpe normal; a distancia tampoco. Las habilidades defensivas pueden causar daño aparte.' },
+  ...(commanderTrial ? [
+    { n: '5', title: 'Saca al comandante', body: 'Pulsa «Sacar comandante» y elige una casilla libre de tu fila inicial. Sale gratis, con Ataque 2, alcance 1 y movimiento 1. Salir consume su movimiento de ese turno. Comparte exactamente la Vida del Nexo y mantiene su pasiva y su poder único. Puede volver desde tu fila inicial gastando su movimiento, sin curarse ni recuperar usos.' },
+    { n: '6', title: 'Estandarte y victoria', body: 'Con el comandante fuera, el Nexo vacío es inmune: ataca su figura. Estandarte da +1 de Ataque al primer ataque propio por turno de una criatura aliada pegada por un lado; no al comandante ni al contragolpe. Las curas y heridas usan la misma Vida; a cero pierdes. Los costes propios y la Fatiga siguen quitando Vida compartida.' },
+  ] : [
+    { n: '5', title: 'Quiebra el Nexo', body: 'En este ejercicio o partida anterior, el comandante permanece en el Nexo. Conserva su pasiva y su poder, que cuesta Esencia y se usa una vez por partida. La Vida inicial depende del comandante. Lleva tus criaturas hasta el borde rival: gana quien deje la Vida del Nexo enemigo a cero.' },
+  ]),
 ]
 
 interface HowToPlayProps {
+  readonly commanderTrial?: boolean
   readonly onClose: () => void
 }
 
-export function HowToPlay({ onClose }: HowToPlayProps) {
+export function HowToPlay({ onClose, commanderTrial = false }: HowToPlayProps) {
+  const steps = stepsFor(commanderTrial)
   const keys = usePreferences((state) => state.keyBindings)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    closeRef.current?.focus()
+    closeRef.current?.focus({ preventScroll: true })
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
@@ -73,10 +65,10 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
         <header className={styles.head}>
           <small>Cómo jugar</small>
           <h2 id="howto-title">Tu primera crónica</h2>
-          <p>Cuatro pasos y estás listo para quebrar el Nexo rival.</p>
+          <p>Las reglas de esta partida, paso a paso.</p>
         </header>
         <ol className={styles.steps}>
-          {STEPS.map((step) => (
+          {steps.map((step) => (
             <li key={step.n} className={styles.step}>
               <span className={styles.num} aria-hidden="true">{step.n}</span>
               <div>

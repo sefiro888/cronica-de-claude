@@ -1,4 +1,5 @@
 import { CommanderDefinitionSchema } from './schemas';
+import { GENIOS_LICANTROPOS_COMMANDERS } from './geniosLicantroposContent';
 import type { CardEffect, CommanderDefinition, FactionId } from './types';
 
 /**
@@ -36,6 +37,7 @@ const leader = ({ id, name, title, faction, nexusHealth = 34, powerCost = 2, rul
 const own = (id: string, value?: number): CardEffect => ({ kind: 'passive', id, ...(value === undefined ? {} : { value }) });
 
 export const SECOND_COMMANDERS: readonly CommanderDefinition[] = [
+  ...GENIOS_LICANTROPOS_COMMANDERS.filter((commander) => commander.id === 'genios-el-visir-del-trato' || commander.id === 'licantropos-el-cazador-mordido'),
   leader({
     id: 'nebet-cartografa-de-las-dunas', name: 'Nebet', title: 'Cartógrafa de las Dunas', faction: 'duna', impact: 'commander-duna-hit',
     rules: 'La primera vez en cada uno de tus turnos que una unidad tuya se mueve y acaba en la mitad rival, escrutas 1. Cuando cae una estructura tuya, robas 1 carta.',

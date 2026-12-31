@@ -1,4 +1,4 @@
-import { CARD_BY_ID, COMMANDER_BY_ID, applyAction, decisionOptions, type GameAction, type MatchState, type PlayerId, type Position } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, applyAction, decisionOptions, type GameAction, type MatchState, type PlayerId, type Position } from '../game'
 import { castImpact } from './castImpact'
 
 /**

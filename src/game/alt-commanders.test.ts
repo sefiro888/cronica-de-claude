@@ -161,8 +161,8 @@ describe('Ghorza, Memoria de la Pila (Horda)', () => {
     const state: MatchState = { ...horda(), board: [
       makePiece('a', 'sabueso-brasa', 'player', { x: 2, y: 3 }, { currentHealth: 1 }),
       makePiece('b', 'sabueso-brasa', 'player', { x: 5, y: 3 }, { currentHealth: 1 }),
-      makePiece('muro1', 'gigante-magma', 'ai', { x: 2, y: 4 }),
-      makePiece('muro2', 'gigante-magma', 'ai', { x: 5, y: 4 }),
+      makePiece('muro1', 'gigante-magma', 'ai', { x: 2, y: 2 }),
+      makePiece('muro2', 'gigante-magma', 'ai', { x: 5, y: 2 }),
     ] };
     const primera = applyAction(state, { type: 'attack-piece', playerId: 'player', attackerId: 'a', defenderId: 'muro1' });
     expect(primera.ok).toBe(true);

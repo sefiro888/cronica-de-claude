@@ -1,4 +1,4 @@
-import { CARD_BY_ID, applyAction, getValidAttacks, getValidMoves, nexusRow, type BoardPiece, type MatchState, type PlayerId, type Position } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, applyAction, getValidAttacks, getValidMoves, nexusRow, type BoardPiece, type MatchState, type PlayerId, type Position } from '../game'
 
 /**
  * «¿Quién llega aquí?» (G17). Al señalar una casilla o un enemigo sin tener

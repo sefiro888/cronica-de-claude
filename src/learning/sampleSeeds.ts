@@ -35,4 +35,7 @@ export const SAMPLE_SEEDS: Readonly<Record<FactionId, readonly [seed: number, ri
   fimbul: [40279, 'plaga'],
   forja: [981303, 'void'],
   centauros: [50791, 'duna'],
+
+  genios: [55426, 'kalevala'],
+  licantropos: [45630, 'alba'],
 }

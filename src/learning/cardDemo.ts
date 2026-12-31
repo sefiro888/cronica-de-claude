@@ -1,10 +1,11 @@
 import {
-  CARD_BY_ID, STARTER_DECKS, applyAction, createMatch, decisionOptions, getValidAttacks, getValidDeploymentPositions,
+  BATTLE_CARD_BY_ID as CARD_BY_ID, STARTER_DECKS, applyAction, createMatch, decisionOptions, getValidAttacks, getValidDeploymentPositions,
   spellNeedsPiece, validSpellTargets, isAlbaChampion,
   type BoardPiece, type CardDefinition, type GameAction, type MatchState, type PlayerId, type Position,
 } from '../game'
 import { castImpact, type CastImpact } from '../battle/castImpact'
 import { miniNexus, miniPieces, type MiniFrame } from './miniFrame'
+import { wishesRemaining } from '../game/geniosLicantropos'
 
 /**
  * «Explícame esta carta» (F28): la carta jugada de verdad en una mesa de
@@ -52,7 +53,9 @@ const stage = (card: CardDefinition, setup: Setup): MatchState | undefined => {
   const base = createMatch(mine, theirs, 20261223)
   const foe = theirs.faction
   const front = setup.near ? 4 : 2
-  const ally = plain(card.faction, 4, card.id)
+  const formEffect = card.effects.find(effect => effect.kind === 'lycan-form-target' || effect.kind === 'lycan-form-all')
+  const ally = formEffect ? CARDS.find(entry => entry.beastForm && entry.id !== card.id) : plain(card.faction, 4, card.id)
+  const formSetup = formEffect && !formEffect.beast ? { lycanBeast: true } : {}
   // Emboscada saca un Secuaz de la mano: sin uno, no hay nada que enseñar.
   const helper = setup.rare && card.faction === 'grillete' ? CARDS.find((entry) => entry.type === 'unit' && entry.faction === 'grillete' && /Secuaz/.test(entry.subtype ?? '')) : undefined
   const building = CARDS.find((entry) => entry.type === 'structure' && entry.faction === card.faction && entry.id !== card.id && !entry.unique)
@@ -61,7 +64,7 @@ const stage = (card: CardDefinition, setup: Setup): MatchState | undefined => {
     ...(setup.rare && card.faction === 'corsarios' ? { mist: [{ position: { x: 3, y: 5 }, creator: 'player' as const }] } : {}),
     ...(setup.favoured ? { mandate: 'player' as const } : {}),
     board: [
-      ...put('aliada-1', ally, 'player', 3, 5), ...put('aliada-2', plain(card.faction, 3, card.id), 'player', 5, 6, setup.favoured ? { currentHealth: 1 } : {}),
+      ...put('aliada-1', ally, 'player', 3, 5, formSetup), ...put('aliada-2', plain(card.faction, 3, card.id), 'player', 5, 6, setup.favoured ? { currentHealth: 1 } : {}),
       ...put('rival-1', plain(foe, 2), 'ai', setup.rare ? 0 : 3, front, setup.rare ? { statuses: [{ kind: 'infected', infectorId: 'player' }] } : {}), ...put('rival-2', plain(foe, 4), 'ai', 4, front), ...put('rival-3', plain(foe, 6), 'ai', 6, front - 1),
       ...(setup.rare ? put('aliada-grande', biggest(card), 'player', 2, 5) : []),
       ...(setup.structure ? put('estructura', building, 'player', 1, 6) : []),
@@ -71,6 +74,7 @@ const stage = (card: CardDefinition, setup: Setup): MatchState | undefined => {
       ai: { ...base.players.ai, mulliganTaken: true, nexusHealth: 26 },
       player: {
         ...base.players.player, mulliganTaken: true, nexusHealth: 20,
+        ...(card.faction === 'genios' && setup.favoured ? { wishesUsed: 2 } : {}),
         hand: [{ instanceId: HAND_ID, cardId: card.id }, ...(helper ? [{ instanceId: 'secuaz', cardId: helper.id }] : []), ...base.players.player.hand.slice(0, 3)],
         discard: ally ? [{ instanceId: 'caida-1', cardId: ally.id }, { instanceId: 'caida-2', cardId: ally.id }] : [],
         resources: Array.from({ length: 12 }, (_, index) => ({ instanceId: `fuente-${index}`, cardId: source.id, faction: source.faction, exhausted: false })),
@@ -123,6 +127,8 @@ const summary = (before: MatchState, after: MatchState, impact: CastImpact, quie
   }
   const drawn = after.players.player.hand.length - before.players.player.hand.length
   if (drawn > 0) lines.push(`robas ${drawn === 1 ? 'una carta' : `${drawn} cartas`}`)
+  const wishes = wishesRemaining(after.players.player) - wishesRemaining(before.players.player)
+  if (wishes) lines.push(`${wishes > 0 ? 'recuperas' : 'gastas'} ${Math.abs(wishes)} ${Math.abs(wishes) === 1 ? 'Deseo' : 'Deseos'}`)
   if (!lines.length) return quiet
   const text = lines.length > 4 ? `${lines.slice(0, 4).join(' · ')} y ${lines.length - 4} cambios más` : lines.join(' · ')
   return `${text.charAt(0).toLocaleUpperCase('es-ES')}${text.slice(1)}.`
@@ -172,6 +178,15 @@ export const buildCardDemo = (card: CardDefinition): readonly MiniFrame[] | unde
       card.type === 'instant' ? 'Aquí prepara una ventaja que se nota en las jugadas siguientes.' : 'Ocupa su casilla y queda lista para lo que viene.'),
   ]
   if (!entered) return frames
+
+  if (card.beastForm || card.effects.some(effect => effect.kind === 'passive' && effect.id.startsWith('start-'))) {
+    // La transformación comprueba las heridas al comienzo propio; el turno rival no basta.
+    const wounded = card.beastForm ? { ...after, board: after.board.map(piece => piece.instanceId === entered.instanceId
+      ? { ...piece, currentHealth: Math.max(1, Math.floor((card.health ?? 1) / 2)) } : piece) } : after
+    const rivalTurn = play(wounded, { type: 'end-turn', playerId: 'player' })
+    const nextOwn = rivalTurn && play(settle(rivalTurn), { type: 'end-turn', playerId: 'ai' })
+    if (nextOwn) frames.push(frame(card.beastForm ? 'Al comenzar herida' : 'Al comenzar tu turno', wounded, settle(nextOwn), entered.instanceId, 'Se comprueba su condición al comienzo de tu turno.'))
+  }
 
   if (card.type === 'unit' && (card.attack ?? 0) > 0) {
     // Turno siguiente: la unidad ya puede actuar. Se elige el ataque que más enseña.

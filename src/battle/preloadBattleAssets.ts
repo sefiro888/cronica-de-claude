@@ -1,5 +1,5 @@
 import type { DeckDefinition } from '../game'
-import { CARD_BY_ID, COMMANDER_BY_ID } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID } from '../game'
 import type { ScenarioId } from '../store/preferences'
 import { withBase } from '../utils/assets'
 import { resolveScenario } from './scenarioForFaction'

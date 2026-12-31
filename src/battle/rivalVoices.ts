@@ -39,6 +39,9 @@ export const RIVAL_VOICES: Readonly<Record<FactionId, Readonly<Record<RivalMomen
   colosos: { back: 'La manada ha dado la vuelta entera al valle.', proud: 'Mis crías juegan donde caíste.', yields: 'También las montañas se cansan.' },
   alba: { back: 'Perdimos juntos y juntos hemos vuelto.', proud: 'No lo celebramos: brindamos por los dos bandos.', yields: 'Tu gesta también merece escribirse.' },
   grillete: { back: 'Tengo tu deuda anotada en la piel.', proud: 'Dos de los tuyos ahora beben conmigo.', yields: 'Trato cerrado. Pagas tú la próxima.' },
+
+  genios: {"back":"Queda una cláusula por leer.","proud":"El contrato vuelve a cumplirse.","yields":"Hoy pago yo el precio."},
+  licantropos: {"back":"He reconocido tu rastro.","proud":"La manada aprende tu paso.","yields":"Hoy guardaré silencio."},
 }
 
 /** La voz de quien tienes delante: la del pueblo si manda su primer comandante; si no, la suya. */

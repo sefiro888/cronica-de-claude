@@ -1,1 +1,3 @@
 Llamadas de los comandantes, propias del proyecto: se generan con tools/audio/llamadas.py y tools/audio/a_ogg.py. Sin grabaciones ajenas.
+
+30-12-2026: añadidas cuatro llamadas originales sintetizadas de Guardiana, Visir, Vieja Alfa y Cazador Mordido. Mismo generador del proyecto; sin muestras ajenas. Maestros WAV conservados en la copia local del propietario, fuera de esta entrega. Generador: tools/audio/llamadas.py.

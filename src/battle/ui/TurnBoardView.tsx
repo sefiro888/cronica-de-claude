@@ -1,4 +1,4 @@
-import { CARD_BY_ID } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from '../../game'
 import { BOARD_SIZE } from '../../game/board'
 import type { TurnBoard } from './turnBoards'
 import styles from './HistoryLog.module.css'

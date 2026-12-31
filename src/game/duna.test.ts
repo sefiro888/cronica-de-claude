@@ -158,7 +158,7 @@ describe('Juicio: el Tribunal falla a favor del que va perdiendo', () => {
   it('el Templo del Veredicto solo roba cuando vas por detrás', () => {
     const conTemplo = (mia: number, suya: number): number => {
       let state = dunaMatch();
-      state = withPlayer(state, 'player', { nexusHealth: mia, hand: [] });
+      state = withPlayer(state, 'player', { nexusHealth: mia, hand: [], handRefillsUsed: 2 });
       state = withPlayer(state, 'ai', { nexusHealth: suya });
       state = { ...state, board: [makePiece('templo', 'templo-del-veredicto', 'player', { x: 3, y: 6 })] };
       const result = applyAction(state, { type: 'end-turn', playerId: 'player' });

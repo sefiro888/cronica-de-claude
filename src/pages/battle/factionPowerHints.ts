@@ -4,6 +4,7 @@ import { runoAttackBonus } from '../../game/kalevala'
 import { hordeThresholdCount, isHordeCommander } from '../../game/horda'
 import { BOUNTY_INFAMIA_THRESHOLD, MAX_GESTA, isAlbaChampion, isLegend } from '../../game/albaGrillete'
 import { CARD_BY_ID } from '../../game/cards'
+import { wishesRemaining } from '../../game/geniosLicantropos'
 
 /**
  * Lectura de un poder de facción: el contador breve de la barra y, al
@@ -81,6 +82,22 @@ export function factionReadouts(match: MatchState, me: PlayerId, ownFaction?: Fa
 
   for (const [player, faction, side, other, mine] of [[own, ownFaction, 'Tú', enemy, true], [enemy, rivalFaction, 'Rival', own, false]] as const) {
     const who = mine ? 'Tus' : 'Sus'
+    if (faction === 'genios' || player.wishesUsed !== undefined) {
+      const remaining = wishesRemaining(player)
+      out.push({ key: `genios-${side}`, faction: 'genios', label: 'Deseos', value: `${remaining}/3`, side,
+        what: 'Dispones de tres Deseos por partida. Solo gastan reserva las cartas que dicen «Deseo: gasta 1»; otras pueden recuperar los gastados.',
+        now: `${mine ? 'Te quedan' : 'Le quedan'} ${remaining} Deseos. El cambio de turno no los repone.`,
+        next: remaining ? 'Cada Deseo cuesta también la Esencia impresa.' : 'Necesita recuperar un Deseo antes de lanzar otro.', tone: remaining ? 'neutral' : mine ? 'warn' : 'good' })
+    }
+    if (faction === 'licantropos') {
+      const owner = mine ? me : rival
+      const changing = match.board.filter(piece => piece.owner === owner && CARD_BY_ID[piece.cardId]?.beastForm)
+      const beasts = changing.filter(piece => piece.lycanBeast).length
+      out.push({ key: `licantropos-${side}`, faction: 'licantropos', label: 'Transformación', value: `${beasts}/${changing.length}`, side,
+        what: 'Al comienzo de su turno, cada unidad con Transformación se vuelve bestia con la mitad de Vida máxima o menos; por encima vuelve humana. No cura ni recupera acciones. Los lobos permanentes nunca cambian.',
+        now: `${beasts} en forma bestial de ${changing.length} unidades transformables.`,
+        next: 'Los hechizos pueden cambiar la forma hasta la próxima comprobación.', tone: beasts ? mine ? 'good' : 'warn' : 'neutral', stage: String(beasts), alert: beasts ? `${mine ? 'Tu manada' : 'La manada rival'} despierta: ${beasts} en forma bestial` : undefined })
+    }
     if (faction === 'sol' || player.sunCount !== undefined) {
       const count = player.sunCount ?? 0
       out.push({

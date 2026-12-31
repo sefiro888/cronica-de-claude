@@ -36,6 +36,9 @@ const FACTION_SHAPE: Readonly<Record<FactionId, Shape>> = {
   samsara: 'loto', jade: 'hoja', olimpo: 'rayo', sol: 'diente', bestiario: 'garra', plaga: 'gota', marea: 'tridente', forja: 'engranaje',
   goblins: 'engranaje', tercios: 'espada', kalevala: 'pluma', orcos: 'hacha', corsarios: 'sable', hongos: 'seta', enanos: 'martillo',
   centauros: 'flecha', minotauros: 'hacha', colosos: 'diente', alba: 'espada', grillete: 'eslabon',
+
+  genios: 'cristal',
+  licantropos: 'guadana',
 }
 
 /** Dónde queda la punta dentro del dibujo de 32 píxeles. */

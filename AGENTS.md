@@ -57,8 +57,8 @@ No dependas de haber visto el chat de otra IA: lo que no está escrito no existe
 ### Publicar
 
 Subir a `origin main` publica el juego para todo el mundo. Solo después de pasar
-toda la verificación de abajo. Por defecto publica Claude; las demás guardan en
-local salvo que el propietario pida otra cosa. **Nunca** se sube nada al remoto
+toda la verificación de abajo. **Desde el 31 de diciembre hace falta además su
+permiso para cada publicación**; mientras tanto se guarda en local. **Nunca** se sube nada al remoto
 `cronicas-nube`.
 
 Los cambios se suben **solo** a `origin` (`sefiro888/cronica-de-claude`). El repositorio
@@ -73,11 +73,16 @@ Los cambios se suben **solo** a `origin` (`sefiro888/cronica-de-claude`). El rep
 ## Decisiones vigentes del propietario
 
 - Solo PC. Sin traducción al inglés. Sin facción Enjambre.
-- El juego se cierra en 30 pueblos: los dos últimos son Licántropos y Genios (28 dic.).
+- El juego se cierra en 30 pueblos: los dos últimos, Licántropos y Genios, ya están hechos (31 dic.).
 - La cámara y el tamaño del tablero se quedan como están: se probó ampliarlo y no lo quiso (29 dic.).
 - Modelos 3D y gato guerrero: aparcados (31 dic.). No seguir con ello ni proponerlo salvo que él lo pida.
 - En el tablero, la carta se ve tal cual: sin marcos, bordes ni ribetes 3D.
-- Mano nueva solo cuando no queda ninguna carta, y de 5. No llenar el tablero.
+- Mano nueva de 5 solo si acabas el turno sin cartas, como máximo dos veces por bando (31 dic.). No llenar el tablero.
+- Seis criaturas por bando y el comandante aparte: mueve una casilla y comparte Vida con el Nexo (31 dic.).
+- Contraataque solo por delante y diagonales delanteras, sin giro manual (31 dic.).
+- No se despliega en las dos últimas filas enemigas (31 dic.).
+- En el Atlas, los treinta pueblos ocupan un espacio parecido (31 dic.).
+- No publicar cambios nuevos sin que él lo autorice (31 dic.). Se guarda en local y se le pregunta.
 - Ningún ataque a cualquier distancia (el alcance máximo hoy es 3).
 - No equilibrar abaratando criaturas: se arregla el mazo o la IA.
 - Las ilustraciones las hacen Codex, Gemini o ChatGPT; los vídeos, Gemini. No se

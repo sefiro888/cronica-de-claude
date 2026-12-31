@@ -1,52 +1,48 @@
 import { describe, expect, it } from 'vitest';
-import { act, deploy, field, find, options, refusal, unit } from './cardTestKit';
+import { act, field, options, refusal, unit } from './cardTestKit';
 import { chooseNextAiAction } from './ai';
-import { frontRow } from './board';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, getValidDeploymentPositions } from './engine';
-import type { MatchState, PlayerId, Position } from './types';
+import type { MatchState, PlayerId } from './types';
 
-/**
- * Decisión del propietario (24 de diciembre de 2026): las cartas de la mano
- * aparecen, como mucho, en la última fila del campo propio. Colar una unidad
- * ya no sirve para amontonar refuerzos delante del Nexo rival.
- */
+// Los aliados asentados permiten reforzar el avance sin encadenar recién llegados.
 const cells = (state: MatchState, owner: PlayerId = 'player') => getValidDeploymentPositions(state, owner);
 const beyondHome = (state: MatchState, owner: PlayerId = 'player') => cells(state, owner)
   .filter((cell) => cell.y !== (owner === 'player' ? 7 : 0)).map((cell) => `${cell.x},${cell.y}`).sort();
 const withScout = (x: number, y: number, owner: PlayerId = 'player', state: Partial<MatchState> = {}) =>
   field({ faction: 'nature', hand: ['oso-otso', 'oso-forestal'], board: [unit('a', 'oso-otso', owner, x, y)], state });
 
-describe('desplegar sin pasar de la mitad del tablero', () => {
-  it('la línea es la última fila de cada campo', () => {
-    expect([frontRow('player'), frontRow('ai')]).toEqual([4, 3]);
+describe('despliegue avanzado junto a aliados asentados', () => {
+  it('abre las ocho vecinas al cruzar el medio campo, para ambos jugadores', () => {
+    expect(beyondHome(withScout(3, 3))).toEqual(['2,2', '2,3', '2,4', '3,2', '3,4', '4,2', '4,3', '4,4']);
+    expect(beyondHome(withScout(3, 4, 'ai'), 'ai')).toEqual(['2,3', '2,4', '2,5', '3,3', '3,5', '4,3', '4,4', '4,5']);
   });
 
-  it('dentro del campo propio, junto a la unidad como siempre', () => {
-    expect(beyondHome(withScout(3, 5))).toEqual(['2,4', '2,5', '2,6', '3,4', '3,6', '4,4', '4,5', '4,6']);
+  it('protege las dos filas del fondo rival, pero permite la anterior', () => {
+    for (const owner of ['player', 'ai'] as const) {
+      const y = owner === 'player' ? 2 : 5;
+      const state = withScout(3, y, owner, { activePlayer: owner });
+      const side = state.players.player;
+      const ready = owner === 'player' ? state : { ...state, players: { ...state.players, ai: { ...side, id: 'ai' as const } } };
+      for (const blocked of owner === 'player' ? [0, 1] : [6, 7]) {
+        expect(cells(ready, owner).some(p => p.y === blocked)).toBe(false);
+        expect(applyAction(ready, { type: 'play-card', playerId: owner, cardInstanceId: 'mano-1', position: { x: 2, y: blocked } }).ok).toBe(false);
+      }
+      expect(applyAction(ready, { type: 'play-card', playerId: owner, cardInstanceId: 'mano-1', position: { x: 2, y } }).ok).toBe(true);
+    }
   });
 
-  it('en la última fila propia no abre las del rival', () => {
-    expect(beyondHome(withScout(3, 4))).toEqual(['2,4', '2,5', '3,5', '4,4', '4,5']);
+  it('rechaza desplegar lejos de aliados y respeta ocupadas y ruinas', () => {
+    const state = withScout(3, 2, 'player', { terrain: [{ kind: 'rubble', position: { x: 2, y: 1 } }] });
+    expect(cells(state)).not.toContainEqual({ x: 2, y: 1 });
+    expect(cells(state)).not.toContainEqual({ x: 3, y: 2 });
+    expect(refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position: { x: 7, y: 0 } })).toBeDefined();
   });
 
-  it('si ya ha cruzado, abre la última fila propia a su altura y nada más', () => {
-    for (const y of [3, 2, 0]) expect([y, beyondHome(withScout(3, y))]).toEqual([y, ['2,4', '3,4', '4,4']]);
-    expect(beyondHome(withScout(3, 7, 'ai'), 'ai')).toEqual(['2,3', '3,3', '4,3']);
-  });
-
-  it('las ocupadas y las que tapa un obstáculo siguen sin valer', () => {
-    const state = withScout(3, 1, 'player', { terrain: [{ kind: 'rubble', position: { x: 2, y: 4 } }] });
-    const crowded = { ...state, board: [...state.board, unit('b', 'oso-forestal', 'ai', 4, 4)] };
-    expect(beyondHome(crowded)).toEqual(['3,4']);
-  });
-
-  it('el motor rechaza la casilla y explica por qué; la de la línea la admite', () => {
+  it('una figura recién llegada no abre más despliegues ese turno', () => {
     const state = withScout(3, 2);
-    const at = (position: Position) => refusal(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'mano-0', position });
-    expect(at({ x: 3, y: 1 })).toContain('sin pasar de la mitad del tablero');
-    expect(at({ x: 2, y: 3 })).toContain('sin pasar de la mitad del tablero');
-    expect(find(deploy(state, 'oso-forestal', 3, 4), 'a')).toBeDefined();
+    const fresh = { ...state, board: state.board.map(piece => ({ ...piece, enteredOnTurn: state.turn, movedThisTurn: false, attackedThisTurn: false })) };
+    expect(cells(fresh).every(cell => cell.y === 7)).toBe(true);
   });
 
   it('las cartas que lo dicen en su texto siguen pudiendo: Emboscada salta junto a un enemigo', () => {
@@ -56,7 +52,7 @@ describe('desplegar sin pasar de la mitad del tablero', () => {
     expect(act(ambush, { type: 'resolve-choice', playerId: 'player', decisionId: 'e', pieceId: 'mano-0', to: { x: 3, y: 2 } }).board).toHaveLength(2);
   });
 
-  it('en una partida entera de la IA nadie despliega pasada la línea', () => {
+  it('en una partida entera ambos bandos usan casillas legales', () => {
     for (const [index, seed] of [[0, 7], [22, 9]] as const) {
       let state = createMatch(STARTER_DECKS[index]!, STARTER_DECKS[index + 3]!, seed);
       let deployed = 0;
@@ -64,8 +60,7 @@ describe('desplegar sin pasar de la mitad del tablero', () => {
         const action = chooseNextAiAction(state, new Set(), 'normal', state.pendingDecisions?.[0]?.owner ?? state.activePlayer);
         if (action.type === 'play-card' && action.position) {
           deployed += 1;
-          const front = frontRow(action.playerId);
-          expect(action.playerId === 'player' ? action.position.y >= front : action.position.y <= front).toBe(true);
+          expect(cells(state, action.playerId)).toContainEqual(action.position);
         }
         const result = applyAction(state, action);
         expect(result.ok, JSON.stringify(action)).toBe(true);

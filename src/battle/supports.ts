@@ -1,4 +1,4 @@
-import { CARD_BY_ID, stabilizeFormation, type BoardPiece, type MatchState } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, stabilizeFormation, type BoardPiece, type MatchState } from '../game'
 import { currentAttack } from '../game/attack'
 import { hasGuard } from '../game/pieceRules'
 

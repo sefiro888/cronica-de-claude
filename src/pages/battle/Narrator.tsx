@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CARD_BY_ID, COMMANDER_BY_ID, type MatchState, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, type MatchState, type PlayerId } from '../../game'
 import { reunionOn, type Encounter } from '../../battle/reunions'
 import { SCENARIO_ATLAS, type SceneId } from '../../battle/scenarioEnvironments'
 import { miniArt } from '../../utils/assets'

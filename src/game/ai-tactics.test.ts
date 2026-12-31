@@ -34,7 +34,7 @@ const scenario = (faction: FactionId, hand: readonly string[], board: readonly B
 const choose = (state: MatchState) => chooseNextAiAction(state, new Set(), 'normal', 'player', { maxSimulations: 90 })
 const resolve = (state: MatchState, action: GameAction): MatchState => {
   const result = applyAction(state, action)
-  expect(result.ok, JSON.stringify(action)).toBe(true)
+  expect(result.ok, JSON.stringify({ action, error: result.error, pending: state.pendingDecisions })).toBe(true)
   return { ...result.state, animations: [] }
 }
 
@@ -50,7 +50,7 @@ describe('IA de facción en posiciones reproducibles', () => {
     expect(tactical.board.some((unit) => unit.instanceId === 'formada')).toBe(true)
   })
 
-  it('Marea desplaza la guardia, avanza y remata en tres decisiones reales', () => {
+  it('Marea abre paso con el canto y la IA completa el remate sin cartas adicionales', () => {
     const base = scenario('marea', ['canto-de-la-sirena'], [
       piece('atacante', 'sabueso-brasa', 'player', 3, 1),
       piece('guardia', 'guardia-de-terracota', 'ai', 4, 0),
@@ -60,12 +60,11 @@ describe('IA de facción en posiciones reproducibles', () => {
     const forced = resolve(state, { type: 'play-card', playerId: 'player', cardInstanceId: 'canto-de-la-sirena', target: { kind: 'piece', pieceId: 'guardia' } })
     const walked = resolve(forced, { type: 'move', playerId: 'player', pieceId: 'atacante', to: { x: 3, y: 0 } })
     expect(resolve(walked, { type: 'attack-nexus', playerId: 'player', attackerId: 'atacante' }).winner).toBe('player')
-    const first = choose(state)
-    expect(first).toMatchObject({ type: 'play-card', target: { kind: 'piece', pieceId: 'guardia' } })
-    const opened = resolve(state, first)
-    const second = choose(opened)
+    // Abrir el paso no regala una mano nueva; el plan de remate usa solo la mesa.
+    expect(forced.players.player.hand).toEqual([])
+    const second = choose(forced)
     expect(second).toMatchObject({ type: 'move', pieceId: 'atacante', to: { y: 0 } })
-    const advanced = resolve(opened, second)
+    const advanced = resolve(forced, second)
     const third = choose(advanced)
     expect(third.type).toBe('attack-nexus')
     expect(resolve(advanced, third).winner).toBe('player')

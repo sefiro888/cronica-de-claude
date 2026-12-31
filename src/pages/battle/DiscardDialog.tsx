@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { CARD_BY_ID, type PlayerState } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type PlayerState } from '../../game'
 import { miniArt } from '../../utils/assets'
 import styles from '../BattlePage.module.css'
 

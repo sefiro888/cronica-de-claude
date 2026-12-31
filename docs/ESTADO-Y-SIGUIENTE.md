@@ -11,13 +11,18 @@ aquí solo lo que siga importando.
 ## Cómo está hoy
 
 - Juego publicado en https://sefiro888.github.io/cronica-de-claude/ (cada subida a `origin main` publica).
-- 28 pueblos, 56 comandantes, 1.387 cartas. Escaramuza, Torre, Liga, duelo por internet, sobres y álbum.
-- **Equilibrio cerrado** el 26 de diciembre: 27 de 28 pueblos entre 40 y 60 % (ordenador contra ordenador).
-  Si el propietario ve que alguien gana siempre, medir con `tools/local/equilibrio/` (tiene LEEME) y
-  comprobar antes si la IA sabe usar la mecánica de ese pueblo.
+- 30 pueblos, 60 comandantes, 1.492 cartas y 30 mazos iniciales de 50. Escaramuza, Torre, Liga, duelo por internet, sobres y álbum.
+- **Combate:** seis criaturas por bando y comandante aparte. Mueve una casilla y comparte Vida con el Nexo; mientras está fuera, el
+  Nexo vacío es inmune. Entrar o salir gasta movimiento y no cura. Estandarte: +1 de Ataque al primer ataque del turno de una aliada pegada.
+- **Defensa:** solo se contraataca por delante y diagonales delanteras, siempre mirando al rival.
+- **Cartas:** mano inicial de 10 y una por turno. Acabar el turno sin cartas da cinco, dos veces como máximo.
+- **Genios:** tres Deseos que se gastan y recuperan. **Licántropos:** se transforman al empezar su turno si están heridos.
+- **Atlas:** un solo mapa con los treinta pueblos (`public/assets/scenarios/atlas-organico-30.webp`).
+- **Equilibrio:** el cierre del 26 de diciembre (27 de 28 pueblos entre 40 y 60 %) es anterior a estas reglas. Tras el cambio hay 116
+  simulaciones sin partidas atascadas, pero no demuestran que los treinta estén igualados. Falta jugar y medir más por rival.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
-- Último publicado: `a733d6c4` (27 de diciembre). Lo que falte: `git log origin/main..HEAD`.
+- Último publicado: `5c4c364f` (31 de diciembre). Lo que falte: `git log origin/main..HEAD`.
 
 ## Pendientes que no están en TAREAS o conviene recordar
 
@@ -74,12 +79,25 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
-### 31 de diciembre de 2026, Claude: el 3D y el gato, aparcados
+### 31 de diciembre de 2026, Claude: esta carpeta, al día con la entrega de Codex
 
-- Decisión del propietario: olvidar los modelos 3D y el gato guerrero. Fuera de `TAREAS.md`.
-- Sus archivos locales siguen sin borrar (`src/battle/pruebas/`, dos líneas en `Board3D.tsx`, `buzon/`). No se suben.
-- Esta carpeta va dos entregas por detrás de `origin/main` (`5c4c364f`) y tiene un commit sin subir (`9889028f`, láminas del bestiario).
-  Actualizarla espera el visto bueno del propietario.
+- Unidas la entrega publicada (`5c4c364f`) y lo que había aquí sin subir: láminas del bestiario y láminas verticales (`9889028f`), y las
+  normas y notas ordenadas. En el juego no chocó nada; solo AGENTS, este estado y TAREAS, juntados a mano.
+- Respaldo de cómo estaba todo: rama local `respaldo-antes-de-actualizar-2026-12-31`. No subirla.
+- Decisión del propietario: olvidar los modelos 3D y el gato. Quitado del juego; sus archivos, en `buzon/gato-guerrero/`, fuera de Git.
+- Comprobado ya unido: 4.109 pruebas y 12 omitidas, compilación y estilo correctos, y 16 de navegador (bestiario, Atlas, partida,
+  cámara y ventana pequeña). No se ha repetido la batería entera de navegador: hacerlo antes de publicar.
+- Guardado en local, **sin publicar**: hace falta su permiso.
+
+### 31 de diciembre de 2026, Codex: Genios, Licántropos, IA y Atlas (publicado)
+
+Cambios principales: src/game/geniosLicantropos*, aiObjective.ts, aiGenios.ts, IA/mazos, selección/colección, escenarios y WorldAtlas; arte final en public/assets. Tutorial y reglas explican el combate actual. Generadores originales de Nexos/llamadas incluidos. Maestros de Blender e imágenes alternativas siguen en la copia de pruebas del propietario, fuera de esta entrega.
+
+La IA valoraba el Nexo vacío cuando el comandante estaba desplegado y contaba dos veces su Vida; ahora elige el objetivo real. También evita gastar Deseo de Poder e Impulso sin utilidad. Nueve regresiones nuevas.
+
+Simulación comparativa: 116 enfrentamientos con semillas compartidas. Cortes al turno 120: 47 antes, cero después; mediana 82,5→31 turnos. Genios: 31 victorias/68 partidas en los grupos donde fue el bando evaluado. No demuestra equilibrio perfecto: falta valoración humana y ampliar muestras por rival. No se abarataron criaturas.
+
+Verificación de la copia de pruebas: 4111 pruebas aprobadas y 12 omitidas, build/lint correctos y comprobaciones de navegador a 1920×1080, 1366×768 y 975×810. La entrega selectiva pasó 4108 pruebas/12 omitidas, build/lint y 32 comprobaciones de navegador (29 producción y tres internas de desarrollo); resultados en PRUEBAS.md. Las tres pruebas locales adicionales pertenecen a prototipos excluidos de la entrega.
 
 ### 29 de diciembre de 2026, Claude: tablero más grande, probado y retirado
 

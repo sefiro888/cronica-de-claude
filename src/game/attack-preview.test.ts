@@ -41,8 +41,8 @@ describe('previewAttackPiece', () => {
     const state = {
       ...freshMatch(),
       board: [
-        makePiece('sabueso', 'sabueso-brasa', 'player', { x: 2, y: 2 }),
-        makePiece('golem', 'golem-azur', 'ai', { x: 2, y: 3 }),
+        makePiece('sabueso', 'sabueso-brasa', 'player', { x: 2, y: 3 }),
+        makePiece('golem', 'golem-azur', 'ai', { x: 2, y: 2 }),
       ],
     };
     const preview = previewAttackPiece(state, 'sabueso', 'golem')!;

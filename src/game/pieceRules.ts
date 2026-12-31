@@ -1,13 +1,15 @@
 import { isLegend } from './albaGrillete';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { isFurious } from './fimbul';
 import { sparkEffects } from './goblins';
 import { speaksAs, textActive } from './pieceText';
+import { lycanDefinition } from './geniosLicantropos';
 import type { BoardPiece, CardDefinition, Keyword, MatchState } from './types';
 
 /** La carta de una ficha tal como vale ahora: sin texto si está en silencio y con la cara de su Chispa si la tiró. */
 export const pieceDefinition = (piece: BoardPiece): CardDefinition | undefined => {
-  const card = CARD_BY_ID[piece.cardId];
+  const base = CARD_BY_ID[piece.cardId];
+  const card = base && lycanDefinition(piece, base);
   // Desertar es perder lo que daba el antiguo pueblo y pasar a ser Proscrita.
   if (card && piece.desertedFrom !== undefined) return { ...card, faction: 'grillete', effects: [], keywords: [] };
   if (card && !textActive(piece)) return { ...card, effects: [], keywords: [] };

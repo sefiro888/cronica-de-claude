@@ -1,6 +1,6 @@
 import { Html } from '@react-three/drei'
 import { memo, useEffect } from 'react'
-import { CARD_BY_ID, type AnimationEvent } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type AnimationEvent } from '../game'
 import { gridToWorldX, gridToWorldZ } from './grid/gridCoordinates'
 import { entryCryFor } from './entryCries'
 import { useTransientEntries } from './useTransientEntries'

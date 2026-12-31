@@ -10,6 +10,14 @@
 export const STORY_UNLOCK_PLAYS = 3
 
 export const CARD_STORIES: Readonly<Record<string, string>> = {
+  'genios-ave-roc': 'Anidó sobre una cúpula que aún flotaba cuando la ciudad desapareció bajo la niebla. Desde entonces recoge los tejados perdidos y los devuelve a una Corte que ya no los recuerda.',
+  'genios-genio-de-las-nueve-puertas': 'Ocho puertas separan el deseo de su consecuencia. La novena no conduce a otro lugar: obliga a quien la cruza a reconocer qué estaba dispuesto a perder cuando llamó a la lámpara.',
+  'genios-reina-del-humo-negro': 'Le prometieron una corona que nadie podría arrebatarle. La recibió de humo y reinó sobre un palacio que solo aparecía al apagar las luces. Sus súbditos aprendieron a obedecer a oscuras.',
+  'genios-forja-de-la-llama-azul': 'La primera llama nació de un juramento pronunciado bajo el agua. Ningún martillo la apagó ni la lluvia consiguió enfriarla. La Corte lleva siglos intentando terminar la pieza que empezó aquella noche.',
+  'licantropos-lobo-blanco-ancestral': 'Los menhires del valle fueron jóvenes cuando él aprendió a reconocer la luna. Ahora casi no ve, pero cada árbol le devuelve el olor de una senda y cada aullido le cuenta quién sigue vivo.',
+  'licantropos-lobo-del-eclipse-ciego': 'Nació durante una noche sin reflejos y nunca necesitó mirar al cielo. Sigue a la manada por el temblor del suelo; cuando el eclipse regresa, todos esperan a que dé el primer paso.',
+  'licantropos-alfa-de-la-garganta': 'Perdió a su clan al otro lado del desfiladero. Su primer aullido no recibió respuesta; el segundo desprendió la nieve de las cumbres. Al tercero, los supervivientes encontraron el camino de vuelta.',
+  'licantropos-soberano-del-eclipse': 'No reclamó el mando con una mordedura. Se quedó en el paso estrecho hasta que cruzó el último herido. Desde entonces la manada reconoce su llamada incluso cuando la luna no deja ninguna sombra.',
   'la-ciudad-que-vuelve-a-encenderse': 'La última noche de la guerra quedó entera a oscuras. Una niña puso una lámpara en su ventana para que su padre encontrara la casa, y antes del amanecer había una luz en cada calle.',
   'amanecer-en-la-herida-del-cielo': 'La grieta llevaba abierta desde antes de los primeros mapas. Los Campeones no supieron cerrarla: se quedaron debajo, de pie, hasta que el sol lo hizo por ellos.',
   'corona-de-la-falsa-salida': 'Baruk talló cien puertas que no llevaban a ninguna parte. Esta es la única que brilla, y todavía hay quien corre hacia ella.',
@@ -166,6 +174,10 @@ export const cardStoryState = (cardId: string, played: number): CardStoryState |
  * Mazos, bajo el comandante del mazo elegido. Textos originales.
  */
 export const COMMANDER_STORIES: Readonly<Record<string, string>> = {
+  'genios-la-guardiana-de-la-lampara': 'Custodia las lámparas que nadie se atreve a encender. No impide pedir: acompaña a quien regresa a pagar. Su autoridad nació el día en que devolvió un Deseo sin reclamar nada para sí.',
+  'genios-el-visir-del-trato': 'Aprendió a leer antes de aprender a pedir y descubrió que ningún contrato describe todo lo que toma. Conserva una cláusula sin firmar para el día en que necesite comprar su propia libertad.',
+  'licantropos-la-vieja-alfa': 'Vio arder tres empalizadas y enterró a quienes juraron que la cuarta resistiría. Ahora guía por los nombres, no por la fuerza: nadie abandona el claro sin que ella recuerde quién debe volver.',
+  'licantropos-el-cazador-mordido': 'Siguió durante años el rastro de una bestia que siempre lograba escapar. Una herida le enseñó por qué reconocía sus pasos. Volvió al valle para aprender a caminar junto a aquellos a quienes había perseguido.',
   'kaela-corazon-caldera': 'Nació en las faldas de la Caldera el año en que la montaña tembló tres veces. Aprendió a leer la lava antes que las letras, y su pueblo la sigue porque nunca ha confundido una erupción con una amenaza.',
   'oriel-custodio-septima-runa': 'Seis custodios antes que él murieron intentando leer la Séptima Runa. Oriel no la leyó: se sentó a su lado veinte años, hasta que la runa decidió hablarle.',
   'verdania-guardiana-raices': 'Dicen que se durmió en el bosque siendo niña y despertó siendo su guardiana. No recuerda su nombre de antes; los árboles le pusieron este.',

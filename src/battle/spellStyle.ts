@@ -1,4 +1,4 @@
-import { CARD_BY_ID, COMMANDER_BY_ID, type CardDefinition, type FactionId } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, type CardDefinition, type FactionId } from '../game'
 
 /**
  * Animación de cada hechizo, según lo que hace. Antes casi todos eran el

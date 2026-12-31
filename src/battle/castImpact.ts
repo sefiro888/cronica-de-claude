@@ -85,6 +85,7 @@ const pieceChanges = (before: BoardPiece, after: BoardPiece): ImpactChange[] => 
   if (after.grantedPetardazo && !before.grantedPetardazo) changes.push({ label: '+Petardazo', tone: 'boon', glossaryId: 'petardazo' })
   if (after.grantedFormation && !before.grantedFormation) changes.push({ label: '+Formación', tone: 'boon', glossaryId: 'formacion' })
   if (after.grantedDischarge && !before.grantedDischarge) changes.push({ label: '+Descarga', tone: 'boon', glossaryId: 'descarga' })
+  if (Boolean(after.lycanBeast) !== Boolean(before.lycanBeast)) changes.push({ label: after.lycanBeast ? 'Forma bestial' : 'Forma humana', tone: 'neutral', glossaryId: 'transformacion' })
   if (after.oathTo && after.oathTo !== before.oathTo) changes.push({ label: 'Juramento', tone: 'boon', glossaryId: 'juramento' })
   const gestas = (after.gestaCount ?? 0) - (before.gestaCount ?? 0)
   if (gestas > 0) changes.push({ label: isLegend(after) && !isLegend(before) ? '¡Leyenda!' : `+${gestas} Gesta`, tone: 'boon', glossaryId: isLegend(after) ? 'leyenda' : 'gesta' })

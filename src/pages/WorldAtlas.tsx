@@ -1,49 +1,52 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { SCENARIO_ATLAS, type SceneId } from '../battle/scenarioEnvironments'
 import { FACTION_LABELS, FactionSigil } from '../components/FactionSigil'
 import type { Medal } from '../progress/medals'
 import { withBase } from '../utils/assets'
+import { shortFactionName } from '../utils/cardLabels'
 import styles from './WorldAtlas.module.css'
 
-// Coordenadas porcentuales de los hitos en la ilustración, con el Nexo libre
-// en el centro. Se indexan por escenario para que el catálogo siga dando los nombres.
+// Hitos repartidos alrededor del Nexo en un mundo continuo, sin franjas para las facciones nuevas.
+// Los marcadores se sitúan bajo cada hito para dejar visible la arquitectura.
 export const ATLAS_MARKERS: Readonly<Record<SceneId, readonly [number, number]>> = {
-  fimbul: [17, 14],
-  'lago-kalevala': [48, 10],
-  'aether-citadel': [69.5, 11],
-  'acropolis-olimpo': [91, 11],
-  grove: [6.8, 29.8],
-  'bastion-alba': [17.4, 28.9],
-  foundry: [28.1, 28.9],
-  'puerta-profunda': [38.5, 25],
-  'caverna-micelio': [49.5, 32],
-  'llanura-centauros': [50.4, 71.9],
-  'laberinto-minotauros': [77.5, 36.8],
-  'bastion-orcos': [31, 57.6],
-  'jade-court': [79.4, 22.5],
-  'wheel-ghat': [91.4, 36.8],
-  'baluarte-tercios': [27, 43.2],
-  'desguace-goblin': [62.8, 39],
-  'umbral-vacio': [79, 51.1],
-  'bestiary-ravine': [12, 58.7],
-  'valle-colosos': [32, 71.9],
-  sanctuary: [50, 57.5],
-  'cripta-plaga': [74, 65.5],
-  'solar-court': [91, 65.5],
-  shore: [14, 87.4],
-  'puerto-corsarios': [7.7, 73.1],
-  duna: [42, 86.2],
-  caldera: [65.6, 81],
-  'ciudadela-alba': [13, 44.2],
-  'carcel-grillete': [84, 79.9],
+  'fimbul': [8, 14],
+  'lago-kalevala': [25, 15],
+  'aether-citadel': [42, 15],
+  'ciudadela-alba': [58, 16],
+  'acropolis-olimpo': [76, 14],
+  'jade-court': [91, 16],
+  'grove': [8, 35],
+  'bastion-alba': [24, 33],
+  'foundry': [38, 33],
+  'puerta-profunda': [64, 34],
+  'wheel-ghat': [79, 34],
+  'llanura-centauros': [93, 36],
+  'bestiary-ravine': [8, 55],
+  'baluarte-tercios': [24, 53],
+  'sanctuary': [65, 56],
+  'laberinto-minotauros': [80, 54],
+  'solar-court': [93, 55],
+  'puerto-corsarios': [7, 73],
+  'shore': [22, 72],
+  'bastion-orcos': [36, 73],
+  'caverna-micelio': [50, 72],
+  'valle-colosos': [64, 73],
+  'umbral-vacio': [78, 72],
+  'cripta-plaga': [92, 74],
+  'corte-de-las-lamparas': [9, 91],
+  'duna': [25, 92],
+  'caldera': [41, 91],
+  'desguace-goblin': [57, 92],
+  'carcel-grillete': [73, 91],
+  'claro-de-la-luna': [89, 92],
 }
 
 const SCENES = new Map(SCENARIO_ATLAS.map((scene) => [scene.id, scene]))
 
 /** El Nexo, en el centro de la ilustración: de él salen los caminos. */
-const NEXUS: readonly [number, number] = [50, 46]
-/** El alto de la lámina en unidades de su ancho (1881 × 836). */
-const RATIO = 836 / 1881 * 100
+const NEXUS: readonly [number, number] = [49, 47]
+/** El alto de la lámina en unidades de su ancho (1536 × 1024). */
+const RATIO = 1024 / 1536 * 100
 
 /** Mejora 110 · caminos de luz desde el Nexo hasta cada pueblo con el que ya se ha ganado. */
 function Roads({ to }: { to: readonly SceneId[] }) {
@@ -87,8 +90,18 @@ export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSele
   onSelect: (id: T) => void
   children?: ReactNode
 }) {
-  return <nav className={styles.map} aria-label={label}>
-    <img className={styles.mapArt} src={withBase('/assets/scenarios/atlas-del-nexo.webp')} width={1881} height={836} alt="" />
+  const [zoom, setZoom] = useState(1)
+  return <>
+    <div className={styles.mapControls} aria-label="Tamaño del Atlas">
+      <span>Un solo mundo · 30 pueblos</span>
+      <button type="button" disabled={zoom === 1} onClick={() => setZoom(Math.max(1, zoom - .25))}>Reducir</button>
+      <button type="button" disabled={zoom === 2} onClick={() => setZoom(Math.min(2, zoom + .25))}>Ampliar</button>
+      <button type="button" disabled={zoom === 1} onClick={() => setZoom(1)}>Ver todo</button>
+      <small>30 territorios con el mismo espacio. Selecciona un pueblo o amplía para ver sus detalles.</small>
+    </div>
+    <div className={styles.mapViewport}>
+    <nav className={styles.map} aria-label={label} style={{ width: `${zoom * 100}%`, maxWidth: `${zoom * 117}vh` }}>
+    <img className={styles.mapArt} src={withBase('/assets/scenarios/atlas-organico-30.webp')} width={1536} height={1024} alt="" />
     {roads.length > 0 && <Roads to={roads} />}
     {bonds.length > 0 && <Bonds from={selected} to={bonds} />}
     {children}
@@ -97,15 +110,15 @@ export function WorldAtlas<T extends SceneId>({ label, markers, selected, onSele
       const [x, y] = ATLAS_MARKERS[id]
       const name = `${FACTION_LABELS[entry.faction]} ${entry.name}`
       return <button type="button" key={id} className={styles.marker}
-        aria-label={statusLabel ? `${name} · ${statusLabel}` : name} aria-pressed={id === selected}
+        title={name} aria-label={statusLabel ? `${name} · ${statusLabel}` : name} aria-pressed={id === selected}
         data-bond={bonds.find((bond) => bond.id === id)?.kind}
         data-state={state} onClick={() => onSelect(id)}
         style={{ '--map-x': `${x}%`, '--map-y': `${y}%`, '--scene-accent': entry.accent } as CSSProperties}>
         <span className={styles.medallion}><FactionSigil faction={entry.faction} decorative /></span>
         {medal && <span className={styles.medal} data-medal={medal} aria-hidden="true" />}
         {state === 'cleared' && <span className={styles.seal} aria-hidden="true">✓</span>}
-        <span className={styles.markerName}>{entry.name}</span>
+        <span className={styles.markerName}>{shortFactionName(entry.faction)}</span>
       </button>
     })}
-  </nav>
+  </nav></div></>
 }

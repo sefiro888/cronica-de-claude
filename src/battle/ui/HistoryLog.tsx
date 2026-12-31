@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { ChronicleEntry } from '../../store/match'
-import { CARD_BY_ID } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from '../../game'
 import { miniArt, withBase } from '../../utils/assets'
 import styles from './HistoryLog.module.css'
 import { TurnBoardView } from './TurnBoardView'

@@ -1,3 +1,5 @@
+import { lycanDefinition } from '../game/geniosLicantropos'
+import { canReturnCommander, getCommanderDeploymentPositions, creatureCount, fieldCommander } from '../game'
 import { DiscardFlight, EssenceGain, EssenceSpend } from '../battle/ui/EssenceSpend'
 import { EssenceBursts } from '../battle/ui/EssenceBursts'
 import { scenarioMusic } from '../battle/scenarios/factionStages'
@@ -13,7 +15,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   BOARD_SIZE,
-  CARD_BY_ID,
+  BATTLE_CARD_BY_ID as CARD_BY_ID,
   applyAction,
   getWorksPositions,
   reactionBlockReason,
@@ -260,6 +262,7 @@ export function BattlePage() {
   const forcedRival = COMMANDER_BY_ID[searchParams.get('rival') ?? '']
   const [mulliganIds, setMulliganIds] = useState<readonly string[]>([])
   /** Modo foto: cámara libre para admirar el tablero, sin clics de juego mientras está activo. */
+  const [deployingCommander, setDeployingCommander] = useState(false)
   const [photoMode, setPhotoMode] = useState(false)
   /** Cartas de la mano fijadas al principio del abanico: solo orden visual, no afecta a la partida. */
   const [favoriteHandIds, setFavoriteHandIds] = useState<ReadonlySet<string>>(new Set())
@@ -719,6 +722,7 @@ export function BattlePage() {
         return
       }
       if (event.key === 'Escape') {
+        setDeployingCommander(false)
         store.selectHand(undefined)
         store.selectPiece(undefined)
         store.inspect(undefined)
@@ -763,11 +767,15 @@ export function BattlePage() {
   const selectedInstance = player?.hand.find((instance) => instance.instanceId === activeHandId)
   const selectedCard = selectedInstance ? CARD_BY_ID[selectedInstance.cardId] : undefined
   const selectedPiece = match?.board.find((piece) => piece.instanceId === store.selectedPieceId)
-  const selectedBoardCard = selectedPiece ? CARD_BY_ID[selectedPiece.cardId] : undefined
+  const selectedBoardBase = selectedPiece ? CARD_BY_ID[selectedPiece.cardId] : undefined
+  const selectedBeast = Boolean(selectedPiece?.lycanBeast)
+  const selectedBoardCard = useMemo(() => selectedBoardBase ? lycanDefinition({ lycanBeast: selectedBeast }, selectedBoardBase) : undefined, [selectedBeast, selectedBoardBase])
   // Ficha "consultada" con un clic normal, propia o rival: solo para verla,
   // no implica poder actuar con ella (eso sigue siendo selectedPiece).
   const viewedPiece = match?.board.find((piece) => piece.instanceId === store.viewedPieceId)
-  const viewedBoardCard = viewedPiece ? CARD_BY_ID[viewedPiece.cardId] : undefined
+  const viewedBoardBase = viewedPiece ? CARD_BY_ID[viewedPiece.cardId] : undefined
+  const viewedBeast = Boolean(viewedPiece?.lycanBeast)
+  const viewedBoardCard = useMemo(() => viewedBoardBase ? lycanDefinition({ lycanBeast: viewedBeast }, viewedBoardBase) : undefined, [viewedBeast, viewedBoardBase])
   const moves = useMemo(
     () => (match && selectedPiece ? getValidMoves(match, selectedPiece.instanceId) : []),
     [match, selectedPiece],
@@ -788,10 +796,11 @@ export function BattlePage() {
     [match, selectedPiece],
   )
   const deployCells = useMemo<Position[]>(() => {
+    if (match && deployingCommander) return [...getCommanderDeploymentPositions(match, ME)]
     if (!match || !selectedInstance || !selectedCard || !isBoardCard(selectedCard)) return []
     if (!canPlayHandCard(match, ME, selectedCard, selectedInstance)) return []
     return [...getValidDeploymentPositions(match, ME)]
-  }, [match, selectedCard, selectedInstance, ME])
+  }, [match, selectedCard, selectedInstance, ME, deployingCommander])
   // Vista de jugadas (tecla J, configurable): sin nada seleccionado, todas las casillas a
   // las que puede moverse y todos los objetivos que puede atacar cada unidad
   // propia que aún puede actuar, para ver de golpe el turno entero.
@@ -910,7 +919,10 @@ export function BattlePage() {
     && COMMANDER_BY_ID[match.players.player.commanderId] && COMMANDER_BY_ID[match.players.ai.commanderId])
   const rivalVeiled = Boolean(hiddenRival && match && match.turn <= 1 && !match.winner)
   const rivalCommander = rival && !rivalVeiled ? COMMANDER_BY_ID[rival.commanderId] : undefined
-  const inspected = store.inspectedCardId ? CARD_BY_ID[store.inspectedCardId] : undefined
+  const inspectedBase = store.inspectedCardId ? CARD_BY_ID[store.inspectedCardId] : undefined
+  const currentInspectedPiece = match?.board.find((piece) => piece.instanceId === store.inspectedPieceId)
+  const inspectedBeast = Boolean(currentInspectedPiece?.lycanBeast)
+  const inspected = useMemo(() => inspectedBase ? lycanDefinition({ lycanBeast: inspectedBeast }, inspectedBase) : undefined, [inspectedBeast, inspectedBase])
   const [inspectedHandId, setInspectedHandId] = useState<string>()
   const inspectedHand = player?.hand.find(({ instanceId }) => instanceId === inspectedHandId)
   const inspectedCost = match && inspected && inspectedHand && inspectedHand.cardId === inspected.id
@@ -1133,6 +1145,7 @@ export function BattlePage() {
     setUndoState(undefined)
   }, [undoState, room])
   const finishSelection = useCallback(() => {
+    setDeployingCommander(false)
     const state = useMatchStore.getState()
     state.selectHand(undefined)
     state.selectPiece(undefined)
@@ -1179,6 +1192,7 @@ export function BattlePage() {
     // Al soltar tras un arrastre el navegador dispara además un clic; sin esto
     // ese clic alternaría la selección de la carta recién jugada.
     if (consumeDragged()) return
+    setDeployingCommander(false)
     if (!match || !player) return
     // Elegir carta es solo interfaz: se permite aunque haya una animación en
     // curso. Antes se ignoraba en silencio y, con animaciones largas, el
@@ -1258,6 +1272,10 @@ export function BattlePage() {
       answer(chooseAt(choice, position))
       return
     }
+    if (deployingCommander) {
+      if (doAction({ type: 'deploy-commander', playerId: ME, position })) finishSelection()
+      return
+    }
     // Pulsar la losa de un objetivo es pulsar el objetivo (ver hoveredOccupantId).
     const occupant = match?.board.find((piece) => piece.position.x === position.x && piece.position.y === position.y)
     if (occupant && match?.activePlayer === ME) {
@@ -1314,6 +1332,7 @@ export function BattlePage() {
         return
       }
       if (piece.owner === ME) {
+        setDeployingCommander(false)
         useMatchStore.getState().selectPiece(store.selectedPieceId === pieceId ? undefined : pieceId)
         return
       }
@@ -1932,7 +1951,7 @@ export function BattlePage() {
             breakableObstacles={breakableObstacles}
             movementHazards={movementHazards}
             focusedHazard={hoveredCell ?? boardCursor.cell}
-            cellIntent={selectedCard || works || (choice && choice.decision.kind !== 'move') ? 'deploy' : 'move'}
+            cellIntent={deployingCommander || selectedCard || works || (choice && choice.decision.kind !== 'move') ? 'deploy' : 'move'}
             colorblindMode={preferences.colorblindMode}
             boardTextScale={preferences.boardTextScale}
             highContrast={preferences.highContrastPieces}
@@ -2157,6 +2176,22 @@ export function BattlePage() {
               <span className={styles.profileTitle}>{profile.title.label}</span>
               <StreakEmblem streak={profile.streak} compact />
             </div>
+            {match.commanderTrial && <div data-testid="commander-trial" className={styles.commanderRules}>
+              <strong>Criaturas: {creatureCount(match, ME)}/6 · comandante aparte</strong>
+              <p>{fieldCommander(match, ME) ? 'En campo · Nexo vacío inmune' : 'Dentro del Nexo'}. Vida compartida: {player.nexusHealth}.</p>
+              <p>Ataque 2 · alcance 1 · movimiento 1. Estandarte: +1 al primer ataque de una criatura aliada pegada por turno.</p>
+              {!fieldCommander(match, ME) ? <button type="button" data-testid="commander-deploy" className={styles.commanderPower}
+                disabled={match.activePlayer !== ME || queueBusy || match.phase === 'finished' || (!deployingCommander && !getCommanderDeploymentPositions(match, ME).length)}
+                onClick={() => { const opening = !deployingCommander; finishSelection(); setDeployingCommander(opening) }}>
+                {deployingCommander ? 'Cancelar salida · elige tu fila inicial' : 'Sacar comandante'}
+              </button> : <>
+                <button type="button" className={styles.commanderPower} onClick={() => { finishSelection(); store.selectPiece(fieldCommander(match, ME)!.instanceId) }}>Seleccionar comandante</button>
+                <button type="button" className={styles.commanderPower} disabled={queueBusy || !canReturnCommander(match, ME)}
+                  title="Regresa desde tu fila inicial gastando su movimiento, sin curarse."
+                  onClick={() => { if (doAction({ type: 'return-commander', playerId: ME })) finishSelection() }}>Volver al Nexo</button>
+              </>}
+              <small>Salir o volver consume el movimiento. Mantiene su pasiva y poder único.</small>
+            </div>}
             {commander && <p className={styles.commanderRules}>{commander.rules}</p>}
             {player.runo !== undefined && <p className={styles.commanderBoon}>Runo: {player.runo} · +{Math.floor(player.runo / 3)} Ataque a tus unidades</p>}
             {player.unitDiscountPending && <p className={styles.commanderBoon}>Pasiva activa: tu siguiente unidad cuesta 1 menos.</p>}
@@ -2529,7 +2564,7 @@ export function BattlePage() {
 
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
 
-      {howToOpen && <HowToPlay onClose={closeHowTo} />}
+      {howToOpen && <HowToPlay onClose={closeHowTo} commanderTrial={Boolean(match?.commanderTrial)} />}
 
       {confirmAbandon && (
         <div className={styles.resultBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setConfirmAbandon(false) }}>

@@ -1,5 +1,5 @@
 import { nexusRow } from './board'
-import { CARD_BY_ID } from './cards'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { COMMANDER_BY_ID } from './decks'
 import { REFILL_EFFECT, applyAction, getValidAttacks, previewAttackPiece } from './engine'
 import { ASCENSIONS, hidePreparedReaction } from './optionalRules'
@@ -44,7 +44,7 @@ const consequence = (before: MatchState, after: MatchState, me: PlayerId): strin
   if (damage > 0) parts.push(`baja el Nexo rival a ${after.players[rival].nexusHealth}`)
   if (healed > 0) parts.push(`te cura ${healed} de Vida`)
   const refilled = after.animations.filter((event) => event.effectId === REFILL_EFFECT && event.actorId === me).length
-  if (refilled) parts.push(`te deja sin cartas en la mano y robas ${refilled} nuevas`)
+  if (refilled) parts.push(`al terminar tu turno sin cartas recibes ${refilled} de reposición`)
   const drawn = after.players[me].hand.length - before.players[me].hand.length + 1
   if (!parts.length && drawn > 0 && after.players[me].deck.length < before.players[me].deck.length) parts.push(`te da ${drawn === 1 ? 'otra carta' : `${drawn} cartas`}`)
   return parts.length ? parts.join(', ') : undefined

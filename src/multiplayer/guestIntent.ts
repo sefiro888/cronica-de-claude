@@ -11,6 +11,8 @@ const target = z.discriminatedUnion('kind', [
 ])
 const guest = z.literal('ai')
 const action = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('deploy-commander'), playerId: guest, position }).strict(),
+  z.object({ type: z.literal('return-commander'), playerId: guest }).strict(),
   z.object({ type: z.literal('resolve-choice'), playerId: guest, decisionId: id, pieceId: id.optional(), to: position.optional(), axis: z.enum(['row', 'column']).optional(), index: z.number().int().min(0).max(7).optional(), skip: z.boolean().optional(),
     order: z.array(id).max(50).optional(), bottom: z.array(id).max(50).optional() }).strict(),
   z.object({ type: z.literal('choose-spark'), playerId: guest, face: z.enum(['cara', 'cruz']), target: target.optional() }).strict(),

@@ -1,5 +1,5 @@
 import {
-  CARD_BY_ID, applyAction, type CardDefinition, type MatchState, type PlayerId, type Position, settleHandChoices,
+  BATTLE_CARD_BY_ID as CARD_BY_ID, applyAction, type CardDefinition, type MatchState, type PlayerId, type Position, settleHandChoices,
 } from '../game'
 import { castImpact, type CastImpact, type ImpactTone } from './castImpact'
 import type { PreviewVerdict } from './ui/battleHints'

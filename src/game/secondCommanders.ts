@@ -1,6 +1,6 @@
 import { isAlbaChampion, isLegend, totalCardCost } from './albaGrillete';
 import { BOARD_MAX, BOARD_SIZE, deploymentRow, frontRow, isInsideBoard } from './board';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { tidePhase } from './marea';
 import { myceliumNetwork } from './mycelium';
 import { hasKeyword, pieceDefinition } from './pieceRules';
@@ -38,6 +38,8 @@ export const LEADER = {
   kirr: 'kirr-vigia-del-risco',
   beltran: 'beltran-custodio-de-los-nombres',
   nara: 'nara-cerrajera-del-motin',
+  visir: 'genios-el-visir-del-trato',
+  cazador: 'licantropos-el-cazador-mordido',
 } as const;
 export type LeaderKey = keyof typeof LEADER;
 

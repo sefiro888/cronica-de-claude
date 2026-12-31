@@ -19,8 +19,8 @@ const readGlb = (file: string) => {
 
 describe('modelos de obstáculos de cada escenario', () => {
   it('cada escenario pertenece a una facción distinta', () => {
-    expect(scenarios).toHaveLength(28)
-    expect(new Set(scenarios.map((scenario) => factionForScenario(scenario))).size).toBe(28)
+    expect(scenarios).toHaveLength(30)
+    expect(new Set(scenarios.map((scenario) => factionForScenario(scenario))).size).toBe(30)
   })
 
   it.each(scenarios.flatMap((scenario) => (['ruina', 'cobertura'] as const).map((kind) => [scenario, kind] as const)))('%s tiene su %s, ligera y en trozos', (scenario, kind) => {

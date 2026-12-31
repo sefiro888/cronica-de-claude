@@ -187,7 +187,7 @@ describe('sesgo de arquetipo por facción', () => {
     expect(factionCardBias(lluviaCeniza, undefined)).toBe(0);
   });
 
-  it('la IA de Arcano prioriza congelar una amenaza sobre jugar una unidad de menor valor', () => {
+  it('la IA de Arcano congela una amenaza cercana a su nexo', () => {
     const base = match();
     const state: MatchState = {
       ...base,
@@ -208,7 +208,7 @@ describe('sesgo de arquetipo por facción', () => {
       },
       board: [{
         instanceId: 'player-unit', cardId: 'duelista-prisma', owner: 'player',
-        position: { x: 3, y: 7 }, currentHealth: 3, attackModifier: 0,
+        position: { x: 3, y: 1 }, currentHealth: 3, attackModifier: 0,
         movedThisTurn: false, attackedThisTurn: false, enteredOnTurn: 0, statuses: [],
       }],
       animations: [],

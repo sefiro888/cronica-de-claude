@@ -26,16 +26,16 @@ const playLeague = (season: LeagueSeason): LeagueSeason => {
 }
 
 describe('Liga contra la IA: calendario', () => {
-  it('28 facciones: 27 jornadas de 14 partidos y cada par se cruza una sola vez', () => {
-    expect(TEAMS).toHaveLength(28)
+  it('30 facciones: 29 jornadas de 15 partidos y cada par se cruza una sola vez', () => {
+    expect(TEAMS).toHaveLength(30)
     const fixtures = roundRobin(TEAMS, 77)
-    expect(fixtures).toHaveLength(28 * 27 / 2)
+    expect(fixtures).toHaveLength(30 * 29 / 2)
     const pairs = new Set(fixtures.map((fixture) => [fixture.home, fixture.away].sort().join('|')))
     expect(pairs.size).toBe(fixtures.length)
-    for (let round = 0; round < 27; round += 1) {
+    for (let round = 0; round < 29; round += 1) {
       const inRound = fixtures.filter((fixture) => fixture.round === round)
-      expect(inRound).toHaveLength(14)
-      expect(new Set(inRound.flatMap((fixture) => [fixture.home, fixture.away])).size).toBe(28)
+      expect(inRound).toHaveLength(15)
+      expect(new Set(inRound.flatMap((fixture) => [fixture.home, fixture.away])).size).toBe(30)
     }
   })
 
@@ -44,7 +44,7 @@ describe('Liga contra la IA: calendario', () => {
     for (const team of TEAMS) {
       const home = fixtures.filter((fixture) => fixture.home === team).length
       expect(home, team).toBeGreaterThanOrEqual(11)
-      expect(home, team).toBeLessThanOrEqual(14)
+      expect(home, team).toBeLessThanOrEqual(15)
     }
   })
 
@@ -55,8 +55,8 @@ describe('Liga contra la IA: calendario', () => {
 
   it('el jugador tiene un partido en cada jornada', () => {
     const season = createSeason(TEAMS, PLAYER, 9)
-    expect(roundCount(season)).toBe(27)
-    for (let round = 0; round < 27; round += 1) {
+    expect(roundCount(season)).toBe(29)
+    for (let round = 0; round < 29; round += 1) {
       expect(roundFixtures(season, round).filter((fixture) => fixture.home === PLAYER || fixture.away === PLAYER)).toHaveLength(1)
     }
     expect(playerFixture(season)).toBeDefined()
@@ -86,7 +86,7 @@ describe('Liga contra la IA: clasificación', () => {
   })
 
   it('a igualdad de puntos manda la diferencia de Nexo', () => {
-    let season = createSeason(TEAMS, PLAYER, 13)
+    let season = createSeason(TEAMS, PLAYER, 14)
     const [a, b] = roundFixtures(season)
     season = recordLeagueResult(season, a!, { winner: a!.home, turns: 20, homeLost: 0, awayLost: 35, simulated: true })
     season = recordLeagueResult(season, b!, { winner: b!.home, turns: 20, homeLost: 30, awayLost: 35, simulated: true })
@@ -96,7 +96,7 @@ describe('Liga contra la IA: clasificación', () => {
   })
 
   it('las flechas dicen cuántos puestos sube o baja un equipo', () => {
-    const season = playLeague(createSeason(TEAMS, PLAYER, 14))
+    const season = playLeague(createSeason(TEAMS, PLAYER, 15))
     for (const team of TEAMS) expect(Number.isFinite(positionChange(season, team))).toBe(true)
   })
 })
@@ -154,16 +154,16 @@ describe('Liga contra la IA: copa', () => {
 })
 
 describe('Liga contra la IA: tu temporada', () => {
-  it('calendario de 27 partidos, racha y mejor victoria', async () => {
+  it('calendario de 29 partidos, racha y mejor victoria', async () => {
     const { teamCalendar, seasonSummary } = await import('./league')
     const season = playLeague(createSeason(TEAMS, PLAYER, 61))
-    expect(teamCalendar(season, PLAYER)).toHaveLength(27)
+    expect(teamCalendar(season, PLAYER)).toHaveLength(29)
     const summary = seasonSummary(season, PLAYER)
     // En la liga de prueba gana siempre el de menor índice: PLAYER (TEAMS[0]) lo gana todo.
-    expect(summary).toMatchObject({ played: 27, won: 27, lost: 0, longestWinStreak: 27 })
+    expect(summary).toMatchObject({ played: 29, won: 29, lost: 0, longestWinStreak: 29 })
     expect(summary.bestWin?.margin).toBe(30)
     expect(summary.cupReach).toBe('quarter')
-    const last = seasonSummary(season, TEAMS[27]!)
+    const last = seasonSummary(season, TEAMS[29]!)
     expect(last.won).toBe(0)
     expect(last.bestWin).toBeUndefined()
     expect(last.cupReach).toBeUndefined()

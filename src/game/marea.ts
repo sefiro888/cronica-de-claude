@@ -1,6 +1,6 @@
 import { applyMarekMistArrival } from './corsarios';
 import { isInsideBoard } from './board';
-import { CARD_BY_ID } from './cards';
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from './battleCards';
 import { consumeSpoilsOnArrival } from './horda';
 import { isBlocked } from './terrain';
 import { textActive } from './pieceText';

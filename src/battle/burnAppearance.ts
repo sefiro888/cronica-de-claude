@@ -1,4 +1,4 @@
-import { CARD_BY_ID, type AnimationEvent } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type AnimationEvent } from '../game'
 
 const FIRE_EFFECT = /(^|[-_\s])(fire|flame|ember|magma|caldera|ash|cinder|slag|eruption|volcanic|heat|scorch|scorched|combust|lava|flare|burn|burning|commander-fury-power)([-_\s]|$)/
 export const SCORCH_DURATION_MS = 8000

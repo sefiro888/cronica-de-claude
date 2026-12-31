@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react'
-import { BOARD_SIZE, CARD_BY_ID, type Position } from '../../game'
+import { BOARD_SIZE, BATTLE_CARD_BY_ID as CARD_BY_ID, type Position } from '../../game'
 import { cellName } from '../../battle/hooks/useBoardCursor'
 import type { DecisionAxis, DecisionView } from '../../battle/decisionPicker'
 import { Card } from '../../components'

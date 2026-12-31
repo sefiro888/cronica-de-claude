@@ -18,4 +18,7 @@ export const BURST_STYLE: Readonly<Record<FactionId, BurstStyle>> = {
   marea: 'splash', corsarios: 'splash',
   enanos: 'rubble', minotauros: 'rubble', colosos: 'rubble', bestiario: 'rubble',
   grillete: 'spiral',
+
+  genios: 'shatter',
+  licantropos: 'spiral',
 }

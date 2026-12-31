@@ -3,6 +3,8 @@ import type { FactionId } from '../game'
 /** Cada conjuro tiene su propio gesto espacial. p es el tiempo de la mota;
  * r su separación del eje, a su ángulo, y q su posición en el motivo. */
 export const EMBLEMATIC_SPELLS = {
+  'genios-deseo-de-poder': { faction: 'genios', name: 'Promesa de ocho puntas', path: 'vec3(cos(a+p*9.)*(.25+r*.7)*(1.-p*.4),.15+sin(p*PI)*1.8,sin(a+p*9.)*(.25+r*.7)*(1.-p*.4))' },
+  'licantropos-gran-caceria': { faction: 'licantropos', name: 'Rastro de la manada', path: 'vec3((q-.5)*1.7+sin(a)*r*.2,.2+abs(sin(p*PI))*1.3,(p-.5)*2.6+cos(a)*r*.25)' },
   'lluvia-ceniza': { faction: 'fury', name: 'Ascua de la Caldera', path: 'vec3(cos(a)*r*(.3+p), 2.8*(1.-p)*(1.-p)+.18, sin(a)*r+(1.-p)*1.2)' },
   'cometa-arcano': { faction: 'arcane', name: 'Órbita del cometa', path: 'mix(vec3(origin.x-site.x,.8,origin.y-site.z),vec3(0.,.3,0.),p)+vec3(cos(a+p*17.)*r*(1.-p),sin(p*PI)*2.+sin(a)*r,.25*sin(a+p*17.))' },
   'crecimiento-salvaje': { faction: 'nature', name: 'Raíces que florecen', path: 'vec3(cos(a+p*3.)*r*(1.-p*.6),.12+p*p*(.8+r),sin(a+p*3.)*r*(1.-p*.6))' },

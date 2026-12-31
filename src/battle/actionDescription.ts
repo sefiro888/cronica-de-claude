@@ -1,4 +1,4 @@
-import { ASCENSIONS, CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type GameAction, type MatchState, type SpellTarget } from '../game'
+import { ASCENSIONS, BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type GameAction, type MatchState, type SpellTarget } from '../game'
 
 /** Nombre de la carta en una casilla, tal como estaba justo antes de aplicar la acción. */
 const pieceName = (state: MatchState, pieceId: string): string => {
@@ -73,6 +73,8 @@ export const actionDescription = (state: MatchState, action: GameAction, events:
     const dealt = damageDealt(events)
     return `${name}: ${action.face}${dealt > 0 ? `, ${dealt} de daño` : ''}.`
   }
+  if (action.type === 'deploy-commander') return 'El comandante sale del Nexo. La Vida pasa a su figura y el Nexo vacío queda inmune.'
+  if (action.type === 'return-commander') return 'El comandante vuelve al Nexo conservando su Vida.'
   if (action.type === 'move') return `${pieceName(state, action.pieceId)} se reposiciona.`
   if (action.type === 'break-obstacle') return `${pieceName(state, action.attackerId)} derriba el obstáculo. Paso libre.`
   if (action.type === 'toggle-gate') return 'Se cambia el estado de una puerta.'

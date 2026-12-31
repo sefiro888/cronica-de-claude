@@ -11,6 +11,8 @@ export const factionStageMusic = {
   'lago-kalevala': 'grove',
   'ciudadela-alba': 'aether-citadel',
   'carcel-grillete': 'sanctuary',
+  'corte-de-las-lamparas': 'aether-citadel',
+  'claro-de-la-luna': 'sanctuary',
 } as const satisfies Partial<Record<ScenarioId, MusicTheme>>
 
 /** Qué ambiente suena en cada escenario; los que no tienen uno suyo parten del más parecido. */

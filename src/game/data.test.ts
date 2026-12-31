@@ -12,17 +12,17 @@ import type { DeckDefinition } from './types';
 
 describe('catálogo del Nexo', () => {
   it('declara las facciones jugables y reserva las que siguen en integración', () => {
-     expect(FACTIONS).toHaveLength(28);
+     expect(FACTIONS).toHaveLength(30);
     expect(PLAYABLE_FACTIONS.map((faction) => faction.id)).toEqual([
       'fury', 'arcane', 'nature', 'order', 'shadow', 'void', 'duna', 'fimbul', 'samsara', 'jade', 'olimpo', 'sol', 'bestiario', 'plaga',
-        'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete',
+        'marea', 'forja', 'goblins', 'tercios', 'kalevala', 'orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros', 'colosos', 'alba', 'grillete', 'genios', 'licantropos',
     ]);
     expect(FACTIONS.filter((faction) => !faction.unlocked)).toHaveLength(0);
   });
 
-  it('contiene 1387 diseños únicos, incluidos los mazos nuevos completos', () => {
-    expect(CARDS).toHaveLength(1387);
-    expect(new Set(CARDS.map((card) => card.id)).size).toBe(1387);
+  it('contiene 1492 diseños únicos, incluidos los mazos nuevos completos', () => {
+    expect(CARDS).toHaveLength(1492);
+    expect(new Set(CARDS.map((card) => card.id)).size).toBe(1492);
     expect(cardsForFaction('colosos').length).toBeGreaterThanOrEqual(45);
     for (const faction of ['orcos', 'corsarios', 'hongos', 'enanos', 'centauros', 'minotauros'] as const) {
       expect(cardsForFaction(faction).length, faction).toBeGreaterThanOrEqual(31);
@@ -89,8 +89,8 @@ describe('catálogo del Nexo', () => {
     });
   });
 
-  it('define 56 comandantes con la vida indicada por sus dosieres', () => {
-    expect(COMMANDERS).toHaveLength(56);
+  it('define 60 comandantes con la vida indicada por sus dosieres', () => {
+    expect(COMMANDERS).toHaveLength(60);
     // Los diecinueve segundos comandantes van todos a 34, menos los de los dos pueblos que ya empezaban con menos: Kalevala y Grillete.
     expect(SECOND_COMMANDERS.map(({ nexusHealth }) => nexusHealth).filter((health) => health !== 34)).toEqual([32, 30]);
     expect(COMMANDERS.filter((commander) => !SECOND_COMMANDERS.includes(commander)).every((commander) => commander.nexusHealth === (['farnesio-duque-de-parma', 'ghorak-el-que-cuenta-cascos', 'ghorza-memoria-de-la-pila', 'maera-la-del-farol', 'saira-flecha-del-ocaso', 'ysolde-la-que-reune-pueblos'].includes(commander.id) ? 34 : commander.id === 'vainamoinen-el-cantor-eterno' ? 32 : commander.id === 'el-hombre-de-las-mil-marcas' ? 30 : 35))).toBe(true);

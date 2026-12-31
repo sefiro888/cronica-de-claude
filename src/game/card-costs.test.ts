@@ -28,6 +28,7 @@ const piece = (id: string, cardId: string, owner: PlayerId, x: number, y: number
  * permita jugarla.
  */
 const BOARDS: readonly (readonly BoardPiece[])[] = [
+  [piece('licántropa', 'licantropos-campanera-de-hierro', 'player', 3, 5, { currentHealth: 2 }), piece('enemiga', 'oso-forestal', 'ai', 3, 2)],
   [piece('aliada', 'oso-forestal', 'player', 3, 5), piece('enemiga', 'oso-forestal', 'ai', 3, 2)],
   [piece('aliada', 'oso-forestal', 'player', 3, 5),
     piece('enemiga', 'oso-forestal', 'ai', 0, 2, { currentHealth: 2, statuses: [{ kind: 'infected', infectorId: 'player' }] })],

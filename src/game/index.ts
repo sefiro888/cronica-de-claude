@@ -16,3 +16,7 @@ export { FACTION_HABITS, HABIT_ANSWERS, withHabit } from './aiHabits';
 export * from './legends';
 export { healthOverPrinted } from './pieceText';
 export { MAX_GESTA, isAlbaChampion, isLegend } from './albaGrillete';
+
+export * from './facing'
+export * from './battleCards';
+export * from './commanderTrial';
