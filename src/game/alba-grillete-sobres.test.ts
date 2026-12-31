@@ -122,8 +122,10 @@ describe('Sobres del Alba · compañeros y santuarios', () => {
     const frozen = (x: number) => status(cast(field({ faction: 'grillete', rival: 'alba', hand: ['campanas-del-olvido'], board: [unit('h', 'corcel-de-la-sal-blanca', 'ai', 3, 3), dummy('d', x, 3)] }), 'campanas-del-olvido', 'd'), 'd', 'frozen');
     expect([frozen(4), Boolean(frozen(6))]).toEqual([undefined, true]);
   });
-  it('Serpiente del Sol Partido cura 2 a tu Nexo al destruir', () => {
-    expect(nexus(hit(alba({ board: [mine('serpiente-del-sol-partido'), dummy('d', 3, 3, { currentHealth: 1 })], player: { nexusHealth: 20 } }), 'c', 'd'))).toBe(22);
+  it('Serpiente del Sol Partido cura 2 a tu Nexo al destruir, si sale viva del choque', () => {
+    const kill = (y: number) => nexus(hit(alba({ board: [mine('serpiente-del-sol-partido', 3, y), dummy('d', 3, 3, { currentHealth: 1 })], player: { nexusHealth: 20 } }), 'c', 'd'));
+    // Por la espalda no hay respuesta y cobra; de frente cae con su presa y no.
+    expect([kill(2), kill(4)]).toEqual([22, 20]);
   });
   it('Tortuga de los Caminos: Guardia, y al acabar tu turno cura 1 a la más herida', () => {
     const state = alba({ board: [mine('tortuga-de-los-caminos-hundidos', 3, 6), unit('grave', 'kyros-el-que-salio-del-laberinto', 'player', 6, 6, { currentHealth: 1 }), unit('leve', 'garran-domador-sin-latigo', 'player', 1, 6, { currentHealth: 4 })] });

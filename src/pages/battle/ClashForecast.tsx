@@ -39,8 +39,10 @@ export function ClashForecast(props: ClashForecastProps) {
   const notes = clashNotes({ match: props.match, attacker: props.attacker, attackerCard, defender: props.defender, defenderCard, preview: piece, nexus: Boolean(nexus) })
   const accent = (faction?: string) => ({ '--side': FACTION_BY_ID[faction as keyof typeof FACTION_BY_ID]?.accentColor ?? '#d7ad5a' }) as CSSProperties
 
-  const attackerVerdict = !piece || piece.retaliationToAttacker === 0
+  const attackerVerdict = !piece || (piece.retaliationToAttacker === 0 && piece.attackerHealthAfter >= props.attacker.currentHealth)
     ? { tone: 'safe', text: 'Sale ileso' }
+    : piece.retaliationToAttacker === 0 ? piece.attackerDies ? { tone: 'dead', text: 'Cae en el choque' }
+      : { tone: 'hurt', text: `Se hiere en el choque · queda con ${piece.attackerHealthAfter}` }
     : piece.attackerDies ? { tone: 'dead', text: `Cae en el contragolpe (−${piece.retaliationToAttacker})` }
     : { tone: 'hurt', text: `Recibe ${piece.retaliationToAttacker} · queda con ${piece.attackerHealthAfter}` }
   const defenderVerdict = piece?.evades ? { tone: 'hurt', text: 'Esquiva el golpe' }

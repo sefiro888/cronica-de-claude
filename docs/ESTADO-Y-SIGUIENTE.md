@@ -18,8 +18,8 @@ aquí solo lo que siga importando.
 - **Cartas:** mano inicial de 10 y una por turno. Acabar el turno sin cartas da cinco, dos veces como máximo.
 - **Genios:** tres Deseos que se gastan y recuperan. **Licántropos:** se transforman al empezar su turno si están heridos.
 - **Atlas:** un solo mapa con los treinta pueblos (`public/assets/scenarios/atlas-organico-30.webp`).
-- **Equilibrio:** el cierre del 26 de diciembre (27 de 28 pueblos entre 40 y 60 %) es anterior a estas reglas. Tras el cambio hay 116
-  simulaciones sin partidas atascadas, pero no demuestran que los treinta estén igualados. Falta jugar y medir más por rival.
+- **Equilibrio con las reglas nuevas:** sin ajustar. 19 de 30 pueblos entre 40 y 60 % (31 de diciembre, 6.000 partidas de la IA).
+  Sombra gana el 83 % y Genios el 31 %. El cierre del 26 de diciembre ya no vale.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
 - Último publicado: `5c4c364f` (31 de diciembre). Lo que falte: `git log origin/main..HEAD`.
@@ -78,6 +78,17 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 `BoardDrift.tsx` y `terrain/`. El eco de audio, por debajo de 0,5.
 
 ## Notas recientes (la más nueva arriba)
+
+### 31 de diciembre de 2026, Claude: premio por matar, aviso de ataque y medición de los 30 pueblos
+
+- **Regla nueva (la eligió el propietario):** lo que gana una unidad por matar (Gesta, Depredar, Saqueo, «cuando destruye…») llega
+  después del contragolpe y solo si sigue en pie. Trofeos, Infamia y comandantes son del bando y no cambian.
+- **Aviso de ataque arreglado:** `previewAttackPiece` ensaya el choque con `clash`, el mismo que lo resuelve. 0 fallos en 8.162 ataques
+  de partidas (antes, 25 en 4.374). No adelanta lo que sale al azar. Pruebas en `killRewards.test.ts`.
+- Guía y glosario corregidos: la defensora solo responde por delante.
+- **Equilibrio, 6.000 partidas de la IA contra sí misma** (400 por pueblo, ±2,5 puntos, mazos iniciales, ninguna atascada, 22 turnos de
+  media): 19 de 30 pueblos entre 40 y 60 %. Arriba: Sombra 83, Colosos 70, Furia 69, Minotauros 67, Plaga 66 (Kessra 80), Grillete 62.
+  Abajo: Genios 31, Tercios 32, Quinto Sol 34, Arcano 38, Goblins 39. **No se ha tocado ninguna carta**: falta decidir con el propietario.
 
 ### 31 de diciembre de 2026, Claude: esta carpeta, al día con la entrega de Codex
 

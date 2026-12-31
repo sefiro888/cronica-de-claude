@@ -64,3 +64,38 @@ Tamaño: 🔹 pequeña · 🔷 mediana · 🟦 grande. ⭐ marca las diez que Cl
 - H9 a H12 y H15 viajan por la sala: la partida la sigue llevando el anfitrión.
 - H16 usa la vara de coste de las criaturas; una carta creada nunca entra en la Liga ni en la Torre.
 - H27 no puede tapar casillas ni bajar la fluidez en los campos llenos.
+
+## Otras 30, del 31 de diciembre (I1–I30)
+
+Las pidió el propietario. **Propuestas: no se empieza ninguna hasta que él diga cuáles.**
+
+- ⬜ I1 · ⭐ **Escolta.** Una unidad pegada a tu comandante se lleva un golpe por él, una vez por turno.
+- ⬜ I2 · ⭐ **¿Aguantará?** Antes de acabar el turno, cuánto daño le puede llegar a tu comandante.
+- ⬜ I3 · **Duelo de comandantes.** Cara a cara, escena propia y el choque vale más.
+- ⬜ I4 · **Montura.** El comandante sube a una criatura grande tuya y se mueve con ella.
+- ⬜ I5 · **Órdenes.** En vez de atacar, manda a una aliada pegada que avance una casilla.
+- ⬜ I6 · **Heridas que se ven.** El retrato del comandante se gasta según pierde Vida.
+- ⬜ I7 · ⭐ **Luna llena.** Cada seis turnos cae la noche: los Licántropos se transforman y otros pueblos ganan algo pequeño.
+- ⬜ I8 · **Emboscada.** Una unidad tapada que se descubre cuando el rival se acerca.
+- ⬜ I9 · **Mercenarios.** A mitad de partida aparece uno en el centro y se une a quien llegue primero.
+- ⬜ I10 · **Última voluntad.** Al perder tu unidad más cara, curas el Nexo o robas.
+- ⬜ I11 · **El puente.** Un paso que se rompe tras cruzarlo varias veces.
+- ⬜ I12 · **Rendirse con honor.** Parte del premio y un consejo.
+- ⬜ I13 · ⭐ **Examen de cada pueblo.** Cinco retos cortos por facción; al superarlos, su sello.
+- ⬜ I14 · ⭐ **Pasaporte del Nexo.** Un sello por ganar en cada escenario y con cada comandante.
+- ⬜ I15 · **Maestría de comandante.** Jugar con uno enseña más frases, títulos y poses.
+- ⬜ I16 · **El rival imita tu estilo.** Una IA que aprende cómo juegas.
+- ⬜ I17 · **Asedio.** Aguantar diez turnos contra oleadas. Ojo: es un modo nuevo y están descartados; preguntar.
+- ⬜ I18 · **Partidas famosas.** Momentos históricos de cada pueblo en los que cambias el final.
+- ⬜ I19 · ⭐ **Quiniela.** Aciertas los resultados de la jornada de Liga y ganas polvo.
+- ⬜ I20 · **Fichajes.** Entre jornadas los equipos se cambian una carta y tú puedes pujar.
+- ⬜ I21 · **Salón de campeones.** Quién ganó cada temporada y con qué mazo.
+- ⬜ I22 · **Entrevista al terminar.** Tu respuesta la recuerda el próximo rival.
+- ⬜ I23 · ⭐ **Compara dos cartas.** Juntas, con las diferencias marcadas.
+- ⬜ I24 · **Biografía de carta.** Veces jugada, a quién derribó y su mejor partida.
+- ⬜ I25 · **Mapa de calor.** Dónde se peleó más y dónde perdiste unidades.
+- ⬜ I26 · **Refranes de cada pueblo.** Mientras carga la batalla.
+- ⬜ I27 · ⭐ **Reto de la semana.** Los dos amigos juegan la misma partida y gana quien lo haga mejor.
+- ⬜ I28 · **Cápsula del tiempo.** Mensaje y partida para abrir dentro de unos meses.
+- ⬜ I29 · **Modo rápido.** Animaciones cortas para una partida de diez minutos.
+- ⬜ I30 · **Rebobinar el turno rival.** Su última jugada, despacio y explicada.

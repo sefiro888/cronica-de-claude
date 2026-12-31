@@ -101,8 +101,14 @@ quien lo deja a cero.**
 - **Una unidad recién desplegada espera a tu siguiente turno**, salvo que tenga
   Impulso (puede moverse) o Golpe veloz (puede atacar).
 - **Cuerpo a cuerpo** (Alcance 1) los golpes son a la vez: la defensora
-  responde aunque caiga. Los ataques con Alcance 2 o más no reciben respuesta,
-  y las estructuras nunca responden.
+  responde aunque caiga, **pero solo si la atacas por delante o por una de sus
+  diagonales delanteras**. Por los lados y por la espalda no responde. Los
+  ataques con Alcance 2 o más no reciben respuesta, y las estructuras nunca
+  responden.
+- **El premio por matar se cobra después de esa respuesta**, y solo si la que
+  mató sigue en pie: Gesta, Depredar y todo «cuando destruye una unidad». El
+  Saqueo lo cobra cada carta tuya que lo tenga y siga en pie. Los Trofeos, la
+  Infamia y lo que da el comandante son de tu bando y se cobran siempre.
 - **Las heridas se quedan**: el daño no se cura solo al cambiar de turno.
 - Para golpear **el Nexo** hay que tenerlo dentro del Alcance, en línea recta y
   sin nada en medio: con Alcance 1, desde la última fila.

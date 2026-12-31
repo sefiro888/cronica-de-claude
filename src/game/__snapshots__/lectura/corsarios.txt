@@ -102,8 +102,7 @@ Abordador del Velo · 3/2
 
 Guardián del Botín · 2/5
   «Guardia. Saqueo: gana escudo 1.»
-  mata, mata+ → yo.vida +1
-  cae una infectada, cae una infectada+ → yo.shielded +1
+  mata, mata+, cae una infectada, cae una infectada+ → yo.shielded +1
 
 Capitán de la Quilla Negra · 4/4
   «Al entrar, crea Niebla en hasta dos casillas. Saqueo: roba 1 carta.»

@@ -4,10 +4,10 @@ exports[`banco de regresión de la IA por facción > alba 1`] = `
 {
   "nexus": {
     "alba": 0,
-    "order": 29,
+    "order": 26,
   },
   "rival": "order",
-  "turn": 54,
+  "turn": 58,
   "winner": "ai",
 }
 `;

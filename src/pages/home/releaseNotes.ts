@@ -9,6 +9,11 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { date: '31 de diciembre de 2026', title: 'Golpes más claros', items: [
+    'La previsión del ataque ya no se equivoca sobre quién cae: cuenta también escudos, explosiones y disparos que ocurren a mitad del choque.',
+    'El premio por matar se cobra después de la respuesta, y solo si tu unidad sigue en pie. Vale para Gesta, Depredar, Saqueo y todo «cuando destruye una unidad».',
+    'El Bestiario del Atlas se abre con todas sus láminas, y todas las cartas tienen ya su ilustración grande.',
+  ] },
   { date: '31 de diciembre de 2026', title: 'Treinta pueblos y un Atlas renovado', items: [
     'Dos pueblos nuevos con sus mazos, dos comandantes por pueblo, escenarios y arte propios. Su equilibrio sigue en pruebas.',
     'Genios dispone de tres Deseos por partida: algunas cartas los gastan y otras recuperan los usados.',

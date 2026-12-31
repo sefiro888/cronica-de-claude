@@ -117,7 +117,7 @@ export const attackPiecePreviewLines = (preview: AttackPiecePreview): readonly s
   if (preview.retaliationToAttacker > 0) {
     const response = preview.exposedSide ? 'Efecto defensivo' : 'Contragolpe'
       lines.push(preview.attackerDies ? `${response}: mueres (−${preview.retaliationToAttacker})` : `${response}: −${preview.retaliationToAttacker}`)
-  }
+  } else if (preview.attackerDies) lines.push('Mueres en el choque')
   if (preview.pierceOverkill > 0) lines.push(`Perfora +${preview.pierceOverkill} al Nexo`)
   return lines
 }
@@ -152,6 +152,8 @@ export const attackPieceVerdicts = (preview: AttackPiecePreview): { readonly tar
     ? [preview.attackerDies
       ? { tone: 'counterKill', title: 'Muere en el contragolpe', detail: `−${preview.retaliationToAttacker}` }
       : { tone: 'counter', title: `Devuelve ${preview.retaliationToAttacker}`, detail: `Te quedas con ${preview.attackerHealthAfter}` }]
+    // Sin respuesta también se puede caer: una explosión de la presa o la bomba propia.
+    : preview.attackerDies ? [{ tone: 'counterKill', title: 'Muere en el choque' }]
     : [{ tone: 'safe', title: 'Sin contragolpe' }]
   return { target, attacker }
 }

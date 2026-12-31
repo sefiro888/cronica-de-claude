@@ -245,7 +245,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'gesta',
     terms: ['Gesta', 'Gestas'],
     label: 'Gesta',
-    definition: 'Alba. Un Campeón gana 1 Gesta al destruir una unidad enemiga, al dañar el Nexo rival o al aguantar un golpe por Juramento: como mucho una por turno. Cada Gesta le cura 1 de Vida, y con 3 se convierte en Leyenda.',
+    definition: 'Alba. Un Campeón gana 1 Gesta al destruir una unidad enemiga si sale vivo del choque, al dañar el Nexo rival o al aguantar un golpe por Juramento: como mucho una por turno. Cada Gesta le cura 1 de Vida, y con 3 se convierte en Leyenda.',
   },
   {
     id: 'leyenda',
@@ -329,7 +329,7 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     id: 'depredar',
     terms: ['Depredar', 'Superdepredador'],
     label: 'Depredar / Superdepredador',
-    definition: 'Colosos. Al destruir a una unidad atacando gana +1/+1 para siempre, hasta tres veces. En lugar de atacar puede devorar a un Herbívoro o una Cría aliados adyacentes y recuperar toda su Vida. Y pasa Hambre: si no ataca en su turno, pierde 1 de Vida.',
+    definition: 'Colosos. Al destruir a una unidad atacando, si sale viva del choque, gana +1/+1 para siempre, hasta tres veces. En lugar de atacar puede devorar a un Herbívoro o una Cría aliados adyacentes y recuperar toda su Vida. Y pasa Hambre: si no ataca en su turno, pierde 1 de Vida.',
   },
   {
     id: 'hambre',

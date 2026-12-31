@@ -81,6 +81,7 @@ Los cambios se suben **solo** a `origin` (`sefiro888/cronica-de-claude`). El rep
 - Seis criaturas por bando y el comandante aparte: mueve una casilla y comparte Vida con el Nexo (31 dic.).
 - Contraataque solo por delante y diagonales delanteras, sin giro manual (31 dic.).
 - No se despliega en las dos últimas filas enemigas (31 dic.).
+- El premio por matar se cobra después del contragolpe y solo si la unidad sigue en pie (31 dic.).
 - En el Atlas, los treinta pueblos ocupan un espacio parecido (31 dic.).
 - No publicar cambios nuevos sin que él lo autorice (31 dic.). Se guarda en local y se le pregunta.
 - Ningún ataque a cualquier distancia (el alcance máximo hoy es 3).

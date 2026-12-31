@@ -937,6 +937,10 @@ interface DamageOutcome {
   readonly dealt: number;
   /** Vida que le quedaba justo antes del golpe: `dealt - healthBefore` es el exceso. */
   readonly healthBefore: number;
+  /** Lo recibió quien la protegía por Juramento, no ella. */
+  readonly redirected?: true;
+  /** Cayó una presa y su Saqueo está sin cobrar (`lootLater`). */
+  readonly lootPending?: boolean;
 }
 
 /**
@@ -999,6 +1003,48 @@ const grantChampionGesta = (state: MatchState, pieceId: string, ignoreTurnLimit 
   return next;
 };
 
+/**
+ * Saqueo: solo en el turno propio y por daño atribuible a una carta
+ * controlada; cada copia activa su habilidad una vez por turno.
+ *
+ * Aparte de `damagePieceDetailed` porque en un choque se cobra después del
+ * contragolpe: el escudo del botín paraba la respuesta de la propia presa.
+ */
+const lootFor = (state: MatchState, sourceOwner: PlayerId): MatchState => {
+  let next = state;
+  const looters = next.board.filter((piece) => piece.owner === sourceOwner
+    && piece.corsairLootUsedTurn !== next.turn
+    && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive'
+      && CORSAIR_LOOT.includes(effect.id)));
+  if (looters.length) {
+    next = withPlayer(next, sourceOwner, { ...next.players[sourceOwner], corsairLootActivatedTurn: next.turn });
+    for (const looter of looters) {
+      if (next.phase === 'finished') break;
+      const ability = pieceDefinition(looter)?.effects.find((effect) => effect.kind === 'passive'
+        && CORSAIR_LOOT.includes(effect.id));
+      if (!ability || ability.kind !== 'passive') continue;
+      next = updatePiece(next, looter.instanceId, (piece) => ({ ...piece, corsairLootUsedTurn: next.turn }));
+      if (ability.id === 'corsair-loot-draw') next = resolveDrawAndDiscard(next, sourceOwner, 1, 0);
+      if (ability.id === 'corsair-loot-shield') {
+        const previousShield = next.board.find((piece) => piece.instanceId === looter.instanceId)?.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0;
+        next = updatePiece(next, looter.instanceId, (piece) => ({ ...piece, statuses: [
+          ...piece.statuses.filter((status) => status.kind !== 'shielded'),
+          { kind: 'shielded', amount: Math.max(1, piece.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0) },
+        ] }));
+        if (previousShield < 1) next = enqueue(next, { type: 'shield', actorId: looter.instanceId, targetId: looter.instanceId, amount: 1, effectId: 'water-shield', durationMs: 260 });
+      }
+      if (ability.id === 'corsair-loot-ally-attack') next = queueDecision(next, sourceOwner, looter.cardId, { kind: 'ally', remaining: 1,
+        optional: false, reason: 'ally-attack', amount: ability.value ?? 1, excludePieceId: looter.instanceId });
+      if (ability.id === 'corsair-loot-scry') next = queueScry(next, sourceOwner, looter.cardId, ability.value ?? 1, looter.instanceId);
+      if (ability.id === 'corsair-loot-nexus') {
+        const looterCard = pieceDefinition(looter);
+        if (looterCard) next = damageEnemyNexus(next, sourceOwner, 1, looterCard, looter.instanceId);
+      }
+    }
+  }
+  return next;
+};
+
 const damagePieceDetailed = (
   state: MatchState,
   pieceId: string,
@@ -1017,7 +1063,10 @@ const damagePieceDetailed = (
   loseHealthDirectly?: true,
   /** El golpe ya viene desviado por un Juramento: no se desvía otra vez, aunque dos Campeones se protejan entre sí. */
   byOath?: true,
+  /** El golpe de un choque: el Saqueo espera a que responda la defensora. */
+  lootLater?: true,
 ): DamageOutcome => {
+  let lootPending = false;
   const target = state.board.find((piece) => piece.instanceId === pieceId);
   if (!target || amount <= 0) return { state, dealt: 0, healthBefore: target?.currentHealth ?? 0 };
   // Juramento (Campeones del Alba): si una unidad tiene un protector adyacente,
@@ -1025,12 +1074,12 @@ const damagePieceDetailed = (
   const protector = !loseHealthDirectly && !byOath ? oathProtectorFor(target, state.board) : undefined;
   if (protector) {
     const aldricReduction = speaksAs(protector, 'ser-aldric-escudo-de-la-puerta') && isLegend(protector) ? 1 : 0;
-    const outcome = damagePieceDetailed(state, protector.instanceId, amount - aldricReduction, sourceOwner, effectId, origin, sourceCard, retaliation, undefined, true);
+    const outcome = damagePieceDetailed(state, protector.instanceId, amount - aldricReduction, sourceOwner, effectId, origin, sourceCard, retaliation, undefined, true, lootLater);
     let nextState = outcome.state;
     if (outcome.dealt > 0 && nextState.board.some((piece) => piece.instanceId === protector.instanceId)) {
       nextState = grantChampionGesta(nextState, protector.instanceId);
     }
-    return { ...outcome, state: nextState };
+    return { ...outcome, state: nextState, redirected: true };
   }
   if (sourceOwner && sourceCard?.type === 'instant' && sourceCard.subtype === 'Cataclismo') {
     amount += state.board.filter((piece) => piece.owner === sourceOwner && speaksAs(piece, 'maestranza-de-artilleria')).length;
@@ -1320,40 +1369,10 @@ const damagePieceDetailed = (
       next = withPlayer(next, sourceOwner, { ...next.players[sourceOwner], commanderKillHealUsedThisTurn: true });
       next = healNexus(next, sourceOwner, 1);
     }
-    // Saqueo solo se dispara en el turno propio por daño atribuible a una
-    // carta controlada; cada copia activa su habilidad una vez por turno.
     if (dyingDefinition?.type === 'unit' && sourceOwner && sourceCard
       && sourceOwner !== target.owner && sourceOwner === next.activePlayer) {
-      const looters = next.board.filter((piece) => piece.owner === sourceOwner
-        && piece.corsairLootUsedTurn !== next.turn
-        && pieceDefinition(piece)?.effects.some((effect) => effect.kind === 'passive'
-          && CORSAIR_LOOT.includes(effect.id)));
-      if (looters.length) {
-        next = withPlayer(next, sourceOwner, { ...next.players[sourceOwner], corsairLootActivatedTurn: next.turn });
-        for (const looter of looters) {
-          if (next.phase === 'finished') break;
-          const ability = pieceDefinition(looter)?.effects.find((effect) => effect.kind === 'passive'
-            && CORSAIR_LOOT.includes(effect.id));
-          if (!ability || ability.kind !== 'passive') continue;
-          next = updatePiece(next, looter.instanceId, (piece) => ({ ...piece, corsairLootUsedTurn: next.turn }));
-          if (ability.id === 'corsair-loot-draw') next = resolveDrawAndDiscard(next, sourceOwner, 1, 0);
-          if (ability.id === 'corsair-loot-shield') {
-            const previousShield = next.board.find((piece) => piece.instanceId === looter.instanceId)?.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0;
-            next = updatePiece(next, looter.instanceId, (piece) => ({ ...piece, statuses: [
-              ...piece.statuses.filter((status) => status.kind !== 'shielded'),
-              { kind: 'shielded', amount: Math.max(1, piece.statuses.find((status) => status.kind === 'shielded')?.amount ?? 0) },
-            ] }));
-            if (previousShield < 1) next = enqueue(next, { type: 'shield', actorId: looter.instanceId, targetId: looter.instanceId, amount: 1, effectId: 'water-shield', durationMs: 260 });
-          }
-          if (ability.id === 'corsair-loot-ally-attack') next = queueDecision(next, sourceOwner, looter.cardId, { kind: 'ally', remaining: 1,
-            optional: false, reason: 'ally-attack', amount: ability.value ?? 1, excludePieceId: looter.instanceId });
-          if (ability.id === 'corsair-loot-scry') next = queueScry(next, sourceOwner, looter.cardId, ability.value ?? 1, looter.instanceId);
-          if (ability.id === 'corsair-loot-nexus') {
-            const looterCard = pieceDefinition(looter);
-            if (looterCard) next = damageEnemyNexus(next, sourceOwner, 1, looterCard, looter.instanceId);
-          }
-        }
-      }
+      if (lootLater) lootPending = true;
+      else next = lootFor(next, sourceOwner);
     }
     // Samsara: cuenta de muertes propias del turno (Asceta, Avatar, Karma) +
     // pasiva de Indrayani (la primera muerte propia de cada turno roba 1) +
@@ -1442,7 +1461,7 @@ const damagePieceDetailed = (
   }
   if (target.currentHealth - finalAmount > 0) next = growAfterSurvivingHit(next, pieceId);
   if (target.currentHealth - finalAmount > 0 && !loseHealthDirectly) next = leaderAfterHit(next, pieceId, LEADER_TOOLS);
-  return { state: target.currentHealth - finalAmount <= 0 ? stabilizeFormation(next) : next, dealt: finalAmount, healthBefore: target.currentHealth };
+  return { lootPending, state: target.currentHealth - finalAmount <= 0 ? stabilizeFormation(next) : next, dealt: finalAmount, healthBefore: target.currentHealth };
 };
 
 /** Heredero del Asta Rota: la primera vez cada turno que recibe daño y sobrevive, +1/+1 permanente. */
@@ -3865,7 +3884,7 @@ const arenaOfChallenges = (state: MatchState, attacker: BoardPiece, defender: Bo
     && pieceDefinition(arena)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'horde-arena')) ? 1 : 0;
 
 /** «Cuando destruye una unidad…»: lo que cobra quien la derriba en combate, ataque o se defienda. */
-const rewardKill = (state: MatchState, killer: BoardPiece, card: CardDefinition): MatchState => {
+const rewardKill = (state: MatchState, killer: BoardPiece, card: CardDefinition, rehearsal = false): MatchState => {
   let next = state;
   for (const effect of card.effects) {
     if (next.phase === 'finished') return next;
@@ -3876,6 +3895,7 @@ const rewardKill = (state: MatchState, killer: BoardPiece, card: CardDefinition)
       next = updatePiece(next, killer.instanceId, (piece) => ({ ...piece, killDrawUsedTurn: next.turn }));
       next = resolveDrawAndDiscard(next, killer.owner, 1, 0);
     } else if (effect.id === 'kill-random-ally-damage') {
+      if (rehearsal) continue;
       const allies = next.board.filter((piece) => piece.owner === killer.owner && pieceDefinition(piece)?.type === 'unit').sort((a, b) => a.instanceId.localeCompare(b.instanceId));
       if (!allies.length) continue;
       const random = nextRandom(next.combatRandomState ?? deriveSeed(next.seed, 733));
@@ -4389,6 +4409,17 @@ export const attackPiece = (state: MatchState, playerId: PlayerId, attackerId: s
   return result.ok ? success(afterAttacking(result.state, attackerId)) : result;
 };
 
+/** Lo que pasó en un choque, para contarlo en la vista previa sin rehacer las cuentas. */
+interface ClashReport {
+  evades: boolean;
+  sinks: boolean;
+  /** Daño que llegó a la Vida de la defensora, sumando lo que hiere antes del golpe. */
+  toDefender: number;
+  /** Daño que devolvieron la defensora y quienes la guardan. */
+  toAttacker: number;
+  overkill: number;
+}
+
 const resolveAttackOnPiece = (
   state: MatchState,
   playerId: PlayerId,
@@ -4402,6 +4433,21 @@ const resolveAttackOnPiece = (
   if (!attacker || !defender) return fail(state, 'piece-not-found', 'El atacante o el objetivo no existe.');
   if (attacker.owner !== playerId) return fail(state, 'not-owner', 'No controlas al atacante.');
   if (!canAttackPiece(state, attacker, defender)) return fail(state, 'cannot-attack', 'El objetivo no está al alcance.');
+  return clash(state, attacker, defender);
+};
+
+/**
+ * El choque en sí, ya validado. Lo usan el ataque real y su vista previa:
+ * mientras la previsión rehacía las cuentas por su lado, cada carta que hería
+ * o curaba a mitad del golpe le hacía anunciar mal quién moría.
+ *
+ * Con `report` es un ensayo: no se resuelve nada al azar, para que apuntar
+ * con el ratón no chive lo que saldrá.
+ */
+const clash = (state: MatchState, attacker: BoardPiece, defender: BoardPiece, report?: ClashReport): ActionResult => {
+  const playerId = attacker.owner;
+  const attackerId = attacker.instanceId;
+  const defenderId = defender.instanceId;
   const card = pieceDefinition(attacker);
   if (!card || card.attack === undefined) return fail(state, 'cannot-attack', 'La carta no puede atacar.');
   const amount = computeAttackAmount(state, attacker, card, defender);
@@ -4423,9 +4469,11 @@ const resolveAttackOnPiece = (
   if (next.phase === 'finished') return success(next);
   const melee = effectiveAttackRange(state, attacker, card) === 1;
   next = strikeFirst(next, attacker, defender, melee);
+  if (report) report.toAttacker += attacker.currentHealth - (next.board.find((piece) => piece.instanceId === attackerId)?.currentHealth ?? 0);
   if (!next.board.some((piece) => piece.instanceId === attackerId)) return success(next);
   const escape = evasionCell(next, defender);
   if (escape) {
+    if (report) report.evades = true;
     next = updatePiece(next, defenderId, (piece) => ({ ...piece, position: escape, colososTriggeredOnTurn: state.turn }));
     return success(enqueue(next, { type: 'move', actorId: defenderId, from: defender.position, to: escape,
       effectId: 'colosos-evade', durationMs: 320 }));
@@ -4433,12 +4481,15 @@ const resolveAttackOnPiece = (
   // Artillero de la Bruma: desde Niebla, 1 de daño antes del daño de combate.
   const mistVolley = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'corsair-mist-precombat-damage');
   if (fromMist && mistVolley?.kind === 'passive') {
-    next = damagePiece(next, defenderId, mistVolley.value ?? 1, playerId, card.vfx.impactEffect, attacker.position, card);
+    const volley = damagePieceDetailed(next, defenderId, mistVolley.value ?? 1, playerId, card.vfx.impactEffect, attacker.position, card);
+    next = volley.state;
+    if (report && !volley.redirected) report.toDefender += volley.dealt;
     if (next.phase === 'finished' || !next.board.some((piece) => piece.instanceId === defenderId)) return success(next);
   }
   const defenderPosition = defender.position;
   const defenderCard = pieceDefinition(defender);
   if (attackSinksDefender(state, attacker, defender)) {
+    if (report) report.sinks = true;
     return success(enqueue(stabilizeFormation(sinkUnit(next, defender)), { type: 'spell', actorId: attackerId, targetId: defenderId, to: defender.position, cardId: card.id, effectId: 'kalevala-canto', durationMs: 400 }));
   }
   // La que defiende solo responde cuerpo a cuerpo y si tiene Ataque (las
@@ -4449,17 +4500,20 @@ const resolveAttackOnPiece = (
   const strikeBack = (current: MatchState): MatchState => {
     if (!answers || defenderCard?.attack === undefined) return current;
     const retaliation = retaliationAttack(state, current, defender, initiative);
-    const answered = damagePieceDetailed(current, attackerId, Math.max(0, retaliation - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true).state;
+    const reply = damagePieceDetailed(current, attackerId, Math.max(0, retaliation - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true);
+    const answered = reply.state;
+    if (report && !reply.redirected) report.toAttacker += reply.dealt;
     // «Cuando destruye una unidad» vale también para quien la destruye al defenderse y sigue en pie.
     return answered.phase !== 'finished' && !answered.board.some((piece) => piece.instanceId === attackerId)
-      && answered.board.some((piece) => piece.instanceId === defenderId) ? rewardKill(answered, defender, defenderCard) : answered;
+      && answered.board.some((piece) => piece.instanceId === defenderId) ? rewardKill(answered, defender, defenderCard, Boolean(report)) : answered;
   };
   if (initiative < 0) {
     next = strikeBack(next);
     if (next.phase === 'finished' || !next.board.some((piece) => piece.instanceId === attackerId && piece.owner === playerId)) return success(next);
   }
-  const hit = damagePieceDetailed(next, defenderId, amount, playerId, card.vfx.impactEffect, attacker.position, card);
+  const hit = damagePieceDetailed(next, defenderId, amount, playerId, card.vfx.impactEffect, attacker.position, card, undefined, undefined, undefined, true);
   next = hit.state;
+  if (report && !hit.redirected) report.toDefender += hit.dealt;
   if (next.phase === 'finished') return success(next);
   // Vínculo vital: el Nexo propio se cura por el daño que llegó de verdad, no
   // por el anunciado — escudos y reducciones lo recortan antes.
@@ -4483,6 +4537,7 @@ const resolveAttackOnPiece = (
   // enemigo. Solo cuenta el exceso real sobre la Vida que le quedaba.
   const overkill = hit.dealt - hit.healthBefore;
   if (overkill > 0 && hasPierce(state, attacker)) {
+    if (report) report.overkill = overkill;
     const enemyId = opponentOf(playerId);
     const pierced = damageNexus(next, enemyId, overkill, playerId, attackerId, card, true);
     next = pierced.state;
@@ -4495,11 +4550,23 @@ const resolveAttackOnPiece = (
       return success(next);
     }
   }
-  // Carroñero del Osario: cobrar una pieza le devuelve algo al Nexo. Es el
-  // primer disparador de «cuando destruye» del juego, así que se comprueba
-  // aquí, donde ya se sabe si la defensora sigue en el tablero.
   const defensoraCayo = !next.board.some((piece) => piece.instanceId === defenderId);
-  if (defensoraCayo && defenderCard?.type === 'unit') {
+  // Aturdir: la superviviente no podrá atacar en su próximo turno (sí moverse).
+  if (
+    hit.dealt > 0
+    && card.keywords.includes('stun')
+    && next.board.some((piece) => piece.instanceId === defenderId)
+  ) next = stunPiece(next, defenderId, playerId);
+  // Combate cuerpo a cuerpo: la defensora devuelve daño igual a su propio
+  // Ataque. Con iniciativa a favor de la atacante solo si sigue en pie.
+  if (initiative === 0 || (initiative > 0 && next.board.some((piece) => piece.instanceId === defenderId))) next = strikeBack(next);
+  if (next.phase === 'finished') return success(next);
+  // Los premios por matar se cobran DESPUÉS del intercambio y solo si la que
+  // mató sigue en pie (decisión del propietario, 31 dic. 2026). Antes cada
+  // pueblo iba por su lado: la Gesta y la presa del depredador llegaban antes
+  // de la respuesta y salvaban a la atacante; la cura de Colosos, después.
+  if (hit.lootPending) next = lootFor(next, playerId);
+  if (defensoraCayo && defenderCard?.type === 'unit' && next.board.some((piece) => piece.instanceId === attackerId)) {
     if (isAlbaChampion(card)) {
       next = grantChampionGesta(next, attackerId);
       const updated = next.board.find((p) => p.instanceId === attackerId);
@@ -4512,23 +4579,11 @@ const resolveAttackOnPiece = (
         next = healPiece(next, ally.instanceId, 2);
       }
     }
-  }
-  if (defensoraCayo && defenderCard?.type === 'unit' && hit.dealt >= hit.healthBefore
-    && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-predation')) {
-    next = updatePiece(next, attackerId, grantPredation);
-  }
-  if (defensoraCayo && defenderCard?.type === 'unit') next = rewardKill(next, attacker, card);
-  // Aturdir: la superviviente no podrá atacar en su próximo turno (sí moverse).
-  if (
-    hit.dealt > 0
-    && card.keywords.includes('stun')
-    && next.board.some((piece) => piece.instanceId === defenderId)
-  ) next = stunPiece(next, defenderId, playerId);
-  // Combate cuerpo a cuerpo: la defensora devuelve daño igual a su propio
-  // Ataque. Con iniciativa a favor de la atacante solo si sigue en pie.
-  if (initiative === 0 || (initiative > 0 && next.board.some((piece) => piece.instanceId === defenderId))) next = strikeBack(next);
-  // La presa alimenta DESPUÉS del intercambio: si curase antes, el golpe de vuelta se comería lo recuperado.
-  if (defensoraCayo && defenderCard?.type === 'unit') {
+    if (hit.dealt >= hit.healthBefore && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-predation')) {
+      next = updatePiece(next, attackerId, grantPredation);
+    }
+    next = rewardKill(next, attacker, card, Boolean(report));
+    if (next.phase === 'finished') return success(next);
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-heal-on-kill')) next = healPiece(next, attackerId, 2);
     if (card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-small-prey')
       && (isHatchling(defender) || totalCardCost(CARD_BY_ID[defender.cardId]!) <= 1)) {
@@ -4849,75 +4904,38 @@ export interface AttackPiecePreview {
  * fichas concretas, sin aplicar nada. Pensado para la vista previa al pasar
  * el cursor sobre un objetivo, antes de confirmar el ataque.
  *
- * Reutiliza `computeAttackAmount` y `damagePieceDetailed` — las mismas
- * funciones que usa `attackPiece` para resolver el combate de verdad — así
- * que la cifra que ve el jugador nunca puede desviarse de lo que ocurrirá
- * al confirmar.
+ * Ensaya el choque con `clash`, el mismo que resuelve el ataque de verdad, y
+ * lee cómo queda la mesa: la cifra que ve el jugador no puede desviarse de lo
+ * que ocurrirá al confirmar.
  */
 export const previewAttackPiece = (
   state: MatchState,
   attackerId: string,
   defenderId: string,
 ): AttackPiecePreview | undefined => {
-  const origin = state.board.find((piece) => piece.instanceId === attackerId);
-  const defender = state.board.find((piece) => piece.instanceId === defenderId);
-  if (!origin || !defender) return undefined;
-  const card = pieceDefinition(origin);
-  const defenderCard = pieceDefinition(defender);
-  if (!card || card.attack === undefined) return undefined;
-  // Las placas y la Proa hieren antes del golpe: el resto se calcula con lo que quede de la atacante.
-  const melee = effectiveAttackRange(state, origin, card) === 1;
-  state = strikeFirst(state, origin, defender, melee);
   const attacker = state.board.find((piece) => piece.instanceId === attackerId);
-  const pricked = origin.currentHealth - (attacker?.currentHealth ?? 0);
-  if (!attacker || evasionCell(state, defender)) return {
-    ...(attacker ? { evades: true } : {}), damageToDefender: 0, defenderHealthAfter: defender.currentHealth, defenderDies: false,
-    retaliationToAttacker: pricked, attackerHealthAfter: attacker?.currentHealth ?? 0, attackerDies: !attacker, pierceOverkill: 0,
-  };
-  if (attackSinksDefender(state, attacker, defender)) return {
-    sinksDefender: true, damageToDefender: 0, defenderHealthAfter: defender.currentHealth,
-    defenderDies: false, retaliationToAttacker: pricked, attackerHealthAfter: attacker.currentHealth,
-    attackerDies: false, pierceOverkill: 0,
-  };
-  const amount = computeAttackAmount(state, attacker, card, defender);
-  // Mismo criterio que el combate real: la defensora devuelve el golpe si es
-  // cuerpo a cuerpo, incluso si el ataque recibido la mata (salvo iniciativa).
-  const answers = effectiveAttackRange(state, attacker, card) === 1 && defenderCard?.attack !== undefined && isInFront(defender, attacker.position);
-  const initiative = answers ? initiativeOf(state, attacker, defender) : 0;
-  const strikeBack = (current: MatchState): number => {
-    if (!answers || defenderCard?.attack === undefined) return 0;
-    const raw = retaliationAttack(state, current, defender, initiative);
-    return damagePieceDetailed(current, attackerId, Math.max(0, raw - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defender.position, defenderCard).dealt;
-  };
-  if (initiative < 0) {
-    const first = strikeBack(state);
-    if (first >= attacker.currentHealth) return {
-      damageToDefender: 0, defenderHealthAfter: defender.currentHealth, defenderDies: false,
-      retaliationToAttacker: first + pricked, attackerHealthAfter: 0, attackerDies: true, pierceOverkill: 0,
-    };
-  }
-  const hit = damagePieceDetailed(state, defenderId, amount, attacker.owner, card.vfx.impactEffect, attacker.position, card);
-  const defenderHealthAfter = Math.max(0, defender.currentHealth - hit.dealt);
-  const defenderDies = defenderHealthAfter <= 0;
-  const pierceOverkill = hasPierce(state, attacker) && defenderDies
-    ? Math.max(0, hit.dealt - hit.healthBefore)
-    : 0;
-  const grows = defenderDies && defenderCard?.type === 'unit'
-    && card.effects.some((effect) => effect.kind === 'passive' && effect.id === 'colosos-predation');
-  // Quien pega primero encuentra enfrente a una defensora ya tocada: puede responder con Furor.
-  const answered = initiative > 0 && !defenderDies ? hit.state : state;
-  const previewState = grows ? updatePiece(answered, attackerId, grantPredation) : answered;
-  const retaliationToAttacker = initiative > 0 && defenderDies ? 0 : strikeBack(previewState);
-  const attackerHealthAfter = Math.max(0, (previewState.board.find((piece) => piece.instanceId === attackerId)?.currentHealth ?? attacker.currentHealth) - retaliationToAttacker);
+  const defender = state.board.find((piece) => piece.instanceId === defenderId);
+  if (!attacker || !defender) return undefined;
+  const report: ClashReport = { evades: false, sinks: false, toDefender: 0, toAttacker: 0, overkill: 0 };
+  const result = clash(state, attacker, defender, report);
+  if (!result.ok) return undefined;
+  // Quien cae y resucita en su casilla sigue en el tablero, pero ha caído.
+  const fell = (id: string): boolean => result.state.animations.slice(state.animations.length).some((event) => event.type === 'destroy' && event.targetId === id);
+  const healthAfter = (piece: BoardPiece): number => fell(piece.instanceId) ? 0
+    : Math.max(0, result.state.board.find((entry) => entry.instanceId === piece.instanceId)?.currentHealth ?? 0);
+  const attackerHealthAfter = healthAfter(attacker);
+  const defenderHealthAfter = report.sinks ? defender.currentHealth : healthAfter(defender);
   return {
-    damageToDefender: hit.dealt,
+    ...(report.sinks ? { sinksDefender: true } : {}),
+    ...(report.evades ? { evades: true } : {}),
+    damageToDefender: report.toDefender,
     defenderHealthAfter,
-    defenderDies,
-    retaliationToAttacker: retaliationToAttacker + pricked,
+    defenderDies: defenderHealthAfter <= 0,
+    retaliationToAttacker: report.toAttacker,
     exposedSide: !isInFront(defender, attacker.position),
     attackerHealthAfter,
     attackerDies: attackerHealthAfter <= 0,
-    pierceOverkill,
+    pierceOverkill: report.overkill,
   };
 };
 
