@@ -82,3 +82,10 @@ escena que ya existe a formato vertical 2:3 respetando personaje, postura y colo
 
 Siguen valiendo los dos huecos del vídeo de presentación (`6-barco.mp4` y `7-carga.mp4`).
 Cada clip nuevo sustituye a una ilustración quieta.
+
+## Corrección del 27 de diciembre (manda sobre los bloques 1 y 3)
+
+- Bloque 1: rehacer `oso-otso` (salió con alas; el de la carta no las tiene) y `monolito-viviente` (salió con alas; es un coloso de bloques de piedra).
+- Bloque 3: la lista por pueblos de arriba estaba mal. Faltan estas 61 láminas verticales (hoy son copia del cuadrado):
+
+`altar-de-los-doce`, `ancestro-del-bosque`, `arcangel-del-veredicto`, `arquitecta-del-vacio`, `bastion-marmoreo`, `bendicion-escudo`, `berserker-ignivoro`, `biblioteca-sumergida`, `borran-yunque-vivo`, `caminante-umbral`, `carronero-del-osario`, `centauros-heraldo-de-las-tribus`, `centinela-solar`, `colapso-dimensional`, `coloso-de-escoria`, `columna-luz`, `corazon-del-manantial`, `cripta-olvidada`, `custodio-del-solsticio`, `devorador-de-ecos`, `diezmo-de-sangre`, `draco-magma`, `enanos-cerco-de-escudos`, `erupcion-volcanica`, `escudera-del-alba`, `faro-de-la-fractura`, `forja-carmesi`, `garza-de-escarcha`, `guadana-espectral`, `guardabosques-tenaz`, `guardian-escarchado`, `heraldo-de-la-ruina`, `heraldo-fractura`, `heraldo-juicio`, `infiltrado-volcanico`, `laberinto`, `lancero-alba`, `lanza-de-obsidiana`, `lluvia-ceniza`, `mago-celestial`, `manada-en-celo`, `marnak-raiz-profunda`, `mausoleo-hambriento`, `minotauros-guerrero-del-umbral`, `muro-de-plegarias`, `oren-el-tercer-luto`, `pira-de-los-caidos`, `portal-inestable`, `ritual-sanguino`, `sabueso-tumba`, `sacerdote-carrona`, `salto-de-umbral`, `senor-osario`, `senora-de-la-mortaja`, `sentencia-solar`, `sialu-lengua-de-hielo`, `silencio-prismatico`, `singularidad`, `tejedor-entropia`, `veyra-espada-consagrada`, `zeph-sin-orilla`.

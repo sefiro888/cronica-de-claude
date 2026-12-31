@@ -25,6 +25,44 @@ el Nexo rival. Contra la IA o contra un amigo por internet.
 
 Las reglas completas están en **[GAME_RULES.md](GAME_RULES.md)**.
 
+## Cómo está el proyecto (27 de diciembre de 2026)
+
+**Funciona y está publicado:** el juego completo descrito arriba.
+
+| Zona | Estado |
+| --- | --- |
+| Equilibrio | Cerrado el 26 de diciembre: 27 de 28 pueblos ganan entre el 40 y el 60 % (ordenador contra ordenador) |
+| Duelo por internet | Activo, con Supabase gratuito. Si no conecta, mirar si el proyecto se ha pausado por falta de uso |
+| Imágenes | Faltan 22 láminas del bestiario y 62 láminas grandes |
+| Bestiario del Atlas | Apagado hasta tener sus láminas |
+
+Lo último guardado puede no estar publicado todavía: `git log origin/main..HEAD`.
+
+## Trabajar con varias IA
+
+Todas usan esta carpeta, **de una en una**.
+
+| Archivo | Para qué |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | las normas, iguales para todas |
+| [docs/TAREAS.md](docs/TAREAS.md) | qué falta y quién lo hace |
+| [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md) | portada corta: cómo está y trampas conocidas; lo antiguo, en `docs/historia` |
+| [buzon/](buzon/LEEME.md) | donde se dejan los modelos y material descargado |
+
+Para empezar un turno basta con decirle: «Lee AGENTS.md y haz tus tareas».
+
+### Dónde está cada cosa
+
+| Carpeta | Contenido |
+| --- | --- |
+| `src/game` | las reglas, las cartas y la IA rival |
+| `src/battle` | el tablero en 3D, escenarios y animaciones |
+| `src/pages`, `src/components` | pantallas y botones |
+| `public/assets` | arte y sonido que usa el juego |
+| `docs` | notas, encargos y diseños |
+| `e2e` | pruebas en navegador |
+| `tools` | utilidades (`tools/local` solo existe en este equipo) |
+
 ## Trabajar en el proyecto
 
 Hace falta Node 20.19 o posterior.
@@ -55,7 +93,7 @@ gratuito). Sin sus dos claves, el resto del juego funciona igual.
 | añadir o cambiar cartas y comandantes | [CARD_DATA_GUIDE.md](CARD_DATA_GUIDE.md) |
 | tocar una animación | [ANIMATION_SYSTEM.md](ANIMATION_SYSTEM.md) |
 | tocar un escenario | [SCENARIO_GUIDE.md](SCENARIO_GUIDE.md) |
-| ver qué queda por hacer | [Plan de acción](docs/PLAN-DE-ACCION-UNICO-2026-12-23.md) |
+| ver qué queda por hacer | [Tareas](docs/TAREAS.md) y [plan de acción](docs/PLAN-DE-ACCION-UNICO-2026-12-23.md) |
 
 ### Publicar
 

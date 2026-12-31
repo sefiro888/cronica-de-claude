@@ -45,3 +45,8 @@ tools/intro/__pycache__/
 
 # Las capturas WebGL dependen del controlador local.
 /e2e/escenarios-referencia.spec.ts-snapshots/
+
+# Buzón del propietario: se versionan las fichas, no lo descargado.
+buzon/**
+!buzon/**/
+!buzon/**/*.md

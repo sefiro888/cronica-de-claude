@@ -1,9 +1,93 @@
-# Guía de trabajo del repositorio
+# Instrucciones para cualquier IA (Claude, Codex, Gemini u otra)
 
-**Si acabas de llegar, empieza por «Traspaso vigente» en `docs/ESTADO-Y-SIGUIENTE.md`.**
-Ahí está el estado real del proyecto, las trampas que ya han costado tiempo y
-una lista de ideas de mejora de la que puedes tirar. Este archivo son las
-reglas; aquel es el mapa.
+Este es el único archivo de normas. `CLAUDE.md` y `GEMINI.md` solo remiten aquí:
+si cambia una regla, se cambia aquí.
+
+## La regla que no se salta: cada paso queda apuntado
+
+Vale para toda IA y para cualquier cambio, por pequeño que sea, **sin que el
+propietario tenga que pedirlo**.
+
+Al terminar **cada paso** (no solo al final del turno: los usos se pueden acabar
+en cualquier momento):
+
+| Qué pasó | Dónde se apunta, siempre en los mismos documentos |
+| --- | --- |
+| Se hizo o cambió algo | nota arriba de «Notas recientes» en `docs/ESTADO-Y-SIGUIENTE.md` |
+| Cambió cómo está el juego | sección «Cómo está hoy» del mismo archivo |
+| Tarea nueva, terminada o cambiada | `docs/TAREAS.md` |
+| Decisión del propietario | «Decisiones vigentes», en este archivo |
+| Un error que costó tiempo | «Trampas», en la portada del estado |
+
+Cada nota, en pocas líneas y en lenguaje claro para la IA siguiente: fecha, quién,
+qué cambió, qué se probó, si está guardado y publicado, y qué falta.
+
+**Orden:** no crear otros diarios, resúmenes ni listas de pendientes sueltos. Se
+corrige lo que haya quedado viejo en vez de añadir algo que lo contradiga.
+
+## Cómo se trabaja: la misma carpeta, por turnos
+
+Todas las IA trabajan en esta carpeta (`Cronicas-Nexo-copia-2026-12-08`) y en la
+rama `main`, **de una en una**. El propietario abre una, termina y abre otra.
+Nunca dos a la vez. Si el propietario quiere trabajo en paralelo, la segunda va en
+una copia y rama propias, y no publica.
+
+### Al empezar tu turno
+
+1. `git status` y `git log --oneline -10`: qué dejó el anterior.
+2. Lee las notas de arriba de [docs/ESTADO-Y-SIGUIENTE.md](docs/ESTADO-Y-SIGUIENTE.md).
+   Para saber cómo va el juego basta esa portada. **No leas `docs/historia/`** salvo
+   que necesites saber por qué se hizo algo concreto, y entonces busca solo esa parte.
+3. Lee [docs/TAREAS.md](docs/TAREAS.md) y coge solo lo tuyo o lo que te pida el propietario.
+4. Si hay cambios sin guardar que no son tuyos, **no los borres ni los deshagas**:
+   mira en las notas de qué son y pregunta si no está claro.
+
+### Al terminar tu turno (también si te quedas sin usos: hazlo por bloques)
+
+1. Deja el juego funcionando.
+2. Guarda con un commit lo terminado. Lo que sea prueba o quede a medias, sin
+   commit y **explicado en las notas**.
+3. Añade arriba de `docs/ESTADO-Y-SIGUIENTE.md`: fecha, quién, qué cambió,
+   decisiones del propietario, pruebas pasadas, qué está publicado y qué falta.
+4. Actualiza `docs/TAREAS.md`.
+5. El estado se mantiene corto (unas 200 líneas): lo antiguo pasa a `docs/historia/`.
+
+No dependas de haber visto el chat de otra IA: lo que no está escrito no existe.
+
+### Publicar
+
+Subir a `origin main` publica el juego para todo el mundo. Solo después de pasar
+toda la verificación de abajo. Por defecto publica Claude; las demás guardan en
+local salvo que el propietario pida otra cosa. **Nunca** se sube nada al remoto
+`cronicas-nube`.
+
+Los cambios se suben **solo** a `origin` (`sefiro888/cronica-de-claude`). El repositorio
+`cronicas-nexo-copia-2026-12-27` es una copia de seguridad: no se trabaja ni se sube nada allí.
+
+## Cómo tratar al propietario
+
+- Todo en español y explicado sencillo: qué es, para qué sirve y qué notará al jugar.
+- Juega en una ventana de unos 975×810: prueba también a ese tamaño.
+- Las decisiones de diseño y de contenido son suyas. Si dudas, pregunta.
+
+## Decisiones vigentes del propietario
+
+- Solo PC. Sin traducción al inglés. Sin facción Enjambre.
+- El juego se cierra en 30 pueblos: los dos últimos son Licántropos y Genios (28 dic.).
+- La cámara y el tamaño del tablero se quedan como están: se probó ampliarlo y no lo quiso (29 dic.).
+- Modelos 3D y gato guerrero: aparcados (31 dic.). No seguir con ello ni proponerlo salvo que él lo pida.
+- En el tablero, la carta se ve tal cual: sin marcos, bordes ni ribetes 3D.
+- Mano nueva solo cuando no queda ninguna carta, y de 5. No llenar el tablero.
+- Ningún ataque a cualquier distancia (el alcance máximo hoy es 3).
+- No equilibrar abaratando criaturas: se arregla el mazo o la IA.
+- Las ilustraciones las hacen Codex, Gemini o ChatGPT; los vídeos, Gemini. No se
+  hace arte nuevo recortando cartas.
+- Supabase solo en plan gratuito.
+
+## Modelos 3D y material nuevo
+
+El propietario deja lo que baja en [buzon/](buzon/LEEME.md), con su ficha.
+**Sin autor y licencia comprobados, un modelo no se publica.**
 
 ## Qué es esto
 
@@ -35,6 +119,8 @@ versión móvil se olvida para siempre.** No se diseña, prueba, corrige ni prop
 nada para móvil o pantallas táctiles. Se comprueba a 1920×1080 y 1366×768. El
 código móvil que ya existe se deja quieto, y sus pruebas (`e2e/*mobile*`) quedan
 fuera de la batería en `playwright.config.ts`.
+
+Además, el propietario juega en una ventana de unos 975×810: compruébalo también.
 
 ## Marcos de facciones nuevas
 
