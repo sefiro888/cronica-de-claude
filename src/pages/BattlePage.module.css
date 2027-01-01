@@ -73,7 +73,7 @@
 .leftPanel .panelSection:last-child { border-bottom: 0; }
 .rightPanel { bottom: 12px; }
 .rightPanel { right: 12px; display: flex; flex-direction: column; }
-.rightPanel[data-context-empty] { bottom: auto; }
+.rightPanel[data-context-empty] { bottom: auto; max-height: calc(100% - 24px); }
 .panelSection { padding: 15px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .gateControls { padding: 12px 15px; border-top: 1px solid #765e38; color: #eadbb8; background: linear-gradient(145deg, #292016, #11151d); }
 .gateControls h3 { margin: 0; color: #f3ce86; font-size: 14px; }
@@ -192,7 +192,8 @@
 .devourChoices button:hover, .devourChoices button:focus-visible { background: #54321f; outline: 2px solid #f6d58c; outline-offset: 1px; }
 
 /* Botón de turno: placa rúnica compacta con estados claros. */
-.turnDock { padding: 12px 14px 14px; border-top: 1px solid rgba(255,255,255,.07); }
+.turnDock { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; padding: 12px 14px 14px; border-top: 1px solid rgba(255,255,255,.07); }
+.turnDock > * { flex-shrink: 0; }
 .undoMove {
   width: 100%;
   height: 30px;
@@ -301,7 +302,6 @@
 }
 .handToggle:hover { color: var(--gold-bright); border-color: var(--gold); }
 .handToggle:focus-visible { outline: 2px solid #fff1b8; outline-offset: 2px; }
-.hints { position: absolute; right: 16px; bottom: 10px; color: #63615b; font-size: 9px; letter-spacing: .04em; pointer-events: none; }
 
 /* Carta fantasma que sigue al cursor al arrastrarla al tablero. Sin
    pointer-events: si los capturara, el tablero dejaría de recibir el
@@ -836,7 +836,6 @@
   /* Recoger y desplegar la mano es lo que más se pulsa de toda la batalla:
      en móvil sube a 40 px, y el carril recogido crece con él. */
   .handToggle { min-height: 40px; padding: 4px 22px; font-size: 11px; top: -20px; }
-  .hints { display: none; }
   /* 30 px se quedaban cortos para el pulgar; a 40 hay que reespaciarlos o se
      solapan entre ellos. */
   .helpButton, .glossaryButton, .photoModeButton { top: auto; bottom: 206px; width: 40px; height: 40px; font-size: 17px; }
@@ -879,10 +878,10 @@
 }
 @keyframes powerAim { 50% { background: rgba(215,180,103,.1); } }
 .powerHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.powerHead strong { font-family: var(--display, Georgia, serif); font-size: 13px; color: #f0e8d6; }
+.powerName { font-family: var(--display, Georgia, serif); color: #f0e8d6; }
 .powerCost { display: flex; gap: 4px; }
 .powerCost span {
-  display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+  display: grid; place-items: center; min-width: 18px; min-height: 18px; padding: 0 4px;
   border-radius: 9px; background: rgba(255,255,255,.12); color: #e8e2d4; font-size: 11px; font-weight: 700;
 }
 .powerCost span[data-faction='fury'] { background: rgba(224,74,46,.5); }
@@ -896,6 +895,18 @@
 @media (prefers-reduced-motion: reduce) {
   .commanderPower[data-aiming='true'] { animation: none; }
 }
+
+/* Dónde está el comandante y sus dos órdenes: juntas y cortas, para que debajo quepa el poder único. */
+.commanderTrial { display: grid; gap: 2px; margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.07); color: #c5c0b5; font-size: 12px; line-height: 1.4; }
+.commanderTrial > strong { color: #f0e8d6; }
+.commanderMove { width: 100%; min-height: 32px; margin-top: 5px; padding: 5px 6px; border: 1px solid #bfa26670; background: linear-gradient(125deg, #a68a391b, #171a2133); color: #ecdfbf; font: 600 12px/1.25 system-ui, sans-serif; cursor: var(--cursor-press, pointer); transition: background .15s ease, border-color .15s ease; }
+.commanderMove:hover:not(:disabled) { border-color: var(--gold); background: rgba(215,180,103,.16); }
+.commanderMove:focus-visible { outline: 2px solid #fff1b8; outline-offset: 1px; }
+.commanderMove:disabled { color: #9a9384; border-color: #8a79513f; cursor: var(--cursor-rest, default); }
+.commanderHelp { margin-top: 9px; color: #c5c0b5; font-size: 12px; line-height: 1.45; }
+.commanderHelp summary { color: #d9c48f; cursor: var(--cursor-press, pointer); }
+.commanderHelp summary:hover, .commanderHelp summary:focus-visible { color: #ffe3a3; }
+.commanderHelp p { margin: 6px 0 0; }
 
 /* Objetivos del poder del comandante. */
 .powerTargets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -923,8 +934,8 @@
 .commanderSigil { --sigil-size: 45px; position: absolute; right: 5px; bottom: -11px; z-index: 1; filter: drop-shadow(0 3px 5px #000); }
 .commanderIdentity { padding-right: 22px; }
 .commanderIdentity strong { color: #f2e6cf; font-size: 19px; font-weight: 500; line-height: 1.15; }
-.commanderIdentity small { color: #b7aa91; font-size: 9px; line-height: 1.5; letter-spacing: .06em; }
-.commanderRules { color: #c5c0b5; font-size: 11px; line-height: 1.55; }
+.commanderIdentity small { color: #c9bda4; font-size: 12px; line-height: 1.35; text-transform: none; }
+.commanderRules { color: #c5c0b5; font-size: 12px; line-height: 1.42; }
 .lifeRow > span:first-child { color: #b7b0a3; font-size: 11px; }
 .life { display: inline-flex; align-items: center; gap: 5px; font-size: 25px; font-variant-numeric: tabular-nums; }
 .life svg { width: 14px; }
@@ -936,13 +947,13 @@
 .commanderPower { position: relative; padding: 10px; gap: 7px; background: linear-gradient(125deg, #a68a391b, #171a2133); border-color: #bfa26670; border-left-width: 1px; }
 .commanderPower:disabled { opacity: 1; color: #aaa395; border-color: #8a79513f; }
 .commanderPower[data-used='true'] { opacity: .72; }
-.powerCaption { color: #ac9b78; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
-.powerHead { display: grid; grid-template-columns: 1fr; gap: 7px; }
-.powerHead strong { font-size: 15px; font-weight: 500; line-height: 1.2; }
+.powerCaption { color: #c0ae88; font-size: 12px; line-height: 1.3; }
+.powerHead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 7px; }
+.powerName { font-size: 15px; font-weight: 500; line-height: 1.2; }
 .powerCost { flex-wrap: wrap; }
 .powerCost span { border: 1px solid #d9c7954d; border-radius: 2px; background: #0003; }
 .powerCost span[data-faction] { color: #eee4d0; border-color: color-mix(in srgb, var(--resource-color) 65%, transparent); background: color-mix(in srgb, var(--resource-color) 25%, #11151d); }
-.commanderPower small { color: #bcb6aa; font-size: 10.5px; line-height: 1.5; }
+.commanderPower small { color: #c5bfb2; font-size: 12px; line-height: 1.4; }
 .context h3 { color: #f0e3ca; font-size: 20px; line-height: 1.15; }
 .contextType { color: #b2a99a; font-size: 9px; letter-spacing: .08em; line-height: 1.5; }
 .contextRules { color: #c9c2b6; font-size: 11.5px; }
@@ -968,18 +979,23 @@
   .ownCommander .portrait { height: 184px; }
   .commanderRules { font-size: 12px; }
   .contextRules { font-size: 12px; }
-  .powerHead strong { font-size: 17px; }
+  .powerName { font-size: 17px; }
   .commanderPower small { font-size: 11px; }
 }
 @media (min-width: 761px) and (max-height: 820px) and (min-height: 501px) {
-  .ownCommander .portrait { height: 106px; }
-  .ownCommander { gap: 6px; }
+  /* El poder único tiene que verse sin desplazar el panel: lo que ya se sabe cede el sitio. */
+  .leftPanel .panelSection:first-child > .panelLabel { display: none; }
+  .ownCommander .portrait { height: 84px; }
+  .ownCommander { gap: 6px; margin-top: 0; }
   .commanderIdentity strong { font-size: 17px; }
   .leftPanel .panelSection { padding: 12px 15px; }
-  .commanderRules { margin-top: 7px; padding-top: 7px; font-size: 10.5px; }
-  .commanderPower { gap: 5px; margin-top: 8px; padding: 8px; }
+  .profileStrip { margin-top: 2px; }
+  .commanderTrial { margin-top: 5px; padding-top: 6px; }
+  .commanderMove { min-height: 29px; margin-top: 4px; padding-block: 4px; }
+  .commanderRules { margin-top: 7px; padding-top: 7px; font-size: 11px; }
+  .commanderPower { gap: 4px; margin-top: 7px; padding: 7px; }
   .powerHead { gap: 5px; }
-  .commanderPower small { font-size: 10px; }
+  .commanderPower small { font-size: 11px; line-height: 1.35; }
 }
 @media (max-width: 760px), (max-height: 500px) {
   .turn strong { font-size: 13px; }
@@ -991,7 +1007,7 @@
   .commanderIdentity { padding: 0; }
   .commanderIdentity strong { font-size: 16px; }
   .powerHead { grid-template-columns: 1fr auto; align-items: start; }
-  .powerHead strong { font-size: 13px; }
+  .powerName { font-size: 13px; }
   .powerCaption { font-size: 7px; }
   .panelLabel { font-size: 8px; }
   .battle[data-hand-collapsed] .arena { bottom: 52px; }
@@ -1194,7 +1210,8 @@
 .enemyName { max-width: 100%; min-width: 0; }
 .enemyName strong { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .battleTools { display: flex; flex: 0 0 auto; gap: 7px; border-left: 1px solid #bca67352; padding-left: 12px; }
-.battleTools button { position: static; margin: 0; width: 32px; height: 32px; background: radial-gradient(circle at 38% 20%, #66543b, #191a1b 80%); box-shadow: inset 0 0 0 2px #0d1016, 0 2px 5px #0008; }
+/* El dibujo no crece con el ajuste de letra (el círculo mide siempre 32) y va sin relleno: con él, la cámara y la bombilla salían torcidas. */
+.battleTools button { position: static; margin: 0; padding: 0; width: 32px; height: 32px; font-size: calc(17px * var(--icon-scale, 1)); background: radial-gradient(circle at 38% 20%, #66543b, #191a1b 80%); box-shadow: inset 0 0 0 2px #0d1016, 0 2px 5px #0008; }
 .exit { border-color: #bca67355; background: linear-gradient(115deg, #4c3d292b, #16171a); color: #dac9a3; }
 .turn strong { color: color-mix(in srgb, var(--battle-accent) 48%, #ffe8b5); text-shadow: 0 2px 6px #000; }
 
@@ -1288,10 +1305,12 @@
 .handContext { padding: 12px 10px 8px; border-inline: 1px solid #b79d6040; background: radial-gradient(ellipse at 50% 0, #d7b96c15, transparent 85%); }
 .handContext > strong { display: block; color: #f2e3c1; font: 600 clamp(14px, 1.1vw, 21px)/1.2 var(--display); }
 .handContext p { font-size: 10px; line-height: 1.4; color: #c9c0ab; margin: 5px 0 0; }
+@media (max-height: 820px) { :global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .handContext p { display: none; } }
 .handFacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin: 8px 0 0; }
 .handFacts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; padding: 3px 5px; border-bottom: 1px solid #b99c613d; background: #080c1459; }
-.handFacts dt { font-size: 8px; color: #b5a88e; text-transform: uppercase; letter-spacing: .05em; }
-.handFacts dd { margin: 0; font: 700 17px/1.2 var(--display); color: #f5e2b9; }
+/* Con tope: a 1366 las casillas miden 83 px y «Descarte 11» ya no cabía. */
+.handFacts dt { font-size: calc(12px * min(var(--text-scale, 1), 1.1)); color: #c4b79c; white-space: nowrap; }
+.handFacts dd { margin: 0; font: 700 calc(17px * min(var(--text-scale, 1), 1.1))/1.2 var(--display); color: #f5e2b9; }
 .handFacts [data-ready] dd { color: #a8edbf; text-shadow: 0 0 7px #65d99663; }
 .handBar[data-tucked] .ledgerTitle, .handBar[data-tucked] .sourceStatus, .handBar[data-tucked] .handContext { display: none; }
 /* En pantallas bajas la mano mide 180 px: el rótulo sobra, la cifra no. */
@@ -1386,6 +1405,7 @@
 .breachHint span { font-size: .8rem; }
 
 /* Sin jugadas útiles: el botón late más fuerte para invitar a cerrar el turno. */
+:global(html[data-text-scale='xlarge']) .endTurn { font-size: calc(11.2px * var(--text-scale, 1)); letter-spacing: .02em; }
 .endTurn[data-state='ready'][data-idle] { animation: endTurnIdle 1.2s ease-in-out infinite; }
 @keyframes endTurnIdle {
   0%, 100% { box-shadow: 0 0 0 1px rgba(20,16,6,.8), 0 0 10px rgba(240,212,140,.25); }
@@ -1614,12 +1634,18 @@
   .panelSection, .leftPanel .panelSection { padding: 11px 12px; }
   /* Mazo y descarte se cortaban por abajo: lo que ya se sabe (que es tu comandante) cede el sitio. */
   .leftPanel .panelSection:first-child > .panelLabel { display: none; }
-  .ownCommander .portrait { height: 92px; }
+  .ownCommander .portrait { height: 84px; }
   .leftPanel .counter { padding: 4px; }
   .topbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.9fr); padding-inline: 10px; gap: 8px; }
   .exitLong { display: none; }
   .exitShort { display: inline; }
   .headerRight, .battleTools { gap: 4px; }
+  /* Espaciado y en mayúsculas empujaba la Vida del rival debajo de la cámara. */
+  .turn span { letter-spacing: .02em; text-transform: none; }
+  :global(html[data-text-scale='xlarge']) .reserveReadout > small { display: none; }
+  :global(html[data-text-scale='xlarge']) .enemySummary { gap: 5px; }
+  :global(html[data-text-scale='xlarge']) .enemyChips { gap: 3px; }
+  :global(html[data-text-scale='xlarge']) .enemyChip { padding-inline: 4px; }
   .battleTools { padding-left: 5px; }
   .handBar { grid-template-columns: 196px minmax(0, 1fr); gap: 8px; padding: 0 10px; }
   .handContext { display: none; }

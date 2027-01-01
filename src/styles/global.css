@@ -39,8 +39,9 @@ html { min-height: 100%; background: var(--bg-void); cursor: var(--cursor-rest, 
 /* El tablero 3D cambia el puntero en la etiqueta del cuerpo: solo así se le puede ganar. */
 html[data-cursor] body { cursor: var(--cursor-rest) !important; }
 html[data-cursor] body[style*="cursor: pointer"] { cursor: var(--cursor-press) !important; }
-html[data-text-scale="large"] { font-size: 112.5%; }
-html[data-text-scale="xlarge"] { font-size: 125%; }
+/* `rem` sigue a la letra de la página; los tamaños en píxeles, a la variable (vite/readableText.ts). */
+html[data-text-scale="large"] { font-size: 112.5%; --text-scale: 1.125; }
+html[data-text-scale="xlarge"] { font-size: 125%; --text-scale: 1.25; }
 html[data-ui-contrast="high"] {
   --panel: rgba(8, 10, 16, 0.98);
   --panel-soft: rgba(16, 20, 30, 0.95);

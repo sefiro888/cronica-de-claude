@@ -24,10 +24,23 @@
 .wing[data-rival] .sigil { margin-inline: 0 auto; }
 .versus { position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #d8c28e; background: linear-gradient(135deg, #27282a, #10141d); border: 1px solid #b79a5f80; clip-path: polygon(50% 0, 100% 16%, 100% 84%, 50% 100%, 0 84%, 0 16%); }
 .versus svg { width: 24px; height: 24px; }
-.versus span { font-size: 7px; letter-spacing: .1em; text-transform: uppercase; }
+.versus span { font-size: 12px; }
 @keyframes artArrival { from { opacity: .1; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
 .duel[data-reduced-motion] .art { animation: none; }
-/* A 768 de alto, las diez cartas y su botón mandan: el retrato cede sitio. */
+/* En pantallas bajas mandan las diez cartas y su botón: el retrato cede sitio y el
+   emblema se pone al lado del nombre, que debajo ya no cabían título ni pueblo. */
+@media (max-height: 820px) and (min-width: 761px) {
+  .wing.wing { height: 128px; }
+  .wing .identity { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; top: 9px; }
+  .wing .sigil { --sigil-size: 30px; grid-area: 2 / 2; margin: 0; }
+  .wing .identity > :not(.sigil, h3) { grid-column: 1 / -1; }
+  .wing .identity h3 { grid-area: 2 / 1; }
+  .wing .identity p { margin-block: 2px 3px; }
+  .wing[data-rival] .identity { grid-template-columns: auto 1fr; }
+  .wing[data-rival] .sigil { grid-area: 2 / 1; }
+  .wing[data-rival] .identity h3 { grid-area: 2 / 2; }
+  .wing[data-veiled] .identity h3 { grid-column: 1 / -1; }
+}
 @media (max-height: 790px) and (min-width: 761px) { .wing.wing { height: 104px; } }
 @media (max-height: 820px) {
   .wing { height: 154px; }

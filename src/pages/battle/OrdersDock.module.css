@@ -9,6 +9,7 @@
 .pair button:focus-visible, .run:focus-visible { outline: 2px solid #a6e2ff; outline-offset: 2px; }
 .pair button:disabled, .run:disabled { opacity: .45; cursor: var(--cursor-rest, default); }
 .pair .sure { flex-grow: 1.6; border-color: #e8a45c80; color: #ffd9a3; }
+@media (max-width: 1179px) { .pair { gap: 4px; } .pair button { flex: 0 1 auto; padding-inline: 6px; } .pair .sure { flex: 1 1 0; padding-inline: 1px; } }
 
 .plan { margin-bottom: 8px; padding: 10px; border: 1px dashed #8fc8e8; border-radius: 8px; background: #12202ccc; }
 .plan p { display: grid; gap: 2px; margin: 0 0 8px; color: #c2d6e2; font-size: 12px; line-height: 1.3; }
@@ -21,6 +22,12 @@
 .foresight dt { display: inline; margin-right: 6px; color: #efca77; font-weight: 700; }
 .foresight dd { display: inline; margin: 0; }
 .foresight:empty { display: none; }
+/* Si no caben las previsiones y los botones, se desplazan las previsiones: «Finalizar turno» no puede quedar tapado. */
+.foresight { flex: 0 1 auto; min-height: 2.6em; overflow-y: auto; }
+@media (max-height: 820px) { :global(aside:not([data-context-empty])) .foresight { display: none; } }
+:global(html[data-text-scale='xlarge']) .pair { flex-wrap: wrap; }
+:global(html[data-text-scale='xlarge']) .pair .sure { flex-basis: 100%; }
+@media (max-width: 1179px) { :global(html[data-text-scale='large']) .pair { flex-wrap: wrap; } :global(html[data-text-scale='large']) .pair .sure { flex-basis: 100%; } }
 
 .advice {
   position: fixed; z-index: 60; left: 50%; bottom: 236px; translate: -50% 0;

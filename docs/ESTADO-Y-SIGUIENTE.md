@@ -24,6 +24,7 @@ aquí solo lo que siga importando.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
 - **Efectos (en local):** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Para verlos:
   `/efectos` en desarrollo.
+- **Letra (en local):** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
 - Último publicado: `5c4c364f` (31 de diciembre). Lo que falte: `git log origin/main..HEAD`.
 
@@ -41,6 +42,8 @@ aquí solo lo que siga importando.
 
 - El motor resuelve la jugada entera y la animación va detrás: toda cifra que se enseñe durante la
   presentación se reconstruye con la cola pendiente (`displayedNexusHealth`).
+- **La letra que se escribe no es la que se ve:** al compilar, `vite/readableText.ts` sube todo tamaño menor de 13 px (9 → 12, 11 → 12,5) y lo ata al ajuste
+  del jugador. Para un tamaño exacto: `calc(12px * var(--text-scale, 1))`. Nunca `fontSize` dentro del `.tsx`. Si se toca la regla, reiniciar Vite.
 - Un panel de navegador oculto congela animaciones CSS y 3D: activar «Reducir movimiento» o mostrar el panel.
 - Las capturas del panel salen pequeñas; no sirven para juzgar detalle. `canvas.toDataURL()` sale negro;
   `gl.readPixels` dentro de `requestAnimationFrame` sí funciona (la fila 0 va abajo).
@@ -97,6 +100,10 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **Daño que se pierde** (`emptyNexus.ts`, `nexus-immune`): la regla no cambia. En la mano la carta pone «Nexo vacío: 0» en vez de «LISTA», el panel dice
   cuánto se perdería y, si se juega, lo cuentan el rótulo y la crónica. Al apuntar con Perforar se prometía «+3 al Nexo» aunque no llegara: corregido.
   Una carta nueva que dañe el Nexo rival y no avise hace fallar `emptyNexus.test.ts`. La pasiva de Malachar no avisa: saltaría en cada ataque.
+- **Letra más grande:** el menú iba a 9 px y el ajuste no movía nada. Ahora se sube en un solo sitio, al compilar, y así alcanza también a lo que se haga
+  después. Con más letra no cabía todo, así que se recolocó: panel del comandante (el poder único se ve sin desplazar; la explicación, plegada en «Cómo actúa
+  el comandante»; el botón es «Elegir comandante»), menú, retratos de pueblos, parte de choque y chapas de los Nexos. Con «Muy grande», «Finalizar turno»
+  quedaba debajo de la mano: ahora se desplazan las previsiones. Lo vigila `e2e/letra-legible.spec.ts`.
 - **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
 
 ### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (en local, sin publicar)

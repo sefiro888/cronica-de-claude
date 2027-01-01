@@ -108,6 +108,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+:global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .label em { border-radius: 12px; line-height: 1.2; white-space: normal; }
 .gate:hover::before, .gate:focus-visible::before { filter: brightness(1.7) drop-shadow(0 0 10px var(--light)); }
 .gate:hover::after, .gate:focus-visible::after, .gate[data-calling]::after { opacity: 0.62; }
 .gate:hover .scene, .gate:focus-visible .scene { filter: brightness(0.92) saturate(1.15); }

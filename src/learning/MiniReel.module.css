@@ -1,4 +1,4 @@
-.reel { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+.reel { display: grid; grid-template-columns: minmax(0, min(30rem, 54%)) minmax(0, 1fr); gap: 1.4rem; align-items: center; }
 .reel[data-compact] { grid-template-columns: 1fr; gap: .7rem; justify-items: center; }
 .table { display: grid; gap: .4rem; width: 100%; }
 .reel[data-compact] .table { width: min(100%, calc(62vh - 13.5rem), 25rem); min-width: 13rem; }

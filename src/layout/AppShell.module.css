@@ -64,9 +64,9 @@
 .iconButton:hover { color: #fff3d1; transform: rotate(-8deg) scale(1.05); box-shadow: inset 0 0 0 3px #0b121c, inset 0 0 0 4px #f2d38a88, 0 0 18px #f0c06066; }
 .main { position: relative; min-height: calc(100vh - 88px); }
 .footer { position: relative; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 26px max(24px, 6.5vw); color: #98a8b1; border-top: 1px solid #c9ab762a; background: #0c1722df; font-size: 12.5px; letter-spacing: .04em; }
+.soundCaption { position: fixed; bottom: 24px; left: 50%; z-index: 90; padding: 5px 14px; transform: translateX(-50%); border: 1px solid rgba(239, 202, 119, 0.45); border-radius: 999px; color: #f5eddc; background: rgba(8, 10, 16, 0.88); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); font-size: 12px; letter-spacing: 0.04em; pointer-events: none; }
+.soundCaption[data-battle] { bottom: 132px; }
 .footerBrand { font: 700 14px var(--epic); color: #d3bd94; letter-spacing: .1em; }
-@media (max-width: 1260px) { .header { grid-template-columns: minmax(190px, 1fr) auto auto; padding-inline: 20px; gap: 10px; } .brandText strong { font-size: 13px; letter-spacing: .08em; } .brandText small { font-size: 6px; } .brand { gap: 10px; } .navLink { padding-inline: 9px; font-size: 9px; letter-spacing: .06em; } .navDivider { width: 12px; } .iconButton { min-width: 38px; height: 38px; } }
-@media (max-width: 980px) and (min-width: 721px) { .header { grid-template-columns: 45px 1fr auto; gap: 10px; } .brandText { display: none; } .nav { justify-content: center; } .navLink { padding-inline: 9px; font-size: 9px; } }
 @media (max-width: 720px) {
   .header { height: auto; min-height: 118px; grid-template-columns: 1fr auto; grid-template-areas: 'brand actions' 'nav nav'; gap: 0; padding: 10px 16px 0; }
   .brand { grid-area: brand; }
@@ -86,6 +86,26 @@
   .main { min-height: calc(100vh - 118px); }
   .footer { padding: 23px 18px; flex-direction: column; gap: 10px; text-align: center; font-size: 7px; }
 }
-/* Las secciones nuevas comparten un carril acotado; los ajustes conservan su propia columna. */
-@media (min-width: 721px) { .header { grid-template-columns: max-content minmax(0, 1fr) 94px; gap: 18px; } .nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #a58d5466 transparent; justify-content: flex-start; } .navLink { flex-shrink: 0; } .actions { min-width: 94px; } }
-@media (min-width: 721px) and (max-width: 1050px) { .header { grid-template-columns: 44px minmax(0, 1fr) 94px; } .brandText { display: none; } }
+/* Las secciones comparten un carril acotado; los ajustes conservan su propia columna. */
+@media (min-width: 721px) {
+  .header { grid-template-columns: max-content minmax(0, 1fr) 94px; gap: 18px; }
+  .nav { justify-content: flex-start; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #a58d5466 transparent; }
+  .navLink { flex-shrink: 0; }
+  .actions { min-width: 94px; }
+}
+/* Con la letra a 12 px, los diez apartados no cabían en una fila por debajo de 1540 px y el
+   Álbum se escondía tras el borde. Ceden los huecos y, después, el rótulo del juego. El tope en
+   `vw` es para el ajuste «Muy grande»: crece todo lo que la ventana deja sin perder apartados. */
+@media (min-width: 721px) and (max-width: 1540px) {
+  .header { gap: 12px; padding-inline: 16px; }
+  .brandText small { display: none; }
+  .navLink { padding-inline: clamp(3px, .48vw, 8px); font-size: min(calc(12px * var(--text-scale, 1)), 1.33vw); letter-spacing: .02em; }
+  .navLink[data-primary] { margin-inline: 4px; padding-inline: 14px; font-size: min(calc(13px * var(--text-scale, 1)), 1.42vw); }
+  .navDivider { width: 10px; }
+  .iconButton { min-width: 38px; height: 38px; }
+  .actions { min-width: 86px; }
+  .header { grid-template-columns: max-content minmax(0, 1fr) 86px; }
+}
+@media (min-width: 721px) and (max-width: 1260px) { .brandText { display: none; } }
+@media (min-width: 721px) and (max-width: 1440px) { :global(html[data-text-scale='large']) .brandText { display: none; } }
+@media (min-width: 721px) and (max-width: 1600px) { :global(html[data-text-scale='xlarge']) .brandText { display: none; } }

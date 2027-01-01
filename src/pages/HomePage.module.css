@@ -47,6 +47,8 @@
 .factionText strong { font: 400 23px var(--display); color: #f1e9da; }
 .factionText small { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.7; letter-spacing: .09em; color: #c6c3b9; text-transform: uppercase; margin-top: 7px; }
 .factionArrow { color: var(--realm-color); font-size: 20px; }
+/* Con la letra agrandada, la flecha le quitaba al nombre el hueco que necesita. */
+@media (max-width: 1400px) { :global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .factionArrow { display: none; } :global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .factionText { grid-template-columns: auto 1fr; } }
 .towerCallout { min-height: 650px; position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; }
 .calloutShade { position: absolute; inset: 0; background: linear-gradient(90deg, #070f1af5 0%, #070f1ad9 22%, #070f1a65 48%, transparent 78%), linear-gradient(0deg, #0b1117, transparent 18%); }
 .calloutContent { position: relative; z-index: 2; padding: 80px max(28px, 7vw); max-width: 740px; }

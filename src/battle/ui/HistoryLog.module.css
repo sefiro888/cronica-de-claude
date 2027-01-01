@@ -9,10 +9,9 @@
   color: #8d8a82;
   background: none;
   cursor: var(--cursor-press, pointer);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  /* En mayúsculas y espaciado, a tamaño legible se partía en dos líneas. */
+  font-size: 12.5px;
+  font-weight: 700;
 }
 .toggle:hover { color: var(--ivory); }
 .chevron { color: var(--gold); }
@@ -32,7 +31,9 @@
   background: none; color: #8d8a82; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; cursor: var(--cursor-press, pointer);
 }
 .filters button[aria-pressed='true'] { color: var(--ivory); border-color: var(--gold); background: rgba(215, 180, 103, 0.12); }
-.latest { margin: 0; padding: 0 17px 12px; color: #8a877f; font-size: 10px; line-height: 1.45; }
+.latest { margin: 0; padding: 0 17px 12px; color: #a5a198; font-size: 12px; line-height: 1.4; }
+/* En una ventana pequeña empujaba el botón del turno fuera del panel, y la jugada ya se ve en la mesa. */
+@media (max-width: 1179px), (max-height: 820px) { .latest { display: none; } }
 
 /* Retrato de la carta protagonista (V84): reconocerla sin leer el nombre. */
 .list li[tabindex] { display: flex; gap: 7px; align-items: flex-start; }

@@ -774,8 +774,10 @@
 .tagSeal { grid-row: 1 / span 2; }
 .tag .role { font-size: clamp(13px, 1.15vw, 18px); letter-spacing: .12em; }
 /* En una sola línea: «Infrecuente» bajaba a la segunda y la placa la cortaba. */
-.tag .owner { grid-column: 2; font-size: 9px; white-space: nowrap; letter-spacing: .05em; }
-.tag .tagRarity { letter-spacing: .06em; }
+.tag .owner { grid-column: 2; font-size: 9px; white-space: nowrap; letter-spacing: .01em; text-transform: none; }
+/* Si la placa es más ancha que la carta, crece hacia el centro: hacia fuera tapaba el panel de contexto. */
+.fighter[data-role='attacker'] .tag { justify-self: start; }
+.fighter[data-role='defender'] .tag { justify-self: end; }
 .crossing { position: absolute; z-index: 1; inset: 32% clamp(150px, 16vw, 235px) auto; height: 26%; pointer-events: none; opacity: .87; }
 .returnStrike { position: absolute; inset: 15% 0 0; opacity: .82; }
 .outcome { display: flex; min-height: 36px; align-content: start; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; max-width: 100%; }
@@ -802,7 +804,7 @@
   .duel:has(.outcome > :nth-child(4)) { --outcome-room: 90px; }
   .fighter {
     --pedestal-top: clamp(58px, calc((100cqh - 450px) * .32), 145px);
-    grid-template-rows: 47px auto auto minmax(0, 1fr) auto;
+    grid-template: 47px auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
     margin-top: var(--pedestal-top);
     max-height: calc(100% - var(--pedestal-top));
   }
@@ -812,11 +814,13 @@
      habilidad quedaba cortada 2 px a 1366 × 768. */
   .fighter .traits { min-height: 50px; overflow: auto; padding: 3px; scrollbar-width: thin; pointer-events: auto; }
 }
+/* En la ventana estrecha el parte de combate llega hasta media carta: el aviso ocupa el hueco que queda a su izquierda. */
+@media (min-width: 761px) and (max-width: 1179px) { .skip { justify-self: start; max-width: 92px; padding-inline: 6px; border-radius: 9px; text-align: center; letter-spacing: 0; } }
 .contactSeal { position: absolute; z-index: 4; top: 42%; inset-inline-start: -16px; display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--foe); background: #111925e8; box-shadow: 0 0 12px var(--foe); animation: outcomeRise 180ms ease-out both; }
 .fighter[data-role='attacker'] .contactSeal { inset-inline-start: auto; inset-inline-end: -16px; }
 .crossing [data-kind='strike'] path { stroke-width: 2.3; }
 
-.tagRarity { color: color-mix(in srgb, var(--accent) 52%, #f9e2ad); font: 700 8px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; }
+.tagRarity { color: color-mix(in srgb, var(--accent) 52%, #f9e2ad); font: 700 9px/1 var(--display); }
 .relicSeal { position: absolute; z-index: 2; top: 11%; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--accent); background: #151e22; box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 74%, transparent); }
 .monolith[data-hit] .relicSeal { animation: relicShock 420ms ease-out both; }
 @keyframes relicShock { 24% { transform: translateX(-50%) scale(1.16); box-shadow: 0 0 19px var(--accent); } }

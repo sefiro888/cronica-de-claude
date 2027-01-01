@@ -71,9 +71,11 @@
   display: block;
   top: 22%;
   right: 10%;
-  font-size: clamp(8px, .6vw, 11px);
+  /* Nunca más ancho que la carta: «Nexo vacío: 0» con la letra grande perdía las dos primeras letras. */
+  font-size: min(calc(12px * var(--text-scale, 1)), 11cqw);
   padding: .1em .42em;
 }
+.fanCard[data-playable='true'] > .lift > [data-card-id] > [class*='playableMark'][data-caution] { right: 4%; }
 .fanCard[data-selected='true'] > .lift > [data-card-id] {
   box-shadow: 0 0 0 1px #17130d, 0 0 0 2px #eed39b, 0 0 10px #d4ac613d, 0 16px 30px #000a;
 }

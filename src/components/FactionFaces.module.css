@@ -34,4 +34,7 @@
 .grid[data-large] .tile span { inset: auto 8px 9px; font-size: clamp(15px, 1.15vw, 21px); }
 @media (max-width: 1100px) { .grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .grid, .grid[data-large] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Con la letra agrandada en Ajustes, quince nombres por fila no caben: los que quepan enteros, sin pasar de quince. */
+:global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .grid:not([data-large]) { grid-template-columns: repeat(auto-fill, minmax(max(5.5rem, calc((100% - 70px) / 15)), 1fr)); }
+:global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .grid[data-large] { grid-template-columns: repeat(auto-fill, minmax(max(7.2rem, calc((100% - 60px) / 7)), 1fr)); }
 @media (prefers-reduced-motion: reduce) { .tile, .tile img { transition: none; } }

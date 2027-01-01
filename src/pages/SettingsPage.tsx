@@ -255,7 +255,7 @@ export function SettingsPage() {
             <button className={styles.reset} onClick={settings.reset}>Restaurar valores</button>
             <button type="button" className={styles.select} onClick={downloadCrashReport}>Descargar informe local</button>
           </div>
-          <p style={{ marginTop: 14, fontSize: 12, opacity: 0.72 }}>Crónicas del Nexo · {__APP_VERSION__} · <Link to="/hoja-de-ruta" className={styles.inlineAction}>Hoja de ruta</Link> · <Link to="/licencias" className={styles.inlineAction}>Licencias</Link></p>
+          <p className={styles.version}>Crónicas del Nexo · {__APP_VERSION__} · <Link to="/hoja-de-ruta" className={styles.inlineAction}>Hoja de ruta</Link> · <Link to="/licencias" className={styles.inlineAction}>Licencias</Link></p>
         </section>
         <PadSection />
         <PlayersSection />

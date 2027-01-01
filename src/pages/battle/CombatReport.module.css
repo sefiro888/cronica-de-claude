@@ -97,4 +97,8 @@
   .arrow { width: 60px; }
   .amount { font-size: 38px; }
   .side strong { font-size: 16px; }
+  /* Doce justos y sin aire de sobra: con medio píxel más, las explicaciones pasaban
+     a dos líneas y el parte tapaba otros 40 píxeles de las dos cartas. */
+  .effects { gap: 5px; }
+  .effects li { padding: 3px 8px; font-size: calc(12px * var(--text-scale, 1)); letter-spacing: -.01em; }
 }

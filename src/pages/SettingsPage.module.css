@@ -88,3 +88,4 @@
 .ruleGroup h3 { margin: 0; color: #e8cd85; font: 600 15px var(--display); }
 .ruleGroup .toggleRow { gap: 24px; }
 .ruleGroup .toggleRow span { max-width: 62ch; line-height: 1.45; }
+.version { margin-top: 14px; font-size: 12px; opacity: 0.72; }

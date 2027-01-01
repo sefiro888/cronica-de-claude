@@ -2245,21 +2245,19 @@ export function BattlePage() {
               <span className={styles.profileTitle}>{profile.title.label}</span>
               <StreakEmblem streak={profile.streak} compact />
             </div>
-            {match.commanderTrial && <div data-testid="commander-trial" className={styles.commanderRules}>
-              <strong>Criaturas: {creatureCount(match, ME)}/6 · comandante aparte</strong>
-              <p>{fieldCommander(match, ME) ? 'En campo · Nexo vacío inmune' : 'Dentro del Nexo'}. Vida compartida: {player.nexusHealth}.</p>
-              <p>Ataque 2 · alcance 1 · movimiento 1. Estandarte: +1 al primer ataque de una criatura aliada pegada por turno. Duelo: contra el comandante rival, los dos golpean con +{LEADER_DUEL_BONUS}.</p>
-              {!fieldCommander(match, ME) ? <button type="button" data-testid="commander-deploy" className={styles.commanderPower}
+            {match.commanderTrial && <div data-testid="commander-trial" className={styles.commanderTrial}>
+              <strong>Criaturas: {creatureCount(match, ME)}/6</strong>
+              <span>{fieldCommander(match, ME) ? 'En campo · Nexo vacío inmune' : 'Dentro del Nexo'}</span>
+              {!fieldCommander(match, ME) ? <button type="button" data-testid="commander-deploy" className={styles.commanderMove}
                 disabled={match.activePlayer !== ME || queueBusy || match.phase === 'finished' || (!deployingCommander && !getCommanderDeploymentPositions(match, ME).length)}
                 onClick={() => { const opening = !deployingCommander; finishSelection(); setDeployingCommander(opening) }}>
                 {deployingCommander ? 'Cancelar salida · elige tu fila inicial' : 'Sacar comandante'}
               </button> : <>
-                <button type="button" className={styles.commanderPower} onClick={() => { finishSelection(); store.selectPiece(fieldCommander(match, ME)!.instanceId) }}>Seleccionar comandante</button>
-                <button type="button" className={styles.commanderPower} disabled={queueBusy || !canReturnCommander(match, ME)}
+                <button type="button" className={styles.commanderMove} onClick={() => { finishSelection(); store.selectPiece(fieldCommander(match, ME)!.instanceId) }}>Elegir comandante</button>
+                <button type="button" className={styles.commanderMove} disabled={queueBusy || !canReturnCommander(match, ME)}
                   title="Regresa desde tu fila inicial gastando su movimiento, sin curarse."
                   onClick={() => { if (doAction({ type: 'return-commander', playerId: ME })) finishSelection() }}>Volver al Nexo</button>
               </>}
-              <small>Salir o volver consume el movimiento. Mantiene su pasiva y poder único.</small>
             </div>}
             {commander && <p className={styles.commanderRules}>{commander.rules}</p>}
             {player.runo !== undefined && <p className={styles.commanderBoon}>Runo: {player.runo} · +{Math.floor(player.runo / 3)} Ataque a tus unidades</p>}
@@ -2274,19 +2272,20 @@ export function BattlePage() {
                 data-used={powerUsed || undefined}
                 onClick={() => (aimingPower ? setAimingPower(false) : castPower())}
                 disabled={!canUsePower && !aimingPower}
-                title={powerUsed ? 'Ya usado en esta partida' : power.description}
+                title={powerUsed ? 'Ya usado en esta partida' : `Una vez por partida. ${power.description}`}
               >
-                <span className={styles.powerCaption}>Poder único · {powerUsed ? 'Usado' : '1 uso'}</span>
+                {/* El coste va con el rótulo y no con el nombre: al lado, «Erupción de la Caldera» se partía en tres líneas. */}
                 <span className={styles.powerHead}>
-                  <strong>{power.name}</strong>
-                  <span className={styles.powerCost}>
+                  <span className={styles.powerCaption}>{powerUsed ? 'Poder único · usado' : 'Poder único'}</span>
+                  {!powerUsed && <span className={styles.powerCost}>
                     {power.cost.generic > 0 && <span>{power.cost.generic}</span>}
                     {Object.entries(power.cost.colored).map(([faction, amount]) => (
                       <span key={faction} data-faction={faction}
                         style={{ '--resource-color': FACTION_BY_ID[faction as FactionId].accentColor } as CSSProperties}>{amount}</span>
                     ))}
-                  </span>
+                  </span>}
                 </span>
+                <strong className={styles.powerName}>{power.name}</strong>
                 <small>
                   {powerUsed
                     ? 'Ya lo has usado en esta partida.'
@@ -2315,6 +2314,14 @@ export function BattlePage() {
                 )}
               </div>
             )}
+            {/* Siempre es lo mismo y ocupaba medio panel: con ello abierto, el poder
+                único quedaba fuera de la vista incluso a pantalla completa. */}
+            {match.commanderTrial && <details className={styles.commanderHelp}>
+              <summary>Cómo actúa el comandante</summary>
+              <p>Ataque 2 · alcance 1 · movimiento 1. No cuenta entre las seis criaturas y comparte la Vida con tu Nexo.</p>
+              <p>Estandarte: +1 al primer ataque de una criatura aliada pegada por turno. Duelo: contra el comandante rival, los dos golpean con +{LEADER_DUEL_BONUS}.</p>
+              <p>Salir o volver consume el movimiento. Mantiene su pasiva y su poder único, que se usa una vez por partida.</p>
+            </details>}
           </section>
           <section className={styles.panelSection}>
             <div className={styles.lifeRow}>
@@ -2558,9 +2565,6 @@ export function BattlePage() {
             <div style={{ position: 'relative' }}><dt>Descarte</dt><dd>{player.discard.length}</dd><DiscardFlight count={player.discard.length} /></div>
           </dl>
         </section>
-        <div className={styles.hints} aria-hidden="true">
-          Clic — jugar · Clic derecho o I — inspeccionar · Esc — cancelar · E — fin de turno · H — recoger mano
-        </div>
       </footer>
 
       {drag.draggingId && drag.pointer && selectedCard && (

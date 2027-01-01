@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { generatedPages } from './vite/generatedPages.ts'
+import { readableText } from './vite/readableText.ts'
 
 /** Fecha y commit de la compilación: con ellos se sabe qué versión tenía delante quien manda un informe. */
 const appVersion = (): string => {
@@ -74,6 +75,7 @@ export default defineConfig({
       },
     }),
   ],
+  css: { postcss: { plugins: [readableText()] } },
   build: { chunkSizeWarningLimit: 1_000 },
   server: { port: 4173, strictPort: true },
   preview: { port: 4173, strictPort: true },

@@ -52,3 +52,6 @@
 
 /* Mejora 74 · animación junto a los términos que se entienden viéndolos. */
 .entry[data-animated] dd { display: flex; gap: 0.9rem; align-items: center; justify-content: space-between; }
+.seen { margin-left: 8px; padding: 2px 6px; border: 1px solid rgba(114, 212, 154, 0.45); border-radius: 999px; color: #9cf0be; background: rgba(114, 212, 154, 0.16); font-size: 10px; }
+.matchupsTitle { margin: 0 0 8px; color: var(--gold); font-size: 14px; }
+.matchups { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 12px; }

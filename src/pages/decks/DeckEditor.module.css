@@ -97,6 +97,7 @@
 .costGem { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 34%, #10131d); color: #fff6df; font: 700 15px var(--display); }
 .name { min-width: 0; }
 .name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f2e8cf; font: 600 15px var(--display); }
+:global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .name strong { white-space: normal; }
 .name small { color: #b9ae93; font-size: 13px; }
 .name .chance { color: #f5dfae; font-variant-numeric: tabular-nums; }
 .counter { display: grid; grid-template-columns: 36px 28px 36px; align-items: center; text-align: center; }

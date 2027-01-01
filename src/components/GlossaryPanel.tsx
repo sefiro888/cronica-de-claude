@@ -44,7 +44,7 @@ export function GlossaryPanel({ onClose }: GlossaryPanelProps) {
               <dt>
                 {entry.label}
                 {seenKeywords.includes(entry.id) && (
-                  <span style={{ marginLeft: 8, fontSize: 10, padding: '2px 6px', borderRadius: 999, background: 'rgba(114, 212, 154, 0.16)', border: '1px solid rgba(114, 212, 154, 0.45)', color: '#9cf0be' }}>
+                  <span className={styles.seen}>
                     ✓ Visto en partida
                   </span>
                 )}
@@ -57,8 +57,8 @@ export function GlossaryPanel({ onClose }: GlossaryPanelProps) {
           ))}
         </dl>
         <section style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(239, 202, 119, 0.24)' }} aria-label="Sinergias y contrarrestos">
-          <h3 style={{ margin: '0 0 8px', fontSize: 14, color: 'var(--gold)' }}>Sinergias y contrarrestos</h3>
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 6, fontSize: 12 }}>
+          <h3 className={styles.matchupsTitle}>Sinergias y contrarrestos</h3>
+          <ul className={styles.matchups}>
             {KEYWORD_MATCHUPS.map((item) => (
               <li key={item.combo} style={{ padding: '6px 10px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
                 <strong style={{ color: 'var(--ivory)', display: 'block' }}>{item.combo}</strong>

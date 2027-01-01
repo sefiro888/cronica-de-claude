@@ -9,7 +9,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | --- | --- | --- |
 | Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas |
 | Mejorar los efectos que marque | Claude | Hechos los dos que ha votado (flecha y garra de ave). Leer si hay votos nuevos en la página y rehacer solo esos |
-| Puntos del análisis que eligió (1 ene.) | Claude | Hechos: cifras, letra N/S, mazo, última carta y daño que se pierde. Faltan: letra más grande, primera partida sin muro de texto, páginas más cortas y nombres para habilidades repetidas |
+| Puntos del análisis que eligió (1 ene.) | Claude | Hechos: cifras, letra N/S, mazo, última carta, daño que se pierde y letra más grande. Faltan: primera partida sin muro de texto, páginas más cortas y nombres para habilidades repetidas |
 | Dos clips de vídeo (`6-barco.mp4`, `7-carga.mp4`) | Gemini | [Encargo](ENCARGO-IMAGENES-2026-12-24.md), al final |
 
 ## Esperando al propietario

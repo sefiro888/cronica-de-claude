@@ -13,7 +13,8 @@
 .help { color: #ffd98a; font-size: 14px; text-underline-offset: 3px; }
 @media (min-width: 900px) and (max-width: 1100px) {
   .roster ul { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 7px 3px; }
-  .roster li span { inset-inline: 1px; font-size: 10.5px; letter-spacing: -0.01em; }
+  /* «Licántropos» mide lo que la casilla: juntando un poco las letras entra entero a 12 px. */
+  .roster li span { inset-inline: 0; font-size: calc(12px * var(--text-scale, 1)); letter-spacing: -0.035em; text-overflow: clip; }
   .roster li button { height: clamp(58px, 7.8vh, 100px); }
 }
 @media (max-width: 720px) { .bar { flex-wrap: wrap; } }

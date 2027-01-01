@@ -18,11 +18,16 @@
 
 .nexusLabel {
   padding: 4px 12px 4px 18px; border-radius: 0 9px 9px 0; text-align: center; white-space: nowrap;
-  color: #f6ecd8; font: 700 10.5px var(--display); text-shadow: 0 1px 4px #000;
+  color: #f6ecd8; font: 700 12.5px var(--display); text-shadow: 0 1px 4px #000;
   background: linear-gradient(90deg, #0a0d15eb, #0a0d15d6 70%, #0a0d15a8);
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--nexus-tint) 75%, transparent);
   transition: background .2s ease;
 }
+/* El Nexo rival está al fondo y su chapa encoge con la distancia: con la misma letra que la tuya se leía a 6 px.
+   En la ventana estrecha la cámara se aleja y encoge todavía más. Así las dos se leen a 12 px reales. */
+.nexusLabel[data-far] { font-size: 19px; }
+.nexusLabel[data-far] .nexusAlertTag { font-size: 16px; }
+@media (max-width: 1179px) { .nexusLabel[data-far] { font-size: 22px; } .nexusLabel[data-far] .nexusAlertTag { font-size: 18px; } }
 .nexusLabel[data-targetable] { color: #ffd257; animation: nexusPulse 1.1s ease-in-out infinite; }
 .nexusLabel[data-hit] { background: #5c1510e6; }
 /* Con la cámara encima, la chapa a su tamaño normal ocupaba media pantalla. */
@@ -30,7 +35,7 @@
 .nexusUnits { color: #cfc4ad; font-weight: 600; }
 .nexusAlertTag {
   display: block; margin-top: 3px; padding: 1px 6px; border-radius: 3px;
-  font: 800 9px var(--display); letter-spacing: .08em; text-transform: uppercase;
+  font: 800 11px var(--display); letter-spacing: .06em; text-transform: uppercase;
 }
 .nexusLabel[data-alert='lethal'] .nexusAlertTag { color: #1a1206; background: #ffd257; box-shadow: 0 0 12px #ffd25799; animation: nexusPulse .9s ease-in-out infinite; }
 .nexusLabel[data-alert='danger'] .nexusAlertTag { color: #fff; background: #c0261c; box-shadow: 0 0 14px #ff2a1fa0; animation: nexusPulse .7s ease-in-out infinite; }

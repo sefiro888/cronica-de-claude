@@ -211,22 +211,8 @@ export function AppShell() {
         <div
           role="status"
           aria-live="polite"
-          style={{
-            position: 'fixed',
-            bottom: isBattle ? 132 : 24,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 90,
-            padding: '5px 14px',
-            borderRadius: 999,
-            background: 'rgba(8, 10, 16, 0.88)',
-            border: '1px solid rgba(239, 202, 119, 0.45)',
-            color: '#f5eddc',
-            fontSize: 12,
-            letterSpacing: '0.04em',
-            pointerEvents: 'none',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.45)',
-          }}
+          className={styles.soundCaption}
+          data-battle={isBattle || undefined}
         >
           ♪ {caption}
         </div>

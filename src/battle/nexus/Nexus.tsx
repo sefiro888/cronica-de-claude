@@ -118,9 +118,10 @@ export interface NexusProps {
 /**
  * La chapa nunca tapa la corona, que es lo que hay que ver. La del rival va
  * por encima, porque al pie están las fichas de su primera fila; la propia,
- * al pie del monumento, porque por encima están las de la mía.
+ * al pie del monumento, porque por encima están las de la mía. Más alta que
+ * esto, la del rival se metía a 1366 × 768 debajo de los contadores de mecánicas.
  */
-const PLAQUE_ABOVE = new Vector3(0, 2.3, 0)
+const PLAQUE_ABOVE = new Vector3(0, 2.2, 0)
 const PLAQUE_BELOW = new Vector3(0, 0.74, 0.5)
 const PLAQUE_FACTOR = 7
 
@@ -209,7 +210,7 @@ export function Nexus({
             {!empty && <img src={withBase(commanderArt)} alt="" />}
           </div>
         </div>
-        <div className={styles.nexusLabel} data-targetable={targetable || undefined} data-hit={justHit || undefined} data-fallen={fall ? true : undefined} data-alert={!fall && alert ? alert : undefined}>
+        <div className={styles.nexusLabel} data-far={!mine || undefined} data-targetable={targetable || undefined} data-hit={justHit || undefined} data-fallen={fall ? true : undefined} data-alert={!fall && alert ? alert : undefined}>
           {/* Texto principal en su propio elemento: el recuento y los avisos van
               aparte y no cambian lo que se lee (ni lo que buscan las pruebas). */}
           <span>{mine ? 'TU NEXO' : 'NEXO RIVAL'} · {fall ? 'CAÍDO' : empty ? 'VACÍO · INMUNE' : health}</span>
