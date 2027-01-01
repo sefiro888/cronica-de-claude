@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { COMMANDER_BY_ID, createMatch, deckLedBy, STARTER_DECKS, type AnimationEvent } from '../game'
+import { COMMANDER_BY_ID, createMatch, deckLedBy, STARTER_DECKS, type AnimationEvent, type GameAction } from '../game'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useDecks } from '../store/decks'
@@ -68,21 +68,49 @@ describe('presentación de partidas en red', () => {
     expect(useMatchStore.getState().match?.activePlayer).toBe('player')
   })
 
-  it('las jugadas de las reglas opcionales también llegan al motor', () => {
-    const initial = { ...match(), activePlayer: 'ai' as const }
-    useMatchStore.getState().startFromMatch(initial)
+  it('toda jugada del motor pasa del invitado al anfitrión', () => {
+    // El tipo obliga a tenerlas todas: una jugada nueva no compila aquí hasta que se le dé paso.
+    const samples: { readonly [Type in GameAction['type']]: Omit<Extract<GameAction, { readonly type: Type }>, 'type' | 'playerId'> } = {
+      'deploy-commander': { position: { x: 3, y: 0 } },
+      'return-commander': {},
+      'resolve-choice': { decisionId: 'eleccion' },
+      'choose-spark': { face: 'cara' },
+      draw: {},
+      'play-resource': { cardInstanceId: 'carta' },
+      'play-card': { cardInstanceId: 'carta', position: { x: 1, y: 1 } },
+      move: { pieceId: 'pieza', to: { x: 1, y: 1 } },
+      'attack-piece': { attackerId: 'pieza', defenderId: 'otra' },
+      'break-obstacle': { attackerId: 'pieza', position: { x: 1, y: 1 } },
+      'toggle-gate': { gateId: 'puerta' },
+      'devour-ally': { attackerId: 'pieza', targetId: 'otra' },
+      'attack-nexus': { attackerId: 'pieza' },
+      'commander-power': {},
+      'prepare-reaction': { cardInstanceId: 'carta' },
+      'build-terrain': { kind: 'cover', position: { x: 1, y: 1 } },
+      ascend: { ascension: 'bulwark' },
+      'end-turn': {},
+    }
     const { room, receive, send } = fakeRoom('host')
     renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
-    for (const action of [
-      { type: 'prepare-reaction', playerId: 'ai', cardInstanceId: 'carta' },
-      { type: 'build-terrain', playerId: 'ai', kind: 'cover', position: { x: 1, y: 1 } },
-      { type: 'ascend', playerId: 'ai', ascension: 'bulwark' },
-    ]) receive('intent', { kind: 'action', action })
-    // Las rechaza el motor, que no tiene esas reglas activas, y no el filtro de la red.
-    const answers = send.mock.calls.filter(([event]) => event === 'error').map(([, text]) => text)
-    expect(answers).toHaveLength(3)
-    expect(answers).not.toContain('La petición recibida no es válida.')
-    expect(answers).not.toContain('El tipo de acción recibido no es válido.')
+    for (const [type, rest] of Object.entries(samples)) {
+      useMatchStore.getState().startFromMatch({ ...match(), activePlayer: 'ai' })
+      send.mockClear()
+      receive('intent', { kind: 'action', action: { type, playerId: 'ai', ...rest } })
+      // Muchas las rechaza el motor, porque esas piezas no existen. Lo que no puede pararlas es el filtro de la red.
+      const answers = send.mock.calls.filter(([event]) => event === 'error').map(([, text]) => text as string)
+      expect(answers, type).not.toContain('La petición recibida no es válida.')
+      expect(answers, type).not.toContain('El tipo de acción recibido no es válido.')
+    }
+  })
+
+  it('el invitado saca a su comandante a la mesa', () => {
+    const table = createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 7701, { commanderTrial: true })
+    useMatchStore.getState().startFromMatch({ ...table, activePlayer: 'ai', turn: 3 })
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', STARTER_DECKS[0]!.id))
+    receive('intent', { kind: 'action', action: { type: 'deploy-commander', playerId: 'ai', position: { x: 3, y: 0 } } })
+    expect(send.mock.calls.filter(([event]) => event === 'error')).toEqual([])
+    expect(useMatchStore.getState().match!.board.filter((piece) => piece.owner === 'ai')).toHaveLength(1)
   })
 
   it('rechaza un tipo de acción desconocido sin interrumpir al anfitrión', () => {

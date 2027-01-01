@@ -11,7 +11,7 @@ import { usePreferences, type ScenarioId } from '../store/preferences'
 import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { boardLayoutForScenario, factionForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import type { Room, RoomRole } from './room'
-import { guestIntentSchema } from './guestIntent'
+import { GUEST_ACTION_TYPES, guestIntentSchema } from './guestIntent'
 import { commanderOfDuelist, deckOfDuelist, drawArena, drawStarter, isArena, type ArenaId } from './lobby'
 import { ownPeerDeck, readPeerDeck, type PeerDeck } from './peerDeck'
 
@@ -46,11 +46,6 @@ export const OFFLINE_INTENT_MESSAGE = 'Sin conexión con el anfitrión: la jugad
  * mataba la partida de los dos.
  */
 const RECONNECT_WINDOW_MS = 60_000
-const GUEST_ACTION_TYPES = new Set<GameAction['type']>([
-  'resolve-choice', 'choose-spark', 'draw', 'play-resource', 'play-card', 'move',
-  'break-obstacle', 'toggle-gate', 'devour-ally', 'attack-piece', 'attack-nexus', 'commander-power', 'end-turn',
-  'prepare-reaction', 'build-terrain', 'ascend',
-])
 
 /** Qué revancha pide cada lado: con su mazo o con el del otro (H11). */
 export type RematchAsk = 'same' | 'swap'

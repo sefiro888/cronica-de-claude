@@ -20,9 +20,8 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Nombres de habilidades | Los elegí yo, que diga cuáles cambia: Alforja, Amparo, Arenga, Asedio, Augurio, Bálsamo, Bravura, Brío, Cepo, Cicatrices, Clarividencia, Coraza, Crianza, Empellón, Finta, Guarnición, Hostigar, Inamovible, Lastre, Legado, Maniobra, Planos, Puntería, Púas, Rapiña, Reparar, Saña, Sustento y Trueque |
 | Votar los efectos | Página «Efectos del juego»: 552 vídeos con «Bien / Mejorar». La compartió él por enlace: no cambiarla sin su permiso |
 | Liga y Torre con las reglas nuevas | Hoy van sin comandante en la mesa ni límite de seis criaturas. ¿Las quiere como la escaramuza? |
-| Publicar las láminas del bestiario | Listas en local y probadas. Falta solo su permiso |
 | Jugar y opinar del equilibrio | Sobre todo Genios, Licántropos y el comandante en el tablero |
 | Sala real entre dos ordenadores | Nadie la ha probado con las reglas nuevas |
 | Ideas H1–H30 e I1–I30 | [Lista](IDEAS-FUTURAS-2026-12-25.md). Hechas H11, H12, H21, I3, I6, I7, I12 e I14; las demás, sin elegir |
 | Cien ideas del 1 de enero | Se las pasó Claude por el chat. Se apuntan solo las que elija |
-| Publicar todo lo del 1 de enero | Efectos, ocho mejoras, los diez puntos del análisis y el final de la partida. En local, con todas las pruebas pasadas y compilado (991 MB de los 1.000 de la web). Falta solo su permiso |
+| Publicar el arreglo del invitado | Todo lo del 1 de enero ya está publicado. Falta subir que el invitado de una sala pueda sacar a su comandante. Falta solo su permiso |

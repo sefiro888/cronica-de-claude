@@ -22,12 +22,12 @@ aquí solo lo que siga importando.
   y Sombra 72; abajo Proscritos 25, Goblins 27 y Corsarios 29. Sin ajustar. Las mediciones de diciembre iban sin comandante: ya no valen.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
-- **Efectos (en local):** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Para verlos:
+- **Efectos:** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Para verlos:
   `/efectos` en desarrollo.
-- **Letra (en local):** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
-- **Habilidades con nombre (en local):** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
+- **Letra:** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
+- **Habilidades con nombre:** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
-- Último publicado: `5c4c364f` (31 de diciembre). Lo que falte: `git log origin/main..HEAD`.
+- Último publicado: `2420d203` (1 de enero, con su permiso). Lo que falte: `git log origin/main..HEAD`.
 
 ## Pendientes que no están en TAREAS o conviene recordar
 
@@ -89,7 +89,17 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
-### 1 de enero de 2027, Claude: las habilidades repetidas ya tienen nombre, y el Glosario vuelve a leerse (en local, sin publicar)
+### 1 de enero de 2027, Claude: publicado todo, y el invitado ya puede sacar a su comandante (el arreglo, en local)
+
+- **Publicado `2420d203`** con su permiso («publícalo ya, que para jugar online necesito que esté subido»). Comprobada la web: versión nueva y sin fallos.
+- **El fallo:** en una sala, quien entraba como invitado no podía sacar ni guardar a su comandante: el anfitrión contestaba «El tipo de acción recibido no es
+  válido». Las jugadas admitidas estaban en dos listas y solo una lo tenía. Ahora salen del esquema (`GUEST_ACTION_TYPES` en `guestIntent.ts`), y
+  `useNetworkSync.test.tsx` no compila si el motor aprende una jugada y nadie le da paso.
+- **Comprobado** con Supabase de verdad (`RUN_LIVE_PVP=1`, `e2e/multiplayer-match-live.spec.ts`): partida entera de dos navegadores, 80 jugadas, recarga y
+  revancha. La batería normal salta esa prueba: pasarla siempre que cambie una jugada o la sala.
+- **El análisis** lleva ahora la marca «Realizado»: se apunta en la colección `hechos` de la página (`{ fecha, queda, web }`), sin volver a subirla.
+
+### 1 de enero de 2027, Claude: las habilidades repetidas ya tienen nombre, y el Glosario vuelve a leerse (publicado)
 
 - **29 nombres** para reglas que se repetían en cartas de varios pueblos: «Coraza: la primera vez que recibe daño cada turno, lo reduce en 1». Los llevan 325
   de las 1.082 unidades y estructuras; los hechizos, no. **Ninguna regla cambia:** solo se escribe el nombre delante (las lecturas de cartas lo confirman).
@@ -104,7 +114,7 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **Comprobado:** 4.239 unitarias bien y 12 omitidas, tipos, estilo y la batería de navegador entera. En la mesa llena, «Infectada» y «Maldita» se ven solo
   con su sello de color: la prueba que buscaba el rótulo está al día.
 
-### 1 de enero de 2027, Claude: el golpe final, una vez; y la pantalla de resultado, ordenada (en local, sin publicar)
+### 1 de enero de 2027, Claude: el golpe final, una vez; y la pantalla de resultado, ordenada (publicado)
 
 - **Por qué:** el propietario mandó una captura del final: «eso hay que mejorarlo» y «no debe haber repetición del final».
 - **El golpe final** se repetía por dos motivos. El comandante caído sigue en la mesa con 0 de Vida, y lo que quedaba de la jugada lo volvía a golpear: cada
@@ -117,7 +127,7 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **Comprobado:** 4.232 unitarias bien y 12 omitidas, estilo, y en el navegador final, Liga, copa, Torre, series (contra la IA y entre dos), vídeo, repetición y
   partida entera. Fotos a los tres tamaños de victoria, derrota, rendición y «Muy grande».
 
-### 1 de enero de 2027, Claude: los puntos que eligió del análisis (en local, sin publicar)
+### 1 de enero de 2027, Claude: los puntos que eligió del análisis (publicado)
 
 - **Eligió diez:** cifras que no se pisen, quitar la letra N/S, mazo fuera de las casillas, última carta, daño que se pierde, letra más grande, primera
   partida sin muro de texto, páginas más cortas, nombres para habilidades repetidas y la serie en sala (ya estaba). Lo que no marcó no se toca.
@@ -144,7 +154,7 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   `/album#pasaporte` abre el suyo. Lo vigila `e2e/paginas-cortas.spec.ts`.
 - **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
 
-### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (en local, sin publicar)
+### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (publicado)
 
 - **Por qué:** en la auditoría el propietario marcó «Mejorar» en «Garra de ave» y «Flecha». Un águila arañaba con una zarpa de oso, y la flecha era un
   palito pálido que se perdía sobre el mármol.
@@ -160,7 +170,7 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   Después, 4.195 unitarias (12 omitidas), compilación, estilo y la batería entera de navegador: 339 bien y 251 saltadas (dos fallaban por la propia prueba).
 - **Vídeos del antes y el después:** 40 nuevos, subidos a la página de efectos con su permiso. Lo votado sigue abajo como «antes».
 
-### 1 de enero de 2027, Claude: la serie de tres mazos, también entre dos personas (en local, sin publicar)
+### 1 de enero de 2027, Claude: la serie de tres mazos, también entre dos personas (publicado)
 
 - Era la mitad que faltaba de H12. En la sala, si los dos marcan «Serie de tres mazos»: cada uno elige tres, prohíbe uno del otro (no se ve hasta que han
   prohibido los dos) y dice con cuál sale. Al acabar cada partida se elige el siguiente en el propio resumen; con la serie ganada se puede abrir otra.

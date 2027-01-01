@@ -33,6 +33,13 @@ const action = z.discriminatedUnion('type', [
   z.object({ type: z.literal('end-turn'), playerId: guest }).strict(),
 ])
 
+/**
+ * Las jugadas que se le admiten al invitado salen del esquema, no de una lista
+ * aparte: con dos listas, sacar y guardar al comandante se quedó fuera de una y
+ * quien entraba en la sala no podía usarlo.
+ */
+export const GUEST_ACTION_TYPES: ReadonlySet<string> = new Set(action.options.map((option) => option.shape.type.value))
+
 export const guestIntentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('action'), action }).strict(),
   z.object({ kind: z.literal('mulligan'), ids: z.array(id).max(50) }).strict(),
