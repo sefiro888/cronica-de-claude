@@ -7,7 +7,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 
 | Tarea | Quién | Notas |
 | --- | --- | --- |
-| Ajustar el equilibrio | Claude, con su visto bueno | La medición del 31 de diciembre se hizo sin el comandante en la mesa. Acabar la nueva antes de tocar nada; mirar antes mazo e IA. No abaratar criaturas |
+| Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas |
 | Auditoría de todos los efectos, con imagen de cada uno | Claude | **A medias**: grabando los vídeos (ver la nota del 1 de enero). Falta repasarlos, montar la página privada con botones «Bien / Mejorar» y darle el enlace. Después, mejorar los que marque |
 | Análisis a fondo del juego entero | Claude | Datos reunidos en la nota del 1 de enero. Dárselo ordenado por importancia, **después** de la auditoría |
 | H12 entre dos personas | Claude | La serie de tres mazos ya funciona contra la IA; falta en la sala |

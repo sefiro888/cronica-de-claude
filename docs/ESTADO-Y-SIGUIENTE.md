@@ -18,7 +18,8 @@ aquí solo lo que siga importando.
 - **Cartas:** mano inicial de 10 y una por turno. Acabar el turno sin cartas da cinco, dos veces como máximo.
 - **Genios:** tres Deseos que se gastan y recuperan. **Licántropos:** se transforman al empezar su turno si están heridos.
 - **Atlas:** un solo mapa con los treinta pueblos (`public/assets/scenarios/atlas-organico-30.webp`).
-- **Equilibrio:** 19 de 30 pueblos entre 40 y 60 % (31 de diciembre, 6.000 partidas). **Ojo:** se midió sin `commanderTrial`, o sea sin el comandante en la mesa; hay que repetirlo con las reglas de la escaramuza.
+- **Equilibrio (1 de enero, con el comandante en la mesa, 6.000 partidas de la IA):** 14 de 30 pueblos entre 40 y 60 %. Arriba Kalevala 81, Plaga 73
+  y Sombra 72; abajo Proscritos 25, Goblins 27 y Corsarios 29. Sin ajustar. La medición del 31 de diciembre iba sin comandante: ya no vale.
   Sombra gana el 83 % y Genios el 31 %. El cierre del 26 de diciembre ya no vale.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
@@ -98,7 +99,13 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   - **El juego publicado pesa 945 MB y GitHub Pages admite 1 GB:** `art-full` 460 MB, `art` 188, vídeos 110.
   - El progreso vive solo en el navegador y nada recuerda hacer la copia de seguridad de Ajustes.
   - En Ajustes, «Pulsa una casilla y luego la letra que quieras.» sale en columna (`SettingsPage.tsx:216`).
-- **Equilibrio:** repitiéndose con el comandante en la mesa (`S/eq/mide.mjs`, resultados en `S/eq/r-nuevas-*.jsonl`). Aún sin conclusiones.
+- **Equilibrio medido de nuevo, ya con `commanderTrial`** (6.000 partidas, 400 por pueblo, margen de unos ±5 puntos, mazos iniciales, Difícil a 54,
+  ninguna atascada; `S/eq/mide.mjs`): Kalevala 81, Plaga 73, Sombra 72, Fimbul 67, Samsara 65, Orcos 64, Olimpo 64, Jade 60, Colosos 57, Quinto
+  Sol 56, Bestiario 54, Forja 49, Duna 49, Naturaleza 49, Vacío 48, Licántropos 47, Orden 47, Hongos 47, Arcano 47, Minotauros 46, Enanos 46,
+  Centauros 43, Marea 40, Genios 40, Furia 39, Tercios 38, Alba 36 (Ysolde 25), Corsarios 29, Goblins 27, Proscritos 25 (Mil Marcas 16).
+  - 32 turnos de media (antes 22). Quien empieza gana el 47,5 %. Quien va por delante a mitad solo gana el 54 %: hay remontada.
+  - Casi cuatro de Esencia sin gastar por turno, y en uno de cada cuatro turnos se acaba con las seis criaturas: el límite aprieta. Mirarlo antes de
+    tocar mazos, por si parte del desajuste es la IA sin saber qué hacer con la Esencia que le sobra.
 - **Los cinco puntos siguen sin publicar:** en la copia `S/wt` fallaron `game-flow` y `nexus-collapse` a 1366 × 768. Repetirlas solas y, si pasa
   todo, subir solo ese bloque (`62b7df33`). Las ocho mejoras y los efectos necesitan su permiso.
 
