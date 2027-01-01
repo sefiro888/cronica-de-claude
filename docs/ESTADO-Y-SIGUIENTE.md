@@ -93,6 +93,8 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **Con qué araña cada carta:** `gripFor` en `attackStyle.ts` (zarpa, garra o pinza). Un arquero o una fiera nuevos usan lo de su pueblo si no se les da nada.
 - **Sin tirones:** los modelos se construyen a trocitos al abrir la partida; de golpe paraban la mesa 140 ms (`strikeWarmup.ts` da ahora recetas).
 - **Comprobado:** fotos a 1366×768, 975×810 y 1920×1080, en duelo, en la mesa y con contragolpe; pruebas de golpes y las de efectos en el navegador.
+  Después, 4.195 unitarias (12 omitidas) y compilación. La batería entera de navegador, en marcha.
+- **Vídeos del antes y el después:** 40 nuevos grabados. Falta subirlos a la página de efectos: ya es pública, así que hace falta su permiso.
 
 ### 1 de enero de 2027, Claude: la serie de tres mazos, también entre dos personas (en local, sin publicar)
 
@@ -134,7 +136,8 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 ### 1 de enero de 2027, Claude: auditoría de efectos, lista para votar
 
 - 512 efectos grabados en el propio juego (ataques, hechizos, poderes, entradas, muertes, Esencia, ventanas, ambiente…), cada uno con mi opinión y botones
-  «Bien / Mejorar». Página privada «Efectos del juego» (https://claude.ai/artifact/6yX5xSp5nJauBTjNSSAi4y); votos en la colección `veredictos`.
+  «Bien / Mejorar». Página «Efectos del juego» (https://claude.ai/artifact/6yX5xSp5nJauBTjNSSAi4y); votos en la colección `veredictos`.
+  **Es pública desde el 1 de enero: la compartió él por enlace. No cambiarla sin su permiso.** Quien entra de visita no puede tocar sus votos.
 - Mi cuenta: 297 bien y 215 para mejorar. **No rehacer ninguno hasta que él vote.**
 - **Lo que peor veo:** la entrada de cada pueblo (30, casi iguales), los hechizos emblemáticos una vez en la mesa, el círculo de luz que tapa el número de
   Esencia, la columna blanca de las curaciones (`EventEffects.tsx`, pilar de las líneas 175–222) y la roca y la flecha, pálidas sobre el mármol.

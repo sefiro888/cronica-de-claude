@@ -5,6 +5,7 @@ import { looseFeatherModel, shankModel, thighModel, TOE_SPLAY, toeModels, wingMo
 import { Facing, phase, reveal, soft, useMaterial, useProgress, type BodyProps } from './BodyStrikes'
 import { TALON } from './blowShaders'
 import { ElementStrike } from './ElementStrike'
+import { chance } from './Flight'
 import { glowTexture } from './textures'
 import { streakModel } from './weaponModels'
 
@@ -12,8 +13,6 @@ import { streakModel } from './weaponModels'
 const markUnit = (weight: number) => 0.975 * (1.2 + weight * 0.25)
 /** La pata se ve algo de lado: de frente, los garfios se encogían y parecían muñones. */
 const YAW = 0.42
-/** Azar fijo, para que las plumas caigan igual cada vez y no tiemblen al redibujar. */
-const chance = (index: number, salt: number) => { const value = Math.sin(index * 91.7 + salt * 47.3) * 43758.5453; return value - Math.floor(value) }
 const LOOSE = 11
 
 /** El aire que corta al caer: agujas de luz de arriba abajo. */
