@@ -422,26 +422,18 @@ export function BattlePage() {
   // de que lo tape el diálogo. Con movimiento reducido el respiro es mínimo.
   const finishKey = match?.winner && !queueBusy ? `${match.winner}-${match.turn}` : null
   const [resultFor, setResultFor] = useState<string | null>(null)
-  // Mejora 235: antes del resumen, tu mejor jugada de la partida se repite
-  // sola a cámara lenta, una vez. Mientras se reproduce la cola está ocupada
-  // y `finishKey` vale null; al acabar vuelve y entonces sí sale el resumen.
-  const [bestReplayedFor, setBestReplayedFor] = useState<string | null>(null)
-  const wantsBestReplay = Boolean(finishKey && !preferences.reducedMotion && bestReplayedFor !== finishKey
-    && store.bestPlay?.by === ME && store.bestPlayEvents?.length)
+  // Aquí no se repite nada solo: la mejor jugada suele ser el propio golpe final
+  // y verlo otra vez a cámara lenta parecía que la partida no acababa (1 ene.).
+  // Quien quiera volver a verlo tiene sus botones en el resumen.
   useEffect(() => {
     if (!finishKey) return undefined
-    const timer = window.setTimeout(() => {
-      if (wantsBestReplay) {
-        setBestReplayedFor(finishKey)
-        useMatchStore.getState().replayBestPlay()
-      } else setResultFor(finishKey)
-    }, preferences.reducedMotion ? 400 : wantsBestReplay ? 1400 : 2000)
+    const timer = window.setTimeout(() => setResultFor(finishKey), preferences.reducedMotion ? 400 : 2000)
     return () => window.clearTimeout(timer)
-  }, [finishKey, preferences.reducedMotion, wantsBestReplay])
+  }, [finishKey, preferences.reducedMotion])
 
   // G35: la escena del final acompaña a la caída del Nexo y al respiro de después.
   const finaleOn = Boolean(match?.winner && store.finale && !preferences.reducedMotion
-    && (currentEvent?.type === 'victory' || (finishKey && resultFor !== finishKey && bestReplayedFor !== finishKey)))
+    && (currentEvent?.type === 'victory' || (finishKey && resultFor !== finishKey)))
 
   // ── Arrastrar una carta de la mano hasta su casilla ───────────────────────
   // La casilla bajo el cursor se guarda además en un ref porque la consultan
@@ -2757,7 +2749,6 @@ export function BattlePage() {
           stats={player.stats}
           elapsedSeconds={store.elapsedSeconds}
           tally={tally}
-          daily={daily}
           achievements={recorder.achievements}
           healthHistory={store.healthHistory}
           bestPlay={store.bestPlay}

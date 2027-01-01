@@ -1,5 +1,5 @@
 import type { HealthSnapshot } from '../../store/match'
-import styles from '../BattlePage.module.css'
+import styles from './ResultAccount.module.css'
 
 interface HealthChartProps {
   readonly history: readonly HealthSnapshot[]
@@ -8,7 +8,7 @@ interface HealthChartProps {
 }
 
 const WIDTH = 260
-const HEIGHT = 72
+const HEIGHT = 64
 const PADDING = 4
 
 /**
@@ -32,28 +32,27 @@ export function HealthChart({ history, me }: HealthChartProps) {
   const ultimo = history[history.length - 1]!
 
   return (
-    <div className={styles.healthChart}>
-      <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        width={WIDTH}
-        height={HEIGHT}
-        role="img"
-        aria-label={`Vida de ambos Nexos a lo largo de la partida: terminas con ${Math.max(0, Math.round(ultimo[me]))} y el rival con ${Math.max(0, Math.round(ultimo[rival]))}`}
-      >
-        {/* Suelo y techo de la escala, para que las líneas tengan contra qué leerse. */}
-        <line x1={PADDING} y1={y(maxHealth)} x2={WIDTH - PADDING} y2={y(maxHealth)} className={styles.healthChartGrid} />
-        <line x1={PADDING} y1={y(0)} x2={WIDTH - PADDING} y2={y(0)} className={styles.healthChartGrid} />
-        {/* Las dos etiquetas van POR DENTRO de sus líneas: la de arriba se
-            salía del viewBox y quedaba recortada. */}
-        <text x={PADDING} y={y(maxHealth) + 8} className={styles.healthChartScale}>{Math.round(maxHealth)}</text>
-        <text x={PADDING} y={y(0) - 3} className={styles.healthChartScale}>0</text>
-        <polyline points={path(rival)} className={styles.healthChartRival} />
-        <polyline points={path(me)} className={styles.healthChartMine} />
-      </svg>
-      <div className={styles.healthChartLegend}>
-        <span className={styles.healthChartMine}>■ Tu Nexo · {Math.max(0, Math.round(ultimo[me]))}</span>
-        <span className={styles.healthChartRival}>■ Nexo rival · {Math.max(0, Math.round(ultimo[rival]))}</span>
+    <figure className={styles.chart}>
+      <div className={styles.plot}>
+        <svg
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`Vida de ambos Nexos a lo largo de la partida: terminas con ${Math.max(0, Math.round(ultimo[me]))} y el rival con ${Math.max(0, Math.round(ultimo[rival]))}`}
+        >
+          {/* Suelo y techo de la escala, para que las líneas tengan contra qué leerse. */}
+          <line x1={0} y1={y(maxHealth)} x2={WIDTH} y2={y(maxHealth)} />
+          <line x1={0} y1={y(0)} x2={WIDTH} y2={y(0)} />
+          <polyline points={path(rival)} className={styles.rival} />
+          <polyline points={path(me)} className={styles.mine} />
+        </svg>
+        <span aria-hidden="true">{Math.round(maxHealth)}</span>
+        <span aria-hidden="true">0</span>
       </div>
-    </div>
+      <figcaption>
+        <span>■ Tu Nexo · {Math.max(0, Math.round(ultimo[me]))}</span>
+        <span>■ Nexo rival · {Math.max(0, Math.round(ultimo[rival]))}</span>
+      </figcaption>
+    </figure>
   )
 }

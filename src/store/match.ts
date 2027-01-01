@@ -194,13 +194,6 @@ interface MatchStore {
   lastPlay?: readonly AnimationEvent[]
   /** Vuelve a reproducir la última jugada. Solo presentación: el estado no cambia. */
   replayLastPlay: () => void
-  /**
-   * Mejora 235: eventos de la jugada de `bestPlay`, para repetirla sola al
-   * terminar la partida. No se guarda en disco.
-   */
-  bestPlayEvents?: readonly AnimationEvent[]
-  /** Repite la mejor jugada a cámara lenta. Solo presentación. */
-  replayBestPlay: () => void
   /** Pone en cola una copia a cámara lenta de esos eventos, si no hay nada reproduciéndose. */
   replayEvents: (play: readonly AnimationEvent[] | undefined) => void
   /**
@@ -255,7 +248,6 @@ const initialState = {
   currentEvent: undefined as AnimationEvent | undefined,
   castImpacts: {} as Readonly<Record<string, CastImpact>>,
   lastPlay: undefined as readonly AnimationEvent[] | undefined,
-  bestPlayEvents: undefined as readonly AnimationEvent[] | undefined,
 }
 
 /** Sufijo de los eventos repetidos: la presentación los reconoce por él. */
@@ -501,11 +493,7 @@ export const useMatchStore = create<MatchStore>()(
       turnBoards: recordTurnBoard(current.turnBoards, cleaned, match.turn),
       resolvedEffects: [...current.resolvedEffects, ...resolvedEffectsFor(match, cleaned, events)].slice(-96),
       healthHistory: [...current.healthHistory, healthSnapshot(cleaned)],
-      ...((best) => ({
-        bestPlay: best,
-        // Si esta jugada pasa a ser la mejor, se guardan sus eventos.
-        bestPlayEvents: best !== current.bestPlay ? replayable(events) ?? current.bestPlayEvents : current.bestPlayEvents,
-      }))(updateBestPlay(current.bestPlay, match, cleaned, action, events)),
+      bestPlay: updateBestPlay(current.bestPlay, match, cleaned, action, events),
       finale: finaleOf(match, cleaned, events, action) ?? current.finale,
       pendingAnimations: [...current.pendingAnimations, ...events],
       ...turnFacts(current, match, cleaned, events),
@@ -551,7 +539,6 @@ export const useMatchStore = create<MatchStore>()(
     }))
   },
   replayLastPlay: () => get().replayEvents(get().lastPlay),
-  replayBestPlay: () => get().replayEvents(get().bestPlayEvents),
   replayEvents: (play) => {
     if (!play || get().pendingAnimations.length > 0 || get().currentEvent) return
     replayCount += 1

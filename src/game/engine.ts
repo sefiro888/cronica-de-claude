@@ -281,10 +281,21 @@ const withOptionalRules = (state: MatchState, setup: MatchSetup): MatchState => 
   return next;
 };
 
-const declareVictory = (state: MatchState, winner: PlayerId, effectId: string): MatchState => enqueue(
+/**
+ * La partida se gana una vez y la gana el primero que llega. Un comandante caído
+ * sigue en la mesa con 0 de Vida y lo que aún quedaba de la jugada lo volvía a
+ * golpear: cada golpe declaraba otra victoria y el Nexo se hundía tres veces.
+ */
+const declareVictory = (state: MatchState, winner: PlayerId, effectId: string): MatchState => state.winner ? state : enqueue(
   { ...state, winner, phase: 'finished' },
   { type: 'victory', actorId: winner, targetId: `${opponentOf(winner)}-nexus`, effectId, durationMs: 900 },
 );
+
+/** Con la victoria se acaba lo que se enseña: cualquier suceso posterior cortaba la escena final y la hacía empezar de nuevo. */
+const endAtVictory = (state: MatchState): MatchState => {
+  const end = state.winner ? state.animations.findIndex((event) => event.type === 'victory') : -1;
+  return end < 0 || end === state.animations.length - 1 ? state : { ...state, animations: state.animations.slice(0, end + 1) };
+};
 
 const drawInternal = (state: MatchState, playerId: PlayerId, refill = false): MatchState => {
   const current = state.players[playerId];
@@ -1069,7 +1080,7 @@ const damagePieceDetailed = (
 ): DamageOutcome => {
   let lootPending = false;
   const target = state.board.find((piece) => piece.instanceId === pieceId);
-  if (!target || amount <= 0) return { state, dealt: 0, healthBefore: target?.currentHealth ?? 0 };
+  if (!target || amount <= 0 || state.winner) return { state, dealt: 0, healthBefore: target?.currentHealth ?? 0 };
   // Juramento (Campeones del Alba): si una unidad tiene un protector adyacente,
   // el daño se redirige al protector (y si sobrevive, gana 1 Gesta).
   const protector = !loseHealthDirectly && !byOath ? oathProtectorFor(target, state.board) : undefined;
@@ -1645,7 +1656,7 @@ const damageEnemyNexus = (state: MatchState, owner: PlayerId, amount: number, ca
   const enemy = opponentOf(owner);
   const hit = damageNexus(state, enemy, amount, owner, actorId, card);
   if (!hit.lethal) return hit.state;
-  return enqueue({ ...hit.state, phase: 'finished', winner: owner }, { type: 'victory', actorId: owner, targetId: `${enemy}-nexus`, effectId: `${card.faction}-victory`, durationMs: 900 });
+  return declareVictory(hit.state, owner, `${card.faction}-victory`);
 };
 
 /** Paladín Glorioso: sus aliados adyacentes no pueden ser congelados por ninguna vía. */
@@ -1718,10 +1729,7 @@ const applyOrenToll = (state: MatchState, playerId: PlayerId): MatchState => {
   const mourner = frailestBare(next, playerId);
   if (mourner) next = LEADER_TOOLS.shield(next, mourner.instanceId, 1);
   if (next.players[enemyId].nexusHealth <= 0) {
-    next = { ...next, winner: playerId, phase: 'finished' };
-    next = enqueue(next, {
-      type: 'victory', actorId: playerId, targetId: `${enemyId}-nexus`, effectId: 'shadow-victory', durationMs: 900,
-    });
+    next = declareVictory(next, playerId, 'shadow-victory');
   }
   return next;
 };
@@ -2890,10 +2898,7 @@ const applyNexusDrain = (state: MatchState, attackerOwner: PlayerId, amount: num
     amount: drained, effectId, durationMs: 320,
   });
   if (next.players[enemyId].nexusHealth <= 0) {
-    next = { ...next, winner: attackerOwner, phase: 'finished' };
-    next = enqueue(next, {
-      type: 'victory', actorId: attackerOwner, targetId: `${enemyId}-nexus`, effectId: 'shadow-victory', durationMs: 900,
-    });
+    next = declareVictory(next, attackerOwner, 'shadow-victory');
   }
   return next;
 };
@@ -4558,10 +4563,7 @@ const clash = (state: MatchState, attacker: BoardPiece, defender: BoardPiece, re
     next = pierced.state;
     if (card.faction === 'olimpo') next = applyHybrisGain(next, playerId, attackerId);
     if (pierced.lethal) {
-      next = { ...next, winner: playerId, phase: 'finished' };
-      next = enqueue(next, {
-        type: 'victory', actorId: playerId, targetId: `${enemyId}-nexus`, effectId: `${card.faction}-victory`, durationMs: 900,
-      });
+      next = declareVictory(next, playerId, `${card.faction}-victory`);
       return success(next);
     }
   }
@@ -4795,10 +4797,7 @@ const performSacrifice = (state: MatchState, playerId: PlayerId, chosenId?: stri
     const struck = damageNexus(next, enemyId, 1, playerId, victim.instanceId, victimCard);
     next = struck.state;
     if (struck.lethal) {
-      next = { ...next, winner: playerId, phase: 'finished' };
-      next = enqueue(next, {
-        type: 'victory', actorId: playerId, targetId: `${enemyId}-nexus`, effectId: 'sol-victory', durationMs: 900,
-      });
+      next = declareVictory(next, playerId, 'sol-victory');
     }
   }
   return next;
@@ -4888,10 +4887,7 @@ export const attackNexus = (
   }
   next = applyOnAttackExtras(next, playerId, attackerId, card, amount);
   if (struck.lethal) {
-    next = { ...next, winner: playerId, phase: 'finished' };
-    next = enqueue(next, {
-      type: 'victory', actorId: playerId, targetId: `${enemyId}-nexus`, effectId: `${card.faction}-victory`, durationMs: 900,
-    });
+    next = declareVictory(next, playerId, `${card.faction}-victory`);
     return success(next);
   }
   next = applyMalacharDrain(next, playerId);
@@ -5066,11 +5062,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
         const result = damageNexus(next, enemyId, value, playerId, structure.instanceId, card);
         next = healNexus(result.state, playerId, value);
         if (result.lethal) {
-          next = { ...next, winner: playerId, phase: 'finished' };
-          next = enqueue(next, {
-            type: 'victory', actorId: playerId, targetId: `${enemyId}-nexus`,
-            effectId: `${card.faction}-victory`, durationMs: 900,
-          });
+          next = declareVictory(next, playerId, `${card.faction}-victory`);
           return next;
         }
       } else if (effect.id === 'upkeep-splash-weakest-enemy') {
@@ -5106,11 +5098,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
         const result = damageNexus(next, enemyId, value, playerId, structure.instanceId, card);
         next = result.state;
         if (result.lethal) {
-          next = { ...next, winner: playerId, phase: 'finished' };
-          next = enqueue(next, {
-            type: 'victory', actorId: playerId, targetId: `${enemyId}-nexus`,
-            effectId: `${card.faction}-victory`, durationMs: 900,
-          });
+          next = declareVictory(next, playerId, `${card.faction}-victory`);
           return next;
         }
       } else if (effect.id === 'upkeep-draw') {
@@ -5181,11 +5169,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
         const result = damageNexus(next, enemyId, value, playerId, structure.instanceId, card);
         next = result.state;
         if (result.lethal) {
-          next = { ...next, winner: playerId, phase: 'finished' };
-          next = enqueue(next, {
-            type: 'victory', actorId: playerId, targetId: `${enemyId}-nexus`,
-            effectId: `${card.faction}-victory`, durationMs: 900,
-          });
+          next = declareVictory(next, playerId, `${card.faction}-victory`);
           return next;
         }
       } else if (effect.id === 'upkeep-burn-infected-enemy') {
@@ -5249,10 +5233,7 @@ const resolveStructureUpkeep = (state: MatchState, playerId: PlayerId): MatchSta
         amount: loss, effectId: 'olimpo-hybris-backlash', durationMs: 420,
       });
       if (remaining <= 0) {
-        next = { ...next, winner: enemyId, phase: 'finished' };
-        next = enqueue(next, {
-          type: 'victory', actorId: enemyId, targetId: `${playerId}-nexus`, effectId: 'olimpo-hybris-ruin', durationMs: 900,
-        });
+        next = declareVictory(next, enemyId, 'olimpo-hybris-ruin');
         return next;
       }
     }
@@ -6227,7 +6208,7 @@ const dropSpentDecisions = (result: ActionResult): ActionResult => {
 
 export const applyAction = (state: MatchState, action: GameAction): ActionResult => {
   const result = dropSpentDecisions(applyActionBase(state, action));
-  return result.ok ? { ...result, state: recordContributions(state, action, finishCommanderTrial(state, breakOaths(result.state), action)) } : result;
+  return result.ok ? { ...result, state: endAtVictory(recordContributions(state, action, finishCommanderTrial(state, breakOaths(result.state), action))) } : result;
 };
 
 /**

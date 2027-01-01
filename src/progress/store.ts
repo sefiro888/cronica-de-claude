@@ -7,9 +7,9 @@ import { evaluateDailyChallenge } from '../store/dailyChallenge'
 import { FACTION_RANKS, rankFromWins } from '../store/factionRank'
 import { usePreferences } from '../store/preferences'
 import { useRecords, type MatchRecord } from '../store/records'
-import type { LetterMoment, ReceivedLetter } from './commanderLetters'
+import { COMMANDER_LETTERS, type LetterMoment, type ReceivedLetter } from './commanderLetters'
 import { featFor } from './feats'
-import { MEDAL_LABELS, countsAsHard, medalFor, type ScenarioMastery } from './medals'
+import { MEDAL_LABELS, countsAsHard, medalFor, type Medal, type ScenarioMastery } from './medals'
 import { missionsOf } from './missions'
 import { PEOPLE_BOOKS, openPages } from './peopleBooks'
 import { SEASON_REWARDS, seasonAt, seasonRewardId } from './seasons'
@@ -28,6 +28,9 @@ export interface ProgressNote {
   readonly faction?: FactionId
   readonly title: string
   readonly detail: string
+  /** Lo que se cobra por una misión o un desafío. */
+  readonly shards?: number
+  readonly medal?: Medal
 }
 
 interface ProgressState {
@@ -129,7 +132,7 @@ export const useProgress = create<ProgressState>()(persist((set, get) => ({
       paid.push(mission.id)
       steps += 1
       shards += mission.shards
-      notes.push({ kind: 'mision', title: mission.title, detail: `Misión cumplida · +${mission.shards} Esquirlas` })
+      notes.push({ kind: 'mision', title: mission.title, detail: 'Misión cumplida', shards: mission.shards })
     }
     if (daily.done && !paid.includes(`reto:${daily.id}`)) {
       paid.push(`reto:${daily.id}`)
@@ -142,7 +145,7 @@ export const useProgress = create<ProgressState>()(persist((set, get) => ({
     const write = (faction: FactionId, moment: LetterMoment) => {
       if (letters.some((letter) => letter.faction === faction && letter.moment === moment)) return
       letters = [{ faction, moment, at: now.getTime(), read: false }, ...letters]
-      notes.push({ kind: 'carta', title: 'Tienes carta', detail: `${FACTION_BY_ID[faction].name} · te espera en Inicio`, faction })
+      notes.push({ kind: 'carta', title: 'Tienes carta', detail: COMMANDER_LETTERS[faction].from, faction })
     }
     let featsDone = state.featsDone
     if (isSkirmish(last)) {
@@ -151,27 +154,27 @@ export const useProgress = create<ProgressState>()(persist((set, get) => ({
         featsDone += 1
         steps += 1
         shards += feat.shards
-        notes.push({ kind: 'desafio', title: feat.title, detail: `Desafío superado · +${feat.shards} Esquirlas` })
+        notes.push({ kind: 'desafio', title: feat.title, detail: 'Desafío superado', shards: feat.shards })
       }
       if (last.won) {
         tally = addWin(state, last)
         const scene = isScene(last.scenario) ? last.scenario : undefined
         const medal = scene && medalFor(tally.scenarios[scene])
         if (scene && medal && medal !== medalFor(state.scenarios[scene])) {
-          notes.push({ kind: 'medalla', title: MEDAL_LABELS[medal], detail: SCENARIO_ATLAS.find((entry) => entry.id === scene)!.name })
+          notes.push({ kind: 'medalla', title: MEDAL_LABELS[medal], detail: SCENARIO_ATLAS.find((entry) => entry.id === scene)!.name, medal })
         }
         const stamps = [
           ...(scene && !state.scenarios[scene] ? [SCENARIO_ATLAS.find((entry) => entry.id === scene)!.name] : []),
           ...(commanderIdOf(last.commanderName) && !state.commanderWins[commanderIdOf(last.commanderName)!] ? [last.commanderName] : []),
         ]
-        if (stamps.length) notes.push({ kind: 'sello', title: stamps.length === 1 ? 'Sello nuevo' : 'Dos sellos nuevos', detail: `${stamps.join(' y ')} · en tu Pasaporte del Álbum` })
+        if (stamps.length) notes.push({ kind: 'sello', title: stamps.length === 1 ? 'Sello nuevo' : 'Dos sellos nuevos', detail: stamps.join(' y ') })
         const faction = factionOfDeck(last.deckId)
         if (faction && !state.conquests[faction]) notes.push({ kind: 'conquista', title: 'Primera victoria', detail: `Con ${FACTION_BY_ID[faction].name}` })
         if (faction) {
           const rank = rankFromWins(tally.factionWins[faction] ?? 0).name
           if (rank !== rankFromWins(state.factionWins[faction] ?? 0).name) notes.unshift({ kind: 'rango', title: rank, detail: `Tu nuevo rango con ${FACTION_BY_ID[faction].name}`, faction })
           const page = openPages(tally.factionWins[faction] ?? 0)
-          if (page > openPages(state.factionWins[faction] ?? 0)) notes.push({ kind: 'libro', title: 'Página nueva', detail: `«${PEOPLE_BOOKS[faction][page - 1]!.title}», en el libro de ${FACTION_BY_ID[faction].name}`, faction })
+          if (page > openPages(state.factionWins[faction] ?? 0)) notes.push({ kind: 'libro', title: 'Página nueva', detail: `«${PEOPLE_BOOKS[faction][page - 1]!.title}»`, faction })
           if (!state.conquests[faction]) write(faction, 'first')
           if ((tally.factionWins[faction] ?? 0) >= LEGEND_WINS) write(faction, 'legend')
         }

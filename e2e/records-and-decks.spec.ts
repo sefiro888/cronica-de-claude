@@ -98,9 +98,9 @@ test('una victoria en el primer turno celebra los logros recién desbloqueados',
     await nexusHit.click()
   }
   await expect(page.getByRole('heading', { name: 'Victoria' })).toBeVisible()
-  await expect(page.getByText('Logros desbloqueados')).toBeVisible()
-  await expect(page.getByText('⚔️ Primera sangre')).toBeVisible()
-  await expect(page.getByText('⚡ Victoria relámpago')).toBeVisible()
+  const news = page.getByTestId('progreso-partida')
+  await expect(news.getByText('Primera sangre')).toBeVisible()
+  await expect(news.getByText('Victoria relámpago')).toBeVisible()
 })
 
 test('«Volver al inicio» no deja la partida terminada a medias para la siguiente', async ({ page }) => {

@@ -549,42 +549,22 @@
 @keyframes backdropFadeIn { from { opacity: 0; } to { opacity: 1; } }
 .result { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); width: min(1080px, calc(100vw - 32px)); overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent, #d7b467) 45%, #0000); border-radius: 10px; background: #0d1018; box-shadow: 0 35px 100px #000, 0 0 70px color-mix(in srgb, var(--accent, #d7b467) 16%, transparent); animation: resultFadeIn .4s ease; }
 .result small { color: color-mix(in srgb, var(--accent, #d7b467) 45%, #fff6e2); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-/* El tope va en cada columna: puesto en la rejilla, la fila crecía por debajo de la pantalla. */
-.verdict, .account { max-height: calc(100vh - 34px); overflow-y: auto; }
+/* El tope va en cada columna (la otra, en ResultAccount): puesto en la rejilla, la fila crecía por debajo de la pantalla. */
+.verdict { max-height: calc(100vh - 34px); overflow-y: auto; }
 .verdict { position: relative; display: flex; flex-direction: column; justify-content: safe center; padding: 34px 32px 26px; text-align: center; }
 .verdict > small { font-size: 12px; }
 /* Marfil encendido por el color de quien ha ganado; si has perdido, la luz se apaga. */
 .verdict h2 { margin: 8px 0 6px; color: #fffaf0; font: 700 clamp(46px, 5.4vw, 68px)/1 var(--epic); letter-spacing: .02em; text-shadow: 0 0 34px var(--accent), 0 0 9px color-mix(in srgb, var(--accent) 60%, transparent), 0 3px 14px #000; }
+/* «Rendición con honor» son tres renglones al tamaño de «Derrota» y echaba los botones fuera a 1366 × 768. */
+.verdict h2[data-long] { font-size: clamp(32px, 3.6vw, 44px); text-wrap: balance; }
 .result[data-outcome='defeat'] h2 { color: #d9d3cd; text-shadow: 0 0 26px color-mix(in srgb, var(--accent) 45%, transparent), 0 3px 14px #000; }
 .verdict > p { margin: 0 auto; max-width: 42ch; color: #dcd5c6; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
 .verdict > p + p { margin-top: 10px; }
-.account { padding: 26px 28px; border-left: 1px solid #ffffff14; background: #090b12; text-align: center; scrollbar-gutter: stable; }
 @keyframes resultFadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-/* Gráfica de Vida de la pantalla final: dos polilíneas, sin librería externa. */
-.healthChart { margin: 0 0 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.healthChart svg { width: 100%; height: auto; }
-.healthChart polyline { stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.healthChartMine { fill: none; stroke: #ffe9b8; }
-.healthChartRival { fill: none; stroke: #ff7a6a; }
-/* Escala de la gráfica: apenas visible, solo lo justo para dar referencia. */
-.healthChartGrid { stroke: rgba(255,255,255,.12); stroke-width: 1; stroke-dasharray: 3 4; }
-.healthChartScale { fill: #a9a496; font-size: 6.5px; font-family: var(--display); }
-.healthChartLegend { display: flex; gap: 20px; font-size: 14px; }
-.healthChartLegend .healthChartMine, .healthChartLegend .healthChartRival { fill: currentColor; }
-.healthChartLegend span:first-child { color: #ffe9b8; }
-.healthChartLegend span:last-child { color: #ff9587; }
-.bestPlay { margin: 4px 0 20px; color: #d9c99a; font-size: 11px; }
-.bestPlay strong { color: var(--gold-bright); }
 .resultStats { display: grid; grid-template-columns: repeat(4,1fr); margin: 22px 0 0; border-block: 1px solid #ffffff1f; }
 .resultStats div { padding: 12px 4px; }
 .resultStats strong { display: block; color: #fffaf0; font: 700 26px/1.1 var(--epic); font-variant-numeric: lining-nums; white-space: nowrap; }
 .resultStats span { color: #b9b2a2; font-size: 13px; }
-.resultTally { margin: 0 0 16px; color: #b9b2a2; font-size: 14px; }
-.resultTally strong { color: #fff3d6; font-family: var(--display); font-size: 16px; }
-.dailyResultNote { margin: 0 0 16px; color: var(--success); font-size: 14px; }
-.resultAchievements { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line-bright); background: rgba(215,180,103,.08); }
-.resultAchievements small { display: block; color: #b9b2a2; letter-spacing: .06em; font-size: 12px; margin-bottom: 6px; }
-.resultAchievements p { margin: 2px 0; color: #fff0c8; font-size: 15px; }
 .resultActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 .resultActions button { min-height: 48px; padding: 11px 22px; border: 1px solid #ffffff33; border-radius: 6px; color: #f6efe0; background: #ffffff0d; font-size: 16px; cursor: var(--cursor-press, pointer); transition: background .15s ease, filter .15s ease; }
 .resultActions button:first-child { border-color: transparent; color: #14110c; background: linear-gradient(180deg, #fff8e8, color-mix(in srgb, var(--accent) 45%, #f0dcb0)); font-weight: 700; box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -599,7 +579,6 @@
 .survey button { min-height: 32px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.18); background: none; border-radius: 6px; color: inherit; cursor: var(--cursor-press, pointer); font-size: 14px; }
 .survey button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold-bright); background: rgba(215,180,103,.12); }
 .verdict .rematchWaiting { margin: 18px auto -8px; color: #ffe7a8; font-size: 15px; }
-.leagueNote { margin: 0 0 16px; padding: 8px 14px; border: 1px solid #e9c78066; border-radius: 999px; color: #ffe7a8; background: #e9c78014; font-size: 13px; font-weight: 700; text-align: center; }
 /* El repaso es lo siguiente que apetece hacer tras el resultado: se ve antes que lo de guardar y descargar. */
 .reviewButton { display: block; width: 100%; margin-top: 14px; padding: 12px 14px; border: 1px solid #c79a4e; border-radius: 8px; background: linear-gradient(180deg, #4a382099, #291f1299); color: #ffeac0; font: 700 14px/1.3 system-ui, sans-serif; cursor: var(--cursor-press, pointer); transition: filter .15s ease; }
 .reviewButton:hover { filter: brightness(1.25); }
@@ -1446,20 +1425,6 @@
 .battle[data-nexus-fall] [data-testid='battle-board'] div:has(> canvas) ~ div { opacity: 0; transition: opacity .3s ease; }
 /* Sin cartas que robar no estalla nada: el mundo entero pierde el color con él. */
 .battle[data-finale='agotamiento'] canvas { filter: grayscale(.9) brightness(.78); transition: filter 1.5s ease; }
-
-/* Mejora 75 · consejo concreto tras una derrota. */
-.defeatAdvice {
-  margin: 0 0 14px;
-  padding: 10px 14px;
-  border-left: 3px solid #d8b25e;
-  border-radius: 4px;
-  background: rgba(20, 14, 8, 0.72);
-  color: #f1e4c6;
-  font-size: 15px;
-  line-height: 1.45;
-  text-align: left;
-}
-.defeatAdvice strong { color: #ffd98a; }
 
 .essenceMedallionImg {
   position: relative;

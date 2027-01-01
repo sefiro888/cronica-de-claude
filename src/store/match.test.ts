@@ -234,20 +234,20 @@ describe('store de partida: descripciones del historial', () => {
     expect(useMatchStore.getState().bestPlay).toEqual({ turn: match.turn, amount: 3, cardId: 'gigante-magma', by: 'ai' })
   })
 
-  it('guarda los eventos de la mejor jugada y los repite a cámara lenta (mejora 235)', () => {
+  it('repite la última jugada a cámara lenta cuando se pide', () => {
     const match = baseMatch()
     useMatchStore.setState({
       match: { ...match, terrain: [], board: [
         { ...playerPiece('atk', 'sabueso-brasa', 3, 6), movedThisTurn: true },
         { ...aiPiece('def', 'gigante-magma', 3, 5), currentHealth: 6 },
       ] },
-      bestPlay: undefined, bestPlayEvents: undefined, pendingAnimations: [], currentEvent: undefined,
+      lastPlay: undefined, pendingAnimations: [], currentEvent: undefined,
     })
     expect(useMatchStore.getState().dispatch({ type: 'attack-piece', playerId: 'player', attackerId: 'atk', defenderId: 'def' })).toBe(true)
-    const saved = useMatchStore.getState().bestPlayEvents
+    const saved = useMatchStore.getState().lastPlay
     expect(saved?.some((event) => event.type === 'attack')).toBe(true)
     useMatchStore.setState({ pendingAnimations: [], currentEvent: undefined })
-    useMatchStore.getState().replayBestPlay()
+    useMatchStore.getState().replayLastPlay()
     const queued = useMatchStore.getState().pendingAnimations
     expect(queued).toHaveLength(saved!.length)
     expect(queued[0]!.durationMs).toBe(Math.round(saved![0]!.durationMs * 1.6))

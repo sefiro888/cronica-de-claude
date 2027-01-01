@@ -44,6 +44,7 @@ aquí solo lo que siga importando.
   presentación se reconstruye con la cola pendiente (`displayedNexusHealth`).
 - **La letra que se escribe no es la que se ve:** al compilar, `vite/readableText.ts` sube todo tamaño menor de 13 px (9 → 12, 11 → 12,5) y lo ata al ajuste
   del jugador. Para un tamaño exacto: `calc(12px * var(--text-scale, 1))`. Nunca `fontSize` dentro del `.tsx`. Si se toca la regla, reiniciar Vite.
+- Una animación de `transform` con `both` encierra los diálogos `position: fixed` que tenga dentro y la cabecera los tapa: usar `backwards`.
 - Un panel de navegador oculto congela animaciones CSS y 3D: activar «Reducir movimiento» o mostrar el panel.
 - Las capturas del panel salen pequeñas; no sirven para juzgar detalle. `canvas.toDataURL()` sale negro;
   `gl.readPixels` dentro de `requestAnimationFrame` sí funciona (la fila 0 va abajo).
@@ -86,6 +87,19 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 1 de enero de 2027, Claude: el golpe final, una vez; y la pantalla de resultado, ordenada (en local, sin publicar)
+
+- **Por qué:** el propietario mandó una captura del final: «eso hay que mejorarlo» y «no debe haber repetición del final».
+- **El golpe final** se repetía por dos motivos. El comandante caído sigue en la mesa con 0 de Vida, y lo que quedaba de la jugada lo volvía a golpear: cada
+  golpe daba otra victoria y hundía otra vez el Nexo. Después se repetía sola la mejor jugada. Del golpe al resultado: antes 22 segundos, ahora 10.
+  En `engine.ts` la victoria solo la da `declareVictory`, y una vez; con la partida ganada nadie recibe daño, y `endAtVictory` corta lo que venga detrás.
+  Lo vigilan `oneVictory.test.ts` y `e2e/golpe-final.spec.ts`. Para volver a verlo está su botón.
+- **La pantalla final** (`ResultAccount.tsx`) va por apartados: lo mejor de la partida, lo que te llevas, lo nuevo y cómo fue. Antes el reto salía tres veces
+  y cada logro, dos. `resultLedger.ts` reúne sobres, misiones y logros para que cada cosa se nombre una vez: un premio nuevo se añade ahí, no en la pantalla.
+- El ascenso de rango y la caída de la némesis tampoco se repiten al volver de ver el golpe.
+- **Comprobado:** 4.232 unitarias bien y 12 omitidas, estilo, y en el navegador final, Liga, copa, Torre, series (contra la IA y entre dos), vídeo, repetición y
+  partida entera. Fotos a los tres tamaños de victoria, derrota, rendición y «Muy grande».
+
 ### 1 de enero de 2027, Claude: los puntos que eligió del análisis (en local, sin publicar)
 
 - **Eligió diez:** cifras que no se pisen, quitar la letra N/S, mazo fuera de las casillas, última carta, daño que se pierde, letra más grande, primera
@@ -104,9 +118,13 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   después. Con más letra no cabía todo, así que se recolocó: panel del comandante (el poder único se ve sin desplazar; la explicación, plegada en «Cómo actúa
   el comandante»; el botón es «Elegir comandante»), menú, retratos de pueblos, parte de choque y chapas de los Nexos. Con «Muy grande», «Finalizar turno»
   quedaba debajo de la mano: ahora se desplazan las previsiones. Lo vigila `e2e/letra-legible.spec.ts`.
+  En el duelo, la placa de habilidad creció y se cortaba a 1366×768 cuando caían las dos: la carta le cede sitio (`--outcome-room`, `CombatDuel.module.css`).
 - **Primera partida** (`FirstSteps.tsx`, `firstStepsCast.ts`): en vez de 503 palabras, tres dibujos en movimiento (pon una fuente, saca una criatura, ataca)
   hechos con las cartas reales de su mano, y el botón siempre a la vista. Sale después de la presentación, no encima. Las reglas completas (`HowToPlay`)
   se abren desde ahí o con «?», y también tienen el botón fijo abajo.
+- **Páginas más cortas** (`Drawers`, `Pager`, `BackToTop`): en su ventana, Inicio pasa de 10 pantallas a 4,7, el Álbum de 9 a 3,6 y la Galería de 11 a 4,7. Lo que
+  no se mira a diario va plegado en puertas que se abren de una en una, la Galería va por páginas y hay un botón «Arriba». Un enlace como
+  `/album#pasaporte` abre el suyo. Lo vigila `e2e/paginas-cortas.spec.ts`.
 - **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
 
 ### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (en local, sin publicar)
@@ -168,23 +186,3 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   - 32 turnos de media (antes 22). Quien empieza gana el 47,5 %. Quien va por delante a mitad solo gana el 54 %: hay remontada.
   - Casi cuatro de Esencia sin gastar por turno, y uno de cada cuatro turnos acaba con las seis criaturas: el límite aprieta. Mirarlo antes de tocar
     mazos, por si parte del desajuste es la IA sin saber qué hacer con la Esencia que le sobra.
-
-### 1 de enero de 2027, Claude: los efectos de ataques y hechizos, rehechos (en local, sin publicar)
-
-- **Pedido del propietario:** que el rayo sea un rayo y el fuego, fuego; flecha, cornada, mordisco y picotazo «mucho más» mejorados;
-  cada pueblo con su propia versión; y que las cartas que se resuelven lleguen de verdad a su objetivo.
-- **Qué lanza cada carta:** `src/battle/elements.ts`, repartido carta a carta (14 elementos y 9 objetos). De cerca, `attackStyle.ts`:
-  tajo con el arma de cada pueblo, zarpa, mordisco (8 bocas distintas), cornada, picotazo, aguijón y golpe.
-- **Cómo se dibuja:** `ElementStrike` y `elementShaders` (elementos), `WeaponStrikes`, `BodyStrikes` y `ThrownStrikes` (armas, cabezas y lo
-  que se tira) y `peopleShaders` (la firma de los 30 pueblos). `AttackStrike` lo junta; lo usan igual la mesa y el duelo.
-- **En grande:** `StrikeStage` dibuja el golpe de carta a carta en el duelo y de la carta lanzada a su objetivo. Los tiempos salen de
-  `strikeMatters.ts` y las cartas los leen por variables CSS: si se cambia uno, se mueve todo junto.
-- **Para verlos sin jugar:** página `/efectos` (solo en desarrollo) y `window.efectos.duelo | hechizo | mesa | todos`.
-- **Ojo:** un programa de la gráfica roto no lo ve `tsc`, solo sale invisible. Lo vigila `e2e/efectos.spec.ts`. Trabajan en luz lineal:
-  los colores van con `rgb()` o salen pastel. En hojas CSS, las reglas de tamaño van después de las generales o no mandan.
-- De paso: nombres largos enteros en el parte del duelo, y «Protección» y «Qué hace» sin partirse a 975 × 810.
-- **Comprobado:** 4.174 unitarias (12 omitidas), compilación, estilo y, más tarde, la batería entera de navegador (nota de la flecha). Guardado en
-  local: falta solo el permiso del propietario para publicar.
-- La prueba del duelo de Fimbul buscaba el dibujo plano antiguo; ahora mira `StrikeStage` y su `data-people`.
-- **Sin tocar aún** (van en la auditoría): entrar, morir, estados, escudos, curar, robar, habilidades y números de daño. Fimbul, Jade y
-  Marea son los únicos pueblos sin hechizo emblemático (`emblematicSpells.ts`).
