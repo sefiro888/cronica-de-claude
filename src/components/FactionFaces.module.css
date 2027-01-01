@@ -1,5 +1,7 @@
-/* Dos filas de caras, inclinadas como en un cartel de duelo. */
-.grid { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 7px 5px; margin: 0; padding: 0 10px; list-style: none; }
+/* Dos filas de caras, inclinadas como en un cartel de duelo. Son quince por fila
+   porque hay treinta pueblos: con catorce, los dos últimos caían a una tercera
+   fila fuera de la pantalla. */
+.grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 7px 5px; margin: 0; padding: 0 10px; list-style: none; }
 .tile {
   position: relative;
   display: block;
