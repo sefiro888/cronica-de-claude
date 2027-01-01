@@ -19,8 +19,7 @@ aquí solo lo que siga importando.
 - **Genios:** tres Deseos que se gastan y recuperan. **Licántropos:** se transforman al empezar su turno si están heridos.
 - **Atlas:** un solo mapa con los treinta pueblos (`public/assets/scenarios/atlas-organico-30.webp`).
 - **Equilibrio (1 de enero, con el comandante en la mesa, 6.000 partidas de la IA):** 14 de 30 pueblos entre 40 y 60 %. Arriba Kalevala 81, Plaga 73
-  y Sombra 72; abajo Proscritos 25, Goblins 27 y Corsarios 29. Sin ajustar. La medición del 31 de diciembre iba sin comandante: ya no vale.
-  Sombra gana el 83 % y Genios el 31 %. El cierre del 26 de diciembre ya no vale.
+  y Sombra 72; abajo Proscritos 25, Goblins 27 y Corsarios 29. Sin ajustar. Las mediciones de diciembre iban sin comandante: ya no valen.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
 - **Efectos (en local):** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Para verlos:
@@ -83,16 +82,14 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
-### 1 de enero de 2027, Claude: auditoría de efectos a medias y primeros hallazgos del análisis
+### 1 de enero de 2027, Claude: auditoría de efectos terminada y hallazgos del análisis
 
-- **Auditoría (sin terminar, no hay nada que enseñar aún):** se graban en vídeo unos 420 efectos en partida real. Van 230. Todo está fuera
-  del proyecto, en `C:/Users/sefir/AppData/Local/Temp/claude/s/922967762129/scratchpad` (`S`): vídeos en `aud/`, listas `audita*.py`,
-  grabador `aparte/zz-graba.spec.ts`, página a medias en `pagina/` (le faltan `datos.js` y la carpeta `v/`).
-- **Sigue solo:** tandas A, B, C, ventanas y `cola.sh`, que al acabar regraba lo que salió con «Combo ×20» o sin Esencia (`graba-D.log`,
-  acaba en «ACABADO»). Necesita el servidor en 4191: `npx vite --port 4191 --host 127.0.0.1`. Crea y borra `e2e/zz-*.spec.ts`: no se guardan.
-- **Falta:** repasar los vídeos, escribir la opinión de cada uno, montar la página, publicarla en privado y darle el enlace.
-- **Impresión hasta ahora:** armas, mordiscos, elementos y versiones de pueblo, bien. Flojos: la entrada de cada pueblo (30, casi iguales), los
-  hechizos emblemáticos una vez en la mesa, la roca y la flecha (pálidas sobre el mármol) y las casillas de movimiento (poco contraste).
+- **Auditoría, lista:** 512 efectos grabados en el propio juego (ataques, hechizos, poderes, entradas, muertes, Esencia, ventanas, ambiente…), cada uno con
+  mi opinión y botones «Bien / Mejorar». Es la página privada «Efectos del juego» de la cuenta de Claude del propietario
+  (https://claude.ai/artifact/6yX5xSp5nJauBTjNSSAi4y). Sus votos quedan en la colección `veredictos` de esa página: Claude los lee con `db_list`.
+- **Sin cambios en el juego:** solo se ha mirado. Mi cuenta: 297 bien y 215 para mejorar. **No rehacer ninguno hasta que él vote.**
+- **Lo que peor veo:** la entrada de cada pueblo (30, casi iguales), los hechizos emblemáticos una vez en la mesa, el círculo de luz que tapa el número de
+  Esencia, la columna blanca de las curaciones (`EventEffects.tsx`, pilar de las líneas 175–222) y la roca y la flecha, pálidas sobre el mármol.
 - **Hallazgos para el análisis (comprobados en el código, sin tocar nada):**
   - **La Liga y la Torre se juegan con las reglas viejas:** `createMatch` va sin `commanderTrial` en `BattlePage.tsx:627` y `:695` y en
     `league/simulate.ts:20`. Sin comandante en la mesa ni límite de seis. Escaramuza y multijugador sí lo llevan. Preguntarle si lo quiere igual.
