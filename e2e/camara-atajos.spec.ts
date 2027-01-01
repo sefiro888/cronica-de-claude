@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { cameraSnapshot, fiberModuleUrl } from './helpers/cameraSnapshot'
+import { matchStoreUrl } from './helpers/matchStoreUrl'
 
 /**
  * Atajos de cámara: V sube a la vista desde arriba y vuelve; Mayús+F1 guarda
@@ -38,15 +39,15 @@ test('Z acerca la cámara a la ficha elegida y vuelve', async ({ page }) => {
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { muted: true, graphicsQuality: 'medium' }, version: 7 }))
   })
   const fiber = fiberModuleUrl(page)
+  const store = matchStoreUrl(page)
   await page.goto('/battle?leccion=primeros-pasos')
   await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
   const url = await fiber
   const start = (await cameraSnapshot(page, url)).position
-  await page.evaluate(async () => {
-    const path = '/src/store/match.ts'
+  await page.evaluate(async (path) => {
     const { useMatchStore } = await import(/* @vite-ignore */ path) as { useMatchStore: { getState: () => { selectPiece: (id?: string) => void } } }
     useMatchStore.getState().selectPiece('leccion-lancera')
-  })
+  }, await store)
   await page.locator('body').press('z')
   const distance = async () => {
     const now = (await cameraSnapshot(page, url)).position

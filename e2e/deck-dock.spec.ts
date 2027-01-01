@@ -3,6 +3,7 @@ import { STARTER_DECKS, createMatch, type MatchState } from '../src/game'
 import { TERRAIN_STYLE } from '../src/battle/terrain/obstacleModels'
 import { boardLayoutForScenario } from '../src/battle/scenarioForFaction'
 import type { ScenarioId } from '../src/store/preferences'
+import { matchStoreUrl } from './helpers/matchStoreUrl'
 
 // Mejora 102: además de Caldera a dos resoluciones, todos los escenarios a
 // 1366 × 768, la más justa (el mazo no puede quedar bajo los paneles).
@@ -91,11 +92,11 @@ test('al robar, la carta sale del mazo y llega a su hueco de la mano', async ({ 
       match: savedMatch, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0,
     }, version: 2 }))
   }, match)
+  const store = matchStoreUrl(page)
   await page.goto('/battle')
   const dock = page.getByTestId('battle-deck-dock')
   await expect(dock).toBeVisible()
-  const result = await page.evaluate(async () => {
-    const modulePath = '/src/store/match.ts'
+  const result = await page.evaluate(async (modulePath) => {
     const { useMatchStore } = await import(modulePath)
     return new Promise<{ ok: boolean; flight: boolean; arriving: boolean }>((resolve) => {
       let flight = false
@@ -109,7 +110,7 @@ test('al robar, la carta sale del mazo y llega a su hueco de la mano', async ({ 
       const ok = useMatchStore.getState().dispatch({ type: 'draw', playerId: 'player' })
       window.setTimeout(() => { observer.disconnect(); resolve({ ok, flight, arriving }) }, 1500)
     })
-  })
+  }, await store)
   expect(result).toEqual({ ok: true, flight: true, arriving: true })
   await expect(dock).toHaveAttribute('aria-label', /39 cartas/)
   await expect(page.getByTestId('deck-drawn-card')).toHaveCount(0)
@@ -136,6 +137,7 @@ test('el robo del inicio de turno también vuela del mazo a la mano', async ({ p
       match: savedMatch, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0,
     }, version: 2 }))
   }, match)
+  const store = matchStoreUrl(page)
   await page.goto('/battle')
   await expect(page.getByTestId('battle-deck-dock')).toBeVisible()
   const handBefore = match.players.player.hand.length
@@ -151,10 +153,9 @@ test('el robo del inicio de turno también vuela del mazo a la mano', async ({ p
     window.setTimeout(() => { observer.disconnect(); resolve({ flight, arriving }) }, 15_000)
   }))
   expect(seen).toEqual({ flight: true, arriving: true })
-  const handAfter = await page.evaluate(async () => {
-    const modulePath = '/src/store/match.ts'
+  const handAfter = await page.evaluate(async (modulePath) => {
     const { useMatchStore } = await import(modulePath)
     return useMatchStore.getState().match.players.player.hand.length as number
-  })
+  }, await store)
   expect(handAfter).toBe(handBefore + 1)
 })
