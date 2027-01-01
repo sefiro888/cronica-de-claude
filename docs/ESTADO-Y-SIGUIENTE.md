@@ -46,7 +46,8 @@ aquí solo lo que siga importando.
   `gl.readPixels` dentro de `requestAnimationFrame` sí funciona (la fila 0 va abajo).
 - Para ver estados pasajeros: inyectar la partida en `localStorage['cronicas-nexo-match']` y recargar.
 - No liberar una geometría compartida a mitad de carga: hace desaparecer objetos.
-- Las pruebas de navegador pueden fallar por lentitud con la batería entera: repetir en solitario.
+- Las pruebas de navegador pueden fallar por lentitud con la batería entera: repetir en solitario. Si fallan igual, probar con un servidor recién
+  arrancado: tras editar código, importar `/src/store/match.ts` a secas abre otra partida, no la de la pantalla (usar `matchStoreUrl`).
 
 ### Escenarios 3D
 
@@ -92,9 +93,11 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   cangrejo cierra la pinza, la mantis corta con dos guadañas y los caballos cocean (`pawModels.ts`, `WeaponStrikes`).
 - **Con qué araña cada carta:** `gripFor` en `attackStyle.ts` (zarpa, garra o pinza). Un arquero o una fiera nuevos usan lo de su pueblo si no se les da nada.
 - **Sin tirones:** los modelos se construyen a trocitos al abrir la partida; de golpe paraban la mesa 140 ms (`strikeWarmup.ts` da ahora recetas).
+- **Va igual de rápido que lo publicado** (misma partida en las dos versiones, 975×810, sus dos gráficas): 50–57 imágenes por segundo en reposo, 45–50 en el
+  turno del rival y 37–45 durante los golpes, con los mismos parones. Lo que baja en los golpes ya bajaba antes: es el duelo en grande.
 - **Comprobado:** fotos a 1366×768, 975×810 y 1920×1080, en duelo, en la mesa y con contragolpe; pruebas de golpes y las de efectos en el navegador.
-  Después, 4.195 unitarias (12 omitidas) y compilación. La batería entera de navegador, en marcha.
-- **Vídeos del antes y el después:** 40 nuevos grabados. Falta subirlos a la página de efectos: ya es pública, así que hace falta su permiso.
+  Después, 4.195 unitarias (12 omitidas), compilación, estilo y la batería entera de navegador: 339 bien y 251 saltadas (dos fallaban por la propia prueba).
+- **Vídeos del antes y el después:** 40 nuevos, subidos a la página de efectos con su permiso. Lo votado sigue abajo como «antes».
 
 ### 1 de enero de 2027, Claude: la serie de tres mazos, también entre dos personas (en local, sin publicar)
 
@@ -163,8 +166,8 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **Ojo:** un programa de la gráfica roto no lo ve `tsc`, solo sale invisible. Lo vigila `e2e/efectos.spec.ts`. Trabajan en luz lineal:
   los colores van con `rgb()` o salen pastel. En hojas CSS, las reglas de tamaño van después de las generales o no mandan.
 - De paso: nombres largos enteros en el parte del duelo, y «Protección» y «Qué hace» sin partirse a 975 × 810.
-- **Comprobado:** 4.174 unitarias (12 omitidas), compilación y estilo correctos, y 90 de navegador de batalla. Falta la batería entera de
-  navegador antes de publicar, y el permiso del propietario. Guardado en local.
+- **Comprobado:** 4.174 unitarias (12 omitidas), compilación, estilo y, más tarde, la batería entera de navegador (nota de la flecha). Guardado en
+  local: falta solo el permiso del propietario para publicar.
 - La prueba del duelo de Fimbul buscaba el dibujo plano antiguo; ahora mira `StrikeStage` y su `data-people`.
 - **Sin tocar aún** (van en la auditoría): entrar, morir, estados, escudos, curar, robar, habilidades y números de daño. Fimbul, Jade y
   Marea son los únicos pueblos sin hechizo emblemático (`emblematicSpells.ts`).

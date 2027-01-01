@@ -17,11 +17,11 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Qué | Detalle |
 | --- | --- |
 | Elegir del análisis | Página privada «Análisis del juego»: 47 puntos con «Hazlo / Ahora no» |
-| Votar los efectos | Página «Efectos del juego»: 512 vídeos con «Bien / Mejorar». La compartió él por enlace: no cambiarla sin su permiso |
+| Votar los efectos | Página «Efectos del juego»: 552 vídeos con «Bien / Mejorar». La compartió él por enlace: no cambiarla sin su permiso |
 | Liga y Torre con las reglas nuevas | Hoy van sin comandante en la mesa ni límite de seis criaturas. ¿Las quiere como la escaramuza? |
-| Publicar las láminas del bestiario | Unidas en local. Falta su permiso para subirlas |
+| Publicar las láminas del bestiario | Listas en local y probadas. Falta solo su permiso |
 | Jugar y opinar del equilibrio | Sobre todo Genios, Licántropos y el comandante en el tablero |
 | Sala real entre dos ordenadores | Nadie la ha probado con las reglas nuevas |
 | Ideas H1–H30 e I1–I30 | [Lista](IDEAS-FUTURAS-2026-12-25.md). Hechas H11, H12, H21, I3, I6, I7, I12 e I14; las demás, sin elegir |
 | Cien ideas del 1 de enero | Se las pasó Claude por el chat. Se apuntan solo las que elija |
-| Publicar las ocho mejoras y los efectos del 1 de enero | En local. Falta su permiso y pasar antes la batería entera de navegador |
+| Publicar las ocho mejoras y los efectos del 1 de enero | En local y con todas las pruebas pasadas. Falta solo su permiso |
