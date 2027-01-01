@@ -112,7 +112,7 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 ### 1 de enero de 2027, Claude: análisis a fondo del juego entero, terminado
 
 - **Dónde está:** página privada «Análisis del juego» de la cuenta de Claude del propietario (https://claude.ai/artifact/Poz7JCf7kcXhoFGV5kF9qt).
-  Doce partes con nota y 47 puntos con «Hazlo / Ahora no». Sus respuestas quedan en la colección `elecciones` de esa página (`v`: `si` o `no`) y
+  Doce partes con nota y 46 puntos con «Hazlo / Ahora no» (fuera ya la serie con un amigo, que está hecha). Sus respuestas quedan en la colección `elecciones` de esa página (`v`: `si` o `no`) y
   Claude las lee con `db_list`. **No empezar ningún punto hasta que los marque.**
 - **Lo que yo haría primero:** que quepa en la web, copia de seguridad del progreso, primera partida sin muro de texto, letra más grande, números que no
   se pisen, avisar del daño que se pierde, Liga y Torre con las reglas nuevas, turno del rival más corto, equilibrio y niveles del rival.

@@ -16,7 +16,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 
 | Qué | Detalle |
 | --- | --- |
-| Elegir del análisis | Página privada «Análisis del juego»: 47 puntos con «Hazlo / Ahora no» |
+| Elegir del análisis | Página privada «Análisis del juego»: 46 puntos con «Hazlo / Ahora no» |
 | Votar los efectos | Página «Efectos del juego»: 552 vídeos con «Bien / Mejorar». La compartió él por enlace: no cambiarla sin su permiso |
 | Liga y Torre con las reglas nuevas | Hoy van sin comandante en la mesa ni límite de seis criaturas. ¿Las quiere como la escaramuza? |
 | Publicar las láminas del bestiario | Listas en local y probadas. Falta solo su permiso |
