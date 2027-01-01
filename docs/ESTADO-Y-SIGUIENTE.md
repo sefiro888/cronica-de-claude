@@ -18,7 +18,7 @@ aquí solo lo que siga importando.
 - **Cartas:** mano inicial de 10 y una por turno. Acabar el turno sin cartas da cinco, dos veces como máximo.
 - **Genios:** tres Deseos que se gastan y recuperan. **Licántropos:** se transforman al empezar su turno si están heridos.
 - **Atlas:** un solo mapa con los treinta pueblos (`public/assets/scenarios/atlas-organico-30.webp`).
-- **Equilibrio con las reglas nuevas:** sin ajustar. 19 de 30 pueblos entre 40 y 60 % (31 de diciembre, 6.000 partidas de la IA).
+- **Equilibrio:** 19 de 30 pueblos entre 40 y 60 % (31 de diciembre, 6.000 partidas). **Ojo:** se midió sin `commanderTrial`, o sea sin el comandante en la mesa; hay que repetirlo con las reglas de la escaramuza.
   Sombra gana el 83 % y Genios el 31 %. El cierre del 26 de diciembre ya no vale.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
@@ -81,6 +81,26 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 `BoardDrift.tsx` y `terrain/`. El eco de audio, por debajo de 0,5.
 
 ## Notas recientes (la más nueva arriba)
+
+### 1 de enero de 2027, Claude: auditoría de efectos a medias y primeros hallazgos del análisis
+
+- **Auditoría (sin terminar, no hay nada que enseñar aún):** se graban en vídeo unos 420 efectos en partida real. Van 230. Todo está fuera
+  del proyecto, en `C:/Users/sefir/AppData/Local/Temp/claude/s/922967762129/scratchpad` (`S`): vídeos en `aud/`, listas `audita*.py`,
+  grabador `aparte/zz-graba.spec.ts`, página a medias en `pagina/` (le faltan `datos.js` y la carpeta `v/`).
+- **Sigue solo:** tandas A, B, C, ventanas y `cola.sh`, que al acabar regraba lo que salió con «Combo ×20» o sin Esencia (`graba-D.log`,
+  acaba en «ACABADO»). Necesita el servidor en 4191: `npx vite --port 4191 --host 127.0.0.1`. Crea y borra `e2e/zz-*.spec.ts`: no se guardan.
+- **Falta:** repasar los vídeos, escribir la opinión de cada uno, montar la página, publicarla en privado y darle el enlace.
+- **Impresión hasta ahora:** armas, mordiscos, elementos y versiones de pueblo, bien. Flojos: la entrada de cada pueblo (30, casi iguales), los
+  hechizos emblemáticos una vez en la mesa, la roca y la flecha (pálidas sobre el mármol) y las casillas de movimiento (poco contraste).
+- **Hallazgos para el análisis (comprobados en el código, sin tocar nada):**
+  - **La Liga y la Torre se juegan con las reglas viejas:** `createMatch` va sin `commanderTrial` en `BattlePage.tsx:627` y `:695` y en
+    `league/simulate.ts:20`. Sin comandante en la mesa ni límite de seis. Escaramuza y multijugador sí lo llevan. Preguntarle si lo quiere igual.
+  - **El juego publicado pesa 945 MB y GitHub Pages admite 1 GB:** `art-full` 460 MB, `art` 188, vídeos 110.
+  - El progreso vive solo en el navegador y nada recuerda hacer la copia de seguridad de Ajustes.
+  - En Ajustes, «Pulsa una casilla y luego la letra que quieras.» sale en columna (`SettingsPage.tsx:216`).
+- **Equilibrio:** repitiéndose con el comandante en la mesa (`S/eq/mide.mjs`, resultados en `S/eq/r-nuevas-*.jsonl`). Aún sin conclusiones.
+- **Los cinco puntos siguen sin publicar:** en la copia `S/wt` fallaron `game-flow` y `nexus-collapse` a 1366 × 768. Repetirlas solas y, si pasa
+  todo, subir solo ese bloque (`62b7df33`). Las ocho mejoras y los efectos necesitan su permiso.
 
 ### 1 de enero de 2027, Claude: los efectos de ataques y hechizos, rehechos (en local, sin publicar)
 
