@@ -194,7 +194,7 @@ export function PlayPage() {
       <div id="antes-de-jugar" className={styles.below}>
         <section className={styles.lessons} aria-label="Aprende a jugar">
           <h2>Aprende a jugar</h2>
-          <p>Tres partidas cortas, con una idea cada una.</p>
+          <p>Cuatro partidas cortas, con una idea cada una.</p>
           <div className={styles.lessonList}>
             {LESSONS.map((lesson) => (
               <Link key={lesson.id} to={`/battle?leccion=${lesson.id}`} className={styles.lesson} data-done={lessonsDone.includes(lesson.id) || undefined}>

@@ -38,6 +38,8 @@ test('Inicio cuenta lo nuevo a quien ya ha jugado, una sola vez', async ({ page 
   await page.evaluate(() => {
     const record = { id: '1', finishedAt: Date.now() - 3 * 864e5, deckId: 'furia-caldera', deckName: 'Furia', commanderName: 'Kaela', opponentDeckName: 'x', won: false, turns: 9, seconds: 300, damageDealt: 20, seed: 1 }
     localStorage.setItem('cronicas-nexo-records', JSON.stringify({ state: { records: [record] }, version: 1 }))
+    // Sin nada leído salen todas las notas: así la prueba no depende de cuántas frases tenga la última.
+    localStorage.setItem('cronicas-nexo-novedades', JSON.stringify({ state: { seen: [], shown: [] }, version: 1 }))
   })
   await page.reload()
   const news = page.getByTestId('lo-nuevo')
