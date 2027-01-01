@@ -228,9 +228,13 @@ export function BattlePage() {
   const standards = useMemo(() => ({ [ME]: ownStandard, [RIVAL]: rivalStandard }), [ME, RIVAL, ownStandard, rivalStandard])
   const finishedSeed = room && store.match?.winner ? store.match.seed : undefined
   const finishedWon = store.match?.winner === ME
+  // Con qué mazos se ha jugado se lee en la mesa: vale igual para los dos lados y tras una recarga.
+  const ownTableDeck = store.match && deckLedBy(store.match.players[ME].commanderId)?.id
+  const rivalTableDeck = store.match && deckLedBy(store.match.players[RIVAL].commanderId)?.id
   useEffect(() => {
-    if (finishedSeed !== undefined) useDuel.getState().recordEnd(finishedSeed, finishedWon)
-  }, [finishedSeed, finishedWon])
+    if (finishedSeed === undefined) return
+    useDuel.getState().recordEnd(finishedSeed, finishedWon, ownTableDeck && rivalTableDeck ? { mine: ownTableDeck, theirs: rivalTableDeck } : undefined)
+  }, [finishedSeed, finishedWon, ownTableDeck, rivalTableDeck])
 
   const { sendIntent, link, peerLeft, requestRematch, rematchSelf, rematchPeer } = useNetworkSync(
     room,

@@ -4,6 +4,7 @@ import { deriveSeed } from '../game/random'
 import { useDuel } from '../store/duel'
 import { useMatchStore } from '../store/match'
 import { adoptTape, currentTape } from '../store/matchTape'
+import { reopenTrio, trioAvailable, type TrioSide } from '../series/trio'
 import { checkTape } from '../learning/readTape'
 import { useNetworkStore } from '../store/network'
 import { usePreferences, type ScenarioId } from '../store/preferences'
@@ -55,10 +56,22 @@ const GUEST_ACTION_TYPES = new Set<GameAction['type']>([
 export type RematchAsk = 'same' | 'swap'
 
 /**
+ * H12 · en la serie de tres mazos solo se sienta uno que quede libre. Quien pida
+ * otro (recargó a medias y trae el de siempre) juega con el primero que le queda.
+ */
+const seatDeck = (side: TrioSide, asked: PeerDeck): PeerDeck => {
+  const trio = useDuel.getState().duel?.trio
+  const free = trio && trioAvailable(reopenTrio(trio), side)
+  return !free || free.includes(asked.deckId) ? asked : { deckId: free[0]! }
+}
+
+/**
  * Siembra una partida con lo pactado en la sala: campo sorteado (o el que elige
  * quien perdió la anterior), reglas que quieren los dos y quién abre.
  */
-const sowDuel = (room: Room, hostDeck: PeerDeck, guestDeck: PeerDeck, choice: { readonly arena?: ArenaId; readonly starter?: PlayerId } = {}): void => {
+const sowDuel = (room: Room, hostAsked: PeerDeck, guestAsked: PeerDeck, choice: { readonly arena?: ArenaId; readonly starter?: PlayerId } = {}): void => {
+  const hostDeck = seatDeck('mine', hostAsked)
+  const guestDeck = seatDeck('theirs', guestAsked)
   const host = deckOfDuelist(hostDeck)
   const guest = deckOfDuelist(guestDeck)
   if (!host || !guest) return
@@ -79,6 +92,7 @@ const sowDuel = (room: Room, hostDeck: PeerDeck, guestDeck: PeerDeck, choice: { 
   }))
   // Después de sembrar: la partida nueva borra el aviso anterior.
   if (guest.replaced) room.send('error', 'Tu mazo propio no encaja en las reglas de esta sala: juegas con la baraja de tu facción.')
+  else if (guestDeck !== guestAsked) room.send('error', 'Ese mazo no entra en la serie: juegas con el primero que te queda.')
 }
 
 const presentationFor = (state: ReturnType<typeof useMatchStore.getState>) => ({
@@ -144,9 +158,14 @@ const shareTape = (room: Room): void => {
 export const useNetworkSync = (
   room: Room | undefined,
   role: RoomRole | undefined,
-  localDeckId: string,
-  localCommanderId?: string,
+  usualDeckId: string,
+  usualCommanderId?: string,
 ) => {
+  // En la serie de tres mazos se juega con el elegido para esta partida, no con el de siempre.
+  const picked = useDuel((state) => (state.duel?.trio && state.duel.code === room?.code ? state.duel.deckId : undefined))
+  const pickedCommander = usePreferences((state) => (picked ? state.commanderByDeck[picked] : undefined))
+  const localDeckId = picked ?? usualDeckId
+  const localCommanderId = picked ? pickedCommander : usualCommanderId
   const peerDeck = useRef<PeerDeck>(undefined)
   const [link, setLink] = useState<LinkStatus>('ok')
   /** Acuerdo de revancha: cada lado marca que la quiere; solo cuando ambos
@@ -268,9 +287,11 @@ export const useNetworkSync = (
     })
 
     const offRematch = room.onMessage('rematch', (payload) => {
-      const { arena, swap } = (payload ?? {}) as { arena?: unknown; swap?: unknown }
+      const { arena, swap, deck } = (payload ?? {}) as { arena?: unknown; swap?: unknown; deck?: unknown }
       // Solo elige quien perdió: si gané yo, la elección del otro vale.
       if (role === 'host' && isArena(arena) && useDuel.getState().duel?.lostLast === false) nextArena.current = arena
+      // El mazo viaja con la petición: por su canal podría llegar después y se sembraría con el anterior.
+      if (role === 'host') peerDeck.current = readPeerDeck(deck) ?? peerDeck.current
       setRematchPeer(swap === true ? 'swap' : 'same')
     })
 
@@ -386,12 +407,14 @@ export const useNetworkSync = (
     const arena = nextArena.current
     nextArena.current = undefined
     const own = ownPeerDeck(localDeckId, localCommanderId)
+    // En la serie de tres, cada uno acaba de elegir mazo: no hay nada que cruzar.
+    const picking = Boolean(useDuel.getState().duel?.trio)
     // ¿Se acaba de jugar ya con los mazos cruzados? Se lee en la mesa y no en
     // una marca aparte: así sobrevive a un F5 del anfitrión.
     const leader = useMatchStore.getState().match?.players.player.commanderId
     const crossed = leader !== undefined && leader !== commanderOfDuelist(own)?.id && leader === commanderOfDuelist(peerDeck.current)?.id
     // Cambian solo si lo han pedido los dos: aceptar una revancha normal no cuela un cambio.
-    const swap = (rematchSelf === 'swap' && rematchPeer === 'swap') !== crossed
+    const swap = !picking && (rematchSelf === 'swap' && rematchPeer === 'swap') !== crossed
     sowDuel(room, swap ? peerDeck.current : own, swap ? own : peerDeck.current, {
       arena, starter: lost === undefined ? undefined : lost ? 'player' : 'ai',
     })
@@ -409,10 +432,13 @@ export const useNetworkSync = (
     room.send('intent', intent)
     return true
   }
-  const requestRematch = (arena?: ArenaId, swap = false) => {
+  const requestRematch = (arena?: ArenaId, swap = false, deckId?: string) => {
     // Aquí solo vale si perdí yo: si gané, el campo lo dice el otro lado.
     if (role === 'host' && arena && useDuel.getState().duel?.lostLast) nextArena.current = arena
-    room?.send('rematch', { ...(arena ? { arena } : {}), ...(swap ? { swap } : {}) })
+    if (deckId) useDuel.getState().takeDeck(deckId)
+    // Solo lo manda el invitado: quien siembra es el anfitrión, y su elección no se cuenta antes de tiempo.
+    const deck = deckId && role === 'guest' ? ownPeerDeck(deckId, usePreferences.getState().commanderByDeck[deckId]) : undefined
+    room?.send('rematch', { ...(arena ? { arena } : {}), ...(swap ? { swap } : {}), ...(deck ? { deck } : {}) })
     setRematchSelf(swap ? 'swap' : 'same')
   }
   return { sendIntent, link, peerLeft: link === 'lost', requestRematch, rematchSelf, rematchPeer }

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { OPTIONAL_RULES, type OptionalRuleId } from '../../game'
 import { SCENARIO_ATLAS } from '../../battle/scenarioEnvironments'
 import { MAX_ARENAS, SERIES_GOAL, arenaPool, type ArenaId, type LobbyWish } from '../../multiplayer/lobby'
@@ -13,6 +14,9 @@ interface DuelTermsPanelProps {
   onVeto: (id: ArenaId) => void
   onRule: (id: OptionalRuleId) => void
   onSeries: () => void
+  onTrio: () => void
+  /** Los mazos de la serie de tres, mientras no los quieran los dos. */
+  children?: ReactNode
 }
 
 const SCENES = SCENARIO_ATLAS.map((scene) => ({ ...scene, id: scene.id as ArenaId }))
@@ -24,9 +28,10 @@ const standing = (mine: boolean, theirs: boolean | undefined, rivalName: string)
     : mine ? { state: 'mine', text: theirs === undefined ? 'La propones' : `Falta ${rivalName}` }
       : theirs ? { state: 'theirs', text: `${rivalName} la propone` } : { state: 'none', text: '' }
 
-export function DuelTermsPanel({ mine, theirs, rivalName, onArena, onVeto, onRule, onSeries }: DuelTermsPanelProps) {
+export function DuelTermsPanel({ mine, theirs, rivalName, onArena, onVeto, onRule, onSeries, onTrio, children }: DuelTermsPanelProps) {
   const pool = theirs ? arenaPool(mine, theirs) : mine.arenas
   const series = standing(mine.series, theirs?.series, rivalName)
+  const trio = standing(Boolean(mine.trio), theirs && Boolean(theirs.trio), rivalName)
   return (
     <section className={styles.terms} aria-label="Lo que se juega">
       <div className={styles.block}>
@@ -66,6 +71,11 @@ export function DuelTermsPanel({ mine, theirs, rivalName, onArena, onVeto, onRul
             <span>Gana quien llegue a {SERIES_GOAL}. Quien pierde una elige el campo de la siguiente y empieza.</span>
             <em>{series.text}</em>
           </button>
+          <button type="button" className={styles.rule} aria-pressed={Boolean(mine.trio)} data-state={trio.state} onClick={onTrio}>
+            <strong>Serie de tres mazos</strong>
+            <span>Cada uno lleva tres y prohíbe uno del otro. Con el que ganas no repites: vence quien gana con los dos que le quedan.</span>
+            <em>{trio.text}</em>
+          </button>
           {OPTIONAL_RULES.map(({ id, name, text }) => {
             const { state, text: label } = standing(mine.rules.includes(id), theirs?.rules.includes(id), rivalName)
             return (
@@ -75,6 +85,7 @@ export function DuelTermsPanel({ mine, theirs, rivalName, onArena, onVeto, onRul
             )
           })}
         </div>
+        {children}
       </div>
     </section>
   )

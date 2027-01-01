@@ -5,6 +5,7 @@ import { resolveScenario } from '../battle/scenarioForFaction'
 import { CARD_BY_ID, COMMANDER_BY_ID, OPTIONAL_RULE_IDS, STARTER_DECKS, validateDeck, type DeckDefinition, type FactionId, type OptionalRuleId } from '../game'
 import { nextRandom } from '../game/random'
 import type { ScenarioId } from '../store/preferences'
+import { TRIO_SIZE, type TrioDecks } from '../series/trio'
 
 /**
  * Lo que cada jugador pone sobre la mesa antes de empezar. Los dos mandan lo
@@ -29,12 +30,21 @@ export interface DuelistCard {
   readonly cards?: readonly { readonly cardId: string; readonly count: number }[]
 }
 
+/** H12 · lo que pone cada uno para la serie de tres mazos. */
+export interface TrioWish {
+  readonly decks: readonly string[]
+  /** El mazo del otro que prohíbo. Deja de contar si el otro cambia los suyos. */
+  readonly ban?: string
+}
+
 export interface LobbyWish {
   readonly duelist: DuelistCard
   readonly arenas: readonly ArenaId[]
   readonly veto?: ArenaId
   readonly rules: readonly OptionalRuleId[]
   readonly series: boolean
+  /** Presente si quiere la serie de tres mazos, aunque aún no los haya elegido. */
+  readonly trio?: TrioWish
 }
 
 export interface DuelTerms {
@@ -66,12 +76,19 @@ export const duelistSchema = z.object({
   deckName: z.string().max(40).optional(),
   cards: z.array(z.object({ cardId: z.string().max(80), count: z.number().int().min(1).max(50) })).max(50).optional(),
 })
+const deckId = z.custom<string>((value) => STARTER_DECKS.some((deck) => deck.id === value))
+const trioSchema = z.object({
+  decks: z.array(deckId).max(TRIO_SIZE).refine((decks) => new Set(decks).size === decks.length),
+  ban: deckId.optional(),
+})
 const wishSchema = z.object({
   duelist: duelistSchema,
   arenas: z.array(arena).max(MAX_ARENAS),
   veto: arena.optional(),
   rules: z.array(z.custom<OptionalRuleId>((value) => OPTIONAL_RULE_IDS.includes(value as OptionalRuleId))).max(OPTIONAL_RULE_IDS.length),
   series: z.boolean(),
+  // Unos mazos que no se entiendan dejan sin serie, no sin sala.
+  trio: trioSchema.optional().catch(undefined),
 })
 
 export const readDuelist = (payload: unknown): DuelistCard | undefined => duelistSchema.safeParse(payload).data
@@ -89,11 +106,30 @@ export const arenaPool = (mine: LobbyWish, theirs: LobbyWish): readonly ArenaId[
   return [...new Set(pool)].sort()
 }
 
+/** Por dónde va la serie de tres mazos: elegirlos, prohibir uno del otro o ya lista para jugar. */
+export type TrioStep = 'decks' | 'ban' | 'ready'
+
+const banStands = (by: TrioWish, of: TrioWish): boolean => by.ban !== undefined && of.decks.includes(by.ban)
+
+/** Sin valor, alguno de los dos no la quiere y se juega como siempre. */
+export const trioStep = (mine: LobbyWish, theirs: LobbyWish | undefined): TrioStep | undefined => {
+  if (!mine.trio || !theirs?.trio) return undefined
+  if ([mine.trio, theirs.trio].some(({ decks }) => decks.length < TRIO_SIZE)) return 'decks'
+  return banStands(mine.trio, theirs.trio) && banStands(theirs.trio, mine.trio) ? 'ready' : 'ban'
+}
+
+/** La serie ya pactada, vista desde este lado: el mazo que pierde cada uno lo ha elegido el otro. */
+export const agreeTrio = (mine: LobbyWish, theirs: LobbyWish | undefined): TrioDecks | undefined =>
+  trioStep(mine, theirs) === 'ready'
+    ? { mine: mine.trio!.decks, theirs: theirs!.trio!.decks, banned: { mine: theirs!.trio!.ban!, theirs: mine.trio!.ban! }, games: [] }
+    : undefined
+
 /** Una regla opcional, o la serie, solo entra si la quieren los dos. */
 export const agree = (mine: LobbyWish, theirs: LobbyWish): DuelTerms => ({
   arenas: arenaPool(mine, theirs),
   rules: OPTIONAL_RULE_IDS.filter((id) => mine.rules.includes(id) && theirs.rules.includes(id)),
-  series: mine.series && theirs.series,
+  // La de tres mazos también se gana con dos victorias: lleva la misma cuenta.
+  series: (mine.series && theirs.series) || trioStep(mine, theirs) === 'ready',
 })
 
 export const drawArena = (pool: readonly ArenaId[], seed: number): ArenaId | undefined =>

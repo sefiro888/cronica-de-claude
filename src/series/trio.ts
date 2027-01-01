@@ -4,6 +4,7 @@ import { nextRandom } from '../game/random'
  * H12 · Serie de tres mazos. Cada uno lleva tres, prohíbe uno del otro y
  * juega con los dos que le quedan. Con el que ya ha ganado no repite: gana la
  * serie quien vence con los dos. Lógica pura; los mazos son ids de baraja.
+ * La usan igual la serie contra la IA (`store/trio.ts`) y la de la sala (`store/duel.ts`).
  */
 export const TRIO_SIZE = 3
 export const TRIO_GOAL = 2
@@ -22,6 +23,9 @@ export interface TrioSeries {
   readonly next?: { readonly mine: string; readonly theirs: string }
 }
 
+/** Lo justo para saber qué puede sacar cada uno: es lo que se guarda de una serie contra otra persona. */
+export type TrioDecks = Pick<TrioSeries, 'mine' | 'theirs' | 'banned' | 'games'>
+
 const draw = <T,>(items: readonly T[], seed: number): T => items[Math.floor(nextRandom(seed >>> 0 || 1).value * items.length)]!
 
 export const trioWins = (series: Pick<TrioSeries, 'games'>): readonly [mine: number, theirs: number] => {
@@ -36,7 +40,7 @@ export const trioWinner = (series: Pick<TrioSeries, 'games'>): TrioSide | undefi
 }
 
 /** Mazos que un lado puede sacar en la próxima partida. */
-export const trioAvailable = (series: Pick<TrioSeries, 'mine' | 'theirs' | 'banned' | 'games'>, side: TrioSide): readonly string[] =>
+export const trioAvailable = (series: TrioDecks, side: TrioSide): readonly string[] =>
   series[side].filter((deck) => deck !== series.banned?.[side]
     && !series.games.some((game) => game[side] === deck && game.won === (side === 'mine')))
 
@@ -66,6 +70,15 @@ export const chooseTrioDeck = (series: TrioSeries, deck: string): TrioSeries => 
 /** Apunta la partida en curso; llamarlo dos veces no cuenta dos. */
 export const recordTrio = (series: TrioSeries, won: boolean): TrioSeries =>
   series.next ? { ...series, games: [...series.games, { ...series.next, won }], next: undefined } : series
+
+/** Con la serie ya ganada, jugar otra vez empieza una nueva con los mismos mazos y las mismas prohibiciones. */
+export const reopenTrio = (series: TrioDecks): TrioDecks => (trioWinner(series) ? { ...series, games: [] } : series)
+
+/** Apunta una partida de la sala, con los mazos que se vieron en la mesa. */
+export const addTrioGame = (series: TrioDecks, game: TrioGame): TrioDecks => {
+  const open = reopenTrio(series)
+  return { ...open, games: [...open.games, game] }
+}
 
 /** Marca de cada partida, para reconocer la guardada al recargar. */
 export const trioKey = (series: TrioSeries): string => `serie|${series.id}|${series.games.length}`

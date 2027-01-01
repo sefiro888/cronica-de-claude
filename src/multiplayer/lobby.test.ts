@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { STARTER_DECKS } from '../game'
-import { agree, arenaPool, commanderOfDuelist, deckOfDuelist, drawArena, drawStarter, readWish, type LobbyWish } from './lobby'
+import { agree, agreeTrio, arenaPool, commanderOfDuelist, deckOfDuelist, drawArena, drawStarter, readWish, trioStep, type LobbyWish } from './lobby'
 
 const wish = (over: Partial<LobbyWish> = {}, deckIndex = 0): LobbyWish => ({
   duelist: { id: `j${deckIndex}`, name: 'Marta', title: 'Aprendiz', rank: 'Recluta', deckId: STARTER_DECKS[deckIndex]!.id },
@@ -36,6 +36,41 @@ describe('acuerdo de la sala', () => {
     const host = seeds.filter((seed) => drawStarter(seed) === 'player').length
     for (const count of [fimbul, host]) expect(Math.abs(count - 1000)).toBeLessThan(110)
     expect(drawArena([], 3)).toBeUndefined()
+  })
+})
+
+describe('H12 · serie de tres mazos entre dos personas', () => {
+  const ids = STARTER_DECKS.map((deck) => deck.id)
+  const mine = (ban?: string) => wish({ trio: { decks: ids.slice(0, 3), ban } })
+  const theirs = (ban?: string) => wish({ trio: { decks: ids.slice(2, 5), ban } }, 1)
+
+  it('pide primero los mazos, luego las prohibiciones, y no empieza hasta tenerlas las dos', () => {
+    expect(trioStep(mine(), undefined)).toBeUndefined()
+    expect(trioStep(mine(), wish({}, 1))).toBeUndefined()
+    expect(trioStep(mine(), wish({ trio: { decks: ids.slice(0, 2) } }, 1))).toBe('decks')
+    expect(trioStep(mine(ids[4]), theirs())).toBe('ban')
+    expect(agreeTrio(mine(ids[4]), theirs())).toBeUndefined()
+    expect(trioStep(mine(ids[4]), theirs(ids[0]))).toBe('ready')
+  })
+
+  it('cada uno la ve desde su lado, y cuenta como serie', () => {
+    const [one, other] = [mine(ids[4]), theirs(ids[0])]
+    expect(agreeTrio(one, other)).toEqual({ mine: ids.slice(0, 3), theirs: ids.slice(2, 5), banned: { mine: ids[0], theirs: ids[4] }, games: [] })
+    expect(agreeTrio(other, one)).toEqual({ mine: ids.slice(2, 5), theirs: ids.slice(0, 3), banned: { mine: ids[4], theirs: ids[0] }, games: [] })
+    expect(agree(one, other).series).toBe(true)
+  })
+
+  it('si el otro cambia sus mazos, la prohibición de uno que ya no lleva no vale', () => {
+    expect(trioStep(mine(ids[4]), wish({ trio: { decks: ids.slice(1, 4), ban: ids[0] } }, 1))).toBe('ban')
+  })
+
+  it('unos mazos repetidos, de más o inventados dejan sin serie, no sin sala', () => {
+    for (const decks of [[ids[0], ids[0]], ids.slice(0, 4), ['no-existe']]) {
+      const heard = readWish({ ...wish(), trio: { decks } })
+      expect(heard?.duelist.name).toBe('Marta')
+      expect(heard?.trio).toBeUndefined()
+    }
+    expect(readWish(JSON.parse(JSON.stringify(mine(ids[4]))))?.trio).toEqual(mine(ids[4]).trio)
   })
 })
 

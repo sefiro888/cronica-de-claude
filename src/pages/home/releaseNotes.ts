@@ -12,7 +12,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
   { date: '1 de enero de 2027', title: 'Duelos, luna llena y un periódico', items: [
     'Duelo de comandantes: cuando se atacan cara a cara tienen su propia escena y los dos golpean con 2 más.',
     'Luna llena: si hay Licántropos en la mesa, cada seis turnos cae la noche. Ellos cambian de piel y el otro pueblo enciende hogueras que curan 2 a su Nexo.',
-    'Serie de tres mazos: llevas tres, prohíbes uno del rival y no puedes repetir el que ya ha ganado. Se entra desde Jugar.',
+    'Serie de tres mazos: llevas tres, prohíbes uno del rival y no puedes repetir el que ya ha ganado. Contra la IA se entra desde Jugar; con un amigo, marcándola los dos en la sala.',
     'Revancha con los mazos cambiados: al terminar, juegas la siguiente con el mazo del rival y él con el tuyo. También con un amigo, si los dos lo pedís.',
     'El Heraldo de la Liga: después de cada jornada, un periódico con los resultados, la sorpresa del día y lo que dice de ti tu próximo rival.',
     'Pasaporte del Nexo: en el Álbum, un sello por ganar en cada escenario y con cada comandante.',

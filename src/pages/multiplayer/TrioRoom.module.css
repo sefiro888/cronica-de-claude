@@ -1,0 +1,9 @@
+.trio { display: grid; gap: 12px; width: 100%; margin-top: 14px; padding: 18px; text-align: left; border: 1px solid var(--gold); border-radius: 12px; background: rgba(214,170,92,.06); }
+.trio h3 { margin: 0; color: var(--gold-bright); font: 600 22px/1.2 var(--display); }
+.trio h4 { margin: 0 0 8px; color: var(--ivory); font: 600 17px/1.2 var(--display); }
+.trio p { margin: 0; color: #cfc6b3; font-size: 15px; line-height: 1.45; }
+.trio .picked { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; color: var(--ivory); font-size: 16px; }
+.picked b { color: #ffe3a1; white-space: nowrap; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.again { justify-self: start; min-height: 40px; padding: 8px 18px; border: 1px solid #ffffff33; border-radius: 6px; background: none; color: var(--ivory); font-size: 14px; cursor: var(--cursor-press, pointer); }
+.again:hover { border-color: var(--gold); }

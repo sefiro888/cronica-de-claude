@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createMatch, STARTER_DECKS, type AnimationEvent } from '../game'
+import { COMMANDER_BY_ID, createMatch, deckLedBy, STARTER_DECKS, type AnimationEvent } from '../game'
 import { useMatchStore } from '../store/match'
 import { usePreferences } from '../store/preferences'
 import { useDecks } from '../store/decks'
@@ -256,6 +256,61 @@ describe('lo pactado en la sala llega a la mesa', () => {
     expect(current().winner).toBeUndefined()
     expect(current().activePlayer).toBe('ai')
     expect(useNetworkStore.getState().scenario).toBe('ciudadela-alba')
+  })
+})
+
+describe('H12 · la serie de tres mazos en la sala', () => {
+  const rival = { id: 'amigo', name: 'Leo', title: 'Aprendiz', rank: 'Recluta', deckId: STARTER_DECKS[9]!.id }
+  const ids = STARTER_DECKS.map((deck) => deck.id)
+  const factionAt = (seat: 'player' | 'ai') => COMMANDER_BY_ID[useMatchStore.getState().match!.players[seat].commanderId]!.faction
+  const seats = () => [factionAt('player'), factionAt('ai')]
+  const factions = (...decks: readonly number[]) => decks.map((index) => STARTER_DECKS[index]!.faction)
+  // Los dos llevan el 1: así se ve que dos mazos iguales no se toman por un cruce (H11).
+  const trio = { mine: [ids[0]!, ids[1]!, ids[2]!], theirs: [ids[1]!, ids[3]!, ids[4]!], banned: { mine: ids[2]!, theirs: ids[4]! }, games: [] }
+  const begin = (deckId: string) => useDuel.getState().begin('TESTX', rival, { arenas: ['fimbul'], rules: [], series: true }, trio, deckId)
+  const finish = (won: boolean) => act(() => {
+    const { match, replaceMatch } = useMatchStore.getState()
+    useDuel.getState().recordEnd(match!.seed, won, { mine: deckLedBy(match!.players.player.commanderId)!.id, theirs: deckLedBy(match!.players.ai.commanderId)!.id })
+    replaceMatch({ ...match!, phase: 'finished', winner: won ? 'player' : 'ai' })
+  })
+  beforeEach(() => { useDuel.setState({ duel: undefined, rivals: {} }); useDecks.setState({ lists: [], active: {} }) })
+
+  it('cada partida se siembra con lo que acaba de elegir cada uno, y no con el mazo de siempre', () => {
+    begin(ids[0]!)
+    const { room, receive } = fakeRoom('host')
+    const { result } = renderHook(() => useNetworkSync(room, 'host', ids[7]!))
+    receive('deck', { deckId: ids[1] })
+    expect(seats()).toEqual(factions(0, 1))
+    finish(true)
+    // El invitado sigue con el que perdió; el anfitrión ya no puede repetir el suyo y saca el que acaba de jugar el otro.
+    receive('rematch', { deck: { deckId: ids[1] } })
+    act(() => result.current.requestRematch(undefined, false, ids[1]))
+    expect(seats()).toEqual(factions(1, 1))
+    finish(false)
+    receive('rematch', { deck: { deckId: ids[3] } })
+    act(() => result.current.requestRematch(undefined, false, ids[1]))
+    expect(seats()).toEqual(factions(1, 3))
+  })
+
+  it('quien trae un mazo prohibido o ya ganado juega con el primero que le queda, y se le dice', () => {
+    begin(ids[0]!)
+    const { room, receive, send } = fakeRoom('host')
+    renderHook(() => useNetworkSync(room, 'host', ids[7]!))
+    receive('deck', { deckId: ids[4] })
+    expect(seats()).toEqual(factions(0, 1))
+    expect(send).toHaveBeenCalledWith('error', expect.stringContaining('no entra en la serie'))
+  })
+
+  it('el invitado manda su elección con la petición; el anfitrión no cuenta la suya', () => {
+    for (const role of ['host', 'guest'] as const) {
+      begin(ids[0]!)
+      const { room, send } = fakeRoom(role)
+      const { result } = renderHook(() => useNetworkSync(room, role, ids[7]!))
+      act(() => result.current.requestRematch(undefined, false, ids[1]))
+      expect(send.mock.calls.find(([event]) => event === 'rematch')?.[1]).toEqual(role === 'guest' ? { deck: { deckId: ids[1], commanderId: undefined } } : {})
+      expect(useDuel.getState().duel?.deckId).toBe(ids[1])
+      cleanup()
+    }
   })
 })
 

@@ -7,7 +7,8 @@ import { useKeepsakes } from '../store/keepsakes'
 import { rankFromWins } from '../store/factionRank'
 import { usePreferences } from '../store/preferences'
 import { useProgress } from '../progress/store'
-import { MAX_ARENAS, readWish, type ArenaId, type LobbyWish } from './lobby'
+import { TRIO_SIZE } from '../series/trio'
+import { MAX_ARENAS, readWish, type ArenaId, type LobbyWish, type TrioWish } from './lobby'
 import { onlineDeck } from './onlineDeck'
 import type { Room } from './room'
 import { ownPeerDeck } from './peerDeck'
@@ -30,11 +31,12 @@ export const useLobbyWish = () => {
   const [veto, setVeto] = useState<ArenaId>()
   const [rules, setRules] = useState<readonly OptionalRuleId[]>([])
   const [series, setSeries] = useState(false)
+  const [trio, setTrio] = useState<TrioWish>()
 
   const wish = useMemo((): LobbyWish => ({
     duelist: { id: selfId, name: name.trim(), title: title.label, rank: rankFromWins(wins).name, back: backId, standard, deckId: deck.id, commanderId, deckName },
-    arenas, veto, rules, series,
-  }), [selfId, name, title.label, wins, backId, standard, deck.id, commanderId, deckName, arenas, veto, rules, series])
+    arenas, veto, rules, series, trio,
+  }), [selfId, name, title.label, wins, backId, standard, deck.id, commanderId, deckName, arenas, veto, rules, series, trio])
 
   return {
     wish,
@@ -42,7 +44,15 @@ export const useLobbyWish = () => {
     toggleArena: (id: ArenaId) => setArenas((current) => (current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id].slice(-MAX_ARENAS))),
     toggleVeto: (id: ArenaId) => setVeto((current) => (current === id ? undefined : id)),
     toggleRule: (id: OptionalRuleId) => setRules((current) => (current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id])),
-    toggleSeries: () => setSeries((current) => !current),
+    // Son dos maneras de jugar una serie: marcar una quita la otra.
+    toggleSeries: () => { setSeries((current) => !current); setTrio(undefined) },
+    toggleTrio: () => { setTrio((current) => (current ? undefined : { decks: [] })); setSeries(false) },
+    /** Llevar o dejar un mazo. Con tres ya elegidos hay que quitar uno antes. */
+    toggleTrioDeck: (id: string) => setTrio((current) => current && { ...current, decks: current.decks.includes(id)
+      ? current.decks.filter((entry) => entry !== id)
+      : current.decks.length < TRIO_SIZE ? [...current.decks, id] : current.decks }),
+    clearTrioDecks: () => setTrio((current) => current && { decks: [] }),
+    banTrioDeck: (id: string) => setTrio((current) => current && { ...current, ban: id }),
   }
 }
 

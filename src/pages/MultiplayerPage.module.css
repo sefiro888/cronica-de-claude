@@ -69,7 +69,8 @@ button.choice:hover { transform: translateY(-2px); border-color: rgba(229,194,11
   padding: 16px 34px; border: 1px solid #f0cf80; border-radius: 10px; color: #160f06; background: linear-gradient(#f6dc9a, #c08d3b);
   box-shadow: 0 0 26px rgba(240,207,128,.35); font-size: 15px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; cursor: var(--cursor-press, pointer);
 }
-.enterButton:hover { filter: brightness(1.08); }
+.enterButton:not(:disabled):hover { filter: brightness(1.08); }
+.enterButton:disabled { opacity: .45; box-shadow: none; cursor: var(--cursor-rest, default); }
 .inviteButton {
   margin-top: 10px; padding: 12px 22px; border: 1px solid var(--gold); border-radius: 8px;
   background: linear-gradient(180deg, rgba(214,170,92,.24), rgba(214,170,92,.1)); color: var(--gold-bright);

@@ -1,0 +1,26 @@
+.seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.seats li > * { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 55%, #000); border-radius: 8px; color: #fff4dc; background: #0b0d14; font: inherit; text-align: left; }
+.seats img { display: block; width: 100%; height: clamp(170px, 30vh, 320px); object-fit: cover; object-position: 50% 16%; transition: transform .3s; }
+.seats span { position: absolute; inset: auto 0 0; display: grid; gap: 2px; padding: 34px 10px 10px; background: linear-gradient(transparent, #05060bf2 55%); }
+.seats strong { font: 700 clamp(15px, 1.25vw, 20px)/1.1 var(--display); overflow-wrap: anywhere; }
+.seats small { color: #ffdf9b; font-size: 14px; }
+.seats button { cursor: var(--cursor-press, pointer); }
+.seats button:hover { border-color: #ffe3a1; box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 55%, transparent); }
+.seats button:hover img { transform: scale(1.04); }
+.seats button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+.seats li[data-out] img { filter: grayscale(1) brightness(.4); }
+.seats li[data-out] small { color: #ff9c8c; font-weight: 700; }
+.seats li[data-used] img { filter: saturate(.4) brightness(.6); }
+.seats li[data-used] small { color: #a9e6b4; font-weight: 700; }
+.seats li[data-chosen] > * { border-color: #ffe3a1; box-shadow: 0 0 0 2px #ffe3a1, 0 0 22px color-mix(in srgb, var(--accent) 60%, transparent); }
+.seats li[data-chosen] small { color: #ffe9b8; font-weight: 700; }
+
+/* En el final de la partida no hay sitio para retratos grandes: cara y nombre, en fila. */
+.seats[data-compact] { gap: 8px; }
+.seats[data-compact] li > * { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; min-height: 58px; }
+.seats[data-compact] img { height: 58px; object-position: 50% 34%; }
+.seats[data-compact] span { position: static; padding: 6px 8px; background: none; }
+.seats[data-compact] strong { font-size: 15px; }
+/* El resumen pone sus letras pequeñas en mayúsculas y espaciadas: así «Prohibido» se cortaba a 975 de ancho. */
+.seats[data-compact] small { font-size: 13px; line-height: 1.2; letter-spacing: normal; text-transform: none; }
+@media (prefers-reduced-motion: reduce) { .seats img { transition: none; } }

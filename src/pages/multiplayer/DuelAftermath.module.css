@@ -4,3 +4,5 @@
 .aftermath select {
   padding: 8px 12px; border: 1px solid var(--line-bright); border-radius: 7px; background: rgba(7,8,12,.7); color: var(--ivory); font: inherit;
 }
+.decks { display: grid; gap: 8px; width: 100%; margin-top: 8px; text-align: left; }
+.decks h3 { margin: 4px 0 0; color: var(--gold-bright); font: 600 16px/1.2 var(--display); }

@@ -24,7 +24,7 @@ import { useProfile } from '../../components/useProfile'
 import { StreakEmblem } from '../../components/ProfileBadges'
 import type { ArenaId } from '../../multiplayer/lobby'
 import type { RematchAsk } from '../../multiplayer/useNetworkSync'
-import { DuelAftermath, useSeriesPending } from '../multiplayer/DuelAftermath'
+import { DuelAftermath, useNextDeck, useSeriesPending } from '../multiplayer/DuelAftermath'
 import styles from '../BattlePage.module.css'
 import heroStyles from './ResultHero.module.css'
 
@@ -51,7 +51,7 @@ interface MatchResultDialogProps {
   leagueNote?: string
   onLeague?: () => void
   rematchPeer?: RematchAsk
-  onRematch: (arena?: ArenaId, swap?: boolean) => void
+  onRematch: (arena?: ArenaId, swap?: boolean, deckId?: string) => void
   /** H11 · la siguiente, cada uno con el mazo del otro. */
   onSwap?: () => void
   isTrio?: boolean
@@ -174,6 +174,8 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
   const [photo] = useState(() => freshFinalPhoto())
   const [nextArena, setNextArena] = useState<ArenaId>()
   const seriesPending = useSeriesPending()
+  const [pickedDeck, setPickedDeck] = useState<string>()
+  const nextDeck = useNextDeck(pickedDeck)
   return (
     <div className={styles.resultBackdrop}>
       <section className={styles.result} data-outcome={won ? 'victory' : 'defeat'} style={{ '--accent': accentOf(props.match, props.me) } as CSSProperties}>
@@ -213,13 +215,13 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
               : props.isTrio
                 ? <button onClick={props.onTrio} data-testid="volver-serie">Seguir la serie</button>
               : props.isPvp
-                ? <button onClick={() => props.onRematch(nextArena, props.rematchPeer === 'swap')} disabled={Boolean(props.rematchSelf)}>{seriesPending ? 'Siguiente partida' : props.rematchPeer === 'swap' ? 'Aceptar con los mazos cambiados' : props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
+                ? <button onClick={() => props.onRematch(nextArena, props.rematchPeer === 'swap', nextDeck.deck)} disabled={Boolean(props.rematchSelf) || (nextDeck.picking && !nextDeck.deck)}>{seriesPending ? 'Siguiente partida' : nextDeck.picking ? 'Jugar otra serie' : props.rematchPeer === 'swap' ? 'Aceptar con los mazos cambiados' : props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
                 : <button onClick={props.onRepeat}>Repetir</button>}
             {/* Sin el reset, la partida terminada quedaba persistida: si luego se
                 elegía la misma facción, se reanudaba esta misma (mismo rival, ya
                 con ganador) en vez de empezar una nueva. */}
             <button onClick={props.onHome}>Volver al inicio</button>
-            {props.onSwap && !props.rematchPeer && !(props.isPvp && seriesPending) && (
+            {props.onSwap && !props.rematchPeer && !(props.isPvp && (seriesPending || nextDeck.picking)) && (
               <button className={styles.swapDecks} onClick={props.onSwap} disabled={Boolean(props.rematchSelf)} data-testid="cambiar-mazos" title="La siguiente, cada uno con el mazo y el comandante del otro">Revancha con los mazos cambiados</button>
             )}
           </div>
@@ -229,7 +231,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           {/* En PvP la revancha exige que los dos lados la pidan: uno solo
               repitiendo no basta, sería jugar contra un rival que no lo sabe.
               Va lo primero: quien pierde tiene que elegir campo. */}
-          {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={Boolean(props.rematchSelf)} />}
+          {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} deck={nextDeck.deck} onDeck={setPickedDeck} locked={Boolean(props.rematchSelf)} />}
           <HealthChart history={props.healthHistory} me={props.me} />
           {advice && <p className={styles.defeatAdvice} data-testid="defeat-advice"><strong>Para la próxima:</strong> {advice}</p>}
           {mvp && contributionScore(mvp) > 0 && (

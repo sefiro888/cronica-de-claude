@@ -82,6 +82,16 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 1 de enero de 2027, Claude: la serie de tres mazos, también entre dos personas (en local, sin publicar)
+
+- Era la mitad que faltaba de H12. En la sala, si los dos marcan «Serie de tres mazos»: cada uno elige tres, prohíbe uno del otro (no se ve hasta que han
+  prohibido los dos) y dice con cuál sale. Al acabar cada partida se elige el siguiente en el propio resumen; con la serie ganada se puede abrir otra.
+- **Dónde:** lo que se pacta, en `multiplayer/lobby.ts` (`trioStep`, `agreeTrio`); la cuenta, en `store/duel.ts` (`trio`, `deckId`); quién se sienta con
+  qué, en `useNetworkSync.ts` (`seatDeck`: el anfitrión no deja jugar uno prohibido o ya ganado). Pantallas: `TrioRoom`, `DuelAftermath` y `TrioSeats`.
+- **La sala ya se prueba sola:** `e2e/helpers/localRooms.ts` es un servidor de salas de mentira y `e2e/serie-en-sala.spec.ts` junta dos navegadores en él,
+  sin internet ni gastar el Supabase gratuito. Sirve para probar cualquier otra cosa de la sala.
+- **Comprobado:** 66 unitarias de sala y series, y las tres de navegador de series. Sigue faltando una partida real entre dos ordenadores.
+
 ### 1 de enero de 2027, Claude: análisis a fondo del juego entero, terminado
 
 - **Dónde está:** página privada «Análisis del juego» de la cuenta de Claude del propietario (https://claude.ai/artifact/Poz7JCf7kcXhoFGV5kF9qt).
@@ -153,7 +163,7 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **I7 Luna llena** (`game/fullMoon.ts`): solo si hay Licántropos. Noche en los turnos 6-7, 12-13…; los lobos se transforman y el otro
   pueblo cura 2 a su Nexo. Por eso cambiaron dos instantáneas de `ai-regression` (enanos y licántropos).
 - **H11 Revancha con los mazos cambiados:** contra la IA y en sala (ahí, solo si lo piden los dos). **H12 Serie de tres mazos** en `/serie`
-  (`series/trio.ts`), contra la IA; se entra desde Jugar. **Falta** la serie entre dos personas: habría que meterla en la sala.
+  (`series/trio.ts`), contra la IA; se entra desde Jugar. Entre dos personas, en la sala: ver la nota de arriba.
 - Una partida pactada lleva `match.arranged`; sin esa marca, «Jugar» la ve distinta de lo elegido y la sustituye.
 - Los números (+2, 15 Esquirlas, turno 8, +2 de Vida) los puso Claude: el propietario aún no los ha probado.
 - Arreglado de paso: los 30 pueblos no cabían en la primera pantalla de Jugar (ahora quince por fila) y dos pruebas de navegador viejas.

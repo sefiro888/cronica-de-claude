@@ -8,14 +8,16 @@ import { saveTicket } from '../multiplayer/ticket'
 import { useMatchStore } from '../store/match'
 import { useNetworkStore } from '../store/network'
 import { usePreferences } from '../store/preferences'
-import { agree, MAX_DUELIST_NAME, type DuelTerms } from '../multiplayer/lobby'
+import { agree, agreeTrio, MAX_DUELIST_NAME, trioStep, type DuelTerms } from '../multiplayer/lobby'
+import { reopenTrio, trioAvailable } from '../series/trio'
 import { useLobbyWish, useRivalWish } from '../multiplayer/useLobbyWish'
 import { useDecks } from '../store/decks'
-import { seriesLine, tallyLine, useDuel } from '../store/duel'
+import { openDuel, seriesLine, tallyLine, useDuel } from '../store/duel'
 import { withBase } from '../utils/assets'
 import { FactionSigil } from '../components/FactionSigil'
 import { DuelTermsPanel } from './multiplayer/DuelTermsPanel'
 import { duelistName, FaceOff } from './multiplayer/FaceOff'
+import { TrioRoom } from './multiplayer/TrioRoom'
 import styles from './MultiplayerPage.module.css'
 import { callCommander } from '../services/commanderCalls'
 
@@ -44,6 +46,12 @@ export function MultiplayerPage() {
   const activeList = useDecks((state) => state.active[ownDeck.id])
   /** El rival ya ha entrado en el campo: lo pactado no se toca y solo falta seguirle. */
   const [rivalInside, setRivalInside] = useState<Room>()
+  // H12 · serie de tres mazos: si la quieren los dos, no se entra hasta tenerla pactada y el mazo elegido.
+  const step = trioStep(wish, rival)
+  const pact = agreeTrio(wish, rival)
+  const trio = pact && reopenTrio((room && rival && openDuel(duel, room.code, rival.duelist.id, pact)?.trio) ?? pact)
+  const [pick, setPick] = useState<string>()
+  const opening = trio && pick && trioAvailable(trio, 'mine').includes(pick) ? pick : undefined
 
   useEffect(() => () => roomRef.current?.leave(), [])
 
@@ -98,7 +106,7 @@ export function MultiplayerPage() {
     // Lo pactado se congela aquí. Quien lo aplica es el anfitrión, al sembrar la partida.
     if (rival) {
       const terms: DuelTerms = agree(wish, rival)
-      useDuel.getState().begin(room.code, rival.duelist, terms)
+      useDuel.getState().begin(room.code, rival.duelist, terms, pact, opening)
     } else useDuel.getState().leave()
     room.send('lobby-go', {})
     useNetworkStore.getState().setRoom(room, room.role)
@@ -118,6 +126,14 @@ export function MultiplayerPage() {
       setError('No se pudo copiar. Copia el código a mano.')
     }
   }
+
+  const tally = rival && (duel?.code === room?.code && duel?.terms.series && duel.wins.some(Boolean)
+    ? seriesLine(duel.wins, rivalName, Boolean(duel.trio))
+    : tallyLine(rivals[rival.duelist.id]))
+  const trioRoom = wish.trio && (
+    <TrioRoom mine={wish.trio} theirs={rival?.trio} step={step} trio={trio} rivalName={rivalName} opening={opening}
+      onDeck={lobby.toggleTrioDeck} onClear={lobby.clearTrioDecks} onBan={lobby.banTrioDeck} onOpening={setPick} />
+  )
 
   return (
     <div className={styles.page}>
@@ -174,12 +190,11 @@ export function MultiplayerPage() {
               <span>Las reglas podrían no coincidir y la partida fallar a medias. Salid los dos de la sala, recargad la página con F5 y volved a entrar.</span>
             </div>
           )}
-          {rival ? (
-            <FaceOff mine={wish.duelist} theirs={rival.duelist}
-              tally={duel?.code === room.code && duel.terms.series && duel.wins.some(Boolean) ? seriesLine(duel.wins, rivalName) : tallyLine(rivals[rival.duelist.id])} />
+          {rival && step ? <>{trioRoom}<p className={styles.note}>{tally}</p></> : rival ? (
+            <FaceOff mine={wish.duelist} theirs={rival.duelist} tally={tally!} />
           ) : <p className={styles.note}>Juegas con <strong>{ownCommander.name}</strong> ({FACTION_BY_ID[ownDeck.faction].name}).</p>}
           {rivalInside === room && <p className={styles.note} role="status"><strong>{rival?.duelist.name || 'Tu rival'} ya está en el campo de batalla.</strong> Te está esperando.</p>}
-          {status === 'connected' && <button className={styles.enterButton} onClick={enterBattle}>{room.hasVersionGap() ? 'Entrar de todos modos' : 'Entrar a la batalla'}</button>}
+          {status === 'connected' && <button className={styles.enterButton} onClick={enterBattle} disabled={Boolean(step) && !opening}>{room.hasVersionGap() ? 'Entrar de todos modos' : 'Entrar a la batalla'}</button>}
           <button className={styles.leaveButton} onClick={handleLeave}>Salir de la sala</button>
         </div>
       )}
@@ -286,7 +301,9 @@ export function MultiplayerPage() {
 
       {rivalInside !== room || !room ? (
         <DuelTermsPanel mine={wish} theirs={rival} rivalName={rivalName}
-          onArena={lobby.toggleArena} onVeto={lobby.toggleVeto} onRule={lobby.toggleRule} onSeries={lobby.toggleSeries} />
+          onArena={lobby.toggleArena} onVeto={lobby.toggleVeto} onRule={lobby.toggleRule} onSeries={lobby.toggleSeries} onTrio={lobby.toggleTrio}>
+          {!step && trioRoom}
+        </DuelTermsPanel>
       ) : null}
     </div>
   )
