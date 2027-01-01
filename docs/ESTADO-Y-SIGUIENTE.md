@@ -82,29 +82,47 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
-### 1 de enero de 2027, Claude: auditoría de efectos terminada y hallazgos del análisis
+### 1 de enero de 2027, Claude: análisis a fondo del juego entero, terminado
 
-- **Auditoría, lista:** 512 efectos grabados en el propio juego (ataques, hechizos, poderes, entradas, muertes, Esencia, ventanas, ambiente…), cada uno con
-  mi opinión y botones «Bien / Mejorar». Es la página privada «Efectos del juego» de la cuenta de Claude del propietario
-  (https://claude.ai/artifact/6yX5xSp5nJauBTjNSSAi4y). Sus votos quedan en la colección `veredictos` de esa página: Claude los lee con `db_list`.
-- **Sin cambios en el juego:** solo se ha mirado. Mi cuenta: 297 bien y 215 para mejorar. **No rehacer ninguno hasta que él vote.**
+- **Dónde está:** página privada «Análisis del juego» de la cuenta de Claude del propietario (https://claude.ai/artifact/Poz7JCf7kcXhoFGV5kF9qt).
+  Doce partes con nota y 47 puntos con «Hazlo / Ahora no». Sus respuestas quedan en la colección `elecciones` de esa página (`v`: `si` o `no`) y
+  Claude las lee con `db_list`. **No empezar ningún punto hasta que los marque.**
+- **Lo que yo haría primero:** que quepa en la web, copia de seguridad del progreso, primera partida sin muro de texto, letra más grande, números que no
+  se pisen, avisar del daño que se pierde, Liga y Torre con las reglas nuevas, turno del rival más corto, equilibrio y niveles del rival.
+- **Pistas para quien lo haga (comprobadas en el código):**
+  - **Tamaño:** la web ocupa 991 MB y GitHub Pages admite 1.000 (`art-full` 460, `art` 188, vídeos 110). Con más compresión se ahorran unos 150.
+  - **Reglas viejas:** `createMatch` va sin `commanderTrial` en `BattlePage.tsx:629` (Liga) y `:697` (Torre), `league/simulate.ts:20`,
+    `tutorialLessons.ts:71` y `:257`, y `learning/sampleMatch.ts:88`. Escaramuza y multijugador sí lo llevan.
+  - **Daño perdido:** con el comandante fuera, `emptyNexus` (`engine.ts`) deja en cero cualquier «daño al Nexo». Quitar esa inmunidad no vale: Sombra
+    pasaba de ganar el 72 % al 90 %. Hay que avisar. «Rematar» (`finisher`, `BattlePage.tsx:1040`) tampoco cuenta golpear al comandante.
+  - **Menú:** letra de 9 px en `AppShell.module.css:68-69`, y ni el ajuste de letra ni «Reducir movimiento» le llegan (58 hojas solo miran el de Windows).
+  - **Primer clic:** medio segundo parado al construir el sonido (`getEngine`, `services/audio.ts:653`).
+  - **Ilustradores inventados** en 34 cartas: `ARTIST_CREDITS` (`cards.ts:50`).
+- **Único cambio en el juego:** la ficha de una carta se está quieta con «Reducir movimiento» (`CardInspector`). Por moverse fallaba `game-flow`.
+
+### 1 de enero de 2027, Claude: los efectos nuevos ya no dan tirón (en local, sin publicar)
+
+- **Qué pasaba:** los efectos de `e064a826` congelaban la imagen la primera vez que salía cada uno (hasta 850 ms en una mesa llena). Cada arma, boca o
+  llamarada es un programa de la tarjeta gráfica y se pedía justo al golpear.
+- **Arreglo, en `src/battle/strikeWarmup.ts`:** se prepara poco a poco lo que puede salir en esa partida cuando la mesa ya se ve, también en el lienzo del
+  duelo. El peor parón queda entre 100 y 170 ms. No cambia cómo se ve nada: grabado fotograma a fotograma, el ensayo no deja rastro.
+- **Un golpe o arma nuevos se añaden ahí.** Si se olvida, lo dice `e2e/efectos.spec.ts` («ningún golpe pide nada a la gráfica…») con la pareja de cartas.
+- **Comprobado:** 4.174 unitarias (12 omitidas), compilación, estilo y la prueba de efectos.
+
+### 1 de enero de 2027, Claude: auditoría de efectos, lista para votar
+
+- 512 efectos grabados en el propio juego (ataques, hechizos, poderes, entradas, muertes, Esencia, ventanas, ambiente…), cada uno con mi opinión y botones
+  «Bien / Mejorar». Página privada «Efectos del juego» (https://claude.ai/artifact/6yX5xSp5nJauBTjNSSAi4y); votos en la colección `veredictos`.
+- Mi cuenta: 297 bien y 215 para mejorar. **No rehacer ninguno hasta que él vote.**
 - **Lo que peor veo:** la entrada de cada pueblo (30, casi iguales), los hechizos emblemáticos una vez en la mesa, el círculo de luz que tapa el número de
   Esencia, la columna blanca de las curaciones (`EventEffects.tsx`, pilar de las líneas 175–222) y la roca y la flecha, pálidas sobre el mármol.
-- **Hallazgos para el análisis (comprobados en el código, sin tocar nada):**
-  - **La Liga y la Torre se juegan con las reglas viejas:** `createMatch` va sin `commanderTrial` en `BattlePage.tsx:627` y `:695` y en
-    `league/simulate.ts:20`. Sin comandante en la mesa ni límite de seis. Escaramuza y multijugador sí lo llevan. Preguntarle si lo quiere igual.
-  - **El juego publicado pesa 945 MB y GitHub Pages admite 1 GB:** `art-full` 460 MB, `art` 188, vídeos 110.
-  - El progreso vive solo en el navegador y nada recuerda hacer la copia de seguridad de Ajustes.
-  - En Ajustes, «Pulsa una casilla y luego la letra que quieras.» sale en columna (`SettingsPage.tsx:216`).
-- **Equilibrio medido de nuevo, ya con `commanderTrial`** (6.000 partidas, 400 por pueblo, margen de unos ±5 puntos, mazos iniciales, Difícil a 54,
-  ninguna atascada; `S/eq/mide.mjs`): Kalevala 81, Plaga 73, Sombra 72, Fimbul 67, Samsara 65, Orcos 64, Olimpo 64, Jade 60, Colosos 57, Quinto
-  Sol 56, Bestiario 54, Forja 49, Duna 49, Naturaleza 49, Vacío 48, Licántropos 47, Orden 47, Hongos 47, Arcano 47, Minotauros 46, Enanos 46,
-  Centauros 43, Marea 40, Genios 40, Furia 39, Tercios 38, Alba 36 (Ysolde 25), Corsarios 29, Goblins 27, Proscritos 25 (Mil Marcas 16).
+- **Equilibrio medido de nuevo, ya con `commanderTrial`** (6.000 partidas, 400 por pueblo, margen de unos ±5 puntos, mazos iniciales, ninguna atascada):
+  Kalevala 81, Plaga 73, Sombra 72, Fimbul 67, Samsara 65, Orcos 64, Olimpo 64, Jade 60, Colosos 57, Quinto Sol 56, Bestiario 54, Forja 49, Duna 49,
+  Naturaleza 49, Vacío 48, Licántropos 47, Orden 47, Hongos 47, Arcano 47, Minotauros 46, Enanos 46, Centauros 43, Marea 40, Genios 40, Furia 39,
+  Tercios 38, Alba 36 (Ysolde 25), Corsarios 29, Goblins 27, Proscritos 25 (Mil Marcas 16).
   - 32 turnos de media (antes 22). Quien empieza gana el 47,5 %. Quien va por delante a mitad solo gana el 54 %: hay remontada.
-  - Casi cuatro de Esencia sin gastar por turno, y en uno de cada cuatro turnos se acaba con las seis criaturas: el límite aprieta. Mirarlo antes de
-    tocar mazos, por si parte del desajuste es la IA sin saber qué hacer con la Esencia que le sobra.
-- **Los cinco puntos siguen sin publicar:** en la copia `S/wt` fallaron `game-flow` y `nexus-collapse` a 1366 × 768. Repetirlas solas y, si pasa
-  todo, subir solo ese bloque (`62b7df33`). Las ocho mejoras y los efectos necesitan su permiso.
+  - Casi cuatro de Esencia sin gastar por turno, y uno de cada cuatro turnos acaba con las seis criaturas: el límite aprieta. Mirarlo antes de tocar
+    mazos, por si parte del desajuste es la IA sin saber qué hacer con la Esencia que le sobra.
 
 ### 1 de enero de 2027, Claude: los efectos de ataques y hechizos, rehechos (en local, sin publicar)
 

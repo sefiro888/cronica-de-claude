@@ -1,6 +1,6 @@
 import { BufferAttribute, Color, ExtrudeGeometry, Shape, type BufferGeometry } from 'three'
 import type { CardDefinition, FactionId } from '../game'
-import { blend, join, limb, mix, once, roundTip, type Point } from './weaponModels'
+import { blend, join, limb, mix, once, roundTip, type Coat, type Point } from './weaponModels'
 
 /**
  * La armería: con qué tajea y con qué aplasta cada pueblo. Un tajo era un arco
@@ -93,6 +93,9 @@ export const bladeModel = (kind: BladeKind) => {
   return made
 }
 
+/** De qué es cada hoja. La de lava, la de cristal y la de hoja llevan su propio color, y el pulido del acero lo tapaba. */
+export const bladeCoat = (kind: BladeKind): Coat | undefined => kind === 'lava' || kind === 'crystal' || kind === 'leaf' ? undefined : 'steel'
+
 const PEOPLE_BLADE: Readonly<Record<FactionId, BladeKind>> = {
   corsarios: 'saber', enanos: 'axe', minotauros: 'labrys', centauros: 'glaive', orcos: 'axe', hongos: 'leaf', fury: 'lava', arcane: 'crystal', nature: 'leaf',
   order: 'sword', shadow: 'scythe', void: 'crystal', duna: 'khopesh', fimbul: 'axe', samsara: 'scimitar', jade: 'katana', olimpo: 'sword', sol: 'macuahuitl',
@@ -138,6 +141,7 @@ export const crushModel = (kind: CrushKind) => {
   if (!made) { made = CRUSHERS[kind](); crushers.set(kind, made) }
   return made
 }
+export const toolCoat = (kind: CrushKind): Coat => kind === 'fist' ? 'stone' : kind === 'foot' ? 'leather' : 'steel'
 const PEOPLE_CRUSH: Readonly<Partial<Record<FactionId, CrushKind>>> = { colosos: 'foot', enanos: 'hammer', forja: 'hammer', fimbul: 'hammer', order: 'hammer', orcos: 'mace', goblins: 'mace', tercios: 'mace', minotauros: 'mace', plaga: 'mace', grillete: 'mace' }
 const plainId = (id: string) => id.toLowerCase()
 export const crushFor = (card: Pick<CardDefinition, 'id' | 'faction' | 'subtype'> | undefined): CrushKind => {

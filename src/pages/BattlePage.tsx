@@ -124,6 +124,7 @@ import { BattlePlate } from './battle/BattlePlate'
 import { BattleDeckDock } from './battle/BattleDeckDock'
 import { CastSpotlight } from './battle/CastSpotlight'
 import { NEXUS_DANGER_RATIO } from '../battle/nexusForms'
+import { matchSources } from '../battle/strikeWarmup'
 import { CombatDuel } from './battle/CombatDuel'
 import { StrikeStage } from './battle/StrikeStage'
 import { ClashForecast } from './battle/ClashForecast'
@@ -343,6 +344,7 @@ export function BattlePage() {
   const [openPlan, setPlan] = useState<BattlePlan>()
   const plan = openPlan && openPlan.base === store.match ? openPlan : undefined
   const match = plan?.state ?? store.match
+  const strikeSources = useMemo(() => match ? matchSources(match) : [], [match])
   useYourTurnCall(room !== undefined, waitsFor(store.match, ME))
   const currentEvent = store.currentEvent
 
@@ -1987,7 +1989,7 @@ export function BattlePage() {
       {match && !photoMode && preferences.nexusWarning !== 'off' && displayedNexusHealth[ME] > 0
         && displayedNexusHealth[ME] <= nexusMaxHealth[ME] * NEXUS_DANGER_RATIO
         && <div className={styles.dangerVignette} data-warning-style={preferences.nexusWarning ?? 'subtle'} data-reduced-motion={preferences.reducedMotion || undefined} aria-hidden="true" />}
-      {!preferences.reducedMotion && !photoMode && <StrikeStage exchange={director.exchange} spotlight={director.spotlight} shake={director.impact?.strength} lowQuality={preferences.graphicsQuality === 'low'} />}
+      {!preferences.reducedMotion && !photoMode && <StrikeStage exchange={director.exchange} spotlight={director.spotlight} shake={director.impact?.strength} lowQuality={preferences.graphicsQuality === 'low'} sources={strikeSources} />}
       <div className={styles.arena}>
         <div
           className={styles.boardFrame}

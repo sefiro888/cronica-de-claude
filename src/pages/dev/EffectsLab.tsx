@@ -8,6 +8,7 @@ import type { CastImpact } from '../../battle/castImpact'
 import { spotlightFor, type CombatExchange, type Spotlight } from '../../battle/presentation'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTIONS, type AnimationEvent, type MatchState } from '../../game'
 import { gridToWorldX as boardX, gridToWorldZ as boardZ } from '../../battle/grid/gridCoordinates'
+import { useThreshold } from '../../layout/thresholdStore'
 import { withBase } from '../../utils/assets'
 import { CastSpotlight } from '../battle/CastSpotlight'
 import { CombatDuel } from '../battle/CombatDuel'
@@ -39,6 +40,8 @@ declare global {
       mesa: (event: AnimationEvent | undefined, pieces: NonNullable<Scene['pieces']>, impact?: CastImpact) => void
       /** Dibuja a la vez los programas de todos los elementos, golpes y pueblos: si uno no compila, el navegador lo dice. */
       todos: () => void
+      /** Ensaya estos golpes como al abrir una partida (ver strikeWarmup.ts). */
+      ensaya: (sourceIds: readonly string[]) => void
       nada: () => void
     }
   }
@@ -77,6 +80,7 @@ function Everything() {
 
 export function EffectsLab() {
   const [scene, setScene] = useState<Scene>({ id: 0 })
+  const [sources, setSources] = useState<readonly string[]>()
   useEffect(() => {
     let id = 0
     window.efectos = {
@@ -95,6 +99,7 @@ export function EffectsLab() {
       },
       mesa: (event, pieces, impact) => { id += 1; setScene({ id, event: event && { ...event, id: `lab-${id}` }, pieces, impact }) },
       todos: () => { id += 1; setScene({ id, all: true }) },
+      ensaya: (sourceIds) => { useThreshold.setState({ ready: true }); setSources(sourceIds) },
       nada: () => { id += 1; setScene({ id }) },
     }
     document.body.dataset.efectos = 'listo'
@@ -118,7 +123,7 @@ export function EffectsLab() {
       </Canvas>}
       <div data-strike-frame="duel" style={{ position: 'absolute', inset: '70px 0 120px' }}>
         {scene.exchange && <CombatDuel exchange={scene.exchange} me="player" commanderIds={{ player: first!.id, ai: second!.id }} nexusHealth={{ player: 25, ai: 25 }} holding={false} reducedMotion={false} onSkip={() => undefined} />}
-        <StrikeStage exchange={scene.exchange} spotlight={scene.spotlight} lowQuality={false} />
+        <StrikeStage exchange={scene.exchange} spotlight={scene.spotlight} lowQuality={false} sources={sources} />
       </div>
       {scene.spotlight && <CastSpotlight key={scene.id} spotlight={scene.spotlight} me="player" reducedMotion={false} onDismiss={() => undefined} />}
     </div>

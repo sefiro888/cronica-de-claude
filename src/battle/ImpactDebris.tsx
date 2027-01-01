@@ -1,11 +1,11 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, CanvasTexture, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TetrahedronGeometry, WebGLRenderTarget } from 'three'
-import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID } from '../game'
+import { BoxGeometry, CanvasTexture, DodecahedronGeometry, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TetrahedronGeometry } from 'three'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID } from '../game'
 import { glowTexture } from './textures'
 import { choreographyWarmup } from './SpellChoreography'
-import { elementWarmup, peopleWarmup } from './ElementStrike'
-import { mattersOf } from './strikeMatters'
+import { rehearse, strikeWarmup } from './strikeWarmup'
+import { useThreshold } from '../layout/thresholdStore'
 import { emblematicWarmup } from './EmblematicSpell'
 import { sheenWarmup } from './CardSheen'
 import { shatterWarmup } from './CardShatter'
@@ -49,60 +49,35 @@ const fragmentMaterials = {
   organic: new MeshStandardMaterial({ color: '#4b4c2e', roughness: 0.9, metalness: 0.04, transparent: true, opacity: 1, depthWrite: false }),
 } as const
 
-/** Compila las variantes del impacto cuando el escenario ya está visible.
- * El material sigue vivo para que Three.js reutilice el programa al golpear. */
+let fragmentKeepers: readonly InstancedMesh[] | undefined
+const fragmentWitnesses = () => fragmentKeepers ??= (['metal', 'crystal', 'stone', 'organic'] as const).map((kind) => {
+  const mesh = new InstancedMesh(fragmentGeometries[kind], fragmentMaterials[kind], 1)
+  mesh.setMatrixAt(0, new Object3D().matrix)
+  return mesh
+})
+let scarKeeper: Mesh | undefined
+// La primera baja crea una mancha texturada con mezcla normal. Preparar
+// solo los tajos aditivos no evitaba compilar esta variante en combate.
+const scarWitness = () => scarKeeper ??= new Mesh(scarGeometry, scarMaterial ??= new MeshBasicMaterial({ map: glowTexture('shadow'), transparent: true, depthWrite: false }))
+
+/**
+ * Prepara lo que va a salir en combate, por tandas y cuando la mesa ya se ve
+ * (ver strikeWarmup.ts): antes se pedía todo de golpe mientras se cargaba el
+ * escenario, y la mesa tardaba más en aparecer porque esperaba también a esto.
+ * Los materiales siguen vivos para que Three.js reutilice el programa.
+ */
 export function PrepareCombatEffects({ cardIds = [] }: { readonly cardIds?: readonly string[] }) {
-  const { gl, camera, scene } = useThree()
-  const spellKey = [...new Set(cardIds)].sort().join('|')
+  const { gl, camera, scene, invalidate } = useThree()
+  const ready = useThreshold((state) => state.ready)
+  const sourceKey = [...new Set(cardIds)].sort().join('|')
   useEffect(() => {
-    const prepare = () => {
-      const fragments = new Group()
-      // La primera baja crea una mancha texturada con mezcla normal. Preparar
-      // solo los tajos aditivos no evitaba compilar esta variante en combate.
-      scarMaterial ??= new MeshBasicMaterial({ map: glowTexture('shadow'), transparent: true, depthWrite: false })
-      fragments.add(new Mesh(scarGeometry, scarMaterial))
-      for (const keeper of fallenWitnesses()) fragments.add(keeper.clone())
-      for (const keeper of choreographyWarmup()) fragments.add(keeper.clone())
-      for (const keeper of elementWarmup(mattersOf(spellKey.split('|'), (id) => CARD_BY_ID[id]))) fragments.add(keeper.clone())
-      const peoples = spellKey.split('|').map((id) => (CARD_BY_ID[id] ?? COMMANDER_BY_ID[id])?.faction).filter((people) => people !== undefined)
-      for (const keeper of peopleWarmup(peoples)) fragments.add(keeper.clone())
-      fragments.add(sheenWarmup().clone())
-      fragments.add(shatterWarmup().clone())
-      fragments.add(livingArtWarmup().clone())
-      fragments.add(arenaDustWarmup().clone())
-      for (const keeper of emblematicWarmup(spellKey.split('|'))) fragments.add(keeper.clone())
-      for (const kind of ['metal', 'crystal', 'stone', 'organic'] as const) {
-        const mesh = new InstancedMesh(fragmentGeometries[kind], fragmentMaterials[kind], 1)
-        mesh.setMatrixAt(0, new Object3D().matrix)
-        fragments.add(mesh)
-      }
-      // `compile` y no `compileAsync`: el sondeo de este último falla si un
-      // material se libera antes de estar listo (ver ScenePrecompile).
-      try {
-        gl.compile(fragments, camera, scene)
-        // El agua que refleja vuelve a dibujar la escena en una textura, con
-        // otro espacio de color y sin tono: son programas distintos. Sin esta
-        // segunda pasada, el primer efecto reflejado se compilaba al golpear.
-        const target = new WebGLRenderTarget(1, 1)
-        const previous = gl.getRenderTarget()
-        try {
-          gl.setRenderTarget(target)
-          gl.compile(fragments, camera, scene)
-        } finally {
-          gl.setRenderTarget(previous)
-          target.dispose()
-        }
-      } catch {
-        // El render normal compilará el material si el dispositivo no admite esta preparación.
-      }
-    }
-    if (typeof window.requestIdleCallback === 'function') {
-      const handle = window.requestIdleCallback(prepare, { timeout: 1000 })
-      return () => window.cancelIdleCallback(handle)
-    }
-    const handle = window.setTimeout(prepare, 400)
-    return () => window.clearTimeout(handle)
-  }, [gl, camera, scene, spellKey])
+    if (!ready) return
+    const sources = sourceKey.split('|')
+    return rehearse({ gl, camera, scene, invalidate }, strikeWarmup(sources), [
+      scarWitness(), ...fallenWitnesses(), ...choreographyWarmup(), sheenWarmup(), shatterWarmup(), livingArtWarmup(), arenaDustWarmup(),
+      ...emblematicWarmup(sources), ...fragmentWitnesses(),
+    ])
+  }, [gl, camera, scene, invalidate, ready, sourceKey])
   return null
 }
 export const materialOf = (cardId?: string): HitMaterial => {

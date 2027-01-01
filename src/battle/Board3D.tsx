@@ -56,6 +56,7 @@ import { AimLine } from './AimLine'
 import { EventEffects } from './EventEffects'
 import { TurnSweepLight } from './CombatVisualEffects'
 import { PrepareCombatEffects } from './ImpactDebris'
+import { matchSources, SHADER_CHECKS } from './strikeWarmup'
 import {
   BOARD_WORLD_HALF,
   CAMERA_FOV,
@@ -1912,11 +1913,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
     return cells
   }, [props.state.board, props.localPlayerId])
   const ownDeployRow = props.localPlayerId === 'player' ? BOARD_SIZE - 1 : 0
-  // Solo cambia si cambia la composición de los mazos, no en cada robo.
-  const matchSpellIds = useMemo(() => [...new Set((['player', 'ai'] as const).flatMap((side) => {
-    const player = props.state.players[side]
-    return [...player.deck, ...player.hand, ...player.discard].map((card) => card.cardId)
-  }))].sort(), [props.state.players])
+  // Con lo que hay en la mesa: al reanudar una partida, los golpes de quien ya estaba puesto se preparaban al darlos.
+  const sources = useMemo(() => matchSources({ players: props.state.players, board: props.state.board }), [props.state.players, props.state.board])
   const terrainStyle = TERRAIN_STYLE[props.scenario as Exclude<ScenarioId, 'auto'>] ?? 'stone'
   const homeFaction = factionForScenario(props.scenario)
   const ruinAccent = homeFaction ? FACTION_BY_ID[homeFaction].accentColor : undefined
@@ -2080,7 +2078,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <BoardRim style={terrainStyle} />
       <RitualSeal cell={{ x: 3, y: 4 }} tone="#ffffff" durationMs={1} reducedMotion={false} warmup />
       {props.quality !== 'low' && <FieldAir key={props.scenario} scenario={props.scenario} board={props.state.board} reducedMotion={props.reducedMotion} />}
-      {!props.photoMode && <PrepareCombatEffects cardIds={matchSpellIds} />}
+      {!props.photoMode && <PrepareCombatEffects cardIds={sources} />}
       {/* Nombrado para que el reflejo del agua lo omita (ver ReflectiveWater). */}
       <group name={REFLECTION_SKIP_CELLS}>
       {CELL_POSITIONS.map((position) => {
@@ -2499,7 +2497,7 @@ export function Board3D(props: Board3DProps) {
           inspector por software. React y OrbitControls invalidan los cambios. */}
       <Canvas style={{ position: 'absolute', left: 'calc(-1 * var(--scene-bleed, 0px))', width: 'calc(100% + 2 * var(--scene-bleed, 0px))' }}
         frameloop={!built ? 'never' : props.reducedMotion || props.renderPaused || props.batterySaver ? 'demand' : 'always'}
-        shadows={props.quality === 'low' || props.batterySaver ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low' && !props.batterySaver, alpha: false }}>
+        shadows={props.quality === 'low' || props.batterySaver ? false : 'percentage'} dpr={dpr} camera={{ position: [...CAMERA_POSITION], fov: CAMERA_FOV }} gl={{ antialias: props.quality !== 'low' && !props.batterySaver, alpha: false, debug: SHADER_CHECKS }}>
         <ContextWatch onLost={loseContext} />
         {built && <FirstFrame onShown={markShown} />}
         {built && props.onFrame && <FrameTap onFrame={props.onFrame} />}

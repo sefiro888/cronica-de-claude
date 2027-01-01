@@ -120,6 +120,10 @@ const sources = (element: StrikeMatter) => ({
 })
 
 const keepers = new Map<StrikeMatter, (Mesh | Points)[]>()
+/** El ensayo los dibuja una vez en la mesa (ver strikeWarmup.ts) y no pueden dejar rastro. */
+const unseen = (parts: readonly (Mesh | Points)[]) => {
+  for (const part of parts) { part.frustumCulled = false; (part.material as ShaderMaterial).colorWrite = false }
+}
 /** Testigos de los elementos que pueden salir en la partida: mantienen vivo su programa para que el primer golpe no dé un tirón. */
 export function elementWarmup(elements: Iterable<StrikeMatter>): (Mesh | Points)[] {
   const found: (Mesh | Points)[] = []
@@ -133,7 +137,7 @@ export function elementWarmup(elements: Iterable<StrikeMatter>): (Mesh | Points)
         new Mesh(groundGeometry, materialOf(...source.ground, plain, true)),
         new Points(lightDust, materialOf(...source.dust, plain)),
       ]
-      for (const object of keeper) object.frustumCulled = false
+      unseen(keeper)
       keepers.set(element, keeper)
     }
     found.push(...keeper)
@@ -264,6 +268,7 @@ export function peopleWarmup(peoples: Iterable<FactionId>): (Mesh | Points)[] {
     let keeper = peopleKeepers.get(people)
     if (!keeper) {
       keeper = buildPeople({ people, from: [0, 0], to: [1, 0], weight: 0, shape: 'travel', arc: 1 }).parts
+      unseen(keeper)
       peopleKeepers.set(people, keeper)
     }
     return keeper

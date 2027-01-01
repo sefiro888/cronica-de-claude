@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import type { Group, Mesh } from 'three'
-import { bladeModel, crushModel, pawModel, talonsModel, type BladeKind, type CrushKind } from './armoury'
+import { bladeCoat, bladeModel, crushModel, pawModel, talonsModel, toolCoat, type BladeKind, type CrushKind } from './armoury'
 import { clamp01, Facing, phase, reveal, soft, useMaterial, useProgress, type BodyProps } from './BodyStrikes'
 import { ElementStrike, strikeSeed } from './ElementStrike'
 
@@ -29,7 +29,7 @@ function Swing({ blade, index, seed, clock, ...props }: BodyProps & { readonly b
   const { tone, weight, hitAt } = props
   const hand = useRef<Group>(null)
   const roll = useRef<Mesh>(null)
-  const steel = useMaterial(tone, { shine: 0.76, metal: 0.3, glow: GLEAM[blade] ?? 0.36, spirit: blade === 'lava' || blade === 'crystal' || blade === 'leaf' ? undefined : 'steel' })
+  const steel = useMaterial(tone, { shine: 0.76, metal: 0.3, glow: GLEAM[blade] ?? 0.36, spirit: bladeCoat(blade) })
   const unit = markUnit(weight)
   const back = index === 1 ? -1 : 1
   const lean = ARC_LEAN[index]! + (((seed * (3 + index * 5)) % 1) - 0.5) * 0.24
@@ -86,7 +86,7 @@ export function CrushStrike({ tool, ...props }: BodyProps & { readonly tool: Cru
   const clock = useProgress(durationMs)
   const hand = useRef<Group>(null)
   const head = useRef<Mesh>(null)
-  const body = useMaterial(tone, { shine: tool === 'hammer' || tool === 'mace' ? 0.62 : 0.2, metal: tool === 'hammer' ? 0.3 : 0, glow: 0.34, spirit: tool === 'fist' ? 'stone' : tool === 'foot' ? 'leather' : 'steel' })
+  const body = useMaterial(tone, { shine: tool === 'hammer' || tool === 'mace' ? 0.62 : 0.2, metal: tool === 'hammer' ? 0.3 : 0, glow: 0.34, spirit: toolCoat(tool) })
   const size = 0.86 + weight * 0.34
   const swings = tool === 'hammer' || tool === 'mace'
   useFrame(() => {

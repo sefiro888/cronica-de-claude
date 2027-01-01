@@ -1,14 +1,16 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Group, type OrthographicCamera } from 'three'
+import type { OrthographicCamera } from 'three'
 import { AttackStrike } from '../../battle/AttackStrike'
 import { attackKindFor, attackWeight } from '../../battle/attackStyle'
 import { EffectStrike } from '../../battle/EffectStrike'
-import { isElement, type StrikeMatter } from '../../battle/elements'
-import { elementWarmup, PeopleLayer, peopleWarmup, StrikePlane } from '../../battle/ElementStrike'
+import { isElement } from '../../battle/elements'
+import { PeopleLayer, StrikePlane } from '../../battle/ElementStrike'
 import type { CombatExchange, CombatSide, Spotlight } from '../../battle/presentation'
-import { castStrike, duelStrike, mattersOf, mattersOfAttack, type CastStrike } from '../../battle/strikeMatters'
+import { castStrike, duelStrike, type CastStrike } from '../../battle/strikeMatters'
+import { rehearse, SHADER_CHECKS, strikeWarmup } from '../../battle/strikeWarmup'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '../../game'
+import { useThreshold } from '../../layout/thresholdStore'
 import styles from './StrikeStage.module.css'
 
 /** Alto de una carta en unidades de la escena: en la mesa una ficha mide eso y los dibujos están hechos a esa medida. */
@@ -92,15 +94,11 @@ function StageCamera({ aim }: { readonly aim: Aim }) {
   return null
 }
 
-/** Compila los programas mientras las cartas se presentan: cada lienzo tiene los suyos y el primer golpe daba un tirón. */
-function StageWarmup({ matters, peoples }: { readonly matters: readonly StrikeMatter[]; readonly peoples: readonly FactionId[] }) {
-  const { gl, camera, scene } = useThree()
-  useEffect(() => {
-    const group = new Group()
-    for (const keeper of elementWarmup(matters)) group.add(keeper.clone())
-    for (const keeper of peopleWarmup(peoples)) group.add(keeper.clone())
-    try { gl.compile(group, camera, scene) } catch { /* Sin precompilar se dibuja igual, con un pequeño tirón. */ }
-  }, [camera, matters, peoples, gl, scene])
+/** Ensaya lo que van a sacar estas cartas: este lienzo tiene sus propios programas y los de la mesa no le valen. */
+function StageWarmup({ cardIds }: { readonly cardIds: readonly string[] }) {
+  const { gl, camera, scene, invalidate } = useThree()
+  const key = [...new Set(cardIds)].sort().join('|')
+  useEffect(() => key ? rehearse({ gl, camera, scene, invalidate }, strikeWarmup(key.split('|'))) : undefined, [gl, camera, scene, invalidate, key])
   return null
 }
 
@@ -144,6 +142,8 @@ interface StrikeStageProps {
   /** Sacudida del tablero: las cartas grandes tiemblan con él y el golpe tiene que ir pegado a ellas. */
   readonly shake?: 'light' | 'heavy'
   readonly lowQuality: boolean
+  /** Todo lo que puede golpear en la partida (ver `matchSources`): se ensaya en cuanto se ve la mesa. */
+  readonly sources?: readonly string[]
 }
 
 /** Tope de píxeles del lienzo: ocupa toda la pantalla y a 1920 × 1080 con doble densidad el equipo iba a tirones. */
@@ -161,7 +161,8 @@ const MAX_PIXELS = 2.6e6
  * Se queda montado toda la partida y solo dibuja mientras hay golpe: crear un
  * contexto gráfico en cada duelo tardaba más que el propio golpe.
  */
-export function StrikeStage({ exchange, spotlight, shake, lowQuality }: StrikeStageProps) {
+export function StrikeStage({ exchange, spotlight, shake, lowQuality, sources = NOTHING }: StrikeStageProps) {
+  const tableShown = useThreshold((state) => state.ready)
   const host = useRef<HTMLDivElement>(null)
   const [aim, setAim] = useState<Aim>()
   const [blows, setBlows] = useState<readonly Blow[]>(NOTHING)
@@ -172,13 +173,8 @@ export function StrikeStage({ exchange, spotlight, shake, lowQuality }: StrikeSt
   const attacker = cardOf(exchange?.attacker)
   const defender = cardOf(exchange?.defender)
   const finisher = exchange?.finisher
-  const spell = spotlight?.card
-  const spellId = spell?.id.replace(/-power$/, '')
-  const matters = useMemo(() => [
-    ...[attacker, defender].flatMap((card) => card?.attack === undefined ? [] : mattersOfAttack(card, (card.range ?? 1) <= 1)),
-    ...(spellId ? mattersOf([spellId], () => undefined) : []),
-  ], [attacker, defender, spellId])
-  const peoples = useMemo(() => [attacker?.faction, defender?.faction, spell?.faction].filter((people) => people !== undefined), [attacker, defender, spell])
+  // Las cartas que crea un efecto no están en ningún mazo: esas se ensayan mientras se presentan.
+  const onStage = [attacker?.id, defender?.id, spotlight?.card.id.replace(/-power$/, '')].filter((id) => id !== undefined)
 
   useLayoutEffect(() => {
     if (!key || !clash || !timing || !host.current || !attacker) return
@@ -222,11 +218,12 @@ export function StrikeStage({ exchange, spotlight, shake, lowQuality }: StrikeSt
   const drawing = blows.length > 0 || cast !== undefined
   return (
     <div ref={host} className={styles.stage} data-scope={spotlight ? 'cast' : undefined} data-on={drawing || undefined} data-people={cast?.people ?? blows[0]?.card.faction} data-shake={shake} data-testid="strike-stage" aria-hidden="true">
-      <Canvas orthographic frameloop={drawing ? 'always' : 'demand'} dpr={density} gl={{ alpha: true, antialias: !lowQuality }} camera={{ position: [0, STRIKE_HEIGHT, 12], zoom: 200 }}>
+      <Canvas orthographic frameloop={drawing ? 'always' : 'demand'} dpr={density} gl={{ alpha: true, antialias: !lowQuality, debug: SHADER_CHECKS }} camera={{ position: [0, STRIKE_HEIGHT, 12], zoom: 200 }}>
         <ambientLight intensity={1.5} color="#dfe6ff" />
         <directionalLight position={[-3, 6, 8]} intensity={2.6} color="#fff2dc" />
         <directionalLight position={[5, -2, 4]} intensity={0.9} color="#9fc0ff" />
-        <StageWarmup matters={matters} peoples={peoples} />
+        {tableShown && <StageWarmup cardIds={sources} />}
+        <StageWarmup cardIds={onStage} />
         {aim && <StageCamera aim={aim} />}
         {aim && <StrikePlane.Provider value="wall">
           {blows.map((blow) => <StageBlow key={blow.key} blow={blow} aim={aim} />)}
