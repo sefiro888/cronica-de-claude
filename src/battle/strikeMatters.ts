@@ -1,5 +1,6 @@
 import type { CardDefinition } from '../game'
-import { attackKindFor, blowFor, breathElementFor, type AttackKind } from './attackStyle'
+import { archeryFor, spearFor } from './archery'
+import { attackKindFor, blowFor, breathElementFor, gripFor, type AttackKind } from './attackStyle'
 import { assignedEffect, type BlowMark, type ElementKind, type StrikeEffect, type StrikeMatter } from './elements'
 import { HIT, LAUNCH } from './elementShaders'
 import type { Spotlight } from './presentation'
@@ -9,11 +10,16 @@ const LEFT_BY: Readonly<Record<Exclude<StrikeEffect, ElementKind>, readonly Stri
   slash: ['slash'], claw: ['claw'], arrow: ['pierce'], spear: ['pierce', 'sand'], barbs: ['pierce'], net: ['sand'],
   shot: ['pierce', 'smoke'], bomb: ['fire', 'smoke'], rock: ['crush', 'smoke'],
 }
-const mattersOfEffect = (effect: StrikeEffect): readonly StrikeMatter[] => effect in LEFT_BY ? LEFT_BY[effect as keyof typeof LEFT_BY] : [effect as ElementKind]
+const mattersOfEffect = (effect: StrikeEffect, source?: Pick<CardDefinition, 'id' | 'faction'>): readonly StrikeMatter[] => {
+  // La punta de hielo de Fimbul se hace añicos y la flecha de Brahma llega ardiendo.
+  const temper = effect === 'arrow' ? archeryFor(source).temper : effect === 'spear' ? spearFor(source).temper : undefined
+  const left = effect in LEFT_BY ? LEFT_BY[effect as keyof typeof LEFT_BY] : [effect as ElementKind]
+  return temper ? [...left, temper] : left
+}
 
 /** La marca que deja cada golpe de cerca. */
-export const markOfBlow = (kind: AttackKind): BlowMark =>
-  kind === 'slash' || kind === 'claw' || kind === 'bite' || kind === 'crush' ? kind : 'pierce'
+export const markOfBlow = (kind: AttackKind, card?: CardDefinition): BlowMark =>
+  kind === 'claw' && gripFor(card) !== 'paw' ? gripFor(card) === 'talon' ? 'talon' : 'crush' : kind === 'slash' || kind === 'claw' || kind === 'bite' || kind === 'crush' ? kind : 'pierce'
 
 /** Lo que de verdad se dibuja cuando ataca esta carta. */
 export const mattersOfAttack = (card: CardDefinition | undefined, melee: boolean): readonly StrikeMatter[] => {
@@ -21,26 +27,26 @@ export const mattersOfAttack = (card: CardDefinition | undefined, melee: boolean
   if (kind === 'orb') return []
   if (kind === 'breath') return [breathElementFor(card)]
   if (kind === 'spectral') return ['spirit']
-  if (!melee) return mattersOfEffect(kind as StrikeEffect)
+  if (!melee) return mattersOfEffect(kind as StrikeEffect, card)
   const { temper } = blowFor(card)
   const raised = temper ?? (kind === 'crush' || kind === 'gore' ? 'sand' : undefined)
-  return raised ? [markOfBlow(kind), raised] : [markOfBlow(kind)]
+  return raised ? [markOfBlow(kind, card), raised] : [markOfBlow(kind, card)]
 }
 
 /** Todo lo que pueden sacar estas cartas y comandantes, para prepararlo antes del primer golpe. */
-export const mattersOf = (sourceIds: Iterable<string>, cardOf: (id: string) => CardDefinition | undefined): readonly StrikeMatter[] => {
+export const mattersOf = (sourceIds: Iterable<string>, cardOf: (id: string) => CardDefinition | undefined, peopleOf: (id: string) => Pick<CardDefinition, 'id' | 'faction'> | undefined = cardOf): readonly StrikeMatter[] => {
   const found = new Set<StrikeMatter>()
   for (const id of sourceIds) {
     const card = cardOf(id)
     if (card?.attack !== undefined) for (const matter of mattersOfAttack(card, (card.range ?? 1) <= 1)) found.add(matter)
     const effect = assignedEffect(id)
-    if (effect) for (const matter of mattersOfEffect(effect)) found.add(matter)
+    if (effect) for (const matter of mattersOfEffect(effect, peopleOf(id))) found.add(matter)
   }
   return [...found]
 }
 
 /** Cuándo suelta lo suyo quien dispara, dentro del golpe: el arco se tensa antes y la mecha tarda en prender. */
-export const looseAt = (kind: AttackKind): number => kind === 'shot' ? 0.44 : kind === 'arrow' || kind === 'spear' || kind === 'barbs' ? 0.27 : LAUNCH
+export const looseAt = (kind: AttackKind): number => kind === 'shot' ? 0.44 : kind === 'arrow' ? 0.35 : kind === 'spear' ? 0.31 : kind === 'barbs' ? 0.27 : LAUNCH
 
 export interface DuelStrike {
   /** Milisegundos hasta la suelta y hasta el contacto. */

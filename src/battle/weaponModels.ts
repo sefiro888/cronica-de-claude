@@ -2,7 +2,7 @@ import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, DoubleSide, I
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 /**
- * Cuernos, colmillos, picos, aguijones, flechas y arcos. Son formas con volumen
+ * Cuernos, colmillos, picos, aguijones y púas. Son formas con volumen
  * hechas aquí mismo, a base de «miembros»: un tubo que sigue una curva y cambia
  * de grosor y de color por el camino. Dibujados planos (la primera versión) una
  * dentellada parecía unos labios pintados y el propietario pidió rehacerlos.
@@ -120,46 +120,8 @@ export const stingModel = once(() => join([
   }),
 ]))
 
-/** Flecha entera, de la muesca (-1) a la punta (0): astil, punta de hoja, ataduras y tres plumas. */
-export const arrowModel = once(() => {
-  const shaft = limb({ path: [[-1, 0, 0], [-0.6, 0, 0], [-0.1, 0, 0]], radius: () => 0.0165, shade: (u) => [u < 0.03 ? '#e9dcc0' : u > 0.9 ? '#5b3f22' : '#b58a54'], sides: 8, rings: 24 })
-  const head = limb({ path: [[-0.16, 0, 0], [-0.08, 0, 0], [0.02, 0, 0]], radius: (u) => (u < 0.34 ? mix(0.02, 0.062, u / 0.34) : 0.062 * Math.pow((1 - u) / 0.66, 0.9)), shade: (u) => [blend([[0, '#6d7880'], [0.4, '#c9d3da'], [1, '#ffffff']], u)], flat: 0.34, sides: 4, rings: 18 })
-  return join([shaft, head])
-})
-/** Las plumas van aparte: llevan el color de quien dispara. */
-export const fletchingModel = once(() => join([0, 1, 2].map((turn) => {
-  const a = (turn / 3) * Math.PI * 2 + 0.5
-  const rows = 9
-  const position = new Float32Array(rows * 2 * 3)
-  const color = new Float32Array(rows * 2 * 4)
-  const index: number[] = []
-  for (let i = 0; i < rows; i += 1) {
-    const u = i / (rows - 1)
-    // Perfil de pluma recortada: alta atrás y afilada hacia delante, con muescas.
-    const high = 0.016 + 0.095 * Math.pow(1 - u, 0.7) * (i % 3 === 1 ? 0.84 : 1) * Math.min(1, u * 9 + 0.35)
-    const x = -0.96 + u * 0.26
-    position.set([x, Math.cos(a) * 0.014, Math.sin(a) * 0.014, x - 0.035, Math.cos(a) * high, Math.sin(a) * high], i * 6)
-    color.set([0.55, 0.55, 0.55, 1, 1, 1, 1, 1], i * 8)
-    if (i < rows - 1) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2)
-  }
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new BufferAttribute(position, 3))
-  geometry.setAttribute('color', new BufferAttribute(color, 4))
-  geometry.setIndex(index)
-  geometry.computeVertexNormals()
-  return geometry
-})))
-
-/** Arco recurvo de pie, con la empuñadura en el origen. La cuerda la tensa quien lo dibuja. */
-export const BOW_TIPS = { x: -0.20, y: 0.62 } as const
-export const bowModel = once(() => limb({
-  path: [[-0.12, -0.68, 0], [-0.22, -0.60, 0], [-0.10, -0.38, 0], [0.03, -0.12, 0], [0.03, 0.12, 0], [-0.10, 0.38, 0], [-0.22, 0.60, 0], [-0.12, 0.68, 0]],
-  radius: (u) => 0.016 + 0.024 * Math.sin(u * Math.PI), shade: (u) => [Math.abs(u - 0.5) < 0.07 ? '#3b2616' : Math.abs(u - 0.5) < 0.085 ? '#e6c270' : blend([[0, '#d9b070'], [0.25, '#8a5526'], [0.5, '#a5682f'], [0.75, '#8a5526'], [1, '#d9b070']], u)],
-  flat: 0.7, sides: 8, rings: 64,
-}))
-
-/** Pelo o plumas a lo largo (`x`), pelo visto de frente (`z`), escamas, piel lisa, cuero cuarteado, piedra agrietada o acero pulido. */
-export type Coat = 'x' | 'z' | 'scales' | 'skin' | 'leather' | 'stone' | 'steel'
+/** Pelo o plumas a lo largo (`x`), pelo visto de frente (`z`), escamas de morro y escamas de brazo, piel de tiburón, pelo corto, caparazón, cuero cuarteado, piedra agrietada o acero pulido. */
+export type Coat = 'x' | 'z' | 'scales' | 'plates' | 'skin' | 'hide' | 'shell' | 'leather' | 'stone' | 'steel'
 /** Deja en `strand` lo claro que es cada punto. */
 const SPIRIT_COAT: Readonly<Record<Coat, string>> = {
   x: 'float strand = spiritNoise(vec3(vBody.x * 4., vBody.yz * 30.)) * .7 + spiritNoise(vec3(vBody.x * 9., vBody.yz * 62.)) * .3;',
@@ -168,6 +130,13 @@ const SPIRIT_COAT: Readonly<Record<Coat, string>> = {
         float strand = spiritNoise(vec3(cos(ray) * 15., sin(ray) * 15., far_ * 6. + vBody.z * 2.)) * .65 + spiritNoise(vec3(cos(ray) * 34., sin(ray) * 34., far_ * 9.)) * .35;`,
   scales: `vec2 plate = vec2(atan(vBody.x, vBody.y - .05) * 7., vBody.z * 15.); plate.x += step(1., mod(plate.y, 2.)) * .5;
         vec2 inPlate = vec2(fract(plate.x) - .5, fract(plate.y)); float strand = .28 + .62 * smoothstep(.62, .18, length(vec2(inPlate.x * 1.1, inPlate.y - .25))) + .12 * spiritNoise(vec3(floor(plate), 3.) * 3.1);`,
+  // Las de morro nacen en abanico; a lo largo de un brazo salían como vieiras.
+  plates: `vec2 row_ = vec2(vBody.y * 8.5, vBody.x * 10.); row_.x += step(1., mod(row_.y, 2.)) * .5; vec2 cell_ = vec2(fract(row_.x) - .5, fract(row_.y));
+        float strand = .30 + .58 * smoothstep(.62, .22, length(vec2(cell_.x * 1.15, cell_.y - .30))) + .12 * spiritNoise(vec3(floor(row_), 3.) * 3.1);`,
+  hide: 'float strand = .56 + .14 * spiritNoise(vBody * vec3(8., 5., 8.)) + .12 * spiritNoise(vBody * vec3(46., 9., 46.));',
+  // Manchas grandes, grano fino y verrugas claras: liso era un globo de feria.
+  shell: `float spot_ = spiritNoise(vBody * 6.5 + 2.), grain_ = spiritNoise(vBody * 30.), wart_ = smoothstep(.70, .82, spiritNoise(vBody * 17. + 9.));
+        float strand = .34 + .32 * smoothstep(.34, .60, spot_) + .16 * grain_ + .24 * wart_;`,
   skin: 'float strand = .58 + .16 * spiritNoise(vBody * vec3(7., 7., 3.)) + .08 * spiritNoise(vBody * 40.);',
   leather: `float fold_ = abs(spiritNoise(vBody * vec3(9., 7., 9.)) - .5), fold2 = abs(spiritNoise(vBody * vec3(19., 15., 19.) + 3.) - .5);
         float strand = (.50 + .24 * spiritNoise(vBody * 4.)) * (.62 + .38 * smoothstep(.0, .09, fold_)) * (.78 + .22 * smoothstep(.0, .10, fold2));`,
@@ -243,12 +212,6 @@ export const musketModel = once(() => join([
   limb({ path: [[-1.34, -0.20, 0], [-1.12, -0.12, 0], [-0.9, -0.045, 0], [-0.5, -0.03, 0], [-0.16, -0.022, 0]], radius: (u) => (u < 0.3 ? 0.085 - u * 0.12 : 0.05), shade: (u) => [blend([[0, '#3c2110'], [0.2, '#7a4622'], [0.6, '#8f5730'], [1, '#5c3318']], u), Math.min(1, u * 9)], flat: 0.62, sides: 10, rings: 36 }),
   limb({ path: [[-0.80, 0.055, 0.03], [-0.84, 0.15, 0.03], [-0.76, 0.17, 0.03]], radius: () => 0.016, shade: () => ['#c9a24e'], sides: 6, rings: 10 }),
   limb({ path: [[-0.88, -0.06, 0], [-0.84, -0.15, 0], [-0.77, -0.07, 0]], radius: () => 0.010, shade: () => ['#c9a24e'], sides: 6, rings: 12 }),
-]))
-
-/** Lanza arrojadiza: asta larga, hoja de hierro con nervio y atadura de cuero. La punta queda en el origen. */
-export const spearModel = once(() => join([
-  limb({ path: [[-1.72, 0, 0], [-1, 0, 0], [-0.24, 0, 0]], radius: (u) => 0.024 - 0.006 * (1 - u), shade: (u) => [u > 0.86 ? (Math.floor(u * 90) % 2 ? '#e0c48c' : '#5d2f1c') : blend([[0, '#5a3c20'], [0.5, '#a27443'], [1, '#7d5a34']], u)], sides: 9, rings: 40 }),
-  limb({ path: [[-0.30, 0, 0], [-0.16, 0, 0], [0, 0, 0]], radius: (u) => (u < 0.30 ? mix(0.022, 0.092, u / 0.30) : 0.092 * Math.pow((1 - u) / 0.70, 0.8)), shade: (u) => [blend([[0, '#5d6770'], [0.35, '#b9c5cd'], [1, '#ffffff']], u)], flat: 0.24, sides: 4, rings: 24 }),
 ]))
 
 /** Púa de hueso: larga, curva y astillada en la base. */

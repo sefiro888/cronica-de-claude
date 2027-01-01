@@ -1,6 +1,7 @@
 import { BufferAttribute, Color, ExtrudeGeometry, Shape, type BufferGeometry } from 'three'
 import type { CardDefinition, FactionId } from '../game'
-import { blend, join, limb, mix, once, roundTip, type Coat, type Point } from './weaponModels'
+import { mantisArm } from './pawModels'
+import { blend, join, limb, mix, roundTip, type Coat, type Point } from './weaponModels'
 
 /**
  * La armería: con qué tajea y con qué aplasta cada pueblo. Un tajo era un arco
@@ -10,8 +11,8 @@ import { blend, join, limb, mix, once, roundTip, type Coat, type Point } from '.
  * Las armas van de la mano (el origen) a la punta (+X) y miden algo más de una
  * casilla; el filo mira a -Y.
  */
-export type BladeKind = 'sword' | 'saber' | 'katana' | 'scimitar' | 'khopesh' | 'axe' | 'labrys' | 'scythe' | 'macuahuitl' | 'cleaver' | 'butcher' | 'rapier' | 'crystal' | 'lava' | 'leaf' | 'glaive'
-export type CrushKind = 'hammer' | 'mace' | 'fist' | 'foot'
+export type BladeKind = 'sword' | 'saber' | 'katana' | 'scimitar' | 'khopesh' | 'axe' | 'labrys' | 'scythe' | 'macuahuitl' | 'cleaver' | 'butcher' | 'rapier' | 'crystal' | 'lava' | 'leaf' | 'glaive' | 'mantis'
+export type CrushKind = 'hammer' | 'mace' | 'fist' | 'foot' | 'hoof'
 
 const shapeOf = (path: string): Shape => {
   const shape = new Shape()
@@ -26,7 +27,7 @@ const shapeOf = (path: string): Shape => {
 
 const tint = new Color()
 /** Chapa recortada con el filo vivo: las caras llevan un color y el canto biselado otro más claro. */
-const plate = (path: string, face: string, edge: string, options: { readonly thick?: number; readonly bevel?: number } = {}): BufferGeometry => {
+export const plate = (path: string, face: string, edge: string, options: { readonly thick?: number; readonly bevel?: number } = {}): BufferGeometry => {
   const { thick = 0.018, bevel = 0.022 } = options
   const made = new ExtrudeGeometry(shapeOf(path), { depth: thick, bevelEnabled: true, bevelThickness: bevel * 0.6, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1, curveSegments: 10 })
   made.translate(0, 0, -thick / 2)
@@ -42,7 +43,7 @@ const plate = (path: string, face: string, edge: string, options: { readonly thi
 }
 /** Las chapas no llevan índice y los miembros sí: para unirlos tienen que ir iguales. */
 const loose = (geometry: BufferGeometry) => (geometry.index ? geometry.toNonIndexed() : geometry)
-const assemble = (...parts: readonly BufferGeometry[]) => join(parts.map(loose))
+export const assemble = (...parts: readonly BufferGeometry[]) => join(parts.map(loose))
 
 const bar = (from: Point, to: Point, radius: number, color: string, options: { readonly wraps?: string; readonly flat?: number; readonly taper?: number } = {}) => limb({
   path: [from, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2 + 0.0001], to],
@@ -85,6 +86,8 @@ const BLADES: Readonly<Record<BladeKind, () => BufferGeometry>> = {
     ...[1, -1].flatMap((side) => [limb({ path: [[0.36, 0.01, 0.036 * side], [0.56, -0.035, 0.040 * side], [0.74, 0.03, 0.040 * side], [0.94, -0.02, 0.038 * side], [1.16, 0.0, 0.030 * side]], radius: (u) => 0.016 * (1 - u * 0.5), shade: () => ['#ffd066'], sides: 6, rings: 26 })]), ...hilt('#1e0f0b', '#8a2c12', '#ff9a3c', 0.17, -0.04)),
   leaf: () => assemble(plate('M.28,-.035 Q.58,-.165 .92,-.100 Q1.12,-.055 1.27,.02 Q1.10,.085 .92,.095 Q.60,.150 .28,.035 Z', '#4f8a34', '#d8f59a'), ...[1, -1].map((side) => limb({ path: [[0.28, 0, 0.022 * side], [0.7, -0.005, 0.026 * side], [1.18, 0.01, 0.018 * side]], radius: (u) => 0.014 * (1 - u), shade: () => ['#c7ea84'], sides: 6, rings: 14 })), bar([-0.02, 0, 0], [0.30, 0, 0], 0.034, '#5a3c1f', { wraps: '#7fae45' })),
   glaive: () => assemble(plate('M.72,-.035 Q.90,-.150 1.08,-.110 Q1.22,-.050 1.28,.10 Q1.06,.035 .72,.035 Z', '#b9c5cd', '#ffffff'), ...shaft(0.76, '#6a3a1e', '#d1a04a'), limb({ path: [[0.70, 0.02, 0.03], [0.62, -0.10, 0.05], [0.58, -0.22, 0.03]], radius: (u) => 0.05 * (1 - u * 0.7), shade: () => ['#c0392b'], flat: 0.5, sides: 7, rings: 12 })),
+  // No es un arma: la mantis despliega el brazo y corta con él.
+  mantis: mantisArm,
 }
 const blades = new Map<BladeKind, BufferGeometry>()
 export const bladeModel = (kind: BladeKind) => {
@@ -94,7 +97,7 @@ export const bladeModel = (kind: BladeKind) => {
 }
 
 /** De qué es cada hoja. La de lava, la de cristal y la de hoja llevan su propio color, y el pulido del acero lo tapaba. */
-export const bladeCoat = (kind: BladeKind): Coat | undefined => kind === 'lava' || kind === 'crystal' || kind === 'leaf' ? undefined : 'steel'
+export const bladeCoat = (kind: BladeKind): Coat | undefined => kind === 'mantis' ? 'shell' : kind === 'lava' || kind === 'crystal' || kind === 'leaf' ? undefined : 'steel'
 
 const PEOPLE_BLADE: Readonly<Record<FactionId, BladeKind>> = {
   corsarios: 'saber', enanos: 'axe', minotauros: 'labrys', centauros: 'glaive', orcos: 'axe', hongos: 'leaf', fury: 'lava', arcane: 'crystal', nature: 'leaf',
@@ -104,6 +107,7 @@ const PEOPLE_BLADE: Readonly<Record<FactionId, BladeKind>> = {
 }
 /** El nombre manda sobre el pueblo: un verdugo lleva hacha aunque su gente use sable. */
 const NAMED_BLADE: readonly (readonly [BladeKind, RegExp])[] = [
+  ['mantis', /mantis/],
   ['scythe', /guadan|segador|parca|muerte|sepultur|enterrador/], ['axe', /hacha|verdugo|lenador|talador|berserker/], ['glaive', /lancer|piquero|alabard|guardia-de|jinete/],
   ['rapier', /duelista|espadachin|mosquetero|esgrim/], ['cleaver', /ladron|picaro|asesin|sicario|contraband|grumete/], ['butcher', /cocinero|carnicero|matarife/], ['katana', /ronin|samurai|daga|cuchill/],
   ['sword', /paladin|arcangel|caballero|capitan-de-la-guardia|espada/],
@@ -113,7 +117,7 @@ export const bladeFor = (card: Pick<CardDefinition, 'id' | 'faction'> | undefine
   return NAMED_BLADE.find(([, words]) => words.test(card.id))?.[0] ?? PEOPLE_BLADE[card.faction]
 }
 
-/** Martillo de guerra, maza de pinchos, puño de piedra y pata de saurio. Golpean con la cara de abajo (-Y), que queda en el origen. */
+/** Martillo de guerra, maza de pinchos, puño de piedra, pata de saurio y cascos de caballo. Golpean con la cara de abajo (-Y), que queda en el origen. */
 const CRUSHERS: Readonly<Record<CrushKind, () => BufferGeometry>> = {
   hammer: () => assemble(
     plate('M-.30,.02 L-.24,-.02 L.24,-.02 L.30,.02 L.30,.44 L.24,.48 L-.24,.48 L-.30,.44 Z', '#8d969e', '#e9eff3', { thick: 0.34, bevel: 0.05 }),
@@ -134,6 +138,13 @@ const CRUSHERS: Readonly<Record<CrushKind, () => BufferGeometry>> = {
     // Uñas romas de saurópodo y pliegues del tobillo.
     ...[-0.9, -0.35, 0.2, 0.75].map((turn) => limb({ path: [[Math.sin(turn) * 0.32, 0.17, Math.cos(turn) * 0.32], [Math.sin(turn) * 0.44, 0.12, Math.cos(turn) * 0.44], [Math.sin(turn) * 0.50, 0.01, Math.cos(turn) * 0.50]], radius: (u) => 0.095 * Math.sin(Math.PI * mix(0.22, 0.90, u)), shade: () => ['#d9cba0'], sides: 10, rings: 12 })),
     ...[0.44, 0.58, 0.74].map((y) => limb({ path: Array.from({ length: 9 }, (_, index) => { const a = -1.3 + index * 0.325; return [Math.sin(a) * 0.375, y + Math.sin(index * 2.1) * 0.012, Math.cos(a) * 0.345] as const }), radius: (u) => 0.018 * Math.sin(Math.PI * mix(0.1, 0.9, u)), shade: () => ['#39422a'], sides: 6, rings: 22 }))),
+  // Las dos manos de un caballo encabritado, una más alta que la otra. El pelo va claro: el color lo pone `hoofTint`.
+  hoof: () => assemble(...[[-0.20, 0], [0.19, 0.24]].flatMap(([x, high]) => [
+    limb({ path: [[x! - 0.02, high!, 0.06], [x!, high! + 0.11, 0.05], [x! + 0.01, high! + 0.23, 0.02]], radius: (u) => mix(0.168, 0.118, u) * roundTip(u, 0.06), shade: (u) => [blend([[0, '#8d969e'], [0.10, '#c8d0d6'], [0.16, '#1c1512'], [1, '#4a3a30']], u)], sides: 16, rings: 26 }),
+    limb({ path: [[x! + 0.01, high! + 0.20, 0.02], [x! + 0.02, high! + 0.40, 0], [x! + 0.03, high! + 0.80, 0.02], [x! + 0.02, high! + 1.12, 0], [x! + 0.06, high! + 1.95, -0.22]], radius: (u) => 0.082 + 0.030 * Math.exp(-Math.pow((u - 0.10) / 0.06, 2)) + 0.036 * Math.exp(-Math.pow((u - 0.55) / 0.10, 2)) + 0.12 * Math.max(0, u - 0.62), shade: (u) => [blend([[0, '#b8b0a6'], [0.3, '#f2ece2'], [0.6, '#dcd4c8'], [1, '#4c4640']], u), 1 - Math.max(0, u - 0.62) * 2.5], sides: 16, rings: 46 }),
+    // Cernejas: el mechón de pelo que cae sobre el casco.
+    ...[-0.8, -0.3, 0.3, 0.8].map((turn) => limb({ path: [[x! + Math.sin(turn) * 0.07, high! + 0.34, Math.cos(turn) * 0.07], [x! + Math.sin(turn) * 0.14, high! + 0.24, Math.cos(turn) * 0.13], [x! + Math.sin(turn) * 0.16, high! + 0.12, Math.cos(turn) * 0.15]], radius: (u) => 0.036 * Math.pow(1 - u, 0.6), shade: () => ['#ffffff'], sides: 7, rings: 10 })),
+  ])),
 }
 const crushers = new Map<CrushKind, BufferGeometry>()
 export const crushModel = (kind: CrushKind) => {
@@ -141,26 +152,17 @@ export const crushModel = (kind: CrushKind) => {
   if (!made) { made = CRUSHERS[kind](); crushers.set(kind, made) }
   return made
 }
-export const toolCoat = (kind: CrushKind): Coat => kind === 'fist' ? 'stone' : kind === 'foot' ? 'leather' : 'steel'
+export const toolCoat = (kind: CrushKind): Coat => kind === 'fist' ? 'stone' : kind === 'foot' ? 'leather' : kind === 'hoof' ? 'hide' : 'steel'
 const PEOPLE_CRUSH: Readonly<Partial<Record<FactionId, CrushKind>>> = { colosos: 'foot', enanos: 'hammer', forja: 'hammer', fimbul: 'hammer', order: 'hammer', orcos: 'mace', goblins: 'mace', tercios: 'mace', minotauros: 'mace', plaga: 'mace', grillete: 'mace' }
 const plainId = (id: string) => id.toLowerCase()
 export const crushFor = (card: Pick<CardDefinition, 'id' | 'faction' | 'subtype'> | undefined): CrushKind => {
   if (!card) return 'hammer'
   const id = plainId(card.id)
   if (/martillo|herrero|forja|minero|cantero/.test(id)) return 'hammer'
+  if (/caballo|yegua|corcel|pegaso|mulo|pesadilla/.test(id)) return 'hoof'
   // «Lohuecotitan» lleva «titan» dentro, pero es un saurópodo.
   if (card.faction === 'colosos') return 'foot'
   if (/golem|coloso|titan|gigante|monolito|automata|treant|puno|hongo|micelio/.test(id) || /constructo|gigante|treant|artefacto|autómata|micel/i.test(card.subtype ?? '')) return 'fist'
   if (/saurio|sauropod|tortuga|elefante|mamut|behemot|caracol|armadillo|rinoceronte|arquelon|babosa/.test(id) || /herb[ií]voro|reptil/i.test(card.subtype ?? '')) return 'foot'
   return PEOPLE_CRUSH[card.faction] ?? 'hammer'
 }
-
-/** Zarpa: cuatro garras curvas que apuntan a +X y la mano de sombra que las mueve. */
-export const talonsModel = once(() => join([0, 1, 2, 3].map((finger) => {
-  const y = (finger - 1.5) * 0.262
-  return limb({ path: [[-0.34, y * 0.86, -0.02], [-0.20, y * 0.95, 0.13], [-0.06, y, 0.11], [0.04, y * 1.02, 0]], radius: (u) => 0.062 * Math.pow(1 - u, 0.62) * Math.min(1, 0.6 + u * 3), shade: (u) => [blend([[0, '#5e4526'], [0.25, '#c9ac74'], [0.6, '#fff3d8'], [1, '#ffffff']], u), Math.min(1, u * 9)], flat: 0.8, sides: 10, rings: 20 })
-})))
-export const pawModel = once(() => join([
-  limb({ path: [[-1.60, 0, -0.20], [-1.15, 0, -0.08], [-0.82, 0, 0.0], [-0.56, 0, 0.02]], radius: (u) => mix(0.34, 0.47, Math.pow(u, 0.8)) * roundTip(1 - u, 0.22), shade: (u) => [blend([[0, '#0d0a0a'], [0.5, '#2a211d'], [1, '#3b2f29']], u), Math.min(1, u * 1.9)], flat: 0.5, sides: 20, rings: 34 }),
-  ...[0, 1, 2, 3].map((finger) => { const y = (finger - 1.5) * 0.262; return limb({ path: [[-0.74, y * 0.62, 0.06], [-0.50, y * 0.84, 0.15], [-0.27, y * 0.90, 0.04]], radius: (u) => 0.128 * Math.pow(Math.sin(Math.PI * mix(0.16, 0.86, u)), 0.5), shade: () => ['#3a2e28'], sides: 12, rings: 18 }) }),
-]))

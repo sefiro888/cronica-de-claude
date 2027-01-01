@@ -18,8 +18,9 @@ export type ElementKind = (typeof ELEMENTS)[number]
 /** Golpes cuerpo a cuerpo: no viajan, se ven sobre quien los recibe. */
 export const BLOWS = ['slash', 'claw', 'bite', 'gore', 'peck', 'sting', 'crush'] as const
 export type BlowKind = (typeof BLOWS)[number]
-/** Marcas que dejan (ver blowShaders.ts). Cuernos, picos, aguijones y flechas dejan todos un agujero. */
-export type BlowMark = 'slash' | 'claw' | 'bite' | 'pierce' | 'crush' | 'spirit'
+/** Marcas que dejan (ver blowShaders.ts). Cuernos, picos, aguijones y flechas dejan todos un agujero; una garra de ave, cuatro. */
+export const BLOW_MARKS = ['slash', 'claw', 'talon', 'bite', 'pierce', 'crush', 'spirit'] as const
+export type BlowMark = (typeof BLOW_MARKS)[number]
 /** Todo lo que se dibuja con sus propios programas: elementos y marcas de golpe. */
 export type StrikeMatter = ElementKind | BlowMark
 export const isElement = (effect: StrikeEffect): effect is ElementKind => (ELEMENTS as readonly string[]).includes(effect)

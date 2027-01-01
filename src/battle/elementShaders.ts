@@ -603,7 +603,7 @@ const DUST: Readonly<Record<StrikeMatter, string>> = {
 
 /** Humo y sombra no estallan en luz: su fogonazo es tenue o parecería una bombilla. */
 const FLASH: Readonly<Partial<Record<StrikeMatter, number>>> = {
-  slash: 0.3, pierce: 0.07, claw: 0.25, bite: 0.2, crush: 0.6, spirit: 0.2, smoke: 0, shadow: 0.35, sand: 0.2, poison: 0.45, nature: 0.35, spore: 0.4, wind: 0.4, water: 0.4, song: 0.45, lightning: 1.1, light: 0.95, fire: 1, frost: 0.55, arcane: 0.55 }
+  slash: 0.3, pierce: 0.07, claw: 0.25, talon: 0.3, bite: 0.2, crush: 0.6, spirit: 0.2, smoke: 0, shadow: 0.35, sand: 0.2, poison: 0.45, nature: 0.35, spore: 0.4, wind: 0.4, water: 0.4, song: 0.45, lightning: 1.1, light: 0.95, fire: 1, frost: 0.55, arcane: 0.55 }
 
 const moteProgram = (body: string, flash_: number, tools = ''): string => /* glsl */ `
   ${COMMON}

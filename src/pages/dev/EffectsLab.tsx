@@ -1,7 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, TextureLoader, SRGBColorSpace } from 'three'
-import { ELEMENTS, type StrikeMatter } from '../../battle/elements'
+import { BLOW_MARKS, ELEMENTS } from '../../battle/elements'
 import { elementWarmup, peopleWarmup } from '../../battle/ElementStrike'
 import { EventEffects } from '../../battle/EventEffects'
 import type { CastImpact } from '../../battle/castImpact'
@@ -65,7 +65,6 @@ function Piece({ cardId, x, y }: { readonly cardId: string; readonly x: number; 
   return <mesh position={[boardX(x), 0.62, boardZ(y)]} rotation={[-0.5, 0, 0]}><planeGeometry args={[0.72, 0.98]} /><meshBasicMaterial map={texture} side={DoubleSide} /></mesh>
 }
 
-const BLOW_MARKS: readonly StrikeMatter[] = ['slash', 'claw', 'bite', 'pierce', 'crush', 'spirit']
 /** Un programa roto solo avisa al dibujarse, no al prepararse. */
 function Everything() {
   const gl = useThree((state) => state.gl)

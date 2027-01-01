@@ -8,7 +8,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Tarea | Quién | Notas |
 | --- | --- | --- |
 | Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas |
-| Mejorar los efectos que marque | Claude | La auditoría está hecha (ver la nota del 1 de enero). Leer sus votos en la página privada y rehacer solo esos |
+| Mejorar los efectos que marque | Claude | Hechos los dos que ha votado (flecha y garra de ave). Leer si hay votos nuevos en la página privada y rehacer solo esos |
 | Puntos del análisis que elija | Claude | El análisis está hecho. Leer sus respuestas en la página privada y hacer solo esos, por orden de importancia |
 | Dos clips de vídeo (`6-barco.mp4`, `7-carga.mp4`) | Gemini | [Encargo](ENCARGO-IMAGENES-2026-12-24.md), al final |
 

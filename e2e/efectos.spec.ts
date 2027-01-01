@@ -28,7 +28,7 @@ test('todos los efectos de elementos, golpes y pueblos se dibujan sin errores', 
   await page.evaluate(() => window.efectos!.todos())
   await page.waitForFunction(() => document.body.dataset.programas !== undefined, undefined, { timeout: 60_000 })
   expect(broken).toEqual([])
-  // 14 elementos y 6 golpes con dos o tres programas cada uno, y 30 pueblos con dos más el sello.
+  // 14 elementos y 7 golpes con dos o tres programas cada uno, y 30 pueblos con dos más el sello.
   expect(Number(await page.evaluate(() => document.body.dataset.programas))).toBeGreaterThan(110)
 })
 
@@ -52,6 +52,8 @@ const BLOWS: readonly (readonly [attacker: string, defender: string])[] = [
   ['centauros-vigia-del-horizonte', 'paladin-glorioso'], ['minotauros-lancero-del-corredor', 'golem-azur'], ['matriarca-del-hueso', 'golem-azur'],
   ['corsarios-cazador-de-recompensas', 'golem-azur'], ['lanzabombas', 'golem-azur'], ['lanzarredes', 'golem-azur'], ['brakka-jefe-de-la-catapulta', 'golem-azur'],
   ['dragon-caldera', 'golem-azur'], ['espectro-siniestro', 'golem-azur'], ['elemental-tormenta', 'golem-azur'],
+  ['roc-de-las-cumbres', 'cangrejo-de-la-bodega-hundida'], ['mantis-del-prisma-inverso', 'pesadilla-mortal'], ['arquera-del-nilo', 'tigre-blanco-del-oeste'],
+  ['arquero-de-la-muralla', 'leon-guardian-de-bronce'], ['arponera-de-la-fosa', 'rakshasa-de-la-noche'],
 ]
 
 /**

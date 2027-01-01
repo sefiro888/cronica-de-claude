@@ -3,17 +3,19 @@ import {
   type BufferGeometry, type Camera, type Material, type Object3D, type Scene, type WebGLProgram, type WebGLRenderer,
 } from 'three'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, commanderCardId, type CardDefinition, type MatchState } from '../game'
-import { bladeCoat, bladeFor, bladeModel, crushFor, crushModel, pawModel, talonsModel, toolCoat } from './armoury'
-import { attackKindFor, jawFor, type AttackKind } from './attackStyle'
+import { archeryFor, arrowOf, bowOf, helixModel, ringModel, shockModel, spearFor, spearOf } from './archery'
+import { bladeCoat, bladeFor, bladeModel, crushFor, crushModel, toolCoat } from './armoury'
+import { attackKindFor, gripFor, jawFor, type AttackKind } from './attackStyle'
+import { looseFeatherModel, shankModel, thighModel, toeModels, wingModel } from './birdModels'
 import { elementWarmup, peopleWarmup } from './ElementStrike'
 import { assignedEffect } from './elements'
 import { JAW_LOOK, jawModel } from './jawModels'
 import { REFLECTING_WATER } from './materials/reflectionSkip'
+import { pawFor, pawModels, pincerModels, shellFor } from './pawModels'
 import { mattersOf } from './strikeMatters'
 import { glowTexture } from './textures'
 import {
-  arrowModel, beakModel, birdHeadModel, bodyMaterial, boulderModel, bowModel, bullHeadModel, fletchingModel, hornsModel, musketModel,
-  once, quillModel, spearModel, stingModel, streakModel, wingsModel, type Coat,
+  beakModel, birdHeadModel, bodyMaterial, boulderModel, bullHeadModel, hornsModel, musketModel, once, quillModel, stingModel, streakModel, wingsModel, type Coat,
 } from './weaponModels'
 
 /**
@@ -50,11 +52,19 @@ type Striker = Pick<CardDefinition, 'id' | 'faction' | 'subtype' | 'attack' | 'r
 const panel = new PlaneGeometry(1, 1)
 const netCloth = once(() => keep(new MeshBasicMaterial({ map: glowTexture('gold'), transparent: true, side: DoubleSide })))
 
+/** El aire que abre lo que vuela. */
+const air = (): readonly Piece[] => [helixModel(), shockModel(), ringModel()].map((part): Piece => [part, painted()])
+
 /** Lo que se ve al golpear así, con su modelo de verdad: también construirlo la primera vez lleva hasta 20 ms (una cabeza de lobo). */
 const piecesOf = (kind: AttackKind, striker: Striker): readonly Piece[] => {
   switch (kind) {
     case 'slash': { const blade = bladeFor(striker); return [[bladeModel(blade), body(bladeCoat(blade))]] }
-    case 'claw': return [[pawModel(), body('x')], [talonsModel(), body()]]
+    case 'claw': {
+      const grip = gripFor(striker)
+      if (grip === 'pincer') return pincerModels(shellFor(striker)).map((part): Piece => [part, body('shell')])
+      const paw = pawFor(striker), [hand, nails] = pawModels(paw)
+      return [[hand, body(paw.coat ?? 'x')], [nails, body()]]
+    }
     case 'bite': {
       const jaw = jawFor(striker)
       const { face, chin, upper, lower, palate, bed, throat, tongue } = jawModel(jaw)
@@ -65,8 +75,8 @@ const piecesOf = (kind: AttackKind, striker: Striker): readonly Piece[] => {
     case 'peck': return [[birdHeadModel(), body('x')], ...beakModel().map((part): Piece => [part, body()])]
     case 'sting': return [[stingModel(), body()], [wingsModel(), body()]]
     case 'crush': { const tool = crushFor(striker); return [[crushModel(tool), body(toolCoat(tool))]] }
-    case 'arrow': return [[bowModel(), body()], [arrowModel(), body()], [fletchingModel(), body()]]
-    case 'spear': return [[spearModel(), body()]]
+    case 'arrow': { const { bow, arrow } = archeryFor(striker); return [[bowOf(bow), body()], [arrowOf(arrow), body()], ...air()] }
+    case 'spear': return [[spearOf(spearFor(striker)), body()], ...air()]
     case 'barbs': return [[quillModel(), body()]]
     case 'shot': return [[musketModel(), body()]]
     case 'rock': return [[boulderModel(), body()]]
@@ -75,6 +85,11 @@ const piecesOf = (kind: AttackKind, striker: Striker): readonly Piece[] => {
     default: return []
   }
 }
+
+/** El ave entera son 60 ms de geometría; cada parte va por su lado. */
+const BIRD = [wingModel, thighModel, shankModel, toeModels, looseFeatherModel].map((make) => (): readonly Piece[] => [make()].flat().map((part): Piece => [part as BufferGeometry, body()]))
+const partsOf = (kind: AttackKind, striker: Striker): readonly (() => readonly Piece[])[] =>
+  kind === 'claw' && gripFor(striker) === 'talon' ? BIRD : [() => piecesOf(kind, striker)]
 
 /** Destellos, ojos, pupilas y estelas: materiales sencillos que comparten casi todos los golpes. */
 const sparks = once((): readonly Object3D[] => {
@@ -94,9 +109,19 @@ export const matchSources = ({ players, board }: Pick<MatchState, 'players' | 'b
 const pieces = new Map<string, Mesh>()
 const sourceOf = (id: string): Striker | undefined => CARD_BY_ID[id] ?? COMMANDER_BY_ID[id]
 
-/** Testigos de todo lo que pueden sacar estas cartas y comandantes: cuerpos, elementos, firmas de pueblo y destellos. */
-export const strikeWarmup = (sourceIds: readonly string[]): readonly Object3D[] => {
-  const found = new Set<Object3D>()
+const pieceFor = ([geometry, material]: Piece): Object3D => {
+  const key = `${geometry.uuid}·${material.uuid}`
+  let piece = pieces.get(key)
+  if (!piece) { piece = new Mesh(geometry, material); pieces.set(key, piece) }
+  return piece
+}
+
+/** Levanta unos pocos testigos cuando le toca. Construir todos los modelos del mazo de una vez paraba la mesa recién abierta casi 140 ms. */
+export type Recipe = () => readonly Object3D[]
+
+/** Recetas de todo lo que pueden sacar estas cartas y comandantes: cuerpos, elementos, firmas de pueblo y destellos. */
+export const strikeWarmup = (sourceIds: readonly string[]): readonly Recipe[] => {
+  const bodily: Recipe[] = []
   for (const id of sourceIds) {
     const source = sourceOf(id)
     if (!source) continue
@@ -105,16 +130,16 @@ export const strikeWarmup = (sourceIds: readonly string[]): readonly Object3D[] 
       ...(source.attack === undefined ? [] : [attackKindFor(source, (source.range ?? 1) <= 1)]),
       ...(effect ? [effect] : []),
     ]
-    for (const kind of kinds) for (const [geometry, material] of piecesOf(kind, source)) {
-      const key = `${geometry.uuid}·${material.uuid}`
-      let piece = pieces.get(key)
-      if (!piece) { piece = new Mesh(geometry, material); pieces.set(key, piece) }
-      found.add(piece)
-    }
+    for (const kind of kinds) for (const part of partsOf(kind, source)) bodily.push(() => part().map(pieceFor))
   }
   const peoples = sourceIds.map((id) => sourceOf(id)?.faction).filter((people) => people !== undefined)
   // Primero los cuerpos, que son los que más tardan.
-  return [...found, ...elementWarmup(mattersOf(sourceIds, (id) => CARD_BY_ID[id])), ...peopleWarmup(peoples), ...sparks()]
+  return [
+    ...bodily,
+    () => elementWarmup(mattersOf(sourceIds, (id) => CARD_BY_ID[id], sourceOf)),
+    () => peopleWarmup(peoples),
+    sparks,
+  ]
 }
 
 /**
@@ -189,18 +214,28 @@ const ask = ({ gl, scene, camera }: Stage, keeper: Object3D) => {
 }
 
 /**
- * Pide, recoge y estrena estos testigos poco a poco, en los ratos libres.
- * `strikes` se dibujan además una vez (no dejan rastro, ver `keep`): hasta que
- * no se usa, la gráfica no termina de preparar un programa. `others` solo se
+ * Construye, pide, recoge y estrena estos testigos poco a poco, en los ratos libres.
+ * Los de `strikes` se dibujan además una vez (no dejan rastro, ver `keep`): hasta que
+ * no se usa, la gráfica no termina de preparar un programa. Los de `others` solo se
  * piden, porque comparten material con lo que se ve.
  */
-export const rehearse = (stage: Stage, strikes: readonly Object3D[], others: readonly Object3D[] = []): (() => void) => {
+export const rehearse = (stage: Stage, strikes: readonly Recipe[], others: readonly Object3D[] = []): (() => void) => {
   const { gl, scene, invalidate } = stage
   const done = rehearsed.get(gl) ?? new WeakSet<Object3D>()
   rehearsed.set(gl, done)
-  const asking = [...strikes, ...others].filter((keeper) => !done.has(keeper))
-  if (!asking.length) return () => undefined
-  const showing = strikes.filter((keeper) => !done.has(keeper))
+  const recipes = [...strikes]
+  const wanted = new Set<Object3D>()
+  const asking: Object3D[] = []
+  const showing: Object3D[] = []
+  const want = (keepers: readonly Object3D[], shown: boolean) => {
+    for (const keeper of keepers) {
+      if (done.has(keeper) || wanted.has(keeper)) continue
+      wanted.add(keeper)
+      asking.push(keeper)
+      if (shown) showing.push(keeper)
+    }
+  }
+  if (!recipes.length) want(others, false)
   const stand = new Group()
   stand.name = 'ensayo-de-golpes'
   let asked = 0
@@ -210,6 +245,11 @@ export const rehearse = (stage: Stage, strikes: readonly Object3D[], others: rea
   const step = (): boolean => {
     if (stopped) return false
     const until = performance.now() + SLICE
+    while (recipes.length && performance.now() < until) {
+      want(recipes.shift()!(), true)
+      if (!recipes.length) want(others, false)
+    }
+    if (recipes.length) return true
     while (asking.length && performance.now() < until) ask(stage, asking.shift()!)
     if (asking.length) return true
     asked ||= performance.now()
@@ -221,7 +261,7 @@ export const rehearse = (stage: Stage, strikes: readonly Object3D[], others: rea
     stand.clear()
     const next = showing.splice(0, SHOWN_AT_ONCE)
     if (!next.length) {
-      for (const keeper of [...strikes, ...others]) done.add(keeper)
+      for (const keeper of wanted) done.add(keeper)
       return false
     }
     for (const keeper of next) { const copy = keeper.clone(); copy.frustumCulled = false; stand.add(copy) }

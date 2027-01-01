@@ -35,14 +35,14 @@ type Blow = BlowKind | 'spectral'
 const NAMED: readonly (readonly [Blow, RegExp])[] = [
   // Se llama devorador, pero en su ilustración todo son garras.
   ['claw', word('devorador-de-ecos')],
-  ['slash', word('guerrer[oa]|verdugo|arcangel|general|danzante|duelista|kullervo|driada')],
+  ['slash', word('mantis|caminante-umbral|heraldo-fractura|guerrer[oa]|verdugo|arcangel|general|danzante|duelista|kullervo|driada')],
   ['spectral', word('espectro|fantasma|anima|alma|senor-osario|ahogado|draugr|genios-custodio|genios-aprendiz')],
   ['peck', word('cuervo|gaviota|garza|grulla|cisne|colibri|cormoran|pelecanimimo|iberomesornis|europejara|hatzegopteryx|lechuza|buho')],
   ['sting', word('abeja|avispa|avispon|mosca|mariposa|polilla|libelula|cicada|medusa|escorpion')],
   ['bite', word('lob[oa]|perro|sabueso|mastin|coyote|chacal|hiena|zorr[oa]|cancerbero|serpiente|anguila|cocodrilo|tiburon|orca|ballena|leviatan|lucio|pez|carpa|salmo|remora|rana|sapo|salamandra|lagarto|raptor|tirano|tiranosaurio|smilodon|mordedor|zombi|vampiro|murcielago|rata|arana|ciempies|hidra|tarasca|devorador|devoradora|comedor|carronero|viborno|horda-sin-fin|fosa|nino-infectado|gusano|castor|nutria|foca|aracnido')],
-  ['gore', word('ciervo|alce|toro|buey|bisonte|jabali|jabalina|carnero|cabra|rinoceronte|mamut|elefante|caballo|yegua|corcel|pegaso|gacela|minotauro|qilin|mulo|vaca|iguanodon|demandasaurio|proa-de-teruel|unicornio|caballito|delfin')],
-  ['crush', word('golem|coloso|titan|gigante|ariete|automata|martillo|tortuga|caracol|armadillo|anquilosaurio|estegosaurio|saurio|sauropoda|lohuecotitan|behemot|aspidoquelone|arquelon|crustaceo|nautilo|escarabajo|herrero|cantero|canteria|minero|gastador|gran-escudo|monolito|maquina|petardo|rompemuros|rompe-puertas|barril|hongo|babosa|pulpo|mantarraya|monje|luchador|enterrador|sepulturero')],
-  ['claw', word('oso|leon|tigre|tigresa|jaguar|pantera|leopardo|ocelote|gato|tejon|topo|yeti|aguila|halcon|buitre|condor|roc|grifo|garuda|anzu|manticora|quimera|chupacabras|rakshasa|licantropo|mantis|cangrejo|simurgh|pesadilla|mono|liebre')],
+  ['gore', word('ciervo|alce|toro|buey|bisonte|jabali|jabalina|carnero|cabra|rinoceronte|mamut|elefante|gacela|minotauro|qilin|vaca|iguanodon|demandasaurio|proa-de-teruel|unicornio|caballito|delfin')],
+  ['crush', word('golem|coloso|titan|gigante|ariete|automata|martillo|tortuga|caracol|armadillo|anquilosaurio|estegosaurio|saurio|sauropoda|lohuecotitan|behemot|aspidoquelone|arquelon|crustaceo|nautilo|escarabajo|herrero|cantero|canteria|minero|gastador|gran-escudo|monolito|maquina|petardo|rompemuros|rompe-puertas|barril|hongo|babosa|pulpo|mantarraya|monje|luchador|enterrador|sepulturero|caballo|yegua|corcel|pegaso|mulo|pesadilla')],
+  ['claw', word('oso|leon|tigre|tigresa|jaguar|pantera|leopardo|ocelote|gato|tejon|topo|yeti|aguila|halcon|buitre|condor|roc|grifo|garuda|anzu|manticora|quimera|chupacabras|rakshasa|licantropo|cangrejo|simurgh|mono|liebre')],
 ]
 const TYPED: readonly (readonly [Blow, RegExp])[] = [
   ['spectral', word('espiritu|espectro|fantasma')],
@@ -104,6 +104,14 @@ export const jawFor = (card: Attacker | undefined): JawKind => {
   const subtype = plain(card?.subtype)
   return JAWS.find(([, words]) => words.test(id))?.[0] ?? (word('serpiente').test(subtype) ? 'snake' : word('insecto|aracnido').test(subtype) ? 'spider' : word('no muerto').test(subtype) ? 'undead' : 'beast')
 }
+
+/** Con qué araña: la zarpa de un oso no es la garra de un águila ni la pinza de un cangrejo. */
+export type GripKind = 'paw' | 'talon' | 'pincer'
+const GRIPS: readonly (readonly [GripKind, RegExp])[] = [
+  ['talon', word('aguila|halcon|buitre|condor|roc|grifo|garuda|anzu|simurgh')],
+  ['pincer', word('cangrejo')],
+]
+export const gripFor = (card: Pick<CardDefinition, 'id'> | undefined): GripKind => GRIPS.find(([, words]) => words.test(plain(card?.id)))?.[0] ?? 'paw'
 
 export const attackKindFor = (card: Attacker | undefined, melee: boolean): AttackKind => {
   if (!card) return melee ? 'slash' : 'orb'

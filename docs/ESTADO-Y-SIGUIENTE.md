@@ -6,7 +6,7 @@ aquí solo lo que siga importando.
 
 - Normas y decisiones del propietario: [AGENTS.md](../AGENTS.md)
 - Qué falta y quién lo hace: [TAREAS.md](TAREAS.md)
-- Historia: [26 a 29 de diciembre](historia/NOTAS-2026-12-26-A-29.md) y [todo lo anterior](historia/DIARIO-HASTA-2026-12-27.md)
+- Historia: [26 a 31 de diciembre](historia/NOTAS-2026-12-26-A-31.md) y [todo lo anterior](historia/DIARIO-HASTA-2026-12-27.md)
 
 ## Cómo está hoy
 
@@ -81,6 +81,18 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 `BoardDrift.tsx` y `terrain/`. El eco de audio, por debajo de 0,5.
 
 ## Notas recientes (la más nueva arriba)
+
+### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (en local, sin publicar)
+
+- **Por qué:** en la auditoría el propietario marcó «Mejorar» en «Garra de ave» y «Flecha». Un águila arañaba con una zarpa de oso, y la flecha era un
+  palito pálido que se perdía sobre el mármol.
+- **Flechas y lanzas** (`archery.ts`, `ArrowStrike`, `Flight`): el arco se tensa entero y suelta. Cada pueblo tiene su arco, su flecha o su lanza, sacados de
+  su ilustración (15 arcos y 11 lanzas). La de Brahma llega en llamas, la de Fimbul se hace escarcha y «Lluvia de Flechas» cae del cielo.
+- **Garras:** las aves se lanzan en picado con alas y garfios y tiran de la carta (`birdModels.ts`, `TalonStrike`). Las fieras llevan su propio pelaje, el
+  cangrejo cierra la pinza, la mantis corta con dos guadañas y los caballos cocean (`pawModels.ts`, `WeaponStrikes`).
+- **Con qué araña cada carta:** `gripFor` en `attackStyle.ts` (zarpa, garra o pinza). Un arquero o una fiera nuevos usan lo de su pueblo si no se les da nada.
+- **Sin tirones:** los modelos se construyen a trocitos al abrir la partida; de golpe paraban la mesa 140 ms (`strikeWarmup.ts` da ahora recetas).
+- **Comprobado:** fotos a 1366×768, 975×810 y 1920×1080, en duelo, en la mesa y con contragolpe; pruebas de golpes y las de efectos en el navegador.
 
 ### 1 de enero de 2027, Claude: la serie de tres mazos, también entre dos personas (en local, sin publicar)
 
@@ -178,23 +190,3 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **Equilibrio, 6.000 partidas de la IA contra sí misma** (400 por pueblo, ±2,5 puntos, mazos iniciales, ninguna atascada, 22 turnos de
   media): 19 de 30 pueblos entre 40 y 60 %. Arriba: Sombra 83, Colosos 70, Furia 69, Minotauros 67, Plaga 66 (Kessra 80), Grillete 62.
   Abajo: Genios 31, Tercios 32, Quinto Sol 34, Arcano 38, Goblins 39. **No se ha tocado ninguna carta**: falta decidir con el propietario.
-
-### 31 de diciembre de 2026, Claude: esta carpeta, al día con la entrega de Codex
-
-- Unidas la entrega publicada (`5c4c364f`) y lo que había aquí sin subir: láminas del bestiario y láminas verticales (`9889028f`), y las
-  normas y notas ordenadas. En el juego no chocó nada; solo AGENTS, este estado y TAREAS, juntados a mano.
-- Respaldo de cómo estaba todo: rama local `respaldo-antes-de-actualizar-2026-12-31`. No subirla.
-- Decisión del propietario: olvidar los modelos 3D y el gato. Quitado del juego; sus archivos, en `buzon/gato-guerrero/`, fuera de Git.
-- Comprobado ya unido: 4.109 pruebas y 12 omitidas, compilación y estilo correctos, y 16 de navegador (bestiario, Atlas, partida,
-  cámara y ventana pequeña). No se ha repetido la batería entera de navegador: hacerlo antes de publicar.
-- Guardado en local, **sin publicar**: hace falta su permiso.
-
-### 31 de diciembre de 2026, Codex: Genios, Licántropos, IA y Atlas (publicado)
-
-Cambios principales: src/game/geniosLicantropos*, aiObjective.ts, aiGenios.ts, IA/mazos, selección/colección, escenarios y WorldAtlas; arte final en public/assets. Tutorial y reglas explican el combate actual. Generadores originales de Nexos/llamadas incluidos. Maestros de Blender e imágenes alternativas siguen en la copia de pruebas del propietario, fuera de esta entrega.
-
-La IA valoraba el Nexo vacío cuando el comandante estaba desplegado y contaba dos veces su Vida; ahora elige el objetivo real. También evita gastar Deseo de Poder e Impulso sin utilidad. Nueve regresiones nuevas.
-
-Simulación comparativa: 116 enfrentamientos con semillas compartidas. Cortes al turno 120: 47 antes, cero después; mediana 82,5→31 turnos. Genios: 31 victorias/68 partidas en los grupos donde fue el bando evaluado. No demuestra equilibrio perfecto: falta valoración humana y ampliar muestras por rival. No se abarataron criaturas.
-
-Verificación de la copia de pruebas: 4111 pruebas aprobadas y 12 omitidas, build/lint correctos y comprobaciones de navegador a 1920×1080, 1366×768 y 975×810. La entrega selectiva pasó 4108 pruebas/12 omitidas, build/lint y 32 comprobaciones de navegador (29 producción y tres internas de desarrollo); resultados en PRUEBAS.md. Las tres pruebas locales adicionales pertenecen a prototipos excluidos de la entrega.

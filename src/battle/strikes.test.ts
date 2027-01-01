@@ -1,13 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { CARD_BY_ID, FACTIONS, type AnimationEvent, type CardDefinition } from '../game'
-import { bladeFor, crushFor } from './armoury'
-import { attackKindFor, blowFor, jawFor } from './attackStyle'
+import type { BufferGeometry } from 'three'
+import { BATTLE_CARD_BY_ID, CARD_BY_ID, COMMANDER_BY_ID, FACTIONS, type AnimationEvent, type CardDefinition } from '../game'
+import { archeryFor, arrowOf, bowOf, spearFor, spearOf } from './archery'
+import { bladeFor, bladeModel, crushFor, crushModel } from './armoury'
+import { LOOSE } from './ArrowStrike'
+import { attackKindFor, blowFor, gripFor, jawFor } from './attackStyle'
+import { SPEAR_LOOSE } from './AttackStyles'
+import { looseFeatherModel, plumageFor, shankModel, thighModel, toeModels, wingModel } from './birdModels'
 import { HIT } from './elementShaders'
 import { eventDuration, exchangeTiming } from './eventTiming'
 import { factionBattleSignature } from './factionSignatures'
+import { assignedEffect } from './elements'
 import { JAW_LOOK, jawModel, type JawKind } from './jawModels'
+import { mantisTint, pawFor, pawModels, pincerModels, shellFor } from './pawModels'
 import { ownMatter, PEOPLE_STRIKE } from './peopleShaders'
-import { castStrike, duelStrike, mattersOfAttack } from './strikeMatters'
+import { castStrike, duelStrike, looseAt, markOfBlow, mattersOfAttack } from './strikeMatters'
 
 const PREFERENCES = { animationSpeed: 1, reducedMotion: false, presentationPace: 'normal' } as const
 const event = (fields: Partial<AnimationEvent>) => ({ id: 'event-1', type: 'damage', durationMs: 300, ...fields }) as AnimationEvent
@@ -43,6 +50,26 @@ describe('con qué golpea cada criatura', () => {
     }
   })
 
+  /** El águila arañaba con la zarpa de un oso, y el cangrejo también. */
+  it.each([
+    ['roc-de-las-cumbres', 'talon'], ['condor-de-las-cinco-sombras', 'talon'], ['garuda-de-alas-de-sol', 'talon'], ['figura-comandante-odran-pastor-de-grifos', 'talon'],
+    ['cangrejo-de-la-bodega-hundida', 'pincer'], ['cangrejo-del-hielo-invertido', 'pincer'], ['oso-forestal', 'paw'], ['licantropos-alfa-de-la-garganta', 'paw'],
+  ] as const)('%s araña con %s', (id, grip) => {
+    const beast = BATTLE_CARD_BY_ID[id]
+    expect(beast, id).toBeDefined()
+    expect(attackKindFor(beast, true)).toBe('claw')
+    expect(gripFor(beast)).toBe(grip)
+    expect(markOfBlow('claw', beast)).toBe(grip === 'talon' ? 'talon' : grip === 'pincer' ? 'crush' : 'claw')
+  })
+
+  it('la mantis corta con sus guadañas y las monturas cocean', () => {
+    const mantises = Object.values(CARD_BY_ID).filter((card) => /mantis/.test(card.id))
+    expect(mantises.length).toBeGreaterThanOrEqual(4)
+    for (const mantis of mantises) expect([attackKindFor(mantis, true), bladeFor(mantis)], mantis.id).toEqual(['slash', 'mantis'])
+    expect(new Set(mantises.map(mantisTint)).size).toBe(mantises.length)
+    for (const id of ['pesadilla-mortal', 'pegaso-de-corinto']) expect([attackKindFor(CARD_BY_ID[id], true), crushFor(CARD_BY_ID[id])], id).toEqual(['crush', 'hoof'])
+  })
+
   it('cada pueblo lleva su arma, y el nombre pesa más que el pueblo', () => {
     expect(bladeFor(CARD_BY_ID['berserker-de-la-pira'])).toBe('axe')
     expect(bladeFor({ id: 'guadana-espectral', faction: 'nature' })).toBe('scythe')
@@ -51,6 +78,50 @@ describe('con qué golpea cada criatura', () => {
     expect(crushFor(CARD_BY_ID['enanos-portador-del-gran-escudo'])).toBe('hammer')
     // «Lohuecotitan» lleva «titan» dentro, pero es un saurópodo y pisa.
     expect(crushFor(CARD_BY_ID['lohuecotitan-el-gigante-de-cuenca'])).toBe('foot')
+  })
+})
+
+/** Cartas y comandantes que usan este golpe, sea al atacar o con su hechizo. */
+const everyone = [...Object.values(BATTLE_CARD_BY_ID), ...Object.values(COMMANDER_BY_ID)]
+const using = (kind: string) => everyone.filter((source) => {
+  const striker = source as Partial<CardDefinition> & Pick<CardDefinition, 'id'>
+  return assignedEffect(striker.id) === kind || (striker.attack !== undefined && attackKindFor(striker as CardDefinition, (striker.range ?? 1) <= 1) === kind)
+}) as readonly CardDefinition[]
+const whole = (geometry: BufferGeometry, name: string) => {
+  const points = geometry.getAttribute('position').array as Float32Array
+  expect(points.length, name).toBeGreaterThan(60)
+  expect(Array.from(points).every(Number.isFinite), name).toBe(true)
+  expect(geometry.getAttribute('color'), name).toBeDefined()
+}
+
+describe('quien dispara y quien araña', () => {
+  it('no hay dos pueblos con el mismo arco ni con la misma lanza', () => {
+    for (const [kind, lookOf] of [['arrow', archeryFor], ['spear', spearFor]] as const) {
+      const byPeople = new Map<unknown, Set<string>>()
+      for (const source of using(kind)) { const look = lookOf(source); byPeople.set(look, (byPeople.get(look) ?? new Set()).add(source.faction)) }
+      expect(byPeople.size, kind).toBeGreaterThanOrEqual(10)
+      for (const peoples of byPeople.values()) expect([...peoples], kind).toHaveLength(1)
+    }
+  })
+
+  it('las aves no comparten plumaje ni las fieras pelaje', () => {
+    const clawed = using('claw').filter((card) => card.attack !== undefined)
+    expect(new Set(clawed.filter((card) => gripFor(card) === 'talon').map(plumageFor)).size).toBeGreaterThanOrEqual(8)
+    expect(new Set(clawed.filter((card) => gripFor(card) === 'paw').map(pawFor)).size).toBeGreaterThanOrEqual(14)
+    expect(new Set(clawed.filter((card) => gripFor(card) === 'pincer').map(shellFor)).size).toBe(4)
+  })
+
+  it('todas las armas y garras se construyen enteras', () => {
+    for (const source of using('arrow')) { const { bow, arrow } = archeryFor(source); whole(bowOf(bow), source.id); whole(arrowOf(arrow), source.id) }
+    for (const source of using('spear')) whole(spearOf(spearFor(source)), source.id)
+    for (const source of using('claw')) for (const part of gripFor(source) === 'pincer' ? pincerModels(shellFor(source)) : pawModels(pawFor(source))) whole(part, source.id)
+    for (const part of [wingModel(), thighModel(), shankModel(), ...toeModels(), looseFeatherModel(), bladeModel('mantis'), crushModel('hoof')]) whole(part, 'ave, mantis y casco')
+  })
+
+  /** La carta grande se echa hacia delante al soltar: con otro número, la flecha salía sola. */
+  it('la carta suelta la flecha y la lanza a la vez que el dibujo', () => {
+    expect(looseAt('arrow')).toBe(LOOSE)
+    expect(looseAt('spear')).toBe(SPEAR_LOOSE)
   })
 })
 

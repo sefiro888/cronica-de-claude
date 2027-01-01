@@ -12,6 +12,17 @@ import type { BlowMark, StrikeMatter } from './elements'
  */
 const TURN = /* glsl */ `mat2 turnBy(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }`
 
+/**
+ * Dónde entra cada uña de un ave y cómo tira de la carta. Lo usan el dibujo y la
+ * garra de TalonStrike.tsx: si no coinciden, la herida se abre sola.
+ */
+export const TALON = {
+  holes: [[-0.335, -0.235], [0.060, -0.480], [0.375, -0.200], [0.205, 0.330]],
+  /** Tramo de `t` en que tira, y cuánto sube. */
+  from: 0.13, until: 0.40, rise: 0.27,
+} as const
+const vec = ([x, y]: readonly [number, number]) => `vec2(${x.toFixed(3)}, ${y.toFixed(3)})`
+
 const MARK: Readonly<Record<BlowMark, string>> = {
   slash: /* glsl */ `
     float blade = 0., swath = 0.;
@@ -53,6 +64,29 @@ const MARK: Readonly<Record<BlowMark, string>> = {
     float live = 1. - smoothstep(.55, 1., t), heat = 1. - smoothstep(.08, .6, t);
     solid = mix(ink, mid * .5, rim * .4); a = max(gash * .94, rim * .35) * live;
     glow = (hot * pow(rim, 2.5) * (.25 + heat) + mid * rim * (.45 + heat * .7)) * live;`,
+  talon: /* glsl */ `
+    // Las cuatro uñas entran hondas; al tirar hacia arriba cada agujero se alarga en un desgarro.
+    float gash = 0., rim = 0., crack = 0., pull = ${TALON.rise.toFixed(3)} * smoothstep(${TALON.from.toFixed(3)}, ${TALON.until.toFixed(3)}, t);
+    for (int i = 0; i < 4; i++) {
+      float k = float(i);
+      vec2 q = p - (i == 0 ? ${vec(TALON.holes[0])} : i == 1 ? ${vec(TALON.holes[1])} : i == 2 ? ${vec(TALON.holes[2])} : ${vec(TALON.holes[3])});
+      q.x += (noise(vec2(q.y * 9., k * 5. + seed * 9.)) - .5) * .05 * smoothstep(0., .06, q.y);
+      float along = clamp(q.y / max(pull, .001), 0., 1.), R = (.044 + heavy * .020) * smoothstep(0., .05, t) * mix(1.1, .22, along * along) * (.66 + .68 * noise(vec2(q.y * 23., k * 7. + seed * 5.)));
+      float d = length(q - vec2(0., along * pull)) - R;
+      // El filo arde por fuera y el fondo queda negro: encendido entero parecía una salchicha.
+      gash = max(gash, smoothstep(.010, -.010, d)); rim = max(rim, d > 0. ? exp(-d * 30.) : exp(d * 95.));
+      // Grietas cortas alrededor de cada uña: la carta cede.
+      float ga = atan(q.y, q.x), far = R + .11 + .07 * hash(k + seed * 3.);
+      for (int j = 0; j < 4; j++) {
+        float at = (float(j) + hash(k * 4. + float(j)) * .8) * 1.5708, len_ = length(q);
+        crack = max(crack, smoothstep(.014 * (1. - len_ / far) + .003, 0., abs(atan(sin(ga - at), cos(ga - at)) * len_ - jag(len_ * 16., k + float(j)) * .05)) * step(R * .8, len_) * step(len_, far * smoothstep(0., .07, t)));
+      }
+    }
+    float live = 1. - smoothstep(.60, 1., t), heat = 1. - smoothstep(.10, .62, t), pop = 1. - smoothstep(0., .24, t);
+    // mid es aquí el color de las plumas que saltan; la herida es roja en todas las aves.
+    vec3 sore = vec3(1., .09, .03);
+    solid = mix(ink, sore * .5, rim * .4); a = max(max(gash * .95, crack * .8), rim * .35) * live;
+    glow = (hot * pow(rim, 2.5) * (.3 + heat) + sore * (rim * (.4 + heat * .7) + crack * .3 * heat)) * live + hot * ring(r, .22 + sqrt(t) * 1.05, .035) * pop * (.45 + heavy * .5);`,
   bite: /* glsl */ `
     // Dos arcos de agujeros enfrentados; los de los colmillos, más hondos y desgarrados hacia fuera.
     float pit = 0., lip = 0.;
@@ -114,12 +148,16 @@ const MARK: Readonly<Record<BlowMark, string>> = {
 /** Lo que salta: chispas de acero, esquirlas de piedra, gotas de luz y jirones. */
 const SPARK = 'float m = smoothstep(.13, .0, abs(q.x)) * smoothstep(1., .1, abs(q.y)); glow = mix(mid, hot, m * (1. - l)) * m * fade * 1.5;'
 const TEAR = 'float m = smoothstep(.20, .02, abs(q.x) * (1.2 + q.y * .8)) * smoothstep(1., .5, abs(q.y)); solid = mid * .8; a = m * .5 * fade; glow = mix(mid, hot, m * m * (1. - l)) * m * fade * .9;'
+/** Plumón: el cañón claro, las barbas a los lados y la punta deshilachada. */
+const DOWN = `float w = .34 * sqrt(max(0., 1. - q.y * q.y)) * (1. - .35 * step(0., q.y) * q.y), side = abs(q.x), comb = .62 + .38 * sin((q.y * 2.2 - side * 2.6) * 24.);
+    float m = smoothstep(.05, -.04, side - w * (.86 + .14 * comb)) * step(abs(q.y), 1.), shaft = smoothstep(.055, .0, side) * step(-.98, q.y);
+    solid = mix(mix(ink, mid, .45 + .35 * comb + .2 * k), hot, max(shaft, step(.62, k) * .35)); a = m * .94 * fade; glow = hot * shaft * .18 * fade;`
 const STONE = `float e = max(max(abs(q.x) * 1.05 + abs(q.y) * .45, abs(q.y) * .95 + abs(q.x) * .25), abs(q.x - q.y * .35)); float m = smoothstep(.66, .60, e + (k - .5) * .12);
     solid = mix(ink, mix(mid, hot, .25), .25 + .5 * step(0., q.y + q.x * .5) + .25 * k); a = m * (1. - smoothstep(.75, 1., l));`
 const WISP = 'float n = noise(q * 2.2 + k * 9. + l * 3.), m = smoothstep(.95, .2, d + n * .5); solid = mix(ink, mid, .6); a = m * .42 * fade; glow = mid * m * m * .3 * fade;'
 
 export const BLOW_MARK: Readonly<Record<BlowMark, string>> = MARK
-export const BLOW_DUST: Readonly<Record<BlowMark, string>> = { slash: SPARK, pierce: SPARK, claw: TEAR, bite: TEAR, crush: STONE, spirit: WISP }
+export const BLOW_DUST: Readonly<Record<BlowMark, string>> = { slash: SPARK, pierce: SPARK, claw: TEAR, talon: DOWN, bite: TEAR, crush: STONE, spirit: WISP }
 export const BLOW_TOOLS = TURN
 
 /** Tres ánimas que cruzan una detrás de otra, siempre de pie y mirando a quien juega. */
@@ -147,10 +185,11 @@ export const BLOW_LOOK: Readonly<Record<BlowMark, BlowLook>> = {
   slash: { ...base, crowd: 0.6, ink: '#141a26', mid: '#a9c6e8', hot: '#fffaf0', grain: 0.17, reach: 1.15, fall: 1.5, spin: 0 },
   pierce: { ...base, crowd: 0.38, ink: '#150d0a', mid: '#ffb868', hot: '#fff8e8', grain: 0.14, reach: 0.95, fall: 1.7, spin: 0 },
   claw: { ...base, ink: '#1c0407', mid: '#ff4326', hot: '#ffe0bd', grain: 0.17, reach: 0.95, fall: 1.9, spin: 0 },
+  talon: { ...base, crowd: 0.42, ink: '#1c0407', mid: '#ff5a2c', hot: '#ffe8c8', grain: 0.19, reach: 1.05, fall: 0.42, spin: 2.2 },
   bite: { ...base, ink: '#1c0407', mid: '#ff4326', hot: '#fff3dc', grain: 0.17, reach: 0.95, fall: 1.9, spin: 0 },
   crush: { ...base, crowd: 0.75, ink: '#1f1813', mid: '#c9a06a', hot: '#fff0d6', grain: 0.14, reach: 1.1, fall: 2.3, spin: 5 },
   spirit: { ink: '#0b1c2c', mid: '#86d9e6', hot: '#f2fffb', width: 0.75, arc: 1.35, grain: 0.3, reach: 0.85, fall: -0.7, spin: 1, shed: 0.3, crowd: 0.4 },
 }
 
-/** El acero toma el color del pueblo de quien pega; los demás golpes son de carne, cuerno o piedra. */
-export const TINTED: ReadonlySet<StrikeMatter> = new Set<StrikeMatter>(['slash'])
+/** El acero toma el color del pueblo de quien pega y el plumón, el de su ave; los demás golpes son de carne, cuerno o piedra. */
+export const TINTED: ReadonlySet<StrikeMatter> = new Set<StrikeMatter>(['slash', 'talon'])

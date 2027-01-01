@@ -1,9 +1,12 @@
-import { ArrowVolley, BarbVolley, GunShot, SpearThrow, type StyleProps } from './AttackStyles'
+import { archeryFor, spearFor } from './archery'
+import { ArrowVolley } from './ArrowStrike'
+import { BarbVolley, GunShot, SpearThrow, type StyleProps } from './AttackStyles'
 import type { FactionId } from '../game'
 import { ELEMENT_LOOK, HIT } from './elementShaders'
 import { ElementStrike, PeopleLayer, StrikePeople, type StrikeShape } from './ElementStrike'
 import { isElement, type StrikeEffect } from './elements'
 import { bladeFor } from './armoury'
+import { pawFor } from './pawModels'
 import { BombThrow, NetThrow, RockThrow } from './ThrownStrikes'
 import { ClawStrike, SlashStrike } from './WeaponStrikes'
 
@@ -13,7 +16,7 @@ interface EffectStrikeProps extends StyleProps {
   readonly delay?: number
   /** Pueblo de quien lo lanza: lo tiñe de lo suyo y le pone su firma (ver peopleShaders.ts). */
   readonly people?: FactionId
-  /** Carta que lo lanza: decide el arma de un tajo. */
+  /** Carta que lo lanza: decide el arma de un tajo, el arco y la lanza. */
   readonly sourceId?: string
 }
 
@@ -31,11 +34,12 @@ export function EffectStrike({ people, ...strike }: EffectStrikeProps) {
 
 function PlainStrike({ effect, shape = 'travel', delay, people, sourceId = '', ...style }: EffectStrikeProps) {
   if (isElement(effect)) return <ElementStrike element={effect} shape={shape} delay={delay} {...style} />
+  const source = people && { id: sourceId, faction: people }
   switch (effect) {
-    case 'slash': return <SlashStrike blade={people ? bladeFor({ id: sourceId, faction: people }) : 'sword'} hitAt={HIT} {...style} />
-    case 'claw': return <ClawStrike hitAt={HIT} {...style} />
-    case 'arrow': return <ArrowVolley {...style} />
-    case 'spear': return <SpearThrow {...style} />
+    case 'slash': return <SlashStrike blade={bladeFor(source)} hitAt={HIT} {...style} />
+    case 'claw': return <ClawStrike paw={pawFor(source)} hitAt={HIT} {...style} />
+    case 'arrow': return <ArrowVolley archery={archeryFor(source)} rain={shape === 'sky' || /lluvia/.test(sourceId)} delay={delay} {...style} />
+    case 'spear': return <SpearThrow spear={spearFor(source)} {...style} />
     case 'barbs': return <BarbVolley {...style} />
     case 'net': return <NetThrow {...style} />
     case 'shot': return <GunShot {...style} />
