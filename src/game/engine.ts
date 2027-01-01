@@ -1583,6 +1583,11 @@ export const stabilizeFormation = (state: MatchState): MatchState => {
 /** Kaela, Corazón de la Caldera: el primer daño que recibe su Nexo cada turno abarata su siguiente unidad. */
 const kaelaTriggers = (hurt: PlayerState): boolean => hurt.commanderId === 'kaela-corazon-caldera' && !hurt.nexusDamagedThisTurn;
 
+/** Golpe que se pierde contra un Nexo vacío: la presentación enseña «Nexo vacío: 0» en vez de callar. */
+const announceEmptyNexus = (state: MatchState, targetId: PlayerId, amount: number, actorId: string, card?: CardDefinition): MatchState => enqueue(state, {
+  type: 'nexus-immune', actorId, targetId: `${targetId}-nexus`, amount, effectId: 'nexus-empty', cardId: card?.id, faction: card?.faction, durationMs: 700,
+});
+
 /**
  * Daño al Nexo de un bando, con su contabilidad completa: estadística de daño
  * del atacante, marca de «ya sangró este turno» (pasiva de Kaela) y evento de
@@ -1601,7 +1606,9 @@ const damageNexus = (
   card: CardDefinition,
   piercing?: true,
 ): { readonly state: MatchState; readonly lethal: boolean } => {
-  if (amount <= 0 || emptyNexus(state, targetId)) return { state, lethal: false };
+  if (amount <= 0) return { state, lethal: false };
+  // La regla no cambia: el Nexo vacío es inmune. Pero el golpe perdido se anuncia, en vez de desaparecer sin más.
+  if (emptyNexus(state, targetId)) return { state: announceEmptyNexus(state, targetId, amount, actorId, card), lethal: false };
   const target = state.players[targetId];
   const source = state.players[sourceId];
   let next = withPlayer(state, targetId, {
@@ -2867,11 +2874,13 @@ const resolveEntryEffects = (
  * Drena Vida del Nexo enemigo al propio (Malachar, Murciélago Sombra): resta
  * al rival, suma al propio Nexo y comprueba si eso decide la partida.
  */
-const applyNexusDrain = (state: MatchState, attackerOwner: PlayerId, amount: number, effectId: string): MatchState => {
+const applyNexusDrain = (state: MatchState, attackerOwner: PlayerId, amount: number, effectId: string, source?: { readonly actorId: string; readonly card: CardDefinition }): MatchState => {
   if (amount <= 0) return state;
   const enemyId = opponentOf(attackerOwner);
   const enemy = state.players[enemyId];
-  if (enemy.nexusHealth <= 0 || emptyNexus(state, enemyId)) return state;
+  if (enemy.nexusHealth <= 0) return state;
+  // La pasiva de Malachar no lo anuncia: salta en cada ataque y taparía la mesa.
+  if (emptyNexus(state, enemyId)) return source ? announceEmptyNexus(state, enemyId, amount, source.actorId, source.card) : state;
   const drained = Math.min(amount, enemy.nexusHealth);
   let next = withPlayer(state, enemyId, { ...enemy, nexusHealth: enemy.nexusHealth - drained, nexusDamagedThisTurn: true,
     unitDiscountPending: enemy.unitDiscountPending || kaelaTriggers(enemy) });
@@ -2942,7 +2951,7 @@ export const playResource = (
 const giveSourceGift = (state: MatchState, playerId: PlayerId, faction: FactionId): MatchState => {
   const gift = giftOf(faction);
   if (gift === 'heal') return healNexus(state, playerId, 1);
-  if (gift === 'wither') return emptyNexus(state, opponentOf(playerId)) ? state : applyNexusLoss(state, opponentOf(playerId), 1, 'source-gift');
+  if (gift === 'wither') return emptyNexus(state, opponentOf(playerId)) ? announceEmptyNexus(state, opponentOf(playerId), 1, playerId) : applyNexusLoss(state, opponentOf(playerId), 1, 'source-gift');
   const units = state.board.filter((piece) => piece.owner === playerId && pieceDefinition(piece)?.type === 'unit');
   const goal = nexusRow(opponentOf(playerId));
   const chosen = [...units].sort((a, b) => (gift === 'edge'
@@ -4118,7 +4127,7 @@ const applyOnAttackExtras = (
   }
   const drainLife = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'drain-life-on-attack');
   if (drainLife?.kind === 'passive') {
-    next = applyNexusDrain(next, playerId, drainLife.value ?? 1, `${card.faction}-lifedrain`);
+    next = applyNexusDrain(next, playerId, drainLife.value ?? 1, `${card.faction}-lifedrain`, { actorId: attackerId, card });
   }
   const slow = card.effects.find((effect) => effect.kind === 'passive' && effect.id === 'slow-enemies-on-attack');
   if (slow?.kind === 'passive') {
@@ -4419,6 +4428,8 @@ interface ClashReport {
   /** Daño que devolvieron la defensora y quienes la guardan. */
   toAttacker: number;
   overkill: number;
+  /** Exceso de Perforar que no llega a nadie porque el Nexo rival está vacío. */
+  lostOverkill: number;
 }
 
 const resolveAttackOnPiece = (
@@ -4540,8 +4551,9 @@ const clash = (state: MatchState, attacker: BoardPiece, defender: BoardPiece, re
   // enemigo. Solo cuenta el exceso real sobre la Vida que le quedaba.
   const overkill = hit.dealt - hit.healthBefore;
   if (overkill > 0 && hasPierce(state, attacker)) {
-    if (report) report.overkill = overkill;
     const enemyId = opponentOf(playerId);
+    // Con el Nexo vacío el exceso no llega a nadie: el aviso prometía «+3 al Nexo» y no bajaba nada.
+    if (report) report[emptyNexus(state, enemyId) ? 'lostOverkill' : 'overkill'] = overkill;
     const pierced = damageNexus(next, enemyId, overkill, playerId, attackerId, card, true);
     next = pierced.state;
     if (card.faction === 'olimpo') next = applyHybrisGain(next, playerId, attackerId);
@@ -4900,6 +4912,8 @@ export interface AttackPiecePreview {
   readonly attackerDies: boolean;
   /** Con Perforar, cuánto de ese golpe pasaría de largo hacia el Nexo enemigo. */
   readonly pierceOverkill: number;
+  /** Con Perforar y el Nexo rival vacío, lo que sobra se pierde. */
+  readonly pierceLost?: number;
 }
 
 /**
@@ -4919,7 +4933,7 @@ export const previewAttackPiece = (
   const attacker = state.board.find((piece) => piece.instanceId === attackerId);
   const defender = state.board.find((piece) => piece.instanceId === defenderId);
   if (!attacker || !defender) return undefined;
-  const report: ClashReport = { evades: false, sinks: false, toDefender: 0, toAttacker: 0, overkill: 0 };
+  const report: ClashReport = { evades: false, sinks: false, toDefender: 0, toAttacker: 0, overkill: 0, lostOverkill: 0 };
   const result = clash(state, attacker, defender, report);
   if (!result.ok) return undefined;
   // Quien cae y resucita en su casilla sigue en el tablero, pero ha caído.
@@ -4939,6 +4953,7 @@ export const previewAttackPiece = (
     attackerHealthAfter,
     attackerDies: attackerHealthAfter <= 0,
     pierceOverkill: report.overkill,
+    ...(report.lostOverkill ? { pierceLost: report.lostOverkill } : {}),
   };
 };
 

@@ -38,6 +38,8 @@ export interface CardProps {
   readonly size?: CardSize;
   readonly selected?: boolean;
   readonly playable?: boolean;
+  /** Se puede jugar, pero algo se perdería: sustituye a «LISTA» y dice el qué. */
+  readonly caution?: string;
   readonly disabled?: boolean;
   readonly exhausted?: boolean;
   readonly reducedMotion?: boolean;
@@ -204,6 +206,7 @@ export function Card({
   size = 'gallery',
   selected = false,
   playable,
+  caution,
   cost = card.cost,
   affordable = playable,
   disabled = false,
@@ -237,6 +240,7 @@ export function Card({
   const typeLine = card.subtype ? `${CARD_TYPE_LABELS[card.type]} — ${card.subtype}` : CARD_TYPE_LABELS[card.type];
   const stateDescription = [
     playable === true ? 'jugable' : playable === false ? 'no jugable' : '',
+    caution ?? '',
     disabled ? 'deshabilitada' : '',
     selected ? 'seleccionada' : '',
     ...statuses.map((status) => status.label),
@@ -386,7 +390,7 @@ export function Card({
       )}
 
       {selected && <span className={styles.selectionMark} aria-hidden="true">SELECCIONADA</span>}
-      {playable === true && <span className={styles.playableMark} aria-hidden="true">LISTA</span>}
+      {playable === true && <span className={styles.playableMark} data-caution={caution ? true : undefined} aria-hidden="true">{caution ?? 'LISTA'}</span>}
       {isExhausted && <span className={styles.exhaustedVeil} aria-hidden="true" />}
     </article>
   );

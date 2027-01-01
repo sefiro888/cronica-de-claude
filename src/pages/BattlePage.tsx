@@ -40,6 +40,7 @@ import {
   planManaPayment,
   previewAttackNexus,
   incomingNexusDamage,
+  lostNexusDamage,
   previewAttackPiece,
   sacrificeCandidates,
   healthOverPrinted,
@@ -77,7 +78,7 @@ import { GuidedTutorial } from '../battle/ui/GuidedTutorial'
 import { LESSON_BY_ID, LESSON_LOADED_KEY, isLessonMatch, type LessonId } from '../game/tutorialLessons'
 import { LessonPanel, markLessonCompleted } from './battle/LessonPanel'
 import { GlossaryPanel } from '../components/GlossaryPanel'
-import { actionHintFor, attackNexusPreviewLines, attackNexusVerdicts, attackPieceVerdicts, attackPiecePreviewLines, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from '../battle/ui/battleHints'
+import { actionHintFor, lostNexusHint, attackNexusPreviewLines, attackNexusVerdicts, attackPieceVerdicts, attackPiecePreviewLines, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from '../battle/ui/battleHints'
 import { expertAdvice, type ExpertAdvice } from '../game/expertAdvice'
 import { planOrder, startPlan, sureAttacks, undoOrder, type BattlePlan } from '../battle/orders'
 import { cardReach, reachVerdicts, turnForesight } from '../battle/foresight'
@@ -2355,6 +2356,7 @@ export function BattlePage() {
             heading={viewedBoardCard ? (viewingForeign ? 'Ficha rival' : 'Consulta') : activeInfo ? 'Selección' : 'Contexto'}
             stats={contextStats}
             hint={actionHint}
+            warning={viewingForeign ? undefined : lostNexusHint(lostNexusDamage(match, ME, activeInfo))}
             canCast={canCastDirectly && selectedPlayable === true}
             onCast={playSelectedWithoutTarget}
             factionHint={factionHint}

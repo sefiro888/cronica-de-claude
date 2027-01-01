@@ -20,3 +20,4 @@ export { MAX_GESTA, isAlbaChampion, isLegend } from './albaGrillete';
 export * from './facing'
 export * from './battleCards';
 export * from './commanderTrial';
+export * from './emptyNexus';

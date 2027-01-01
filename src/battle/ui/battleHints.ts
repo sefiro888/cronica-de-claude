@@ -1,4 +1,4 @@
-import { spellNeedsPiece, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece, type CardDefinition, type MatchState } from '../../game'
+import { spellNeedsPiece, type AttackNexusPreview, type AttackPiecePreview, type BoardPiece, type CardDefinition, type LostNexusDamage, type MatchState } from '../../game'
 import { currentAttack } from '../../game/attack'
 
 /** El Ataque que enseña la ficha: con la mesa delante, el de ahora; sin ella, el que lleva puesto. */
@@ -13,6 +13,17 @@ const attackShown = (piece: BoardPiece, card: CardDefinition | undefined, match?
  * igualmente por falta de objetivo.
  */
 export const requiresPieceTarget = spellNeedsPiece
+
+/** Lo que se lee cuando un golpe a un Nexo vacío no hace nada: igual en la mano, al apuntar y sobre el propio Nexo. */
+export const EMPTY_NEXUS_LABEL = 'Nexo vacío: 0'
+
+/** Aviso, antes de jugarla, de que el daño de una carta al Nexo rival se perdería. */
+export const lostNexusHint = (lost: LostNexusDamage | undefined): string | undefined => {
+  if (!lost) return undefined
+  if (lost.now === 0) return 'Su comandante está en la mesa: mientras siga fuera, el daño de esta carta a su Nexo no hará nada.'
+  const damage = lost.now === 1 ? 'el punto de daño al Nexo se perdería' : `los ${lost.now} de daño al Nexo se perderían`
+  return `${EMPTY_NEXUS_LABEL}. Su comandante está en la mesa y ${damage}. ${lost.rest ? 'Lo demás de la carta sí funciona.' : 'Guárdala para cuando vuelva a su Nexo.'}`
+}
 
 /** Cartas que ocupan casilla al jugarse (frente a hechizos y fuentes). */
 export const isBoardCard = (card: CardDefinition): boolean => card.type === 'unit' || card.type === 'structure'
@@ -119,6 +130,7 @@ export const attackPiecePreviewLines = (preview: AttackPiecePreview): readonly s
       lines.push(preview.attackerDies ? `${response}: mueres (−${preview.retaliationToAttacker})` : `${response}: −${preview.retaliationToAttacker}`)
   } else if (preview.attackerDies) lines.push('Mueres en el choque')
   if (preview.pierceOverkill > 0) lines.push(`Perfora +${preview.pierceOverkill} al Nexo`)
+  if (preview.pierceLost) lines.push(`${EMPTY_NEXUS_LABEL} (sobran ${preview.pierceLost})`)
   return lines
 }
 
@@ -148,6 +160,7 @@ export const attackPieceVerdicts = (preview: AttackPiecePreview): { readonly tar
     ? { tone: 'kill', title: 'Muere', detail: `−${preview.damageToDefender}` }
     : { tone: 'hurt', title: `Sobrevive con ${preview.defenderHealthAfter}`, detail: `−${preview.damageToDefender}` }]
   if (preview.pierceOverkill > 0) target.push({ tone: 'pierce', title: `+${preview.pierceOverkill} al Nexo`, detail: 'Perforar' })
+  if (preview.pierceLost) target.push({ tone: 'nexus', title: EMPTY_NEXUS_LABEL, detail: `Sobran ${preview.pierceLost} y se pierden` })
   const attacker: PreviewVerdict[] = preview.retaliationToAttacker > 0
     ? [preview.attackerDies
       ? { tone: 'counterKill', title: 'Muere en el contragolpe', detail: `−${preview.retaliationToAttacker}` }
@@ -204,6 +217,7 @@ export const clashNotes = (input: {
   const shield = defender?.statuses.find((status) => status.kind === 'shielded')
   if (shield?.kind === 'shielded') notes.push({ label: `Escudo ${shield.amount}`, detail: 'Absorbe daño antes de tocar la Vida', tone: 'bad' })
   if (preview && preview.pierceOverkill > 0) notes.push({ label: 'Perforar', detail: `${preview.pierceOverkill} de daño sobrante pasa al Nexo rival`, tone: 'good' })
+  if (preview?.pierceLost) notes.push({ label: EMPTY_NEXUS_LABEL, detail: `Su comandante está en la mesa: los ${preview.pierceLost} que sobran de Perforar se pierden`, tone: 'bad' })
   if (keywords.includes('lifelink')) notes.push({ label: 'Vínculo vital', detail: 'Su daño cura su Nexo', tone: 'good' })
   if (keywords.includes('stun') && !input.nexus && !preview?.defenderDies) notes.push({ label: 'Aturdir', detail: 'El golpeado no ataca su próximo turno', tone: 'good' })
   const boost = attackShown(input.attacker, input.attackerCard, input.match) - (input.attackerCard.attack ?? 0)

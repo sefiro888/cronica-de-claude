@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CARD_BY_ID, type BoardPiece } from '../../game'
-import { actionHintFor, clashNotes, attackNexusVerdicts, attackPieceVerdicts, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from './battleHints'
+import { actionHintFor, clashNotes, attackNexusVerdicts, attackPieceVerdicts, lostNexusHint, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from './battleHints'
 
 const piece = (overrides: Partial<BoardPiece> = {}): BoardPiece => ({
   instanceId: 'p1',
@@ -121,6 +121,19 @@ describe('veredictos de la previsión', () => {
     expect(verdicts.target[0]!.title).toBe('Sobrevive con 3')
     expect(verdicts.attacker[0]!.tone).toBe('counterKill')
     expect(attackNexusVerdicts({ damage: 5, nexusHealthAfter: 0, lethal: true })[0]!.title).toBe('¡Golpe letal!')
+  })
+})
+
+describe('avisos de un Nexo vacío', () => {
+  it('antes de jugarla dice cuánto se pierde y si queda algo que aprovechar', () => {
+    expect(lostNexusHint(undefined)).toBeUndefined()
+    expect(lostNexusHint({ now: 2, later: false, rest: false })).toBe('Nexo vacío: 0. Su comandante está en la mesa y los 2 de daño al Nexo se perderían. Guárdala para cuando vuelva a su Nexo.')
+    expect(lostNexusHint({ now: 1, later: false, rest: true })).toBe('Nexo vacío: 0. Su comandante está en la mesa y el punto de daño al Nexo se perdería. Lo demás de la carta sí funciona.')
+    expect(lostNexusHint({ now: 0, later: true, rest: true })).toMatch(/mientras siga fuera/)
+  })
+  it('al apuntar con Perforar no promete daño al Nexo', () => {
+    const { target } = attackPieceVerdicts({ damageToDefender: 5, defenderHealthAfter: 0, defenderDies: true, retaliationToAttacker: 0, attackerHealthAfter: 4, attackerDies: false, pierceOverkill: 0, pierceLost: 3 })
+    expect(target.map((verdict) => verdict.title)).toEqual(['Muere', 'Nexo vacío: 0'])
   })
 })
 

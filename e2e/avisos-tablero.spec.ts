@@ -1,8 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
-import type { MatchState } from '../src/game'
+import { STARTER_DECKS, type FactionId, type MatchState } from '../src/game'
 import type { useMatchStore as MatchStoreHook } from '../src/store/match'
 import type { RootState } from '@react-three/fiber'
 import { fiberModuleUrl } from './helpers/cameraSnapshot'
+import { commanderCardId } from '../src/game/battleCards'
+import { field, unit } from '../src/game/cardTestKit'
+import { boardLayoutForScenario } from '../src/battle/scenarioForFaction'
 import { matchStoreUrl } from './helpers/matchStoreUrl'
 
 /**
@@ -115,3 +118,39 @@ test('jugar una carta muestra la Esencia gastada', async ({ page }) => {
   expect(played).toBe(true)
   await expect(page.getByLabel(/Esencia disponible/).getByText('−2', { exact: true })).toBeVisible({ timeout: 5000 })
 })
+
+const deckIdOf = (faction: FactionId) => STARTER_DECKS.find((deck) => deck.faction === faction)!.id
+
+// Petición del propietario (1 de enero): con su comandante fuera, el daño al
+// Nexo rival se gastaba sin que nadie lo dijera. La regla sigue; ahora se avisa.
+for (const [width, height] of [[1920, 1080], [975, 810]] as const) {
+  test(`el daño a un Nexo vacío se avisa antes de jugarla y al perderse, a ${width} × ${height}`, async ({ page }) => {
+    const id = 'chispazo-por-la-puerta-de-atras'
+    const base = field({ faction: 'goblins', hand: [id] })
+    const match: MatchState = { ...base, commanderTrial: true, boardLayout: boardLayoutForScenario('caldera'), board: [
+      { ...unit('commander-ai', 'oso-forestal', 'ai', 5, 1), cardId: commanderCardId(base.players.ai.commanderId), commander: true, currentHealth: base.players.ai.nexusHealth },
+    ] }
+    await page.setViewportSize({ width, height })
+    // Con los mazos de la propia partida: si no cuadran, el juego empieza otra.
+    const decks = { selectedDeckId: deckIdOf('goblins'), opponentDeckId: deckIdOf('order') }
+    await page.addInitScript(({ match, decks }) => {
+      localStorage.setItem('cronicas-nexo-howto-visto', '1')
+      localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: { ...decks, scenario: 'caldera', muted: true, graphicsQuality: 'low', presentationPace: 'fast' }, version: 7 }))
+      localStorage.setItem('cronicas-nexo-match', JSON.stringify({ state: { match, history: [], matchLog: [], healthHistory: [], startedAtMs: Date.now(), elapsedSeconds: 0 }, version: 2 }))
+    }, { match, decks })
+    await page.goto('/battle')
+    await expect(page.getByTestId('battle-board')).toBeVisible({ timeout: 25000 })
+    const card = page.locator('[data-hand-instance]').first()
+    await expect(card.getByText('Nexo vacío: 0')).toBeVisible()
+    await card.locator('[data-card-id]').click()
+    const warning = page.getByTestId('aviso-nexo-vacio')
+    await expect(warning).toContainText('los 2 de daño al Nexo se perderían')
+    const cast = page.getByRole('button', { name: 'Resolver carta' })
+    // El aviso y el botón caben juntos en el panel: nadie tiene que bajar para leerlo.
+    const [text, button] = [(await warning.boundingBox())!, (await cast.boundingBox())!]
+    expect(text.y + text.height).toBeLessThanOrEqual(button.y + 1)
+    expect(button.y + button.height).toBeLessThan(height)
+    await cast.click()
+    await expect(page.getByRole('status').filter({ hasText: 'Nexo vacío' }).filter({ hasText: 'se pierden 2 de daño' })).toBeVisible({ timeout: 15000 })
+  })
+}

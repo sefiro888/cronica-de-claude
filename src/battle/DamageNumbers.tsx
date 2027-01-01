@@ -7,6 +7,7 @@ import styles from './DamageNumbers.module.css'
 import { useTransientEntries } from './useTransientEntries'
 import { CRITICAL_DAMAGE, damageKind, type DamageKind } from './creatureFx'
 import { periodicEffect, protectionEffect } from './resolvedEffects'
+import { EMPTY_NEXUS_LABEL } from './ui/battleHints'
 
 interface FloatingNumber {
   readonly id: string
@@ -22,6 +23,8 @@ interface FloatingNumber {
   readonly critical: boolean
   readonly caption?: string
   readonly absorbed?: boolean
+  /** Frase en vez de cifra: un golpe que se pierde no quita ni pone. */
+  readonly text?: string
 }
 
 /**
@@ -76,7 +79,8 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
 
   useEffect(() => {
     if (!event) return
-    if (event.type !== 'damage' && event.type !== 'shield' && event.type !== 'nexus-damage') return
+    const lost = event.type === 'nexus-immune'
+    if (event.type !== 'damage' && event.type !== 'shield' && event.type !== 'nexus-damage' && !lost) return
     const value = event.amount ?? 0
     if (value <= 0) return
     // El golpe al Nexo no lleva `to` (no es una casilla del tablero): se
@@ -84,7 +88,8 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
     // NEXUS_WORLD (`player-nexus`/`ai-nexus`). Antes este evento no tenía
     // NINGÚN número flotante — solo el destello 3D del Nexo,
     // que pasaba fácilmente desapercibido.
-    const position = event.type === 'nexus-damage'
+    const onNexus = event.type === 'nexus-damage' || lost
+    const position = onNexus
       ? (event.targetId ? NEXUS_WORLD[event.targetId] : undefined)
       : event.to && [gridToWorldX(event.to.x), gridToWorldZ(event.to.y)] as const
     if (!position) return
@@ -92,13 +97,14 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
     const entry: FloatingNumber = {
       id: `num-${nextId++}`,
       x: position[0],
-      y: event.type === 'nexus-damage' ? NEXUS_SPAWN_HEIGHT : SPAWN_HEIGHT,
+      y: onNexus ? NEXUS_SPAWN_HEIGHT : SPAWN_HEIGHT,
       z: position[1],
       value,
-      color: protection === 'vitality' ? 'heal' : protection ? 'shield' : 'damage',
-      scale: scaleFor(value) * (value >= CRITICAL_DAMAGE ? 1.25 : 1),
-      kind: event.type === 'shield' ? 'physical' : damageKind(event),
-      critical: event.type !== 'shield' && value >= CRITICAL_DAMAGE,
+      color: protection === 'vitality' ? 'heal' : protection || lost ? 'shield' : 'damage',
+      scale: lost ? 1 : scaleFor(value) * (value >= CRITICAL_DAMAGE ? 1.25 : 1),
+      kind: event.type === 'shield' || lost ? 'physical' : damageKind(event),
+      critical: event.type !== 'shield' && !lost && value >= CRITICAL_DAMAGE,
+      text: lost ? EMPTY_NEXUS_LABEL : undefined,
       absorbed: protection === 'absorb',
       caption: protection === 'absorb' ? 'Bloqueado' : protection === 'grant' ? 'Escudo' : protection === 'vitality' ? 'Aura vital' : periodicEffect(event) ?? (event.retaliation && event.type === 'damage' ? 'Contraataque' : undefined),
     }
@@ -109,11 +115,11 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
     <group>
       {numbers.map((num) => (
         <Html key={num.id} center position={[num.x, num.y, num.z]} distanceFactor={8} zIndexRange={[16, 0]}>
-          <div className={styles.number} data-color={num.color} data-kind={num.kind} data-critical={num.critical || undefined} data-reduced-motion={reducedMotion || undefined} style={{ '--num-scale': num.scale, '--num-drift': `${numberDrift(num.id)}px` } as CSSProperties}>
+          <div className={styles.number} data-color={num.color} data-kind={num.kind} data-critical={num.critical || undefined} data-lost={num.text ? true : undefined} data-reduced-motion={reducedMotion || undefined} style={{ '--num-scale': num.scale, '--num-drift': `${numberDrift(num.id)}px` } as CSSProperties}>
             {num.critical && <span className={styles.critLabel}>¡Crítico!</span>}
             {num.caption && <span className={styles.effectCaption}>{num.caption}</span>}
             {KIND_ICON[num.kind] && <span className={styles.kindIcon}>{KIND_ICON[num.kind]}</span>}
-            {num.absorbed ? '⛨ ' : num.color === 'damage' ? '−' : '+'}{num.value}
+            {num.text ?? <>{num.absorbed ? '⛨ ' : num.color === 'damage' ? '−' : '+'}{num.value}</>}
           </div>
         </Html>
       ))}

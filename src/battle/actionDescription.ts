@@ -50,7 +50,9 @@ export const actionDescription = (state: MatchState, action: GameAction, events:
     const prefix = card?.type === 'instant' ? '¡Hechizo! ' : ''
     const target = spellTargetName(state, action.target)
     const dealt = damageDealt(events)
+    const lost = events.reduce((sum, event) => sum + (event.type === 'nexus-immune' ? event.amount ?? 0 : 0), 0)
     if (dealt > 0) return `${prefix}${name} inflige ${dealt} de daño${target ? ` a ${target}` : ''}.`
+    if (lost > 0) return `${prefix}${name}: el Nexo está vacío y ${lost === 1 ? 'se pierde 1' : `se pierden ${lost}`} de daño.`
     return target ? `${prefix}${name} alcanza a ${target}.` : `${prefix}${name} se resuelve.`
   }
   if (action.type === 'resolve-choice') {

@@ -31,7 +31,8 @@ const cueForEvent = (event: AnimationEvent, me: PlayerId, board?: readonly Seat[
     }
     case 'damage': return event.effectId === 'olympus-thunderbolt' ? 'thunder' : 'impact'
     case 'nexus-damage': return 'impact'
-    case 'shield': return 'shield'
+    case 'shield':
+    case 'nexus-immune': return 'shield'
     case 'destroy': return 'destroy'
     case 'freeze': return 'freeze'
     case 'reveal': return 'reveal'

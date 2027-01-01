@@ -83,6 +83,7 @@ const eventResult = (event: AnimationEvent): PlateResult | undefined => {
       if (protection === 'vitality') return { label: 'Aura vital', keyword: 'curacion', metric: `+${amount}`, text: `Aura · +${amount} Vida` }
       return { label: 'Escudo concedido', keyword: 'escudo', metric: `+${amount}`, text: `+${amount} Escudo` }
     }
+    case 'nexus-immune': return { label: 'Nexo vacío', keyword: 'escudo', metric: '0', text: `Inmune · se pierden ${amount} de daño` }
     case 'destroy': return event.renacerBonus !== undefined
       ? { label: 'Renacer', keyword: 'renacer', text: `Vuelve a la mano · +${event.renacerBonus}/+${event.renacerBonus}` }
       : { label: 'Destruida', keyword: 'baja', text: 'Destruida' }
@@ -137,7 +138,7 @@ export const resolvedEffectsFor = (before: MatchState, after: MatchState, events
       ?? CARD_BY_ID[event.targetCardId ?? '']?.name ?? 'Tablero'
     return [{ id: event.id, turn: before.turn, source, target, ...result,
       faction: event.faction ?? card?.faction ?? (origin && CARD_BY_ID[origin.cardId]?.faction) ?? castCard?.faction ?? actor?.faction,
-      tone: event.type === 'shield' ? 'protection' : periodic ? 'periodic' : event.type === 'damage' || event.type === 'nexus-damage' ? 'damage' : 'change',
+      tone: event.type === 'shield' || event.type === 'nexus-immune' ? 'protection' : periodic ? 'periodic' : event.type === 'damage' || event.type === 'nexus-damage' ? 'damage' : 'change',
       before: healthOf(before, targetId),
       after: healthOf(after, targetId) ?? (events.some((item) => item.type === 'destroy' && item.targetId === targetId) ? 0 : undefined),
     }]

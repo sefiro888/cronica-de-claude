@@ -666,6 +666,8 @@ export type AnimationEventType =
   | 'freeze'
   | 'reveal'
   | 'nexus-damage'
+  /** Daño a un Nexo vacío, que es inmune: no baja nada, pero hay que decirlo. `amount` es lo que se pierde. */
+  | 'nexus-immune'
   | 'turn'
   | 'victory';
 

@@ -182,6 +182,7 @@
 .contextAction { position: sticky; bottom: -16px; z-index: 1; margin: 0 -4px -16px; padding: 12px 4px 18px; background: linear-gradient(#0d111900, #0d1119 12px); }
 .contextAction .actionHint { margin: 0; background-color: #1b1a1c; }
 .contextAction .actionHint + .cast { margin-top: 8px; }
+.contextAction .actionHint + .actionHint { margin-top: 6px; }
 .cast { width: 100%; margin-top: 12px; padding: 9px; border: 1px solid var(--line-bright); color: #161006; background: linear-gradient(#dfc06f,#a97931); font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; cursor: var(--cursor-press, pointer); }
 .cast:hover { filter: brightness(1.08); }
 .devourChoices { display: grid; gap: 7px; padding: 12px 14px; border-top: 1px solid #b97f4055; background: linear-gradient(135deg, #312019, #11161a); }

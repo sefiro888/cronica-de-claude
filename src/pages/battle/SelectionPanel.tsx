@@ -16,6 +16,8 @@ interface SelectionPanelProps {
   stats?: string
   /** Qué puede hacer el jugador ahora mismo con esta selección. */
   hint?: string
+  /** Lo que se perdería al jugarla ahora: se lee justo encima del botón. */
+  warning?: string
   factionHint?: string
   /** Hechizo sin objetivo y pagable: se puede lanzar directamente desde aquí. */
   canCast: boolean
@@ -43,7 +45,7 @@ interface SelectionPanelProps {
 }
 
 /** Panel lateral derecho: detalle de la carta o unidad activa y la guía de acción. */
-export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, canCast, onCast, offering, sacrifice }: SelectionPanelProps) {
+export function SelectionPanel({ card, cost, heading, stats, hint, warning, factionHint, canCast, onCast, offering, sacrifice }: SelectionPanelProps) {
   return (
     <section className={`${styles.panelSection} ${styles.context}`} data-empty={!card || undefined}>
       <span className={styles.panelLabel}>{heading}</span>
@@ -113,8 +115,9 @@ export function SelectionPanel({ card, cost, heading, stats, hint, factionHint, 
         </>
       )}
       {factionHint && <p className={styles.factionHint}>{factionHint}</p>}
-      {(hint || canCast) && (
+      {(hint || warning || canCast) && (
         <div className={styles.contextAction}>
+          {warning && <p className={styles.actionHint} data-warning data-testid="aviso-nexo-vacio" role="status">{warning}</p>}
           {hint && (
             <p key={hint} className={styles.actionHint} data-warning={hint.startsWith('No tienes') || undefined} role="status">
               {hint}

@@ -6,7 +6,7 @@ aquí solo lo que siga importando.
 
 - Normas y decisiones del propietario: [AGENTS.md](../AGENTS.md)
 - Qué falta y quién lo hace: [TAREAS.md](TAREAS.md)
-- Historia: [26 a 31 de diciembre](historia/NOTAS-2026-12-26-A-31.md) y [todo lo anterior](historia/DIARIO-HASTA-2026-12-27.md)
+- Historia: [enero de 2027](historia/NOTAS-2027-01.md), [26 a 31 de diciembre](historia/NOTAS-2026-12-26-A-31.md) y [todo lo anterior](historia/DIARIO-HASTA-2026-12-27.md)
 
 ## Cómo está hoy
 
@@ -94,6 +94,9 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   `Board3D` a `cameraFraming.ts`, sin Three, sin mover la cámara (lo vigila su prueba).
 - **Última carta** (`useEmptyHand`): la mano espera dos segundos antes de plegarse. De paso, el estallido de la Esencia se borraba a los 0,9 s de los 1,9
   que dura, y con la mano plegada se quedaba colgado y estallaba tarde al abrirla.
+- **Daño que se pierde** (`emptyNexus.ts`, `nexus-immune`): la regla no cambia. En la mano la carta pone «Nexo vacío: 0» en vez de «LISTA», el panel dice
+  cuánto se perdería y, si se juega, lo cuentan el rótulo y la crónica. Al apuntar con Perforar se prometía «+3 al Nexo» aunque no llegara: corregido.
+  Una carta nueva que dañe el Nexo rival y no avise hace fallar `emptyNexus.test.ts`. La pasiva de Malachar no avisa: saltaría en cada ataque.
 - **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
 
 ### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (en local, sin publicar)
@@ -140,15 +143,6 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   - **Ilustradores inventados** en 34 cartas: `ARTIST_CREDITS` (`cards.ts:50`).
 - **Único cambio en el juego:** la ficha de una carta se está quieta con «Reducir movimiento» (`CardInspector`). Por moverse fallaba `game-flow`.
 
-### 1 de enero de 2027, Claude: los efectos nuevos ya no dan tirón (en local, sin publicar)
-
-- **Qué pasaba:** los efectos de `e064a826` congelaban la imagen la primera vez que salía cada uno (hasta 850 ms en una mesa llena). Cada arma, boca o
-  llamarada es un programa de la tarjeta gráfica y se pedía justo al golpear.
-- **Arreglo, en `src/battle/strikeWarmup.ts`:** se prepara poco a poco lo que puede salir en esa partida cuando la mesa ya se ve, también en el lienzo del
-  duelo. El peor parón queda entre 100 y 170 ms. No cambia cómo se ve nada: grabado fotograma a fotograma, el ensayo no deja rastro.
-- **Un golpe o arma nuevos se añaden ahí.** Si se olvida, lo dice `e2e/efectos.spec.ts` («ningún golpe pide nada a la gráfica…») con la pareja de cartas.
-- **Comprobado:** 4.174 unitarias (12 omitidas), compilación, estilo y la prueba de efectos.
-
 ### 1 de enero de 2027, Claude: auditoría de efectos, lista para votar
 
 - 512 efectos grabados en el propio juego (ataques, hechizos, poderes, entradas, muertes, Esencia, ventanas, ambiente…), cada uno con mi opinión y botones
@@ -184,17 +178,3 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - La prueba del duelo de Fimbul buscaba el dibujo plano antiguo; ahora mira `StrikeStage` y su `data-people`.
 - **Sin tocar aún** (van en la auditoría): entrar, morir, estados, escudos, curar, robar, habilidades y números de daño. Fimbul, Jade y
   Marea son los únicos pueblos sin hechizo emblemático (`emblematicSpells.ts`).
-
-### 1 de enero de 2027, Claude: ocho mejoras que eligió el propietario (en local, sin publicar)
-
-- **H21 Heraldo de la Liga** (`src/league/herald.ts`, `pages/league/LeagueHerald`): periódico tras cada jornada.
-- **I6 Heridas** (`pages/battle/wounds.ts`): el retrato se gasta por cuartos de Vida. **I14 Pasaporte** (`progress/passport.ts`, en el Álbum).
-- **I12 Rendirse con honor** (`game/concede.ts`): desde el turno 8, con la mitad de Vida o menos y por detrás: 15 Esquirlas y un consejo.
-- **I3 Duelo de comandantes:** si se atacan entre sí, los dos golpean con +2 (`LEADER_DUEL_BONUS`) y salen en una escena propia.
-- **I7 Luna llena** (`game/fullMoon.ts`): solo si hay Licántropos. Noche en los turnos 6-7, 12-13…; los lobos se transforman y el otro
-  pueblo cura 2 a su Nexo. Por eso cambiaron dos instantáneas de `ai-regression` (enanos y licántropos).
-- **H11 Revancha con los mazos cambiados:** contra la IA y en sala (ahí, solo si lo piden los dos). **H12 Serie de tres mazos** en `/serie`
-  (`series/trio.ts`), contra la IA; se entra desde Jugar. Entre dos personas, en la sala: ver la nota de arriba.
-- Una partida pactada lleva `match.arranged`; sin esa marca, «Jugar» la ve distinta de lo elegido y la sustituye.
-- Los números (+2, 15 Esquirlas, turno 8, +2 de Vida) los puso Claude: el propietario aún no los ha probado.
-- Arreglado de paso: los 30 pueblos no cabían en la primera pantalla de Jugar (ahora quince por fila) y dos pruebas de navegador viejas.

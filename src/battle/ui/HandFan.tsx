@@ -1,7 +1,8 @@
 import { memo } from 'react'
 import type { CSSProperties } from 'react'
 import { Card } from '../../components'
-import { BATTLE_CARD_BY_ID as CARD_BY_ID, canPlayHandCard, handCardBlockReason, handCardCost, planManaPayment, type MatchState, type PlayerId } from '../../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, canPlayHandCard, handCardBlockReason, handCardCost, lostNexusDamage, planManaPayment, type MatchState, type PlayerId } from '../../game'
+import { EMPTY_NEXUS_LABEL, lostNexusHint } from './battleHints'
 import styles from './HandFan.module.css'
 
 interface HandFanProps {
@@ -55,6 +56,7 @@ export const HandFan = memo(function HandFan({ match, reducedMotion, arriving, l
         const cost = handCardCost(match, localPlayerId, card, instance)
         const affordable = planManaPayment(player.resources, cost).payable
         const playable = canPlayHandCard(match, localPlayerId, card, instance)
+        const lost = playable ? lostNexusDamage(match, localPlayerId, card) : undefined
         const selected = selectedHandId === instance.instanceId
         const offset = index - (count - 1) / 2
         const style = {
@@ -73,7 +75,7 @@ export const HandFan = memo(function HandFan({ match, reducedMotion, arriving, l
             data-dragging={draggingId === instance.instanceId || undefined}
             data-arriving={arriving?.has(instance.instanceId) || undefined}
             data-hand-instance={instance.instanceId}
-            title={handCardBlockReason(match, localPlayerId, card, instance) ?? 'Lista para jugar. Selecciona esta carta.'}
+            title={handCardBlockReason(match, localPlayerId, card, instance) ?? lostNexusHint(lost) ?? 'Lista para jugar. Selecciona esta carta.'}
             onPointerDown={(event) => { if (playable) onDragStart?.(instance.instanceId, event) }}
             // El hueco fijo de la carta también la selecciona: al levantarse por
             // encima, la parte de abajo de su hueco queda libre y antes ese clic
@@ -90,6 +92,7 @@ export const HandFan = memo(function HandFan({ match, reducedMotion, arriving, l
                 reducedMotion={reducedMotion}
                 selected={selected}
                 playable={playable}
+                caution={lost?.now ? EMPTY_NEXUS_LABEL : undefined}
                 cost={cost}
                 affordable={affordable}
                 onSelect={() => onSelect(instance.instanceId)}
