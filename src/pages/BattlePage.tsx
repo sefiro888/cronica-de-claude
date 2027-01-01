@@ -2498,7 +2498,7 @@ export function BattlePage() {
               )}
             </span>
             <div className={styles.reserveReadout}>
-              <small>Esencia disponible</small>
+              <small>Esencia<span> disponible</span></small>
               <strong key={`${mana.available}/${mana.total}`} className={styles.essenceCount}>{mana.available} / {mana.total}</strong>
               <EssenceSpend available={mana.available} />
               <EssenceGain total={mana.total} />

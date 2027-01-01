@@ -28,7 +28,9 @@ const crowded = (): MatchState => {
     unit('hoplita', 'hoplita-de-la-falange', 'player', 3, 3), unit('corredor', 'corredor-de-maraton', 'player', 0, 3),
     unit('presa-1', 'esqueleto-guerrero', 'ai', 2, 3, { currentHealth: 1 }), unit('presa-2', 'esqueleto-guerrero', 'ai', 1, 3, { currentHealth: 1 }),
   ], players: {
-    player: { ...base.players.player, mulliganTaken: true, nexusHealth: LIFE }, ai: { ...base.players.ai, mulliganTaken: true, nexusHealth: LIFE },
+    // Con cuatro fuentes las gemas salen a su tamaño mayor: es cuando más alto pide la reserva.
+    player: { ...base.players.player, mulliganTaken: true, nexusHealth: LIFE, resourcePlayedThisTurn: true,
+      resources: Array.from({ length: 4 }, (_, index) => ({ instanceId: `fuente-${index}`, cardId: 'fuente-olimpo', faction: 'olimpo' as const, exhausted: index > 2 })) }, ai: { ...base.players.ai, mulliganTaken: true, nexusHealth: LIFE },
   } }
 }
 
@@ -102,6 +104,8 @@ for (const [width, height] of WINDOWS) {
     await expect(page.getByText('Al ceder', { exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: /ataques? claros?/ })).toBeInViewport({ ratio: 1 })
     for (const name of ['Finalizar turno', 'Planear']) await expectReachable(page, name)
+    // La barra de la mano no crece con la letra: el aviso de la fuente quedaba por debajo de la ventana.
+    await expect(page.getByLabel('Tu reserva de Esencia')).toBeInViewport({ ratio: 1 })
     if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/letra-muy-grande-${width}.png` })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   })

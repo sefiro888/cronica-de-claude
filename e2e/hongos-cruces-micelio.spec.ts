@@ -15,9 +15,10 @@ for (const [width, height] of [[1920, 1080], [1366, 768]]) {
     await page.goto('/play')
     await page.getByRole('button', { name: /Pueblo de los Hongos/ }).click()
     await page.getByRole('button', { name: /Entrar al tablero/ }).click()
+    // El nombre del lugar solo está mientras se prepara la mesa: mirarlo después del lienzo fallaba si este tardaba.
+    await expect(page.getByText('Cruces del Micelio', { exact: true }).first()).toBeVisible({ timeout: 30_000 })
     const canvas = page.getByTestId('battle-board').locator('canvas')
     await expect(canvas).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByText('Cruces del Micelio', { exact: true }).first()).toBeVisible()
     const keep = page.getByRole('button', { name: /Conservar las diez/i })
     await keep.waitFor({ state: 'visible', timeout: 15_000 })
     await keep.click()

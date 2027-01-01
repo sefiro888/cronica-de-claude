@@ -20,13 +20,14 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
       ...base, turn: 9, phase: 'main', terrain: [], animations: [],
       players: { ...base.players, player: { ...base.players.player, mulliganTaken: true, hand: [] } },
       board: [
-        piece('normal', 'sabueso-brasa', 1, 5),
+        // Las tuyas, con sitio alrededor: entre vecinas, Infectada y Maldita se ven solo con su sello y no llevan rótulo.
+        piece('normal', 'sabueso-brasa', 0, 5),
         piece('frozen', 'oso-forestal', 3, 5, { statuses: [{ kind: 'frozen', expiresOnTurn: 12 }] }),
-        piece('infected', 'ariete-volcanico', 5, 5, { currentHealth: 2, statuses: [{ kind: 'infected', infectorId: 'ai' }] }),
+        piece('infected', 'ariete-volcanico', 6, 5, { currentHealth: 2, statuses: [{ kind: 'infected', infectorId: 'ai' }] }),
         piece('shield', 'centinela-cristal', 2, 3, { owner: 'ai', statuses: [{ kind: 'shielded', amount: 3 }] }),
         piece('damaged', 'leviatan-de-las-simas', 4, 3, { owner: 'ai', currentHealth: 3 }),
         piece('structure', 'torre-horizonte', 6, 3, { owner: 'ai' }),
-        piece('cursed', 'centinela-cristal', 6, 5, { statuses: [{ kind: 'cursed', amount: 1 }] }),
+        piece('cursed', 'centinela-cristal', 1, 7, { statuses: [{ kind: 'cursed', amount: 1 }] }),
       ],
     }
     await page.setViewportSize({ width, height })

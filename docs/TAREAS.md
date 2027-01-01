@@ -7,7 +7,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 
 | Tarea | Quién | Notas |
 | --- | --- | --- |
-| Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas |
+| Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas. Las cifras de los 30 pueblos, en [las notas de enero](historia/NOTAS-2027-01.md) |
 | Mejorar los efectos que marque | Claude | Hechos los dos que ha votado (flecha y garra de ave). Leer si hay votos nuevos en la página y rehacer solo esos |
 | Nombres largos de carta | Libre | En dos líneas pisan el borde de la cinta en algunos marcos (Corsarios y parecidos), sobre todo en la Galería. Ya pasaba antes |
 | Dos clips de vídeo (`6-barco.mp4`, `7-carga.mp4`) | Gemini | [Encargo](ENCARGO-IMAGENES-2026-12-24.md), al final |

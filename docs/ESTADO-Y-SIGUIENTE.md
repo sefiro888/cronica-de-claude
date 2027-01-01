@@ -99,6 +99,10 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - **El Glosario estaba roto:** las combinaciones se quedaban con todo el alto y de la lista de términos asomaban 20 px. Ahora va a dos columnas y con
   buscador. Escribir en un campo ya no dispara los atajos de la mesa: la «e» de «escudo» acababa el turno (`utils/isTyping.ts`).
 - **Ficha de la carta a 975 px:** los botones de debajo ya no se pisan; el cambio de forma de los Licántropos va aparte, como pastilla.
+- **Reserva de Esencia:** con la letra nueva, su aviso («Fuente del turno utilizada») quedaba cortado por abajo, y del todo con «Muy grande». La barra de la
+  mano mide siempre 210 o 180 px: si se añade algo ahí, medirlo con las tres letras (`letra-legible.spec.ts`).
+- **Comprobado:** 4.239 unitarias bien y 12 omitidas, tipos, estilo y la batería de navegador entera. En la mesa llena, «Infectada» y «Maldita» se ven solo
+  con su sello de color: la prueba que buscaba el rótulo está al día.
 
 ### 1 de enero de 2027, Claude: el golpe final, una vez; y la pantalla de resultado, ordenada (en local, sin publicar)
 
@@ -170,32 +174,15 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 - **Dónde está:** página privada «Análisis del juego» de la cuenta de Claude del propietario (https://claude.ai/artifact/Poz7JCf7kcXhoFGV5kF9qt).
   Doce partes con nota y 46 puntos con «Hazlo / Ahora no» (fuera ya la serie con un amigo, que está hecha). Sus respuestas quedan en la colección `elecciones` de esa página (`v`: `si` o `no`) y
-  Claude las lee con `db_list`. **No empezar ningún punto hasta que los marque.**
-- **Lo que yo haría primero:** que quepa en la web, copia de seguridad del progreso, primera partida sin muro de texto, letra más grande, números que no
-  se pisen, avisar del daño que se pierde, Liga y Torre con las reglas nuevas, turno del rival más corto, equilibrio y niveles del rival.
+  Claude las lee con `db_list`. **Marcó diez y están hechos; los demás se quedan como están hasta que los marque.**
+- **Lo que yo haría primero de lo que queda:** que quepa en la web, copia de seguridad del progreso, Liga y Torre con las reglas nuevas, turno del
+  rival más corto, equilibrio y niveles del rival.
 - **Pistas para quien lo haga (comprobadas en el código):**
   - **Tamaño:** la web ocupa 991 MB y GitHub Pages admite 1.000 (`art-full` 460, `art` 188, vídeos 110). Con más compresión se ahorran unos 150.
   - **Reglas viejas:** `createMatch` va sin `commanderTrial` en `BattlePage.tsx:629` (Liga) y `:697` (Torre), `league/simulate.ts:20`,
     `tutorialLessons.ts:71` y `:257`, y `learning/sampleMatch.ts:88`. Escaramuza y multijugador sí lo llevan.
-  - **Daño perdido:** con el comandante fuera, `emptyNexus` (`engine.ts`) deja en cero cualquier «daño al Nexo». Quitar esa inmunidad no vale: Sombra
-    pasaba de ganar el 72 % al 90 %. Hay que avisar. «Rematar» (`finisher`, `BattlePage.tsx:1040`) tampoco cuenta golpear al comandante.
-  - **Menú:** letra de 9 px en `AppShell.module.css:68-69`, y ni el ajuste de letra ni «Reducir movimiento» le llegan (58 hojas solo miran el de Windows).
+  - **Daño al Nexo vacío:** quitar esa inmunidad no vale: Sombra pasaba de ganar el 72 % al 90 %. Ya se avisa del daño que se pierde.
+  - **«Reducir movimiento»** del juego no llega a 58 hojas de estilo, que solo miran el de Windows.
   - **Primer clic:** medio segundo parado al construir el sonido (`getEngine`, `services/audio.ts:653`).
   - **Ilustradores inventados** en 34 cartas: `ARTIST_CREDITS` (`cards.ts:50`).
 - **Único cambio en el juego:** la ficha de una carta se está quieta con «Reducir movimiento» (`CardInspector`). Por moverse fallaba `game-flow`.
-
-### 1 de enero de 2027, Claude: auditoría de efectos, lista para votar
-
-- 512 efectos grabados en el propio juego (ataques, hechizos, poderes, entradas, muertes, Esencia, ventanas, ambiente…), cada uno con mi opinión y botones
-  «Bien / Mejorar». Página «Efectos del juego» (https://claude.ai/artifact/6yX5xSp5nJauBTjNSSAi4y); votos en la colección `veredictos`.
-  **Es pública desde el 1 de enero: la compartió él por enlace. No cambiarla sin su permiso.** Quien entra de visita no puede tocar sus votos.
-- Mi cuenta: 297 bien y 215 para mejorar. **No rehacer ninguno hasta que él vote.**
-- **Lo que peor veo:** la entrada de cada pueblo (30, casi iguales), los hechizos emblemáticos una vez en la mesa, el círculo de luz que tapa el número de
-  Esencia, la columna blanca de las curaciones (`EventEffects.tsx`, pilar de las líneas 175–222) y la roca y la flecha, pálidas sobre el mármol.
-- **Equilibrio medido de nuevo, ya con `commanderTrial`** (6.000 partidas, 400 por pueblo, margen de unos ±5 puntos, mazos iniciales, ninguna atascada):
-  Kalevala 81, Plaga 73, Sombra 72, Fimbul 67, Samsara 65, Orcos 64, Olimpo 64, Jade 60, Colosos 57, Quinto Sol 56, Bestiario 54, Forja 49, Duna 49,
-  Naturaleza 49, Vacío 48, Licántropos 47, Orden 47, Hongos 47, Arcano 47, Minotauros 46, Enanos 46, Centauros 43, Marea 40, Genios 40, Furia 39,
-  Tercios 38, Alba 36 (Ysolde 25), Corsarios 29, Goblins 27, Proscritos 25 (Mil Marcas 16).
-  - 32 turnos de media (antes 22). Quien empieza gana el 47,5 %. Quien va por delante a mitad solo gana el 54 %: hay remontada.
-  - Casi cuatro de Esencia sin gastar por turno, y uno de cada cuatro turnos acaba con las seis criaturas: el límite aprieta. Mirarlo antes de tocar
-    mazos, por si parte del desajuste es la IA sin saber qué hacer con la Esencia que le sobra.
