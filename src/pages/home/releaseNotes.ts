@@ -9,6 +9,13 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { date: '1 de enero de 2027', title: 'Cada golpe se ve como lo que es', items: [
+    'El rayo es un rayo, el fuego es fuego y el hielo cruje. Ataques y hechizos tienen su propio efecto, y cada uno de los treinta pueblos le pone su sello.',
+    'Las flechas se ven venir: el arco se tensa, carga y suelta. Cada pueblo tiene su arco, su flecha o su lanza.',
+    'Las aves bajan en picado y clavan las garras, las fieras atacan con su propia zarpa, el cangrejo con la pinza y la mantis con sus guadañas.',
+    'Mordiscos, cornadas, picotazos y aguijones salen de la cabeza de la criatura que los da, y cada guerrero golpea con el arma de su pueblo.',
+    'Los hechizos llegan de verdad a su objetivo: salen de la carta grande y caen sobre la unidad o el Nexo.',
+  ] },
   { date: '1 de enero de 2027', title: 'Duelos, luna llena y un periódico', items: [
     'Duelo de comandantes: cuando se atacan cara a cara tienen su propia escena y los dos golpean con 2 más.',
     'Luna llena: si hay Licántropos en la mesa, cada seis turnos cae la noche. Ellos cambian de piel y el otro pueblo enciende hogueras que curan 2 a su Nexo.',
