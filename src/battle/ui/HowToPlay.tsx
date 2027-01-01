@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
 import styles from './HowToPlay.module.css'
 import { usePreferences } from '../../store/preferences'
+import { useGuideDialog } from './useGuideDialog'
 
 /** Clave de localStorage que recuerda si ya se mostró la guía automáticamente. */
 export const HOWTO_SEEN_KEY = 'cronicas-nexo-howto-visto'
@@ -48,25 +48,16 @@ interface HowToPlayProps {
 export function HowToPlay({ onClose, commanderTrial = false }: HowToPlayProps) {
   const steps = stepsFor(commanderTrial)
   const keys = usePreferences((state) => state.keyBindings)
-  const closeRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    closeRef.current?.focus({ preventScroll: true })
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
+  const closeRef = useGuideDialog(onClose)
 
   return (
     <div className={styles.backdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <section className={styles.panel} role="dialog" aria-modal="true" aria-labelledby="howto-title">
         <header className={styles.head}>
-          <small>Cómo jugar</small>
-          <h2 id="howto-title">Tu primera crónica</h2>
+          <h2 id="howto-title">Cómo se juega</h2>
           <p>Las reglas de esta partida, paso a paso.</p>
         </header>
+        <div className={styles.scroll}>
         <ol className={styles.steps}>
           {steps.map((step) => (
             <li key={step.n} className={styles.step}>
@@ -90,6 +81,7 @@ export function HowToPlay({ onClose, commanderTrial = false }: HowToPlayProps) {
             <li><kbd>Z</kbd> acerca la cámara a la ficha elegida · <kbd>V</kbd> vista desde arriba · <kbd>F1</kbd>…<kbd>F3</kbd> vistas guardadas (<kbd>Mayús</kbd> + <kbd>F1</kbd>…<kbd>F3</kbd> guarda la actual)</li>
           </ul>
         </section>
+        </div>
         <button ref={closeRef} className={styles.confirm} type="button" onClick={onClose}>
           Entendido, a jugar
         </button>

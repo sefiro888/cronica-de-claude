@@ -104,6 +104,9 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   después. Con más letra no cabía todo, así que se recolocó: panel del comandante (el poder único se ve sin desplazar; la explicación, plegada en «Cómo actúa
   el comandante»; el botón es «Elegir comandante»), menú, retratos de pueblos, parte de choque y chapas de los Nexos. Con «Muy grande», «Finalizar turno»
   quedaba debajo de la mano: ahora se desplazan las previsiones. Lo vigila `e2e/letra-legible.spec.ts`.
+- **Primera partida** (`FirstSteps.tsx`, `firstStepsCast.ts`): en vez de 503 palabras, tres dibujos en movimiento (pon una fuente, saca una criatura, ataca)
+  hechos con las cartas reales de su mano, y el botón siempre a la vista. Sale después de la presentación, no encima. Las reglas completas (`HowToPlay`)
+  se abren desde ahí o con «?», y también tienen el botón fijo abajo.
 - **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
 
 ### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (en local, sin publicar)

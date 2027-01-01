@@ -73,6 +73,7 @@ import { downloadMatchLog, downloadTape } from '../battle/matchLog'
 import { currentTape, tapeToReview, useMatchTape } from '../store/matchTape'
 import { HandFan } from '../battle/ui/HandFan'
 import { HistoryLog } from '../battle/ui/HistoryLog'
+import { FirstSteps } from '../battle/ui/FirstSteps'
 import { HowToPlay, hasSeenHowTo, markHowToSeen } from '../battle/ui/HowToPlay'
 import { GuidedTutorial } from '../battle/ui/GuidedTutorial'
 import { LESSON_BY_ID, LESSON_LOADED_KEY, isLessonMatch, type LessonId } from '../game/tutorialLessons'
@@ -291,7 +292,8 @@ export function BattlePage() {
     })
   }, [])
   const [devOpen, setDevOpen] = useState(false)
-  const [howToOpen, setHowToOpen] = useState(() => !hasSeenHowTo())
+  /** La primera vez, tres dibujos; las reglas enteras, solo cuando se piden. */
+  const [howToOpen, setHowToOpen] = useState<'steps' | 'rules' | false>(() => !hasSeenHowTo() && 'steps')
   /** Coach interactivo de la primera partida: arranca solo tras cerrar la guía la primerísima vez. */
   const [tutorialActive, setTutorialActive] = useState(false)
   const handBarRef = useRef<HTMLElement>(null)
@@ -1897,7 +1899,7 @@ export function BattlePage() {
       <button
         className={styles.helpButton}
         type="button"
-        onClick={() => setHowToOpen(true)}
+        onClick={() => setHowToOpen('rules')}
         aria-label="Cómo jugar"
         title="Cómo jugar"
       >
@@ -2159,7 +2161,7 @@ export function BattlePage() {
           )}
           {!photoMode && !finaleOn && <><RecentPlays plays={director.recentPlays} me={ME} onInspect={inspectCard} /><EffectChronicle effects={store.resolvedEffects} /></>}
           {preferences.narrator && !lesson && !photoMode && (
-            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || finaleOn || Boolean(director.eventBanner) || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || howToOpen || tutorialActive} />
+            <Narrator match={match} me={ME} scenario={scenario} waiting={queueBusy || finaleOn || Boolean(director.eventBanner) || canTakeMulligan(match, ME) || introSeed !== match.seed && match.turn <= 1 || Boolean(howToOpen) || tutorialActive} />
           )}
           {/* El comandante habla: poder, golpe fuerte a su Nexo o victoria. */}
           {director.quote && !photoMode && COMMANDER_BY_ID[match.players[director.quote.owner].commanderId] && (
@@ -2638,7 +2640,11 @@ export function BattlePage() {
 
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
 
-      {howToOpen && <HowToPlay onClose={closeHowTo} commanderTrial={Boolean(match?.commanderTrial)} />}
+      {howToOpen === 'rules' && <HowToPlay onClose={closeHowTo} commanderTrial={Boolean(match?.commanderTrial)} />}
+      {howToOpen === 'steps' && !introPending && (
+        <FirstSteps player={player} faction={commander?.faction ?? 'fury'} reducedMotion={preferences.reducedMotion}
+          onClose={closeHowTo} onRules={() => setHowToOpen('rules')} />
+      )}
 
       {confirmAbandon && (
         <div className={styles.resultBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setConfirmAbandon(false) }}>
