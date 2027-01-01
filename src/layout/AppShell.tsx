@@ -13,6 +13,7 @@ import { PadLegend } from '../input/PadLegend'
 import { useGamepad } from '../input/useGamepad'
 import { useOpening } from '../intro/openingStore'
 import { watchPlayers } from '../store/players'
+import { BackToTop } from './BackToTop'
 import { CardPalette } from './CardPalette'
 import { FestiveLayer } from './FestiveLayer'
 import { useFactionCursor } from './factionCursor'
@@ -199,6 +200,7 @@ export function AppShell() {
             </div>
           </header>
           <main className={styles.main}><Outlet /></main>
+          <BackToTop />
           <FestiveLayer />
           <ListeningBar />
           <footer className={styles.footer}>

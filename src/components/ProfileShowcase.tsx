@@ -52,7 +52,7 @@ export function ProfileShowcase() {
   const ownedBacks = CARD_BACKS.filter((back) => !back.mark || claimed.includes(back.mark)).length
 
   return (
-    <section id="perfil" className={styles.profile} aria-label="Tu perfil">
+    <section className={styles.profile} aria-label="Tu perfil">
       <div className={styles.identity}>
         <FramedPortrait src={portrait} frameId={frame.id} size={148}><RankLaurel name={rankFromWins(wins).name} /></FramedPortrait>
         <small>Tu perfil</small>

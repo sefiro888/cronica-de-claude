@@ -1,0 +1,43 @@
+.drawers { scroll-margin-top: 112px; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* Seis en fila solo si caben los rótulos: a 1366 «Cuaderno de combinaciones» pisaba la flecha. */
+@media (min-width: 1600px) { .row[data-count='6'] { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+.door {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; height: 100%; min-height: 76px; padding: 9px 12px 9px 10px;
+  border: 1px solid color-mix(in srgb, var(--tint) 30%, transparent); border-radius: 12px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--tint) 13%, #0a0d16), #0a0d16 76%);
+  color: #f2e8cf; font: inherit; text-align: left; cursor: var(--cursor-press, pointer);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.door:hover { border-color: color-mix(in srgb, var(--tint) 72%, transparent); transform: translateY(-2px); }
+.door:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+.door[aria-expanded='true'] { border-color: var(--tint); box-shadow: inset 0 0 0 1px var(--tint), 0 0 24px color-mix(in srgb, var(--tint) 28%, transparent); }
+
+.art { display: grid; place-items: center; width: 52px; height: 56px; overflow: hidden; border-radius: 8px; }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.text { display: grid; gap: 2px; min-width: 0; grid-column: 2; }
+.text strong { font: 700 15px/1.18 var(--display); text-wrap: balance; }
+.note { color: #c9bea2; font-size: 13px; line-height: 1.3; }
+.chevron { width: 18px; height: 18px; fill: none; stroke: var(--tint); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate .25s ease; }
+.door[aria-expanded='true'] .chevron { rotate: 180deg; }
+
+/* Con pintura: puertas altas, de las que dan ganas de abrir. */
+.row[data-tall] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.row[data-tall] .door { grid-template-columns: minmax(0, 1fr); align-items: end; min-height: 218px; padding: 16px; background: #0a0d16; }
+.row[data-tall] .chevron { position: absolute; right: 14px; bottom: 15px; }
+.row[data-tall] .text { grid-column: 1; gap: 7px; }
+.row[data-tall] .text small { color: var(--tint); font-size: 12px; font-weight: 700; letter-spacing: .05em; line-height: 1.3; text-transform: uppercase; text-shadow: 0 1px 5px #000, 0 0 12px #000; }
+.row[data-tall] .text strong { font: 400 clamp(21px, 1.75vw, 30px)/1.12 var(--display); color: #fbf1dc; text-shadow: 0 2px 12px #000; }
+.row[data-tall] .note { text-shadow: 0 1px 6px #000; }
+.scene { position: absolute; inset: 0; z-index: -1; background-position: 50% 40%; background-size: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .4s; filter: brightness(.82); }
+.scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #070b14f7 8%, #070b14d6 52%, #070b148c 74%, #070b1426 96%); }
+.door:hover .scene { transform: scale(1.06); filter: brightness(1.06); }
+.door[aria-expanded='true'] .scene { filter: brightness(1.06); }
+
+.panel { scroll-margin-top: 112px; margin-top: 12px; }
+/* `backwards` y no `both`: si la animación se queda puesta, el panel encierra a los diálogos que se abren dentro. */
+.drawers:not([data-still]) .panel { animation: unfold .28s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes unfold { from { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none !important; } .door:hover { transform: none; } .door:hover .scene { transform: none; } }

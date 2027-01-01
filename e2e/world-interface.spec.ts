@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
-import { PLAYABLE_FACTIONS } from '../src/game'
+import { FACTION_BY_ID, PLAYABLE_FACTIONS } from '../src/game'
+import { WORLD_CHAPTERS } from '../src/pages/home/worldAtlas'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({
@@ -8,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   })))
 })
 
-for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 975, height: 810 }]) {
   test(`atlas y Torre legibles con arte completo a ${viewport.width}`, async ({ page }) => {
     test.setTimeout(90_000)
     await page.setViewportSize(viewport)
@@ -17,16 +18,18 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
     await expect(page.getByRole('heading', { name: 'CRÓNICAS DEL NEXO', exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Iniciar partida', exact: true })).toBeVisible()
     await page.locator('main img').first().evaluate((image: HTMLImageElement) => image.decode())
-    const factions = page.locator('a[data-faction]')
-    await expect(factions).toHaveCount(PLAYABLE_FACTIONS.length)
-    // La cobertura se comprueba por identidad, no solo por cantidad: duplicar
-    // una facción para rellenar un hueco no debe esconder a ninguna otra.
-    for (const faction of PLAYABLE_FACTIONS) {
-      await expect(page.getByRole('link', { name: `Elegir ${faction.name}`, exact: true })).toHaveCount(1)
-    }
     await page.screenshot({ path: `tools/captures/interface-2026-11/inicio-${viewport.width}.png` })
-    for (const id of ['hierro', 'imperios', 'salvajes', 'umbrales']) {
+    // Los territorios llegan plegados: cada puerta enseña solo los suyos.
+    await expect(page.locator('a[data-faction]')).toHaveCount(0)
+    for (const { id, title, factions } of WORLD_CHAPTERS) {
+      await page.getByRole('button', { name: new RegExp(title) }).click()
       const realm = page.locator(`#territorio-${id}`)
+      // La cobertura se comprueba por identidad, no solo por cantidad: duplicar
+      // una facción para rellenar un hueco no debe esconder a ninguna otra.
+      await expect(page.locator('a[data-faction]')).toHaveCount(factions.length)
+      for (const faction of factions) {
+        await expect(realm.getByRole('link', { name: `Elegir ${FACTION_BY_ID[faction].name}`, exact: true })).toBeVisible()
+      }
       await realm.scrollIntoViewIfNeeded()
       await expect.poll(() => realm.locator('img').evaluateAll((images) =>
         images.every((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0),
@@ -54,6 +57,7 @@ for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 76
 
 test('el atlas elige el mazo y la Torre conserva la expedición y su Vida real', async ({ page }) => {
   await page.goto('/')
+  await page.getByRole('button', { name: /Donde arde la voluntad/ }).click()
   await page.getByRole('link', { name: 'Elegir Tercios', exact: true }).click()
   await expect(page).toHaveURL(/\/play$/)
   await page.getByRole('link', { name: 'Torre', exact: true }).click()

@@ -5,8 +5,9 @@ import { cardWalk } from '../components/inspector/cardWalk'
 import { ForgeDialog } from '../components/ForgeDialog'
 import { LockedCard } from '../components/LockedCard'
 import { PackOpening } from '../components/PackOpening'
-import { ProfileShowcase } from '../components/ProfileShowcase'
+import { Pager } from '../components/Pager'
 import { withBase } from '../utils/assets'
+import { shortFactionName } from '../utils/cardLabels'
 import { essenceArt, essenceArtLarge } from '../utils/essences'
 import { FACTION_BY_ID, FACTION_IDS, RARITIES, STARTER_DECKS, type CardDefinition, type FactionId } from '../game'
 import { COLLECTIBLE_CARDS, collectionProgress, factionDiscoveryProgress, isCardDiscovered, totalPacks, useCollection } from '../store/collection'
@@ -14,16 +15,13 @@ import { useCardStats } from '../store/cardStats'
 import { usePreferences } from '../store/preferences'
 import { CardDiary } from '../components/CardDiary'
 import { PickPack } from '../components/PickPack'
-import { ComboBook } from './album/ComboBook'
-import { PassportBook } from './album/PassportBook'
-import { LegendHall } from './album/LegendHall'
+import { AlbumDrawers } from './album/AlbumDrawers'
 import { Showcase } from './album/Showcase'
-import { StandardStudio } from './album/StandardStudio'
 import { WishList } from './album/WishList'
-import { VariantHall } from './album/VariantHall'
 import styles from './AlbumPage.module.css'
 
-const CARDS_PER_PAGE = 48
+/** Filas enteras tanto con las seis columnas de una ventana estrecha como con las nueve de una ancha. */
+const CARDS_PER_PAGE = 36
 
 const isFaction = (value: string | null): value is FactionId => FACTION_IDS.some((id) => id === value)
 
@@ -44,6 +42,7 @@ export function AlbumPage() {
   const [opening, setOpening] = useState<FactionId | 'nexo' | undefined>(() =>
     isFaction(requested) && (factionPacks[requested] ?? 0) > 0 ? requested : undefined)
   const openButton = useRef<HTMLButtonElement>(null)
+  const tools = useRef<HTMLDivElement>(null)
   const [faction, setFaction] = useState<FactionId | 'all'>(() => (isFaction(requested) ? requested : 'all'))
   const [page, setPage] = useState(0)
   const [ownedOnly, setOwnedOnly] = useState(false)
@@ -123,7 +122,7 @@ export function AlbumPage() {
         </header>
 
         <Showcase onOpen={setInspected} />
-        <StandardStudio faction={ownFaction} />
+        <AlbumDrawers faction={ownFaction} onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
 
         <section aria-label="Colección por facción">
           <ul className={styles.shelf}>
@@ -141,7 +140,7 @@ export function AlbumPage() {
                   >
                     <img src={withBase(essenceArt(entry.id))} alt="" loading="lazy" decoding="async" />
                     <span>
-                      <strong>{FACTION_LABELS[entry.id]}</strong>
+                      <strong>{shortFactionName(entry.id)}</strong>
                       <small>{entry.have} de {entry.total}</small>
                       <i><b style={{ width: `${(entry.have / Math.max(1, entry.total)) * 100}%` }} /></i>
                     </span>
@@ -154,23 +153,14 @@ export function AlbumPage() {
         </section>
 
         <WishList onOpen={setLocked} />
-        <LegendHall owned={owned} onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
-        <VariantHall onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
-
-        <ComboBook onOpen={setInspected} />
-
-        <PassportBook />
-
-        <ProfileShowcase />
-
-        <label className={styles.filter}>
-          Facción
-          <select value={faction} onChange={(event) => selectFaction(event.target.value as FactionId | 'all')}>
-            <option value="all">Todas</option>
-            {FACTION_IDS.map((id) => <option key={id} value={id}>{FACTION_LABELS[id]}</option>)}
-          </select>
-        </label>
-        <div className={styles.shelfTools}>
+        <div ref={tools} className={styles.shelfTools}>
+          <label>
+            Facción
+            <select value={faction} onChange={(event) => selectFaction(event.target.value as FactionId | 'all')}>
+              <option value="all">Todas</option>
+              {FACTION_IDS.map((id) => <option key={id} value={id}>{FACTION_LABELS[id]}</option>)}
+            </select>
+          </label>
           <label>
             <input type="checkbox" checked={ownedOnly} onChange={(event) => { setOwnedOnly(event.target.checked); setPage(0) }} /> Solo mis cartas
           </label>
@@ -204,11 +194,7 @@ export function AlbumPage() {
               : 'Ninguna carta coincide con estos filtros.'}
           </p>
         )}
-        <nav className={styles.pagination} aria-label="Páginas del álbum">
-          <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>← Anterior</button>
-          <span>{currentPage + 1} / {pageCount}</span>
-          <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Siguiente →</button>
-        </nav>
+        <Pager label="Páginas del álbum" page={currentPage} count={pageCount} onPage={(next) => { setPage(next); tools.current?.scrollIntoView({ block: 'start' }) }} />
       </div>
       <CardInspector customizable
         card={inspected ?? null}

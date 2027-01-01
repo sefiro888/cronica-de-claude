@@ -7,6 +7,7 @@ import { expect, test } from '@playwright/test'
  */
 test('el filtro de palabras clave está en español', async ({ page }) => {
   await page.goto('/gallery')
+  await page.getByRole('button', { name: 'Filtros' }).click()
   const keywords = page.getByLabel('Filtrar por palabra clave')
   // Margen explícito de arranque: la galería monta 114 cartas con su arte y
   // en la suite completa (con el resto de specs compitiendo por la máquina)
@@ -20,6 +21,7 @@ test('el filtro de palabras clave está en español', async ({ page }) => {
 
 test('ordenar por coste reordena las cartas de verdad', async ({ page }) => {
   await page.goto('/gallery')
+  await page.getByRole('button', { name: 'Filtros' }).click()
   const primera = page.locator('[class*="galleryCard"], article').first()
   await page.getByLabel('Ordenar las cartas').selectOption('cost-desc')
   await expect(primera).toBeVisible()

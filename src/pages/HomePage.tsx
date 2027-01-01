@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { RELEASE_NOTES } from './home/releaseNotes'
 import { CARD_BY_ID, FACTION_BY_ID, PLAYABLE_FACTIONS, STARTER_DECKS } from '../game'
+import { Drawers } from '../components/Drawers'
 import { FactionSigil } from '../components/FactionSigil'
 import { WorldAtmosphere } from '../components/WorldAtmosphere'
 import { useFestival } from '../progress/useFestival'
@@ -32,6 +33,29 @@ import { withBase } from '../utils/assets'
 import { gameFacts, resumableMatch, summarizeForHome } from './home/homeSummary'
 import { WORLD_CHAPTERS } from './home/worldAtlas'
 import styles from './HomePage.module.css'
+
+/** Un territorio abierto: su pintura de fondo y sus pueblos, cada uno a un clic de jugar con él. */
+function Realm({ chapter, onPick }: { readonly chapter: (typeof WORLD_CHAPTERS)[number]; readonly onPick: (deckId: string) => void }) {
+  return (
+    <div className={styles.realm} style={{ '--realm-color': chapter.color } as CSSProperties}>
+      <LivingPainting name={chapter.image} focus={[0.5, 0.46]} tint={chapter.color} />
+      <div className={styles.realmShade} aria-hidden="true" />
+      <p className={styles.realmIntro}>{chapter.description}</p>
+      <ul className={styles.factions} data-count={chapter.factions.length}>
+        {chapter.factions.map((id) => {
+          const faction = FACTION_BY_ID[id]
+          const deck = STARTER_DECKS.find((candidate) => candidate.faction === id)
+          return <li key={id}>
+            <Link className={styles.faction} data-faction={id} to="/play" onClick={() => { if (deck) onPick(deck.id) }} aria-label={`Elegir ${faction.name}`}>
+              <img src={withBase(`/assets/territorios/${id}.webp`)} alt="" width="648" height="480" loading="lazy" decoding="async" />
+              <span className={styles.factionText}><FactionSigil faction={id} size="small" decorative /><strong>{faction.name}</strong><span className={styles.factionArrow} aria-hidden="true">↗</span><small>{faction.themes.join(' · ')}</small></span>
+            </Link>
+          </li>
+        })}
+      </ul>
+    </div>
+  )
+}
 
 export function HomePage() {
   const festival = useFestival()
@@ -138,49 +162,33 @@ export function HomePage() {
           <div><span className={styles.eyebrow}>El atlas del Nexo</span><h2 id="atlas-title">Elige a quién perteneces.</h2></div>
           <p>{PLAYABLE_FACTIONS.length} facciones. Todas abiertas desde el primer día.<br />Cada una, otra forma de conquistar el tablero.</p>
         </header>
-        {WORLD_CHAPTERS.map((chapter, index) => (
-          <section key={chapter.id} id={`territorio-${chapter.id}`} className={styles.realm} style={{ '--realm-color': chapter.color } as CSSProperties} aria-labelledby={`chapter-${chapter.id}`}>
-            <LivingPainting name={chapter.image} focus={[0.5, 0.46]} tint={chapter.color} />
-            <div className={styles.realmShade} aria-hidden="true" />
-            <div className={styles.realmIntro}>
-              <span className={styles.chapterNumber} aria-hidden="true">0{index + 1}</span>
-              <span className={styles.eyebrow}>{chapter.label}</span>
-              <h3 id={`chapter-${chapter.id}`}>{chapter.title}</h3><p>{chapter.description}</p>
-            </div>
-            <ul className={styles.factions} style={{ '--faction-count': chapter.factions.length } as CSSProperties}>
-              {chapter.factions.map((id) => {
-                const faction = FACTION_BY_ID[id]
-                const deck = STARTER_DECKS.find((candidate) => candidate.faction === id)
-                return <li key={id}>
-                  <Link className={styles.faction} data-faction={id} to="/play" onClick={() => { if (deck) setSelectedDeck(deck.id) }} aria-label={`Elegir ${faction.name}`}>
-                    <img src={withBase(`/assets/territorios/${id}.webp`)} alt="" width="648" height="480" loading="lazy" decoding="async" />
-                    <span className={styles.factionText}><FactionSigil faction={id} size="small" decorative /><strong>{faction.name}</strong><span className={styles.factionArrow} aria-hidden="true">↗</span><small>{faction.themes.join(' · ')}</small></span>
-                  </Link>
-                </li>
-              })}
-            </ul>
-          </section>
-        ))}
+        <Drawers label="Los territorios del Nexo" drawers={WORLD_CHAPTERS.map((chapter) => ({
+          id: `territorio-${chapter.id}`, title: chapter.title, kicker: chapter.label, tint: chapter.color,
+          image: withBase(`/assets/interface/${chapter.image}-small.webp`),
+          note: <span className={styles.peoples}>{chapter.factions.map((id) => <FactionSigil key={id} faction={id} decorative />)}<b>{chapter.factions.length} pueblos</b></span>,
+          children: <Realm chapter={chapter} onPick={setSelectedDeck} />,
+        }))} />
       </section>
 
+      <div className={styles.callouts}>
       <section className={styles.towerCallout} aria-labelledby="tower-callout-title">
         <LivingPainting name="torre-asedio-v1" focus={[0.65, 0.3]} storm={1} tint="#7fd8ff" />
         <div className={styles.calloutShade} aria-hidden="true" />
         <WorldAtmosphere tower />
         <div className={styles.calloutContent}><span className={styles.eyebrow}>El desafío de los conquistadores</span><h2 id="tower-callout-title">Una cima.<br />{TOWER_FLOORS} razones para caer.</h2><p>Tu Nexo conserva las heridas. Tus decisiones, las consecuencias. Asciende hasta enfrentarte a ti mismo.</p><Link className={styles.primary} to="/tower">Descubrir la Torre <span aria-hidden="true">↗</span></Link></div>
-        <span className={styles.calloutSeal} aria-hidden="true">{TOWER_FLOORS}<span>LA ASCENSIÓN</span></span>
       </section>
       <section className={styles.leagueCallout} aria-labelledby="league-callout-title" data-testid="liga-portada">
         <img className={styles.leagueCup} src={withBase('/assets/interface/modo-liga.webp')} alt="" width="720" height="720" loading="lazy" decoding="async" />
-        <div className={styles.leagueSigils} aria-hidden="true">
-          {PLAYABLE_FACTIONS.map((faction) => <FactionSigil key={faction.id} faction={faction.id} size="small" decorative />)}
-        </div>
         <span className={styles.eyebrow}>Una temporada entera</span>
-        <h2 id="league-callout-title">{PLAYABLE_FACTIONS.length} facciones. Una copa.</h2>
+        <h2 id="league-callout-title">{PLAYABLE_FACTIONS.length} facciones.<br />Una copa.</h2>
         <p>Todos contra todos, jornada a jornada. Los ocho mejores se juegan la Copa del Nexo al mejor de tres.</p>
         {seasonLine && <p className={styles.leagueStatus}>{seasonLine}</p>}
         <Link className={styles.primary} to="/liga">{season ? 'Seguir la temporada' : 'Jugar la Liga'} <span aria-hidden="true">↗</span></Link>
+        <div className={styles.leagueSigils} aria-hidden="true">
+          {PLAYABLE_FACTIONS.map((faction) => <FactionSigil key={faction.id} faction={faction.id} decorative />)}
+        </div>
       </section>
+      </div>
       <div className={styles.closing}><span aria-hidden="true">✦</span><p>La próxima crónica empieza con una decisión.</p><Link className={styles.secondary} to="/play">Elige tu comandante <span aria-hidden="true">→</span></Link></div>
       <details ref={notes} className={styles.releaseNotes} data-testid="release-notes">
         <summary>Novedades · {RELEASE_NOTES[0]!.date}</summary>

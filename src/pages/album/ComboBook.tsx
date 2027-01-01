@@ -12,7 +12,7 @@ export function ComboBook({ onOpen }: { readonly onOpen: (card: CardDefinition) 
   const combos = useKeepsakes((state) => state.combos)
   const { rail, edges, measure, walk } = useRail()
   return (
-    <section id="combinaciones" className={hall.hall} aria-labelledby="cuaderno-combinaciones" data-testid="combinaciones">
+    <section className={hall.hall} aria-labelledby="cuaderno-combinaciones" data-testid="combinaciones">
       <header className={hall.header}>
         <div>
           <h2 id="cuaderno-combinaciones">Cuaderno de combinaciones</h2>

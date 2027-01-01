@@ -1,0 +1,11 @@
+.start { position: absolute; top: 0; left: 0; width: 1px; height: 110vh; pointer-events: none; visibility: hidden; }
+.up {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40; display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 18px 0 13px;
+  border: 1px solid #e9c46a; border-radius: 999px; background: #0b0e18f0; box-shadow: 0 8px 26px #000a; color: #ffe3a0; font: 700 14px var(--display);
+  cursor: var(--cursor-press, pointer); animation: surface .22s ease-out both; transition: background .2s ease, color .2s ease;
+}
+.up svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.up:hover { background: #e9c46a; color: #1d1407; }
+.up:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 3px; }
+@keyframes surface { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .up { animation: none; } }

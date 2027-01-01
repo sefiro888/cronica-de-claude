@@ -17,30 +17,31 @@
 .secondary:hover { background: #d1ae741c; border-color: #d8b477; transform: translateY(-2px); }
 .resume { font-size: 14.5px; line-height: 1.6; color: #ddc9a7; }
 .resume a { color: #fff0cc; text-underline-offset: 3px; text-decoration: underline; }
-.sectionHeader { padding: 78px max(28px, 7vw) 55px; display: flex; justify-content: space-between; align-items: end; gap: 24px; background: radial-gradient(ellipse at 50% 100%, #20303565, transparent 75%); }
-.sectionHeader h2 { font: 400 clamp(32px, 3.4vw, 52px)/1.1 var(--display); margin: 18px 0 0; letter-spacing: -.025em; }
-.sectionHeader p { color: #aab8bd; font-size: 14.5px; line-height: 1.8; margin: 0; }
-.atlas { scroll-margin-top: 85px; }
-.realm { position: relative; min-height: 660px; isolation: isolate; display: flex; flex-direction: column; justify-content: end; scroll-margin-top: 88px; border-bottom: 1px solid #c8b17d36; }
-.realmShade { position: absolute; inset: 0; background: linear-gradient(90deg, #081019ed, #08101972 42%, #08101905 75%), linear-gradient(0deg, #080e16f2 0%, #080e161a 58%, #080e1630 100%); }
-.realmIntro { position: relative; z-index: 2; max-width: 570px; padding: 64px max(28px, 7vw) 0; box-sizing: content-box; }
-.chapterNumber { display: block; margin-bottom: 22px; font: 400 17px var(--display); color: var(--realm-color); letter-spacing: 0.06em; }
-.chapterNumber::after { content: ''; display: inline-block; vertical-align: middle; width: 72px; height: 1px; margin-left: 17px; background: linear-gradient(90deg, var(--realm-color), transparent); }
-.realmIntro .eyebrow { color: var(--realm-color); }
-.realmIntro h3 { font: 400 clamp(35px, 3.6vw, 56px)/1.08 var(--display); letter-spacing: -.025em; max-width: 430px; margin: 18px 0; text-wrap: balance; }
-.realmIntro p { max-width: 390px; color: #c0c9ca; font-size: 14.5px; line-height: 1.85; }
-.factions { list-style: none; padding: 35px max(28px, 7vw) 42px; margin: 0; display: grid; grid-template-columns: repeat(var(--faction-count), minmax(0, 1fr)); gap: 10px; position: relative; z-index: 2; }
-@media (min-width: 720px) {
-  .realm:has(.factions > li:nth-child(7)) .factions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  /* Siete facciones: cuatro arriba y tres más anchas abajo, sin dejar hueco. */
-  .realm:has(.factions > li:nth-child(7):last-child) .factions { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .factions:has(> li:nth-child(7):last-child) > li { grid-column: span 3; }
-  .factions:has(> li:nth-child(7):last-child) > li:nth-child(n + 5) { grid-column: span 4; }
-}
+.sectionHeader { padding: 44px max(28px, 7vw) 24px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.sectionHeader h2 { font: 400 clamp(30px, 3.1vw, 46px)/1.1 var(--display); margin: 10px 0 0; letter-spacing: -.025em; }
+.sectionHeader p { color: #aab8bd; font-size: 14.5px; line-height: 1.7; margin: 0; }
+/* Las puertas de los territorios: cerradas ocupan una franja; abiertas, su pintura entera. */
+.atlas { scroll-margin-top: 85px; padding-bottom: 46px; background: radial-gradient(ellipse at 50% 0%, #20303565, transparent 65%); }
+.atlas > section { padding: 0 max(28px, 7vw); }
+.peoples { display: flex; flex-wrap: wrap; align-items: center; gap: 5px clamp(3px, .34vw, 6px); }
+/* Los nueve de una fila, también a 975. */
+.peoples > span { --sigil-size: clamp(15px, 1.6vw, 24px); }
+.peoples b { flex-basis: 100%; color: #d9d2c0; font-weight: 600; }
+.realm { position: relative; isolation: isolate; overflow: hidden; padding: 22px 20px 20px; border: 1px solid color-mix(in srgb, var(--realm-color) 46%, transparent); border-radius: 14px; }
+.realmShade { position: absolute; inset: 0; background: linear-gradient(90deg, #081019d9, #08101959 46%, #08101914 78%), linear-gradient(0deg, #080e16d9 0%, #080e1626 70%); }
+.realmIntro { position: relative; z-index: 2; max-width: 680px; text-wrap: balance; margin: 0 0 18px; color: #e9e4d6; font-size: 16px; line-height: 1.6; text-shadow: 0 1px 10px #000; }
+/* Filas siempre completas: con nueve pueblos sobraba uno solo en la última. */
+.factions { --across: 4; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); gap: 10px; position: relative; z-index: 2; }
+.factions[data-count='6'] { --across: 3; }
+.factions[data-count='7'] { --across: 12; }
+.factions[data-count='7'] > li { grid-column: span 3; }
+.factions[data-count='7'] > li:nth-child(n + 5) { grid-column: span 4; }
+.factions[data-count='9'] { --across: 3; }
+@media (min-width: 1300px) { .factions[data-count='6'] { --across: 6; } .factions[data-count='9'] { --across: 20; } .factions[data-count='9'] > li { grid-column: span 4; } .factions[data-count='9'] > li:nth-child(n + 6) { grid-column: span 5; } }
 .factions > li { min-width: 0; }
-.faction { position: relative; display: flex; align-items: end; height: 210px; overflow: hidden; border-bottom: 2px solid #c9b78b70; background: #17232c; transition: border-color .25s, translate .25s; }
+.faction { position: relative; display: flex; align-items: end; height: calc(clamp(168px, 20vh, 220px) * var(--text-scale, 1)); overflow: hidden; border-bottom: 2px solid #c9b78b70; background: #17232c; transition: border-color .25s, translate .25s; }
 .faction > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .6s; }
-.faction::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #07101bf5 0%, #07101bba 27%, transparent 75%); }
+.faction::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #07101bf5 0%, #07101bc4 36%, transparent 84%); }
 .faction:hover, .faction:focus-visible { border-color: var(--realm-color); translate: 0 -5px; }
 .faction:hover > img { transform: scale(1.055); }
 .factionText { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 9px; width: 100%; padding: 16px; }
@@ -49,31 +50,30 @@
 .factionArrow { color: var(--realm-color); font-size: 20px; }
 /* Con la letra agrandada, la flecha le quitaba al nombre el hueco que necesita. */
 @media (max-width: 1400px) { :global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .factionArrow { display: none; } :global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .factionText { grid-template-columns: auto 1fr; } }
-.towerCallout { min-height: 650px; position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; }
-.calloutShade { position: absolute; inset: 0; background: linear-gradient(90deg, #070f1af5 0%, #070f1ad9 22%, #070f1a65 48%, transparent 78%), linear-gradient(0deg, #0b1117, transparent 18%); }
-.calloutContent { position: relative; z-index: 2; padding: 80px max(28px, 7vw); max-width: 740px; }
-.calloutContent h2 { font: 400 clamp(36px, 4.3vw, 66px)/1.08 var(--display); letter-spacing: -.025em; margin: 24px 0; }
-.calloutContent p { font-size: 14px; line-height: 1.9; color: #bac4c9; max-width: 360px; margin: 0 0 30px; }
-.calloutSeal { position: absolute; right: 7%; bottom: 60px; font: 400 48px var(--display); color: #f3e1ba; text-align: center; text-shadow: 0 2px 20px #000; }
-.calloutSeal span { display: block; font: 13px system-ui, sans-serif; letter-spacing: 0.06em; margin-top: 10px; }
+/* Torre y Liga ya tienen su puerta arriba: aquí comparten una franja, no dos pantallas. */
+.callouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #e9c78033; }
+.towerCallout { min-height: 372px; position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; }
+.calloutShade { position: absolute; inset: 0; background: linear-gradient(90deg, #070f1aeb 0%, #070f1ac2 36%, #070f1a59 64%, transparent 92%), linear-gradient(0deg, #0b1117, transparent 18%); }
+.calloutContent { position: relative; z-index: 2; padding: 34px max(24px, 3.4vw); max-width: 600px; }
+.callouts h2 { font: 400 clamp(27px, 2.9vw, 46px)/1.1 var(--display); letter-spacing: -.02em; margin: 14px 0; }
+.callouts p { font-size: 14px; line-height: 1.7; color: #c3ccd0; max-width: 340px; margin: 0 0 20px; }
 .leagueCallout {
-  position: relative; display: grid; justify-items: center; gap: 14px; padding: 70px 24px 74px; text-align: center; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 0%, #e9c78026, transparent 60%), linear-gradient(180deg, #0b1117, #121722 60%, #0d131b);
-  border-top: 1px solid #e9c78033;
+  position: relative; isolation: isolate; display: grid; align-content: center; justify-items: start; overflow: hidden; padding: 34px max(24px, 3.4vw);
+  background: radial-gradient(circle at 84% 34%, #e9c7803d, transparent 46%), linear-gradient(180deg, #0d131b, #141a26 60%, #0d131b); border-left: 1px solid #e9c78033;
 }
-.leagueCallout h2 { margin: 0; font: 400 clamp(32px, 3.6vw, 54px)/1.1 var(--display); letter-spacing: -.02em; }
-.leagueCallout p { margin: 0; max-width: 520px; color: #bac4c9; font-size: 14px; line-height: 1.8; }
-.leagueCallout .leagueStatus { color: #ffe7a8; font-weight: 600; }
-.leagueCup { width: clamp(190px, 17vw, 320px); height: auto; margin-bottom: -6px; filter: drop-shadow(0 26px 30px #000c) drop-shadow(0 0 60px #ffcf5e59); }
-.leagueSigils { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 620px; margin-bottom: 8px; }
-.leagueSigils > * { width: 30px; height: 30px; opacity: .85; filter: drop-shadow(0 0 6px #0009); animation: sigilRise 600ms ease-out both; }
+.callouts .leagueStatus { margin-top: -10px; color: #ffe7a8; font-weight: 600; }
+.leagueCup { position: absolute; z-index: -1; top: 20px; right: max(14px, 2vw); width: clamp(150px, 15vw, 270px); height: auto; filter: drop-shadow(0 20px 24px #000c) drop-shadow(0 0 44px #ffcf5e4d); }
+/* El texto deja libre el sitio de la copa; los emblemas pasan por debajo de los dos. */
+.leagueCallout > :is(h2, p) { max-width: min(340px, 62%); }
+.leagueSigils { display: flex; flex-wrap: wrap; gap: 6px 7px; max-width: 414px; margin-top: 22px; }
+.leagueSigils > * { --sigil-size: 21px; opacity: .85; animation: sigilRise 600ms ease-out both; }
 .leagueSigils > *:nth-child(odd) { animation-delay: 80ms; }
 @keyframes sigilRise { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .leagueSigils > * { animation: none; } }
-.closing { padding: 55px 20px 65px; text-align: center; background: radial-gradient(ellipse at top, #243439, #101921 70%); }
-.closing > span { color: #e1bf83; font-size: 28px; }
-.closing p { color: #e6ded0; font: 400 24px var(--display); }
-@media (min-width: 1900px) { .realm { min-height: 770px; } .faction { height: 260px; } .heroContent { width: 660px; } }
+.closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; padding: 30px 20px; background: radial-gradient(ellipse at top, #243439, #101921 70%); }
+.closing > span { color: #e1bf83; font-size: 22px; }
+.closing p { margin: 0; color: #e6ded0; font: 400 22px var(--display); }
+@media (min-width: 1900px) { .heroContent { width: 660px; } }
 @media (max-width: 1100px) {.factionText { padding: 12px; column-gap: 5px; } .factionText strong { font-size: 21px; } .factionText small { font-size: 12px; } .heroContent { margin-left: 5%; }}
 @media (max-width: 720px) {
   .hero { min-height: 700px; min-height: min(790px, calc(100svh - 105px)); align-items: end; }
@@ -89,12 +89,7 @@
   .sectionHeader { display: block; padding: 42px 23px 30px; }
   .sectionHeader h2 { font-size: 33px; margin: 13px 0 18px; }
   .sectionHeader p { font-size: 11px; }
-  .realm { min-height: 0; }
   .realmShade { background: linear-gradient(0deg, #0c151ff7 15%, #0c151fce 50%, #0c151f30), linear-gradient(90deg, #081019a6, transparent); }
-  .realmIntro { padding: 155px 23px 0; }
-  .realmIntro h3 { font-size: 37px; max-width: 320px; }
-  .realmIntro p { font-size: 12px; }
-  .chapterNumber { margin-bottom: 15px; }
   .factions { padding: 25px 16px 30px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .faction { height: 190px; }
   .factionText { padding: 11px 9px; }
@@ -109,7 +104,6 @@
   .calloutContent { padding: 280px 23px 50px; }
   .calloutContent h2 { font-size: 39px; }
   .calloutContent p { font-size: 12px; }
-  .calloutSeal { display: none; }
   .closing p { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .faction:hover, .primary:hover, .secondary:hover { transform: none; translate: none; } .faction:hover > img { transform: none; } }

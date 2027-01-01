@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { cardStoryState } from '../game/cardStories'
 import { useSearchParams } from 'react-router-dom'
 import { Card, CardInspector, GlossaryPanel } from '../components'
@@ -11,9 +11,10 @@ import { CardComparison } from '../components/CardComparison'
 import { ForgeDialog } from '../components/ForgeDialog'
 import { LockedCard } from '../components/LockedCard'
 import { ModeHero } from '../components/ModeHero'
+import { Pager } from '../components/Pager'
 import { factionDiscoveryProgress, isCardDiscovered, useCollection } from '../store/collection'
 import { usePreferences } from '../store/preferences'
-import { FACTION_LABELS, KEYWORD_LABELS, RARITY_LABELS, TYPE_LABELS, totalCost } from '../utils/cardLabels'
+import { FACTION_LABELS, KEYWORD_LABELS, RARITY_LABELS, TYPE_LABELS, shortFactionName, totalCost } from '../utils/cardLabels'
 import { withBase } from '../utils/assets'
 import { essenceArt } from '../utils/essences'
 import styles from './GalleryPage.module.css'
@@ -40,8 +41,12 @@ const RARITY_ORDER: Readonly<Record<Rarity, number>> = { common: 0, uncommon: 1,
 
 const FACTION_TABS: readonly FilterValue<FactionId>[] = ['all', ...FACTION_IDS]
 
-/** Cartas que se pintan de cada tanda: montar las 1387 de golpe congelaba la página. */
-const BATCH = 60
+/**
+ * Cartas por página. Antes se iban añadiendo solas al bajar y la Galería no
+ * tenía fondo: ni se sabía cuánto faltaba ni se podía volver a una carta vista.
+ * Veinticuatro son filas enteras con tres columnas y con cuatro.
+ */
+const CARDS_PER_PAGE = 24
 
 export function GalleryPage() {
   const [query, setQuery] = useState('')
@@ -125,18 +130,14 @@ export function GalleryPage() {
 
   const knownCards = useMemo(() => ordered.filter((card) => isCardDiscovered(card.id, owned)), [ordered, owned])
 
-  // La tanda visible vuelve a empezar al cambiar de filtro u orden.
-  const [batch, setBatch] = useState<{ readonly list: readonly CardDefinition[]; readonly count: number }>({ list: ordered, count: BATCH })
-  const shown = batch.list === ordered ? batch.count : BATCH
-  const showMore = useCallback(() => setBatch((current) => ({ list: ordered, count: (current.list === ordered ? current.count : BATCH) + BATCH })), [ordered])
-  const sentinel = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const target = sentinel.current
-    if (!target || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) showMore() }, { rootMargin: '900px' })
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [showMore, shown])
+  // Se vuelve a la primera página al cambiar de filtro u orden.
+  const [turned, setTurned] = useState<{ readonly list: readonly CardDefinition[]; readonly page: number }>({ list: ordered, page: 0 })
+  const page = turned.list === ordered ? turned.page : 0
+  const pageCount = Math.ceil(ordered.length / CARDS_PER_PAGE)
+  const cards = useRef<HTMLElement>(null)
+  const turnTo = (next: number) => { setTurned({ list: ordered, page: next }); cards.current?.scrollIntoView({ block: 'start' }) }
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const activeFilters = [type, rarity, cost, keyword, discoveryFilter].filter((value) => value !== 'all').length + (sort === 'collection' ? 0 : 1)
 
   // Recuento por rareza sobre las cartas visibles: da a la galería aire de álbum.
   const rarityCounts = useMemo(() => {
@@ -151,32 +152,30 @@ export function GalleryPage() {
       <p>Cada criatura, hechizo y ruina de los 30 pueblos. Pulsa una carta para verla en su mundo.</p>
     </ModeHero>
     <div className={styles.page}>
-      {/* El rótulo se deriva de las cartas: decía «NEX-01 · Despertar» a mano y
-          dejó de ser cierto en cuanto llegó la segunda oleada. */}
-      <header className={styles.header}>
-        <div className={styles.count}><strong>{filtered.length}</strong> de {CARDS.length} diseños</div>
-        <div className={styles.headerActions}>
-          <button
-            type="button"
-            className={styles.headerButton}
-            aria-pressed={onlyFavorites}
-            onClick={() => setOnlyFavorites((v) => !v)}
-          >
-            {onlyFavorites ? '★ Favoritas' : '☆ Favoritas'} ({favoriteCards.length})
-          </button>
-          <button
-            type="button"
-            className={styles.headerButton}
-            aria-pressed={compareMode}
-            onClick={() => { setCompareMode((v) => !v); setCompareIds([]) }}
-          >
-            ⚖ {compareMode ? 'Salir de comparar' : 'Comparar'}
-          </button>
-          <button type="button" className={styles.headerButton} onClick={() => setGlossaryOpen(true)}>Glosario</button>
-        </div>
-      </header>
-      <div className={styles.filters}>
+      <div className={styles.tools}>
         <input className={styles.search} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por nombre, regla o historia…" aria-label="Buscar cartas" />
+        <button type="button" className={styles.headerButton} aria-expanded={filtersOpen} aria-controls="filtros" onClick={() => setFiltersOpen((v) => !v)}>
+          Filtros{activeFilters > 0 && ` (${activeFilters})`} <svg className={styles.chevron} viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+        </button>
+        <button
+          type="button"
+          className={styles.headerButton}
+          aria-pressed={onlyFavorites}
+          onClick={() => setOnlyFavorites((v) => !v)}
+        >
+          {onlyFavorites ? '★ Favoritas' : '☆ Favoritas'} ({favoriteCards.length})
+        </button>
+        <button
+          type="button"
+          className={styles.headerButton}
+          aria-pressed={compareMode}
+          onClick={() => { setCompareMode((v) => !v); setCompareIds([]) }}
+        >
+          ⚖ {compareMode ? 'Salir de comparar' : 'Comparar'}
+        </button>
+        <button type="button" className={styles.headerButton} onClick={() => setGlossaryOpen(true)}>Glosario</button>
+      </div>
+      <div id="filtros" className={styles.filters} hidden={!filtersOpen}>
         <select className={styles.select} value={type} onChange={(event) => setType(event.target.value as FilterValue<CardType>)} aria-label="Filtrar por tipo"><option value="all">Todos los tipos</option>{CARD_TYPES.map((value) => <option key={value} value={value}>{TYPE_LABELS[value]}</option>)}</select>
         <select className={styles.select} value={rarity} onChange={(event) => setRarity(event.target.value as typeof rarity)} aria-label="Filtrar por rareza"><option value="all">Toda rareza</option>{RARITIES.map((value) => <option key={value} value={value}>{RARITY_LABELS[value]}</option>)}<option value="legend">Leyendas de cada pueblo</option></select>
         <select className={styles.select} value={cost} onChange={(event) => setCost(event.target.value)} aria-label="Filtrar por coste"><option value="all">Cualquier coste</option><option value="0-2">Coste 0–2</option><option value="3-4">Coste 3–4</option><option value="5+">Coste 5+</option></select>
@@ -189,10 +188,11 @@ export function GalleryPage() {
       <div className={styles.factionTabs}>{FACTION_TABS.map((value) => 
         <button key={value} type="button" className={styles.factionTab} data-active={faction === value} aria-pressed={faction === value} style={value === 'all' ? undefined : { '--accent': FACTION_BY_ID[value].accentColor } as CSSProperties} onClick={() => setFaction(value)}>
           {value !== 'all' && <img src={withBase(essenceArt(value))} alt="" loading="lazy" decoding="async" draggable={false} />}
-          {value === 'all' ? 'Todas las facciones' : FACTION_LABELS[value]}
+          {value === 'all' ? 'Todas' : shortFactionName(value)}
         </button>
       )}</div>
       <div className={styles.collectionBar} aria-label="Recuento por rareza">
+        <span className={styles.count} aria-live="polite"><strong>{filtered.length}</strong> de {CARDS.length} diseños</span>
         {RARITIES.map((value) => (
           <span key={value} className={styles.collectionStat} data-rarity={value}>
             <RarityGem rarity={value} compact />
@@ -219,7 +219,7 @@ export function GalleryPage() {
           {compareIds.length > 0 && <CardComparison ids={compareIds} />}
         </section>
       )}
-      <section className={styles.grid} aria-live="polite">{ordered.slice(0, shown).map((card) => isCardDiscovered(card.id, owned) ? (
+      <section ref={cards} className={styles.grid} aria-label="Cartas">{ordered.slice(page * CARDS_PER_PAGE, (page + 1) * CARDS_PER_PAGE).map((card) => isCardDiscovered(card.id, owned) ? (
         <Card
           key={card.id}
           card={card}
@@ -235,7 +235,7 @@ export function GalleryPage() {
           onInspect={setInspected}
         />
       ) : <LockedCard key={card.id} card={card} className={styles.lockedCard!} onSelect={() => setInspected(card)} />)}{filtered.length === 0 && <div className={styles.empty}>Ninguna carta coincide con estos filtros.</div>}</section>
-      {shown < ordered.length && <div ref={sentinel} className={styles.more}><button type="button" className={styles.headerButton} onClick={showMore}>Ver más cartas</button></div>}
+      <Pager label="Páginas de la galería" page={page} count={pageCount} onPage={turnTo} />
       {shownCard && !isCardDiscovered(shownCard.id, owned) && <ForgeDialog card={shownCard} onClose={closeInspector} />}
       <CardInspector customizable extra={shownCard && <CardDiary card={shownCard} />} card={shownCard && isCardDiscovered(shownCard.id, owned) ? shownCard : null} onClose={closeInspector} navigation={cardWalk(knownCards, shownCard, setInspected)} playRecord={shownCard ? cardStatLine(cardStats[shownCard.id]) : undefined} story={shownCard ? cardStoryState(shownCard.id, cardStats[shownCard.id]?.played ?? 0) : undefined} />
       {glossaryOpen && <GlossaryPanel onClose={() => setGlossaryOpen(false)} />}
