@@ -28,7 +28,7 @@ Raptor emplumado · 4/3
   «Golpe veloz. Manada.»
 
 Lohuecosuco de la orilla · 3/4
-  «La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
+  «Cepo: la primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
   se acerca una enemiga, se acerca una enemiga+ → cerca.vida -2, cerca.stunned +2
 
 Europejara de cresta · 2/2
@@ -163,7 +163,7 @@ Xiphactinus · Fauces de Plata · 5/3
   mata, mata+ → yo.vida +2
 
 Parapuzosia · Espiral Ancestral · 1/5
-  «La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
+  «Finta: la primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
   sufre → yo.vida +6, yo.x +1, cerca.vida +1
   sufre+ → yo.vida +6, yo.y +1, cerca.vida +1
   muere → yo aparece con 1/1 en 4,5, cerca.vida +1, tu.descarte -1
@@ -199,11 +199,11 @@ Cazadores Tras la Niebla · hechizo
   «Elige una unidad enemiga. Cada Cazador aliado adyacente a ella le inflige daño igual a su Ataque.»
 
 Cícada de Alas Ámbar · 1/1
-  «Cuando es destruida, roba 1 carta.»
+  «Legado: cuando es destruida, roba 1 carta.»
   muere, muere+ → tu.mano +1, tu.mazo -1
 
 El Cielo Antes del Silencio · estructura 7
-  «Al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  «Al entrar en juego, inflige 3 de daño a la unidad enemiga con más Ataque. Hostigar: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
   entra, entra+ → cerca.vida -3
   entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
   fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
@@ -222,7 +222,7 @@ Lluvia Sobre las Huellas · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, cerca.freno +1, lado.freno +1, lejos.freno +1
 
 Mamífero Bajo la Raíz · 1/2
-  «La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
+  «Finta: la primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
   sufre → yo.vida +6, yo.x +1, cerca.vida +1
   sufre+ → yo.vida +6, yo.y +1, cerca.vida +1
   muere → yo aparece con 1/1 en 4,5, cerca.vida +1, tu.descarte -1
@@ -233,7 +233,7 @@ Manada del Valle Húmedo · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige ally-shield +1, aliada.shielded +2, otra.shielded +2
 
 Nido Sobre la Caliza · estructura 5
-  «Al final de tu turno, cura 1 a la unidad aliada más herida. Tus unidades entran en juego con +1 de Vida.»
+  «Bálsamo: al final de tu turno, cura 1 a la unidad aliada más herida. Crianza: tus unidades entran en juego con +1 de Vida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
   refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
 
@@ -241,11 +241,11 @@ Paso del Sumidero Fósil · estructura 6
   «Tus unidades que empiezan su turno adyacentes a esta estructura tienen +1 de Movimiento.»
 
 Pastor de los Huevos Verdes · 1/4
-  «Al entrar en juego, una unidad aliada gana escudo 2.»
+  «Amparo: al entrar en juego, una unidad aliada gana escudo 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
 
 Pterosaurio Sobre el Sumidero · 2/3
-  «Al entrar en juego, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Refugio de las Crías · hechizo
@@ -253,7 +253,7 @@ Refugio de las Crías · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +2, tu.nexo +1
 
 Resina de la Era Antigua · estructura 5
-  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  «Hostigar: al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
   comienzo, comienzo+ → cerca.vida -1
 
 Saurio de Placas Ocres · 3/6

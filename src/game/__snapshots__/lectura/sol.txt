@@ -12,7 +12,7 @@ Portador del Cuchillo · 3/3
   entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, elige enemy-damage +1, tu.descarte +1, tu.sol +1, rival.descarte +1
 
 Tejedora de Plumas · 1/4
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
 
 Sacerdote del Templo Mayor · 2/5
@@ -85,16 +85,16 @@ Templo Mayor · estructura 7
   fin+, fin con la mano llena+ → rival.nexo -2
 
 Piedra del Sol · estructura 6
-  «Tu Cuenta del Sol empieza en 2. Al final de tu turno, escruta 1.»
+  «Tu Cuenta del Sol empieza en 2. Clarividencia: al final de tu turno, escruta 1.»
   entra, entra entre moribundas → tu.sol +2
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.escruta +1
 
 Juego de Pelota · estructura 5
-  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  «Puntería: cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
   tira una aliada, tira una aliada+ → cerca.vida -1
 
 Calzada de la Laguna · estructura 5
-  «Al final de tu turno, cura 2 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Chinampa Flotante · estructura 4
@@ -102,7 +102,7 @@ Chinampa Flotante · estructura 4
   fin, fin+ → tu.mano +1, tu.mazo -1
 
 Armadillo del Día que Falta · 1/4
-  «Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  «Guardia. Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
 
 Calendario Que Pierde Un Día · hechizo
@@ -120,7 +120,7 @@ Cinco Rayos, Un Solo Ocaso · hechizo
   entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, tu.sol +1, rival.descarte +1
 
 Cóndor de las Cinco Sombras · 3/3
-  «Volador. Inflige 1 de daño adicional a las unidades ya dañadas.»
+  «Volador. Saña: inflige 1 de daño adicional a las unidades ya dañadas.»
   ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
 
 Coyote del Último Calendario · 3/3
@@ -128,7 +128,7 @@ Coyote del Último Calendario · 3/3
   sacrificada, sacrificada+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Cuenta Atrás del Disco · estructura 4
-  «Tu Cuenta del Sol empieza en 2. Al final de tu turno, escruta 1.»
+  «Tu Cuenta del Sol empieza en 2. Clarividencia: al final de tu turno, escruta 1.»
   entra, entra entre moribundas → tu.sol +2
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.escruta +1
 
@@ -138,7 +138,7 @@ Eclipse de la Plaza Vacía · hechizo
   entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1
 
 Itzel, Tallador del Amanecer · 2/4
-  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  «Planos: al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Jaguar del Eclipse Parcial · 4/3

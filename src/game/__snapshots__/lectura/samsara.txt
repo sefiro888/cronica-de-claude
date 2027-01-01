@@ -26,7 +26,7 @@ Rakshasa de la Noche · 5/4
   entra+, entra entre moribundas+ → rival.mano -1, rival.descarte +1
 
 Vaca de la Abundancia · 0/6
-  «Guardia. Al final de tu turno, cura 2 a tu Nexo.»
+  «Guardia. Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Avatar del Jabalí · 6/6
@@ -90,11 +90,11 @@ Pira del Ghat · estructura 4
   baja una con Renacer, baja una con Renacer+ → tu.coste de lo que vuelve -1
 
 Estanque de Loto · estructura 5
-  «Al final de tu turno, cura 2 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Columna del Edicto · estructura 5
-  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  «Puntería: cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
   tira una aliada, tira una aliada+ → cerca.vida -1
 
 Montaña Batida · estructura 7
@@ -111,7 +111,7 @@ Caballo de las Huellas Invertidas · 3/4
   muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +3, tu.mejora en mano +101
 
 Ciervo de Astas Renacidas · 4/5
-  «Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez. Al entrar en juego, una unidad aliada gana escudo 1.»
+  «Renacer 1: al ser destruida, vuelve a tu mano con +1/+1 permanentes. Solo una vez. Amparo: al entrar en juego, una unidad aliada gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
   muere → tu.mano +1, tu.coste de lo que vuelve +4, tu.mejora en mano +101, tu.descarte -1
   muere+ → tu.mano +1, tu.descarte -1, tu.coste de lo que vuelve +4, tu.mejora en mano +101
@@ -147,7 +147,7 @@ La Campana del Renacer · estructura 5
   baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +2
 
 Polilla de la Segunda Luz · 1/2
-  «Volador. Cuando es destruida, roba 1 carta.»
+  «Volador. Legado: cuando es destruida, roba 1 carta.»
   muere, muere+ → tu.mano +1, tu.mazo -1
 
 Loto de las Dos Ausencias · estructura 4

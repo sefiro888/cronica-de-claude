@@ -11,7 +11,7 @@ Devorador Entrópico · 3/4
   cae la torre+ → yo.vida +17
 
 Leviatán Abismal · 6/5
-  «Impulso. Cuando ataca, empuja 1 casilla hacia atrás a las unidades enemigas adyacentes al objetivo.»
+  «Impulso. Empellón: cuando ataca, empuja 1 casilla hacia atrás a las unidades enemigas adyacentes al objetivo.»
   ataca, ataca+, mata, mata+, asalta, asalta+ → lado.y -1
 
 Aniquilación del Vacío · hechizo
@@ -23,7 +23,7 @@ Paradoja del Vacío · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.movida -1, aliada.atacó -1
 
 Horror Abisal · 2/2
-  «Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  «Lastre: cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
   ataca, ataca+, tira de lejos, tira de lejos+, nexo, nexo+ → cerca.freno +1, lado.freno +1, lejos.freno +1
   mata, mata+, asalta, asalta+ → lado.freno +1, lejos.freno +1
   acorrala a una sola, acorrala a una sola+ → cerca.freno +1
@@ -33,7 +33,7 @@ Heraldo de la Fractura · 2/2
   entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
 
 Portal Inestable · estructura 4
-  «La primera vez que recibe daño cada turno, lo reduce en 1.»
+  «Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   sufre, sufre+ → yo.vida +1
 
 Colapso Dimensional · hechizo
@@ -74,14 +74,14 @@ Ballena Cósmica del Horizonte Invertido · 6/8
   entra, entra+, entra entre moribundas, entra entre moribundas+ → aliada.freno -1, otra.freno -1, tu.mano +1, tu.mazo -1
 
 Cangrejo del Portal Incompleto · 2/4
-  «La primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
+  «Finta: la primera vez por turno que la atacan, esquiva el golpe desplazándose a una casilla libre adyacente, si puede.»
   sufre → yo.vida +6, yo.x +1, cerca.vida +2
   sufre+ → yo.vida +6, yo.y +1, cerca.vida +2
   muere → yo aparece con 2/1 en 4,5, cerca.vida +2, tu.descarte -1
   muere+ → yo aparece con 2/1 en 3,6, cerca.vida +2, tu.descarte -1
 
 Darek, Anclador de Grietas · 3/5
-  «Al entrar en juego, una unidad aliada gana escudo 2. No puede ser empujada.»
+  «Amparo: al entrar en juego, una unidad aliada gana escudo 2. Inamovible: no puede ser empujada.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
   la empujan, la empujan+ → yo.y -2
 
@@ -90,7 +90,7 @@ Desvío de la Última Casilla · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, tu.escruta +1, aliada.y -2
 
 Escarabajo de los Umbrales · 1/3
-  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  «Bravura: cuando ataca, gana +1 Ataque durante ese combate.»
   ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
   nexo, nexo+ → rival.nexo -1
 
@@ -99,7 +99,7 @@ Intercambio de Horizontes · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, aliada.y -2, otra.y -2, tu.mano +1, tu.mazo -1
 
 La Biblioteca sin Arriba · estructura 5
-  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  «Trueque: al final de tu turno, roba 1 carta y descarta 1 carta.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
 
 Lobo de Geometría Rota · 4/3
@@ -107,7 +107,7 @@ Lobo de Geometría Rota · 4/3
   carga y ataca, carga y ataca+ → yo.puede andar +1, yo.movida -1
 
 Mantis del Borde Violeta · 3/2
-  «Perforar. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
+  «Perforar. Arenga: cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
   ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → aliada.ataque +1
 
 Medusa del Vacío entre Portales · 4/5
@@ -115,7 +115,7 @@ Medusa del Vacío entre Portales · 4/5
   ataca, ataca+, mata, mata+, asalta, asalta+ → lado.vida -1
 
 Milun, Mensajero del Vacío · 3/4
-  «Golpe veloz. La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  «Golpe veloz. Rapiña: la primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
   mata, mata+ → tu.mano +1, tu.mazo -1
 
 Narek, Topógrafo del Hueco · 2/5
@@ -135,11 +135,11 @@ Pliegue de la Salida · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada cae, tu.mano +1, tu.coste de lo que vuelve +1, tu.mejora en mano +101
 
 Puente al Otro Lado de Sí Mismo · estructura 6
-  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  «Maniobra: al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
   comienzo, comienzo+ → elige move +1, aliada.y -1
 
 Puertas Gemelas entre Estaciones · estructura 6
-  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   comienzo, comienzo+ → aliada.freno -1, otra.freno -1
 
 Reflejo Adelantado del Vacío · hechizo
@@ -148,6 +148,6 @@ Reflejo Adelantado del Vacío · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +1, aliada.movida -1
 
 Rokan, el que Mide el Portal · 2/4
-  «Al entrar en juego, escruta 1. Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  «Augurio: al entrar en juego, escruta 1. Empellón: cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
   ataca, ataca+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.y -1

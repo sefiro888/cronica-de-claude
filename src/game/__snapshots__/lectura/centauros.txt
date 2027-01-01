@@ -1,25 +1,25 @@
 Rastreador de las Hierbas · 2/3
-  «Al entrar, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Guardián de las Tiendas · 2/5
-  «Guardia. Al entrar, otra unidad aliada adyacente gana escudo 1.»
+  «Guardia. Amparo: al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Sanador del Rebaño · 1/4
-  «Al entrar, cura 3 a otra unidad aliada.»
+  «Bálsamo: al entrar en juego, cura 3 a otra unidad aliada.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +3
 
 Vigía del Horizonte · 2/3
-  «Al entrar, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Constructor de Estandartes · 2/3
-  «Al entrar, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  «Brío: al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
 
 Heraldo de las Tribus · 3/4
-  «Al entrar, tus otras unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al entrar en juego, tus otras unidades ganan +1 Movimiento hasta el final del turno.»
   entra, entra entre moribundas → aliada.freno -1, otra.freno -1
   entra+, entra entre moribundas+ → aliada.freno -1, otra.freno -1, muro.freno -1
 
@@ -71,7 +71,7 @@ Tienda del Sanador · estructura 4
   comienzo, comienzo+ → elige ally-heal +1, aliada.vida +1
 
 Mirador de la Llanura · estructura 4
-  «Al comienzo de tu turno, escruta 1.»
+  «Clarividencia: al comienzo de tu turno, escruta 1.»
   comienzo, comienzo+ → tu.escruta +1
 
 Corral de la Caravana · estructura 4
@@ -83,7 +83,7 @@ Círculo de los Ancianos · estructura 4
   comienzo+ → tu.mano +1, tu.mazo -1
 
 Refugio del Horizonte · estructura 6
-  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   comienzo → aliada.freno -1, otra.freno -1
   comienzo+ → aliada.freno -1, otra.freno -1, muro.freno -1
 
@@ -119,7 +119,7 @@ Alarma de la Caravana · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.shielded +1, otra.shielded +1, muro.shielded +1
 
 Ave de la Ruta Perdida · 1/2
-  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  «Brío: al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
 
 Caravana de las Pieles Azules · estructura 6
@@ -127,7 +127,7 @@ Caravana de las Pieles Azules · estructura 6
   comienzo+ → tu.mano +1, tu.mazo -1
 
 Cauce de los Dos Vados · estructura 5
-  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   comienzo → aliada.freno -1, otra.freno -1
   comienzo+ → aliada.freno -1, otra.freno -1, muro.freno -1
 
@@ -162,11 +162,11 @@ Maela, Tejedora de Rutas · 1/4
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1, tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Mapa de las Estaciones · estructura 4
-  «Al comienzo de tu turno, escruta 1.»
+  «Clarividencia: al comienzo de tu turno, escruta 1.»
   comienzo, comienzo+ → tu.escruta +1
 
 Niala, Herbolaria de Tienda · 1/3
-  «Al entrar en juego, cura 2 a otra unidad aliada.»
+  «Bálsamo: al entrar en juego, cura 2 a otra unidad aliada.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +2
 
 Onar, Guardián del Rebaño · 2/5
@@ -174,7 +174,7 @@ Onar, Guardián del Rebaño · 2/5
   carga y ataca, carga y ataca+ → yo.shielded +1
 
 Piedras del Antiguo Pacto · estructura 6
-  «Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  «Bálsamo: al final de tu turno, cura 1 a la unidad aliada más herida.»
   fin, fin con la mano llena → aliada.vida +1
   fin+, fin con la mano llena+ → muro.vida +1
 
@@ -188,7 +188,7 @@ Sendero que se Mueve · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige move +1, tu.escruta +1, aliada.y -1
 
 Solana, la que Escucha el Viento · 2/4
-  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  «Maniobra: al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
   comienzo, comienzo+ → elige move +1, aliada.y -1
 
 Tirsa, Arquera del Vado · 3/3

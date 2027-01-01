@@ -71,16 +71,16 @@ Lanza de Obsidiana · hechizo
   entra entre moribundas, entra entre moribundas+ → cerca cae, tu.nexo +2, rival.descarte +1
 
 Pira de los Caídos · estructura 5
-  «Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  «Hostigar: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
 
 Heraldo de la Ruina · 4/3
-  «Golpe veloz. Cuando ataca, gana +1 de Ataque durante ese combate.»
+  «Golpe veloz. Bravura: cuando ataca, gana +1 Ataque durante ese combate.»
   ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
   nexo, nexo+ → rival.nexo -1
 
 Alba sobre la Ciudad de Carbón · estructura 4
-  «Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  «Bálsamo: al final de tu turno, cura 1 a la unidad aliada más herida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
 
 Aliento de la Montaña Despierta · hechizo
@@ -97,7 +97,7 @@ Balthor, Fogonero sin Brazo · 3/6
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +2
 
 Carnero de la Grieta · 3/2
-  «Inflige 1 de daño adicional a las estructuras.»
+  «Asedio: inflige 1 de daño adicional a las estructuras.»
   asalta, asalta+ → cerca.vida -1
 
 Cicatriz de Fuego Vivo · hechizo
@@ -106,7 +106,7 @@ Cicatriz de Fuego Vivo · hechizo
   entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1, casillas abrasadas +1
 
 Damas, Minero de Brasas · 2/4
-  «Al entrar en juego, escruta 2.»
+  «Augurio: al entrar en juego, escruta 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
 
 Escorpión de la Colada Negra · 2/3
@@ -118,11 +118,11 @@ Galería del Horno Prohibido · estructura 5
   refuerzo, refuerzo+ → nueva.ataque +1
 
 Koran, Guardián de Escoria · 4/4
-  «Guardia. La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
+  «Guardia. Cicatrices: la primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 La Caldera tras la Batalla · estructura 4
-  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  «Trueque: al final de tu turno, roba 1 carta y descarta 1 carta.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
 
 Lluvia de Vidrio Volcánico · hechizo
@@ -146,20 +146,20 @@ Pulso del Corazón de Piedra · hechizo
   entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
 
 Saurio de Escoria · 4/3
-  «La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  «Púas: la primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
   sufre, sufre+, muere, muere+ → cerca.vida -1
 
 Serpiente de los Tubos Ígneos · 2/2
-  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  «Bravura: cuando ataca, gana +1 Ataque durante ese combate.»
   ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
   nexo, nexo+ → rival.nexo -1
 
 Tortuga del Cráter Rojo · 2/5
-  «Guardia. La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  «Guardia. Púas: la primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
   sufre, sufre+, muere, muere+ → cerca.vida -1
 
 Ulmo, el Apagafuegos · 3/5
-  «Al entrar en juego, una unidad aliada gana escudo 2.»
+  «Amparo: al entrar en juego, una unidad aliada gana escudo 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
 
 Zorro de las Fumarolas · 2/1

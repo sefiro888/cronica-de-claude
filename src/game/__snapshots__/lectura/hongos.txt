@@ -1,5 +1,5 @@
 Explorador de las Geodas · 2/2
-  «Al entrar, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Constructor del Micelio · 2/3
@@ -65,7 +65,7 @@ Huerto de la Caverna · estructura 3
   comienzo, comienzo+ → tu.nexo +1
 
 Puente de Filamentos · estructura 4
-  «Cuenta como pieza de Hongos para conectar la red. Al entrar, escruta 1.»
+  «Cuenta como pieza de Hongos para conectar la red. Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Observatorio de Geodas · estructura 4
@@ -129,7 +129,7 @@ Barquero del Río Ciego · 2/3
   entra+, entra entre moribundas+ → elige mycelium-move +1, aliada.freno -1
 
 Cartógrafa de Hilos · 2/4
-  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  «Planos: al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Centinela de las Láminas Negras · 3/6
@@ -179,7 +179,7 @@ Reina de las Campanas Coral · 5/7
   entra+, entra entre moribundas+ → elige mycelium-buff +1, aliada.vida +2, aliada.tope +2, aliada.ataque +2, aliada.firme +2, yo.shielded +2
 
 Restauradora de Memorias · 1/4
-  «Al entrar en juego, roba 1 carta.»
+  «Alforja: al entrar en juego, roba 1 carta.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1
 
 Tejedor del Vacío entre Puentes · 3/4

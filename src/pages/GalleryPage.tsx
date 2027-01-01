@@ -5,6 +5,7 @@ import { Card, CardInspector, GlossaryPanel } from '../components'
 import { CardDiary } from '../components/CardDiary'
 import { cardStatLine, useCardStats } from '../store/cardStats'
 import { CARDS, CARD_TYPES, FACTION_BY_ID, FACTION_IDS, RARITIES, legendEpithet, type CardDefinition, type CardType, type FactionId, type Rarity } from '../game'
+import { NAMED_ABILITIES } from '../game/namedAbilities'
 import { RarityGem } from '../components/RarityGem'
 import { cardWalk } from '../components/inspector/cardWalk'
 import { CardComparison } from '../components/CardComparison'
@@ -47,6 +48,8 @@ const FACTION_TABS: readonly FilterValue<FactionId>[] = ['all', ...FACTION_IDS]
  * Veinticuatro son filas enteras con tres columnas y con cuatro.
  */
 const CARDS_PER_PAGE = 24
+
+const ABILITY_NAMES = NAMED_ABILITIES.map(({ name }) => name).sort((a, b) => a.localeCompare(b, 'es'))
 
 export function GalleryPage() {
   const [query, setQuery] = useState('')
@@ -103,7 +106,8 @@ export function GalleryPage() {
       if (cost === '0-2' && value > 2) return false
       if (cost === '3-4' && (value < 3 || value > 4)) return false
       if (cost === '5+' && value < 5) return false
-      if (keyword !== 'all' && !card.keywords.includes(keyword as never)) return false
+      // Las palabras clave van por su id; las habilidades con nombre, por el nombre que abre su regla.
+      if (keyword !== 'all' && !card.keywords.includes(keyword as never) && !card.rules.includes(`${keyword}: `)) return false
       if (onlyFavorites && !favoriteCards.includes(card.id)) return false
       const known = isCardDiscovered(card.id, owned)
       if (discoveryFilter === 'known' && !known) return false
@@ -179,7 +183,10 @@ export function GalleryPage() {
         <select className={styles.select} value={type} onChange={(event) => setType(event.target.value as FilterValue<CardType>)} aria-label="Filtrar por tipo"><option value="all">Todos los tipos</option>{CARD_TYPES.map((value) => <option key={value} value={value}>{TYPE_LABELS[value]}</option>)}</select>
         <select className={styles.select} value={rarity} onChange={(event) => setRarity(event.target.value as typeof rarity)} aria-label="Filtrar por rareza"><option value="all">Toda rareza</option>{RARITIES.map((value) => <option key={value} value={value}>{RARITY_LABELS[value]}</option>)}<option value="legend">Leyendas de cada pueblo</option></select>
         <select className={styles.select} value={cost} onChange={(event) => setCost(event.target.value)} aria-label="Filtrar por coste"><option value="all">Cualquier coste</option><option value="0-2">Coste 0–2</option><option value="3-4">Coste 3–4</option><option value="5+">Coste 5+</option></select>
-        <select className={styles.select} value={keyword} onChange={(event) => setKeyword(event.target.value)} aria-label="Filtrar por palabra clave"><option value="all">Toda palabra clave</option>{keywords.map((value) => <option key={value} value={value}>{KEYWORD_LABELS[value]}</option>)}</select>
+        <select className={styles.select} value={keyword} onChange={(event) => setKeyword(event.target.value)} aria-label="Filtrar por palabra clave"><option value="all">Cualquier habilidad</option>
+          <optgroup label="Palabras clave">{keywords.map((value) => <option key={value} value={value}>{KEYWORD_LABELS[value]}</option>)}</optgroup>
+          <optgroup label="Habilidades">{ABILITY_NAMES.map((name) => <option key={name} value={name}>{name}</option>)}</optgroup>
+        </select>
         <select className={styles.select} value={sort} onChange={(event) => setSort(event.target.value as SortId)} aria-label="Ordenar las cartas">{SORTS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
         <select className={styles.select} value={discoveryFilter} onChange={(event) => setDiscoveryFilter(event.target.value as typeof discoveryFilter)} aria-label="Filtrar por descubrimiento">
           <option value="all">Todas las cartas</option><option value="known">Descubiertas</option><option value="unknown">Por descubrir</option><option value="unplayed">Aún no jugadas</option>

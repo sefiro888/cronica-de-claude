@@ -1,6 +1,7 @@
 import { CARD_GLOSSARY, type GlossaryEntry } from '../components/GlossaryText'
 import { keywordIdentity } from '../components/keywordIdentity'
 import { nextRandom } from '../game'
+import { NAMED_ABILITIES } from '../game/namedAbilities'
 
 /**
  * Cuestionario de reglas (F26). Mezcla situaciones de partida y palabras
@@ -40,7 +41,8 @@ export const SITUATIONS: readonly Situation[] = [
   { id: 'aturdir-mover', prompt: 'El rival aturde a tu mejor unidad. ¿Qué puedes hacer con ella en tu turno?', options: ['Moverla, pero no atacar', 'Atacar, pero no moverla', 'Ni moverla ni atacar'], why: 'Aturdir quita el ataque; Congelar quita las dos cosas.' },
 ]
 
-const TERMS = CARD_GLOSSARY.filter(({ id }) => !['nexo', 'esencia', 'agotar', 'abrasar', 'volador'].includes(id))
+// Las habilidades con nombre llevan su regla escrita detrás en todas las cartas: nadie necesita sabérselas de memoria.
+const TERMS = CARD_GLOSSARY.filter(({ id }) => !['nexo', 'esencia', 'agotar', 'abrasar', 'volador'].includes(id) && !NAMED_ABILITIES.some((ability) => ability.id === id))
 
 /** Tapa el propio término en su definición: si no, la pregunta se contestaría sola. */
 const hideTerm = (entry: GlossaryEntry): string => {

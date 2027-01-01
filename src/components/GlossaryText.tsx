@@ -2,6 +2,7 @@ import { useId, useMemo } from 'react';
 
 import styles from './GlossaryText.module.css';
 import { FAMILY_LABELS, KeywordGlyph, keywordIdentity, keywordStyle } from './keywordIdentity';
+import { NAMED_ABILITIES } from '../game/namedAbilities';
 
 export interface GlossaryEntry {
   readonly id: string;
@@ -403,6 +404,8 @@ export const CARD_GLOSSARY: readonly GlossaryEntry[] = [
     label: 'Nexo',
     definition: 'Fuente vital protegida por el comandante. Si su vida llega a cero, su propietario pierde la partida.',
   },
+  // Las que se repiten en cartas de varios pueblos: su nombre y su explicación salen de la misma tabla que escribe las cartas.
+  ...NAMED_ABILITIES.map(({ id, name, definition }) => ({ id, terms: [name], label: name, definition })),
 ];
 
 export interface GlossaryTextProps {

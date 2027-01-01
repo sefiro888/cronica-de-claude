@@ -104,19 +104,19 @@ Mercado Negro · estructura 4
   comienzo, comienzo+ → tu.esencia +1
 
 Vorak, el Rompepuertas · 6/5
-  «Perforar. Infamia y Deserción. Inflige 2 de daño adicional a las estructuras.»
+  «Perforar. Infamia y Deserción. Asedio: inflige 2 de daño adicional a las estructuras.»
   asalta, asalta+ → cerca.vida -2
 
 La Bestia de los Eslabones · 5/3
-  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  «Saña: inflige 1 de daño adicional a las unidades ya dañadas.»
   ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
 
 Soren, el Verdugo Ciego · 4/4
-  «Infamia y Deserción. Inflige 2 de daño adicional a las unidades ya dañadas.»
+  «Infamia y Deserción. Saña: inflige 2 de daño adicional a las unidades ya dañadas.»
   ataca+, acorrala a una sola+ → cerca.vida -2
 
 Escarabajo del Sello Robado · 1/4
-  «Guardia. Cuando es destruida, roba 1 carta.»
+  «Guardia. Legado: cuando es destruida, roba 1 carta.»
   muere, muere+ → tu.mano +1, tu.mazo -1
 
 Feral, el Corsario sin Ojos · 3/3
@@ -128,11 +128,11 @@ Hongo Carnicero de la Red · 4/6
   entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
 
 Baruk, el de la Puerta Falsa · 3/5
-  «Guardia. Infamia y Deserción. La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
+  «Guardia. Infamia y Deserción. Cepo: la primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
   se acerca una enemiga, se acerca una enemiga+ → cerca.vida -2, cerca.stunned +2
 
 Pez Abismo del Mercado Negro · 3/3
-  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  «Trueque: al entrar en juego, roba 1 carta y descarta 1 carta.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
 
 Ulrik, el que Apagó la Atalaya · 3/3
@@ -140,11 +140,11 @@ Ulrik, el que Apagó la Atalaya · 3/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → rival.mano -1, rival.descarte +1
 
 El Tribunal de las Cadenas Vacías · estructura 6
-  «Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  «Hostigar: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
 
 El Puerto sin Testigos · estructura 4
-  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  «Trueque: al final de tu turno, roba 1 carta y descarta 1 carta.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
 
 El Banquete tras la Traición · hechizo
@@ -152,7 +152,7 @@ El Banquete tras la Traición · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca cae, rival.descarte +1
 
 Cangrejo de la Bodega Hundida · 3/6
-  «Guardia. La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  «Guardia. Púas: la primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
   sufre, sufre+, muere, muere+ → cerca.vida -1
 
 Polilla de la Ceniza Enferma · 1/2
@@ -163,22 +163,22 @@ Polilla de la Ceniza Enferma · 1/2
   carga y ataca, carga y ataca+ → lado.ataque -1
 
 Gusano de Cristal Roto · 3/4
-  «La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
+  «Cicatrices: la primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 Sapo de las Campanas Robadas · 2/4
-  «Al entrar en juego, ganas 1 Infamia. Cuando es destruida, roba 1 carta.»
+  «Al entrar en juego, ganas 1 Infamia. Legado: cuando es destruida, roba 1 carta.»
   entra, entra entre moribundas → tu.infamia +1
   muere, muere+ → tu.mano +1, tu.mazo -1
 
 Arácnido del Anzuelo Negro · 2/3
-  «Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  «Lastre: cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
   ataca, ataca+, tira de lejos, tira de lejos+, carga y ataca, carga y ataca+, nexo, nexo+ → cerca.freno +1, lado.freno +1, lejos.freno +1
   mata, mata+, asalta, asalta+ → lado.freno +1, lejos.freno +1
   acorrala a una sola, acorrala a una sola+ → cerca.freno +1
 
 Cocodrilo del Canal Ciego · 5/5
-  «La primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
+  «Cepo: la primera unidad enemiga que termina su movimiento adyacente a esta en cada turno recibe 2 de daño y queda Aturdida.»
   se acerca una enemiga, se acerca una enemiga+ → cerca.vida -2, cerca.stunned +2
 
 Deuda de Hierro · hechizo

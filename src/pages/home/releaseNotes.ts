@@ -9,6 +9,15 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { date: '1 de enero de 2027', title: 'Se lee mejor y se entiende antes', items: [
+    'Las cifras de cada carta van en sus esquinas de arriba, donde ninguna vecina las tapa: estallido para el Ataque, corazón para la Vida y escudo para las estructuras.',
+    'El golpe final se ve una sola vez. Después, el resultado va por partes: lo mejor de la partida, lo que te llevas, lo nuevo y cómo fue.',
+    'Veintinueve habilidades que se repetían tienen nombre, como Coraza, Púas o Rapiña. Búscalas en el Glosario o filtra la Galería por ellas.',
+    'La letra pequeña es más grande, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.',
+    'Tu primera partida empieza con tres dibujos en vez de una página de reglas.',
+    'Antes de atacar ves cuánto daño se pierde. Y al jugar tu última carta, la mano espera un momento antes de recogerse.',
+    'Inicio, Álbum y Galería ocupan la mitad, con un botón para volver arriba.',
+  ] },
   { date: '1 de enero de 2027', title: 'Cada golpe se ve como lo que es', items: [
     'El rayo es un rayo, el fuego es fuego y el hielo cruje. Ataques y hechizos tienen su propio efecto, y cada uno de los treinta pueblos le pone su sello.',
     'Las flechas se ven venir: el arco se tensa, carga y suelta. Cada pueblo tiene su arco, su flecha o su lanza.',

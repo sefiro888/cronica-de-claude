@@ -68,7 +68,7 @@ Araña del Osario entre Lápidas · 2/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.vida -1
 
 Cementerio de Ecos · estructura 4
-  «La primera vez cada turno que muere una unidad aliada, cura 1 a tu Nexo. Al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  «La primera vez cada turno que muere una unidad aliada, cura 1 a tu Nexo. Hostigar: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → lejos.vida -1
   baja una aliada al lado, baja una aliada al lado+, baja una con Renacer, baja una con Renacer+ → tu.nexo +1
 
@@ -114,11 +114,11 @@ Polilla de las Cenizas Calladas · 1/2
   muere, muere+ → rival.nexo -1
 
 Rata del Vidrio Funerario · 2/2
-  «Cuando es destruida, roba 1 carta.»
+  «Legado: cuando es destruida, roba 1 carta.»
   muere, muere+ → tu.mano +1, tu.mazo -1
 
 Sapo de Tinta bajo la Luna Ausente · 2/4
-  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  «Trueque: al entrar en juego, roba 1 carta y descarta 1 carta.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
 
 Serpiente de las Flores Tóxicas · 3/3
@@ -135,7 +135,7 @@ Toren, Sepulturero sin Voz · 2/5
   entra entre moribundas, entra entre moribundas+ → cerca cae, tu.nexo +3, rival.descarte +1
 
 Vask, Jardinero de Venenos · 3/5
-  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  «Hostigar: al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
   comienzo, comienzo+ → cerca.vida -1
 
 Velo de Ceniza en el Sendero · hechizo

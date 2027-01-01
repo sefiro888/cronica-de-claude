@@ -3,7 +3,7 @@ Pinche de pólvora · 1/2
   muere, muere+ → aliada.vida -2, cerca.vida -2
 
 Buscachatarra · 1/3
-  «Al entrar en juego, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Artillero chapucero · 2/2
@@ -15,7 +15,7 @@ Artillero chapucero · 2/2
   nexo+ → rival.nexo -1
 
 Mecánico de urgencia · 1/4
-  «Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
   comienzo+ → muro.vida +2
 
 Lanzabombas · 2/3
@@ -28,7 +28,7 @@ Lanzabombas · 2/3
   acorrala a una sola+ → yo.vida -1
 
 Cuadrilla de sabotaje · 2/3
-  «Cuando ataca a una estructura, inflige 3 de daño adicional.»
+  «Asedio: inflige 3 de daño adicional a las estructuras.»
   asalta, asalta+ → cerca.vida -3
 
 Probador voluntario · 3/1
@@ -36,7 +36,7 @@ Probador voluntario · 3/1
   muere, muere+ → aliada.vida -2, cerca.vida -2
 
 Capataz gritón · 2/4
-  «Cuando ataca, tus otras unidades adyacentes ganan +1 de Ataque hasta el final del turno.»
+  «Arenga: cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
   ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → aliada.ataque +1
 
 Máquina andante · 5/5
@@ -93,11 +93,11 @@ Fiesta de la pólvora · hechizo
   entra entre moribundas, entra entre moribundas+ → aliada cae, cerca cae, otra.vida -3, lado.vida -3, lejos.vida -3, tu.mano +1, tu.mazo -1, tu.descarte +1, rival.descarte +1
 
 Torreta de chatarra · estructura 4
-  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  «Hostigar: al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
   comienzo, comienzo+ → cerca.vida -1
 
 Taller de remiendos · estructura 4
-  «Al comienzo de tu turno, la unidad aliada más herida recupera 1 de Vida.»
+  «Bálsamo: al comienzo de tu turno, cura 1 a la unidad aliada más herida.»
   comienzo, comienzo+ → aliada.vida +1
 
 Barril de pólvora · estructura 2
@@ -105,7 +105,7 @@ Barril de pólvora · estructura 2
   muere, muere+ → aliada.vida -4, cerca.vida -4
 
 Montaña de chatarra · estructura 6
-  «Al comienzo de tu turno, escruta 1.»
+  «Clarividencia: al comienzo de tu turno, escruta 1.»
   comienzo, comienzo+ → tu.escruta +1
 
 La fábrica · estructura 6
@@ -119,7 +119,7 @@ Bomba que Vuelve al Dueño · hechizo
   entra entre moribundas+ → cerca cae, chispa cara +1, rival.nexo -1, rival.descarte +1
 
 Brakka, Jefe de la Catapulta · 2/4
-  «Inflige 2 de daño adicional a las estructuras.»
+  «Asedio: inflige 2 de daño adicional a las estructuras.»
   asalta, asalta+ → cerca.vida -2
 
 Chispa, Rata del Taller · 1/1
@@ -145,7 +145,7 @@ Jabalí Cohete Desbocado · 4/2
   muere, muere+ → aliada.vida -1, cerca.vida -1
 
 Jabalí del Carro Chirriante · 3/3
-  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  «Bravura: cuando ataca, gana +1 Ataque durante ese combate.»
   ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
   nexo, nexo+ → rival.nexo -1
 
@@ -154,7 +154,7 @@ La Gran Fuga de Resortes · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -1, otra.freno -1, tu.mano +1, tu.mazo -1
 
 Mercado de Chatarra Voladora · estructura 4
-  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  «Trueque: al final de tu turno, roba 1 carta y descarta 1 carta.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
 
 Mog, Domador del Jabalí · 2/3
@@ -170,15 +170,15 @@ Plan B Escrito con Humo · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.petardazo +1, tu.mano +1, tu.mazo -1
 
 Puente de Tablas Dudosas · estructura 4
-  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   comienzo, comienzo+ → aliada.freno -1, otra.freno -1
 
 Snik, Ladrón de Tuercas · 2/1
-  «Impulso. La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  «Impulso. Rapiña: la primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
   mata, mata+ → tu.mano +1, tu.mazo -1
 
 Torre del Ingenio Torcido · estructura 5
-  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  «Hostigar: al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
   comienzo, comienzo+ → cerca.vida -1
 
 Trampa de Tres Palancas · estructura 3
@@ -190,5 +190,5 @@ Tuk, Cocinero de Explosiones · 2/3
   muere, muere+ → aliada.vida -2, cerca.vida -2
 
 Zapo, Vigía del Tejado · 1/2
-  «Al entrar en juego, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1

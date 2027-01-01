@@ -1,5 +1,5 @@
 Cuervo de la Horca · 1/2
-  «Volador. Al entrar en juego, escruta 1.»
+  «Volador. Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Berserker de Piel de Oso · 3/4
@@ -88,15 +88,15 @@ Salón de los Caídos · estructura 7
   fin+, fin con la mano llena+ → tu.nexo +2, tu.mano +1, tu.mazo -1
 
 Fresno del Mundo · estructura 6
-  «Al final de tu turno, cura 2 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Piedra Rúnica · estructura 5
-  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  «Puntería: cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
   tira una aliada, tira una aliada+ → cerca.vida -1
 
 Fragua de los Enanos · estructura 4
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
 
 Barco Funerario · estructura 5
@@ -108,7 +108,7 @@ Alce de las Astillas de Hielo · 3/5
   ataca+ → yo.shielded +1
 
 Bragi Rompehielos · 5/5
-  «Perforar. Inflige 2 de daño adicional a las estructuras.»
+  «Perforar. Asedio: inflige 2 de daño adicional a las estructuras.»
   asalta, asalta+ → cerca.vida -2
 
 Cuervo de las Auroras Heridas · 3/3
@@ -125,7 +125,7 @@ El Filo tras la Escarcha · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +2, aliada.pierce +1
 
 El Paso Imposible del Fiordo · estructura 4
-  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   comienzo, comienzo+ → aliada.freno -1, otra.freno -1
 
 Embate del Buey Almizclero · hechizo
@@ -153,11 +153,11 @@ Hroth, Desafiante del Hielo · 4/6
   nexo+ → yo.ataque +2, rival.nexo -2
 
 Lechuza de la Última Guardia · 2/3
-  «Volador. Al entrar en juego, escruta 1.»
+  «Volador. Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Liebre de Huellas Dobles · 1/2
-  «Impulso. Al entrar en juego, escruta 1.»
+  «Impulso. Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Lobo de Nieve sobre Hielo Agrietado · 4/3
@@ -180,7 +180,7 @@ Oso del Lago Quebrado · 5/6
   nexo+ → yo.ataque +2, rival.nexo -2
 
 Rescoldo bajo Hielo Negro · estructura 5
-  «Al final de tu turno, cura 2 a la unidad aliada más herida.»
+  «Bálsamo: al final de tu turno, cura 2 a la unidad aliada más herida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +2
 
 Reto bajo el Cielo de Hierro · hechizo
@@ -193,7 +193,7 @@ Runa del Muro de Viento · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → tu.escruta +1, aliada.shielded +1, otra.shielded +1
 
 Ulven, Tallador de Refugios · 2/4
-  «Al entrar en juego, una unidad aliada gana escudo 2.»
+  «Amparo: al entrar en juego, una unidad aliada gana escudo 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
 
 Zorro de la Escarcha Furiosa · 3/2

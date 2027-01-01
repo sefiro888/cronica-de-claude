@@ -1,5 +1,5 @@
 Explorador del Umbral · 2/2
-  «Al entrar, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Heraldo del Portón · 2/3
@@ -7,7 +7,7 @@ Heraldo del Portón · 2/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
 
 Tallador de Runas de Piedra · 2/3
-  «Al entrar, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
 
 Constructor de Murallas · 3/5
   «Al entrar, crea una puerta cerrada en una casilla vacía adyacente.»
@@ -18,7 +18,7 @@ Centinela del Salón · 3/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +1
 
 Portador del Gran Escudo · 2/6
-  «Guardia. Al entrar, otra unidad aliada adyacente gana escudo 1.»
+  «Guardia. Amparo: al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Defensor de los Ancestros · 4/5
@@ -66,7 +66,7 @@ Sala de las Llaves · estructura 4
   comienzo+ → tu.escruta +1
 
 Muralla del Salón · estructura 5
-  «Al entrar, una unidad aliada adyacente gana escudo 1.»
+  «Amparo: al entrar en juego, una unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Atalaya de Piedra · estructura 4
@@ -122,7 +122,7 @@ Pasadizo de los Clanes · estructura 4
   avanza una aliada, avanza una aliada+ → aliada.shielded +1
 
 Archivera de las Puertas Selladas · 2/4
-  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  «Planos: al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Bóveda de las Siete Llaves · estructura 8
@@ -151,14 +151,14 @@ Guardiana del Farol Rojo · 2/5
   nexo+ → yo.ataque +1, rival.nexo -1
 
 Talladora de las Puertas Profundas · 2/4
-  «Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
 
 Grieta de la Forja · estructura 6
-  «Al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
+  «Hostigar: al comienzo de tu turno, inflige 1 de daño a la unidad enemiga más cercana.»
   comienzo, comienzo+ → cerca.vida -1
 
 Guardián del Cuerno Roto · 3/6
-  «Al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
+  «Amparo: al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Juramento Bajo la Roca · hechizo
@@ -175,7 +175,7 @@ Mapa de las Rampas Gemelas · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige dwarf-safe-path +1, aliada.y -1, aliada.shielded +1
 
 Martillo del Último Cantero · estructura 4
-  «Al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al comienzo de tu turno, la estructura aliada más dañada recupera 2 de Resistencia.»
   comienzo+ → yo.vida +2
 
 Oso de los Baluartes · 5/6
@@ -188,12 +188,12 @@ Oso de los Baluartes · 5/6
   nexo+ → yo.ataque +1, rival.nexo -1
 
 Puerta de Bronce entre Hielo y Fuego · estructura 8
-  «Al entrar en juego, crea una puerta cerrada en una casilla vacía adyacente. Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Al entrar en juego, crea una puerta cerrada en una casilla vacía adyacente. Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige gate +1, puertas cerradas +1
   comienzo, comienzo+ → aliada.freno -1, otra.freno -1
 
 Terrazas del Último Refugio · estructura 7
-  «La primera unidad aliada que muevas cada turno gana escudo 1 al terminar el movimiento. Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  «La primera unidad aliada que muevas cada turno gana escudo 1 al terminar el movimiento. Bálsamo: al final de tu turno, cura 1 a la unidad aliada más herida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
   avanza una aliada, avanza una aliada+ → aliada.shielded +1
 
@@ -209,5 +209,5 @@ Umbral Abierto a Golpes · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.freno -1, puertas abiertas +1, puertas cerradas -1
 
 Vigía de la Ventisca · 2/3
-  «Gana +1 Ataque cuando ataca desde casillas no adyacentes.»
+  «Puntería: gana +1 Ataque cuando ataca desde casillas no adyacentes.»
   tira de lejos, tira de lejos+ → cerca.vida -1

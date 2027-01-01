@@ -5,6 +5,7 @@ import { miniArt, withBase } from '../../utils/assets'
 import styles from './HistoryLog.module.css'
 import { TurnBoardView } from './TurnBoardView'
 import type { TurnBoard } from './turnBoards'
+import { isTyping } from '../../utils/isTyping'
 
 type Filter = 'all' | 'player' | 'ai'
 
@@ -24,9 +25,6 @@ const FILTERS: readonly { id: Filter; label: string }[] = [
   { id: 'player', label: 'Tú' },
   { id: 'ai', label: 'Rival' },
 ]
-
-const isTyping = (target: EventTarget | null) =>
-  target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
 
 /**
  * Crónica de batalla plegable y navegable. Cerrada muestra solo la última

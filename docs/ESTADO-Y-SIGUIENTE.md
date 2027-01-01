@@ -25,6 +25,7 @@ aquí solo lo que siga importando.
 - **Efectos (en local):** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Para verlos:
   `/efectos` en desarrollo.
 - **Letra (en local):** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
+- **Habilidades con nombre (en local):** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
 - Último publicado: `5c4c364f` (31 de diciembre). Lo que falte: `git log origin/main..HEAD`.
 
@@ -71,6 +72,7 @@ aquí solo lo que siga importando.
 - Cambiar una regla o carta hace caer a propósito la lectura (`card-reading-N`), el banco de la IA
   (`ai-regression`) y las partidas de ejemplo. Leer las diferencias; si son las buscadas,
   `npx vitest run <archivo> -u`; para las de ejemplo, otra semilla en `src/learning/sampleSeeds.ts`.
+- Una carta nueva con una de las frases de `namedAbilities.ts` recibe su nombre sola: escribir la regla sin él, en `cards.ts`, y no extrañarse al verlo.
 - Un comandante nuevo necesita reglas, retrato, llamada (`tools/audio/llamadas.py`) y pruebas.
 - Volar solo sirve para moverse: no protege de ataques.
 
@@ -86,6 +88,17 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 `BoardDrift.tsx` y `terrain/`. El eco de audio, por debajo de 0,5.
 
 ## Notas recientes (la más nueva arriba)
+
+### 1 de enero de 2027, Claude: las habilidades repetidas ya tienen nombre, y el Glosario vuelve a leerse (en local, sin publicar)
+
+- **29 nombres** para reglas que se repetían en cartas de varios pueblos: «Coraza: la primera vez que recibe daño cada turno, lo reduce en 1». Los llevan 325
+  de las 1.082 unidades y estructuras; los hechizos, no. **Ninguna regla cambia:** solo se escribe el nombre delante (las lecturas de cartas lo confirman).
+  Los elegí yo; la lista está en TAREAS esperando su visto bueno.
+- **Cambiar un nombre:** solo en `src/game/namedAbilities.ts`. De ahí salen el texto de la carta, su explicación, el Glosario y el filtro de la Galería
+  («Cualquier habilidad»). Su prueba avisa si el nombre ya se usa en otro texto, porque el Glosario lo subrayaría donde no toca.
+- **El Glosario estaba roto:** las combinaciones se quedaban con todo el alto y de la lista de términos asomaban 20 px. Ahora va a dos columnas y con
+  buscador. Escribir en un campo ya no dispara los atajos de la mesa: la «e» de «escudo» acababa el turno (`utils/isTyping.ts`).
+- **Ficha de la carta a 975 px:** los botones de debajo ya no se pisan; el cambio de forma de los Licántropos va aparte, como pastilla.
 
 ### 1 de enero de 2027, Claude: el golpe final, una vez; y la pantalla de resultado, ordenada (en local, sin publicar)
 

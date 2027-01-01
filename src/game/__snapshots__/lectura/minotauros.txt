@@ -3,11 +3,11 @@ Heraldo de los Reyes · 2/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
 
 Arquitecto del Laberinto · 2/4
-  «Al entrar, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
   entra+, entra entre moribundas+ → muro.vida +2
 
 Juez de los Desafíos · 2/4
-  «Al entrar, una unidad aliada gana escudo 2.»
+  «Amparo: al entrar en juego, una unidad aliada gana escudo 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +2
 
 Defensor de las Puertas · 2/5
@@ -15,7 +15,7 @@ Defensor de las Puertas · 2/5
   entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +1
 
 Portador del Gran Escudo · 2/4
-  «Al entrar, otra unidad aliada adyacente gana escudo 1.»
+  «Amparo: al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Heredero del Asta Rota · 3/3
@@ -23,7 +23,7 @@ Heredero del Asta Rota · 3/3
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 Vigía de la Arena · 1/3
-  «Al entrar, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 El Último Desafío · hechizo
@@ -55,7 +55,7 @@ La Gran Embestida · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2, aliada.pierce +1, otra.freno -2, otra.pierce +1
 
 Puerta del Laberinto · estructura 5
-  «Al entrar, una unidad aliada adyacente gana escudo 1.»
+  «Amparo: al entrar en juego, una unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Salón de los Escudos · estructura 4
@@ -67,7 +67,7 @@ Corredor de Bronce · estructura 4
   avanza una aliada, avanza una aliada+ → aliada.ataque +1
 
 Gradas de los Clanes · estructura 4
-  «Al comienzo de tu turno, escruta 1.»
+  «Clarividencia: al comienzo de tu turno, escruta 1.»
   comienzo, comienzo+ → tu.escruta +1
 
 Tumba de los Campeones · estructura 5
@@ -107,26 +107,26 @@ Arena de los Reyes · estructura 4
   «La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.»
 
 Arco del Regreso · estructura 5
-  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  «Maniobra: al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
   comienzo, comienzo+ → elige move +1, aliada.y -1
 
 Arena de los Testigos · estructura 7
-  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  «Trueque: al final de tu turno, roba 1 carta y descarta 1 carta.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
 
 Bram, el Trompetero del Umbral · 1/3
-  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  «Brío: al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
 
 Columna del Asta Vendida · estructura 4
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
 
 Corredor de Embestida · estructura 5
   «La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.»
 
 Cuerno del Primer Acuerdo · estructura 4
-  «Al entrar en juego, tus otras unidades ganan +1 Movimiento hasta el final del turno. La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.»
+  «Brío: al entrar en juego, tus otras unidades ganan +1 Movimiento hasta el final del turno. La primera unidad aliada que carga cada turno gana +1 Ataque hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → aliada.freno -1, otra.freno -1
 
 Dargun, el Asta de Bronce · 4/5
@@ -138,15 +138,15 @@ Escarabajo de Bronce Rojo · 1/3
   carga y ataca, carga y ataca+ → cerca.vida -1
 
 Escudo del Juez Viejo · estructura 4
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
 
 Gradas al Ocaso · estructura 6
-  «Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  «Bálsamo: al final de tu turno, cura 1 a la unidad aliada más herida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
 
 Hessa, la Cantera del Laberinto · 2/4
-  «Al comienzo de tu turno, la estructura aliada más dañada recupera 1 de Resistencia.»
+  «Reparar: al comienzo de tu turno, la estructura aliada más dañada recupera 1 de Resistencia.»
   comienzo+ → muro.vida +1
 
 La Salida que se Abre · hechizo
@@ -158,7 +158,7 @@ Línea de Carga · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.ataque +1, aliada.freno -1, otra.ataque +1, otra.freno -1
 
 Narek, el Agrimensor de Pasajes · 2/4
-  «Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
   entra+, entra entre moribundas+ → muro.vida +2
 
 Pasaje de los Dos Jueces · estructura 5
@@ -174,7 +174,7 @@ Ruta Recta Entre Muros · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.freno -2
 
 Toro de las Columnas · 4/6
-  «Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
+  «Guarnición: al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
   entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 Varra, la Jueza de Arenisca · 2/5

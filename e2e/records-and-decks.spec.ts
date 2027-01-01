@@ -82,9 +82,23 @@ test('el glosario se abre desde la batalla y se cierra con Escape', async ({ pag
   await page.getByRole('button', { name: 'Conservar las diez' }).click()
   await page.getByRole('button', { name: 'Glosario de términos' }).click()
   await expect(page.getByRole('heading', { name: 'Glosario de términos' })).toBeVisible()
-  await expect(page.getByText('Impulso').first()).toBeVisible()
+  const glossary = page.getByRole('dialog', { name: 'Glosario de términos' })
+  // «Visible» no bastaba: las combinaciones se quedaban con todo el alto y de la lista asomaban 20 px.
+  expect((await glossary.locator('dl').locator('..').boundingBox())!.height).toBeGreaterThan(300)
+  await expect(glossary.getByText('Abrasada', { exact: true })).toBeInViewport()
+
+  // Buscar no puede mover la partida: cada letra es también un atajo de la mesa.
+  const turn = await page.getByTestId('battle-turn').textContent().catch(() => null)
+  await page.keyboard.type('efhicvgp escudo 1')
+  await expect(glossary.getByText('Nada con «efhicvgp escudo 1».', { exact: false })).toBeVisible()
+  await glossary.getByLabel('Buscar en el glosario').fill('empellon')
+  await expect(glossary.locator('dt')).toHaveText([/Empellón/])
+  await expect(glossary).toBeVisible()
+  if (turn !== null) await expect(page.getByTestId('battle-turn')).toHaveText(turn)
+
   await page.keyboard.press('Escape')
   await expect(page.getByRole('heading', { name: 'Glosario de términos' })).toBeHidden()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
 test('una victoria en el primer turno celebra los logros recién desbloqueados', async ({ page }) => {

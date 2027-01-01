@@ -1,5 +1,5 @@
 Escriba del Tribunal · 1/3
-  «Al entrar en juego, escruta 1.»
+  «Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Portadora de Ofrendas · 2/2
@@ -7,7 +7,7 @@ Portadora de Ofrendas · 2/2
   entra+, entra entre moribundas+ → tu.nexo -2, tu.mano +1, tu.mazo -1
 
 Embalsamador · 1/4
-  «Al final de tu turno, cura 1 a tu Nexo. Juicio: cura 3 en su lugar.»
+  «Sustento: al final de tu turno, cura 1 a tu Nexo. Juicio: cura 3 en su lugar.»
   fin, fin con la mano llena → tu.nexo +1
   fin+, fin con la mano llena+ → tu.nexo +3
 
@@ -28,7 +28,7 @@ Arquera del Nilo · 2/3
   nexo+ → yo.ataque +1, rival.nexo -1
 
 Heraldo con Cabeza de Ibis · 3/4
-  «Volador. Al entrar en juego, escruta 2.»
+  «Volador. Augurio: al entrar en juego, escruta 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
 
 Coloso de la Necrópolis · 6/8
@@ -93,7 +93,7 @@ Eclipse · hechizo
   entra entre moribundas+ → cerca cae, lado.vida -4, lejos.vida -4, rival.descarte +1
 
 Obelisco · estructura 5
-  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  «Puntería: cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
   tira una aliada, tira una aliada+ → cerca.vida -1
 
 Mesa de Ofrendas · estructura 4
@@ -101,7 +101,7 @@ Mesa de Ofrendas · estructura 4
   pagas una Ofrenda, pagas una Ofrenda+ → tu.nexo +1
 
 Pozo Escalonado · estructura 5
-  «Al final de tu turno, cura 2 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Templo del Veredicto · estructura 6
@@ -117,7 +117,7 @@ Buitre de la Balanza Rota · 3/2
   mata, mata+ → tu.nexo +1
 
 Caracol de Cuarzo en la Duna · 1/5
-  «Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  «Guardia. Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
 
 El Escarabajo y la Piedra Roja · 2/2
@@ -142,7 +142,7 @@ Gacela sobre los Pozos Sellados · 3/4
   fin+, fin con la mano llena+ → tu.nexo +1
 
 Galería de las Balanzas Vacías · estructura 6
-  «Al final de tu turno, cura 1 a tu Nexo. Juicio: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
+  «Sustento: al final de tu turno, cura 1 a tu Nexo. Juicio: al final de tu turno, inflige 1 de daño a la unidad enemiga con menos Vida.»
   fin, fin con la mano llena → tu.nexo +1
   fin+, fin con la mano llena+ → lejos.vida -1, tu.nexo +1
 
@@ -157,7 +157,7 @@ Kebir, Cargador de Urnas · 2/4
   entra+, entra entre moribundas+ → tu.nexo -1, tu.mazo -1, tu.descarte +1
 
 La Balanza de Arena Dorada · estructura 5
-  «La primera Ofrenda que pagues cada turno cuesta 1 de Vida menos. Al comienzo de tu turno, escruta 1.»
+  «La primera Ofrenda que pagues cada turno cuesta 1 de Vida menos. Clarividencia: al comienzo de tu turno, escruta 1.»
   comienzo, comienzo+ → tu.escruta +1
   pagas una Ofrenda, pagas una Ofrenda+ → tu.nexo +1
 
@@ -171,7 +171,7 @@ Lagarto del Último Oasis · 2/3
   ataca+, mata, mata+, asalta+, acorrala a una sola+, carga y ataca+, nexo+ → yo.vida +1
 
 Las Siete Sillas bajo la Arena · estructura 5
-  «Al final de tu turno, escruta 1. Juicio: al final de tu turno, cura 1 a tu Nexo.»
+  «Clarividencia: al final de tu turno, escruta 1. Juicio: al final de tu turno, cura 1 a tu Nexo.»
   fin, fin con la mano llena → tu.escruta +1
   fin+, fin con la mano llena+ → tu.escruta +1, tu.nexo +1
 

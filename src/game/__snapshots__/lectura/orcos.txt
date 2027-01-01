@@ -165,7 +165,7 @@ Jabalina de la Segunda Carga · hechizo
   entra entre moribundas, entra entre moribundas+ → cerca cae, rival.descarte +1
 
 Khaz el Cazador de Escudos · 4/2
-  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  «Saña: inflige 1 de daño adicional a las unidades ya dañadas.»
   ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
 
 Martillo de Hierro Recuperado · hechizo
@@ -173,7 +173,7 @@ Martillo de Hierro Recuperado · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +1, aliada.tope +1, aliada.ataque +3, aliada.firme +1
 
 Morga la Rompemuros · 4/3
-  «Inflige 2 de daño adicional a las estructuras.»
+  «Asedio: inflige 2 de daño adicional a las estructuras.»
   asalta, asalta+ → cerca.vida -2
 
 Noche de los Yelmos Caídos · hechizo
@@ -196,7 +196,7 @@ Ragh el Maestro de Picas · 3/3
   nexo+ → yo.ataque +1, rival.nexo -1
 
 Tambor de Piel en la Brecha · estructura 4
-  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   comienzo, comienzo+ → aliada.freno -1, otra.freno -1
 
 Ulgar el Portador de Trofeos · 4/5
@@ -204,6 +204,6 @@ Ulgar el Portador de Trofeos · 4/5
   muere, muere+ → tu.trofeos +1
 
 Uruk la Curandera de Ascuas · 1/4
-  «Al entrar en juego, cura 2 a otra unidad aliada. Al comienzo de tu turno, puedes quemar unos Despojos de cualquier casilla para curar 2 a tu Nexo.»
+  «Bálsamo: al entrar en juego, cura 2 a otra unidad aliada. Al comienzo de tu turno, puedes quemar unos Despojos de cualquier casilla para curar 2 a tu Nexo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +2
   comienzo+ → elige spoils +1, tu.nexo +2, Despojos -1

@@ -23,7 +23,7 @@ const MEASURED = new Set<CardEffect['kind']>([
 ]);
 
 /** Las unidades y estructuras solo se miden cuando el efecto es al entrar en juego. */
-const onEntry = (card: CardDefinition) => card.type === 'instant' || /^(?:[^.]*\.\s*)*(Al entrar|Cuando entra)/i.test(card.rules ?? '');
+const onEntry = (card: CardDefinition) => card.type === 'instant' || /^(?:[^.]*\.\s*)*(?:[^.:]+: )?(Al entrar|Cuando entra)/i.test(card.rules ?? '');
 const destroyThreshold = (card: CardDefinition) => Number(/(\d+) (?:o menos de )?Vida o menos|(\d+) o menos de Vida/.exec(card.rules ?? '')?.slice(1).find(Boolean) ?? NaN);
 
 const sourceFor = (faction: CardDefinition['faction']) =>

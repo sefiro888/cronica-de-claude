@@ -1,10 +1,10 @@
 Oráculo de Delfos · 1/4
-  «Al final de tu turno, escruta 1. Si tu Hybris es 6 o más, además robas 1 carta.»
+  «Clarividencia: al final de tu turno, escruta 1. Si tu Hybris es 6 o más, además robas 1 carta.»
   fin, fin con la mano llena → tu.escruta +1
   fin+, fin con la mano llena+ → tu.escruta +1, tu.mano +1, tu.mazo -1
 
 Escultor de Mármol · 1/5
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
 
 Pegaso de Corinto · 3/4
@@ -92,11 +92,11 @@ Teatro de Piedra · estructura 5
   fin, fin+ → tu.mano +1, tu.mazo -1
 
 Ágora · estructura 5
-  «Al final de tu turno, cura 2 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Faro del Puerto · estructura 5
-  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  «Puntería: cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
   tira una aliada, tira una aliada+ → cerca.vida -1
 
 Altar de los Doce · estructura 7
@@ -104,16 +104,16 @@ Altar de los Doce · estructura 7
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.hybris +1
 
 Canal de las Ofrendas · estructura 5
-  «Al final de tu turno, cura 1 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 1 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +1
 
 Carnero de las Cornisas · 3/3
-  «Cuando ataca, gana +1 Ataque durante ese combate.»
+  «Bravura: cuando ataca, gana +1 Ataque durante ese combate.»
   ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.vida -1
   nexo, nexo+ → rival.nexo -1
 
 Ceramista de las Ánforas Negras · 2/3
-  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  «Trueque: al entrar en juego, roba 1 carta y descarta 1 carta.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
 
 Corona Demasiado Pesada · estructura 4
@@ -121,11 +121,11 @@ Corona Demasiado Pesada · estructura 4
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1, aliada.tope +1, aliada.ataque +1, aliada.firme +1, tu.hybris +1
 
 Delfín del Arco de Espuma · 2/2
-  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  «Brío: al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
 
 Halcón de la Cúpula Pintada · 3/2
-  «Volador. Al entrar en juego, escruta 1.»
+  «Volador. Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Jabalina del Ocaso Egeo · hechizo
@@ -138,11 +138,11 @@ León de la Escalinata Roja · 4/4
   mata, mata+ → yo.ataque +1, yo.firme +1
 
 Luchador del Polvo Dorado · 3/3
-  «La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  «Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
 
 Mensajera de la Cornisa Azul · 1/2
-  «Impulso. Al entrar en juego, escruta 1.»
+  «Impulso. Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Mosaico de los Doce Caminos · estructura 6
@@ -159,15 +159,15 @@ Pozo de la Medida · estructura 4
   fin+, fin con la mano llena+ → tu.nexo +1
 
 Restaurador del Templo Policromo · 1/3
-  «Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
   entra+, entra entre moribundas+ → muro.vida +2
 
 Serpiente del Laurel Salvaje · 3/4
-  «Al entrar en juego, cura 2 a otra unidad aliada.»
+  «Bálsamo: al entrar en juego, cura 2 a otra unidad aliada.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +2
 
 Teatro de las Máscaras Caídas · estructura 5
-  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  «Trueque: al final de tu turno, roba 1 carta y descarta 1 carta.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
 
 Toro de la Hybris · 4/5
@@ -179,7 +179,7 @@ Urna de los Votos Rotos · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → cerca.vida -1, lado.vida -1, lejos.vida -1, tu.hybris +2
 
 Vigía del Tejado Púrpura · 3/4
-  «Gana +1 Ataque cuando ataca desde casillas no adyacentes.»
+  «Puntería: gana +1 Ataque cuando ataca desde casillas no adyacentes.»
   tira de lejos, tira de lejos+ → cerca.vida -1
 
 Águila Coronada sobre el Precipicio de Mármol · 2/3

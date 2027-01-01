@@ -21,6 +21,7 @@ import { FACTION_BY_ID } from '../game/factions';
 import { legendEpithet } from '../game/legends';
 import { FullArtwork } from './FullArtwork';
 import type { CardStoryState } from '../game/cardStories';
+import { abilitiesIn } from '../game/namedAbilities';
 import { useCollection } from '../store/collection';
 import { usePreferences } from '../store/preferences';
 import styles from './CardInspector.module.css';
@@ -221,11 +222,13 @@ export function CardInspector({
     setSaving('busy');
     setSaving(await saveWallpaper(card).catch(() => false) ? undefined : 'failed');
   };
-  const identities = card.keywords.map((keyword) => {
+  const keywordTags = card.keywords.map((keyword) => {
     const label = KEYWORD_LABELS[keyword];
     const entry = CARD_GLOSSARY.find((candidate) => candidate.terms.includes(label));
     return { keyword, label, term: entry?.id, definition: entry?.definition, identity: keywordIdentity(entry?.id ?? keyword), style: keywordStyle(entry?.id ?? keyword) };
   });
+  // Las habilidades con nombre se explican igual que las palabras clave: para quien juega son lo mismo.
+  const identities = [...keywordTags, ...abilitiesIn(card.rules).map(({ id, name, definition }) => ({ keyword: id, label: name, term: id, definition, identity: keywordIdentity(id), style: keywordStyle(id) }))];
 
   return (
     <div className={styles.backdrop} data-reduced-motion={reducedMotion || undefined} style={{ '--inspection-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties}>
@@ -254,7 +257,7 @@ export function CardInspector({
         </div>
 
         <div className={styles.viewControls} role="group" aria-label="Vista de la carta">
-          {card.beastForm && <button type="button" aria-pressed={showBeast} onClick={() => setFormChoice({ id: card.id, beast: !showBeast })}>{showBeast ? 'Ver forma humana' : 'Ver forma bestial'}</button>}
+          {card.beastForm && <div className={styles.formRow}><button type="button" aria-pressed={showBeast} onClick={() => setFormChoice({ id: card.id, beast: !showBeast })}>{showBeast ? 'Ver forma humana' : 'Ver forma bestial'}</button></div>}
           <button type="button" aria-pressed={view === 'art'} onClick={() => show('art')}><ToolIcon name="art" />Ilustración</button>
           <button type="button" aria-pressed={view === 'card'} onClick={() => show('card')}><ToolIcon name="card" />Carta completa</button>
           {card.type !== 'mana' && <button type="button" aria-pressed={view === 'demo'} onClick={() => toggle('demo')}><ToolIcon name="demo" filled />Cómo funciona</button>}

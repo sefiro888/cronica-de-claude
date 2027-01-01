@@ -3,7 +3,7 @@ Timonel del Arrecife · 2/2
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shift +1, aliada.y -1
 
 Cartógrafo de Mareas Viejas · 1/3
-  «Al entrar, escruta 2. Si ocupa Niebla, roba 1 carta.»
+  «Augurio: al entrar en juego, escruta 2. Si ocupa Niebla, roba 1 carta.»
   entra, entra entre moribundas → tu.escruta +2
   entra+, entra entre moribundas+ → tu.escruta +2, tu.mano +1, tu.mazo -1
 
@@ -32,7 +32,7 @@ Grumete de la Campana · 1/2
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
 
 Cazador de Recompensas · 3/3
-  «La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  «Rapiña: la primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
   mata, mata+ → tu.mano +1, tu.mazo -1
 
 Corsario de las Mil Tormentas · 5/5
@@ -89,7 +89,7 @@ Astillero de Niebla · estructura 4
   «La primera vez que una unidad aliada entra en Niebla cada turno, gana escudo 1.»
 
 Observatorio de las Rocas · estructura 4
-  «Al comienzo de tu turno, escruta 1. Si controlas una unidad en Niebla, roba 1 carta.»
+  «Clarividencia: al comienzo de tu turno, escruta 1. Si controlas una unidad en Niebla, roba 1 carta.»
   comienzo, comienzo+ → tu.escruta +1
 
 Vigía de la Niebla · 1/2
@@ -132,12 +132,12 @@ Bram, Cartógrafo de Bancos · 2/4
   entra+, entra entre moribundas+ → tu.escruta +2, tu.mano +1, tu.mazo -1
 
 Campana del Bajío · estructura 5
-  «Al entrar en juego, crea Niebla en una casilla. Al comienzo de tu turno, escruta 1.»
+  «Al entrar en juego, crea Niebla en una casilla. Clarividencia: al comienzo de tu turno, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige mist +1, casillas con Niebla +1
   comienzo, comienzo+ → tu.escruta +1
 
 Cañón bajo la Lona · estructura 5
-  «Al comienzo de tu turno, inflige 2 de daño a la unidad enemiga más cercana.»
+  «Hostigar: al comienzo de tu turno, inflige 2 de daño a la unidad enemiga más cercana.»
   comienzo, comienzo+ → cerca.vida -2
 
 Cormorán de la Bodega Oculta · 2/3
@@ -156,7 +156,7 @@ Descarga de Barriles · hechizo
   entra entre moribundas+ → cerca cae, elige mist +1, rival.descarte +1, casillas con Niebla +1
 
 Farol de la Ruta Falsa · estructura 4
-  «Al entrar en juego, crea Niebla en una casilla. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  «Al entrar en juego, crea Niebla en una casilla. Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige mist +1, casillas con Niebla +1
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
 
@@ -177,7 +177,7 @@ La Cubierta de los Seis Pasos · estructura 6
   comienzo, comienzo+ → elige ally-mist +1, casillas con Niebla +1
 
 Llave del Almacén Sumergido · estructura 4
-  «Al final de tu turno, roba 1 carta y descarta 1 carta.»
+  «Trueque: al final de tu turno, roba 1 carta y descarta 1 carta.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.mazo -1, tu.descarte +1
 
 Nora, Calafate del Refugio · 2/4
@@ -186,7 +186,7 @@ Nora, Calafate del Refugio · 2/4
   entra+, entra entre moribundas+ → muro.vida +2
 
 Oriol, Cordelero del Muelle · 2/3
-  «Al entrar en juego, una unidad aliada gana escudo 1.»
+  «Amparo: al entrar en juego, una unidad aliada gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Paso Lateral bajo la Bruma · hechizo
@@ -194,7 +194,7 @@ Paso Lateral bajo la Bruma · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige corsair-escape +1, aliada.y -2, casillas con Niebla +1
 
 Perro del Ancla Oxidada · 3/3
-  «Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
+  «Guarnición: al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
   entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 Puerto que Desaparece al Alba · estructura 7
@@ -202,16 +202,16 @@ Puerto que Desaparece al Alba · estructura 7
   comienzo, comienzo+ → elige mist +1, casillas con Niebla +2
 
 Tarek, Buzo del Cobre · 3/3
-  «Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque. La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  «Si empieza su ataque en Niebla, gana +1 Ataque durante ese ataque. Rapiña: la primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
   ataca+, asalta+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
   mata, mata+ → tu.mano +1, tu.mazo -1
 
 Yelena, Guardiana de Raciones · 1/4
-  «Al entrar en juego, roba 1 carta y descarta 1 carta.»
+  «Trueque: al entrar en juego, roba 1 carta y descarta 1 carta.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mazo -1, tu.descarte +1
 
 Bastián el Cerrajero del Muelle · 2/2
-  «La primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
+  «Rapiña: la primera vez cada turno que destruye una unidad enemiga, roba 1 carta.»
   mata, mata+ → tu.mano +1, tu.mazo -1
 
 Elías el Cocinero del Regreso · 2/4

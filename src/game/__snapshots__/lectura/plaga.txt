@@ -3,11 +3,11 @@ Mordedor Recién Alzado · 2/3
   ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → cerca.infected +1
 
 Enjambre de Moscas · 1/2
-  «Volador. Al entrar en juego, escruta 1.»
+  «Volador. Augurio: al entrar en juego, escruta 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Enterrador Ciego · 1/4
-  «Al entrar en juego, escruta 2.»
+  «Augurio: al entrar en juego, escruta 2.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
 
 Verdugo Podrido · 3/3
@@ -95,15 +95,15 @@ Laboratorio Clandestino · estructura 4
   fin+, fin con la mano llena+ → lejos.vida -1
 
 Campana de Cuarentena · estructura 5
-  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  «Puntería: cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
   tira una aliada, tira una aliada+ → cerca.vida -1
 
 Pozo de los Caídos · estructura 5
-  «Al final de tu turno, cura 2 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Criadero de Horda · estructura 4
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
 
 Monumento a la Plaga · estructura 7
@@ -127,7 +127,7 @@ Cuervo de las Plumas Marchitas · 2/2
   ataca, ataca+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+ → cerca.infected +1
 
 Drak, Curandero de la Última Puerta · 2/4
-  «Al entrar en juego, cura 3 a otra unidad aliada.»
+  «Bálsamo: al entrar en juego, cura 3 a otra unidad aliada.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +3
 
 Eco del Pulso Contagiado · hechizo
@@ -145,7 +145,7 @@ Escarabajo de la Costra Verde · 2/4
   refuerzo+ → yo.ataque +3
 
 Escarabajo del Muro Enfermo · 1/4
-  «Guardia. La primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
+  «Guardia. Púas: la primera vez por turno que la atacan cuerpo a cuerpo, inflige 1 de daño al atacante antes del golpe.»
   sufre, sufre+, muere, muere+ → cerca.vida -1
 
 Hongo Caminante de la Grieta · 3/4
@@ -194,7 +194,7 @@ Perro del Umbral Sellado · 3/2
   refuerzo+ → yo.ataque +3
 
 Polilla de la Luz Podrida · 1/2
-  «Volador. Cuando es destruida, roba 1 carta.»
+  «Volador. Legado: cuando es destruida, roba 1 carta.»
   muere, muere+ → tu.mano +1, tu.mazo -1
 
 Rata de la Campana Oxidada · 1/2

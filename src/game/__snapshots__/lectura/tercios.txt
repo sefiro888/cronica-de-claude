@@ -41,7 +41,7 @@ Gastador · 2/3
   asalta, asalta+ → cerca.vida -2
 
 Sargento mayor · 3/4
-  «Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  «Maniobra: al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
   comienzo, comienzo+ → elige move +1, aliada.y -1
 
 Jinete herreruelo · 3/2
@@ -116,26 +116,26 @@ El cuartel de invierno · estructura 6
   comienzo+ → muro.vida +2, muro.formación +1
 
 Alonso, el Gastador del Vado · 2/2
-  «Perforar. Inflige 1 de daño adicional a las estructuras.»
+  «Perforar. Asedio: inflige 1 de daño adicional a las estructuras.»
   asalta, asalta+ → cerca.vida -1
 
 Andrés el Maestro de la Mecha · 3/3
   «Descarga: inflige 2 de daño adicional cuando hay una unidad aliada entre ella y su objetivo.»
 
 Diego el Cartógrafo del Fortín · 2/3
-  «Al entrar en juego, escruta 2. Al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
+  «Augurio: al entrar en juego, escruta 2. Maniobra: al comienzo de tu turno, puedes mover una unidad aliada 1 casilla.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +2
   comienzo, comienzo+ → elige move +1, aliada.y -1
 
 El Estandarte Entre el Humo · 2/4
-  «Al entrar en juego, una unidad aliada gana Formación. Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
+  «Al entrar en juego, una unidad aliada gana Formación. Arenga: cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
   entra, entra entre moribundas → elige formation +1, aliada.formación +1
   entra+, entra entre moribundas+ → elige formation +1, yo.vida +2, yo.ataque +1, yo.formación +1
   ataca, mata, asalta, acorrala a una sola → aliada.ataque +1
   ataca+, mata+, asalta+, acorrala a una sola+ → aliada.ataque +1, muro.ataque +1
 
 El Último Paso del Fortín · estructura 7
-  «Guardia. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  «Guardia. Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
   fin, fin con la mano llena → aliada.shielded +1
   fin+, fin con la mano llena+ → muro.shielded +1
 
@@ -153,11 +153,11 @@ Guardia del Puente de Madera · 1/4
   muere+ → cerca.vida -1
 
 Lobo del Baluarte de Piedra · 3/3
-  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  «Saña: inflige 1 de daño adicional a las unidades ya dañadas.»
   ataca+, acorrala a una sola+, carga y ataca+ → cerca.vida -1
 
 Luis el Escribano de Batalla · 1/4
-  «Al entrar en juego, roba 1 carta.»
+  «Alforja: al entrar en juego, roba 1 carta.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1
 
 Martín el Cabo de la Vanguardia · 3/3

@@ -79,6 +79,7 @@ import { GuidedTutorial } from '../battle/ui/GuidedTutorial'
 import { LESSON_BY_ID, LESSON_LOADED_KEY, isLessonMatch, type LessonId } from '../game/tutorialLessons'
 import { LessonPanel, markLessonCompleted } from './battle/LessonPanel'
 import { GlossaryPanel } from '../components/GlossaryPanel'
+import { isTyping } from '../utils/isTyping'
 import { actionHintFor, lostNexusHint, attackNexusPreviewLines, attackNexusVerdicts, attackPieceVerdicts, attackPiecePreviewLines, cardStatLine, isBoardCard, pieceStatLine, requiresPieceTarget } from '../battle/ui/battleHints'
 import { expertAdvice, type ExpertAdvice } from '../game/expertAdvice'
 import { planOrder, startPlan, sureAttacks, undoOrder, type BattlePlan } from '../battle/orders'
@@ -766,7 +767,7 @@ export function BattlePage() {
         store.inspect(undefined)
         setWorksKind(undefined)
       }
-      if (event.key.toLowerCase() === usePreferences.getState().keyBindings.inspect) {
+      if (!isTyping(event.target) && event.key.toLowerCase() === usePreferences.getState().keyBindings.inspect) {
         if (store.inspectedCardId) return
         const current = store.match
         const hand = current?.players[ME].hand.find((card) => card.instanceId === store.selectedHandId)
@@ -1503,7 +1504,7 @@ export function BattlePage() {
   // van aparte porque necesitan `endTurn`, definido después de aquel.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (inspected) return
+      if (inspected || glossaryOpen || isTyping(event.target)) return
       if (event.altKey || event.ctrlKey || event.metaKey) return
       const key = event.key.toLowerCase()
       // Mientras se elige, las flechas y Entrar son del tablero y no hay mano.
@@ -1553,7 +1554,7 @@ export function BattlePage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, player, onHandSelect, preferences.keyBindings, readyPieceIds, store.selectedPieceId, onPiece, paused, room, choice])
+  }, [match?.activePlayer, match?.winner, queueBusy, ME, endTurn, inspected, glossaryOpen, player, onHandSelect, preferences.keyBindings, readyPieceIds, store.selectedPieceId, onPiece, paused, room, choice])
 
   const closeHowTo = useCallback(() => {
     const firstTime = !hasSeenHowTo()

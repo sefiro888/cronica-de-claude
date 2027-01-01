@@ -35,6 +35,14 @@
 .viewControls > *:focus-visible { outline: none; }
 .viewControls > *:focus-visible .toolIcon { border-radius: 50%; outline: 2px solid #ffe7ab; outline-offset: 1px; }
 
+/* El cambio de forma de los Licántropos no es una vista más: va aparte, como pastilla, y no quita sitio a los demás. */
+.formRow button {
+  padding: .5em .8em; border: 1px solid color-mix(in srgb, var(--inspection-accent) 70%, #fff3); border-radius: .8rem; cursor: inherit;
+  background: color-mix(in srgb, var(--inspection-accent) 24%, #07080ef0); color: #ffe9b4; font: inherit; letter-spacing: inherit;
+}
+.formRow button:hover { border-color: #ffe7ab; color: #fff; }
+.formRow button:focus-visible { outline: 2px solid #ffe7ab; outline-offset: 1px; }
+
 /* ── la pieza ── */
 .exhibit { grid-area: exhibit; container-type: size; display: grid; min-width: 0; min-height: 0; place-items: center; }
 .fullArtwork { display: block; width: min(100cqw, calc(100cqh * var(--art-ratio))); height: auto; max-height: 100cqh; border-radius: .2rem; box-shadow: 0 0 0 1px #d9b66a66, 0 1.4rem 4rem #000c, 0 0 6rem color-mix(in srgb, var(--inspection-accent) 40%, transparent); animation: reveal 480ms cubic-bezier(.2,.8,.2,1) both; }
@@ -122,9 +130,14 @@
 @media (max-width: 1160px) {
   .dialog { grid-template: minmax(0, 1fr) auto / minmax(0, .9fr) minmax(0, 1fr); grid-template-areas: 'exhibit details' 'tools details'; row-gap: .7rem; }
   .dialog[data-clean] { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); grid-template-areas: 'exhibit' 'tools'; }
-  .viewControls { flex-direction: row; align-items: start; gap: .1rem; }
-  .viewControls > * { flex: 1 1 0; width: auto; max-width: 5rem; font: 600 .7rem/1.15 Inter, system-ui, sans-serif; letter-spacing: -.01em; }
-  .viewControls .toolIcon { width: min(3.1rem, 100%); }
+  /* Cada botón mide lo que su palabra más larga: a partes iguales, «Ilustración», «Carta completa» y
+     «Cómo funciona» se pisaban. Con letra grande no caben los ocho en una fila y van de cuatro en cuatro. */
+  .viewControls { flex-flow: row wrap; align-items: start; justify-content: space-between; gap: .5rem .15rem; }
+  .viewControls > * { width: min-content; min-width: 2.9rem; font: 600 .7rem/1.15 Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+  .viewControls > .formRow { width: 100%; }
+  .viewControls .toolIcon { width: 2.9rem; }
+  :global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .viewControls { display: grid; grid-template-columns: repeat(4, auto); }
+  :global(html:is([data-text-scale='large'], [data-text-scale='xlarge'])) .viewControls > .formRow { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .dialog { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; overflow: auto; padding-top: 4.2rem; }

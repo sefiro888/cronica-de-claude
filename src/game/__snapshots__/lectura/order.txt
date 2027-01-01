@@ -25,7 +25,7 @@ Juicio Divino · hechizo
   entra entre moribundas, entra entre moribundas+ → cerca cae, tu.nexo +2, rival.descarte +1
 
 Lancero del Alba · 2/3
-  «Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.»
+  «Guardia. Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
 
 Bendición del Escudo · hechizo
@@ -47,7 +47,7 @@ Arcángel del Veredicto · 6/6
   entra, entra+, entra entre moribundas, entra entre moribundas+ → cerca.stunned +2
 
 Muro de Plegarias · estructura 8
-  «Guardia. Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana un escudo de 2.»
+  «Guardia. Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
 
 Sentencia Solar · hechizo
@@ -60,15 +60,15 @@ Escudera del Alba · 1/4
   entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +2
 
 Abeja de Cera, Guardiana de la Fortaleza · 1/2
-  «Volador. Al entrar en juego, una unidad aliada gana escudo 1.»
+  «Volador. Amparo: al entrar en juego, una unidad aliada gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Buey de la Muralla · 3/5
-  «Guardia. Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
+  «Guardia. Guarnición: al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
   entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 Caracol de las Almenas · 1/4
-  «La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  «Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
 
 Cisne Guardián del Puente · 2/3
@@ -76,7 +76,7 @@ Cisne Guardián del Puente · 2/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +1
 
 Elefante del Arco de Piedra · 4/7
-  «Guardia. Al entrar en juego, la estructura aliada más dañada recupera 3 de Resistencia.»
+  «Guardia. Reparar: al entrar en juego, la estructura aliada más dañada recupera 3 de Resistencia.»
   entra+, entra entre moribundas+ → muro.vida +3
 
 Geral, Guardián de las Llaves · 2/5
@@ -84,7 +84,7 @@ Geral, Guardián de las Llaves · 2/5
   entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +2
 
 Halcón de las Campanas · 3/2
-  «Volador. Al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
+  «Volador. Amparo: al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 
 Héctor, Cantero del Alba · 2/3
@@ -104,7 +104,7 @@ Juramento de Bronce bajo la Lluvia · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → elige ally-shield +1, aliada.shielded +2, otra.shielded +2
 
 La Cúpula de la Tercera Guardia · estructura 7
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 2.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +2
 
 Las Puertas al Amanecer · estructura 4
@@ -120,7 +120,7 @@ Mandato del Escudo Compartido · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +2, otra.shielded +2
 
 Mastín de las Dos Puertas · 2/4
-  «Guardia. Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
+  «Guardia. Guarnición: al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
   entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 Maur, Ingeniero de Puentes · 3/4
@@ -129,7 +129,7 @@ Maur, Ingeniero de Puentes · 3/4
   entra+, entra entre moribundas+ → muro.vida +2, tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Piedra que Recuerda el Muro · estructura 6
-  «Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  «Guardia. Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   sufre, sufre+ → yo.vida +1
 
 Reparación del Baluarte · hechizo
@@ -137,9 +137,9 @@ Reparación del Baluarte · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → muro.vida +3, tu.nexo +2
 
 Taller Nocturno de Escudos Vacíos · estructura 5
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
 
 Tortuga del Baluarte bajo la Lluvia · 2/6
-  «Guardia. La primera vez que recibe daño cada turno, reduce ese daño en 1.»
+  «Guardia. Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1

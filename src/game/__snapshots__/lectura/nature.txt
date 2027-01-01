@@ -3,7 +3,7 @@ Ciervo Sagrado · 2/2
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1
 
 Oso Forestal · 4/4
-  «Guardia. Tus unidades entran en juego con +1 de Vida.»
+  «Guardia. Crianza: tus unidades entran en juego con +1 de Vida.»
   refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
 
 Arboleda Sagrada · estructura 5
@@ -15,7 +15,7 @@ Crecimiento Salvaje · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +2, aliada.tope +2, aliada.ataque +1
 
 Centauro Cazador · 3/2
-  «Perforar. Cuando ataca, las demás unidades aliadas adyacentes ganan +1 Ataque hasta el final del turno.»
+  «Perforar. Arenga: cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
   ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, tira de lejos, tira de lejos+ → aliada.ataque +1
 
 Elfo Ancestral · 4/3
@@ -25,7 +25,7 @@ Elfo Ancestral · 4/3
   hechizo, hechizo+ → tu.esencia +1, coste.hechizo -1
 
 Guardián del Robledal · 2/5
-  «Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.»
+  «Guardia. Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1
 
 Dríade del Manantial · 1/3
@@ -56,7 +56,7 @@ Manada en Celo · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.ataque +2, aliada.movida -1
 
 Corazón del Manantial · estructura 6
-  «Al final de tu turno, cura 2 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +2
 
 Anguila de las Raíces Sumergidas · 3/2
@@ -68,23 +68,23 @@ Avispa del Polen Azul · 2/1
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-attack +1, aliada.ataque +1
 
 Bran, Sembrador de Riscos · 3/3
-  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  «Planos: al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Ciervo de las Raíces Nuevas · 3/4
-  «Cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
+  «Arenga: cuando ataca, tus otras unidades adyacentes ganan +1 Ataque hasta el final del turno.»
   ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+ → aliada.ataque +1
 
 Dren, Guardabosques Cojo · 3/5
-  «Tus unidades entran en juego con +1 de Vida.»
+  «Crianza: tus unidades entran en juego con +1 de Vida.»
   refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
 
 Jabalí de la Primera Raíz · 4/3
-  «Al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
+  «Guarnición: al entrar en juego, si controlas una estructura, gana +1/+1 permanentes.»
   entra+, entra entre moribundas+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1
 
 La Cantera Reclamada · estructura 4
-  «Al final de tu turno, cura 1 a tu Nexo. Al comienzo de tu turno, la estructura aliada más dañada recupera 1 de Resistencia.»
+  «Sustento: al final de tu turno, cura 1 a tu Nexo. Reparar: al comienzo de tu turno, la estructura aliada más dañada recupera 1 de Resistencia.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +1
   comienzo+ → yo.vida +1
 
@@ -93,27 +93,27 @@ Lluvia Guardada en Hojas · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.vida +3
 
 Malla Viva de Raíces · estructura 5
-  «Tus unidades entran en juego con +1 de Vida.»
+  «Crianza: tus unidades entran en juego con +1 de Vida.»
   refuerzo, refuerzo+ → nueva.vida +1, nueva.tope +1
 
 Mariposa Verde del Árbol Muerto · 1/2
-  «Volador. Al entrar en juego, cura 2 a otra unidad aliada.»
+  «Volador. Bálsamo: al entrar en juego, cura 2 a otra unidad aliada.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +2
 
 Nutria Anciana de la Presa · 1/4
-  «Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
   entra+, entra entre moribundas+ → muro.vida +2
 
 Orel, Apicultor del Roble · 2/4
-  «Al comienzo de tu turno, cura 1 a la unidad aliada más herida.»
+  «Bálsamo: al comienzo de tu turno, cura 1 a la unidad aliada más herida.»
   comienzo, comienzo+ → aliada.vida +1
 
 Oso del Musgo Profundo · 4/6
-  «Guardia. Al final de tu turno, cura 1 a la unidad aliada más herida.»
+  «Guardia. Bálsamo: al final de tu turno, cura 1 a la unidad aliada más herida.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.vida +1
 
 Primavera sobre el Campo de Sal · estructura 4
-  «Al final de tu turno, cura 1 a tu Nexo.»
+  «Sustento: al final de tu turno, cura 1 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.nexo +1
 
 Resistencia del Tronco Joven · hechizo
@@ -135,9 +135,9 @@ Semillas contra la Tormenta · hechizo
   entra, entra+, entra entre moribundas, entra entre moribundas+, entra con la enemiga helada, entra con la enemiga helada+ → aliada.shielded +2, tu.nexo +2
 
 Talán, Médico del Barro · 2/5
-  «Al entrar en juego, cura 3 a otra unidad aliada.»
+  «Bálsamo: al entrar en juego, cura 3 a otra unidad aliada.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-heal +1, aliada.vida +3
 
 Tejón de la Colina Abierta · 3/3
-  «La primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
+  «Cicatrices: la primera vez cada turno que recibe daño y sobrevive, gana +1/+1 permanente.»
   ataca+, mata, mata+, sufre, sufre+ → yo.vida +1, yo.tope +1, yo.ataque +1, yo.firme +1

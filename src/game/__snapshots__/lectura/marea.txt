@@ -3,11 +3,11 @@ Pez Linterna · 1/2
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
 
 Lanzarredes · 2/3
-  «Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  «Empellón: cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
   ataca, ataca+, ataca~, acorrala a una sola, acorrala a una sola+, acorrala a una sola~, tira de lejos, tira de lejos+, tira de lejos~ → cerca.y -1
 
 Crustáceo Acorazado · 2/4
-  «Guardia. No puede ser empujado.»
+  «Guardia. Inamovible: no puede ser empujado.»
   la empujan, la empujan+, la empujan~ → yo.y -2
 
 Heraldo de la Corriente · 3/3
@@ -19,7 +19,7 @@ Tejedora de Algas · 1/4
   entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~ → cerca.freno +1, lado.freno +1, lejos.freno +1
 
 Nautilo Blindado · 2/6
-  «Guardia. La primera vez que recibe daño cada turno, lo reduce en 1.»
+  «Guardia. Coraza: la primera vez que recibe daño cada turno, lo reduce en 1.»
   ataca+, ataca~, mata, mata+, mata~, sufre, sufre+, sufre~ → yo.vida +1
 
 Ahogado Rencoroso · 3/2
@@ -31,11 +31,11 @@ Mensajera de Espuma · 2/2
   ataca, ataca+, mata, mata+, asalta, asalta+, acorrala a una sola, acorrala a una sola+, carga y ataca, carga y ataca+, nexo, nexo+ → tu.mano +1, tu.mazo -1
 
 Arponera de la Fosa · 3/4
-  «Sus ataques a distancia infligen 1 de daño adicional.»
+  «Puntería: sus ataques a distancia infligen 1 de daño adicional.»
   tira de lejos, tira de lejos+, tira de lejos~ → cerca.vida -1
 
 Coloso de Marea · 5/6
-  «Cuando ataca, empuja 1 casilla hacia atrás a las unidades enemigas adyacentes al objetivo.»
+  «Empellón: cuando ataca, empuja 1 casilla hacia atrás a las unidades enemigas adyacentes al objetivo.»
   ataca, ataca+, ataca~, mata, mata+, mata~, asalta, asalta+, asalta~ → lado.y -1
 
 Guardiana del Faro · 2/5
@@ -50,7 +50,7 @@ Leviatán de las Simas · 7/7
   entra~, entra entre moribundas~ → cerca.vida -1, cerca.y -2, lado.vida -1, lado.y -2, lejos.vida -1, lejos.y -2
 
 Oráculo de las Mareas · 4/6
-  «Al final de tu turno, escruta 1. En Pleamar, además cura 2 a tu Nexo.»
+  «Clarividencia: al final de tu turno, escruta 1. En Pleamar, además cura 2 a tu Nexo.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → tu.escruta +1
   fin~, fin con la mano llena~ → tu.escruta +1, tu.nexo +2
 
@@ -107,11 +107,11 @@ Arrecife Vivo · estructura 5
   tira una aliada, tira una aliada+, tira una aliada~ → otra.vida +1
 
 Pozo de Sal · estructura 4
-  «Al final de tu turno, escruta 1.»
+  «Clarividencia: al final de tu turno, escruta 1.»
   fin, fin+, fin~, fin con la mano llena, fin con la mano llena+, fin con la mano llena~ → tu.escruta +1
 
 Faro de Hueso · estructura 6
-  «Cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
+  «Puntería: cuando una unidad tuya ataca a distancia a una pieza, inflige 1 de daño adicional.»
   tira una aliada, tira una aliada+, tira una aliada~ → cerca.vida -1
 
 Dique de Nácar · estructura 8
@@ -136,7 +136,7 @@ Campana del Arrecife Sumergido · estructura 4
   fin, fin+, fin~, fin con la mano llena, fin con la mano llena+, fin con la mano llena~ → cerca.y -1
 
 Cangrejo del Faro Hundido · 2/5
-  «Guardia. No puede ser empujada.»
+  «Guardia. Inamovible: no puede ser empujada.»
   la empujan, la empujan+, la empujan~ → yo.y -2
 
 Gaviota de la Última Ola · 2/1
@@ -152,7 +152,7 @@ La Ola Que Devuelve el Juramento · hechizo
   entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.vida -1, cerca.y -1, lado.vida -1, lado.y -1, lejos.vida -1, lejos.y -1
 
 Lirón el Cartógrafo de Olas · 1/3
-  «Al entrar en juego, escruta 1. Al entrar en juego, en Pleamar, roba 1 carta.»
+  «Augurio: al entrar en juego, escruta 1. Al entrar en juego, en Pleamar, roba 1 carta.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.escruta +1
   entra~, entra entre moribundas~ → tu.escruta +1, tu.mano +1, tu.mazo -1
 
@@ -161,7 +161,7 @@ Medusa de las Luces Frías · 2/3
   ataca, ataca+, ataca~, acorrala a una sola, acorrala a una sola+, acorrala a una sola~, carga y ataca, carga y ataca+, carga y ataca~ → cerca.frozen +2
 
 Muelle de los Caminos de Espuma · estructura 5
-  «Al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
+  «Brío: al comienzo de tu turno, tus unidades ganan +1 Movimiento hasta el final del turno.»
   comienzo, comienzo+, comienzo~ → aliada.freno -1, otra.freno -1
 
 Orca de la Marea Profunda · 6/5
@@ -174,7 +174,7 @@ Pleamar entre Dos Pasos · hechizo
   entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.y -2
 
 Pulpo del Ancla Perdida · 3/5
-  «Cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
+  «Lastre: cuando ataca, todas las unidades enemigas pierden 1 de Movimiento en su próximo turno.»
   ataca, ataca+, ataca~, nexo, nexo+, nexo~ → cerca.freno +1, lado.freno +1, lejos.freno +1
   mata, mata+, mata~, asalta, asalta+, asalta~ → lado.freno +1, lejos.freno +1
   acorrala a una sola, acorrala a una sola+, acorrala a una sola~ → cerca.freno +1
@@ -188,7 +188,7 @@ Red de las Corrientes Cruzadas · hechizo
   entra, entra+, entra~, entra entre moribundas, entra entre moribundas+, entra entre moribundas~, entra con la enemiga helada, entra con la enemiga helada+, entra con la enemiga helada~ → cerca.freno +2, tu.mano +1, tu.mazo -1
 
 Ren el Guardacostas de Basalto · 3/5
-  «Guardia. Cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
+  «Guardia. Empellón: cuando ataca, empuja 1 casilla hacia atrás a la unidad objetivo.»
   ataca, ataca+, ataca~, acorrala a una sola, acorrala a una sola+, acorrala a una sola~, carga y ataca, carga y ataca+, carga y ataca~ → cerca.y -1
 
 Salmo del Nautilo Errante · 1/4
@@ -196,7 +196,7 @@ Salmo del Nautilo Errante · 1/4
   ataca~, mata~, asalta~, acorrala a una sola~, nexo~ → tu.nexo +1
 
 Tiburón del Canal Estrecho · 5/3
-  «Inflige 1 de daño adicional a las unidades ya dañadas.»
+  «Saña: inflige 1 de daño adicional a las unidades ya dañadas.»
   ataca+, ataca~, acorrala a una sola+, acorrala a una sola~, carga y ataca+, carga y ataca~ → cerca.vida -1
 
 Tortuga de las Corrientes Cruzadas · 2/6

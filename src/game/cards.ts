@@ -9,6 +9,7 @@ import colososData from './colososData.json' with { type: 'json' };
 import factionComplementsData from './factionComplements.json' with { type: 'json' };
 import dossierRulesData from './dossierRules.json' with { type: 'json' };
 import type { CardDefinition, CardSfx, FactionId, ManaCost } from './types';
+import { nameAbilities } from './namedAbilities';
 
 type CardSeed = Omit<
   CardDefinition,
@@ -1615,7 +1616,7 @@ const fimbulCards: readonly CardDefinition[] = [
   defineCard({
     id: 'arquera-de-hielo', name: 'Arquera de Hielo', faction: 'fimbul', type: 'unit', subtype: 'Soldado',
     rarity: 'uncommon', cost: factionCost('fimbul', 1, 2), attack: 2, health: 3, range: 3, movement: 1,
-    rules: 'Sin reglas especiales: solo un buen alcance y buena puntería.',
+    rules: 'Sin reglas especiales: solo un buen alcance y buen pulso.',
     flavor: 'Espera a que el reno se pare. Siempre se para.',
     keywords: [], collectorNumber: 152, aiTags: ['ranged'], unique: false, effects: [],
     vfx: { summonEffect: 'ice-archer-draw', attackEffect: 'frost-arrow' },
@@ -4543,6 +4544,16 @@ const factionComplements = factionComplementsData.map((seed) => {
   return defineCard((dossier ? { ...seed, rules: dossier.rules, effects: dossier.effects } : seed) as CardSeed);
 });
 
+/**
+ * La misma regla lleva el mismo nombre en todas las cartas (`namedAbilities.ts`).
+ * Solo unidades y estructuras: un hechizo se resuelve y se va, no «tiene» nada.
+ */
+const withAbilityNames = (card: CardDefinition): CardDefinition => {
+  if (card.type !== 'unit' && card.type !== 'structure') return card;
+  const rules = nameAbilities(card.rules);
+  return rules === card.rules ? card : { ...card, rules };
+};
+
 export const CARDS = Object.freeze([
   ...factionComplements,
   ...colososCards, ...minotaurosCards, ...centaurosCards, ...enanosCards, ...hongosCards, ...corsariosCards, ...orcosCards, ...furyCards, ...arcaneCards, ...natureCards, ...orderCards, ...shadowCards, ...voidCards,
@@ -4561,7 +4572,7 @@ export const CARDS = Object.freeze([
   ...ALBA_GRILLETE_CARDS,
   ...GENIOS_LICANTROPOS_CARDS,
   ...NEW_POOL_CARDS,
-]) as readonly CardDefinition[];
+].map(withAbilityNames)) as readonly CardDefinition[];
 
 if (CARDS.length !== 1492 || new Set(CARDS.map((card) => card.id)).size !== 1492) {
   throw new Error('El catálogo debe contener 1492 cartas con identificadores únicos.');

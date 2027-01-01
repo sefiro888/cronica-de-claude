@@ -1,6 +1,7 @@
 import { facingOf, FACING_LABELS } from '../../game/facing'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BOARD_SIZE, BATTLE_CARD_BY_ID as CARD_BY_ID, type BoardPiece, type PlayerId, type Position } from '../../game'
+import { isTyping } from '../../utils/isTyping'
 
 export interface BoardCursorOptions {
   /** El cursor solo responde mientras haya partida jugable (sin modales encima). */
@@ -99,9 +100,8 @@ export const useBoardCursor = (options: BoardCursorOptions): BoardCursor => {
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return
-      const target = event.target as HTMLElement | null
       // Nunca robar las flechas a un campo de texto o a un desplegable.
-      if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return
+      if (isTyping(event.target)) return
       const current = handlers.current
       // Fila 0 es la del rival del anfitrión y se dibuja arriba en pantalla, así
       // que para el bando 'player' subir es restar; el invitado ve la escena

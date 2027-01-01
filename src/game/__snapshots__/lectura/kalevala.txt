@@ -3,11 +3,11 @@ Cantor de aldea · 1/3
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.runo +1
 
 Tejedora de patrones · 1/4
-  «Al comienzo de tu turno, escruta 1.»
+  «Clarividencia: al comienzo de tu turno, escruta 1.»
   comienzo, comienzo+ → tu.escruta +1
 
 Ilmarinen el herrero · 3/5
-  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  «Planos: al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Lemminkäinen · 4/3
@@ -33,7 +33,7 @@ Antero Vipunen · 2/8
   comienzo+ → yo.ataque +1, aliada.ataque +1, otra.ataque +1, tu.runo +2
 
 Lucio de Tuonela · 6/5
-  «Perforar. Cuando esta unidad es destruida, roba 2 cartas.»
+  «Perforar. Legado: cuando es destruida, roba 2 cartas.»
   muere, muere+ → tu.mano +2, tu.mazo -2
 
 Águila de Pohjola · 5/6
@@ -88,7 +88,7 @@ El robo del Sampo · hechizo
   entra entre moribundas, entra entre moribundas+ → cerca cae, aliada.ataque +1, otra.ataque +1, tu.runo +3, bajo el agua +1
 
 Casa de troncos · estructura 4
-  «Al comienzo de tu turno, la unidad aliada más herida recupera 1 de Vida.»
+  «Bálsamo: al comienzo de tu turno, cura 1 a la unidad aliada más herida.»
   comienzo, comienzo+ → aliada.vida +1
 
 Sauna de humo · estructura 3
@@ -113,7 +113,7 @@ Canto Que Despierta la Turba · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → aliada.vida +1, aliada.tope +1, aliada.ataque +2, aliada.firme +1, otra.ataque +1, tu.runo +1
 
 Castor del Runo Sumergido · 1/4
-  «Al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
+  «Reparar: al entrar en juego, la estructura aliada más dañada recupera 2 de Resistencia.»
   entra+, entra entre moribundas+ → muro.vida +2
 
 Cisne del Lago de Cobre · 2/3
@@ -126,7 +126,7 @@ Despertar de la Barca Hueca · hechizo
   entra+, entra entre moribundas+, entra con la enemiga helada+ → elige move +1, aliada.ataque +1, aliada.y -3, otra.ataque +1, tu.runo +1
 
 Ilmar el Canoero de Abedul · 2/4
-  «Al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
+  «Brío: al entrar en juego, otra unidad aliada gana +1 Movimiento hasta el final del turno.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-move +1, aliada.freno -1
 
 Jari el Guardián del Pino Rojo · 2/6
@@ -148,7 +148,7 @@ Lago de los Acordes de Ámbar · estructura 5
   comienzo, comienzo+ → tu.runo +1
 
 Puente de Raíces y Aurora · estructura 6
-  «Al comienzo de tu turno, puedes mover una unidad aliada 2 casillas.»
+  «Maniobra: al comienzo de tu turno, puedes mover una unidad aliada 2 casillas.»
   comienzo, comienzo+ → elige move +1, aliada.y -2
 
 Santuario del Sampo Nocturno · estructura 5
@@ -160,11 +160,11 @@ Serpiente del Cobre Hundido · 3/3
   la empujan, la empujan+, la aturden, la aturden+ → su texto lo impide
 
 Tallador de Ecos en Corteza · 2/3
-  «Al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
+  «Planos: al entrar en juego, roba 1 carta de estructura si tienes alguna en el mazo.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → tu.mano +1, tu.mazo -1, tu.estructuras en mano +1
 
 Trono de Turba y Abedules · estructura 6
-  «Al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1. Al comienzo de tu turno, retira 1 efecto negativo de una unidad aliada.»
+  «Amparo: al final de tu turno, la unidad aliada sin escudo y con menos Vida gana escudo 1. Al comienzo de tu turno, retira 1 efecto negativo de una unidad aliada.»
   fin, fin+, fin con la mano llena, fin con la mano llena+ → aliada.shielded +1
 
 Vaino el Cantor del Pantano · 2/4

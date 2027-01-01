@@ -2,6 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { Vector3 } from 'three'
 import { CAMERA_TARGET } from './grid/gridCoordinates'
+import { isTyping } from '../utils/isTyping'
 
 const STORAGE_KEY = 'cronicas-nexo-vistas-camara'
 const GLIDE_MS = 420
@@ -21,9 +22,6 @@ const loadViews = (): (SavedView | null)[] => {
     return [null, null, null]
   }
 }
-
-const isTyping = (target: EventTarget | null) =>
-  target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
 
 /**
  * Atajos de cámara para PC (V64 y V68):
