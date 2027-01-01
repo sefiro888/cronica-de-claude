@@ -83,6 +83,19 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 1 de enero de 2027, Claude: los puntos que eligió del análisis (en local, sin publicar)
+
+- **Eligió diez:** cifras que no se pisen, quitar la letra N/S, mazo fuera de las casillas, última carta, daño que se pierde, letra más grande, primera
+  partida sin muro de texto, páginas más cortas, nombres para habilidades repetidas y la serie en sala (ya estaba). Lo que no marcó no se toca.
+- **Cifras de la mesa** (`StatChip`, `cardInLabel` en `Board3D.tsx`): van en las esquinas de arriba de cada carta, lo único que ninguna vecina tapa.
+  Estallido = Ataque, corazón = Vida, escudo = Resistencia; anillo dorado las tuyas y rojo las suyas. En mesa llena solo se añaden los estados con número
+  y el trofeo. Fuera la letra N/S. Tapan las esquinas del dibujo: enseñárselo.
+- **Mazo** (`deckPlace.ts`): mira dónde cae la esquina del tablero; si cabe, a su lado, y si no, delante, junto a la Esencia. El encuadre salió de
+  `Board3D` a `cameraFraming.ts`, sin Three, sin mover la cámara (lo vigila su prueba).
+- **Última carta** (`useEmptyHand`): la mano espera dos segundos antes de plegarse. De paso, el estallido de la Esencia se borraba a los 0,9 s de los 1,9
+  que dura, y con la mano plegada se quedaba colgado y estallaba tarde al abrirla.
+- **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
+
 ### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (en local, sin publicar)
 
 - **Por qué:** en la auditoría el propietario marcó «Mejorar» en «Garra de ave» y «Flecha». Un águila arañaba con una zarpa de oso, y la flecha era un
@@ -185,14 +198,3 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - Una partida pactada lleva `match.arranged`; sin esa marca, «Jugar» la ve distinta de lo elegido y la sustituye.
 - Los números (+2, 15 Esquirlas, turno 8, +2 de Vida) los puso Claude: el propietario aún no los ha probado.
 - Arreglado de paso: los 30 pueblos no cabían en la primera pantalla de Jugar (ahora quince por fila) y dos pruebas de navegador viejas.
-
-### 31 de diciembre de 2026, Claude: premio por matar, aviso de ataque y medición de los 30 pueblos
-
-- **Regla nueva (la eligió el propietario):** lo que gana una unidad por matar (Gesta, Depredar, Saqueo, «cuando destruye…») llega
-  después del contragolpe y solo si sigue en pie. Trofeos, Infamia y comandantes son del bando y no cambian.
-- **Aviso de ataque arreglado:** `previewAttackPiece` ensaya el choque con `clash`, el mismo que lo resuelve. 0 fallos en 8.162 ataques
-  de partidas (antes, 25 en 4.374). No adelanta lo que sale al azar. Pruebas en `killRewards.test.ts`.
-- Guía y glosario corregidos: la defensora solo responde por delante.
-- **Equilibrio, 6.000 partidas de la IA contra sí misma** (400 por pueblo, ±2,5 puntos, mazos iniciales, ninguna atascada, 22 turnos de
-  media): 19 de 30 pueblos entre 40 y 60 %. Arriba: Sombra 83, Colosos 70, Furia 69, Minotauros 67, Plaga 66 (Kessra 80), Grillete 62.
-  Abajo: Genios 31, Tercios 32, Quinto Sol 34, Arcano 38, Goblins 39. **No se ha tocado ninguna carta**: falta decidir con el propietario.

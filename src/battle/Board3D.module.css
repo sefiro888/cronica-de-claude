@@ -6,121 +6,99 @@
 .perfTelemetry { position: absolute; top: 12px; left: 12px; z-index: 20; pointer-events: none; padding: 6px 9px; border: 1px solid #c9ab6a88; border-radius: 5px; background: #080d13dd; color: #f0dfb9; font: 700 12px/1.3 monospace; box-shadow: 0 2px 10px #0008; }
 .cellHazard { display: inline-block; padding: 3px 5px; border: 2px solid #ffba4c; border-radius: 3px; background: #281b09f5; color: #ffe2ad; font: 900 15px/1.1 sans-serif; white-space: nowrap; box-shadow: 0 2px 8px #000b; pointer-events: none; }
 .cellHazard[data-fatal] { border-color: #ff776a; background: #3a0c10f5; color: #fff0da; }
-/* Chapa de la unidad. Subida de tamaño respecto a la primera versión: en una
-   captura real del tablero el nombre a 10px y las cifras a 11px eran ilegibles
-   a la distancia de cámara del juego. */
+/* ── Cifras y nombre de cada carta de la mesa ──
+   La etiqueta cuelga del borde superior de su carta y mide lo mismo que ella
+   (`--card-w` y `--card-h` las pone LabelMetrics). El Ataque va en la esquina
+   izquierda y la Vida en la derecha; el nombre y los estados, al pie. */
 .cardLabel {
-  /* La chapa entera crece con el texto (no solo la letra): con el ancho fijo
-     de antes, un tamaño de letra más grande en "Modo daltonismo y texto" de
-     Ajustes desbordaba el marco en vez de ensancharlo. */
-  width: calc(116px * var(--label-scale, 1));
+  /* Las cifras crecen con la carta (--chip-zoom), con la cámara lejos
+     (--label-zoom) y con el ajuste de letra del jugador. */
+  --chip: calc(var(--chip-zoom, 1) * var(--label-scale, 1));
+  /* Asoman un poco por los lados: entre dos cartas vecinas queda esa junta. */
+  width: calc(var(--card-w, 49px) + 6px * var(--chip));
   pointer-events: none;
-  transform: translateY(-52px);
   text-align: center;
-  font-size: calc(12px * var(--label-scale, 1));
-  font-weight: 800;
-  text-shadow: 0 2px 4px #000, 0 0 5px #000;
   white-space: nowrap;
 }
-/* El nombre también dice de quién es la unidad, no solo el marco 3D: es la
-   parte que se lee primero y a esta distancia el color del marco cuesta más. */
-/* Recortado con puntos suspensivos: sin esto, dos unidades vecinas con nombre
-   largo («Centinela de Cristal» y «Duelista del Prisma») se pisaban la una a la
-   otra y no se leía ninguna de las dos. */
+/* El contorno de las cifras dice de quién es la carta, como el resplandor del suelo. */
+.labelInner { --ring: #ff7d70; position: relative; }
+.labelInner[data-mine] { --ring: #ffe4a0; }
+.labelInner[data-target] { --ring: #fff; }
+.cardStats { display: flex; justify-content: space-between; align-items: flex-start; }
+.attackStat, .healthStat, .damagedStat {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(19px * var(--chip));
+  height: calc(19px * var(--chip));
+  padding: 0 calc(3.5px * var(--chip));
+  color: #fff;
+  /* Cifras de palo seco: las de la letra de títulos suben y bajan de renglón,
+     y a diez píxeles un 3 y un 5 se confundían. */
+  font: 800 calc(13px * var(--chip))/1 system-ui, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.statShape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.statShape path { fill: var(--tone); stroke: var(--ring); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.cardStats b { position: relative; font-weight: inherit; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 3px #000; }
+.attackStat { --tone: #a8681c; }
+.healthStat { --tone: #2c7a47; }
+.damagedStat { --tone: #b6541c; }
+.healthStat[data-critical='true'],
+.damagedStat[data-critical='true'] { --tone: #c21f26; animation: criticalPulse 1.15s ease-in-out infinite; }
+@keyframes criticalPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .healthStat, .damagedStat { animation: none !important; } }
+.maximumHealth { margin-right: -1px; font-size: .62em; font-weight: 700; opacity: .9; }
+/* «3/5» no cabe en la silueta de una cifra: se le da más aire por los lados. */
+.labelInner:not([data-compact]) .damagedStat { padding-inline: calc(6px * var(--chip)); }
+.labelInner[data-compact] .maximumHealth { display: none; }
+.uniqueMark { position: absolute; left: 50%; top: calc(-8px * var(--chip)); transform: translateX(-50%); color: #ffe4a0; font-size: calc(9px * var(--chip)); line-height: 1; text-shadow: 0 0 2px #000, 0 1px 2px #000; }
+
+/* Al pie, donde acaba la carta; al mirarla de cerca crece, y el pie baja con ella. */
+.cardFoot { position: absolute; top: calc(var(--card-h, 62px) + 3px); left: 50%; display: grid; justify-items: center; gap: 2px; transform: translateX(-50%); }
+/* De cerca, el nombre sube a la parte baja de su carta: por debajo tapaba las
+   cifras de la que tiene delante. */
+.labelInner[data-selected] .cardFoot { top: calc(var(--card-h, 62px) - 10px * var(--chip)); }
+.labelInner[data-magnified] .cardFoot { top: calc(var(--card-h, 62px) * 1.34 - 10px * var(--chip)); }
+.labelInner[data-compact] .cardFoot { display: none; }
 .cardName {
-  color: #ff9d94;
+  max-width: calc(112px * var(--chip));
+  padding: 2px 6px;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: #ffbcb5;
+  border: 1px solid color-mix(in srgb, var(--piece-accent) 42%, #a68a58);
+  border-radius: 2px 2px 7px 7px;
+  background: linear-gradient(110deg, #171a22ee, #302c23f2, #101621ee);
+  box-shadow: inset 0 1px #f5da9f30, 0 2px 5px #0007;
+  font: 600 calc(10.5px * var(--chip))/1.15 var(--display, Georgia, serif);
 }
-.cardName[data-mine] { color: #f7d99a; }
+.cardName[data-mine] { color: #ffe3ac; }
 .cardName[data-frozen] { color: #bdeaff; }
 .cardName[data-spent] { color: #a9a497; }
-/* Con filas densas los nombres invadían la carta vecina incluso en escritorio.
-   Se conservan las cifras; pasar el puntero, seleccionar o apuntar recupera
-   el nombre completo con fondo propio, sin reducir el tamaño accesible. */
-.labelInner[data-compact] .cardName { display: none; }
-.labelInner[data-selected] .cardName {
-  position: relative;
-  z-index: 1;
-  padding: 3px 6px;
-  background: linear-gradient(110deg, rgba(16, 19, 24, 0.98), rgba(30, 27, 22, 0.96));
-  border: 1px solid rgba(188, 153, 95, 0.65);
-  border-radius: 2px;
-}
-.cardStats { display: flex; justify-content: center; gap: 3px; margin-top: 3px; position: relative; }
-.cardStats span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 26px;
-  padding: 2px 6px;
-  border-radius: 2px;
-  background: linear-gradient(160deg, rgba(28, 29, 32, 0.97), rgba(9, 11, 14, 0.97));
-  border: 1px solid rgba(178, 154, 108, 0.55);
-  box-shadow: inset 0 1px rgba(255, 235, 194, 0.08), 0 2px 4px rgba(0, 0, 0, 0.5);
-  font-size: calc(13px * var(--label-scale, 1));
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-/* En filas juntas el texto ampliado conservaba el relleno ancho de la chapa:
-   dos cifras vecinas se tapaban. Recortar espacio ornamental mantiene la letra. */
-.labelInner[data-compact] .cardStats { gap: 0; }
-.labelInner[data-compact] .cardStats > span:not(.uniqueMark) { min-width: 0; gap: 0; padding-inline: 0; }
-/* Con dos filas de piezas y cifras grandes, los iconos a tamaño de letra
-   dejaban menos espacio que el ancho proyectado de cada casilla. La cifra
-   conserva el tamaño solicitado y el símbolo sigue visible. */
-.labelInner[data-compact] .cardStats svg { width: 0.6em; height: 0.6em; }
-/* Dos dígitos a texto grande invadían la casilla vecina. Solo se apila cuando
-   no hay fichas en filas contiguas: en dos filas sus chapas se tapaban. */
-.labelInner[data-crowded][data-wide] .cardStats { flex-direction: column; align-items: center; }
-.labelInner[data-crowded][data-wide] .cardStats > span:not(.uniqueMark) { min-width: 0; gap: 2px; padding-inline: 1px; }
-/* El distintivo vive entre las cifras y la pieza: la corona del marco puede
-   quedar oculta por la chapa y ensancharla invadía las casillas vecinas. */
-.cardStats .uniqueMark {
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 0;
-  padding: 0 3px;
-  color: #ffe4a0;
-  border-color: #d9ae5b;
-  font-size: calc(10px * var(--label-scale, 1));
-  line-height: 1;
-}
-.cardStats[data-unique] > span:not(.uniqueMark) { border-color: #d9ae5b; }
-.cardStatuses { display: flex; justify-content: center; gap: 4px; margin-top: 3px; }
+.labelInner[data-selected] .cardName { max-width: calc(150px * var(--chip)); }
+
+.cardStatuses { display: flex; justify-content: center; gap: 3px; }
 .cardStatuses span {
   padding: 1px 5px;
   border-radius: 6px;
+  color: #fff;
   background: rgba(5, 6, 9, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.24);
-  font-size: calc(11px * var(--label-scale, 1));
-  font-weight: 800;
+  font: 800 calc(11px * var(--chip))/1.2 system-ui, 'Segoe UI', sans-serif;
 }
-.attackStat { color: #ffca94; }
-.healthStat { color: #b8f2c8; }
-.damagedStat { color: #ffd180; border-color: rgba(255, 193, 94, 0.6) !important; }
-.healthStat[data-critical='true'],
-.damagedStat[data-critical='true'] {
-  color: #ff8a80;
-  border-color: rgba(255, 92, 82, 0.85) !important;
-  animation: criticalPulse 1.15s ease-in-out infinite;
-}
-@keyframes criticalPulse {
-  0%, 100% { box-shadow: 0 0 0 rgba(255, 82, 72, 0); }
-  50% { box-shadow: 0 0 8px rgba(255, 82, 72, 0.55); }
-}
-.frozenStat { color: #a8ecff; border-color: rgba(140, 220, 255, 0.55) !important; }
+/* Entre las dos cifras, en mesa llena: solo lo que lleva un número. */
+.labelInner[data-compact] .cardStatuses { gap: 1px; }
+.labelInner[data-compact] .cardStatuses span { padding: 0 2px; border-radius: 4px; font-size: calc(9.5px * var(--chip)); }
+.frozenStat { color: #a8ecff !important; border-color: rgba(140, 220, 255, 0.55) !important; }
 /* Aturdida: ámbar, para no confundirla con el azul de Congelada — son estados
    distintos (aturdida sí puede moverse) y se leen de un vistazo. */
-.stunnedStat { color: #ffd166; border-color: rgba(255, 209, 102, 0.6) !important; }
-.shieldStat { color: #cfe3ff; border-color: rgba(190, 215, 255, 0.6) !important; }
-.nestStat { color: #ffe5a4; border-color: rgba(246, 180, 75, 0.7) !important; background: rgba(74, 42, 13, 0.86) !important; }
-.cursedStat { color: #d59cff; border-color: rgba(196, 140, 255, 0.55) !important; }
-.infectedStat { color: #b6cf79; border-color: rgba(164, 193, 92, 0.65) !important; }
-.spentStat { color: #a9a497; }
+.stunnedStat { color: #ffd166 !important; border-color: rgba(255, 209, 102, 0.6) !important; }
+.shieldStat { color: #cfe3ff !important; border-color: rgba(190, 215, 255, 0.6) !important; }
+.nestStat { color: #ffe5a4 !important; border-color: rgba(246, 180, 75, 0.7) !important; background: rgba(74, 42, 13, 0.86) !important; }
+.cursedStat { color: #d59cff !important; border-color: rgba(196, 140, 255, 0.55) !important; }
+.infectedStat { color: #b6cf79 !important; border-color: rgba(164, 193, 92, 0.65) !important; }
+.spentStat { color: #a9a497 !important; }
 /* Vista previa de daño: aparece al pasar el cursor sobre un objetivo válido
    con una ficha atacante seleccionada, antes de confirmar el ataque. */
 .attackPreview {
@@ -134,40 +112,6 @@
   /* Sin caja propia: cada sello de veredicto lleva su fondo y color. */
   white-space: nowrap;
 }
-/* ── Chapas de unidad en pantalla estrecha ──
-   La chapa mide 116 px de ancho y en un móvil cada casilla del tablero ronda
-   los 45: con media docena de unidades en juego, los nombres se pisaban unos a
-   otros y no se leía ninguno («Tejedora de Escar… / inela de C… / Gólem Azur»
-   superpuestos en la misma franja).
-
-   En móvil se deja lo que hace falta para decidir —Ataque y Vida— y el nombre
-   aparece solo en la unidad elegida o señalada como objetivo. El nombre
-   completo sigue estando a un toque: el panel de selección lo muestra, y el
-   cursor de teclado lo lee en voz alta. */
-@media (max-width: 760px) {
-  .cardLabel {
-    /* Ancho automático: sin el nombre, la chapa es solo las dos píldoras y
-       ocupa una casilla; con él (unidad elegida) se ensancha lo que haga
-       falta, y como el contenedor va centrado, crece hacia los dos lados. */
-    width: auto;
-    min-width: calc(58px * var(--label-scale, 1));
-    transform: translateY(-42px);
-  }
-  .cardName { display: none; }
-  .labelInner[data-selected] { position: relative; z-index: 2; }
-  .labelInner[data-selected] .cardName {
-    display: block;
-    max-width: calc(130px * var(--label-scale, 1));
-    margin: 0 auto;
-  }
-  .cardStats { gap: 3px; margin-top: 2px; }
-  .cardStats span {
-    min-width: 21px;
-    padding: 1px 4px;
-    font-size: calc(12px * var(--label-scale, 1));
-  }
-}
-
 /* ── Previsión al apuntar: sellos por ficha ─────────────────────────────── */
 .verdicts { display: grid; justify-items: center; gap: 4px; pointer-events: none; }
 .verdict {
@@ -207,56 +151,6 @@
 @keyframes verdictIn { from { opacity: 0; transform: translateY(6px) scale(0.7); } to { opacity: 1; transform: none; } }
 @keyframes verdictPulse { from { box-shadow: 0 0 10px var(--tone), 0 4px 10px rgba(0, 0, 0, 0.7); } to { box-shadow: 0 0 26px var(--tone), 0 4px 10px rgba(0, 0, 0, 0.7); } }
 @media (prefers-reduced-motion: reduce) { .verdict { animation: none !important; } }
-/* Los indicadores se anclan al pie de la ficha: la cara queda libre incluso al seleccionar. */
-.cardLabel { width: calc(96px * var(--label-scale, 1)); min-width: 0; transform: translateY(14px); font-size: calc(10px * var(--label-scale, 1)); }
-.labelInner { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.labelInner .cardName, .labelInner[data-compact] .cardName, .labelInner[data-selected] .cardName {
-  display: block; order: 2; position: relative; width: 100%; max-width: 100%; padding: 2px 5px;
-  font: 600 calc(9px * var(--label-scale, 1))/1.12 var(--display, Georgia, serif);
-  color: #ffe3ac; border: 1px solid color-mix(in srgb, var(--piece-accent) 42%, #a68a58);
-  border-radius: 2px 2px 7px 7px; background: linear-gradient(110deg, #171a22ee, #302c23f2, #101621ee);
-  box-shadow: inset 0 1px #f5da9f30, 0 2px 5px #0007; overflow: hidden; text-overflow: ellipsis;
-}
-/* El acabado nuevo volvía a forzar display:block para nombres compactos y
-   anulaba la regla que despeja la ilustración cuando se llena el tablero. */
-@media (min-width: 761px) {
-  .labelInner[data-compact]:not([data-selected]) .cardName { display: none; }
-}
-.labelInner .cardName[data-mine]:not([data-spent]):not([data-frozen]) { color: #ffe3ac; }
-.labelInner .cardName:not([data-mine]) { color: #ffbcb5; }
-.labelInner[data-selected] .cardName { white-space: nowrap; overflow: hidden; }
-.labelInner .cardStats, .labelInner[data-crowded][data-wide] .cardStats { order: 1; flex-direction: row; align-items: center; gap: 9px; margin: 0; }
-.labelInner .cardStats > span:not(.uniqueMark), .labelInner[data-compact] .cardStats > span:not(.uniqueMark), .labelInner[data-crowded][data-wide] .cardStats > span:not(.uniqueMark) {
-  position: relative; min-width: 32px; height: 25px; padding: 2px 5px; gap: 3px;
-  border: 1px solid #c5a06a; border-radius: 42% 42% 38% 38%; background: radial-gradient(ellipse at 35% 20%, #575044, #20242b 48%, #0d131a 85%);
-  box-shadow: inset 0 0 0 2px #141a22, inset 0 3px 5px #fff0b72b, 0 0 0 1px #312313, 0 3px 6px #0009;
-  font: 800 calc(13px * var(--label-scale, 1))/1 var(--display, Georgia, serif);
-}
-.labelInner .cardStats > .attackStat { border-radius: 22% 22% 45% 45% !important; }
-/* Con la carta sin marco y más grande, el Ataque y la Vida se abren hacia las
-   esquinas inferiores, bajo las cifras impresas, como en una carta física. Solo
-   con sitio: en mesa llena siguen juntas para no invadir la casilla vecina. */
-@media (min-width: 761px) {
-  .labelInner:not([data-crowded]) .cardStats { gap: 26px; }
-}
-.labelInner .cardStats svg, .labelInner[data-compact] .cardStats svg { width: .8em; height: .8em; filter: drop-shadow(0 1px 1px #000); }
-/* En una mesa llena cada casilla proyectada apenas deja sitio para dos cifras.
-   El modo compacto conserva ataque y vida por color, y la selección recupera
-   las chapas completas con iconos y vida máxima. */
-@media (min-width: 761px) {
-  .labelInner[data-compact] .cardStats { gap: 1px; }
-  .labelInner[data-compact] .cardStats > span:not(.uniqueMark) {
-    min-width: 0; height: 18px; padding: 1px 2px; gap: 0;
-    font-size: calc(10px * var(--label-scale, 1));
-    border-radius: 3px; box-shadow: 0 1px 3px #000b;
-  }
-  .labelInner[data-compact] .cardStats svg,
-  .labelInner[data-compact] .maximumHealth { display: none; }
-}
-.maximumHealth { font: 600 8px/1 sans-serif; opacity: .78; }
-.labelInner .cardStatuses { order: 3; margin: 0; }
-.labelInner .cardStats .uniqueMark { top: -7px; font-size: 9px; }
-@media (max-width: 760px) { .cardLabel { width: calc(76px * var(--label-scale, 1)); min-width: 0; transform: translateY(12px); } .labelInner .cardStats { gap: 5px; } .labelInner .cardStats > span:not(.uniqueMark) { min-width: 27px; height: 23px; } .labelInner .cardName { font-size: calc(8px * var(--label-scale, 1)); } }
 .verdict[data-tone='freeze'] { --tone: #8de7ff; }
 
 /* Trofeo de remate (V37): calavera dorada que se va al pasar la ronda. */
@@ -270,10 +164,9 @@
 @keyframes lowResFade { 0% { opacity: 0; } 8%, 85% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Mejora 10 · alto contraste: cifras, nombres y estados sobre negro opaco con borde marcado. */
-.viewport[data-contrast] .cardName { display: inline-block; padding: 0 4px; border-radius: 3px; background: #000; color: #fff; text-shadow: none; }
-.viewport[data-contrast] .cardStats span,
-.viewport[data-contrast] .cardStatuses span { background: #000 !important; border: 2px solid #fff !important; font-weight: 900; text-shadow: none; }
+.viewport[data-contrast] .cardName { border: 1px solid #fff; border-radius: 3px; background: #000; color: #fff; }
+.viewport[data-contrast] .statShape path { fill: #000; stroke: #fff; stroke-width: 2px; }
+.viewport[data-contrast] .cardStatuses span { background: #000 !important; border: 2px solid #fff !important; color: #fff !important; }
 .viewport[data-contrast] .attackStat { color: #ffd27a; }
 .viewport[data-contrast] .healthStat { color: #8dffad; }
-.viewport[data-contrast] .damagedStat { color: #ff6b5e; border-color: #ff6b5e !important; }
-.viewport[data-contrast] .cardStatuses span { color: #fff; }
+.viewport[data-contrast] .damagedStat { color: #ff8a7f; }

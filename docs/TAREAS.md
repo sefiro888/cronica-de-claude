@@ -9,14 +9,14 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | --- | --- | --- |
 | Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas |
 | Mejorar los efectos que marque | Claude | Hechos los dos que ha votado (flecha y garra de ave). Leer si hay votos nuevos en la página y rehacer solo esos |
-| Puntos del análisis que elija | Claude | El análisis está hecho. Leer sus respuestas en la página privada y hacer solo esos, por orden de importancia |
+| Puntos del análisis que eligió (1 ene.) | Claude | Hechos: cifras, letra N/S, mazo y última carta. Faltan: avisar del daño que se pierde, letra más grande, primera partida sin muro de texto, páginas más cortas y nombres para habilidades repetidas |
 | Dos clips de vídeo (`6-barco.mp4`, `7-carga.mp4`) | Gemini | [Encargo](ENCARGO-IMAGENES-2026-12-24.md), al final |
 
 ## Esperando al propietario
 
 | Qué | Detalle |
 | --- | --- |
-| Elegir del análisis | Página privada «Análisis del juego»: 46 puntos con «Hazlo / Ahora no» |
+| Elegir más del análisis | Página privada «Análisis del juego»: marcó diez de 46. Lo que no marque se queda como está |
 | Votar los efectos | Página «Efectos del juego»: 552 vídeos con «Bien / Mejorar». La compartió él por enlace: no cambiarla sin su permiso |
 | Liga y Torre con las reglas nuevas | Hoy van sin comandante en la mesa ni límite de seis criaturas. ¿Las quiere como la escaramuza? |
 | Publicar las láminas del bestiario | Listas en local y probadas. Falta solo su permiso |

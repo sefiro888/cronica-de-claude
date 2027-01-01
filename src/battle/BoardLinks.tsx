@@ -113,10 +113,11 @@ export const BoardLinks = memo(function BoardLinks({ reach, supports, board, nex
         <span className={styles.help} data-given={!received || undefined}>{mark}</span>
       </Html>
     </group>)}
-    {supports && helped && <Html center position={over(helped, 2.15)} distanceFactor={8.6} zIndexRange={[15, 0]} className={styles.anchor}>
+    {/* Por encima de las cifras de las cartas (14 y 15): son frases y se leen enteras. */}
+    {supports && helped && <Html center position={over(helped, 2.15)} distanceFactor={8.6} zIndexRange={[18, 16]} className={styles.anchor}>
       <span className={styles.reach} data-testid="quien-ayuda" role="status">{supportSummary(supports.links, supports.pieceId)}</span>
     </Html>}
-    {reach && sign && <Html center position={sign} distanceFactor={8.6} zIndexRange={[15, 0]} className={styles.anchor}>
+    {reach && sign && <Html center position={sign} distanceFactor={8.6} zIndexRange={[18, 16]} className={styles.anchor}>
       <span className={styles.reach} data-testid="quien-llega" role="status">{reach.text}</span>
     </Html>}
   </group>

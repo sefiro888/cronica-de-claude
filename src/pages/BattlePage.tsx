@@ -172,6 +172,7 @@ import { EffectChronicle } from './battle/EffectChronicle'
 import { SelectionPanel } from './battle/SelectionPanel'
 import { DevourChoices } from './battle/DevourChoices'
 import { GateControls } from './battle/GateControls'
+import { useEmptyHand } from './battle/useEmptyHand'
 import styles from './BattlePage.module.css'
 import { loadSeenFieldTips, loadSeenTips, markFieldTipSeen, markTipSeen, nextFieldTip, nextMechanicTip } from '../battle/mechanicTips'
 import { useStableCallback } from '../utils/useStableCallback'
@@ -861,6 +862,9 @@ export function BattlePage() {
     const partial = deciding.id === decisionKey ? deciding : {}
     return decisionView(match, ME, partial.picked, partial.axis)
   }, [match, queueBusy, ME, deciding, decisionKey])
+  // Sin movimiento no hay estallido que esperar.
+  const handEmptied = useEmptyHand(player?.hand.length ?? 0, preferences.reducedMotion ? 0 : undefined)
+  const handFolded = !choice && (handTucked || handEmptied)
   const markedCells = marks.seed === match?.seed ? marks.cells : EMPTY_MARKS
   const toggleCellMark = useCallback((position: Position) => {
     const key = `${position.x},${position.y}`
@@ -1810,7 +1814,7 @@ export function BattlePage() {
       data-nexus-fall={finaleOn || (currentEvent?.type === 'victory' && !preferences.reducedMotion) || undefined}
       data-finale={finaleOn ? store.finale?.kind : undefined}
       data-cinema={(preferences.cinemaRivalTurn && match.activePlayer !== ME && !match.winner) || undefined}
-      data-hand-collapsed={!choice && (handTucked || player.hand.length === 0) || undefined}
+      data-hand-collapsed={handFolded || undefined}
       data-left-handed={preferences.leftHanded || undefined}
       style={{ '--battle-accent': FACTION_BY_ID[commander?.faction ?? 'fury'].accentColor } as CSSProperties}>
       <header className={styles.topbar}>
@@ -2450,7 +2454,7 @@ export function BattlePage() {
         />}
       </div>
 
-      <footer ref={handBarRef} className={styles.handBar} data-tucked={!choice && (handTucked || player.hand.length === 0) || undefined} data-deciding={choice ? true : undefined}>
+      <footer ref={handBarRef} className={styles.handBar} data-tucked={handFolded || undefined} data-deciding={choice ? true : undefined}>
         {choice && (
           <DecisionBar key={decisionKey} view={choice} forecast={forecast} aimed={aimedChoiceId}
             onPiece={(id) => answer(choosePiece(choice, id))} onCell={(cell) => answer(chooseAt(choice, cell))}
@@ -2512,7 +2516,7 @@ export function BattlePage() {
                   />
                 </span>
               ))}
-              <EssenceBursts resources={player.resources} reducedMotion={preferences.reducedMotion} />
+              <EssenceBursts resources={player.resources} reducedMotion={preferences.reducedMotion} folded={handFolded} />
             </span>
             <span className={styles.essenceChannel} aria-hidden="true"><i /></span>
           </div>

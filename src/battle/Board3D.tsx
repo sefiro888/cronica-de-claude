@@ -1,6 +1,6 @@
 import { lycanDefinition } from '../game/geniosLicantropos'
 import { emptyNexus } from '../game/commanderTrial'
-import { facingOf, FACING_LABELS, FACING_VECTORS } from '../game/facing'
+import { facingOf, FACING_VECTORS } from '../game/facing'
 import { factionForScenario } from './scenarioForFaction'
 import { isFactionStage } from './scenarios/factionStages'
 import { cardFrameFor } from '../presentation/cardFrames'
@@ -30,7 +30,6 @@ import type { GraphicsQuality, ScenarioId } from '../store/preferences'
 import { withBase } from '../utils/assets'
 import { useThreshold } from '../layout/thresholdStore'
 import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
-import { GameIcon } from '../components/GameIcon'
 import { boardSlabGeometry } from './grid/boardSlabGeometry'
 import { BoardRim } from './grid/BoardRim'
 import { DamageNumbers } from './DamageNumbers'
@@ -91,6 +90,8 @@ import { ObstacleRupture } from './terrain/ObstacleRupture'
 import { CardPlinth, CardSurfaceWear, CardWard } from './CardFinish'
 import { CardSheen } from './CardSheen'
 import { LIVING_ART_CACHE_KEY, LIVING_ART_TIME, livingArtCompiler, livingArtRect } from './livingArt'
+import { StatChip } from './StatChip'
+import { frameCamera } from './cameraFraming'
 import { CARD_FACE_HEIGHT, CARD_FACE_WIDTH, CARD_PLAIN_WIDTH, CARD_SCALE, CARD_STAND_RISE, CARD_STAND_TILT } from './cardStandee'
 import { RitualSeal } from './RitualSeal'
 import { Nexus } from './nexus/Nexus'
@@ -593,6 +594,9 @@ function LavaTileMaterial({ map, variant, material }: { map: Texture; variant: n
   return <meshStandardMaterial {...material} map={map} emissiveMap={glows[variant]} emissive="#ff7a2a" emissiveIntensity={1.4} />
 }
 
+/** Distancia a la que una etiqueta se ve a su tamaño natural. */
+const LABEL_DISTANCE = 8.6
+
 /**
  * Mejora 9 · lectura al alejar la cámara. Las etiquetas usan `distanceFactor`,
  * así que su tamaño efectivo es 8.6 / (2·tan(22°)·distancia): ×0,96 en el
@@ -602,22 +606,55 @@ function LavaTileMaterial({ map, variant, material }: { map: Texture; variant: n
  */
 export const LABEL_SCALE_FLOOR = 0.8
 export const labelZoomFor = (distance: number): number => {
-  const effective = 8.6 / (2 * Math.tan(MathUtils.degToRad(CAMERA_FOV / 2)) * distance)
+  const effective = LABEL_DISTANCE / (2 * Math.tan(MathUtils.degToRad(CAMERA_FOV / 2)) * distance)
   return Math.max(1, LABEL_SCALE_FLOOR / effective)
 }
 
-function LabelZoomFloor() {
+/** Borde superior de la carta de pie, medido desde el centro de su casilla. */
+const CARD_TOP: readonly [number, number, number] = [0, CARD_STAND_RISE * 2, -CARD_FACE_HEIGHT / 2 * CARD_SCALE * Math.cos(CARD_STAND_TILT)]
+
+/**
+ * Lo que mide una carta de la mesa dentro de su propia etiqueta. Carta y
+ * etiqueta encogen igual con la distancia, así que basta una medida para todas:
+ * con ella las cifras caen en las esquinas de la carta a cualquier resolución.
+ * El alto cambia con la inclinación de la cámara (`slope`, seno de lo que mira
+ * hacia abajo): casi desde arriba, la carta de pie apenas ocupa pantalla.
+ */
+export const cardInLabel = (viewportHeight: number, slope: number): { width: number; height: number } => {
+  const unit = viewportHeight / LABEL_DISTANCE
+  const level = Math.sqrt(Math.max(0, 1 - slope * slope))
+  return { width: CARD_FACE_WIDTH * CARD_SCALE * unit, height: Math.max(0, CARD_TOP[1] * level - CARD_TOP[2] * slope) * unit }
+}
+
+/** Ajusta el tamaño de las etiquetas a la ventana y a la cámara. */
+function LabelMetrics() {
   const camera = useThree((state) => state.camera)
   const controls = useThree((state) => state.controls) as unknown as { target?: Vector3 } | null
   const host = useThree((state) => state.gl.domElement)
-  const last = useRef(1)
+  const viewportHeight = useThree((state) => state.size.height)
+  const last = useRef({ zoom: 1, width: 0, height: 0 })
+  const forward = useMemo(() => new Vector3(), [])
   useFrame(() => {
+    const board = host.closest<HTMLElement>('[data-testid="battle-board"]')
+    if (!board) return
     const target = controls?.target
-    if (!target) return
-    const zoom = labelZoomFor(camera.position.distanceTo(target))
-    if (Math.abs(zoom - last.current) < 0.02) return
-    last.current = zoom
-    host.closest<HTMLElement>('[data-testid="battle-board"]')?.style.setProperty('--label-zoom', zoom.toFixed(3))
+    const zoom = target ? labelZoomFor(camera.position.distanceTo(target)) : 1
+    if (Math.abs(zoom - last.current.zoom) >= 0.02) {
+      last.current.zoom = zoom
+      board.style.setProperty('--label-zoom', zoom.toFixed(3))
+    }
+    const { width, height } = cardInLabel(viewportHeight, -camera.getWorldDirection(forward).y)
+    if (Math.abs(width - last.current.width) >= 0.5) {
+      last.current.width = width
+      board.style.setProperty('--card-w', `${width.toFixed(1)}px`)
+      // Las cifras crecen con la carta, pero no por debajo de lo que se lee en
+      // una ventana baja ni tanto que se coman la ilustración en una alta.
+      board.style.setProperty('--chip-zoom', Math.min(1.5, Math.max(1, width / 50)).toFixed(3))
+    }
+    if (Math.abs(height - last.current.height) >= 0.5) {
+      last.current.height = height
+      board.style.setProperty('--card-h', `${height.toFixed(1)}px`)
+    }
   })
   return null
 }
@@ -915,7 +952,7 @@ const GLARE_MS = 1100
 /** Cuánto dura el bamboleo de las vecinas al aterrizar una carta pesada. */
 const TREMOR_MS = 700
 
-const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, attack, selected, targetable, pointed, ready, active, mine, crowded, stackSafe, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; attack: number; selected: boolean; targetable: boolean; pointed: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; stackSafe: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, attack, selected, targetable, pointed, ready, active, mine, crowded, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; attack: number; selected: boolean; targetable: boolean; pointed: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
   const baseCard = CARD_BY_ID[piece.cardId]
   const card = baseCard && lycanDefinition(piece, baseCard)
   const factionFrame = cardFrameFor(card?.faction)
@@ -1257,6 +1294,26 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   }
   const maxHealth = Math.max(1, (card.health ?? card.resistance ?? 1) + healthOverPrinted(piece))
   const damaged = piece.currentHealth < maxHealth
+  /** De cerca: la que se mira o se ha elegido enseña también nombre y estados. */
+  const closeUp = selected || hovered
+  const magnified = hovered && !deploying && !selected
+  const compact = crowded && !closeUp
+  // En mesa llena solo caben, entre las dos cifras, los estados que llevan un
+  // número y el trofeo del que acaba de rematar. Los demás ya se ven encima de
+  // la carta (`StatusSigils`) o en ella.
+  const brief = frozen || shielded > 0 || trophy || piece.nestEggs !== undefined
+  const statuses = (brief || (!compact && (stunned || cursed || infected || spent))) && (
+    <div className={styles.cardStatuses}>
+      {piece.nestEggs !== undefined && <span className={styles.nestStat} aria-label={piece.nestEggs === 0 ? 'Cría lista; necesita una casilla libre' : `Cría en ${piece.nestEggs} turnos`} title={piece.nestEggs === 0 ? 'La cría saldrá cuando haya una casilla adyacente libre' : `Faltan ${piece.nestEggs} turnos propios para la eclosión`}>🥚 {piece.nestEggs === 0 ? 'lista' : piece.nestEggs}</span>}
+      {frozen && <span className={styles.frozenStat} aria-label={`Congelada · ${frostTurns} ${frostTurns === 1 ? 'turno' : 'turnos'}`} title="Congelada: no puede mover ni atacar">❄ {frostTurns}{!compact && ' t'}</span>}
+      {!compact && stunned && <span className={styles.stunnedStat} title="Aturdida: no puede atacar este turno (sí moverse)">✷</span>}
+      {shielded > 0 && <span className={styles.shieldStat} title={`Escudo: absorbe ${shielded} de daño`}>⛨ {shielded}</span>}
+      {!compact && cursed && <span className={styles.cursedStat} title="Maldita: pierde Vida al final de cada turno">☠</span>}
+      {!compact && infected && <span className={styles.infectedStat} title="Infectada: pierde Vida al final de cada turno y puede convertirse al morir">☣</span>}
+      {!compact && spent && <span className={styles.spentStat} title="Ya ha actuado este turno">◒</span>}
+      {trophy && <span className={styles.trophyStat} title="Ha rematado a una unidad en esta ronda">☠</span>}
+    </div>
+  )
   // Propia o rival se distinguía por el color del marco (a petición del
   // usuario: costaba distinguirlas). Sin marco, lo dice el resplandor del
   // suelo bajo la ficha: dorado las propias, rojo las rivales, ámbar al poder
@@ -1391,6 +1448,30 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
         <CardSurfaceWear markKind={markKindFor(impact)} width={factionFrame ? CARD_FACE_WIDTH : CARD_PLAIN_WIDTH} height={CARD_FACE_HEIGHT} damage={Math.max(0, 1 - piece.currentHealth / maxHealth)} frozen={frozen} infected={infected}
           cursed={cursed} impact={impact} reducedMotion={reducedMotion} />
       </group>
+      {/* Las cifras cuelgan del borde superior de su propia carta. Al pie caían
+          sobre la carta de la fila de delante y no se sabía de quién eran; el
+          borde de arriba es lo único que ninguna carta vecina llega a tapar.
+          Dentro de `lupa` acompañan a la carta cuando crece o embiste.
+          zIndexRange bajo: sin él, drei usa z-index millonarios que tapan los modales. */}
+      <Html position={[...CARD_TOP]} style={{ transform: 'translate(-50%, 0)' }} distanceFactor={LABEL_DISTANCE} zIndexRange={closeUp ? [15, 15] : [14, 0]} className={styles.cardLabel}>
+        {/* Contenedor propio para el marcador de «elegida»: `<Html>` de drei no
+            propaga los data-* al div que crea, así que el atributo tiene que
+            vivir aquí dentro para que el CSS pueda usarlo. */}
+        <div ref={label} style={{ visibility: !reducedMotion && (waiting || arrival) ? 'hidden' : undefined, '--piece-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties} className={styles.labelInner} data-testid={`ficha-${piece.instanceId}`} data-faction={card.faction} data-mine={mine || undefined} data-selected={closeUp || undefined} data-target={targetable || undefined} data-magnified={magnified || undefined} data-crowded={crowded || undefined} data-compact={compact || undefined}>
+          <div className={styles.cardStats}>
+            {card.attack !== undefined && <span className={styles.attackStat} aria-label={`Ataque ${attack}`}><StatChip shape="attack">{attack}</StatChip></span>}
+            {card.unique && <span className={styles.uniqueMark} role="img" aria-label="Carta única">◆</span>}
+            {compact && statuses}
+            <span className={damaged ? styles.damagedStat : styles.healthStat} data-critical={piece.currentHealth <= 2 || undefined} aria-label={`Vida ${piece.currentHealth} de ${maxHealth}`} title={`Vida actual ${piece.currentHealth} / máxima ${maxHealth} · impresa ${card.health ?? card.resistance ?? 1}`}>
+              <StatChip shape={card.type === 'structure' ? 'shield' : 'health'}>{piece.currentHealth}{damaged && <small className={styles.maximumHealth}>/{maxHealth}</small>}</StatChip>
+            </span>
+          </div>
+          <div className={styles.cardFoot}>
+            <div className={styles.cardName} data-mine={mine || undefined} data-frozen={frozen || undefined} data-spent={spent || undefined}>{piece.commander ? `♛ ${card.name}` : card.name}</div>
+            {!compact && statuses}
+          </div>
+        </div>
+      </Html>
       </group>
       {/* Escudo: cúpula traslúcida alrededor de la ficha.
 
@@ -1407,7 +1488,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
           Nido en fichas de hueso al otro. */}
       <CounterStack count={shielded} color="#5fb6ff" rim="#d8eeff" x={0.46} z={-0.02} />
       {piece.nestEggs !== undefined && <CounterStack count={piece.nestEggs} color="#efe4c8" rim="#c9b48a" x={-0.46} z={-0.02} />}
-      <StatusSigils kinds={sigils} height={CARD_STAND_RISE * 2 + .26} reducedMotion={reducedMotion} phase={idlePhase} />
+      <StatusSigils kinds={compact ? sigils.filter((kind) => kind !== 'shielded' && kind !== 'frozen') : sigils} height={CARD_STAND_RISE * 2 + .26} reducedMotion={reducedMotion} phase={idlePhase} />
       {/* Aturdida: chispas orbitando por encima de la ficha. */}
       {stunned && !reducedMotion && (
         <group ref={stunOrbit} position={[0, 0.78, 0]} scale={CARD_SCALE}>
@@ -1441,39 +1522,6 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
           </mesh>
         )}
       </group>
-      {/* zIndexRange bajo: sin él, drei usa z-index millonarios que tapan los modales.
-          A la altura del borde superior del standee (2×CARD_STAND_RISE), no de la
-          carta tumbada de antes: si no, el nombre y las estadísticas quedan
-          flotando muy por encima de la carta en vez de justo sobre ella. */}
-      <Html position={[0, 0.045, 0]} style={{ transform: 'translate(-50%, 5px)' }} distanceFactor={8.6} zIndexRange={[14, 0]} className={styles.cardLabel}>
-        {/* Contenedor propio para el marcador de «elegida»: `<Html>` de drei no
-            propaga los data-* al div que crea, así que el atributo tiene que
-            vivir aquí dentro para que el CSS pueda usarlo. */}
-        <div ref={label} style={{ visibility: !reducedMotion && (waiting || arrival) ? 'hidden' : undefined, '--piece-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties} className={styles.labelInner} data-faction={card.faction} data-selected={selected || hovered || targetable || undefined} data-crowded={crowded || undefined} data-compact={crowded && !selected && !hovered && !targetable || undefined} data-wide={stackSafe && (piece.currentHealth >= 10 || attack >= 10) || undefined}>
-        <div className={styles.cardName} data-mine={mine || undefined} data-frozen={frozen || undefined} data-spent={spent || undefined}>{piece.commander ? `♛ ${card.name}` : card.name}</div>
-        <div className={styles.cardStats} data-unique={card.unique || undefined}>
-          {card.type === 'unit' && <span title={`Frente ${FACING_LABELS[facingOf(piece)]}`} aria-label={`Frente ${FACING_LABELS[facingOf(piece)]}`} data-testid={`frente-${piece.instanceId}`} style={{ fontSize: '.72em', color: mine ? '#ffe4a0' : '#ff827a' }}>{FACING_LABELS[facingOf(piece)][0]}</span>}
-          {card.unique && <span className={styles.uniqueMark} role="img" aria-label="Carta única">◆</span>}
-          {card.attack !== undefined && <span className={styles.attackStat} aria-label={`Ataque ${attack}`}><GameIcon name="attack" /> {attack}</span>}
-          <span className={damaged ? styles.damagedStat : styles.healthStat} data-critical={piece.currentHealth <= 2 || undefined} aria-label={`Vida ${piece.currentHealth} de ${maxHealth}`} title={`Vida actual ${piece.currentHealth} / máxima ${maxHealth} · impresa ${card.health ?? card.resistance ?? 1}`}><GameIcon name={card.type === 'structure' ? 'shield' : 'health'} /> {piece.currentHealth}<small className={styles.maximumHealth}>/{maxHealth}</small></span>
-        </div>
-        {/* Estados: solo aparecen cuando los hay, en su propia fila para que no
-            empujen a las estadísticas. «Aturdida» faltaba desde que se añadió
-            la palabra clave: la unidad no podía atacar y nada lo indicaba. */}
-        {(frozen || stunned || shielded > 0 || cursed || infected || spent || trophy || piece.nestEggs !== undefined) && (
-          <div className={styles.cardStatuses}>
-            {piece.nestEggs !== undefined && <span className={styles.nestStat} aria-label={piece.nestEggs === 0 ? 'Cría lista; necesita una casilla libre' : `Cría en ${piece.nestEggs} turnos`} title={piece.nestEggs === 0 ? 'La cría saldrá cuando haya una casilla adyacente libre' : `Faltan ${piece.nestEggs} turnos propios para la eclosión`}>🥚 {piece.nestEggs === 0 ? 'lista' : piece.nestEggs}</span>}
-            {frozen && <span className={styles.frozenStat} aria-label={`Congelada · ${frostTurns} ${frostTurns === 1 ? 'turno' : 'turnos'}`} title="Congelada: no puede mover ni atacar">❄ {frostTurns} t</span>}
-            {stunned && <span className={styles.stunnedStat} title="Aturdida: no puede atacar este turno (sí moverse)">✷</span>}
-            {shielded > 0 && <span className={styles.shieldStat} title={`Escudo: absorbe ${shielded} de daño`}>⛨ {shielded}</span>}
-            {cursed && <span className={styles.cursedStat} title="Maldita: pierde Vida al final de cada turno">☠</span>}
-            {infected && <span className={styles.infectedStat} title="Infectada: pierde Vida al final de cada turno y puede convertirse al morir">☣</span>}
-            {spent && <span className={styles.spentStat} title="Ya ha actuado este turno">◒</span>}
-            {trophy && <span className={styles.trophyStat} title="Ha rematado a una unidad en esta ronda">☠</span>}
-          </div>
-        )}
-        </div>
-      </Html>
       {/* Vista previa de daño: solo aparece con el cursor encima de un objetivo
           válido mientras hay una ficha atacante seleccionada. Muestra el
           resultado real (con reducciones y escudos ya aplicados), no el
@@ -1489,104 +1537,6 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
 })
 
 /** Sacudida sutil de cámara en los golpes al Nexo. Respeta el movimiento reducido. */
-/**
- * CAMERA_FOV/CAMERA_POSITION se afinaron mirando una pantalla ancha (desktop):
- * a ese aspect ratio el tablero llena el encuadre sin recortarse. En un móvil
- * en vertical el aspect ratio es muy estrecho (p. ej. 0.46) y una cámara en
- * perspectiva a esa misma distancia y FOV recorta los lados del tablero — solo
- * se ve entero si el jugador aleja la cámara a mano.
- *
- * En vertical sobra alto de sobra (la pantalla es más alta que ancha), así que
- * en vez de alejar la cámara (que encoge el tablero en pantalla) se acerca
- * (MOBILE_DISTANCE, menor que la distancia de escritorio) para que el tablero
- * se vea grande, y se ensancha el FOV vertical lo justo para que ese ancho
- * quepa entero a esa distancia más corta — el hueco vertical de sobra que deja
- * un FOV más ancho es justo el que regala una pantalla vertical.
- */
-/**
- * Puntos que el encuadre debe contener sí o sí.
- *
- * Es una lista y no una caja a propósito: una caja obliga a meter en cuadro
- * las cuatro esquinas a la altura del Nexo, donde no hay absolutamente nada, y
- * eso empujaba la cámara casi un metro más atrás encogiendo el tablero un 8%
- * para nada. Aquí las esquinas del tablero solo piden el alto de una unidad
- * de pie, y los Nexos —que solo ocupan el centro en X— piden su altura
- * completa únicamente ahí.
- */
-const FRAME_POINTS: readonly (readonly [number, number, number])[] = (() => {
-  const points: [number, number, number][] = []
-  const edge = BOARD_WORLD_HALF + 0.15
-  /** Alto de una unidad de pie con su chapa de nombre encima. */
-  const pieceTop = 1.05
-  for (const x of [-edge, edge]) {
-    for (const z of [-edge, edge]) {
-      for (const y of [0, pieceTop]) points.push([x, y, z])
-    }
-  }
-  const nexusZ = Math.abs(nexusWorldZ('player')) + 0.3
-  for (const x of [-0.75, 0.75]) {
-    for (const z of [-nexusZ, nexusZ]) {
-      for (const y of [0, 1.45]) points.push([x, y, z])
-    }
-  }
-  return points
-})()
-/** Aire alrededor del tablero: 1 = pegado al borde exacto. */
-const FRAME_MARGIN = 1.05
-/** FOV vertical máximo en pantallas muy estrechas, antes de que deforme. */
-const MOBILE_FOV_MAX = 82
-
-/**
- * Distancia mínima (a lo largo de la dirección de cámara) para que todos los
- * FRAME_POINTS entren en el encuadre.
- *
- * Antes esto eran dos casos cosidos a mano —un encuadre fijo para escritorio y
- * un apaño para móvil vertical—, y el fijo se quedaba corto: el Nexo propio
- * salía cortado por abajo. Aquí se calcula de verdad: para una cámara a
- * distancia `d` sobre una dirección fija, cada punto P impone
- * `d >= dot(P-objetivo, dir) + max(|x|/tanH, |y|/tanV)` en coordenadas de
- * cámara. El máximo sobre todos los puntos es la distancia buscada, exacta
- * para cualquier proporción de pantalla.
- */
-const frameBasis = () => {
-  const target = new Vector3(...CAMERA_TARGET)
-  const dir = new Vector3(...CAMERA_POSITION).sub(target).normalize()
-  const right = new Vector3(0, 1, 0).cross(dir).normalize()
-  const up = new Vector3().copy(dir).cross(right).normalize()
-  return { target, dir, right, up }
-}
-
-const fitDistance = (fovDegrees: number, aspect: number): number => {
-  const { target, dir, right, up } = frameBasis()
-  const tanV = Math.tan(MathUtils.degToRad(fovDegrees) / 2)
-  const tanH = tanV * aspect
-  let needed = 0
-  for (const point of FRAME_POINTS) {
-    const relative = new Vector3(...point).sub(target)
-    const lateral = Math.abs(relative.dot(right)) / tanH
-    const vertical = Math.abs(relative.dot(up)) / tanV
-    needed = Math.max(needed, relative.dot(dir) + Math.max(lateral, vertical) * FRAME_MARGIN)
-  }
-  return needed
-}
-
-/** La otra cara del cálculo: ángulo mínimo para que todo quepa SIN alejarse más. */
-const fitFov = (distance: number, aspect: number): number => {
-  const { target, dir, right, up } = frameBasis()
-  let tanV = 0
-  for (const point of FRAME_POINTS) {
-    const relative = new Vector3(...point).sub(target)
-    const depth = distance - relative.dot(dir)
-    if (depth <= 0.1) return MOBILE_FOV_MAX
-    tanV = Math.max(
-      tanV,
-      (Math.abs(relative.dot(up)) * FRAME_MARGIN) / depth,
-      (Math.abs(relative.dot(right)) * FRAME_MARGIN) / (depth * aspect),
-    )
-  }
-  return MathUtils.radToDeg(Math.atan(tanV) * 2)
-}
-
 function ResponsiveCamera() {
   // Se aplica desde useFrame (no useEffect+useThree) a propósito: mutar
   // directamente el objeto `camera` que devuelve el hook useThree() choca con
@@ -1603,23 +1553,9 @@ function ResponsiveCamera() {
     // El escenario llega bajo los paneles, pero las esquinas jugables siguen
     // pidiendo el mismo ancho seguro que cuando el lienzo acababa junto a ellos.
     const inset = Number.parseFloat(getComputedStyle(gl.domElement).getPropertyValue('--scene-bleed')) || 0
-    const aspect = Math.max(1, size.width - inset * 2) / size.height
-    // Se prefiere SIEMPRE el ángulo estrecho por defecto y ajustar la
-    // distancia: un ángulo ancho encoge todo lo que hay en pantalla. Solo si
-    // ni retrocediendo al máximo cabe el tablero —el caso del móvil en
-    // vertical, donde el ancho es lo que aprieta— se abre el ángulo, y solo
-    // lo justo. Medido: en vertical, abrir el ángulo «porque sobra alto»
-    // dejaba las casillas en 11 px; así se quedan en 17.
-    let fov = CAMERA_FOV
-    let distance = fitDistance(fov, aspect)
-    if (distance > CAMERA_MAX_DISTANCE) {
-      distance = CAMERA_MAX_DISTANCE
-      fov = MathUtils.clamp(fitFov(distance, aspect), CAMERA_FOV, MOBILE_FOV_MAX)
-    }
-    distance = MathUtils.clamp(distance, CAMERA_MIN_DISTANCE, CAMERA_MAX_DISTANCE)
-    const { target, dir } = frameBasis()
-    camera.fov = fov
-    camera.position.copy(target).addScaledVector(dir, distance)
+    const frame = frameCamera(size.width, size.height, inset)
+    camera.fov = frame.fov
+    camera.position.set(...frame.position)
     camera.updateProjectionMatrix()
   }, -0.75)
   return null
@@ -2219,7 +2155,6 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
             active={piece.owner === props.state.activePlayer}
             mine={piece.owner === props.localPlayerId}
             crowded={props.state.board.some((other) => other.instanceId !== piece.instanceId && Math.abs(other.position.x - piece.position.x) <= 2 && Math.abs(other.position.y - piece.position.y) <= 1)}
-            stackSafe={!props.state.board.some((other) => other.instanceId !== piece.instanceId && Math.abs(other.position.x - piece.position.x) <= 1 && Math.abs(other.position.y - piece.position.y) === 1)}
             onPiece={props.onPiece}
             onInspect={props.onInspectPiece}
             onHover={props.onHoverPiece}
@@ -2355,7 +2290,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
         maxDistance={props.photoMode ? 26 : CAMERA_MAX_DISTANCE}
         target={[...CAMERA_TARGET]}
       />
-      <LabelZoomFloor />
+      <LabelMetrics />
       {!props.reducedMotion && <CellLightBreath />}
     </>
   )

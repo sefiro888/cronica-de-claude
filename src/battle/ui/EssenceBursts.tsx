@@ -59,13 +59,16 @@ export const pipShard = (style: BurstStyle, index: number): PipShard => {
 
 interface Burst { id: string; index: number; faction: ResourceState['faction']; key: number }
 
-export function EssenceBursts({ resources, reducedMotion = false }: { resources: readonly ResourceState[]; reducedMotion?: boolean }) {
+export function EssenceBursts({ resources, reducedMotion = false, folded = false }: { resources: readonly ResourceState[]; reducedMotion?: boolean; folded?: boolean }) {
   const [previous, setPrevious] = useState(resources)
   const [bursts, setBursts] = useState<readonly Burst[]>([])
   const [serial, setSerial] = useState(0)
+  // Con la mano plegada las gemas no se ven y su animación se queda a medias: al
+  // volver a abrirla estallaban todas juntas, tarde y sin haber pagado nada.
+  if (folded && bursts.length) setBursts([])
   if (resources !== previous) {
     const was = new Map(previous.map((resource) => [resource.instanceId, resource.exhausted]))
-    const fresh = reducedMotion ? [] : resources.slice(0, 12).flatMap((resource, index) =>
+    const fresh = reducedMotion || folded ? [] : resources.slice(0, 12).flatMap((resource, index) =>
       was.get(resource.instanceId) === false && resource.exhausted ? [{ id: resource.instanceId, index, faction: resource.faction, key: serial + index }] : [])
     if (fresh.length) {
       setBursts([...bursts.filter((burst) => !fresh.some((entry) => entry.id === burst.id)), ...fresh])
@@ -86,7 +89,10 @@ export function EssenceBursts({ resources, reducedMotion = false }: { resources:
           '--burst-color': FACTION_BY_ID[burst.faction].accentColor,
           '--burst-art': artUrl,
         } as CSSProperties}
-        onAnimationEnd={(event) => { if (event.target === event.currentTarget) setBursts((current) => current.filter((entry) => entry.key !== burst.key)) }}>
+        // El resplandor y la columna (::before, ::after) avisan también en nombre
+        // del propio estallido: sin descartarlos se borraba a los 0,9 s, con las
+        // esquirlas todavía en el aire, en vez de a los 1,9 que dura.
+        onAnimationEnd={(event) => { if (event.target === event.currentTarget && !event.pseudoElement) setBursts((current) => current.filter((entry) => entry.key !== burst.key)) }}>
         <b className={styles.flash} />
         <b className={styles.ring} />
         <b className={styles.ring2} />

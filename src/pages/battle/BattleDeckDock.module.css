@@ -1,11 +1,12 @@
 .dock {
   position: absolute; z-index: 23;
+  /* El sitio y el tamaño del montón (--pile) los da deckPlace.ts. */
   left: calc(50% - min(29vw, 530px)); bottom: 26px;
-  width: 136px; height: 158px; pointer-events: none;
+  width: calc(136px * var(--pile, 1)); height: calc(158px * var(--pile, 1)); pointer-events: none;
   filter: drop-shadow(0 13px 11px #000a);
 }
 .pedestal {
-  position: absolute; left: 0; bottom: 0; width: 136px; height: 66px;
+  position: absolute; left: 0; bottom: 0; width: 100%; height: calc(66px * var(--pile, 1));
   border: 3px ridge color-mix(in srgb, var(--deck-accent) 40%, #554b3a); border-radius: 12px;
   background: linear-gradient(125deg, #0005, #ffffff25 42%, #0008), var(--deck-floor) center / 230px;
   box-shadow: inset 0 0 0 3px #05070bb5, inset 0 1px 11px #fff3, 0 13px 8px #000c;
@@ -15,7 +16,7 @@
 .dock[data-family='embers'] .pedestal { border-color: #995937; box-shadow: inset 0 0 0 3px #1b0705c0, 0 0 13px #fd8c3d55, 0 13px 8px #000c; }
 .dock[data-family='spray'] .pedestal { border-color: #557a78; box-shadow: inset 0 0 0 3px #031517c0, 0 0 13px #8df8e555, 0 13px 8px #000c; }
 .dock[data-family='spores'] .pedestal { border-color: #566747; box-shadow: inset 0 0 0 3px #081207c0, 0 0 13px #c6ffa155, 0 13px 8px #000c; }
-.stack { position: absolute; left: 21px; top: 1px; width: 90px; height: 123px; transform: rotate(-8deg); }
+.stack { position: absolute; left: calc(21px * var(--pile, 1)); top: 1px; width: calc(90px * var(--pile, 1)); height: calc(123px * var(--pile, 1)); transform: rotate(-8deg); }
 .layer, .back, .flightBack, .flightFront { position: absolute; display: block; inset: 0; border-radius: 7px; }
 .layer { border: 1px solid #9c8b6c; background: repeating-linear-gradient(to bottom, #ddd4bd 0 1px, #59564c 1px 2px, #f2e2c1 2px 3px); box-shadow: 0 2px 3px #000b; }
 .layer:first-child { transform: translate(9px, 7px) rotate(3deg); }
@@ -30,19 +31,24 @@
   width: 39px; height: 39px; border: 2px solid #e4c27b; border-radius: 50%;
   background: radial-gradient(circle, #1a1a1beb, #05080bea);
   box-shadow: 0 0 0 3px #131010d9, 0 0 0 4px #d8b479, 0 3px 12px #000;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(var(--pile, 1));
 }
 .ornament > span, .flightSigil > span { width: 28px; height: 28px; filter: drop-shadow(0 0 5px var(--deck-accent)); }
 .stack[data-empty] { opacity: .4; filter: grayscale(1); }
 .readout {
-  position: absolute; z-index: 2; bottom: -1px; left: 23px; width: 91px;
+  position: absolute; z-index: 2; bottom: -1px; left: 50%; width: 91px; transform: translateX(-50%);
   display: flex; justify-content: center; align-items: baseline; gap: 5px; padding: 4px 5px;
   border: 1px solid #bfa56d; border-radius: 5px; background: linear-gradient(120deg, #3e3026, #12131c 70%);
   color: #f7e5bf; box-shadow: 0 3px 8px #000b; text-shadow: 0 1px 2px #000;
 }
 .readout strong { font: 700 17px/1 Georgia, serif; }
-.readout small { font: 700 8px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-.flight { position: absolute; left: 21px; top: 1px; width: 90px; height: 123px; z-index: 3; animation: drawFlight var(--flight-duration) cubic-bezier(.17,.65,.24,1) both; transform-origin: center; }
+.readout small { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+/* Delante del tablero: el montón se asienta en la peana y el letrero va a su lado. */
+.dock[data-front] { height: calc(134px * var(--pile, 1)); }
+.dock[data-front] .stack { top: calc(4px * var(--pile, 1)); }
+.dock[data-front] .pedestal { height: calc(50px * var(--pile, 1)); }
+.dock[data-front] .readout { left: calc(100% - 16px * var(--pile, 1)); bottom: 8px; width: auto; padding-inline: 9px; transform: none; }
+.flight { position: absolute; left: calc(21px * var(--pile, 1)); top: 1px; width: calc(90px * var(--pile, 1)); height: calc(123px * var(--pile, 1)); z-index: 3; animation: drawFlight var(--flight-duration) cubic-bezier(.17,.65,.24,1) both; transform-origin: center; }
 .flightFront { overflow: hidden; border: 2px solid #dbc28b; background: #1c1a1d; opacity: 0; animation: revealFace var(--flight-duration) steps(1,end) both; }
 .flightFront img { width: 100%; height: 79%; object-fit: cover; }
 .flightFront i { display: block; padding: 2px; color: #f3e0b7; font: 600 8px/1.1 Georgia, serif; text-align: center; font-style: normal; }
