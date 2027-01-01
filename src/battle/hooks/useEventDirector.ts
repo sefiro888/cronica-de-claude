@@ -1,3 +1,4 @@
+import { isLeaderDuel } from '../leaderDuel'
 import { useEffect, useRef, useState } from 'react'
 import { COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type PlayerId } from '../../game'
 import { unlockedVoices } from '../../progress/commanderVoices'
@@ -195,7 +196,7 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
           presentedRef.current.add(next.id)
           setExchange(opened)
           // El golpe decisivo se queda un poco más en pantalla antes de caer.
-          setDuelHold({ key: next.id, durationMs: finisher ? introMs * 1.35 : introMs, stage: 'intro' })
+          setDuelHold({ key: next.id, durationMs: isLeaderDuel(opened) ? Math.max(introMs * 1.5, 1900) : finisher ? introMs * 1.35 : introMs, stage: 'intro' })
           // Silencio antes del remate (V92): la música calla mientras se presenta
           // (duckMusic ya respeta el silencio de la mezcla).
           if (finisher) duckMusic((introMs * 1.35) / 1000)

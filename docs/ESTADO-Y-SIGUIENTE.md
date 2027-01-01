@@ -22,6 +22,7 @@ aquí solo lo que siga importando.
   Sombra gana el 83 % y Genios el 31 %. El cierre del 26 de diciembre ya no vale.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
+- **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
 - Último publicado: `5c4c364f` (31 de diciembre). Lo que falte: `git log origin/main..HEAD`.
 
 ## Pendientes que no están en TAREAS o conviene recordar
@@ -78,6 +79,20 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 `BoardDrift.tsx` y `terrain/`. El eco de audio, por debajo de 0,5.
 
 ## Notas recientes (la más nueva arriba)
+
+### 1 de enero de 2027, Claude: ocho mejoras que eligió el propietario (en local, sin publicar)
+
+- **H21 Heraldo de la Liga** (`src/league/herald.ts`, `pages/league/LeagueHerald`): periódico tras cada jornada.
+- **I6 Heridas** (`pages/battle/wounds.ts`): el retrato se gasta por cuartos de Vida. **I14 Pasaporte** (`progress/passport.ts`, en el Álbum).
+- **I12 Rendirse con honor** (`game/concede.ts`): desde el turno 8, con la mitad de Vida o menos y por detrás: 15 Esquirlas y un consejo.
+- **I3 Duelo de comandantes:** si se atacan entre sí, los dos golpean con +2 (`LEADER_DUEL_BONUS`) y salen en una escena propia.
+- **I7 Luna llena** (`game/fullMoon.ts`): solo si hay Licántropos. Noche en los turnos 6-7, 12-13…; los lobos se transforman y el otro
+  pueblo cura 2 a su Nexo. Por eso cambiaron dos instantáneas de `ai-regression` (enanos y licántropos).
+- **H11 Revancha con los mazos cambiados:** contra la IA y en sala (ahí, solo si lo piden los dos). **H12 Serie de tres mazos** en `/serie`
+  (`series/trio.ts`), contra la IA; se entra desde Jugar. **Falta** la serie entre dos personas: habría que meterla en la sala.
+- Una partida pactada lleva `match.arranged`; sin esa marca, «Jugar» la ve distinta de lo elegido y la sustituye.
+- Los números (+2, 15 Esquirlas, turno 8, +2 de Vida) los puso Claude: el propietario aún no los ha probado.
+- Arreglado de paso: los 30 pueblos no cabían en la primera pantalla de Jugar (ahora quince por fila) y dos pruebas de navegador viejas.
 
 ### 31 de diciembre de 2026, Claude: premio por matar, aviso de ataque y medición de los 30 pueblos
 

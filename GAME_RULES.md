@@ -156,8 +156,11 @@ otro.
 - Fuera, el Nexo queda vacío e inmune a ataques, daño y drenajes enemigos dirigidos al Nexo. Hay que atacar al comandante. Los costes propios y la Fatiga siguen quitando Vida compartida.
 - **Estandarte:** el primer ataque propio por turno de una criatura aliada pegada por un lado recibe +1 de Ataque. No se aplica al contraataque ni al propio comandante.
 - Desde tu fila inicial puede volver al Nexo gastando su movimiento. No cura ni recupera ataques o poderes; no puede salir y volver en el mismo turno.
+- **Duelo de comandantes:** si uno ataca al otro, los dos golpes valen 2 más: el del que ataca y la respuesta.
 - No se puede sacrificar, destruir de golpe, hundir ni cambiar de dueño al comandante. El daño normal sí le afecta; conserva la defensa frontal habitual.
 - Los guardados anteriores y los ejercicios básicos conservan al comandante dentro del Nexo. La cuarta lección, **Comandante y Estandarte**, permite practicar esta variante.
+
+**Luna llena (solo si juega algún Licántropo).** Cada 6 turnos cae la noche y dura un turno de cada bando (6 y 7, 12 y 13…). Las unidades con Transformación se vuelven bestias aunque no estén heridas, y al amanecer vuelven a su regla de siempre. El pueblo que no es Licántropo enciende hogueras: su Nexo recupera 2 de Vida al comenzar su turno de noche.
 
 
 ## Los 30 pueblos

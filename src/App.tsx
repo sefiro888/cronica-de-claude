@@ -14,6 +14,7 @@ const IllustrationsPage = lazy(() => import('./pages/IllustrationsPage').then((m
 const MultiplayerPage = lazy(() => import('./pages/MultiplayerPage').then((module) => ({ default: module.MultiplayerPage })))
 const PlayPage = lazy(() => import('./pages/PlayPage').then((module) => ({ default: module.PlayPage })))
 const LeaguePage = lazy(() => import('./pages/LeaguePage').then((module) => ({ default: module.LeaguePage })))
+const TrioPage = lazy(() => import('./pages/TrioPage').then((module) => ({ default: module.TrioPage })))
 const TowerPage = lazy(() => import('./pages/TowerPage').then((module) => ({ default: module.TowerPage })))
 const LearnPage = lazy(() => import('./pages/LearnPage').then((module) => ({ default: module.LearnPage })))
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
@@ -42,6 +43,7 @@ export function App() {
             <Route path="decks" element={<DecksPage />} />
             <Route path="album" element={<AlbumPage />} />
             <Route path="tower" element={<TowerPage />} />
+            <Route path="serie" element={<TrioPage />} />
             <Route path="liga" element={<LeaguePage />} />
             <Route path="atlas" element={<ScenarioAtlasPage />} />
             <Route path="aprender" element={<LearnPage />} />

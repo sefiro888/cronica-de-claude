@@ -9,6 +9,16 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { date: '1 de enero de 2027', title: 'Duelos, luna llena y un periódico', items: [
+    'Duelo de comandantes: cuando se atacan cara a cara tienen su propia escena y los dos golpean con 2 más.',
+    'Luna llena: si hay Licántropos en la mesa, cada seis turnos cae la noche. Ellos cambian de piel y el otro pueblo enciende hogueras que curan 2 a su Nexo.',
+    'Serie de tres mazos: llevas tres, prohíbes uno del rival y no puedes repetir el que ya ha ganado. Se entra desde Jugar.',
+    'Revancha con los mazos cambiados: al terminar, juegas la siguiente con el mazo del rival y él con el tuyo. También con un amigo, si los dos lo pedís.',
+    'El Heraldo de la Liga: después de cada jornada, un periódico con los resultados, la sorpresa del día y lo que dice de ti tu próximo rival.',
+    'Pasaporte del Nexo: en el Álbum, un sello por ganar en cada escenario y con cada comandante.',
+    'Heridas que se ven: el retrato de los comandantes se va gastando según pierden Vida.',
+    'Rendirse con honor: desde el turno 8, si vas perdiendo y te queda la mitad de la Vida o menos, te retiras con 15 Esquirlas y un consejo.',
+  ] },
   { date: '31 de diciembre de 2026', title: 'Golpes más claros', items: [
     'La previsión del ataque ya no se equivoca sobre quién cae: cuenta también escudos, explosiones y disparos que ocurren a mitad del choque.',
     'El premio por matar se cobra después de la respuesta, y solo si tu unidad sigue en pie. Vale para Gesta, Depredar, Saqueo y todo «cuando destruye una unidad».',

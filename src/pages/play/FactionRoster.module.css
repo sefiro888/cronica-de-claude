@@ -9,6 +9,7 @@
 .special button { min-height: 34px; padding: 5px 15px; border: 1px solid #ff9a8573; border-radius: 999px; background: #070b12c7; color: #f0dcd3; font: 500 14px/1.2 var(--display); cursor: var(--cursor-press, pointer); }
 .special button:hover { border-color: #ff9a85; }
 .special button[aria-pressed='true'] { background: #a8392c; border-color: #ff9a85; color: #fff; }
+.special .help + .help { margin-left: 14px; }
 .help { color: #ffd98a; font-size: 14px; text-underline-offset: 3px; }
 @media (min-width: 900px) and (max-width: 1100px) {
   .roster ul { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 7px 3px; }

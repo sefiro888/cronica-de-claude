@@ -49,6 +49,8 @@ export const CRAFT_COST: Readonly<Record<Rarity, number>> = {
 /** Decisión del propietario (23 dic.): ganar da dos sobres y perder, uno. */
 export const PACKS_PER_WIN = 2
 export const PACKS_PER_LOSS = 1
+/** I12 · rendirse con honor paga esto en vez del sobre: menos que acabar la partida, para que pelear siga valiendo más. */
+export const HONOR_SHARDS = 15
 
 /**
  * Cartas que estaban en algún mazo inicial y salieron al equilibrarlos (24 dic.

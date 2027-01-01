@@ -50,6 +50,18 @@ test('jugar y ganar la jornada 1 de la Liga', async ({ page }) => {
   await back.click()
   await expect(page).toHaveURL(/\/liga$/)
   await expect(page.getByText('Jornada 2 de 29')).toBeVisible({ timeout: 20000 })
+  // El Heraldo sale desplegado con la jornada cerrada; doblado, se queda así al volver.
+  const herald = page.getByTestId('heraldo')
+  await expect(herald).toContainText('Victoria')
+  await expect(page.getByTestId('heraldo-rival')).toContainText('«')
+  if (process.env.SHOTS_DIR) for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) {
+    await page.setViewportSize({ width, height })
+    await herald.scrollIntoViewIfNeeded()
+    await page.screenshot({ path: `${process.env.SHOTS_DIR}/heraldo-${width}.png`, fullPage: true })
+  }
+  await page.getByRole('button', { name: 'Doblar el periódico' }).click()
+  await page.reload()
+  await expect(page.getByTestId('heraldo-doblado')).toContainText('Jornada 1')
   const mine = page.getByTestId('clasificacion-liga').locator('tr[data-me]')
   await expect(mine.locator('td').nth(6)).toHaveText('3')
   await expect(page.getByTestId('calendario-liga').locator('li').first()).toHaveAttribute('data-result', 'win')

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { FactionFaces } from '../../components/FactionFaces'
 import { HIDDEN_RIVAL, MIRROR_RIVAL, usePreferences } from '../../store/preferences'
 import styles from './FactionRoster.module.css'
@@ -24,7 +25,10 @@ export function FactionRoster({ side, onSide }: { side: RosterSide; onSide: (sid
             <button type="button" aria-pressed={rivalDeck === HIDDEN_RIVAL} title="No sabrás contra quién juegas hasta su primer turno" onClick={() => chooseRival(HIDDEN_RIVAL)}>Tapado</button>
             <button type="button" aria-pressed={rivalDeck === MIRROR_RIVAL} onClick={() => chooseRival(MIRROR_RIVAL)}>Espejo: tu propio mazo</button>
           </div>
-          : <a className={styles.help} href="#antes-de-jugar">¿No sabes cuál elegir?</a>}
+          : <div className={styles.special}>
+            <Link className={styles.help} to="/serie">Serie de tres mazos</Link>
+            <a className={styles.help} href="#antes-de-jugar">¿No sabes cuál elegir?</a>
+          </div>}
       </div>
       <FactionFaces selected={ownDeck} rival={rivalDeck} choosingRival={side === 'rival'} verb={side === 'own' ? 'Jugar con' : 'Enfrentarte a'}
         onChoose={side === 'own' ? chooseOwn : chooseRival} />

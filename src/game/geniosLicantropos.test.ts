@@ -43,7 +43,8 @@ describe('Genios y Licántropos: cartas completas y dos perfiles de la misma uni
   });
 
   it('la mitad exacta transforma al comienzo propio, nunca al comienzo rival', () => {
-    const state = field({ faction: 'licantropos', board: [wolf({ currentHealth: 2 })] });
+    // De día: en los turnos 6, 7, 12 y 13 manda la Luna llena.
+    const state = { ...field({ faction: 'licantropos', board: [wolf({ currentHealth: 2 })] }), turn: 8 };
     const rivalTurn = endTurn(state);
     expect(rivalTurn.board[0]!.lycanBeast).not.toBe(true);
     const ownTurn = endTurn(rivalTurn);
@@ -55,7 +56,8 @@ describe('Genios y Licántropos: cartas completas y dos perfiles de la misma uni
   });
 
   it('curada por encima de la mitad vuelve humana en la siguiente comprobación', () => {
-    const state = field({ faction: 'licantropos', board: [wolf({ currentHealth: 3, lycanBeast: true })] });
+    // De día: en los turnos 6, 7, 12 y 13 manda la Luna llena.
+    const state = { ...field({ faction: 'licantropos', board: [wolf({ currentHealth: 3, lycanBeast: true })] }), turn: 8 };
     const after = fullRound(state).board[0]!;
     expect(after.lycanBeast).toBe(false);
     expect(after.currentHealth).toBe(3);

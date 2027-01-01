@@ -3,6 +3,7 @@ import { withBase } from '../../utils/assets'
 import { HABIT_GAMES } from '../../progress/rivalMemory'
 import { useRivalPast } from '../../progress/useRivalPast'
 import { ESSENCE_LABELS } from './labels'
+import { PortraitWounds } from './PortraitWounds'
 import styles from '../BattlePage.module.css'
 
 interface EnemyPanelProps {
@@ -11,12 +12,14 @@ interface EnemyPanelProps {
   veiled?: boolean
   /** Contra una persona no hay manías que contar. */
   human?: boolean
+  /** Vida con la que empezó: marca cuánto se ha gastado su retrato. */
+  maxHealth?: number
   onClose: () => void
   onInspectDiscard: () => void
 }
 
 /** Panel desplegable con los datos del rival: vida, esencia, mazo y descarte. */
-export function EnemyPanel({ rival, veiled = false, human = false, onClose, onInspectDiscard }: EnemyPanelProps) {
+export function EnemyPanel({ rival, veiled = false, human = false, maxHealth = 35, onClose, onInspectDiscard }: EnemyPanelProps) {
   const commander = veiled ? undefined : COMMANDER_BY_ID[rival.commanderId]
   const { habit } = useRivalPast(commander?.faction)
   const extra = headStartEssence(rival)
@@ -25,7 +28,7 @@ export function EnemyPanel({ rival, veiled = false, human = false, onClose, onIn
     <aside className={styles.enemyPanel} role="dialog" aria-label="Datos del rival">
       <button className={styles.enemyPanelClose} onClick={onClose} aria-label="Cerrar">×</button>
       <div className={styles.commander}>
-        {commander && <img className={styles.portrait} src={withBase(commander.art.webp)} alt="" />}
+        {commander && <span className={styles.portraitFrame}><img className={styles.portrait} src={withBase(commander.art.webp)} alt="" /><PortraitWounds health={rival.nexusHealth} maxHealth={maxHealth} /></span>}
         <div><strong>{commander?.name ?? 'Rival tapado'}</strong><small>{commander?.title ?? 'Se descubre en su primer turno'}</small></div>
       </div>
       <div className={styles.lifeRow}>

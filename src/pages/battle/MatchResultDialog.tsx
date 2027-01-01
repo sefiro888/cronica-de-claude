@@ -17,12 +17,13 @@ import { HABIT_GAMES, knownHabit, rivalFarewell } from '../../progress/rivalMemo
 import { NemesisFall } from './NemesisFall'
 import { Link } from 'react-router-dom'
 import { FACTION_LABELS } from '../../utils/cardLabels'
-import { useCollection } from '../../store/collection'
+import { HONOR_SHARDS, useCollection } from '../../store/collection'
 import { useProgress } from '../../progress/store'
 import { RankCeremony } from './RankCeremony'
 import { useProfile } from '../../components/useProfile'
 import { StreakEmblem } from '../../components/ProfileBadges'
 import type { ArenaId } from '../../multiplayer/lobby'
+import type { RematchAsk } from '../../multiplayer/useNetworkSync'
 import { DuelAftermath, useSeriesPending } from '../multiplayer/DuelAftermath'
 import styles from '../BattlePage.module.css'
 import heroStyles from './ResultHero.module.css'
@@ -41,7 +42,7 @@ interface MatchResultDialogProps {
   finale?: Finale
   isPvp: boolean
   /** En PvP: si este lado ya pidió la revancha y si la pidió el rival. */
-  rematchSelf: boolean
+  rematchSelf?: RematchAsk
   /** La partida es un piso de la Torre del Nexo. */
   isTower?: boolean
   onTower: () => void
@@ -49,8 +50,12 @@ interface MatchResultDialogProps {
   /** Cómo queda el jugador en la Liga tras este partido. */
   leagueNote?: string
   onLeague?: () => void
-  rematchPeer: boolean
-  onRematch: (arena?: ArenaId) => void
+  rematchPeer?: RematchAsk
+  onRematch: (arena?: ArenaId, swap?: boolean) => void
+  /** H11 · la siguiente, cada uno con el mazo del otro. */
+  onSwap?: () => void
+  isTrio?: boolean
+  onTrio?: () => void
   onRepeat: () => void
   onHome: () => void
   onDownloadLog: () => void
@@ -130,6 +135,7 @@ const accentOf = (match: MatchState, me: PlayerId): string | undefined => {
 
 /** Con el Nexo del vencido en pie solo se gana por el centro: hay que decirlo o el final no se entiende. */
 const outcomeLine = (match: MatchState, won: boolean): string => {
+  if (match.concededBy) return `Reconociste la derrota y saliste con la cabeza alta: +${HONOR_SHARDS} Esquirlas.`
   const loser = match.winner === 'player' ? 'ai' : 'player'
   if (match.centerPoints && match.players[loser].nexusHealth > 0) {
     return won ? 'El centro del campo es tuyo y con él, la partida.' : 'El rival domina el centro del campo y se lleva la partida.'
@@ -181,7 +187,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           {photo && <a className={styles.finalPhotoLink} href={photo.image} download={`cronicas-nexo-${won ? 'victoria' : 'derrota'}-${photo.takenAt}.jpg`}>📷 Descargar foto</a>}
           <ResultHero match={props.match} me={props.me} won={won} reducedMotion={props.reducedMotion} />
           <small>{practice ? `Prueba desde el turno ${props.practiceTurn}` : 'La crónica ha concluido'}</small>
-          <h2>{won ? 'Victoria' : 'Derrota'}</h2>
+          <h2>{won ? 'Victoria' : props.match.concededBy ? 'Rendición con honor' : 'Derrota'}</h2>
           <p>{props.finale ? finaleLine(props.finale, props.me) : outcomeLine(props.match, won)}</p>
           {won && !practice && !props.isPvp && rival && <p className={heroStyles.farewell} data-testid="despedida-rival"><b>{rival.name}:</b> «{rivalFarewell(rival.faction, kept, rival.id)}»</p>}
           {habit && <p className={heroStyles.habit} data-testid="mania-descubierta"><b>Le has pillado la manía.</b> {habit.tell} <em>{habit.answer}</em></p>}
@@ -204,13 +210,18 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
               ? <button onClick={props.onTower}>Volver a la Torre</button>
               : props.isLeague
                 ? <button onClick={props.onLeague} data-testid="volver-liga">Volver a la Liga</button>
+              : props.isTrio
+                ? <button onClick={props.onTrio} data-testid="volver-serie">Seguir la serie</button>
               : props.isPvp
-                ? <button onClick={() => props.onRematch(nextArena)} disabled={props.rematchSelf}>{seriesPending ? 'Siguiente partida' : props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
+                ? <button onClick={() => props.onRematch(nextArena, props.rematchPeer === 'swap')} disabled={Boolean(props.rematchSelf)}>{seriesPending ? 'Siguiente partida' : props.rematchPeer === 'swap' ? 'Aceptar con los mazos cambiados' : props.rematchPeer ? 'Aceptar revancha' : 'Jugar otra vez'}</button>
                 : <button onClick={props.onRepeat}>Repetir</button>}
             {/* Sin el reset, la partida terminada quedaba persistida: si luego se
                 elegía la misma facción, se reanudaba esta misma (mismo rival, ya
                 con ganador) en vez de empezar una nueva. */}
             <button onClick={props.onHome}>Volver al inicio</button>
+            {props.onSwap && !props.rematchPeer && !(props.isPvp && seriesPending) && (
+              <button className={styles.swapDecks} onClick={props.onSwap} disabled={Boolean(props.rematchSelf)} data-testid="cambiar-mazos" title="La siguiente, cada uno con el mazo y el comandante del otro">Revancha con los mazos cambiados</button>
+            )}
           </div>
           {props.onReview && <button type="button" className={styles.reviewButton} onClick={props.onReview} data-testid="repasar">🔎 Repasar la partida: qué la decidió y volver a intentarlo</button>}
         </div>
@@ -218,7 +229,7 @@ export function MatchResultDialog(props: MatchResultDialogProps) {
           {/* En PvP la revancha exige que los dos lados la pidan: uno solo
               repitiendo no basta, sería jugar contra un rival que no lo sabe.
               Va lo primero: quien pierde tiene que elegir campo. */}
-          {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={props.rematchSelf} />}
+          {props.isPvp && <DuelAftermath arena={nextArena} onArena={setNextArena} locked={Boolean(props.rematchSelf)} />}
           <HealthChart history={props.healthHistory} me={props.me} />
           {advice && <p className={styles.defeatAdvice} data-testid="defeat-advice"><strong>Para la próxima:</strong> {advice}</p>}
           {mvp && contributionScore(mvp) > 0 && (

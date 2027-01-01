@@ -15,6 +15,7 @@ import { usePreferences } from '../store/preferences'
 import { CardDiary } from '../components/CardDiary'
 import { PickPack } from '../components/PickPack'
 import { ComboBook } from './album/ComboBook'
+import { PassportBook } from './album/PassportBook'
 import { LegendHall } from './album/LegendHall'
 import { Showcase } from './album/Showcase'
 import { StandardStudio } from './album/StandardStudio'
@@ -157,6 +158,8 @@ export function AlbumPage() {
         <VariantHall onOpen={(card, discovered) => (discovered ? setInspected(card) : setLocked(card))} />
 
         <ComboBook onOpen={setInspected} />
+
+        <PassportBook />
 
         <ProfileShowcase />
 

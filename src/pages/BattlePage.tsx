@@ -129,6 +129,13 @@ import { ClashForecast } from './battle/ClashForecast'
 import { DevPanel } from './battle/DevPanel'
 import { DragGhost } from './battle/DragGhost'
 import { EnemyPanel } from './battle/EnemyPanel'
+import { canConcedeWithHonor, HONOR_TURN } from '../game/concede'
+import { LEADER_DUEL_BONUS } from '../game/commanderTrial'
+import { HONOR_SHARDS } from '../store/collection'
+import { useTrio } from '../store/trio'
+import { trioGameSeed, trioKey } from '../series/trio'
+import { MoonDial } from './battle/MoonDial'
+import { PortraitWounds } from './battle/PortraitWounds'
 import { DiscardDialog } from './battle/DiscardDialog'
 import { ESSENCE_LABELS, PHASE_LABELS } from './battle/labels'
 import { MatchResultDialog } from './battle/MatchResultDialog'
@@ -234,6 +241,7 @@ export function BattlePage() {
   const isTowerMatch = searchParams.get('tower') === '1'
   /** «?liga=1»: el partido de la jornada (o del cruce de copa) de la Liga. */
   const isLeagueMatch = searchParams.get('liga') === '1'
+  const isTrioMatch = searchParams.get('serie') === '1'
   /** Volver a intentarlo desde un turno ya jugado (G20). */
   const isRetry = searchParams.get('intento') === '1'
   /** La mesa del intento ya está puesta y la dirección aún no ha cambiado: que nadie reparta otra. */
@@ -524,6 +532,13 @@ export function BattlePage() {
     return () => window.clearTimeout(timer)
   }, [towerUnderway])
 
+  // Partida de la serie terminada: la marca lleva el número de partida, así que recargar no la cuenta dos veces.
+  useEffect(() => {
+    if (!isTrioMatch || !match?.winner) return
+    const { series, record } = useTrio.getState()
+    if (series?.next && match.arranged === trioKey(series)) record(match.winner === ME)
+  }, [isTrioMatch, match, ME])
+
   // Partido de Liga terminado: se anota una sola vez en el calendario.
   const leagueReported = useRef<MatchState | undefined>(undefined)
   useEffect(() => {
@@ -615,6 +630,22 @@ export function BattlePage() {
       useMatchStore.getState().startFromMatch(prepareLeagueMatch(prepared, key))
       return
     }
+    // Serie de tres mazos: los dos vienen elegidos de su pantalla.
+    if (isTrioMatch) {
+      const series = useTrio.getState().series
+      if (!series?.next) {
+        if (!store.match?.winner) navigate('/serie', { replace: true })
+        return
+      }
+      const key = trioKey(series)
+      if (store.match?.arranged === key) return
+      const own = STARTER_DECKS.find((deck) => deck.id === series.next!.mine)!
+      const foe = STARTER_DECKS.find((deck) => deck.id === series.next!.theirs)!
+      useMatchStore.getState().startArranged(resolvePlayerDeck(own), foe, key, { playerCommanderId: preferences.commanderByDeck[own.id] },
+        // Una partida en tu tierra y la siguiente en la suya.
+        (series.games.length % 2 ? foe : own).faction, trioGameSeed(series))
+      return
+    }
     const towerRun = isTowerMatch ? useTower.getState().run : undefined
     if (isTowerMatch && (!towerRun || !towerCanEnter(towerRun))) {
       if (!store.match?.winner) navigate('/tower', { replace: true })
@@ -638,8 +669,12 @@ export function BattlePage() {
     const commanderElegido = selectedDeck
       ? commanderForDeck(selectedDeck, preferences.commanderByDeck[deckIdEnJuego]).id
       : undefined
+    const swapKey = `cambio|${preferences.selectedDeckId}|${commanderElegido}|${preferences.opponentDeckId}`
+    // Con los mazos cambiados no coincide nada con lo elegido: vale mientras no se toque la elección.
+    if (!towerRun && store.match?.arranged === swapKey && store.match.practiceTurn === undefined) return
     const matchesSelection = Boolean(
       store.match
+      && !store.match.arranged
       && selectedDeck
       && !('towerPreparation' in store.match)
       && store.match.practiceTurn === undefined
@@ -679,7 +714,7 @@ export function BattlePage() {
         { playerCommanderId: preferences.commanderByDeck[deckIdEnJuego], ...(forcedRival ? { aiCommanderId: forcedRival.id } : {}) },
       )
     }
-  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, preferences.optionalRules, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, isRetry, navigate, lesson, forcedRival])
+  }, [preferences.selectedDeckId, preferences.opponentDeckId, preferences.commanderByDeck, preferences.scenario, preferences.optionalRules, store.match, store.mode, forcedSeed, room, rejoining, isTowerMatch, isLeagueMatch, isTrioMatch, isRetry, navigate, lesson, forcedRival])
 
   // Lección superada: se recuerda en este navegador para marcarla en «Jugar».
   useEffect(() => {
@@ -1551,6 +1586,8 @@ export function BattlePage() {
     if (doAction({ type: 'play-card', playerId: ME, cardInstanceId: selectedInstance.instanceId, target: { kind: 'none' }, offering, sacrificeId })) finishSelection()
   }
 
+  const canHonor = !room && !lesson && canConcedeWithHonor(match, ME, nexusMaxHealth[ME])
+
   const abandonMatch = () => {
     recorder.recordAbandon(match)
     setConfirmAbandon(false)
@@ -1577,6 +1614,22 @@ export function BattlePage() {
       navigate('/battle?intento=1')
     }
     store.startRetry(state, source)
+  }
+
+  /** H11 · Contra la IA: la siguiente, con el mazo y el comandante que llevaba el rival, y él con los tuyos. */
+  const swapDecks = () => {
+    const base = STARTER_DECKS.find((deck) => deck.id === preferences.selectedDeckId)
+    const crossed = match?.arranged?.startsWith('cambio|')
+    const foeLeader = match?.players[crossed ? ME : RIVAL].commanderId
+    const ownLeader = match?.players[crossed ? RIVAL : ME].commanderId
+    const foe = foeLeader && deckLedBy(foeLeader)
+    if (!base || !foe || !ownLeader) return
+    store.reset()
+    clearTable()
+    const mine = resolvePlayerDeck(base)
+    // Volver a cambiar devuelve cada mazo a su dueño, contra el mismo rival.
+    if (crossed) { store.startMatch(base.id, undefined, foe.id, { playerCommanderId: ownLeader, aiCommanderId: foeLeader }); return }
+    store.startArranged(foe, mine, `cambio|${base.id}|${ownLeader}|${preferences.opponentDeckId}`, { playerCommanderId: foeLeader, aiCommanderId: ownLeader }, base.faction)
   }
 
   const repeat = () => {
@@ -1917,7 +1970,7 @@ export function BattlePage() {
         </div>
       </header>
 
-      {enemyPanelOpen && <EnemyPanel rival={rival} veiled={rivalVeiled} human={Boolean(room)} onClose={() => setEnemyPanelOpen(false)} onInspectDiscard={() => { setEnemyPanelOpen(false); setDiscardOwner(RIVAL) }} />}
+      {enemyPanelOpen && <EnemyPanel rival={rival} veiled={rivalVeiled} human={Boolean(room)} maxHealth={nexusMaxHealth[RIVAL]} onClose={() => setEnemyPanelOpen(false)} onInspectDiscard={() => { setEnemyPanelOpen(false); setDiscardOwner(RIVAL) }} />}
       {director.spotlight && !photoMode && (
         <CastSpotlight
           key={director.spotlight.eventId}
@@ -2146,6 +2199,7 @@ export function BattlePage() {
               ))}
             </div>
           )}
+          {!photoMode && <MoonDial match={match} />}
           {!resolvedImpact && !director.freshHand && director.eventBanner && !director.exchange && !photoMode && (
             <div key={director.eventBanner} className={styles.eventBanner} data-kind={director.eventBannerKind} role="status">{director.eventBanner}</div>
           )}
@@ -2163,6 +2217,7 @@ export function BattlePage() {
             <div className={`${styles.commander} ${styles.ownCommander}`}>
               <div className={styles.portraitFrame} data-profile-frame={profile.frame.id} data-mood={commanderMood.id}>
                 <img className={styles.portrait} src={commander ? withBase(commander.art.webp) : undefined} alt="" />
+                <PortraitWounds health={displayedNexusHealth[ME]} maxHealth={nexusMaxHealth[ME]} />
                 <RankLaurel name={rank.name} />
                 {commander && <FactionSigil faction={commander.faction} size="large" decorative className={styles.commanderSigil} />}
               </div>
@@ -2179,7 +2234,7 @@ export function BattlePage() {
             {match.commanderTrial && <div data-testid="commander-trial" className={styles.commanderRules}>
               <strong>Criaturas: {creatureCount(match, ME)}/6 · comandante aparte</strong>
               <p>{fieldCommander(match, ME) ? 'En campo · Nexo vacío inmune' : 'Dentro del Nexo'}. Vida compartida: {player.nexusHealth}.</p>
-              <p>Ataque 2 · alcance 1 · movimiento 1. Estandarte: +1 al primer ataque de una criatura aliada pegada por turno.</p>
+              <p>Ataque 2 · alcance 1 · movimiento 1. Estandarte: +1 al primer ataque de una criatura aliada pegada por turno. Duelo: contra el comandante rival, los dos golpean con +{LEADER_DUEL_BONUS}.</p>
               {!fieldCommander(match, ME) ? <button type="button" data-testid="commander-deploy" className={styles.commanderPower}
                 disabled={match.activePlayer !== ME || queueBusy || match.phase === 'finished' || (!deployingCommander && !getCommanderDeploymentPositions(match, ME).length)}
                 onClick={() => { const opening = !deployingCommander; finishSelection(); setDeployingCommander(opening) }}>
@@ -2572,7 +2627,10 @@ export function BattlePage() {
             <small>Antes de irte</small>
             <h2 id="abandon-title">¿Abandonar esta crónica?</h2>
             <p>Contará como una derrota en tu historial. La partida no se puede retomar después.</p>
+            {canHonor && <p className={styles.honorNote}>Has peleado hasta el turno {match.turn} y la partida se te va. Si te rindes con honor también cuenta como derrota, pero te llevas <strong>{HONOR_SHARDS} Esquirlas</strong> y un consejo.</p>}
+            {!canHonor && !room && !lesson && match.practiceTurn === undefined && <p className={styles.honorNote}>Rendirse con honor, con parte del premio, se puede desde el turno {HONOR_TURN}, con la mitad o menos de tu Vida y por detrás del rival.</p>}
             <div className={styles.abandonActions}>
+              {canHonor && <button className={styles.honorConfirm} data-testid="rendirse-con-honor" onClick={() => { setConfirmAbandon(false); store.concedeMatch(ME) }}>Rendirme con honor</button>}
               <button className={styles.abandonCancel} onClick={() => setConfirmAbandon(false)}>Seguir jugando</button>
               <button className={styles.abandonConfirm} onClick={abandonMatch}>Abandonar</button>
             </div>
@@ -2688,6 +2746,9 @@ export function BattlePage() {
           rematchSelf={rematchSelf}
           rematchPeer={rematchPeer}
           onRematch={requestRematch}
+          onSwap={room ? () => requestRematch(undefined, true) : isTowerMatch || isLeagueMatch || isTrioMatch || lesson || match.practiceTurn !== undefined ? undefined : swapDecks}
+          isTrio={isTrioMatch}
+          onTrio={() => { store.reset(); navigate('/serie') }}
           onRepeat={repeat}
           onReplay={store.lastPlay ? () => store.replayLastPlay() : undefined}
           onFilm={hasTape && player.stats.damageDealt > 0 && canFilm() ? () => setFilming(currentTape()) : undefined}

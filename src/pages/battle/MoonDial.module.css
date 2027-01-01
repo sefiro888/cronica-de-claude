@@ -1,0 +1,13 @@
+/* La noche va por debajo de los avisos: oscurece el fondo, no lo que hay que leer. */
+.night { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(circle at 82% 8%, #dfe9ff4d, transparent 26%), radial-gradient(ellipse at 50% 55%, #16245a26 30%, #060b2a99); animation: dusk 1.6s ease-out both; }
+.dial { position: absolute; z-index: 20; top: 54px; left: 14px; display: flex; align-items: center; gap: 9px; padding: 5px 13px 5px 6px; border: 1px solid #b9c8f055; border-radius: 22px; color: #dfe7ff; background: #0a1024d9; font-size: 14px; cursor: help; }
+.dial[data-full] { border-color: #e9efff; color: #fff; font-weight: 700; box-shadow: 0 0 20px #b9ccff88; }
+.moon { position: relative; flex: none; width: 28px; height: 28px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #cfd9f2 55%, #98a8d2); box-shadow: 0 0 9px #cfdcff88; }
+.moon i { position: absolute; inset: 0; border-radius: 50%; background: #0c1330f0; transition: transform .8s ease; }
+/* Abajo: arriba hablan los comandantes y el rótulo les pisaba la frase. */
+.rise { position: absolute; z-index: 40; bottom: 12%; left: 50%; display: grid; gap: 3px; margin: 0; padding: 12px 40px; transform: translateX(-50%); border-block: 1px solid #cfdcff; color: #eef3ff; background: linear-gradient(90deg, transparent, #0a1130f0 16% 84%, transparent); text-align: center; pointer-events: none; animation: rise 4.2s ease-in-out both; }
+.rise strong { font: 700 clamp(24px, 2.4vw, 38px)/1.1 var(--display); }
+.rise span { font-size: 15.5px; }
+@keyframes dusk { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { 0% { opacity: 0; } 10%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .night { animation: none; } .rise { animation: rise 4.2s steps(1) both; } }

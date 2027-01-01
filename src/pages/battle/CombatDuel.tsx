@@ -11,6 +11,8 @@ import { attackKindFor } from '../../battle/attackStyle'
 import { FactionBattleArt, factionBattleSignature } from './FactionBattleArt'
 import { NEXUS_FORMS, nexusWear } from '../../battle/nexusForms'
 import { NexusReliquary } from './NexusReliquary'
+import { LeaderDuel } from './LeaderDuel'
+import { isLeaderDuel } from '../../battle/leaderDuel'
 import styles from './CombatDuel.module.css'
 
 interface CombatDuelProps {
@@ -348,6 +350,7 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
           </span>}
         </div>
       )}
+      {isLeaderDuel(exchange) && <LeaderDuel exchange={exchange} me={me} commanderIds={commanderIds} opening={holding} reducedMotion={reducedMotion} />}
       {/* Golpe decisivo: la viñeta enmarca el tablero; el CSS ralentiza el choque. */}
       {exchange.finisher && <span className={styles.finisherVignette} aria-hidden="true" />}
       {exchange.finisher && exchange.phase === 'clash' && totalDamage === 0 && <span className={styles.finisherTitle} aria-hidden="true">{defender.nexus ? '¡Golpe al corazón!' : '¡Golpe mortal!'}</span>}
@@ -355,7 +358,7 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
       {/* Parte de combate: quién golpea a quién, cuánto, cómo queda cada uno,
           qué efectos actúan y el relato, todo junto abajo al centro. */}
       {/* El combo va prendido al borde del parte: suelto en el tablero tapaba el relato. */}
-      <CombatReport exchange={exchange} me={me} commanderIds={commanderIds} nexusHealth={nexusHealth}>
+      {!(holding && isLeaderDuel(exchange)) && <CombatReport exchange={exchange} me={me} commanderIds={commanderIds} nexusHealth={nexusHealth}>
       {combo && combo >= 2 && (
         <span key={`combo${combo}`} className={styles.combo} data-level={Math.min(combo, 5)} role="status" aria-label={`Combo por ${combo}`}>
           <span className={styles.comboMedal} aria-hidden="true">
@@ -364,7 +367,7 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
           <span className={styles.comboLabel}>Combo</span><strong>×{combo}</strong>
         </span>
       )}
-      </CombatReport>
+      </CombatReport>}
         <Fighter side={attacker} role="attacker" me={me} commanderIds={commanderIds} nexusHealth={nexusHealth} nexusMaxHealth={nexusMaxHealth} phase={exchange.phase} holding={holding} foeFaction={defendCard?.faction} foeRarity={rarityOf(defender)} reducedMotion={reducedMotion} />
         <Fighter side={defender} role="defender" me={me} commanderIds={commanderIds} nexusHealth={nexusHealth} nexusMaxHealth={nexusMaxHealth} phase={exchange.phase} holding={holding} foeFaction={attackCard?.faction} foeRarity={rarityOf(attacker)} reducedMotion={reducedMotion} />
     </div>

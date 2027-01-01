@@ -24,8 +24,8 @@ Tamaño: 🔹 pequeña · 🔷 mediana · 🟦 grande. ⭐ marca las diez que Cl
 
 - ⬜ H9 ⭐ 🔹 · **Doblar la apuesta.** Una vez por partida, cualquiera de los dos puede doblar lo que vale. El otro acepta o se retira, y en vuestro marcador cuenta por dos.
 - ⬜ H10 ⭐ 🔹 · **Gestos de comandante.** Seis gestos con la cara de tu comandante y una frase suya: saludo, buena jugada, risa, susto, reto y perdón. Se pueden silenciar.
-- ⬜ H11 🔹 · **Revancha con los mazos cambiados.** Un botón al terminar: cada uno juega la siguiente con el mazo del otro.
-- ⬜ H12 🔷 · **Serie de tres mazos.** Cada uno lleva tres y prohíbe uno del otro. Con el que ya has ganado no puedes repetir.
+- 🟢 H11 🔹 · **Revancha con los mazos cambiados.** Un botón al terminar: cada uno juega la siguiente con el mazo del otro.
+- 🟢 H12 🔷 · **Serie de tres mazos.** Cada uno lleva tres y prohíbe uno del otro. Con el que ya has ganado no puedes repetir.
 - ⬜ H13 🔷 · **El libro de vuestros duelos.** Cada partida entre los dos queda guardada con su foto final, la carta que la decidió y la racha que llevabais.
 - ⬜ H14 🔷 · **Un acertijo para tu amigo.** Guardas una posición de una partida tuya y se la mandas: «gana este turno». Te dice si lo ha sacado y en cuántos intentos.
 - ⬜ H15 🔷 · **Un amigo mirando.** Otra persona entra con un código y ve vuestra partida en directo, sin ver las manos.
@@ -40,7 +40,7 @@ Tamaño: 🔹 pequeña · 🔷 mediana · 🟦 grande. ⭐ marca las diez que Cl
 ## La Torre, la Liga y los rivales
 
 - ⬜ H20 ⭐ 🟦 · **Jefes de la Torre con sus propias reglas.** Los guardianes dejan de ser un rival con más Vida. Cada uno trae un tablero distinto, una regla solo suya y una entrada a lo grande: por ejemplo, uno que inunda una fila cada tres turnos.
-- ⬜ H21 ⭐ 🔹 · **El Heraldo de la Liga.** Después de cada jornada sale una portada de periódico con los resultados, la sorpresa del día y lo que dice de ti tu próximo rival.
+- 🟢 H21 ⭐ 🔹 · **El Heraldo de la Liga.** Después de cada jornada sale una portada de periódico con los resultados, la sorpresa del día y lo que dice de ti tu próximo rival.
 - ⬜ H22 🔷 · **Rivales que se preparan.** En la Liga, el rival cambia tres cartas de su mazo pensando en el tuyo y te lo dice antes de empezar. Tú puedes hacer lo mismo.
 - ⬜ H23 🔷 · **Tus turnos pendientes.** El juego guarda los turnos en los que se te escapó algo y te los pone de ejercicio, uno al día, hasta que lo ves.
 - ⬜ H24 🔷 · **La película de tu temporada.** Al acabar la Liga, un vídeo de un minuto con tus mejores golpes y los comandantes que venciste, con la copa al final si la ganas.
@@ -71,18 +71,18 @@ Las pidió el propietario. **Propuestas: no se empieza ninguna hasta que él dig
 
 - ⬜ I1 · ⭐ **Escolta.** Una unidad pegada a tu comandante se lleva un golpe por él, una vez por turno.
 - ⬜ I2 · ⭐ **¿Aguantará?** Antes de acabar el turno, cuánto daño le puede llegar a tu comandante.
-- ⬜ I3 · **Duelo de comandantes.** Cara a cara, escena propia y el choque vale más.
+- 🟢 I3 · **Duelo de comandantes.** Cara a cara, escena propia y el choque vale más.
 - ⬜ I4 · **Montura.** El comandante sube a una criatura grande tuya y se mueve con ella.
 - ⬜ I5 · **Órdenes.** En vez de atacar, manda a una aliada pegada que avance una casilla.
-- ⬜ I6 · **Heridas que se ven.** El retrato del comandante se gasta según pierde Vida.
-- ⬜ I7 · ⭐ **Luna llena.** Cada seis turnos cae la noche: los Licántropos se transforman y otros pueblos ganan algo pequeño.
+- 🟢 I6 · **Heridas que se ven.** El retrato del comandante se gasta según pierde Vida.
+- 🟢 I7 · ⭐ **Luna llena.** Cada seis turnos cae la noche: los Licántropos se transforman y otros pueblos ganan algo pequeño.
 - ⬜ I8 · **Emboscada.** Una unidad tapada que se descubre cuando el rival se acerca.
 - ⬜ I9 · **Mercenarios.** A mitad de partida aparece uno en el centro y se une a quien llegue primero.
 - ⬜ I10 · **Última voluntad.** Al perder tu unidad más cara, curas el Nexo o robas.
 - ⬜ I11 · **El puente.** Un paso que se rompe tras cruzarlo varias veces.
-- ⬜ I12 · **Rendirse con honor.** Parte del premio y un consejo.
+- 🟢 I12 · **Rendirse con honor.** Parte del premio y un consejo.
 - ⬜ I13 · ⭐ **Examen de cada pueblo.** Cinco retos cortos por facción; al superarlos, su sello.
-- ⬜ I14 · ⭐ **Pasaporte del Nexo.** Un sello por ganar en cada escenario y con cada comandante.
+- 🟢 I14 · ⭐ **Pasaporte del Nexo.** Un sello por ganar en cada escenario y con cada comandante.
 - ⬜ I15 · **Maestría de comandante.** Jugar con uno enseña más frases, títulos y poses.
 - ⬜ I16 · **El rival imita tu estilo.** Una IA que aprende cómo juegas.
 - ⬜ I17 · **Asedio.** Aguantar diez turnos contra oleadas. Ojo: es un modo nuevo y están descartados; preguntar.

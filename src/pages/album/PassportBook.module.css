@@ -1,0 +1,36 @@
+/* Tapas de cuero y hojas de papel: se tiene que distinguir de un vistazo de las vitrinas del Álbum. */
+.passport { padding: 20px 22px 24px; border: 1px solid #6b4a2a; border-radius: 12px; background: linear-gradient(160deg, #3a2418, #21140e); box-shadow: inset 0 0 0 4px #1a0f0a, inset 0 0 0 5px #a97b4355, 0 14px 30px #0008; }
+.header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 24px; margin-bottom: 16px; }
+.header h2 { margin: 0; color: #f3dca6; font: 700 28px/1.1 var(--display); }
+.header p { margin: 4px 0 0; color: #d8c4a2; font-size: 15.5px; }
+.header .tally { font-size: 17px; white-space: nowrap; }
+.tally strong { color: #ffe7a8; font: 700 32px/1 var(--display); }
+.filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { padding: 6px 14px; border: 1px solid #a97b4377; border-radius: 16px; color: #eddcbb; background: #0004; font-size: 14.5px; cursor: var(--cursor-press, pointer); }
+.filters button[aria-pressed='true'] { color: #24160d; background: #e6c583; font-weight: 700; }
+.filters button:focus-visible { outline: 3px solid #a6e2ff; outline-offset: 2px; }
+.empty { margin: 0; padding: 22px; color: #eddcbb; text-align: center; }
+
+/* Con las treinta páginas a la vez la sección medía tres pantallas: se hojea dentro de su alto. */
+.pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 14px; max-height: 640px; margin: 0; padding: 2px 8px 6px 2px; overflow-y: auto; list-style: none; scrollbar-color: #a97b43 #0004; }
+.pages li { display: grid; align-content: start; gap: 12px; padding: 14px; border-radius: 4px; color: #2c2015; background: radial-gradient(ellipse at 20% 0, #fff8e399, transparent 60%), #e4d3ae; box-shadow: inset 0 0 26px #8a653244, 0 4px 10px #0007; }
+.pages li[data-complete] { box-shadow: inset 0 0 0 2px #b8862b, inset 0 0 26px #d9a94a88, 0 4px 12px #0008; }
+.pages h3 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid #2c201544; font: 700 19px/1.15 var(--display); }
+
+.pages figure { margin: 0; }
+.pages figcaption { display: grid; min-width: 0; line-height: 1.25; }
+.pages figcaption strong { font-size: 14.5px; }
+.pages figcaption small { color: #6b5438; font-size: 13.5px; }
+.pages img { display: block; object-fit: cover; filter: grayscale(1) opacity(.2); }
+.place { display: grid; gap: 6px; }
+.place img { width: 100%; height: 92px; border: 2px dashed #2c201566; }
+.leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.leader { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; }
+.leader img { width: 84px; height: 84px; border: 2px dashed #2c201566; border-radius: 50%; }
+
+/* Sello puesto: tinta del pueblo, un poco torcido, como puesto a mano. */
+.pages [data-stamped] img { border: 4px double color-mix(in srgb, var(--ink) 62%, #2c1a10); filter: sepia(.25) contrast(1.06); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 30%, transparent); }
+.place[data-stamped] img { transform: rotate(-1.3deg); }
+.leader[data-stamped] img { transform: rotate(-7deg); }
+.leader[data-stamped][data-tilt='1'] img { transform: rotate(6deg); }
+.pages [data-stamped] figcaption small { color: #7a2c12; font-weight: 700; }

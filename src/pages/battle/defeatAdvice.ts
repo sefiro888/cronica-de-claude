@@ -24,12 +24,20 @@ export const defeatAdvice = (match: MatchState, me: PlayerId, history: readonly 
     const name = CARD_BY_ID[mvp.cardId]?.name ?? 'una carta rival'
     return `${name} decidió la partida (${mvp.damage} de daño, ${mvp.kills} ${mvp.kills === 1 ? 'baja' : 'bajas'}). Guarda un hechizo o un golpe para ella en cuanto aparezca.`
   }
-  if (match.turn <= 10) {
+  const gaveUp = match.concededBy === me
+  if (match.turn <= 10 && !gaveUp) {
     return 'La partida acabó muy pronto: en los primeros turnos, despliega unidades que protejan tu Nexo antes de lanzarte a atacar.'
   }
   const rivalNexus = match.players[rival].nexusHealth
   if (rivalNexus <= 8) {
     return `Al Nexo rival solo le quedaban ${rivalNexus} de Vida. Con la tecla J (o la que elegiste en Ajustes) ves todos tus ataques posibles: busca los que llegan al Nexo.`
   }
-  return undefined
+  if (!gaveUp) return undefined
+  // Quien se rinde con honor se lleva siempre un consejo: es parte del trato.
+  const creatures = (owner: PlayerId) => match.board.filter((piece) => piece.owner === owner && CARD_BY_ID[piece.cardId]?.type === 'unit').length
+  const [mine, theirs] = [creatures(me), creatures(rival)]
+  if (theirs >= mine + 2) return `Te superaban en el campo: ${theirs} criaturas contra ${mine}. Cambia golpes pronto, cuando aún son pocas, y no dejes que se junten.`
+  const held = match.players[me].hand.length
+  if (held >= 4) return `Te quedaban ${held} cartas en la mano. Quizá el mazo pide cartas más baratas para llegar a jugarlas a tiempo.`
+  return 'Tu Nexo cayó más deprisa que el suyo. Deja una unidad con Guardia, o a tu comandante, cerca de casa antes de cruzar el centro.'
 }

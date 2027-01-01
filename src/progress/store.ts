@@ -23,7 +23,7 @@ export interface Conquest {
 }
 
 export interface ProgressNote {
-  readonly kind: 'mision' | 'desafio' | 'medalla' | 'conquista' | 'temporada' | 'rango' | 'libro' | 'carta'
+  readonly kind: 'mision' | 'desafio' | 'medalla' | 'conquista' | 'temporada' | 'rango' | 'libro' | 'carta' | 'sello'
   /** En las notas de rango y de libro: con qué pueblo. */
   readonly faction?: FactionId
   readonly title: string
@@ -160,6 +160,11 @@ export const useProgress = create<ProgressState>()(persist((set, get) => ({
         if (scene && medal && medal !== medalFor(state.scenarios[scene])) {
           notes.push({ kind: 'medalla', title: MEDAL_LABELS[medal], detail: SCENARIO_ATLAS.find((entry) => entry.id === scene)!.name })
         }
+        const stamps = [
+          ...(scene && !state.scenarios[scene] ? [SCENARIO_ATLAS.find((entry) => entry.id === scene)!.name] : []),
+          ...(commanderIdOf(last.commanderName) && !state.commanderWins[commanderIdOf(last.commanderName)!] ? [last.commanderName] : []),
+        ]
+        if (stamps.length) notes.push({ kind: 'sello', title: stamps.length === 1 ? 'Sello nuevo' : 'Dos sellos nuevos', detail: `${stamps.join(' y ')} · en tu Pasaporte del Álbum` })
         const faction = factionOfDeck(last.deckId)
         if (faction && !state.conquests[faction]) notes.push({ kind: 'conquista', title: 'Primera victoria', detail: `Con ${FACTION_BY_ID[faction].name}` })
         if (faction) {

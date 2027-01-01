@@ -14,6 +14,7 @@ import { usePreferences } from '../store/preferences'
 import { useMatchStore } from '../store/match'
 import { leagueMatchIsPrepared, leagueMatchKey } from '../league/battle'
 import styles from './LeaguePage.module.css'
+import { LeagueHerald } from './league/LeagueHerald'
 import { callCommander } from '../services/commanderCalls'
 
 /**
@@ -317,6 +318,9 @@ export function LeaguePage() {
           <button type="button" className={styles.primary} onClick={abandon}>Nueva temporada</button>
         </section>
       )}
+
+      {/* La clave es la jornada cerrada: cada número nuevo llega desplegado. */}
+      {season.phase === 'league' && <LeagueHerald key={`${season.id}-${season.positionsByRound.length}`} season={season} />}
 
       {matchUp && rival && (
         <section className={styles.next} data-testid="tu-partido" data-duel="true">

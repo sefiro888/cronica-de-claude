@@ -734,6 +734,13 @@ export interface MatchState {
   readonly centerPoints?: Readonly<Record<PlayerId, number>>;
   /** Partida de prueba retomada desde este turno (G20): no se anota ni da premios. */
   readonly practiceTurn?: number;
+  /**
+   * Partida pactada fuera de los ajustes: la revancha con los mazos cambiados o
+   * una de la serie. Sin esta marca, «Jugar» la vería distinta de lo elegido y la tiraría.
+   */
+  readonly arranged?: string;
+  /** Quién se rindió con honor; sin él, la partida acabó jugándose. */
+  readonly concededBy?: PlayerId;
   /** Forma del campo: se conserva en guardados y en la partida compartida. */
   readonly boardLayout?: BoardLayoutId;
   /** Aportación acumulada de cada ejemplar de carta. Viaja con el estado en partidas online. */

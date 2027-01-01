@@ -82,14 +82,14 @@ describe('registro del progreso', () => {
     expect(first.factionWins).toEqual({ fury: 1 })
     expect(first.commanderWins).toEqual({ 'kaela-corazon-caldera': 1 })
     expect(first.scenarios.caldera).toEqual({ wins: 1, hardWins: 0 })
-    expect(first.recent.map((note) => note.kind)).toEqual(expect.arrayContaining(['medalla', 'conquista']))
+    expect(first.recent.map((note) => note.kind)).toEqual(expect.arrayContaining(['medalla', 'conquista', 'sello']))
     const missions = first.recent.filter((note) => note.kind === 'mision').length
     expect(missions).toBeGreaterThan(0)
     const shards = useCollection.getState().shards
     // Una derrota después, el mismo día: ni medallas ni misiones repetidas.
     useRecords.setState({ records: [record({ id: 'p2', won: false, seed: 5, losses: 9, kills: 0, damageDealt: 0, cardsPlayed: 0, nexusLeft: 0 }), record()] })
     useProgress.getState().settle(NOW)
-    expect(useProgress.getState().recent.filter((note) => note.kind === 'medalla' || note.kind === 'conquista')).toEqual([])
+    expect(useProgress.getState().recent.filter((note) => note.kind === 'medalla' || note.kind === 'conquista' || note.kind === 'sello')).toEqual([])
     expect(useProgress.getState().factionWins).toEqual({ fury: 1 })
     expect(useCollection.getState().shards - shards).toBeLessThanOrEqual(30)
   })

@@ -87,7 +87,7 @@ exports[`banco de regresión de la IA por facción > duna 1`] = `
 exports[`banco de regresión de la IA por facción > enanos 1`] = `
 {
   "nexus": {
-    "enanos": 33,
+    "enanos": 35,
     "licantropos": 0,
   },
   "rival": "licantropos",
@@ -207,11 +207,11 @@ exports[`banco de regresión de la IA por facción > kalevala 1`] = `
 exports[`banco de regresión de la IA por facción > licantropos 1`] = `
 {
   "nexus": {
-    "duna": 34,
+    "duna": 35,
     "licantropos": 0,
   },
   "rival": "duna",
-  "turn": 42,
+  "turn": 54,
   "winner": "ai",
 }
 `;

@@ -1,4 +1,4 @@
-import { bannerAttackBonus, CREATURE_LIMIT, emptyNexus, fieldCommander, hasCreatureSpace, isCommander, syncCommanderHealth } from './commanderTrial';
+import { bannerAttackBonus, CREATURE_LIMIT, emptyNexus, fieldCommander, hasCreatureSpace, isCommander, leaderDuelBonus, syncCommanderHealth } from './commanderTrial';
 import { commanderCardId } from './battleCards';
 import { isInFront } from './facing';
 import {
@@ -25,6 +25,7 @@ import { activeEffects, canPayOffering, isUnderJudgement, offeringCost, offering
 import { pushAll, pushOne, tidePhase } from './marea';
 import { assemblyBonus, countStructures, isAutomaton, isForgeStructure, structureEntryBonus, windUpAutomata } from './forja';
 import { currentAttack, isChallenge, standingAttack } from './attack';
+import { BONFIRE_HEAL, isFullMoon, isLycanSide, isNightfall } from './fullMoon';
 import { lycanFormAtStart, spendsWish, wishesRemaining } from './geniosLicantropos';
 import { isFurious } from './fimbul';
 import { attackSinksDefender, gainRuno, returnSunkenUnits, runoFromSpell, sinkUnit } from './kalevala';
@@ -4251,7 +4252,7 @@ const computeAttackAmount = (
   const marchAura = attacker.ownMoveOnTurn === state.turn ? state.board.filter((ally) =>
     ally.owner === attacker.owner && ally.instanceId !== attacker.instanceId
     && pieceDefinition(ally)?.effects.some((effect) => effect.kind === 'passive' && effect.id === 'centaur-marching-aura')).length : 0;
-  const total = Math.max(0, standingAttack(state, attacker) + bannerAttackBonus(state, attacker) +
+  const total = Math.max(0, standingAttack(state, attacker) + bannerAttackBonus(state, attacker) + leaderDuelBonus(attacker, defender) +
     (attackBuff?.kind === 'buff-self-on-attack' ? attackBuff.attack : 0) +
     attackBonus(state, attacker, card, defender) + jarlBonus + danzanteBonus + mistAttackBonus + marchBonus + marchAura + chargeBonus + myceliumBonus + arenaBonus
       // Marca de la Presa: tus unidades le pegan 1 más mientras dura el turno.
@@ -4499,7 +4500,9 @@ const clash = (state: MatchState, attacker: BoardPiece, defender: BoardPiece, re
   const initiative = answers ? initiativeOf(state, attacker, defender) : 0;
   const strikeBack = (current: MatchState): MatchState => {
     if (!answers || defenderCard?.attack === undefined) return current;
-    const retaliation = retaliationAttack(state, current, defender, initiative);
+    const base = retaliationAttack(state, current, defender, initiative);
+    // Un comandante aturdido o sin Ataque no responde tampoco en el duelo.
+    const retaliation = base > 0 ? base + leaderDuelBonus(defender, attacker) : base;
     const reply = damagePieceDetailed(current, attackerId, Math.max(0, retaliation - arenaOfChallenges(state, attacker, defender)), defender.owner, defenderCard.vfx.impactEffect, defenderPosition, defenderCard, true);
     const answered = reply.state;
     if (report && !reply.redirected) report.toAttacker += reply.dealt;
@@ -5269,10 +5272,14 @@ const returnFromThePile = (state: MatchState, owner: PlayerId): MatchState => {
 
 const resolveExpansionStart = (state: MatchState, owner: PlayerId): MatchState => {
   let next = leaderTurnStart(returnFromThePile(state, owner), owner, LEADER_TOOLS);
-  for (const piece of next.board.filter((piece) => piece.owner === owner)) {
+  const night = isFullMoon(next);
+  // Al caer la noche cambian también las del rival: si esperasen a su turno, el
+  // que juega primero defendería la noche entera en forma humana.
+  for (const piece of next.board.filter((piece) => piece.owner === owner || isNightfall(next))) {
     const beast = lycanFormAtStart(piece, CARD_BY_ID[piece.cardId]);
-    if (beast !== undefined) next = changeLycanForm(next, piece.instanceId, beast);
+    if (beast !== undefined) next = changeLycanForm(next, piece.instanceId, night || beast);
   }
+  if (night && !isLycanSide(next, owner)) next = healNexus(next, owner, BONFIRE_HEAL);
   if (next.players[owner].commanderId === 'licantropos-la-vieja-alfa' && next.board.some((piece) => piece.owner === owner && piece.lycanBeast)) {
     next = healNexus(next, owner, 1);
   }

@@ -43,6 +43,7 @@ export function HomePage() {
   // secas se tomaría por escaramuza y empezaría otra.
   const resumePath = match && 'towerPreparation' in match ? '/battle?tower=1'
     : isLeagueStamped(match) ? '/battle?liga=1'
+    : match?.arranged?.startsWith('serie|') ? '/battle?serie=1'
     : match?.practiceTurn !== undefined ? '/battle?intento=1'
       : '/battle'
   const setSelectedDeck = usePreferences((state) => state.setSelectedDeck)

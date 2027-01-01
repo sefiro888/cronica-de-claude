@@ -25,3 +25,14 @@ export const syncCommanderHealth = (state: MatchState): MatchState => !state.com
   board: state.board.map(piece => isCommander(piece) && piece.currentHealth !== state.players[piece.owner].nexusHealth
     ? { ...piece, currentHealth: state.players[piece.owner].nexusHealth } : piece),
 };
+
+/** I3 · Lo que suma cada comandante a su golpe cuando se bate con el otro. */
+export const LEADER_DUEL_BONUS = 2;
+
+/**
+ * Duelo de comandantes: vale igual para el golpe y para la respuesta, así que
+ * buscarlo es un riesgo y no una ventaja de quien ataca primero. Con +1 el
+ * choque pasaba desapercibido entre 35 de Vida; con +2 son cuatro puntos.
+ */
+export const leaderDuelBonus = (attacker: BoardPiece, defender?: BoardPiece): number =>
+  defender && isCommander(attacker) && isCommander(defender) ? LEADER_DUEL_BONUS : 0;

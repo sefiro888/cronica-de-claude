@@ -218,6 +218,31 @@ describe('lo pactado en la sala llega a la mesa', () => {
     }
   })
 
+  it('H11: los mazos se cruzan solo si lo piden los dos, y al volver a pedirlo regresan', () => {
+    const [mine, theirs] = [STARTER_DECKS[0]!, STARTER_DECKS[1]!]
+    const { room, receive } = fakeRoom('host')
+    const { result } = renderHook(() => useNetworkSync(room, 'host', mine.id))
+    receive('deck', { deckId: theirs.id })
+    const seats = () => { const { player, ai } = useMatchStore.getState().match!.players; return [player.commanderId, ai.commanderId] }
+    const own = [mine.commanderId, theirs.commanderId]
+    // La revancha solo se pide con la partida acabada: es lo que reinicia el acuerdo anterior.
+    const finish = () => act(() => { const { match, replaceMatch } = useMatchStore.getState(); replaceMatch({ ...match!, phase: 'finished', winner: 'player' }) })
+    expect(seats()).toEqual(own)
+    finish()
+    receive('rematch', {})
+    act(() => result.current.requestRematch(undefined, true))
+    expect(seats()).toEqual(own)
+    finish()
+    receive('rematch', { swap: true })
+    expect(result.current.rematchPeer).toBe('swap')
+    act(() => result.current.requestRematch(undefined, true))
+    expect(seats()).toEqual([...own].reverse())
+    finish()
+    receive('rematch', { swap: true })
+    act(() => result.current.requestRematch(undefined, true))
+    expect(seats()).toEqual(own)
+  })
+
   it('en la revancha empieza quien perdió, y elige el campo', () => {
     pact({ arenas: ['fimbul', 'lago-kalevala'] })
     const { room, receive } = fakeRoom('host')

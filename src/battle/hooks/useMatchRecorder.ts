@@ -4,7 +4,7 @@ import { useAiMemory } from '../../store/aiMemory'
 import { cardsPlayedBy, useCardStats } from '../../store/cardStats'
 import { evaluateAchievements, type Achievement } from '../../store/achievements'
 import { useMatchStore } from '../../store/match'
-import { PACKS_PER_LOSS, PACKS_PER_WIN, useCollection } from '../../store/collection'
+import { HONOR_SHARDS, PACKS_PER_LOSS, PACKS_PER_WIN, useCollection } from '../../store/collection'
 import { evaluateDailyChallenge } from '../../store/dailyChallenge'
 import { useDecks } from '../../store/decks'
 import type { AiDifficulty } from '../../store/preferences'
@@ -164,7 +164,8 @@ export const useMatchRecorder = (options: MatchRecorderOptions): MatchRecorder =
     const collection = useCollection.getState()
     const faction = COMMANDER_BY_ID[match.players[me].commanderId]?.faction ?? PLAYABLE_FACTIONS[0]!.id
     const won = match.winner === me
-    collection.grantFactionPack(faction, won ? PACKS_PER_WIN : PACKS_PER_LOSS, won ? 'Victoria' : 'Por luchar hasta el final')
+    if (match.concededBy === me) collection.grantShards(HONOR_SHARDS)
+    else collection.grantFactionPack(faction, won ? PACKS_PER_WIN : PACKS_PER_LOSS, won ? 'Victoria' : 'Por luchar hasta el final')
     if (beaten) collection.grantFactionPack(faction, 1, 'Has vencido a tu némesis')
     const daily = evaluateDailyChallenge(useRecords.getState().records)
     if (daily.done) collection.claimFactionPack(`reto:${daily.id}`, faction, 1, `Reto de hoy: ${daily.title}`)

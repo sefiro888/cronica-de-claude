@@ -1,3 +1,5 @@
+import type { DeckDefinition, FactionId } from '../game'
+import { concede } from '../game/concede'
 import { explainAiAction, rivalTell } from '../game/aiExplain'
 import { commentaryFor } from '../game/commentary'
 import { create } from 'zustand'
@@ -213,7 +215,11 @@ interface MatchStore {
   startRetry: (state: MatchState, source: MatchTape) => void
   dispatch: (action: GameAction) => boolean
   /** `move` es la jugada que ha llevado hasta aquí; sin ella se entiende que se vuelve atrás. */
+  /** Empieza una partida pactada: mazos ya resueltos y una marca que la distingue de lo elegido en «Jugar». */
+  startArranged: (playerDeck: DeckDefinition, aiDeck: DeckDefinition, arranged: string, commanders: { readonly playerCommanderId?: string; readonly aiCommanderId?: string }, homeDeckFaction: FactionId, seed?: number) => void
   replaceMatch: (match: MatchState, message?: string, move?: TapeMove) => void
+  /** I12 · Se rinde: la partida acaba en derrota sin jugar nada más. */
+  concedeMatch: (playerId: PlayerId) => void
   advanceEvent: () => void
   finishEvent: () => void
   skipAnimations: () => void
@@ -360,6 +366,16 @@ export const useMatchStore = create<MatchStore>()(
   persist(
     (set, get) => ({
   ...initialState,
+  startArranged: (playerDeck, aiDeck, arranged, commanders, homeDeckFaction, seed = Date.now() >>> 0) => {
+    const scenario = resolveScenario(usePreferences.getState().scenario, homeDeckFaction)
+    get().startFromMatch({
+      ...createMatch(playerDeck, aiDeck, seed, {
+        commanderTrial: true, ...commanders, rules: usePreferences.getState().optionalRules,
+        homeFaction: factionForScenario(scenario), boardLayout: boardLayoutForScenario(scenario),
+      }),
+      arranged,
+    })
+  },
   startMatch: (playerDeckId, seed, opponentDeckId, setup) => {
     const playerIndex = Math.max(0, STARTER_DECKS.findIndex((deck) => deck.id === playerDeckId))
     const playerDeck = STARTER_DECKS[playerIndex]
@@ -498,6 +514,18 @@ export const useMatchStore = create<MatchStore>()(
       elapsedSeconds: cleaned.winner ? Math.max(1, Math.round((Date.now() - current.startedAtMs) / 1000)) : current.elapsedSeconds,
     }))
     return true
+  },
+  concedeMatch: (playerId) => {
+    const { match } = get()
+    if (!match || match.winner) return
+    const ended = concede(match, playerId)
+    // La cinta se conserva: rendirse no es una jugada, pero lo jugado se puede repasar.
+    rewindTape(match, ended)
+    set((current) => ({
+      match: ended, pendingAnimations: [], currentEvent: undefined, finale: undefined,
+      matchLog: [...current.matchLog, { turn: ended.turn, type: 'info' as const, ok: true, note: 'Rendición con honor' }],
+      elapsedSeconds: Math.max(1, Math.round((Date.now() - current.startedAtMs) / 1000)),
+    }))
   },
   replaceMatch: (match, message, move) => {
     const { match: cleaned, events } = drainAnimations(match)

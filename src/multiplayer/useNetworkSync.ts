@@ -11,7 +11,7 @@ import { SCENARIO_OPTIONS } from '../battle/scenarioCatalog'
 import { boardLayoutForScenario, factionForScenario, resolveScenario } from '../battle/scenarioForFaction'
 import type { Room, RoomRole } from './room'
 import { guestIntentSchema } from './guestIntent'
-import { deckOfDuelist, drawArena, drawStarter, isArena, type ArenaId } from './lobby'
+import { commanderOfDuelist, deckOfDuelist, drawArena, drawStarter, isArena, type ArenaId } from './lobby'
 import { ownPeerDeck, readPeerDeck, type PeerDeck } from './peerDeck'
 
 type NetworkIntent =
@@ -50,6 +50,9 @@ const GUEST_ACTION_TYPES = new Set<GameAction['type']>([
   'break-obstacle', 'toggle-gate', 'devour-ally', 'attack-piece', 'attack-nexus', 'commander-power', 'end-turn',
   'prepare-reaction', 'build-terrain', 'ascend',
 ])
+
+/** Qué revancha pide cada lado: con su mazo o con el del otro (H11). */
+export type RematchAsk = 'same' | 'swap'
 
 /**
  * Siembra una partida con lo pactado en la sala: campo sorteado (o el que elige
@@ -148,8 +151,8 @@ export const useNetworkSync = (
   const [link, setLink] = useState<LinkStatus>('ok')
   /** Acuerdo de revancha: cada lado marca que la quiere; solo cuando ambos
       lo han pedido el anfitrión siembra una partida nueva. */
-  const [rematchSelf, setRematchSelf] = useState(false)
-  const [rematchPeer, setRematchPeer] = useState(false)
+  const [rematchSelf, setRematchSelf] = useState<RematchAsk>()
+  const [rematchPeer, setRematchPeer] = useState<RematchAsk>()
   /** Campo que pide para la siguiente quien perdió la anterior. */
   const nextArena = useRef<ArenaId>(undefined)
 
@@ -201,8 +204,8 @@ export const useNetworkSync = (
     if (!room) return undefined
     return useMatchStore.subscribe((state, previous) => {
       if (state.match && state.match !== previous.match && !state.match.winner && previous.match?.winner) {
-        setRematchSelf(false)
-        setRematchPeer(false)
+        setRematchSelf(undefined)
+        setRematchPeer(undefined)
       }
     })
   }, [room])
@@ -265,10 +268,10 @@ export const useNetworkSync = (
     })
 
     const offRematch = room.onMessage('rematch', (payload) => {
-      const arena = (payload as { arena?: unknown } | undefined)?.arena
+      const { arena, swap } = (payload ?? {}) as { arena?: unknown; swap?: unknown }
       // Solo elige quien perdió: si gané yo, la elección del otro vale.
       if (role === 'host' && isArena(arena) && useDuel.getState().duel?.lostLast === false) nextArena.current = arena
-      setRematchPeer(true)
+      setRematchPeer(swap === true ? 'swap' : 'same')
     })
 
     // El anfitrión es la autoridad: cuando el invitado vuelve de un corte (o
@@ -382,7 +385,14 @@ export const useNetworkSync = (
     const lost = useDuel.getState().duel?.lostLast
     const arena = nextArena.current
     nextArena.current = undefined
-    sowDuel(room, ownPeerDeck(localDeckId, localCommanderId), peerDeck.current, {
+    const own = ownPeerDeck(localDeckId, localCommanderId)
+    // ¿Se acaba de jugar ya con los mazos cruzados? Se lee en la mesa y no en
+    // una marca aparte: así sobrevive a un F5 del anfitrión.
+    const leader = useMatchStore.getState().match?.players.player.commanderId
+    const crossed = leader !== undefined && leader !== commanderOfDuelist(own)?.id && leader === commanderOfDuelist(peerDeck.current)?.id
+    // Cambian solo si lo han pedido los dos: aceptar una revancha normal no cuela un cambio.
+    const swap = (rematchSelf === 'swap' && rematchPeer === 'swap') !== crossed
+    sowDuel(room, swap ? peerDeck.current : own, swap ? own : peerDeck.current, {
       arena, starter: lost === undefined ? undefined : lost ? 'player' : 'ai',
     })
   }, [room, rematchSelf, rematchPeer, role, localDeckId, localCommanderId])
@@ -399,11 +409,11 @@ export const useNetworkSync = (
     room.send('intent', intent)
     return true
   }
-  const requestRematch = (arena?: ArenaId) => {
+  const requestRematch = (arena?: ArenaId, swap = false) => {
     // Aquí solo vale si perdí yo: si gané, el campo lo dice el otro lado.
     if (role === 'host' && arena && useDuel.getState().duel?.lostLast) nextArena.current = arena
-    room?.send('rematch', arena ? { arena } : {})
-    setRematchSelf(true)
+    room?.send('rematch', { ...(arena ? { arena } : {}), ...(swap ? { swap } : {}) })
+    setRematchSelf(swap ? 'swap' : 'same')
   }
   return { sendIntent, link, peerLeft: link === 'lost', requestRematch, rematchSelf, rematchPeer }
 }
