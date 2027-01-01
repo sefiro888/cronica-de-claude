@@ -1,6 +1,6 @@
 import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { AdditiveBlending, DoubleSide, MathUtils } from 'three'
 import type { Group, Mesh, MeshBasicMaterial, PointLight, Sprite } from 'three'
 import type { AnimationEvent, FactionId, Position } from '../game'
@@ -13,12 +13,16 @@ import {
 import { glowTexture, type GlowTint } from './textures'
 import { RitualSeal } from './RitualSeal'
 import { AttackTrail } from './AttackTrail'
-import { ArrowVolley, BarbVolley, ClawStrike, CrushStrike, DragonBreath, GunShot, LightningBolt, SlashStrike, SpectralStrike } from './AttackStyles'
-import { attackKindFor, attackWeight } from './attackStyle'
+import { AttackStrike } from './AttackStrike'
+import { attackWeight } from './attackStyle'
+import { EffectStrike } from './EffectStrike'
+import { ELEMENT_LOOK } from './elementShaders'
+import { assignedEffect, fallsFromSky, isElement } from './elements'
+import { STRUCTURE_STRIKE_LEAD } from './eventTiming'
 import { DeathFlourish, HitSpill } from './CreatureReactions'
 import { StepRipple } from './BattleSkies'
 import { RarityArrival } from './RarityArrival'
-import { Blessing, DrawCards, Fireball, FrostWave, HealingLight, PushWave, SkyJudgement } from './SpellStyles'
+import { Blessing, DrawCards, HealingLight, PushWave } from './SpellStyles'
 import { spellKindFor } from './spellStyle'
 import { FactionSignature } from './FactionSignature'
 import { PowerEmblem } from './PowerEmblem'
@@ -415,9 +419,22 @@ const powerFor = (amount?: number): number => Math.max(0, Math.min(1, ((amount ?
 const RARITY_POWER: Readonly<Record<string, number>> = { common: 0, uncommon: 0.15, rare: 0.4, mythic: 0.75 }
 const rarityPower = (cardId?: string): number => RARITY_POWER[cardId ? CARD_BY_ID[cardId]?.rarity ?? 'common' : 'common'] ?? 0
 
+/** Monta su contenido pasado un rato, con el reloj de la escena para que una pausa no lo adelante. */
+function After({ ms, children }: { readonly ms: number; readonly children: ReactNode }) {
+  const start = useRef<number | null>(null)
+  const [due, setDue] = useState(false)
+  useFrame(() => {
+    if (due) return
+    start.current ??= performance.now()
+    if (performance.now() - start.current >= ms) setDue(true)
+  })
+  return due ? <>{children}</> : null
+}
+
 function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
   const timing: TimedProps = { durationMs: event.durationMs, reducedMotion }
-  const tone = toneOf(event.effectId, event.faction ?? (event.cast?.kind === 'power' ? COMMANDER_BY_ID[event.cast.sourceId]?.faction : undefined))
+  const factionTone = toneOf(event.effectId, event.faction ?? (event.cast?.kind === 'power' ? COMMANDER_BY_ID[event.cast.sourceId]?.faction : undefined))
+  const tone = factionTone
   const card = event.cardId ? CARD_BY_ID[event.cardId] : undefined
   switch (event.type) {
     case 'summon':
@@ -446,28 +463,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       const to: readonly [number, number] | undefined = event.to ? [boardX(event.to.x), boardZ(event.to.y)] : target
       const melee = card ? (card.range ?? 1) <= 1 : Boolean(from && to && Math.hypot(to[0] - from[0], to[1] - from[1]) < 1.9)
       if (!from || !to) return null
-      // Cada tipo de criatura golpea a su manera (ver attackStyle.ts); el
-      // arco con estela queda para los proyectiles mágicos.
-      const style = { from, to, tone, durationMs: event.durationMs, weight: attackWeight(card?.attack) }
       const enemyNexusPos = event.actorId ? NEXUS_POSITION[`${event.actorId === 'player' ? 'ai' : 'player'}-nexus`] : undefined
       const pierceActive = Boolean(card?.keywords.includes('pierce') && enemyNexusPos && !event.targetId?.endsWith('-nexus'))
-      const strike = (() => {
-        switch (attackKindFor(card, melee)) {
-          case 'slash': return <SlashStrike {...style} />
-          case 'claw': return <ClawStrike {...style} />
-          case 'crush': return <CrushStrike {...style} />
-          case 'spectral': return <SpectralStrike {...style} />
-          case 'arrow': return <ArrowVolley {...style} />
-          case 'shot': return <GunShot {...style} />
-          case 'bolt': return <LightningBolt {...style} />
-          case 'breath': return <DragonBreath {...style} />
-          case 'barbs': return <BarbVolley {...style} />
-          default: return <AttackTrail from={from} to={to} tone={tone} faction={event.faction} durationMs={event.durationMs} melee={melee} />
-        }
-      })()
       return <>
         <DuelLink from={from} to={to} tone={tone} durationMs={event.durationMs} />
-        {strike}
+        {/* Cada carta golpea con lo suyo (ver attackStyle.ts y elements.ts). */}
+        <AttackStrike card={card} melee={melee} faction={event.faction} from={from} to={to} tone={tone} durationMs={event.durationMs} weight={attackWeight(card?.attack)} />
         {event.faction === 'fimbul' && <ChallengeFrostSpark at={to} durationMs={event.durationMs} />}
         {pierceActive && enemyNexusPos && <PierceBeam from={to} nexus={enemyNexusPos} tone={tone} durationMs={event.durationMs} />}
       </>
@@ -493,23 +494,34 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         const aimed = scene?.sites.map(({ at }) => at) ?? []
         const castMs = event.durationMs
         const kind = spellKindFor(event.cast.sourceId, event.cast.kind)
-        if (emblematicSpell(event.cast.sourceId) || event.cast.sourceId === 'fuegos-de-artificio' || scene?.routes.length && kind === 'push') return null
+        // Lo que hace daño o frena cae sobre cada pieza que de verdad lo sufrió,
+        // hecho de lo que es la carta. Uno tras otro: a la vez, un barrido de
+        // ocho objetivos era un fogonazo único y no se distinguía nada.
+        const effect = assignedEffect(event.cast.sourceId)
+        const people = event.faction ?? CARD_BY_ID[event.cast.sourceId]?.faction ?? COMMANDER_BY_ID[event.cast.sourceId]?.faction
+        const struck = scene?.sites.filter((site) => site.tone === 'harm' || site.tone === 'control') ?? []
+        const strikes = effect && event.cast.sourceId !== 'fuegos-de-artificio' && !(scene?.routes.length && kind === 'push')
+          ? struck.map(({ at }, index) => <EffectStrike key={at.join(',')} effect={effect} people={people} sourceId={event.cast!.sourceId} from={from} to={at} tone={tone} durationMs={castMs}
+              weight={struck.length > 1 ? 0.35 : 0.75} shape={fallsFromSky(effect, struck.length) ? 'sky' : 'travel'} delay={Math.min(0.3, index * 0.06)} />)
+          : []
+        if (emblematicSpell(event.cast.sourceId) || event.cast.sourceId === 'fuegos-de-artificio' || scene?.routes.length && kind === 'push') return <>{strikes}</>
         const props = { from, targets: aimed, tone, durationMs: castMs }
+        // Curar, robar o mejorar se ve además del golpe; los otros ya son el golpe.
+        const support = kind === 'heal' || kind === 'draw' || kind === 'blessing' || kind === 'push'
+        if (strikes.length && !support) return <>{strikes}</>
+        const helped = strikes.length ? { ...props, targets: scene!.sites.filter((site) => !struck.includes(site)).map(({ at }) => at) } : props
+        if (strikes.length && helped.targets.length === 0) return <>{strikes}</>
         switch (kind) {
-          case 'fireball': return <Fireball {...props} />
-          case 'bolt': return scene?.primary ? <LightningBolt from={from} to={scene.primary} tone={tone} durationMs={castMs} weight={0.6} /> : null
-          case 'storm': return null
           // Curación con hilos de luz (V42): además de la columna, un hilo une
           // a quien cura con cada aliado sanado (como mucho cuatro).
           case 'heal': return <>
-            <HealingLight {...props} />
-            {aimed.slice(0, 4).map((target) => <EssenceStream key={target.join(',')} from={from} to={target} durationMs={castMs} />)}
+            {strikes}
+            <HealingLight {...helped} />
+            {helped.targets.slice(0, 4).map((target) => <EssenceStream key={target.join(',')} from={from} to={target} durationMs={castMs} />)}
           </>
-          case 'draw': return <DrawCards {...props} />
-          case 'frost': return <FrostWave {...props} />
-          case 'blessing': return <Blessing {...props} />
-          case 'judgement': return <SkyJudgement {...props} />
-          case 'push': return <PushWave {...props} />
+          case 'draw': return <>{strikes}<DrawCards {...helped} /></>
+          case 'blessing': return <>{strikes}<Blessing {...helped} /></>
+          case 'push': return <>{strikes}<PushWave {...helped} /></>
           default: break
         }
       }
@@ -522,8 +534,16 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         {from && to ? <AttackTrail from={from} to={to} tone={tone} faction={event.faction} durationMs={event.durationMs} melee={false} spell /> : null}
       </>
     }
-    case 'damage':
-      return event.to ? (
+    case 'damage': {
+      if (!event.to) return null
+      // El golpe lleva el color de lo que lo da: la escarcha salpica azul aunque su pueblo sea dorado.
+      const effect = assignedEffect(event.cardId)
+      const tone = effect && isElement(effect) && !event.retaliation ? ELEMENT_LOOK[effect].mid : factionTone
+      // Una torre dispara al empezar el turno sin suceso de ataque propio: su
+      // disparo se ve aquí y el estallido espera a que llegue.
+      const shot = !reducedMotion && effect && card?.type === 'structure' && event.from && !event.retaliation
+        && (event.from.x !== event.to.x || event.from.y !== event.to.y) ? effect : undefined
+      const burst = (
         <>
         <ImpactBurst cell={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} timing={timing} power={Math.min(1.6, powerFor(event.amount) + rarityPower(event.cardId))} />
         {!reducedMotion && <ImpactDebris at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} />}
@@ -534,18 +554,25 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
         {!reducedMotion && (event.amount ?? 0) === 0 && <DeflectSpark at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {!reducedMotion && event.retaliation && <CounterWarnFlash at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {!reducedMotion && (event.effectId?.includes('plaga') || event.effectId?.includes('infect')) && <ContagionSpores at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
-        {/* Contraataque visible (V26): el defensor devuelve el golpe con un
-            trazo corto de vuelta hacia el atacante. */}
-        {!reducedMotion && event.retaliation && event.from && <AttackTrail
+        {/* Contraataque visible (V26): quien defiende responde con lo suyo, el mismo
+            mordisco o tajo con que atacaría. Toca casi al empezar porque el daño ya está puesto. */}
+        {!reducedMotion && event.retaliation && event.from && <AttackStrike card={card?.attack === undefined ? undefined : card} melee faction={event.faction ?? card?.faction} hitAt={0.24}
           from={[boardX(event.from.x), boardZ(event.from.y)]} to={[boardX(event.to.x), boardZ(event.to.y)]}
-          tone={tone} faction={event.faction} durationMs={event.durationMs} melee
+          tone={tone} durationMs={event.durationMs} weight={attackWeight(card?.attack)}
         />}
-        {!reducedMotion && event.effectId === 'goblin-petardazo' && event.from && <AttackTrail
+        {!reducedMotion && event.effectId === 'goblin-petardazo' && event.from && <EffectStrike effect="bomb" people="goblins"
           from={[boardX(event.from.x), boardZ(event.from.y)]} to={[boardX(event.to.x), boardZ(event.to.y)]}
-          tone="#ffb347" faction="goblins" durationMs={event.durationMs} melee={false} spell
+          tone="#ffb347" durationMs={event.durationMs} weight={0}
         />}
         </>
-      ) : null
+      )
+      if (!shot || !event.from) return burst
+      const style = { from: [boardX(event.from.x), boardZ(event.from.y)] as const, to: [boardX(event.to.x), boardZ(event.to.y)] as const, tone, durationMs: event.durationMs, weight: 0.3 }
+      return <>
+        <EffectStrike effect={shot} people={event.faction ?? card?.faction} shape={fallsFromSky(shot, 1) ? 'sky' : 'travel'} {...style} />
+        <After ms={event.durationMs * STRUCTURE_STRIKE_LEAD}>{burst}</After>
+      </>
+    }
     case 'move':
       // Casillas vivas: al pisar la losa se levanta un anillo de polvo.
       return event.to && !reducedMotion

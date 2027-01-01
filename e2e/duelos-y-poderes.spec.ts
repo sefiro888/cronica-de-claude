@@ -110,7 +110,8 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
     expect(result.ok, result.message).toBe(true)
     const duel = page.getByTestId('combat-duel')
     await expect(duel).toContainText('Desafío', { timeout: 15000 })
-    await expect(duel.locator('[data-faction-art="fimbul"][data-kind="strike"]')).toBeVisible({ timeout: 15000 })
+    // El golpe ya no es un dibujo plano dentro del duelo: lo pinta StrikeStage de carta a carta.
+    await expect(page.locator('[data-testid="strike-stage"][data-on][data-people="fimbul"]')).toBeVisible({ timeout: 15000 })
     const defender = duel.locator('[data-role="defender"]')
     await expect(defender).toContainText('2 absorbidos', { timeout: 20000 })
     await expect(defender.getByTestId('battle-plate').filter({ hasText: 'Absorbe 2 de daño' })).toHaveAttribute('data-active', 'true')

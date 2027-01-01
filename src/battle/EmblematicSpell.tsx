@@ -48,17 +48,6 @@ const vertexFor = (path: string) => /* glsl */ `
   }
 `
 
-const boltVertex = /* glsl */ `
-  void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }
-`
-const boltFragment = /* glsl */ `
-  uniform float time;
-  void main() {
-    float flash = smoothstep(.27,.39,time) * (1. - smoothstep(.54,.79,time));
-    gl_FragColor = vec4(.72,.83,1., flash * (.68 + .32*sin(time*87.)*sin(time*87.)));
-  }
-`
-
 /**
  * Cada conjuro emblemático lleva su propio shader de vértices; el primero de
  * cada tipo se compilaba en el instante del lanzamiento. Estos testigos viven
@@ -95,7 +84,6 @@ export function EmblematicSpell({ event, scene, faction }: {
 }) {
   const design = emblematicSpell(event.cast?.sourceId)
   const material = useRef<ShaderMaterial>(null)
-  const boltMaterial = useRef<ShaderMaterial>(null)
   const start = useRef<number | null>(null)
   const [ink, gold] = SPELL_INSCRIPTIONS[faction]
   const buffers = useMemo(() => {
@@ -115,21 +103,6 @@ export function EmblematicSpell({ event, scene, faction }: {
     })
     return { positions, particles }
   }, [scene])
-  const bolts = useMemo(() => {
-    if (event.cast?.sourceId !== 'rayo-del-olimpo') return undefined
-    const vertices: number[] = []
-    for (const { at: [x, z] } of scene.sites) {
-      for (let branch = -1; branch <= 1; branch++) {
-        const point = (i: number) => {
-          const t = i / 12
-          return [x + (1 - t) * (branch * .43 + Math.sin(i * 2.3 + branch) * .19),
-            3.65 - t * 3.35, z + (1 - t) * Math.cos(i * 2.8 + branch) * .18]
-        }
-        for (let i = 0; i < 12; i++) vertices.push(...point(i), ...point(i + 1))
-      }
-    }
-    return new Float32Array(vertices)
-  }, [event.cast?.sourceId, scene])
   const shape = faction === 'duna' || faction === 'bestiario' ? 1
     : faction === 'arcane' || faction === 'void' || faction === 'sol' ? 2
       : faction === 'olimpo' || faction === 'tercios' ? 3
@@ -145,7 +118,6 @@ export function EmblematicSpell({ event, scene, faction }: {
     const progress = Math.min(1, (clock.elapsedTime - start.current) * 1000 / event.durationMs)
     material.current.uniforms.time!.value = progress
     material.current.uniforms.dpr!.value = gl.getPixelRatio()
-    if (boltMaterial.current) boltMaterial.current.uniforms.time!.value = progress
   })
   if (!design) return null
   return <>
@@ -158,10 +130,5 @@ export function EmblematicSpell({ event, scene, faction }: {
     <shaderMaterial ref={material} uniforms={uniforms} vertexShader={vertexFor(design.path)} fragmentShader={fragment}
       transparent depthWrite={false} blending={AdditiveBlending} />
     </points>
-    {bolts && bolts.length > 0 && <lineSegments raycast={() => null}>
-      <bufferGeometry><bufferAttribute attach="attributes-position" args={[bolts, 3]} /></bufferGeometry>
-      <shaderMaterial ref={boltMaterial} uniforms={uniforms} vertexShader={boltVertex} fragmentShader={boltFragment}
-        transparent depthWrite={false} blending={AdditiveBlending} />
-    </lineSegments>}
   </>
 }

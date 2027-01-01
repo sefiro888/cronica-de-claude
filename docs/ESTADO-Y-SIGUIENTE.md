@@ -6,7 +6,7 @@ aquí solo lo que siga importando.
 
 - Normas y decisiones del propietario: [AGENTS.md](../AGENTS.md)
 - Qué falta y quién lo hace: [TAREAS.md](TAREAS.md)
-- Historia completa: [DIARIO-HASTA-2026-12-27.md](historia/DIARIO-HASTA-2026-12-27.md)
+- Historia: [26 a 29 de diciembre](historia/NOTAS-2026-12-26-A-29.md) y [todo lo anterior](historia/DIARIO-HASTA-2026-12-27.md)
 
 ## Cómo está hoy
 
@@ -22,6 +22,8 @@ aquí solo lo que siga importando.
   Sombra gana el 83 % y Genios el 31 %. El cierre del 26 de diciembre ya no vale.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
+- **Efectos (en local):** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Para verlos:
+  `/efectos` en desarrollo.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
 - Último publicado: `5c4c364f` (31 de diciembre). Lo que falte: `git log origin/main..HEAD`.
 
@@ -80,6 +82,26 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 1 de enero de 2027, Claude: los efectos de ataques y hechizos, rehechos (en local, sin publicar)
+
+- **Pedido del propietario:** que el rayo sea un rayo y el fuego, fuego; flecha, cornada, mordisco y picotazo «mucho más» mejorados;
+  cada pueblo con su propia versión; y que las cartas que se resuelven lleguen de verdad a su objetivo.
+- **Qué lanza cada carta:** `src/battle/elements.ts`, repartido carta a carta (14 elementos y 9 objetos). De cerca, `attackStyle.ts`:
+  tajo con el arma de cada pueblo, zarpa, mordisco (8 bocas distintas), cornada, picotazo, aguijón y golpe.
+- **Cómo se dibuja:** `ElementStrike` y `elementShaders` (elementos), `WeaponStrikes`, `BodyStrikes` y `ThrownStrikes` (armas, cabezas y lo
+  que se tira) y `peopleShaders` (la firma de los 30 pueblos). `AttackStrike` lo junta; lo usan igual la mesa y el duelo.
+- **En grande:** `StrikeStage` dibuja el golpe de carta a carta en el duelo y de la carta lanzada a su objetivo. Los tiempos salen de
+  `strikeMatters.ts` y las cartas los leen por variables CSS: si se cambia uno, se mueve todo junto.
+- **Para verlos sin jugar:** página `/efectos` (solo en desarrollo) y `window.efectos.duelo | hechizo | mesa | todos`.
+- **Ojo:** un programa de la gráfica roto no lo ve `tsc`, solo sale invisible. Lo vigila `e2e/efectos.spec.ts`. Trabajan en luz lineal:
+  los colores van con `rgb()` o salen pastel. En hojas CSS, las reglas de tamaño van después de las generales o no mandan.
+- De paso: nombres largos enteros en el parte del duelo, y «Protección» y «Qué hace» sin partirse a 975 × 810.
+- **Comprobado:** 4.174 unitarias (12 omitidas), compilación y estilo correctos, y 90 de navegador de batalla. Falta la batería entera de
+  navegador antes de publicar, y el permiso del propietario. Guardado en local.
+- La prueba del duelo de Fimbul buscaba el dibujo plano antiguo; ahora mira `StrikeStage` y su `data-people`.
+- **Sin tocar aún** (van en la auditoría): entrar, morir, estados, escudos, curar, robar, habilidades y números de daño. Fimbul, Jade y
+  Marea son los únicos pueblos sin hechizo emblemático (`emblematicSpells.ts`).
+
 ### 1 de enero de 2027, Claude: ocho mejoras que eligió el propietario (en local, sin publicar)
 
 - **H21 Heraldo de la Liga** (`src/league/herald.ts`, `pages/league/LeagueHerald`): periódico tras cada jornada.
@@ -124,90 +146,3 @@ La IA valoraba el Nexo vacío cuando el comandante estaba desplegado y contaba d
 Simulación comparativa: 116 enfrentamientos con semillas compartidas. Cortes al turno 120: 47 antes, cero después; mediana 82,5→31 turnos. Genios: 31 victorias/68 partidas en los grupos donde fue el bando evaluado. No demuestra equilibrio perfecto: falta valoración humana y ampliar muestras por rival. No se abarataron criaturas.
 
 Verificación de la copia de pruebas: 4111 pruebas aprobadas y 12 omitidas, build/lint correctos y comprobaciones de navegador a 1920×1080, 1366×768 y 975×810. La entrega selectiva pasó 4108 pruebas/12 omitidas, build/lint y 32 comprobaciones de navegador (29 producción y tres internas de desarrollo); resultados en PRUEBAS.md. Las tres pruebas locales adicionales pertenecen a prototipos excluidos de la entrega.
-
-### 29 de diciembre de 2026, Claude: tablero más grande, probado y retirado
-
-- Se probó en local acercar la cámara (tablero un 40 % mayor, Vida del Nexo rival a un lado). El propietario pidió dejarlo como estaba:
-  se deshizo entero y nunca se publicó. No queda nada pendiente de esto.
-
-### 29 de diciembre de 2026, Claude: la batalla comparada con otros juegos de GitHub
-
-- Leídos por dentro: [Duelyst](https://github.com/open-duelyst/duelyst) (el más parecido; licencia CC0), [not-duelyst](https://github.com/Darialyphia/not-duelyst)
-  (sin licencia: no copiar nada), [RosettaStone](https://github.com/utilForever/RosettaStone) y, por encima, Forge, XMage y boardgame.io.
-- La base coincide: motor separado del dibujo, turnos por acciones, contragolpe cuerpo a cuerpo e IA que simula jugadas.
-- Medido con 200 partidas IA contra IA (Difícil): mediana de 28 turnos (14 por bando), primer combate en el 8, primer golpe al Nexo
-  en el 13; quien empieza gana el 52 %; 1 partida sin acabar.
-- **Fallo encontrado, sin arreglar:** la previsión de ataque se equivoca sobre quién muere en 25 de 4.374 ataques (0,6 %, sin contar al
-  Esqueleto Guerrero, que resucita). `previewAttackPiece` rehace el cálculo aparte y no cuenta: el Escudo de Gesta de los Campeones
-  del Alba al matar, el Petardazo al morir, la bomba del Lanzabombas ni el disparo previo del Artillero de la Bruma.
-- **Orden desigual:** ese Escudo del Alba llega antes del contragolpe; la curación de Colosos, después. Decidir una regla única.
-- Solo documentos; código sin tocar, sin commit ni publicación. `game-design.md` está viejo (habla de tablero 5 × 5).
-
-### 28 de diciembre de 2026, Claude: encargos de arte de Licántropos y Genios
-
-- [Licántropos](ENCARGO-ARTE-LICANTROPOS.md) (48 láminas, unidades con forma de bestia) y
-  [Genios](ENCARGO-ARTE-GENIOS.md) (33), más marco, Esencia, emblema, mapa, escenario, suelo y 3D opcional.
-- Los nombres de archivo de los encargos serán los `id` de las cartas. Al programar, usar esos.
-- Las reglas y números de las cartas están sin escribir. Sin commit ni publicación.
-
-### 28 de diciembre de 2026, Claude: elegidos los pueblos 29 y 30
-
-- El propietario elige **Licántropos** y **Genios** para cerrar en 30 pueblos.
-- [Diseño](DISENO-LICANTROPOS-Y-GENIOS.md) **aprobado**. Primero Licántropos, después Genios. Sin empezar.
-- Solo documentos; nada de código, sin pruebas, sin commit ni publicación.
-
-### 27 de diciembre de 2026, Claude: imágenes de Codex integradas, SIN PUBLICAR (pausado)
-
-- Commit `9889028f`: bestiario abierto y láminas verticales. Pasaron estilo, compilación y 3.949 unitarias.
-- Pruebas en navegador paradas a petición del propietario (iba a jugar). Falta: repetirlas enteras sobre una copia limpia
-  con `node_modules` copiado (no enlazado), en `scratchpad/pub2`, y subir a `origin main`.
-
-### 27 de diciembre de 2026, Claude: subidos los 6 cambios pendientes
-
-- `a733d6c4` en `origin/main` (Sacrificio a elegir, panel de decisión, equilibrio, guías, aviso de coste).
-- Pruebas sobre copia limpia: estilo, compilación y 3.948 unitarias; en navegador 298 en verde (264 y las 34 repetidas) y 237 omitidas.
-  Las 34 fallaron la primera vez porque la copia de pruebas compartía `node_modules` por un enlace.
-- Documentos y prueba del gato siguen sin commit.
-
-### 27 de diciembre de 2026, Claude: Codex terminó las imágenes
-
-- Oso y monolito rehechos bien y 61 láminas verticales a 1024×1536 (revisadas a la vista). En su copia, sin commit ni juntar.
-- Publicación: en las pruebas de navegador hay fallos de «carga limpia» por la copia de pruebas (tipografías bloqueadas); repetir antes de publicar.
-
-### 27 de diciembre de 2026, Claude: carpeta de pruebas
-
-- `Desktop/Pruebascongeminiycodex`: copia entera de esta carpeta para que Gemini y Codex prueben (figuras 3D y otras ideas).
-  Sin remotos: no publica. Sus pruebas se apuntan allí en `docs/PRUEBAS.md`; aquí solo entra lo que el propietario elija.
-
-### 27 de diciembre de 2026, Claude: primera entrega de imágenes de Codex
-
-- En su copia, sin commit y sin juntar: 22 láminas del bestiario (20 valen; rehacer 2) y 1 lámina grande. Faltan 61.
-- Publicación de los 6 cambios pendientes: en pruebas, sobre una copia limpia.
-
-### 27 de diciembre de 2026, Claude: copia de seguridad privada
-
-- En https://github.com/sefiro888/cronicas-nexo-copia-2026-12-27 (privado, acciones desactivadas): foto de este día, con la
-  prueba del gato y los documentos sin guardar aquí. **No trabajar ni subir nada allí**: es solo para recuperar.
-- No incluye lo que Git ignora (`tools/local`, `tools/art-inbox`, obstáculos no publicados, `buzon/` descargado).
-
-### 27 de diciembre de 2026, Claude: apuntar cada paso es obligatorio
-
-- Decisión del propietario, escrita en `AGENTS.md` («La regla que no se salta»). Solo documentos; sin guardar en Git.
-
-### 27 de diciembre de 2026, Claude: relevo entre IA y diario aligerado
-
-- Decisión del propietario: cualquier IA trabaja en esta carpeta, por turnos. Creados `AGENTS.md` unificado,
-  `TAREAS.md`, `buzon/` y `GEMINI.md`. La copia `Desktop/Cronicas-Nexo-CODEX` quedó atrasada: no usarla.
-- Diario recortado a esta portada; el anterior está entero en `historia/`. Solo documentos; sin pruebas.
-
-### 27 de diciembre de 2026, Claude: prueba del gato guerrero en 3D (SOLO LOCAL, NO SUBIR)
-
-- En las afueras (patrulla y reacciona) y sobre una casilla. Pendiente de la opinión del propietario.
-- Sin commit: `src/battle/pruebas/GatoPrueba.tsx`, dos líneas en `Board3D.tsx` y
-  `public/assets/pruebas/gato.glb` (excluido de Git). Ficha en `buzon/gato-guerrero/`.
-- Falta autor y licencia del modelo: sin eso no se publica. Probado: tipos, estilo y navegador.
-
-### 26 y 27 de diciembre de 2026, Claude
-
-- Equilibrio cerrado. Hatzegopteryx ya no ataca a cualquier distancia. En el Quinto Sol se elige el
-  sacrificio. El aviso dice cuánta Esencia pagó cada figura. Detalle en `git log`.

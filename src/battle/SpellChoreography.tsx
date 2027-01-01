@@ -5,6 +5,7 @@ import type { AnimationEvent, FactionId } from '../game'
 import type { CastImpact } from './castImpact'
 import { EmblematicSpell } from './EmblematicSpell'
 import { emblematicSpell } from './emblematicSpells'
+import { assignedEffect } from './elements'
 import { spellKindFor } from './spellStyle'
 import { SPELL_INSCRIPTIONS, spellChoreography } from './spellScene'
 
@@ -224,7 +225,8 @@ export function SpellChoreography({ event, impact, faction, reducedMotion }: {
   const palette = useMemo(() => ({ ink: { value: new Color(ink) }, gold: { value: new Color(gold) } }), [ink, gold])
   const fireworks = event.cast?.sourceId === 'fuegos-de-artificio' && !reducedMotion
   const emblematic = emblematicSpell(event.cast?.sourceId)
-  const area = Boolean(!emblematic && event.cast && spellKindFor(event.cast.sourceId, event.cast.kind) === 'storm')
+  // Con efecto propio ya cae lo suyo sobre cada objetivo (ver EventEffects): el velo de luz encima lo tapaba.
+  const area = Boolean(!emblematic && event.cast && !assignedEffect(event.cast.sourceId) && spellKindFor(event.cast.sourceId, event.cast.kind) === 'storm')
   const sites = useMemo(() => scene ? [
     { at: scene.origin, tone: 'neutral', nexus: true },
     ...scene.sites.filter(({ at }) => at.join(',') !== scene.origin.join(',')),

@@ -1,0 +1,126 @@
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { DoubleSide, TextureLoader, SRGBColorSpace } from 'three'
+import { ELEMENTS, type StrikeMatter } from '../../battle/elements'
+import { elementWarmup, peopleWarmup } from '../../battle/ElementStrike'
+import { EventEffects } from '../../battle/EventEffects'
+import type { CastImpact } from '../../battle/castImpact'
+import { spotlightFor, type CombatExchange, type Spotlight } from '../../battle/presentation'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTIONS, type AnimationEvent, type MatchState } from '../../game'
+import { gridToWorldX as boardX, gridToWorldZ as boardZ } from '../../battle/grid/gridCoordinates'
+import { withBase } from '../../utils/assets'
+import { CastSpotlight } from '../battle/CastSpotlight'
+import { CombatDuel } from '../battle/CombatDuel'
+import { StrikeStage } from '../battle/StrikeStage'
+
+/**
+ * Banco de pruebas de los efectos. Solo existe en desarrollo (ver App.tsx): no
+ * se publica. Enseña el duelo y la mesa de verdad con cartas puestas a mano,
+ * para revisar y fotografiar cada efecto sin jugar una partida hasta que salga.
+ * Se maneja desde `window.efectos`.
+ */
+interface Scene {
+  readonly id: number
+  readonly exchange?: CombatExchange
+  readonly spotlight?: Spotlight
+  readonly event?: AnimationEvent
+  readonly all?: boolean
+  readonly impact?: CastImpact
+  readonly pieces?: readonly { readonly cardId: string; readonly x: number; readonly y: number }[]
+}
+
+declare global {
+  interface Window {
+    efectos?: {
+      duelo: (attacker: string, defender: string, options?: { readonly strikeMs?: number; readonly counterMs?: number; readonly phase?: 'intro' | 'clash'; readonly damage?: number }) => void
+      /** Carta o comandante que se presenta; `objetivo` es una carta o un Nexo («ai-nexus»). */
+      hechizo: (sourceId: string, objetivo?: string, rival?: boolean) => void
+      /** Sin suceso solo pone las fichas: así las ilustraciones están cargadas cuando empieza el efecto. */
+      mesa: (event: AnimationEvent | undefined, pieces: NonNullable<Scene['pieces']>, impact?: CastImpact) => void
+      /** Dibuja a la vez los programas de todos los elementos, golpes y pueblos: si uno no compila, el navegador lo dice. */
+      todos: () => void
+      nada: () => void
+    }
+  }
+}
+
+const side = (cardId: string, owner: 'player' | 'ai', damage: number) => {
+  const card = CARD_BY_ID[cardId]!
+  const life = card.health ?? card.resistance ?? 4
+  return { id: `${owner}-${cardId}`, cardId, name: card.name, owner, damage, destroyed: false, absorbed: 0, triggered: [], health: { before: life, after: Math.max(1, life - damage) }, attack: card.attack } as const
+}
+
+function Look() {
+  const camera = useThree((state) => state.camera)
+  useLayoutEffect(() => { camera.lookAt(0, 0.2, 0.2); camera.updateMatrixWorld() }, [camera])
+  return null
+}
+
+function Piece({ cardId, x, y }: { readonly cardId: string; readonly x: number; readonly y: number }) {
+  // Sin `useLoader`: al suspender, el lienzo entero desaparecía mientras cargaba la ilustración.
+  const texture = useMemo(() => { const made = new TextureLoader().load(withBase(CARD_BY_ID[cardId]!.art.webp)); made.colorSpace = SRGBColorSpace; return made }, [cardId])
+  return <mesh position={[boardX(x), 0.62, boardZ(y)]} rotation={[-0.5, 0, 0]}><planeGeometry args={[0.72, 0.98]} /><meshBasicMaterial map={texture} side={DoubleSide} /></mesh>
+}
+
+const BLOW_MARKS: readonly StrikeMatter[] = ['slash', 'claw', 'bite', 'pierce', 'crush', 'spirit']
+/** Un programa roto solo avisa al dibujarse, no al prepararse. */
+function Everything() {
+  const gl = useThree((state) => state.gl)
+  const keepers = useMemo(() => [...elementWarmup([...ELEMENTS, ...BLOW_MARKS]), ...peopleWarmup(FACTIONS.map((faction) => faction.id))].map((keeper) => keeper.clone()), [])
+  const frames = useRef(0)
+  useFrame(() => {
+    frames.current += 1
+    if (frames.current === 4) document.body.dataset.programas = String(gl.info.programs?.length ?? 0)
+  })
+  return <>{keepers.map((keeper, index) => <primitive key={index} object={keeper} />)}</>
+}
+
+export function EffectsLab() {
+  const [scene, setScene] = useState<Scene>({ id: 0 })
+  useEffect(() => {
+    let id = 0
+    window.efectos = {
+      duelo: (attacker, defender, { strikeMs = 570, counterMs, phase = 'clash', damage = 0 } = {}) => {
+        // La presentación y el golpe son el mismo duelo: con otra clave las cartas volverían a entrar.
+        if (phase === 'intro') id += 1
+        setScene({ id, exchange: { key: `lab-${id}`, phase, attacker: side(attacker, 'player', 0), defender: side(defender, 'ai', damage), timing: { strikeMs, counterMs } } })
+      },
+      hechizo: (sourceId, objetivo, rival) => {
+        id += 1
+        const commander = COMMANDER_BY_ID[sourceId]
+        const kind = commander ? 'power' : CARD_BY_ID[sourceId]?.type === 'structure' ? 'structure' : 'spell'
+        const spotlight = spotlightFor({ id: `lab-${id}`, type: 'spell', durationMs: 600, actorId: rival ? 'ai' : 'player', cardId: commander ? undefined : sourceId, cast: { kind, sourceId },
+          ...(objetivo?.endsWith('-nexus') ? { targetId: objetivo } : { targetCardId: objetivo }) } as AnimationEvent, {} as MatchState, 'player', { pace: 'normal' })
+        setScene({ id, spotlight })
+      },
+      mesa: (event, pieces, impact) => { id += 1; setScene({ id, event: event && { ...event, id: `lab-${id}` }, pieces, impact }) },
+      todos: () => { id += 1; setScene({ id, all: true }) },
+      nada: () => { id += 1; setScene({ id }) },
+    }
+    document.body.dataset.efectos = 'listo'
+    return () => { window.efectos = undefined }
+  }, [])
+  const [first, second] = COMMANDERS
+  return (
+    <div style={{ position: 'fixed', inset: 0, zIndex: 500, background: '#2c3340' }}>
+      {!scene.exchange && !scene.spotlight && <Canvas camera={{ position: [0, 7.4, 7.4], fov: 38 }} gl={{ antialias: true }}>
+        <Look />
+        <color attach="background" args={['#3a3f4a']} />
+        <ambientLight intensity={1.6} /><directionalLight position={[-4, 8, 6]} intensity={2.2} />
+        {Array.from({ length: 64 }, (_, index) => (
+          <mesh key={index} rotation={[-Math.PI / 2, 0, 0]} position={[boardX(index % 8), 0.15, boardZ(Math.floor(index / 8))]}>
+            <planeGeometry args={[0.95, 0.95]} /><meshBasicMaterial color={(index + Math.floor(index / 8)) % 2 ? '#7d776c' : '#918a7d'} />
+          </mesh>
+        ))}
+        {scene.pieces?.map((piece) => <Piece key={`${piece.cardId}-${piece.x}-${piece.y}`} {...piece} />)}
+        {scene.all && <Everything />}
+        {scene.event && <EventEffects key={scene.id} event={scene.event} impact={scene.impact} reducedMotion={false} />}
+      </Canvas>}
+      <div data-strike-frame="duel" style={{ position: 'absolute', inset: '70px 0 120px' }}>
+        {scene.exchange && <CombatDuel exchange={scene.exchange} me="player" commanderIds={{ player: first!.id, ai: second!.id }} nexusHealth={{ player: 25, ai: 25 }} holding={false} reducedMotion={false} onSkip={() => undefined} />}
+        <StrikeStage exchange={scene.exchange} spotlight={scene.spotlight} lowQuality={false} />
+      </div>
+      {scene.spotlight && <CastSpotlight key={scene.id} spotlight={scene.spotlight} me="player" reducedMotion={false} onDismiss={() => undefined} />}
+    </div>
+  )
+}

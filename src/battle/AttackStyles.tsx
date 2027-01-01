@@ -1,18 +1,21 @@
-import { EffectGlow } from './EffectGlow'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
-import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Line, LineBasicMaterial, QuadraticBezierCurve3, Vector3 } from 'three'
-import type { Group, Mesh, MeshBasicMaterial, PointLight, Sprite } from 'three'
-import { glowTexture, slashArcTexture } from './textures'
+import { useEffect, useMemo, useRef, type RefObject } from 'react'
+import { AdditiveBlending, QuadraticBezierCurve3, Vector3, type BufferGeometry, type Camera, type Group, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, type Sprite } from 'three'
+import { clamp01, Facing, phase, reveal, soft, useMaterial, useProgress } from './BodyStrikes'
+import { HIT } from './elementShaders'
+import { ElementStrike } from './ElementStrike'
+import { glowTexture } from './textures'
+import { Sparks } from './ThrownStrikes'
+import { arrowModel, BOW_TIPS, bowModel, fletchingModel, musketModel, quillModel, spearModel, streakModel } from './weaponModels'
 
 /**
- * Efectos propios de cada tipo de ataque (ver attackStyle.ts). Todos se
- * mueven con el mismo reloj que la embestida física del ataque, para que el
- * impacto caiga cuando la ficha llega, y se limpian solos al terminar.
+ * Lo que se dispara: flechas, balas, púas y lanzas (ver attackStyle.ts). Cada
+ * uno se prepara a la vista —el arco se tensa, la mecha prende—, vuela y se
+ * queda clavado donde da. Antes una flecha era un palito que aparecía ya en el
+ * aire y el propietario pidió que tirar una flecha se viera bien.
  *
- * Las mallas son muy simples (planos, conos, anillos y sprites) a propósito:
- * en un turno puede haber varios ataques seguidos y en calidad baja no puede
- * costar más que el arco de siempre.
+ * Todos golpean en `HIT`, igual que los elementos, para que el duelo de cartas
+ * grandes y la mesa sepan cuándo encoger a quien lo recibe.
  */
 export interface StyleProps {
   readonly from: readonly [number, number]
@@ -23,461 +26,331 @@ export interface StyleProps {
   readonly weight: number
 }
 
-const clamp01 = (value: number) => Math.max(0, Math.min(1, value))
-/** Tramo [a, b] del progreso total, normalizado a 0–1. */
-const phase = (progress: number, a: number, b: number) => clamp01((progress - a) / (b - a))
-const bell = (t: number) => Math.sin(Math.PI * clamp01(t))
+type Spot = readonly [x: number, y: number]
+const AHEAD = new Vector3(1, 0, 0)
+const right = new Vector3()
+const up = new Vector3()
+const near = new Vector3()
+const at = new Vector3()
+const way = new Vector3()
 
-function useAttackClock(durationMs: number) {
-  const start = useRef<number | null>(null)
-  return () => {
-    if (start.current === null) start.current = performance.now()
-    return clamp01((performance.now() - start.current) / Math.max(1, durationMs))
-  }
+/** Dónde da de verdad un proyectil: el centro de la carta, corrido en pantalla y algo por delante para que la carta no lo tape. */
+const landing = (camera: Camera, to: readonly [number, number], [x, y]: Spot, into: Vector3) => {
+  right.set(1, 0, 0).applyQuaternion(camera.quaternion)
+  up.set(0, 1, 0).applyQuaternion(camera.quaternion)
+  camera.getWorldDirection(near).negate()
+  return into.set(to[0], 0.72, to[1]).addScaledVector(right, x).addScaledVector(up, y).addScaledVector(near, 0.3)
 }
 
-const angleOf = (from: readonly [number, number], to: readonly [number, number]) => Math.atan2(to[1] - from[1], to[0] - from[0])
-
-/** Chispas que saltan del punto de impacto; reutilizadas por varios estilos. */
-function ImpactSparks({ at, tone, count, start, reach = 0.9, height = 0.8, getProgress }: {
-  at: readonly [number, number]; tone: string; count: number; start: number; reach?: number; height?: number
-  getProgress: () => number
-}) {
-  const group = useRef<Group>(null)
-  const dirs = useMemo(() => Array.from({ length: count }, (_, i) => {
-    const a = (i / count) * Math.PI * 2 + i * 0.37
-    return [Math.cos(a), 0.4 + (i % 4) * 0.25, Math.sin(a)] as const
-  }), [count])
-  useFrame(() => {
-    const t = phase(getProgress(), start, Math.min(1, start + 0.32))
-    group.current?.children.forEach((child, i) => {
-      const d = dirs[i]!
-      child.visible = t > 0 && t < 1
-      child.position.set(d[0] * reach * t, d[1] * height * t - 0.9 * t * t, d[2] * reach * t)
-      ;(child as Sprite).material.opacity = (1 - t) * 0.95
-      child.scale.setScalar(0.07 + (1 - t) * 0.07)
-    })
-  })
-  return (
-    <group ref={group} position={[at[0], 0.75, at[1]]}>
-      {dirs.map((_, i) => (
-        <sprite key={i} visible={false}>
-          <spriteMaterial map={glowTexture('ember')} color={tone} transparent blending={AdditiveBlending} depthWrite={false} />
-        </sprite>
-      ))}
-    </group>
-  )
+/** Lo clavado se recorta por dentro de la carta: `line` es dónde empieza a no verse. */
+const sink = (material: MeshStandardMaterial, shown: number, line: number) => {
+  reveal(shown, material)
+  ;(material.userData.sunkAt as { value: number }).value = line
 }
 
-/** Tajos: dos arcos de luz que se cruzan en X sobre el objetivo. */
-export function SlashStrike({ from, to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const a = useRef<Mesh>(null)
-  const b = useRef<Mesh>(null)
-  const c = useRef<Mesh>(null)
-  const yaw = angleOf(from, to)
-  const progress = useRef(0)
-  useFrame(() => {
+interface FlightProps {
+  readonly from: readonly [number, number]; readonly to: readonly [number, number]
+  readonly parts: readonly { readonly geometry: BufferGeometry; readonly material: MeshStandardMaterial }[]
+  readonly clock: () => number
+  /** Salida y llegada dentro del suceso. */
+  readonly loose: number; readonly hit: number
+  readonly size: number; readonly peak: number; readonly spot: Spot
+  /** Cuánto se hunde la punta y cuánto tiembla el resto. */
+  readonly depth: number; readonly quiver: number
+  readonly tone: string
+  /** Giro sobre su eje durante el vuelo. */
+  readonly roll?: number
+}
+
+/** Vuela por una curva apuntando hacia donde va, con su estela, y se queda clavado temblando. */
+function Flight({ from, to, parts, clock, loose, hit, size, peak, spot, depth, quiver, tone, roll = 0 }: FlightProps) {
+  const body = useRef<Group>(null)
+  const spin = useRef<Group>(null)
+  const streak = useRef<Mesh>(null)
+  const course = useRef<QuadraticBezierCurve3>(null)
+  useFrame(({ camera }) => {
+    const group = body.current
+    if (!group || !spin.current) return
+    const path = course.current ??= new QuadraticBezierCurve3(new Vector3(), new Vector3(), new Vector3())
     const p = clock()
-    progress.current = p
-    const sweep = (mesh: Mesh | null, start: number, flip: number) => {
-      if (!mesh) return
-      const t = phase(p, start, start + 0.28)
-      mesh.visible = t > 0 && t < 1
-      mesh.rotation.z = flip * (-1.1 + t * 2.4)
-      ;(mesh.material as MeshBasicMaterial).opacity = bell(t) * 0.95
-      mesh.scale.setScalar(0.85 + t * 0.4 + weight * 0.3)
+    const t = phase(p, loose, hit)
+    const stuck = phase(p, hit, 1)
+    const fade = 1 - soft(phase(p, 0.84, 1))
+    group.visible = p > loose && fade > 0.01
+    if (!group.visible) return
+    landing(camera, to, spot, path.v2)
+    way.set(to[0] - from[0], 0, to[1] - from[1]).normalize()
+    path.v0.set(from[0], 0.95, from[1]).addScaledVector(way, 0.45).addScaledVector(near, 0.3)
+    path.v1.addVectors(path.v0, path.v2).multiplyScalar(0.5)
+    path.v1.y += peak
+    path.getPoint(t, at)
+    path.getTangent(Math.min(0.999, t), way)
+    group.quaternion.setFromUnitVectors(AHEAD, way)
+    group.position.copy(at)
+    if (t >= 1) group.position.addScaledVector(way, depth * size)
+    // Vibra por la cola: la punta está presa.
+    const shiver = Math.sin(stuck * 46) * Math.exp(-stuck * 7) * quiver
+    spin.current.rotation.set(t * roll, 0, t >= 1 ? shiver : 0)
+    spin.current.position.set(0, 0, 0)
+    for (const { material } of parts) sink(material, fade, t >= 1 ? -depth : 99)
+    if (streak.current) {
+      const fast = t < 1 ? Math.min(1, t * 5) : 1 - clamp01(stuck * 9)
+      streak.current.scale.set(size * (0.5 + 2.1 * fast), size * 1.5, size * 1.5)
+      ;(streak.current.material as MeshBasicMaterial).opacity = fast * 0.75
     }
-    sweep(a.current, 0.36, 1)
-    sweep(b.current, 0.5, -1)
-    if (weight >= 0.6) sweep(c.current, 0.62, 1.35)
   })
-  return (
-    <group position={[to[0], 0.78, to[1]]} rotation={[0, -yaw + Math.PI / 2, 0]}>
-      <mesh ref={a} visible={false}>
-        <planeGeometry args={[1.05, 0.56]} />
-        <meshBasicMaterial map={slashArcTexture()} color="#fff6e0" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <mesh ref={b} visible={false}>
-        <planeGeometry args={[1.05, 0.56]} />
-        <meshBasicMaterial map={slashArcTexture()} color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <mesh ref={c} visible={false}>
-        <planeGeometry args={[1.25, 0.66]} />
-        <meshBasicMaterial map={slashArcTexture()} color="#ffd97a" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <ImpactSparks at={[0, 0]} tone={tone} count={8 + Math.round(weight * 8)} start={0.42} getProgress={() => progress.current} />
+  return <group ref={body} visible={false}>
+    <mesh ref={streak} geometry={streakModel()} position={[-0.62 * size, 0, 0]} renderOrder={8}>
+      <meshBasicMaterial color={tone} vertexColors transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+    </mesh>
+    <group ref={spin} scale={size}>
+      {parts.map(({ geometry, material }, index) => <mesh key={index} geometry={geometry} material={material} renderOrder={9} />)}
     </group>
-  )
+  </group>
 }
 
-/** Zarpazos: tres desgarros paralelos que rasgan en diagonal, uno tras otro. */
-export function ClawStrike({ from, to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const rakes = useRef<Group>(null)
-  const yaw = angleOf(from, to)
-  const progress = useRef(0)
+/** La cuerda, en dos tramos que van de cada punta del arco a los dedos. */
+function BowString({ pull, show }: { readonly pull: RefObject<number>; readonly show: RefObject<number> }) {
+  const halves = useRef<Group>(null)
   useFrame(() => {
-    const p = clock()
-    progress.current = p
-    rakes.current?.children.forEach((child, i) => {
-      const t = phase(p, 0.38 + i * 0.05, 0.62 + i * 0.05)
-      child.visible = t > 0 && t < 1
-      const mesh = child as Mesh
-      // Crece de un extremo al otro: se lee como algo que rasga, no un parpadeo.
-      mesh.scale.set(1, clamp01(t * 2.2), 1)
-      ;(mesh.material as MeshBasicMaterial).opacity = (t < 0.45 ? 1 : 1 - (t - 0.45) / 0.55) * 0.95
+    halves.current?.children.forEach((half, index) => {
+      const sign = index === 0 ? 1 : -1
+      const tipY = sign * BOW_TIPS.y
+      const nock = BOW_TIPS.x - pull.current
+      const dx = nock - BOW_TIPS.x
+      half.position.set((BOW_TIPS.x + nock) / 2, tipY / 2, 0)
+      half.rotation.z = Math.atan2(-tipY, dx)
+      half.scale.x = Math.hypot(dx, tipY)
+      ;((half as Mesh).material as MeshBasicMaterial).opacity = show.current
     })
   })
-  return (
-    <group position={[to[0], 0.8, to[1]]} rotation={[0, -yaw + Math.PI / 2, 0.55]}>
-      <group ref={rakes}>
-        {[-0.14, 0, 0.14].map((x, i) => (
-          <mesh key={i} position={[x, 0, 0]} visible={false}>
-            <planeGeometry args={[0.045 + weight * 0.02, 0.9]} />
-            <meshBasicMaterial color={i === 1 ? '#ffe4d6' : tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-          </mesh>
-        ))}
-      </group>
-      <ImpactSparks at={[0, 0]} tone="#ff5a3c" count={10 + Math.round(weight * 6)} start={0.45} getProgress={() => progress.current} />
-    </group>
-  )
+  return <group ref={halves}>{[0, 1].map((index) => (
+    <mesh key={index} renderOrder={9}><planeGeometry args={[1, 0.016]} /><meshBasicMaterial color="#fff3d2" transparent /></mesh>
+  ))}</group>
 }
 
-/** Mazazo: destello hacia abajo, onda en el suelo y cascotes que saltan. */
-export function CrushStrike({ to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const ring = useRef<Mesh>(null)
-  const ring2 = useRef<Mesh>(null)
-  const debris = useRef<Group>(null)
-  const light = useRef<PointLight>(null)
-  const chunks = useMemo(() => Array.from({ length: 10 + Math.round(weight * 8) }, (_, i) => {
-    const a = (i / 10) * Math.PI * 2 + i * 0.7
-    return { x: Math.cos(a), z: Math.sin(a), up: 1.2 + (i % 3) * 0.5, spin: 3 + (i % 5) }
-  }), [weight])
-  const progress = useRef(0)
+const ARROW_SPOTS: readonly Spot[] = [[-0.02, 0.06], [0.11, -0.22], [-0.12, 0.27]]
+const LOOSE = 0.27
+
+/** El arco se tensa, suelta y las flechas se clavan una detrás de otra. */
+export function ArrowVolley(props: StyleProps) {
+  const { from, to, tone, durationMs, weight } = props
+  const clock = useProgress(durationMs)
+  const count = 1 + Math.round(weight * 2)
+  const bow = useRef<Group>(null)
+  const limbs = useRef<Mesh>(null)
+  const nocked = useRef<Group>(null)
+  const pull = useRef(0)
+  const show = useRef(0)
+  const wood = useMaterial(tone, { shine: 0.5, glow: 0.42 })
+  const shaft = useMaterial('#fff0cc', { shine: 0.5, glow: 0.5 })
+  const feather = useMaterial(tone, { shine: 0.2, glow: 0.55 })
+  useEffect(() => { feather.color.set(tone) }, [feather, tone])
+  useFrame(() => {
+    if (!bow.current || !limbs.current || !nocked.current) return
+    const p = clock()
+    const come = soft(phase(p, 0, 0.09))
+    const draw = soft(phase(p, 0.05, LOOSE - 0.03))
+    const gone = phase(p, LOOSE, LOOSE + 0.2)
+    // Al soltar, la cuerda pasa de largo y vibra.
+    pull.current = gone > 0 ? Math.sin(gone * 34) * Math.exp(-gone * 6) * 0.09 : draw * 0.44
+    const leave = soft(phase(p, LOOSE + 0.12, LOOSE + 0.28))
+    bow.current.visible = come > 0 && leave < 0.99
+    show.current = reveal(come * (1 - leave), wood)
+    bow.current.position.x = 0.36 - draw * 0.05 + (gone > 0 ? 0.06 * Math.exp(-gone * 8) : 0) - leave * 0.1
+    limbs.current.scale.set(1 + pull.current * 0.8, 1 - pull.current * 0.2, 1)
+    nocked.current.visible = gone <= 0
+    nocked.current.position.x = BOW_TIPS.x - pull.current + 0.86
+  })
+  return <>
+    <Facing at={from} toward={to} height={0.95} lift={0.3}>
+      <group ref={bow} visible={false} scale={1.05}>
+        <mesh ref={limbs} geometry={bowModel()} material={wood} renderOrder={9} />
+        <BowString pull={pull} show={show} />
+        <group ref={nocked} scale={0.86}>
+          <mesh geometry={arrowModel()} material={shaft} renderOrder={9} />
+          <mesh geometry={fletchingModel()} material={feather} renderOrder={9} />
+        </group>
+      </group>
+    </Facing>
+    {Array.from({ length: count }, (_, index) => (
+      <Arrow key={index} {...props} clock={clock} index={index} />
+    ))}
+  </>
+}
+
+function Arrow({ clock, index, ...props }: StyleProps & { readonly clock: () => number; readonly index: number }) {
+  const spot = ARROW_SPOTS[index % ARROW_SPOTS.length]!
+  const late = index * 0.055
+  // Cada flecha clavada tiene su propia hondura: con el mismo material todas se cortarían a la vez.
+  const shaft = useMaterial('#fff0cc', { shine: 0.5, glow: 0.5 })
+  const feather = useMaterial(props.tone, { shine: 0.2, glow: 0.55 })
+  useEffect(() => { feather.color.set(props.tone) }, [feather, props.tone])
+  const own = useMemo(() => [{ geometry: arrowModel(), material: shaft }, { geometry: fletchingModel(), material: feather }], [shaft, feather])
+  return <>
+    <ElementStrike element="pierce" shape="blow" {...props} weight={0.15 + props.weight * 0.3} spread={0.8} hitAt={HIT + late} offset={spot} />
+    <Flight from={props.from} to={props.to} tone={props.tone} parts={own} clock={clock} loose={LOOSE + late} hit={HIT + late} size={0.86} peak={0.34 + index * 0.16} spot={spot} depth={0.2} quiver={0.16} roll={9} />
+  </>
+}
+
+/** Lanza: se echa atrás, sale con todo el peso y se queda vibrando. */
+export function SpearThrow(props: StyleProps) {
+  const { from, to, tone, durationMs, weight } = props
+  const clock = useProgress(durationMs)
+  const held = useRef<Group>(null)
+  const steel = useMaterial(tone, { shine: 0.62, glow: 0.42 })
+  const ready = useMaterial(tone, { shine: 0.62, glow: 0.42 })
+  const size = 0.95 + weight * 0.22
+  useFrame(() => {
+    if (!held.current) return
+    const p = clock()
+    const come = soft(phase(p, 0, 0.1))
+    const back = soft(phase(p, 0.06, 0.24))
+    held.current.visible = p < 0.27 && come > 0
+    held.current.position.x = 0.75 - back * 0.42
+    held.current.rotation.z = 0.12 - back * 0.06
+    reveal(come, ready)
+  })
+  const parts = useMemo(() => [{ geometry: spearModel(), material: steel }], [steel])
+  return <>
+    <Facing at={from} toward={to} height={0.95} lift={0.3}>
+      <group ref={held} visible={false} scale={size}><mesh geometry={spearModel()} material={ready} renderOrder={9} /></group>
+    </Facing>
+    <ElementStrike element="sand" shape="burst" {...props} weight={weight * 0.4} />
+    <ElementStrike element="pierce" shape="blow" {...props} weight={0.5 + weight * 0.5} spread={1.15} />
+    <Flight from={from} to={to} tone={tone} parts={parts} clock={clock} loose={0.27} hit={HIT} size={size} peak={0.42} spot={[0, 0.02]} depth={0.24} quiver={0.11} />
+  </>
+}
+
+const QUILL_SPOTS: readonly Spot[] = [[0, 0.05], [0.16, 0.24], [-0.17, -0.2], [0.14, -0.27], [-0.15, 0.3], [0.02, -0.08], [0.2, 0.0], [-0.2, 0.06]]
+/** Púas de hueso: se levantan en abanico, apuntan y salen en ráfaga. */
+export function BarbVolley(props: StyleProps) {
+  const { from, to, tone, durationMs, weight } = props
+  const clock = useProgress(durationMs)
+  const fan = useRef<Group>(null)
+  const ready = useMaterial(tone, { shine: 0.6, glow: 0.45 })
+  const count = 5 + Math.round(weight * 3)
   useFrame(() => {
     const p = clock()
-    progress.current = p
-    const t = phase(p, 0.44, 0.95)
-    const wave = (mesh: Mesh | null, delay: number, size: number) => {
-      if (!mesh) return
-      const k = phase(t, delay, 1)
-      mesh.visible = k > 0 && k < 1
-      mesh.scale.setScalar(0.2 + k * (size + weight * 1.4))
-      ;(mesh.material as MeshBasicMaterial).opacity = (1 - k) * 0.9
+    fan.current?.children.forEach((quill, index) => {
+      const lean = ((index - (count - 1) / 2) / count) * 1.9
+      const rise = soft(phase(p, index * 0.012, 0.14 + index * 0.012))
+      const turn = soft(phase(p, 0.14, 0.24))
+      quill.visible = rise > 0 && p < 0.25 + index * 0.028
+      quill.position.set(Math.cos(lean) * 0.52 * rise, Math.sin(lean) * 0.72 * rise, 0)
+      quill.rotation.z = lean * (1 - turn)
+    })
+  })
+  return <>
+    <Facing at={from} toward={to} height={0.9} lift={0.3}>
+      <group ref={fan}>{Array.from({ length: count }, (_, index) => <mesh key={index} geometry={quillModel()} material={ready} visible={false} renderOrder={9} />)}</group>
+    </Facing>
+    {Array.from({ length: count }, (_, index) => <Quill key={index} {...props} tone={tone} to={to} clock={clock} index={index} />)}
+  </>
+}
+
+function Quill({ clock, index, ...props }: StyleProps & { readonly clock: () => number; readonly index: number }) {
+  const bone = useMaterial(props.tone, { shine: 0.6, glow: 0.45 })
+  const parts = useMemo(() => [{ geometry: quillModel(), material: bone }], [bone])
+  const spot = QUILL_SPOTS[index % QUILL_SPOTS.length]!
+  const late = index * 0.028
+  return <>
+    <ElementStrike element="pierce" shape="blow" {...props} weight={0} spread={0.6} hitAt={HIT - 0.06 + late} offset={spot} />
+    <Flight from={props.from} to={props.to} tone={props.tone} parts={parts} clock={clock} loose={0.25 + late} hit={HIT - 0.06 + late} size={0.8} peak={0.5 - index * 0.12} spot={spot} depth={0.24} quiver={0.2} />
+  </>
+}
+
+const FIRE = 0.44
+const atMuzzle = (_: number, out: Vector3) => { out.set(0.05, 0.02, 0.05) }
+const SHOT_SPOTS: readonly Spot[] = [[0, 0.06], [0.13, -0.18], [-0.12, 0.25]]
+/** Arcabuz: prende la mecha, retumba, retrocede y llena la boca de humo. */
+export function GunShot(props: StyleProps) {
+  const { from, to, tone, durationMs, weight } = props
+  const clock = useProgress(durationMs)
+  const gun = useRef<Group>(null)
+  const pan = useRef<Sprite>(null)
+  const flash = useRef<Group>(null)
+  const iron = useMaterial(tone, { shine: 0.62, glow: 0.36 })
+  const count = 1 + Math.round(weight * 2)
+  const muzzle = useMemo((): readonly [number, number] => {
+    const long = Math.max(0.001, Math.hypot(to[0] - from[0], to[1] - from[1]))
+    return [from[0] + ((to[0] - from[0]) / long) * 0.95, from[1] + ((to[1] - from[1]) / long) * 0.95]
+  }, [from, to])
+  useFrame(() => {
+    if (!gun.current) return
+    const p = clock()
+    const come = soft(phase(p, 0, 0.12))
+    const shot = phase(p, FIRE, FIRE + 0.24)
+    const kick = shot > 0 ? Math.exp(-shot * 6) * Math.min(1, shot * 26) : 0
+    const leave = soft(phase(p, 0.74, 0.92))
+    gun.current.visible = come > 0 && leave < 0.99
+    gun.current.position.set(0.84 - 0.26 * (1 - come) - kick * 0.24 - leave * 0.2, kick * 0.07 - 0.14 * (1 - come), 0)
+    gun.current.rotation.z = -0.22 * (1 - come) + kick * 0.16
+    reveal(come * (1 - leave), iron)
+    if (pan.current) {
+      const lit = p > 0.22 && p < FIRE + 0.03
+      pan.current.material.opacity = lit ? 0.75 + 0.25 * Math.sin(p * 400) : 0
+      pan.current.scale.setScalar(0.16 + 0.1 * Math.abs(Math.sin(p * 260)))
     }
-    wave(ring.current, 0, 2.2)
-    wave(ring2.current, 0.18, 1.5)
-    if (light.current) light.current.intensity = t > 0 ? Math.pow(1 - t, 3) * (6 + weight * 6) : 0
-    debris.current?.children.forEach((child, i) => {
-      const c = chunks[i]!
-      child.visible = t > 0 && t < 1
-      const r = 0.25 + t * (0.9 + weight * 0.5)
-      child.position.set(c.x * r, Math.max(0, c.up * t - 2.6 * t * t), c.z * r)
-      child.rotation.set(t * c.spin, t * c.spin * 0.7, 0)
-    })
-  })
-  return (
-    <group position={[to[0], 0.08, to[1]]}>
-      <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
-        <ringGeometry args={[0.32, 0.42, 48]} />
-        <meshBasicMaterial color={tone} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <mesh ref={ring2} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
-        <ringGeometry args={[0.32, 0.42, 48]} />
-        <meshBasicMaterial color="#fff1d0" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-      </mesh>
-      <group ref={debris}>
-        {chunks.map((_, i) => (
-          <mesh key={i} visible={false} scale={0.06 + (i % 3) * 0.025}>
-            <dodecahedronGeometry args={[1, 0]} />
-            <meshStandardMaterial color="#6b5a48" roughness={0.9} />
-          </mesh>
-        ))}
-      </group>
-      <EffectGlow ref={light} position={[0, 0.6, 0]} color={tone} intensity={0} distance={3.5} decay={2} />
-    </group>
-  )
-}
-
-/** Curva baja entre dos casillas; `peak` es la altura del vértice. */
-const arcPath = (from: readonly [number, number], to: readonly [number, number], peak: number, sideways = 0) => {
-  const dx = to[0] - from[0]
-  const dz = to[1] - from[1]
-  const length = Math.max(0.001, Math.hypot(dx, dz))
-  return new QuadraticBezierCurve3(
-    new Vector3(from[0], 0.95, from[1]),
-    new Vector3((from[0] + to[0]) / 2 - (dz / length) * sideways, peak, (from[1] + to[1]) / 2 + (dx / length) * sideways),
-    new Vector3(to[0], 0.85, to[1]),
-  )
-}
-
-/** Andanada de flechas: varias, en arco bajo y algo desfasadas. */
-export function ArrowVolley({ from, to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const count = 1 + Math.round(weight * 3)
-  const paths = useMemo(() => Array.from({ length: count }, (_, i) => arcPath(from, to, 1.7 + (i % 2) * 0.25, (i - (count - 1) / 2) * 0.28)), [from, to, count])
-  const arrows = useRef<Group>(null)
-  const pos = useMemo(() => new Vector3(), [])
-  const tan = useMemo(() => new Vector3(), [])
-  const progress = useRef(0)
-  useFrame(() => {
-    const p = clock()
-    progress.current = p
-    arrows.current?.children.forEach((child, i) => {
-      const t = phase(p, 0.2 + i * 0.06, 0.62 + i * 0.06)
-      child.visible = t > 0 && t < 1
-      paths[i]!.getPoint(t, pos)
-      paths[i]!.getTangent(t, tan)
-      child.position.copy(pos)
-      child.lookAt(tan.add(pos))
-    })
-  })
-  return (
-    <>
-      <group ref={arrows}>
-        {paths.map((_, i) => (
-          <group key={i} visible={false}>
-            {/* Astil, punta y plumas: una flecha de verdad, no una bola. */}
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.012, 0.012, 0.5, 5]} />
-              <meshStandardMaterial color="#8a6a44" roughness={0.7} />
-            </mesh>
-            <mesh position={[0, 0, 0.27]} rotation={[Math.PI / 2, 0, 0]}>
-              <coneGeometry args={[0.03, 0.09, 4]} />
-              <meshStandardMaterial color="#d8d2c4" metalness={0.8} roughness={0.25} emissive={tone} emissiveIntensity={0.25} />
-            </mesh>
-            <mesh position={[0, 0, -0.22]}>
-              <planeGeometry args={[0.07, 0.1]} />
-              <meshBasicMaterial color="#f0ece2" side={DoubleSide} />
-            </mesh>
-            <sprite scale={[0.18, 0.18, 1]} position={[0, 0, -0.3]}>
-              <spriteMaterial map={glowTexture('gold')} color={tone} transparent opacity={0.5} blending={AdditiveBlending} depthWrite={false} />
-            </sprite>
-          </group>
-        ))}
-      </group>
-      <ImpactSparks at={to} tone="#fff0c8" count={6 + count * 2} start={0.62} reach={0.5} getProgress={() => progress.current} />
-    </>
-  )
-}
-
-/** Disparo de pólvora: fogonazo, trazadora recta y humo que se queda. */
-export function GunShot({ from, to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const tracer = useRef<Mesh>(null)
-  const flash = useRef<Sprite>(null)
-  const smoke = useRef<Group>(null)
-  const dx = to[0] - from[0]
-  const dz = to[1] - from[1]
-  const length = Math.hypot(dx, dz)
-  const yaw = Math.atan2(dx, dz)
-  const progress = useRef(0)
-  useFrame(() => {
-    const p = clock()
-    progress.current = p
-    const fire = phase(p, 0.3, 0.42)
     if (flash.current) {
-      flash.current.visible = fire > 0 && fire < 1
-      flash.current.scale.setScalar(0.5 + bell(fire) * (0.6 + weight * 0.4))
-    }
-    if (tracer.current) {
-      const t = phase(p, 0.32, 0.48)
-      tracer.current.visible = t > 0 && t < 1
-      ;(tracer.current.material as MeshBasicMaterial).opacity = (1 - t) * 0.95
-    }
-    smoke.current?.children.forEach((child, i) => {
-      const t = phase(p, 0.32 + i * 0.04, 1)
-      child.visible = t > 0 && t < 1
-      child.position.set(Math.sin(i * 2.1) * 0.12 * t, 0.95 + t * 0.5, 0.12 + t * 0.15 * i)
-      child.scale.setScalar(0.18 + t * 0.5)
-      ;(child as Sprite).material.opacity = (1 - t) * 0.45
-    })
-  })
-  return (
-    <group position={[from[0], 0, from[1]]} rotation={[0, yaw, 0]}>
-      <mesh ref={tracer} position={[0, 0.9, length / 2]} rotation={[Math.PI / 2, 0, 0]} visible={false}>
-        <cylinderGeometry args={[0.014, 0.014, length, 4]} />
-        <meshBasicMaterial color="#fff2c0" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
-      </mesh>
-      <sprite ref={flash} position={[0, 0.95, 0.25]} visible={false}>
-        <spriteMaterial map={glowTexture('ember')} color="#ffd27a" transparent blending={AdditiveBlending} depthWrite={false} />
-      </sprite>
-      <group ref={smoke}>
-        {Array.from({ length: 5 }, (_, i) => (
-          <sprite key={i} visible={false}>
-            <spriteMaterial map={glowTexture('shadow')} color="#b9b2a6" transparent depthWrite={false} />
-          </sprite>
-        ))}
-      </group>
-      <group position={[0, 0, length]}>
-        <ImpactSparks at={[0, 0]} tone={tone} count={10} start={0.45} reach={0.55} getProgress={() => progress.current} />
-      </group>
-    </group>
-  )
-}
-
-/** Rayo: una línea quebrada que se redibuja cada pocos fotogramas, con destello en los dos extremos. */
-export function LightningBolt({ from, to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const segments = 14
-  const geometry = useMemo(() => {
-    const g = new BufferGeometry()
-    g.setAttribute('position', new Float32BufferAttribute(new Float32Array((segments + 1) * 3), 3))
-    return g
-  }, [])
-  const color = useMemo(() => new Color(tone).lerp(new Color('#ffffff'), 0.45), [tone])
-  // Dos líneas sobre la misma geometría: núcleo casi blanco y halo del color
-  // de la facción algo desplazado. WebGL ignora el grosor de línea, así que
-  // el halo es lo que le da cuerpo. Con <line> en JSX TypeScript lo tomaba
-  // por el elemento SVG; por eso van como objetos de three.
-  const core = useMemo(() => new Line(geometry, new LineBasicMaterial({ color, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false })), [geometry, color])
-  const halo = useMemo(() => {
-    const line = new Line(geometry, new LineBasicMaterial({ color: tone, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }))
-    line.position.y = 0.03
-    return line
-  }, [geometry, tone])
-  const endFlash = useRef<Sprite>(null)
-  const coreRef = useRef<Line>(null)
-  const haloRef = useRef<Line>(null)
-  const frame = useRef(0)
-  useFrame(() => {
-    const p = clock()
-    const t = phase(p, 0.28, 0.82)
-    const on = t > 0 && t < 1
-    // Cada 3 fotogramas cambia la forma: así parpadea como una descarga.
-    if (on && frame.current++ % 3 === 0) {
-      const attr = geometry.getAttribute('position') as Float32BufferAttribute
-      for (let i = 0; i <= segments; i += 1) {
-        const k = i / segments
-        const jitter = i === 0 || i === segments ? 0 : 0.28 * (1 - Math.abs(k - 0.5))
-        attr.setXYZ(i,
-          from[0] + (to[0] - from[0]) * k + (Math.random() - 0.5) * jitter,
-          1.05 + Math.sin(k * Math.PI) * 0.9 + (Math.random() - 0.5) * jitter,
-          from[1] + (to[1] - from[1]) * k + (Math.random() - 0.5) * jitter)
-      }
-      attr.needsUpdate = true
-    }
-    const flicker = on ? 0.55 + Math.random() * 0.45 : 0
-    if (coreRef.current) (coreRef.current.material as LineBasicMaterial).opacity = flicker
-    if (haloRef.current) (haloRef.current.material as LineBasicMaterial).opacity = flicker * 0.5
-    if (endFlash.current) {
-      endFlash.current.visible = on
-      endFlash.current.scale.setScalar(0.5 + flicker * (0.5 + weight * 0.5))
+      const burst = phase(p, FIRE, FIRE + 0.11)
+      flash.current.visible = burst > 0 && burst < 1
+      flash.current.scale.setScalar(0.95 + burst * (0.75 + weight * 0.5))
+      for (const child of flash.current.children) ((child as Mesh).material as MeshBasicMaterial).opacity = 1 - burst * burst
     }
   })
-  return (
-    <>
-      <primitive ref={haloRef} object={halo} />
-      <primitive ref={coreRef} object={core} />
-      <sprite ref={endFlash} position={[to[0], 0.9, to[1]]} visible={false}>
-        <spriteMaterial map={glowTexture('arcane')} color={tone} transparent blending={AdditiveBlending} depthWrite={false} />
-      </sprite>
-      <EffectGlow position={[to[0], 1, to[1]]} color={tone} intensity={2.5} distance={2.5} decay={2} />
-    </>
-  )
-}
-
-/** Aliento de dragón: un chorro de llamas que se abre en cono hasta el objetivo. */
-export function DragonBreath({ from, to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const flames = useRef<Group>(null)
-  const count = 26 + Math.round(weight * 14)
-  const seeds = useMemo(() => Array.from({ length: count }, (_, i) => ({
-    offset: (i / count) * 0.55,
-    spread: (((i * 53) % 100) / 100 - 0.5) * 2,
-    lift: (((i * 31) % 100) / 100 - 0.5),
-    size: 0.18 + (i % 4) * 0.06,
-  })), [count])
-  const dx = to[0] - from[0]
-  const dz = to[1] - from[1]
-  const length = Math.hypot(dx, dz)
-  const yaw = Math.atan2(dx, dz)
-  const progress = useRef(0)
-  useFrame(() => {
-    const p = clock()
-    progress.current = p
-    flames.current?.children.forEach((child, i) => {
-      const s = seeds[i]!
-      const t = phase(p, 0.2 + s.offset, 0.55 + s.offset)
-      child.visible = t > 0 && t < 1
-      const z = t * (length + 0.2)
-      child.position.set(s.spread * 0.38 * t, 1 - t * 0.15 + s.lift * 0.3 * t, z)
-      child.scale.setScalar(s.size * (0.6 + t * 1.6))
-      ;(child as Sprite).material.opacity = bell(t) * 0.9
-    })
-  })
-  return (
-    <group position={[from[0], 0, from[1]]} rotation={[0, yaw, 0]}>
-      <group ref={flames}>
-        {seeds.map((_, i) => (
-          <sprite key={i} visible={false}>
-            <spriteMaterial map={glowTexture('ember')} color={i % 3 === 0 ? '#fff0a0' : tone} transparent blending={AdditiveBlending} depthWrite={false} />
-          </sprite>
-        ))}
-      </group>
-      <EffectGlow position={[0, 1, length * 0.6]} color="#ff8a3a" intensity={3 + weight * 3} distance={4} decay={2} />
-    </group>
-  )
-}
-
-/** Púas: un abanico de espinas que sale abierto y converge en el objetivo. */
-export function BarbVolley({ from, to, tone, durationMs, weight }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const count = 5 + Math.round(weight * 4)
-  const paths = useMemo(() => Array.from({ length: count }, (_, i) => arcPath(from, to, 1.4 + (i % 3) * 0.2, (i - (count - 1) / 2) * 0.55)), [from, to, count])
-  const barbs = useRef<Group>(null)
-  const pos = useMemo(() => new Vector3(), [])
-  const tan = useMemo(() => new Vector3(), [])
-  useFrame(() => {
-    const p = clock()
-    barbs.current?.children.forEach((child, i) => {
-      const t = phase(p, 0.22 + (i % 3) * 0.04, 0.66 + (i % 3) * 0.04)
-      child.visible = t > 0 && t < 1
-      paths[i]!.getPoint(t, pos)
-      paths[i]!.getTangent(t, tan)
-      child.position.copy(pos)
-      child.lookAt(tan.add(pos))
-    })
-  })
-  return (
-    <group ref={barbs}>
-      {paths.map((_, i) => (
-        <mesh key={i} visible={false}>
-          <coneGeometry args={[0.035, 0.22, 4]} />
-          <meshStandardMaterial color="#2c2418" emissive={tone} emissiveIntensity={0.6} roughness={0.5} />
-        </mesh>
-      ))}
-    </group>
-  )
-}
-
-/** Espíritus: tres almas que giran en espiral hasta atravesar al objetivo. */
-export function SpectralStrike({ from, to, tone, durationMs }: StyleProps) {
-  const clock = useAttackClock(durationMs)
-  const path = useMemo(() => arcPath(from, to, 1.6), [from, to])
-  const wisps = useRef<Group>(null)
-  const pos = useMemo(() => new Vector3(), [])
-  useFrame(() => {
-    const p = clock()
-    wisps.current?.children.forEach((child, i) => {
-      const t = phase(p, 0.18 + i * 0.07, 0.7 + i * 0.07)
-      child.visible = t > 0 && t < 1
-      path.getPoint(t, pos)
-      const swirl = t * Math.PI * 6 + (i * Math.PI * 2) / 3
-      child.position.set(pos.x + Math.cos(swirl) * 0.22 * (1 - t), pos.y + Math.sin(swirl) * 0.22 * (1 - t), pos.z)
-      ;(child as Sprite).material.opacity = bell(t) * 0.9
-      child.scale.setScalar(0.3 + bell(t) * 0.2)
-    })
-  })
-  return (
-    <group ref={wisps}>
-      {[0, 1, 2].map((i) => (
-        <sprite key={i} visible={false}>
-          <spriteMaterial map={glowTexture('shadow')} color={i === 1 ? '#e6f4ff' : tone} transparent blending={AdditiveBlending} depthWrite={false} />
+  return <>
+    <Facing at={from} toward={to} height={0.95} lift={0.3}>
+      <group ref={gun} visible={false}>
+        <mesh geometry={musketModel()} material={iron} renderOrder={9} />
+        <sprite ref={pan} position={[-0.8, 0.13, 0.06]} renderOrder={10}>
+          <spriteMaterial map={glowTexture('ember')} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
         </sprite>
-      ))}
-    </group>
-  )
+        <group ref={flash} position={[0.03, 0.02, 0.05]} visible={false}>
+          {/* Lengua de fuego hacia delante y otras más cortas en estrella. */}
+          {([[0, 1.35, 4.2], [0.42, 0.80, 2.8], [-0.42, 0.80, 2.8], [1.05, 0.50, 2.2], [-1.05, 0.50, 2.2]] as const).map(([turn, long, wide], index) => (
+            <mesh key={index} geometry={streakModel()} rotation={[0, 0, Math.PI + turn]} scale={[long, wide, wide]} position={[Math.cos(turn) * 0.02, 0, 0]} renderOrder={10}>
+              <meshBasicMaterial color={index ? '#ff9a3c' : '#fff0c0'} vertexColors transparent blending={AdditiveBlending} depthWrite={false} />
+            </mesh>
+          ))}
+          <sprite scale={1.15} renderOrder={10}><spriteMaterial map={glowTexture('ember')} transparent blending={AdditiveBlending} depthWrite={false} /></sprite>
+        </group>
+        <Sparks clock={clock} from={FIRE} until={FIRE + 0.03} origin={atMuzzle} count={16} size={0.15} fling={0.55} life={0.18} push={[1.5, 0.1, 0]} />
+      </group>
+    </Facing>
+    <ElementStrike element="smoke" shape="puff" {...props} to={muzzle} weight={0.25} hitAt={FIRE} />
+    {Array.from({ length: count }, (_, index) => <Bullet key={index} {...props} clock={clock} index={index} />)}
+  </>
 }
+
+/** La bala no se ve; se ve la raya que deja y el agujero. */
+function Bullet({ clock, index, ...props }: StyleProps & { readonly clock: () => number; readonly index: number }) {
+  const { from, to } = props
+  const line = useRef<Mesh>(null)
+  const spot = SHOT_SPOTS[index % SHOT_SPOTS.length]!
+  const late = index * 0.05
+  useFrame(({ camera }) => {
+    if (!line.current) return
+    const p = clock()
+    const go = phase(p, FIRE + late, HIT + late)
+    const cool = phase(p, HIT + late - 0.03, HIT + late + 0.14)
+    line.current.visible = go > 0 && cool < 1
+    landing(camera, to, spot, at)
+    way.set(to[0] - from[0], 0, to[1] - from[1]).normalize()
+    path0.set(from[0], 0.97, from[1]).addScaledVector(way, 0.95).addScaledVector(near, 0.3)
+    way.subVectors(at, path0)
+    const long = way.length()
+    line.current.quaternion.setFromUnitVectors(AHEAD, way.normalize())
+    line.current.position.copy(path0).addScaledVector(way, long * go)
+    line.current.scale.set(long * Math.max(0.02, go), 0.55 * (1 - cool * 0.6), 0.55 * (1 - cool * 0.6))
+    ;(line.current.material as MeshBasicMaterial).opacity = (1 - cool) * 0.95
+  })
+  return <>
+    <mesh ref={line} geometry={streakModel()} visible={false} renderOrder={9}>
+      <meshBasicMaterial color="#fff0c4" vertexColors transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
+    </mesh>
+    <ElementStrike element="pierce" shape="blow" {...props} weight={0.25 + props.weight * 0.3} spread={0.9} hitAt={HIT + late} offset={spot} />
+    {index === 0 && <ElementStrike element="smoke" shape="puff" {...props} weight={0} hitAt={HIT + 0.02} />}
+  </>
+}
+const path0 = new Vector3()

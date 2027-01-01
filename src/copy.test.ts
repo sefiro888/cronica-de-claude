@@ -38,8 +38,9 @@ const sentences = (path: string): { text: string; line: number }[] => {
     if (ts.isImportDeclaration(node) || (ts.isJsxAttribute(node) && /^(className|d|style|transform|sizes|points|viewBox|src|href|to)$/.test(node.name.getText(source)))) return
     if (ts.isJsxText(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       const text = ts.isJsxText(node) ? node.text.replace(/\s*\n\s*/g, ' ') : node.text
-      // El código incrustado (sombreadores, CSS, rutas) lleva símbolos que una frase no lleva.
-      if (/\p{L} +\p{L}/u.test(text) && !/[{};=<>]|\/\/|\w\(|--/.test(text)) found.push({ text: text.trim(), line: source.getLineAndCharacterOfPosition(node.getStart()).line + 1 })
+      // El código incrustado (sombreadores, CSS, rutas, reglas de búsqueda) lleva símbolos que una frase no lleva,
+      // y las listas de cartas van por su identificador: «el-sargento-que-huyo».
+      if (/\p{L} +\p{L}/u.test(text) && !/[{};=<>|]|\/\/|\w\(|--|[a-z]+(?:-[a-z]+){2,}/.test(text)) found.push({ text: text.trim(), line: source.getLineAndCharacterOfPosition(node.getStart()).line + 1 })
     }
     ts.forEachChild(node, visit)
   }

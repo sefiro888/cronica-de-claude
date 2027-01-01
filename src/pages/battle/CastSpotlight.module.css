@@ -69,7 +69,7 @@
 /* La carta grande del inspector no cabía con rótulo y pie en 1366 × 768: se
    acota también por el alto disponible. Selector compuesto para ganar a la
    variable que fija el propio tamaño «inspect». */
-.cardSlot > article {
+.cardSlot .strikeAnchor > article {
   --card-width: clamp(13.5rem, min(22vw, 38vh), 21rem);
   position: relative;
   z-index: 1;
@@ -333,22 +333,26 @@
 }
 .detailsHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 2px 10px;
   padding-bottom: 8px;
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .detailsHead span {
   color: #ffe6a6;
   font: 800 clamp(14px, 1.15vw, 17px) var(--display);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
+/* Cada rótulo entero en su línea: en la ventana del propietario (975 px) los dos se partían a la vez. */
 .detailsHead small {
   color: #a9a08a;
   font: 600 11px var(--display);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .impact { display: grid; gap: 7px; }
@@ -605,7 +609,7 @@
 }
 .overlay[data-rarity='mythic'] .landing { border-width: 3px; width: 60vmin; height: 60vmin; }
 /* Mítica: borde prismático que recorre la carta. */
-.overlay[data-rarity='mythic'] .cardSlot > article {
+.overlay[data-rarity='mythic'] .cardSlot .strikeAnchor > article {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, #fff), 0 0 60px var(--accent), 0 0 120px color-mix(in srgb, var(--accent) 40%, transparent), 0 30px 60px rgba(0, 0, 0, 0.6);
   animation: prism 2.4s linear infinite;
 }
@@ -720,14 +724,14 @@
 .overlay[data-reduced-motion] .term::after,
 .overlay[data-reduced-motion] .termGlyph,
 .overlay[data-reduced-motion] .durationGlyph,
-.overlay[data-reduced-motion] .cardSlot > article { animation: none; opacity: 1; }
+.overlay[data-reduced-motion] .cardSlot .strikeAnchor > article { animation: none; opacity: 1; }
 .overlay[data-reduced-motion] .flash { display: none; }
 .overlay[data-reduced-motion] .sheen { display: none; }
 .overlay[data-reduced-motion] .halo,
 .overlay[data-reduced-motion] .rays { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .cardSlot, .kicker, .targetColumn, .commander, .footer, .halo, .rays, .beam, .targetCard, .targetNexus, .barTop, .barBottom,
-  .details, .affected li, .term, .term::after, .termGlyph, .durationGlyph, .cardSlot > article { animation: none; opacity: 1; }
+  .details, .affected li, .term, .term::after, .termGlyph, .durationGlyph, .cardSlot .strikeAnchor > article { animation: none; opacity: 1; }
   .sheen, .sparks, .powerIntro, .flash, .landing { display: none; }
 }
 
@@ -735,7 +739,7 @@
   .body { flex-direction: column; gap: 12px; }
   .beam { width: 4px; height: 28px; }
   .targetColumn { flex-direction: column; }
-  .cardSlot > article { --card-width: clamp(11rem, 52vw, 15rem); }
+  .cardSlot .strikeAnchor > article { --card-width: clamp(11rem, 52vw, 15rem); }
   /* En móvil no caben las definiciones: quedan iconos, nombres y afectados. */
   .details { width: min(92vw, 22rem); max-height: 34vh; padding: 10px; }
   .termText small { display: none; }
@@ -824,3 +828,17 @@
 .changeChip[data-tone='control'] { color: #eef8ff; background: linear-gradient(180deg, #2d5a80, #142c44); border-color: #9fd6ff; }
 .changeChip [data-harm-life] { transform: rotate(45deg); }
 .overlay[data-reduced-motion] .inscriptionRing { animation: none; }
+
+/* Salida y llegada del golpe (ver StrikeStage): el objetivo se encoge cuando
+   le alcanza, no cuando le toca a la hoja de estilos. */
+.strikeAnchor { position: relative; z-index: 1; display: grid; place-items: center; }
+.cardSlot .strikeAnchor { animation: castRecoil 420ms cubic-bezier(.2, .8, .3, 1) var(--cast-start) both; }
+.target .strikeAnchor { animation: castStruck 520ms cubic-bezier(.3, .7, .3, 1) var(--cast-hit) both; }
+.target[data-struck='boon'] .strikeAnchor { animation-name: castBlessed; animation-duration: 760ms; }
+.castRoute { animation: castRouteLeave 180ms linear var(--cast-start) forwards; }
+@keyframes castRecoil { 0%, 100% { transform: none; } 30% { transform: translateX(-9px) rotateZ(-1deg); } 62% { transform: translateX(5px); } }
+@keyframes castStruck { 0%, 100% { transform: none; filter: none; } 12% { transform: translate(13px, 3px) rotate(5deg) scale(.94); filter: brightness(1.9); } 34% { transform: translate(-7px, -2px) rotate(-3deg); filter: brightness(.82); } 58% { transform: translate(4px, 1px) rotate(1.4deg); } 78% { transform: translate(-2px, 0); } }
+@keyframes castBlessed { 0%, 100% { transform: none; filter: none; } 34% { transform: translateY(-6px) scale(1.07); filter: brightness(1.45); } }
+@keyframes castRouteLeave { to { opacity: 0; } }
+.overlay[data-reduced-motion] .strikeAnchor, .overlay[data-reduced-motion] .castRoute { animation: none; }
+@media (prefers-reduced-motion: reduce) { .strikeAnchor, .castRoute { animation: none; } }

@@ -1,9 +1,11 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, CanvasTexture, DodecahedronGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, SRGBColorSpace, TetrahedronGeometry, WebGLRenderTarget } from 'three'
-import { BATTLE_CARD_BY_ID as CARD_BY_ID } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID } from '../game'
 import { glowTexture } from './textures'
 import { choreographyWarmup } from './SpellChoreography'
+import { elementWarmup, peopleWarmup } from './ElementStrike'
+import { mattersOf } from './strikeMatters'
 import { emblematicWarmup } from './EmblematicSpell'
 import { sheenWarmup } from './CardSheen'
 import { shatterWarmup } from './CardShatter'
@@ -61,6 +63,9 @@ export function PrepareCombatEffects({ cardIds = [] }: { readonly cardIds?: read
       fragments.add(new Mesh(scarGeometry, scarMaterial))
       for (const keeper of fallenWitnesses()) fragments.add(keeper.clone())
       for (const keeper of choreographyWarmup()) fragments.add(keeper.clone())
+      for (const keeper of elementWarmup(mattersOf(spellKey.split('|'), (id) => CARD_BY_ID[id]))) fragments.add(keeper.clone())
+      const peoples = spellKey.split('|').map((id) => (CARD_BY_ID[id] ?? COMMANDER_BY_ID[id])?.faction).filter((people) => people !== undefined)
+      for (const keeper of peopleWarmup(peoples)) fragments.add(keeper.clone())
       fragments.add(sheenWarmup().clone())
       fragments.add(shatterWarmup().clone())
       fragments.add(livingArtWarmup().clone())

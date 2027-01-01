@@ -8,7 +8,8 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Tarea | Quién | Notas |
 | --- | --- | --- |
 | Ajustar el equilibrio | Claude, con su visto bueno | Medido el 31 de diciembre: 19 de 30 dentro. Empezar por Sombra (83 %) y Genios (31 %); mirar antes mazo e IA. No abaratar criaturas |
-| Efectos de ataques y hechizos | Claude | Pedido el 1 de enero: que cada uno se vea como lo que es (rayo, fuego, hielo…). Inventario, efectos y reparto carta a carta |
+| Auditoría de todos los efectos, con imagen de cada uno | Claude | Pedido el 1 de enero: enseñárselos **todos**, los rehechos y los que no, en una página privada con vídeos y botones «Bien / Mejorar». Después, mejorar los que marque |
+| Análisis a fondo del juego entero | Claude | Pedido el 1 de enero, **después** de la auditoría: repasar cada rincón como un analista experto y darle, por orden de importancia, qué mejorar |
 | H12 entre dos personas | Claude | La serie de tres mazos ya funciona contra la IA; falta en la sala |
 | Dos clips de vídeo (`6-barco.mp4`, `7-carga.mp4`) | Gemini | [Encargo](ENCARGO-IMAGENES-2026-12-24.md), al final |
 
@@ -21,4 +22,4 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Sala real entre dos ordenadores | Nadie la ha probado con las reglas nuevas |
 | Ideas H1–H30 e I1–I30 | [Lista](IDEAS-FUTURAS-2026-12-25.md). Hechas H11, H12, H21, I3, I6, I7, I12 e I14; las demás, sin elegir |
 | Cien ideas del 1 de enero | Se las pasó Claude por el chat. Se apuntan solo las que elija |
-| Publicar las ocho mejoras del 1 de enero | En local. Falta su permiso |
+| Publicar las ocho mejoras y los efectos del 1 de enero | En local. Falta su permiso y pasar antes la batería entera de navegador |

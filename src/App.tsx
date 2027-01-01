@@ -21,6 +21,8 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage').then((module) => 
 const RoadmapPage = lazy(() => import('./pages/info/RoadmapPage').then((module) => ({ default: module.RoadmapPage })))
 const LicensesPage = lazy(() => import('./pages/info/LicensesPage').then((module) => ({ default: module.LicensesPage })))
 const ScenarioAtlasPage = lazy(() => import('./pages/ScenarioAtlasPage').then((module) => ({ default: module.ScenarioAtlasPage })))
+/** Banco de pruebas de los efectos: solo en desarrollo, no llega al juego publicado. */
+const EffectsLab = import.meta.env.DEV ? lazy(() => import('./pages/dev/EffectsLab').then((module) => ({ default: module.EffectsLab }))) : undefined
 
 export function App() {
   // Un montaje sin errores confirma que los fragmentos de esta sesión
@@ -51,6 +53,7 @@ export function App() {
             <Route path="licencias" element={<LicensesPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="battle" element={<BattlePage />} />
+            {EffectsLab && <Route path="efectos" element={<EffectsLab />} />}
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

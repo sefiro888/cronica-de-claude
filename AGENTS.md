@@ -84,6 +84,7 @@ Los cambios se suben **solo** a `origin` (`sefiro888/cronica-de-claude`). El rep
 - El premio por matar se cobra después del contragolpe y solo si la unidad sigue en pie (31 dic.).
 - En el Atlas, los treinta pueblos ocupan un espacio parecido (31 dic.).
 - No publicar cambios nuevos sin que él lo autorice (31 dic.). Se guarda en local y se le pregunta.
+- Cada ataque y hechizo se ve como lo que es: el rayo, rayo; el fuego, fuego (1 ene.). Y cada pueblo lleva su propia versión: el fuego de Furia no es el de los Genios.
 - Ningún ataque a cualquier distancia (el alcance máximo hoy es 3).
 - No equilibrar abaratando criaturas: se arregla el mazo o la IA.
 - Las ilustraciones las hacen Codex, Gemini o ChatGPT; los vídeos, Gemini. No se

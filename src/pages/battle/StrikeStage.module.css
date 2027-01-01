@@ -1,0 +1,18 @@
+/* Por encima de las cartas del duelo (38) y por debajo de los avisos. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+.stage[data-on] { visibility: visible; }
+/* La carta lanzada se presenta a pantalla completa (z 60, ver CastSpotlight). */
+.stage[data-scope='cast'] { z-index: 61; }
+
+/* La misma sacudida que da el tablero (ver .boardFrame en BattlePage). */
+.stage[data-shake='light'] { animation: shakeLight 260ms cubic-bezier(.3, .8, .4, 1); }
+.stage[data-shake='heavy'] { animation: shakeHeavy 460ms cubic-bezier(.3, .8, .4, 1); }
+@keyframes shakeLight { 0%, 100% { transform: none; } 25% { transform: translate(-3px, 2px); } 55% { transform: translate(2px, -1px); } }
+@keyframes shakeHeavy { 0%, 100% { transform: none; } 12% { transform: translate(-8px, 5px); } 28% { transform: translate(7px, -4px); } 46% { transform: translate(-4px, 3px); } 66% { transform: translate(2px, -1px); } }

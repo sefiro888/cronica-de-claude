@@ -40,12 +40,16 @@ export type SoundCue =
   // los golpes sonaban con el mismo silbido.
   | 'attack-slash'
   | 'attack-claw'
+  | 'attack-bite' | 'attack-gore' | 'attack-peck' | 'attack-sting'
   | 'attack-crush'
   | 'attack-spectral'
   | 'attack-arrow'
   | 'attack-shot'
-  | 'attack-bolt'
   | 'attack-breath'
+  // Y uno por cada cosa que se lanza (ver battle/elements.ts).
+  | 'attack-lightning' | 'attack-fire' | 'attack-frost' | 'attack-water' | 'attack-poison' | 'attack-light' | 'attack-shadow'
+  | 'attack-arcane' | 'attack-sand' | 'attack-wind' | 'attack-nature' | 'attack-song' | 'attack-spore' | 'attack-smoke'
+  | 'attack-spear' | 'attack-net' | 'attack-bomb' | 'attack-rock'
   // F45: cada palabra clave que actúa suena a lo que hace.
   | 'trait-pierce'
   | 'trait-lifelink'
@@ -183,6 +187,36 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'noise', freq: 2800, toFreq: 900, at: 0.12, duration: 0.08, gain: 0.34, q: 1.4 },
         { wave: 'sawtooth', freq: 110, toFreq: 80, at: 0, duration: 0.3, gain: 0.14 },
       ]
+    case 'attack-bite':
+      // Dentellada: gruñido que sube y las mandíbulas que se cierran de golpe.
+      return [
+        { wave: 'sawtooth', freq: 84, toFreq: 150, at: 0, duration: 0.2, gain: 0.2, attack: 0.05 },
+        { wave: 'noise', freq: 2900, toFreq: 1100, at: 0.17, duration: 0.05, gain: 0.5, q: 1.8 },
+        { wave: 'square', freq: 240, toFreq: 90, at: 0.17, duration: 0.07, gain: 0.24 },
+        { wave: 'noise', freq: 700, toFreq: 260, at: 0.2, duration: 0.18, gain: 0.3, q: 0.7 },
+      ]
+    case 'attack-gore':
+      // Cornada: cascos al galope y un topetazo de madera.
+      return [
+        { wave: 'sine', freq: 120, toFreq: 70, at: 0, duration: 0.07, gain: 0.34 },
+        { wave: 'sine', freq: 120, toFreq: 70, at: 0.09, duration: 0.07, gain: 0.4 },
+        { wave: 'sine', freq: 105, toFreq: 38, at: 0.19, duration: 0.34, gain: 0.72 },
+        { wave: 'noise', freq: 900, toFreq: 240, at: 0.19, duration: 0.2, gain: 0.46, q: 0.7 },
+      ]
+    case 'attack-sting':
+      // Aguijonazo: zumbido que se acerca, pinchazo y bombeo.
+      return [
+        { wave: 'sawtooth', freq: 190, toFreq: 260, at: 0, duration: 0.2, gain: 0.16, attack: 0.05 },
+        { wave: 'sawtooth', freq: 197, toFreq: 268, at: 0, duration: 0.2, gain: 0.14, attack: 0.05 },
+        { wave: 'noise', freq: 5600, toFreq: 2600, at: 0.19, duration: 0.05, gain: 0.4, q: 3 },
+        { wave: 'sine', freq: 300, toFreq: 130, at: 0.23, duration: 0.16, gain: 0.26 },
+      ]
+    case 'attack-peck':
+      // Picotazo: tres toques secos y agudos, muy seguidos.
+      return [0, 0.08, 0.16].flatMap((at, index) => [
+        { wave: 'noise' as const, freq: 5200, toFreq: 3000, at, duration: 0.035, gain: 0.4 - index * 0.06, q: 2.6 },
+        { wave: 'triangle' as const, freq: 1250 + index * 90, toFreq: 620, at, duration: 0.05, gain: 0.2 },
+      ])
     case 'attack-crush':
       // Mazazo: golpe sordo enorme y temblor de piedra.
       return [
@@ -210,12 +244,135 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
         { wave: 'sine', freq: 160, toFreq: 50, at: 0, duration: 0.2, gain: 0.6 },
         { wave: 'noise', freq: 500, toFreq: 200, at: 0.06, duration: 0.5, gain: 0.18, q: 0.3, attack: 0.05 },
       ]
-    case 'attack-bolt':
-      // Rayo: chasquido eléctrico con zumbido que tiembla.
+    case 'attack-lightning':
+      // Rayo: chasquido seco y, detrás, el trueno que rueda.
       return [
-        { wave: 'noise', freq: 7000, toFreq: 3000, at: 0, duration: 0.06, gain: 0.5, q: 0.8 },
-        { wave: 'sawtooth', freq: 70, toFreq: 140, at: 0.02, duration: 0.35, gain: 0.18 },
-        { wave: 'square', freq: 1400, toFreq: 300, at: 0.05, duration: 0.25, gain: 0.08 },
+        { wave: 'noise', freq: 8200, toFreq: 2600, at: 0, duration: 0.05, gain: 0.62, q: 0.7 },
+        { wave: 'square', freq: 1700, toFreq: 240, at: 0.02, duration: 0.16, gain: 0.1 },
+        { wave: 'noise', freq: 7000, toFreq: 1800, at: 0.09, duration: 0.06, gain: 0.4, q: 0.8 },
+        { wave: 'sine', freq: 78, toFreq: 30, at: 0.06, duration: 0.8, gain: 0.6 },
+        { wave: 'noise', freq: 340, toFreq: 90, at: 0.08, duration: 0.8, gain: 0.42, q: 0.4, attack: 0.03 },
+      ]
+    case 'attack-fire':
+      // Bola de fuego: soplido que crece y llamarada al llegar.
+      return [
+        { wave: 'noise', freq: 420, toFreq: 1900, at: 0, duration: 0.34, gain: 0.42, q: 0.6, attack: 0.12 },
+        { wave: 'noise', freq: 1500, toFreq: 240, at: 0.3, duration: 0.42, gain: 0.5, q: 0.4 },
+        { wave: 'sine', freq: 110, toFreq: 42, at: 0.3, duration: 0.34, gain: 0.5 },
+      ]
+    case 'attack-frost':
+      // Hielo: silbido fino y cristal que se parte.
+      return [
+        { wave: 'noise', freq: 7600, toFreq: 4200, at: 0, duration: 0.26, gain: 0.24, q: 4, attack: 0.06 },
+        { wave: 'sine', freq: 2480, toFreq: 1900, at: 0.26, duration: 0.24, gain: 0.2 },
+        { wave: 'triangle', freq: 3320, toFreq: 2600, at: 0.3, duration: 0.2, gain: 0.14 },
+        { wave: 'noise', freq: 5600, toFreq: 2400, at: 0.27, duration: 0.12, gain: 0.34, q: 2 },
+      ]
+    case 'attack-water':
+      // Agua: chorro y salpicadura.
+      return [
+        { wave: 'noise', freq: 900, toFreq: 1800, at: 0, duration: 0.3, gain: 0.34, q: 1.1, attack: 0.08 },
+        { wave: 'sine', freq: 420, toFreq: 140, at: 0.26, duration: 0.16, gain: 0.26 },
+        { wave: 'noise', freq: 2600, toFreq: 520, at: 0.27, duration: 0.36, gain: 0.42, q: 0.8 },
+      ]
+    case 'attack-poison':
+      // Veneno: burbujeo espeso.
+      return [
+        { wave: 'sine', freq: 210, toFreq: 460, at: 0, duration: 0.1, gain: 0.3 },
+        { wave: 'sine', freq: 170, toFreq: 390, at: 0.11, duration: 0.11, gain: 0.3 },
+        { wave: 'sine', freq: 250, toFreq: 560, at: 0.24, duration: 0.1, gain: 0.26 },
+        { wave: 'noise', freq: 700, toFreq: 300, at: 0.28, duration: 0.34, gain: 0.32, q: 1.6 },
+      ]
+    case 'attack-light':
+      // Luz: acorde limpio que se abre.
+      return [
+        { wave: 'sine', freq: 784, at: 0, duration: 0.5, gain: 0.18, attack: 0.05 },
+        { wave: 'sine', freq: 1175, at: 0.04, duration: 0.5, gain: 0.14, attack: 0.05 },
+        { wave: 'sine', freq: 1568, at: 0.08, duration: 0.5, gain: 0.1, attack: 0.05 },
+        { wave: 'noise', freq: 6400, toFreq: 8800, at: 0.05, duration: 0.36, gain: 0.1, q: 5, attack: 0.1 },
+      ]
+    case 'attack-shadow':
+      // Sombra: respiración al revés y golpe hueco.
+      return [
+        { wave: 'noise', freq: 260, toFreq: 1300, at: 0, duration: 0.34, gain: 0.3, q: 2.2, attack: 0.28 },
+        { wave: 'sine', freq: 98, toFreq: 46, at: 0.32, duration: 0.4, gain: 0.5 },
+        { wave: 'sawtooth', freq: 147, toFreq: 70, at: 0.3, duration: 0.34, gain: 0.1 },
+      ]
+    case 'attack-arcane':
+      // Arcano: tres campanillas que suben.
+      return [
+        { wave: 'triangle', freq: 622, at: 0, duration: 0.16, gain: 0.2 },
+        { wave: 'triangle', freq: 932, at: 0.09, duration: 0.16, gain: 0.2 },
+        { wave: 'triangle', freq: 1397, at: 0.18, duration: 0.3, gain: 0.2 },
+        { wave: 'sine', freq: 210, toFreq: 90, at: 0.26, duration: 0.24, gain: 0.3 },
+      ]
+    case 'attack-sand':
+      // Arena: ráfaga que raspa.
+      return [
+        { wave: 'noise', freq: 3400, toFreq: 1500, at: 0, duration: 0.46, gain: 0.42, q: 0.9, attack: 0.1 },
+        { wave: 'noise', freq: 6200, toFreq: 3800, at: 0.1, duration: 0.34, gain: 0.16, q: 2.4, attack: 0.08 },
+      ]
+    case 'attack-wind':
+      // Viento: silbido que pasa de largo.
+      return [
+        { wave: 'noise', freq: 700, toFreq: 2200, at: 0, duration: 0.28, gain: 0.38, q: 3.2, attack: 0.1 },
+        { wave: 'noise', freq: 2200, toFreq: 600, at: 0.24, duration: 0.34, gain: 0.34, q: 3 },
+      ]
+    case 'attack-nature':
+      // Raíces: crujido de madera y hojas.
+      return [
+        { wave: 'square', freq: 140, toFreq: 92, at: 0, duration: 0.05, gain: 0.16 },
+        { wave: 'square', freq: 165, toFreq: 104, at: 0.08, duration: 0.05, gain: 0.16 },
+        { wave: 'square', freq: 128, toFreq: 84, at: 0.17, duration: 0.06, gain: 0.16 },
+        { wave: 'noise', freq: 2400, toFreq: 1300, at: 0.05, duration: 0.42, gain: 0.28, q: 1.3, attack: 0.06 },
+      ]
+    case 'attack-song':
+      // Canto: una voz que sube y su eco.
+      return [
+        { wave: 'sine', freq: 440, toFreq: 660, at: 0, duration: 0.34, gain: 0.24, attack: 0.06 },
+        { wave: 'triangle', freq: 554, toFreq: 831, at: 0.06, duration: 0.34, gain: 0.12, attack: 0.06 },
+        { wave: 'sine', freq: 660, at: 0.32, duration: 0.34, gain: 0.16, attack: 0.03 },
+      ]
+    case 'attack-spore':
+      // Esporas: soplo blando con motas.
+      return [
+        { wave: 'noise', freq: 1200, toFreq: 700, at: 0, duration: 0.36, gain: 0.26, q: 0.8, attack: 0.12 },
+        { wave: 'sine', freq: 1318, toFreq: 1480, at: 0.16, duration: 0.09, gain: 0.1 },
+        { wave: 'sine', freq: 1760, toFreq: 1600, at: 0.27, duration: 0.09, gain: 0.1 },
+        { wave: 'sine', freq: 1480, toFreq: 1700, at: 0.36, duration: 0.1, gain: 0.09 },
+      ]
+    case 'attack-smoke':
+      // Humo: vapor que escapa.
+      return [
+        { wave: 'noise', freq: 4200, toFreq: 1400, at: 0, duration: 0.5, gain: 0.34, q: 0.6, attack: 0.09 },
+        { wave: 'noise', freq: 300, toFreq: 140, at: 0.06, duration: 0.44, gain: 0.24, q: 0.5, attack: 0.1 },
+      ]
+    case 'attack-spear':
+      // Lanza: impulso, zumbido y madera clavada.
+      return [
+        { wave: 'noise', freq: 2600, toFreq: 1100, at: 0, duration: 0.26, gain: 0.3, q: 3 },
+        { wave: 'triangle', freq: 240, toFreq: 110, at: 0.27, duration: 0.1, gain: 0.42 },
+        { wave: 'square', freq: 92, toFreq: 70, at: 0.28, duration: 0.14, gain: 0.14 },
+      ]
+    case 'attack-net':
+      // Red: vuelo de cuerda y golpe blando.
+      return [
+        { wave: 'noise', freq: 1800, toFreq: 900, at: 0, duration: 0.3, gain: 0.28, q: 1.4, attack: 0.08 },
+        { wave: 'sine', freq: 130, toFreq: 70, at: 0.28, duration: 0.16, gain: 0.34 },
+      ]
+    case 'attack-bomb':
+      // Bomba: mecha que sisea y explosión.
+      return [
+        { wave: 'noise', freq: 6800, toFreq: 5200, at: 0, duration: 0.3, gain: 0.16, q: 3 },
+        { wave: 'sine', freq: 120, toFreq: 28, at: 0.3, duration: 0.6, gain: 0.85 },
+        { wave: 'noise', freq: 1700, toFreq: 120, at: 0.3, duration: 0.55, gain: 0.7, q: 0.4 },
+      ]
+    case 'attack-rock':
+      // Roca: aire y golpe de piedra.
+      return [
+        { wave: 'noise', freq: 420, toFreq: 260, at: 0, duration: 0.28, gain: 0.2, q: 0.9, attack: 0.1 },
+        { wave: 'sine', freq: 96, toFreq: 34, at: 0.29, duration: 0.36, gain: 0.75 },
+        { wave: 'noise', freq: 900, toFreq: 160, at: 0.29, duration: 0.3, gain: 0.5, q: 0.6 },
       ]
     case 'attack-breath':
       // Aliento de dragón: rugido grave y llamarada que crece.
@@ -643,7 +800,7 @@ const renderVoice = (active: Engine, voice: Voice, startAt: number, level: numbe
  * (general / efectos / silencio) vive en los buses del motor y se aplica en
  * caliente, así que cada punto de llamada solo dice QUÉ suena, no cuánto.
  */
-const HIT_CUES: ReadonlySet<SoundCue> = new Set(['impact', 'destroy', 'attack', 'attack-slash', 'attack-claw', 'attack-crush', 'attack-shot', 'land'])
+const HIT_CUES: ReadonlySet<SoundCue> = new Set(['impact', 'destroy', 'attack', 'attack-slash', 'attack-claw', 'attack-bite', 'attack-gore', 'attack-peck', 'attack-sting', 'attack-crush', 'attack-shot', 'land'])
 
 /**
  * `pan` (−1 izquierda … +1 derecha) sitúa el sonido en el lado del tablero

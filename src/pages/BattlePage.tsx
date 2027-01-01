@@ -125,6 +125,7 @@ import { BattleDeckDock } from './battle/BattleDeckDock'
 import { CastSpotlight } from './battle/CastSpotlight'
 import { NEXUS_DANGER_RATIO } from '../battle/nexusForms'
 import { CombatDuel } from './battle/CombatDuel'
+import { StrikeStage } from './battle/StrikeStage'
 import { ClashForecast } from './battle/ClashForecast'
 import { DevPanel } from './battle/DevPanel'
 import { DragGhost } from './battle/DragGhost'
@@ -1986,9 +1987,11 @@ export function BattlePage() {
       {match && !photoMode && preferences.nexusWarning !== 'off' && displayedNexusHealth[ME] > 0
         && displayedNexusHealth[ME] <= nexusMaxHealth[ME] * NEXUS_DANGER_RATIO
         && <div className={styles.dangerVignette} data-warning-style={preferences.nexusWarning ?? 'subtle'} data-reduced-motion={preferences.reducedMotion || undefined} aria-hidden="true" />}
+      {!preferences.reducedMotion && !photoMode && <StrikeStage exchange={director.exchange} spotlight={director.spotlight} shake={director.impact?.strength} lowQuality={preferences.graphicsQuality === 'low'} />}
       <div className={styles.arena}>
         <div
           className={styles.boardFrame}
+          data-strike-frame="duel"
           data-impact={!preferences.reducedMotion && director.impact ? director.impact.strength : undefined}
           data-impact-key={director.impact?.key}
         >

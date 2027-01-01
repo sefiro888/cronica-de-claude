@@ -16,7 +16,8 @@ import {
 const CUES: readonly SoundCue[] = [
   'draw', 'resource', 'summon', 'spell', 'move', 'attack', 'impact',
   'destroy', 'freeze', 'shield', 'reveal', 'spotlight', 'land', 'trait', 'turn', 'victory', 'defeat', 'ui', 'ui-select', 'ui-hover',
-  'attack-slash', 'attack-claw', 'attack-crush', 'attack-spectral', 'attack-arrow', 'attack-shot', 'attack-bolt', 'attack-breath',
+  'attack-slash', 'attack-claw', 'attack-bite', 'attack-gore', 'attack-peck', 'attack-sting', 'attack-crush', 'attack-spectral', 'attack-arrow', 'attack-shot', 'attack-breath',
+  'attack-lightning', 'attack-fire', 'attack-frost', 'attack-water', 'attack-poison', 'attack-light', 'attack-shadow', 'attack-arcane', 'attack-sand', 'attack-wind', 'attack-nature', 'attack-song', 'attack-spore', 'attack-smoke', 'attack-spear', 'attack-net', 'attack-bomb', 'attack-rock',
   'trait-pierce', 'trait-lifelink', 'trait-stun', 'trait-shield', 'shuffle', 'gate', 'rank-up', 'tower-floor', 'your-call',
 ]
 

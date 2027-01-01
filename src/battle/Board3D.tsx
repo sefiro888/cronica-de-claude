@@ -903,7 +903,8 @@ const markKindFor = (impact: AnimationEvent | undefined): number => {
   const melee = !impact.from || !impact.to || Math.abs(impact.from.x - impact.to.x) + Math.abs(impact.from.y - impact.to.y) <= 1
   const kind = attackKindFor(attacker, melee)
   return kind === 'slash' ? 1 : kind === 'claw' ? 2 : kind === 'crush' ? 3
-    : kind === 'arrow' || kind === 'shot' || kind === 'bolt' || kind === 'barbs' ? 4 : 0
+    : kind === 'rock' || kind === 'bomb' ? 3
+      : kind === 'bite' || kind === 'gore' || kind === 'peck' || kind === 'sting' || kind === 'arrow' || kind === 'spear' || kind === 'shot' || kind === 'lightning' || kind === 'barbs' ? 4 : 0
 }
 
 /** Inclinación máxima (rad) de la ficha hacia donde se mueve. */

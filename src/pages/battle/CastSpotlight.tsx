@@ -5,8 +5,10 @@ import { glossaryEntriesIn, KeywordGlyph } from '../../components/keywordIdentit
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID, type PlayerId } from '../../game'
 import { spotlightHeading, type Spotlight } from '../../battle/presentation'
 import { durationLabel, impactHeadline, type ImpactChange } from '../../battle/castImpact'
+import { castStrike } from '../../battle/strikeMatters'
 import { BattlePlate } from './BattlePlate'
-import { FactionBattleArt, factionBattleSignature } from './FactionBattleArt'
+import { factionBattleSignature } from '../../battle/factionSignatures'
+import { FactionBattleArt } from './FactionBattleArt'
 import { withBase } from '../../utils/assets'
 import styles from './CastSpotlight.module.css'
 
@@ -98,6 +100,7 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
   }, [onDismiss])
 
   const heading = spotlightHeading(spotlight, me)
+  const strike = castStrike(spotlight)
   const terms = glossaryEntriesIn(spotlight.card.rules).filter((entry) => !PANEL_SKIP.has(entry.id))
   const duration = durationLabel(spotlight.card.rules)
   const impact = spotlight.impact
@@ -115,7 +118,8 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
       data-tide={spotlight.tide}
       data-rarity={spotlight.card.rarity}
       data-reduced-motion={reducedMotion || undefined}
-      style={{ '--accent': accent, '--spotlight-ms': `${spotlight.durationMs}ms` } as CSSProperties}
+      style={{ '--accent': accent, '--spotlight-ms': `${spotlight.durationMs}ms`, '--cast-start': `${strike.startMs}ms`, '--cast-hit': `${strike.hitMs}ms` } as CSSProperties}
+      data-strike-frame="cast"
       onClick={onDismiss}
       data-testid="cast-spotlight"
     >
@@ -172,7 +176,7 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
                 ))}
               </span>
             )}
-            <Card card={spotlight.card} size="inspect" reducedMotion={reducedMotion} />
+            <span className={styles.strikeAnchor} data-strike-anchor="caster"><Card card={spotlight.card} size="inspect" reducedMotion={reducedMotion} /></span>
             <span className={styles.sheen} />
           </div>
 
@@ -259,11 +263,11 @@ export function CastSpotlight({ spotlight, me, reducedMotion, onDismiss }: CastS
             <div className={styles.targetColumn}>
               <span className={styles.castRoute}><FactionBattleArt faction={spotlight.card.faction} kind="spell" reducedMotion={reducedMotion} /></span>
               <span className={styles.castTargetSeal}><FactionBattleArt faction={spotlight.card.faction} kind="seal" reducedMotion={reducedMotion} /></span>
-              <div className={styles.target}>
+              <div className={styles.target} data-struck={reducedMotion ? undefined : strike.effect ? 'harm' : 'boon'}>
                 <span className={styles.targetLabel}>Objetivo</span>
-                {targetCard
+                <span className={styles.strikeAnchor} data-strike-anchor="target">{targetCard
                   ? <Card card={targetCard} size="thumbnail" reducedMotion className={styles.targetCard} />
-                  : <span className={styles.targetNexus}>◆</span>}
+                  : <span className={styles.targetNexus}>◆</span>}</span>
                 <strong>{spotlight.target.label}</strong>
               </div>
             </div>

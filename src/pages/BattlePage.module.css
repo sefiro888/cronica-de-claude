@@ -1346,6 +1346,13 @@
   .liveEffect, .liveEffect[data-duel] { top: auto; bottom: 16%; width: min(325px, 72vw); }
 }
 .liveEffect { display: grid; gap: 4px; }
+/* En ventanas de unos 975 px «Protección» se partía en dos: el dibujo cede el sitio a la palabra. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .liveEffect[data-duel] { width: min(320px, 40%); }
+  .liveEffect[data-duel] [data-testid='battle-plate'] { gap: 7px; padding-inline: 8px; }
+  .liveEffect[data-duel] [data-testid='battle-plate'] > :first-child { width: 28px; }
+  .liveEffect[data-duel] [data-testid='battle-plate'] > b { min-width: 34px; height: 30px; padding-inline: 7px; }
+}
 /* Avisos de efecto sobre el tablero (11 dic.): el propietario los veía
    apagados y casi transparentes encima del escenario. Fondo opaco, borde
    del color del término y texto claro, para leerlos de un vistazo. */

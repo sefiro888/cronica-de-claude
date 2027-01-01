@@ -1,9 +1,13 @@
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, type AnimationEvent, type PlayerId } from '../game'
 import { playSynthCue, type SoundCue } from '../services/audio'
 import { attackKindFor } from './attackStyle'
+import { assignedEffect, type StrikeEffect } from './elements'
 import { idleKindOf } from './idlePose'
 
 type Seat = { readonly instanceId: string; readonly cardId: string }
+
+/** A qué suena lo que lanza una carta. */
+export const effectCue = (effect: StrikeEffect): SoundCue => (effect === 'barbs' ? 'attack-arrow' : `attack-${effect}`)
 
 /** Traduce un evento del motor a su señal sonora. `me` es el bando que controla este navegador. */
 const cueForEvent = (event: AnimationEvent, me: PlayerId, board?: readonly Seat[]): SoundCue | undefined => {
@@ -47,6 +51,9 @@ export const playEventSound = (event: AnimationEvent, me: PlayerId, board?: read
   // o derecha. Con un 60 % de amplitud para no vaciar un oído.
   const column = event.to?.x ?? event.from?.x
   const pan = column === undefined ? 0 : ((column - 3.5) / 3.5) * 0.6 * (me === 'ai' ? -1 : 1)
+  // El hechizo suena a lo que es, además de a conjuro: un rayo truena.
+  const effect = event.type === 'spell' && event.cast ? assignedEffect(event.cast.sourceId) : undefined
+  if (effect) playSynthCue(effectCue(effect), undefined, pan)
   playSynthCue(cue, event.type === 'turn' || event.type === 'victory' ? undefined : event.faction ?? card?.faction, pan)
   // Al entrar habla cualquiera; al atacar solo ruge quien tiene garganta para ello.
   if ((event.type !== 'summon' && event.type !== 'attack') || !card) return

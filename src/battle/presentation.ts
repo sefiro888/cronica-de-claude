@@ -251,6 +251,8 @@ export interface CombatExchange {
    * debe decir «0 de daño» ni «No recibe daño»: todavía no se sabe en pantalla.
    */
   readonly awaitingHit?: boolean
+  /** Reloj del golpe: lo que dura el suceso de ataque y, si van a responder, cuándo llega la respuesta. */
+  readonly timing?: { readonly strikeMs: number; readonly counterMs?: number }
 }
 
 /** Fracción de Vida del Nexo por debajo de la cual un golpe se trata como decisivo. */

@@ -8,7 +8,9 @@ import { combatTraits, type CombatExchange, type CombatSide } from '../../battle
 import { CombatReport } from './CombatReport'
 import { withBase } from '../../utils/assets'
 import { attackKindFor } from '../../battle/attackStyle'
-import { FactionBattleArt, factionBattleSignature } from './FactionBattleArt'
+import { duelStrike } from '../../battle/strikeMatters'
+import { factionBattleSignature } from '../../battle/factionSignatures'
+import { FactionBattleArt } from './FactionBattleArt'
 import { NEXUS_FORMS, nexusWear } from '../../battle/nexusForms'
 import { NexusReliquary } from './NexusReliquary'
 import { LeaderDuel } from './LeaderDuel'
@@ -205,7 +207,7 @@ function Fighter({ side, role, me, commanderIds, nexusHealth, nexusMaxHealth, ph
         <span className={styles.owner}>{owner === 'own' ? 'Tu bando' : 'Rival'}
           {card && rarity !== 'common' && <span className={styles.tagRarity}> · {RARITY_LABELS[rarity]}</span>}</span>
       </div>
-      <div className={styles.cardWrap}>
+      <div className={styles.cardWrap} data-strike-anchor={role}>
         <span className={styles.glow} />
         {card && rarity !== 'common' && <span className={styles.rarityFrame} aria-hidden="true" />}
         {card && (rarity === 'rare' || rarity === 'mythic') && (
@@ -320,6 +322,10 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
   const attackCard = attacker.cardId ? CARD_BY_ID[attacker.cardId] : undefined
   const defendCard = defender.cardId ? CARD_BY_ID[defender.cardId] : undefined
   const totalDamage = attacker.damage + defender.damage
+  const melee = (attackCard?.range ?? 1) <= 1
+  const gesture = attackKindFor(attackCard, melee)
+  // La carta se encoge cuando le llega el golpe y no cuando le toca a la animación: el dibujo y las cartas van con el mismo reloj.
+  const clock = exchange.timing && duelStrike(gesture, exchange.timing.strikeMs, { melee, finisher: exchange.finisher })
   const summary = `${attacker.name} ataca a ${defender.name}${defender.damage ? `, ${defender.damage} de daño` : ''}${defender.destroyed ? ', cae' : ''}${attacker.damage ? `; recibe ${attacker.damage}` : ''}${attacker.destroyed ? ' y cae' : ''}.`
   return (
     <div
@@ -329,11 +335,15 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
       data-holding={holding || undefined}
       data-struck={totalDamage > 0 || undefined}
       data-attacker-rarity={rarityOf(attacker)}
-      data-attack-gesture={attackKindFor(attackCard, (attackCard?.range ?? 1) <= 1)}
+      data-attack-gesture={gesture}
+      data-ranged={!melee || gesture === 'breath' || undefined}
       data-static={reducedMotion || undefined}
       data-finisher={exchange.finisher || undefined}
-      data-counter={attacker.countered || undefined}
-      style={{ '--shake': `${Math.min(18, 3 + totalDamage * 2 + (combo ?? 0) * 1.5)}px` } as CSSProperties}
+      data-counter={exchange.timing?.counterMs !== undefined || undefined}
+      style={{
+        '--shake': `${Math.min(18, 3 + totalDamage * 2 + (combo ?? 0) * 1.5)}px`,
+        ...(clock && { '--strike-hit': `${clock.hitMs}ms`, '--strike-loose': `${clock.looseMs}ms`, '--strike-counter': `${exchange.timing?.counterMs ?? 0}ms` }),
+      } as CSSProperties}
       data-reading={reading || undefined}
       onClick={waiting ? onSkip : undefined}
       data-testid="combat-duel"
@@ -342,11 +352,12 @@ export function CombatDuel({ exchange, me, commanderIds, nexusHealth, nexusMaxHe
       {/* Sin emblema central: arriba en el centro está el Nexo rival, que es
           justo lo que hay que ver cuando es el objetivo. El destello del
           choque cruza la pantalla sin quedarse. */}
-      {exchange.phase === 'clash' && attackCard && (
+      {/* El golpe de verdad lo dibuja StrikeStage; sin animaciones queda su trazo fijo. */}
+      {reducedMotion && exchange.phase === 'clash' && attackCard && (
         <div className={styles.crossing}>
-          <FactionBattleArt faction={attackCard.faction} kind="strike" attack={attackKindFor(attackCard, (attackCard.range ?? 1) <= 1)} reducedMotion={reducedMotion} />
+          <FactionBattleArt faction={attackCard.faction} kind="strike" attack={gesture} reducedMotion />
           {attacker.countered && defendCard && <span className={styles.returnStrike}>
-            <FactionBattleArt faction={defendCard.faction} kind="strike" attack={attackKindFor(defendCard, (defendCard.range ?? 1) <= 1)} reverse reducedMotion={reducedMotion} />
+            <FactionBattleArt faction={defendCard.faction} kind="strike" attack={attackKindFor(defendCard, true)} reverse reducedMotion />
           </span>}
         </div>
       )}

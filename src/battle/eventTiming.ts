@@ -1,5 +1,5 @@
-import { REFILL_EFFECT, type AnimationEvent } from '../game'
-import { paceScale, type PresentationPace } from './presentation'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, REFILL_EFFECT, type AnimationEvent } from '../game'
+import { endsExchange, paceScale, type PresentationPace } from './presentation'
 
 /**
  * Un hechizo lanzado tiene ahora su propia animación (bola de fuego,
@@ -8,6 +8,21 @@ import { paceScale, type PresentationPace } from './presentation'
  */
 export const SPELL_CAST_STRETCH = 1.8
 export const OBSTACLE_CONTACT = .43
+/**
+ * Un disparo recorre varias casillas y deja algo en el suelo: en los 570 ms de
+ * un golpe cuerpo a cuerpo el fuego se apagaba antes de verse arder.
+ */
+const RANGED_STRETCH = 1.4
+/** El disparo de una torre cabe en su propio suceso de daño; el estallido sale cuando ha llegado. */
+const STRUCTURE_STRIKE_STRETCH = 1.9
+export const STRUCTURE_STRIKE_LEAD = 0.5
+
+const strikeStretch = (event: AnimationEvent): number => {
+  if (event.type !== 'attack' && event.type !== 'damage') return 1
+  const card = event.cardId ? CARD_BY_ID[event.cardId] : undefined
+  if (event.type === 'attack') return (card?.range ?? 1) > 1 ? RANGED_STRETCH : 1
+  return card?.type === 'structure' && event.from && !event.retaliation ? STRUCTURE_STRIKE_STRETCH : 1
+}
 
 /** La contabilidad pasa rápido; golpes e invocaciones conservan su recorrido. */
 const EVENT_PACE: Readonly<Partial<Record<AnimationEvent['type'], number>>> = {
@@ -37,5 +52,23 @@ export const eventDuration = (
   preferences: { readonly animationSpeed: number; readonly reducedMotion: boolean; readonly presentationPace?: PresentationPace },
 ): number => preferences.reducedMotion
   ? 40
-  : Math.max(event.type !== 'draw' ? 70 : event.effectId === REFILL_EFFECT ? 190 : 280, event.durationMs * (EVENT_PACE[event.type] ?? 1) * (event.type === 'spell' && event.cast ? SPELL_CAST_STRETCH : 1) * paceScale(preferences.presentationPace, event.type)
+  : Math.max(event.type !== 'draw' ? 70 : event.effectId === REFILL_EFFECT ? 190 : 280, event.durationMs * (EVENT_PACE[event.type] ?? 1) * (event.type === 'spell' && event.cast ? SPELL_CAST_STRETCH : 1) * strikeStretch(event) * paceScale(preferences.presentationPace, event.type)
     / Math.max(0.25, preferences.animationSpeed))
+
+/**
+ * Reloj del duelo que abre `attack`. La respuesta de quien defiende espera en
+ * la cola: saber ya cuándo toca permite que su golpe salga a tiempo y caiga a
+ * la vez que su daño, en vez de empezar cuando el daño ya está puesto.
+ */
+export const exchangeTiming = (
+  attack: AnimationEvent, pending: readonly AnimationEvent[], preferences: Parameters<typeof eventDuration>[1],
+): { readonly strikeMs: number; readonly counterMs?: number } => {
+  const strikeMs = eventDuration(attack, preferences)
+  let at = strikeMs
+  for (const event of pending) {
+    if (endsExchange(event)) break
+    if (event.retaliation && event.targetId === attack.actorId && (event.type === 'damage' || event.type === 'shield')) return { strikeMs, counterMs: at }
+    at += eventDuration(event, preferences)
+  }
+  return { strikeMs }
+}

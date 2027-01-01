@@ -4,14 +4,15 @@ import { COMMANDER_BY_ID, REFILL_EFFECT, type AnimationEvent, type PlayerId } fr
 import { unlockedVoices } from '../../progress/commanderVoices'
 import { useProgress } from '../../progress/store'
 import { HURT_QUOTE_DAMAGE, quoteFor, type QuoteMoment } from '../commanderQuotes'
-import { playEventSound } from '../eventSound'
+import { effectCue, playEventSound } from '../eventSound'
 import { REPLAY_MARK } from '../../store/match'
 import { duckMusic, playSynthCue, type SoundCue } from '../../services/audio'
 import { useMatchStore } from '../../store/match'
 import type { PreferencesState } from '../../store/preferences'
 import { ARRIVAL_LANDING } from '../arrivalMotion'
-import { chainScale, eventDuration, OBSTACLE_CONTACT } from '../eventTiming'
+import { chainScale, eventDuration, exchangeTiming, OBSTACLE_CONTACT } from '../eventTiming'
 import { protectionEffect } from '../resolvedEffects'
+import { castStrike } from '../strikeMatters'
 import { clashExchange, duelIntroDuration, duelReadDuration, endsExchange, foldExchange, isFinisher, openExchange, pushRecentPlay, recentPlayFor, spotlightFor, type CombatExchange, type RecentPlay, type Spotlight } from '../presentation'
 
 /** Traduce un evento del motor a su señal sonora. `me` es el bando que controla este navegador. */
@@ -235,10 +236,15 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
 
   useEffect(() => {
     if (!spotlight) return
-    if (!preferences.muted) playSynthCue('spotlight')
-    const timer = window.setTimeout(() => setSpotlight(undefined), spotlight.durationMs)
-    return () => window.clearTimeout(timer)
-  }, [spotlight, preferences.muted])
+    const timers = [window.setTimeout(() => setSpotlight(undefined), spotlight.durationMs)]
+    if (!preferences.muted) {
+      playSynthCue('spotlight')
+      // El golpe en grande suena a lo que es; el del tablero volverá a sonar cuando caiga allí.
+      const { effect, aimed, startMs } = castStrike(spotlight)
+      if (effect && aimed && !preferences.reducedMotion) timers.push(window.setTimeout(() => playSynthCue(effectCue(effect)), startMs))
+    }
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  }, [spotlight, preferences.muted, preferences.reducedMotion])
 
   // 2) Reproduce el evento actual: sonido, canales laterales y temporización.
   useEffect(() => {
@@ -323,9 +329,10 @@ export const useEventDirector = (me: PlayerId, preferences: PreferencesState): E
         if (run.count >= 2) setCombo({ key: currentEvent.id, count: run.count, owner })
         setExchange((open) => {
           const pending = state.pendingAnimations
-          if (open?.key === currentEvent.id) return clashExchange(open, pending)
+          const timing = exchangeTiming(currentEvent, pending, { animationSpeed: preferences.animationSpeed, reducedMotion: preferences.reducedMotion, presentationPace: preferences.presentationPace })
+          if (open?.key === currentEvent.id) return { ...clashExchange(open, pending), timing }
           const opened = openExchange(currentEvent, attacker?.owner ?? state.match?.activePlayer ?? me, state.match?.board)
-          return opened ? clashExchange(opened, pending) : undefined
+          return opened ? { ...clashExchange(opened, pending), timing } : undefined
         })
       } else if (endsExchange(currentEvent)) {
         setExchange(undefined)

@@ -1,5 +1,6 @@
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, type AnimationEvent, type GameAction, type MatchState, type PlayerId } from '../game'
 import { attackKindFor, type AttackKind } from './attackStyle'
+import { isElement } from './elements'
 
 /** Con esta Vida o menos en el Nexo de quien gana, ha sido por los pelos. */
 export const HAIR_HEALTH = 3
@@ -57,11 +58,22 @@ export const finaleOf = (before: MatchState, after: MatchState, events: readonly
 }
 
 /** Marca que deja el final en pantalla: la del arma de quien golpea, o la propia de cada desenlace. */
-export type FinaleMark = AttackKind | 'seal' | 'ash' | 'rings' | 'cracks'
+export type FinaleMark = 'slash' | 'claw' | 'crush' | 'spectral' | 'arrow' | 'shot' | 'bolt' | 'breath' | 'barbs' | 'orb' | 'seal' | 'ash' | 'rings' | 'cracks'
+
+/** El final se dibuja a pantalla completa con menos formas que el tablero: cada arma usa la que más se le parece. */
+const markOf = (kind: AttackKind): FinaleMark => {
+  if (kind === 'lightning') return 'bolt'
+  if (kind === 'fire') return 'breath'
+  if (kind === 'spear') return 'arrow'
+  if (kind === 'net' || kind === 'peck' || kind === 'sting') return 'barbs'
+  if (kind === 'bite') return 'claw'
+  if (kind === 'bomb' || kind === 'rock' || kind === 'gore') return 'crush'
+  return isElement(kind as never) ? 'orb' : kind as FinaleMark
+}
 
 export const finaleMark = ({ kind, cardId }: Finale): FinaleMark => {
   const card = cardId ? CARD_BY_ID[cardId] : undefined
-  if (kind === 'golpe') return attackKindFor(card, (card?.range ?? 1) <= 1)
+  if (kind === 'golpe') return markOf(attackKindFor(card, (card?.range ?? 1) <= 1))
   if (kind === 'llegada') return 'crush'
   if (kind === 'agotamiento') return 'ash'
   if (kind === 'centro') return 'rings'

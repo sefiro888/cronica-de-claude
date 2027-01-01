@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { KeywordGlyph, keywordIdentity } from '../../components/keywordIdentity'
 import type { FactionId } from '../../game'
-import { FactionBattleArt, factionBattleSignature } from './FactionBattleArt'
+import { factionBattleSignature } from '../../battle/factionSignatures'
+import { FactionBattleArt } from './FactionBattleArt'
 import styles from './BattlePlate.module.css'
 
 export function BattlePlate({ label, detail, metric, keyword, faction, active = false, compact = false }: {
