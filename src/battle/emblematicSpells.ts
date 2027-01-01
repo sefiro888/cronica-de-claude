@@ -32,5 +32,14 @@ export const EMBLEMATIC_SPELLS = {
   'acecho-entre-cicadas': { faction: 'colosos', name: 'Polen primordial', path: 'vec3(cos(a+p*4.)*r*(1.1-p*.3),.2+p*(1.4+r*.6),sin(a+p*4.)*r*(1.1-p*.3))' },
 } as const satisfies Record<string, { readonly faction: FactionId; readonly name: string; readonly path: string }>
 
+/** Los que no caben encima de una ficha: barren la mesa entera, con su propia escena (ver spectacles.ts). */
+export const SPECTACLE_SPELLS = {
+  'marea-viva': { faction: 'marea', name: 'La luna tira y el mar obedece' },
+  'inundacion-del-rio': { faction: 'jade', name: 'El Pesar de China' },
+  'invierno-de-fimbul': { faction: 'fimbul', name: 'El tercer invierno' },
+} as const satisfies Record<string, { readonly faction: FactionId; readonly name: string }>
+export type SpectacleId = keyof typeof SPECTACLE_SPELLS
+export const spectacleOf = (id?: string): SpectacleId | undefined => id && Object.hasOwn(SPECTACLE_SPELLS, id) ? id as SpectacleId : undefined
+
 export const emblematicSpell = (id?: string) => id && Object.hasOwn(EMBLEMATIC_SPELLS, id)
   ? EMBLEMATIC_SPELLS[id as keyof typeof EMBLEMATIC_SPELLS] : undefined

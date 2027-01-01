@@ -23,6 +23,18 @@ describe('efectos que atraviesan varios eventos de la cola', () => {
     expect(hook.result.current).toEqual([])
   })
 
+  it('si espera su turno, la espera no le quita tiempo en pantalla', () => {
+    // El grito de una mítica aguarda a que la criatura aterrice: debe leerse igual de rato que uno sin espera.
+    vi.useFakeTimers()
+    const hook = renderHook(() => useTransientEntries<{ id: string }>(1000))
+    const shown = (ms: number) => { act(() => vi.advanceTimersByTime(ms)); return hook.result.current.entries.map((entry) => entry.id) }
+    act(() => { hook.result.current.append({ id: 'grito' }, 600) })
+    expect(shown(590)).toEqual([])
+    expect(shown(20)).toEqual(['grito'])
+    expect(shown(960)).toEqual(['grito'])
+    expect(shown(60)).toEqual([])
+  })
+
   it('salir de la batalla cancela tanto apariciones pendientes como caducidades', () => {
     vi.useFakeTimers()
     const hook = renderHook(() => useTransientEntries<{ id: string }>(2200))

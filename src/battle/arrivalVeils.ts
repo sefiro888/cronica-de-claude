@@ -92,7 +92,9 @@ export const gougeVeil = once(() => gather([['#0d0804', 0, 0.95, 0.050], ['#e0d2
 /** Encaje de espuma que se queda en la losa. */
 export const foamVeil = once(() => pool(1.0, (v) => [blend([[0, '#8fc8c4'], [0.6, '#cfeae4'], [1, '#ffffff']], v), v < 0.6 ? 0.25 + v * 0.3 : Math.sin(Math.PI * mix(0.42, 1, (v - 0.6) / 0.4))], (u) => 0.86 + 0.10 * Math.sin(u * TAU * 6) + 0.05 * Math.sin(u * TAU * 11)))
 /** Franja de mesa de lado a lado: la espuma y la nieve que deja lo que la cruza, fila a fila. */
-export const stripVeil = once(() => veil(36, 4, (u, v) => [(u - 0.5) * 8.4, 0, (v - 0.5) * 1.5], (u, v) => ['#ffffff', Math.pow(Math.sin(Math.PI * v), 0.8) * Math.min(1, Math.min(u, 1 - u) * 9)], (u, v) => [(u - 0.5) * 4.2 + 0.5, (v - 0.5) * 0.75 + 0.5]))
+export const stripVeil = once(() => veil(36, 4, (u, v) => [(u - 0.5) * 8.4, 0, (v - 0.5) * 1.5], (u, v) => ['#ffffff', Math.pow(Math.sin(Math.PI * v), 0.8) * Math.min(1, Math.min(u, 1 - u) * 9)], (u, v) => [(u - 0.5) * 4.2 - 0.5, (v - 0.5) * 0.75 + 0.5]))
+/** Cortina de nieve en polvo que arrastra el viento, de pie y de lado a lado: se pinta a rachas tumbadas. */
+export const squallVeil = once(() => veil(28, 10, (u, v) => [(u - 0.5) * 11, v * 3.1, 0.30 * Math.sin(u * 9) + 0.16 * Math.sin(u * 21 + v * 3)], (u, v) => ['#ffffff', Math.pow(Math.sin(Math.PI * u), 0.5) * Math.pow(1 - v, 0.75) * Math.min(1, v * 7 + 0.25)], (u, v) => [(u - 0.5) * 3 - 0.2, v]))
 /** Red de luz del fondo del mar. */
 export const causticVeil = once(() => pool(1.25, (v) => ['#a8fff2', Math.pow(1 - v, 0.8)]))
 /** Hilos de micelio que se encienden desde el pie de la seta. */

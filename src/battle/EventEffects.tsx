@@ -26,7 +26,7 @@ import { Blessing, DrawCards, HealingLight, PushWave } from './SpellStyles'
 import { spellKindFor } from './spellStyle'
 import { FactionSignature } from './FactionSignature'
 import { PowerEmblem } from './PowerEmblem'
-import { emblematicSpell } from './emblematicSpells'
+import { emblematicSpell, spectacleOf } from './emblematicSpells'
 import { SpellChoreography } from './SpellChoreography'
 import { spellChoreography } from './spellScene'
 import type { CastImpact } from './castImpact'
@@ -494,6 +494,8 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
           {event.effectId === 'vinculo-vital' && from && <EssenceStream from={from} to={to} durationMs={event.durationMs} />}
         </>
       }
+      // Los que barren la mesa traen su propia escena (ver SpellSpectacle.tsx): un golpe suelto encima sobraba.
+      if (spectacleOf(event.cast?.sourceId)) return null
       // Cada hechizo con su propia animación (ver spellStyle.ts). Los
       // objetivos salen de lo que la carta cambió de verdad en el tablero.
       if (event.cast && from) {
@@ -649,7 +651,7 @@ export function EventEffects(props: EventEffectsProps) {
     {!reducedMotion && event.type === 'spell' && event.cast?.kind === 'power' && commanderAt && faction && (
       <PowerEmblem at={commanderAt} faction={faction} durationMs={Math.max(event.durationMs, 1400)} />
     )}
-    {event.type === 'spell' && event.cast && faction && (
+    {event.type === 'spell' && event.cast && faction && (reducedMotion || !spectacleOf(event.cast.sourceId)) && (
       <SpellChoreography event={event} impact={impact} faction={faction} reducedMotion={reducedMotion} />
     )}
   </>

@@ -39,6 +39,19 @@ const geometries = () => shared ??= {
   particles: createParticleGeometry(),
 }
 
+/** La luz que sube del Nexo. De frente se ve y por los cantos se apaga: lisa, sobre un suelo claro era una tira de papel pegada. */
+const columnMaterial = () => {
+  const material = new MeshBasicMaterial({ transparent: true, opacity: 0.05, blending: AdditiveBlending, depthWrite: false, side: DoubleSide })
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying float vFront, vRise;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvFront = abs(dot(normalize(normalMatrix * normal), normalize(-mvPosition.xyz))); vRise = uv.y;')
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFront, vRise;')
+      .replace('#include <opaque_fragment>', 'diffuseColor.a *= 1.5 * pow(vFront, 1.7) * smoothstep(1., .45, vRise);\n#include <opaque_fragment>')
+  }
+  material.customProgramCacheKey = () => 'columna-del-nexo'
+  return material
+}
+
 const ALARM = new Color('#ff2a1a')
 /** Dónde se dibuja la energía del golpe cuando nadie dice de dónde vino. */
 const ABOVE = new Vector3(0.1, 1, 0.35).normalize()
@@ -91,7 +104,7 @@ export class NexusRig {
     this.blast.position.y = 0.32
     this.beam = new Mesh(shape.beam, createBeamMaterial(energy))
     this.beam.position.y = 1
-    this.column = new Mesh(shape.column, new MeshBasicMaterial({ transparent: true, opacity: 0.05, blending: AdditiveBlending, depthWrite: false, side: DoubleSide }))
+    this.column = new Mesh(shape.column, columnMaterial())
     this.column.position.y = 2.6
     const sparks = new Points(shape.particles, createParticleMaterial(energy))
     sparks.renderOrder = 3

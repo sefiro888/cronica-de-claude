@@ -36,6 +36,14 @@ describe('timbre de las señales', () => {
     }
   })
 
+  it('los conjuros que barren la mesa suenan lo que dura su escena', () => {
+    for (const cue of ['spectacle-tide', 'spectacle-river', 'spectacle-winter'] as const) {
+      expect(voicesForCue(cue).length, cue).toBeGreaterThanOrEqual(6)
+      expect(cueDuration(cue), cue).toBeGreaterThan(1.5)
+      expect(cueDuration(cue), cue).toBeLessThan(2.55)
+    }
+  })
+
   it('las señales de acción apilan varias capas, no un pitido suelto', () => {
     for (const cue of ['summon', 'attack', 'impact', 'destroy', 'victory'] as const) {
       expect(voicesForCue(cue).length, cue).toBeGreaterThanOrEqual(2)

@@ -23,6 +23,8 @@ interface Recipe {
   readonly relief: number
   /** Grietas o vetas: cuántas, qué anchas, qué hondas (en relieves) y de qué color. */
   readonly cracks?: readonly [often: number, wide: number, deep: number, ink: string, tint: number]
+  /** Estira esas vetas a lo largo de un eje: en el agua que corre, la espuma va a hilos; redonda parecía mármol. */
+  readonly streak?: readonly [number, number, number]
   readonly pores?: readonly [often: number, rare: number, deep: number]
   /** Óxido, musgo, hollín: color, cuánto se repite, a partir de dónde sale y cuánto tapa. */
   readonly stain?: readonly [ink: string, often: number, rare: number, cover: number]
@@ -37,6 +39,8 @@ interface Recipe {
   readonly rim?: number
   /** Lo que se ve a través de la pieza de frente (0–1, menos es más limpio). Sin él es maciza. */
   readonly clear?: number
+  /** Al deshacerse, cuánto de menudo son los trozos que faltan: 1 es polvo; por debajo, manchas grandes, como el deshielo. */
+  readonly crumb?: number
   /** El agua corre: cuánto se desplaza su dibujo, en unidades por entrada. */
   readonly flow?: readonly [number, number, number]
 }
@@ -94,9 +98,9 @@ const KEY = 'vec3(-.5215, .7422, .4212)'
 
 const fragmentHead = /* glsl */`
   varying vec3 vBody, vLaid, vCell; varying float vMirror;
-  uniform vec3 rimColor, grain, crackInk, stainInk, floorTint, floorGlow, burnInk, flow;
+  uniform vec3 rimColor, grain, streak, crackInk, stainInk, floorTint, floorGlow, burnInk, flow;
   uniform vec4 cracks, pores, stain, gloss, own;
-  uniform float relief, tone, veins, heat, worn, clear, floorOn, clock, burning; uniform sampler2D floorMap; uniform mat3 floorUv;
+  uniform float relief, tone, veins, heat, worn, crumb, clear, floorOn, clock, burning; uniform sampler2D floorMap; uniform mat3 floorUv;
   float tone_, fine_, crack_, stain_, pore_, high_, hollow_, ember_, slab_;
   ${NOISE}
   /** Lo que se repite más deprisa que los píxeles se borra: la bandera chisporroteaba como un televisor sin antena. */
@@ -120,7 +124,7 @@ const COLOR_STEP = /* glsl */`#include <color_fragment>
     tone_ = (lump_(q) - .5) * .56 * keep_(w) + (lump_(q * 2.07 + 3.1) - .5) * .29 * keep_(w * 2.07) + (lump_(q * 4.3 + 7.7) - .5) * .15 * keep_(w * 4.3);
     tone_ = clamp(tone_ * 1.75 + .5, 0., 1.);
     fine_ = .5 + (lump_(q * 3.3 + 5.) - .5) * keep_(w * 3.3);
-    float split = abs(lump_(at * cracks.x + tone_ * .55) - .5) * 2.;
+    float split = abs(lump_(at * streak * cracks.x + tone_ * .55) - .5) * 2.;
     crack_ = cracks.w * (1. - smoothstep(0., cracks.y, split));
     pore_ = pores.w * smoothstep(pores.y, pores.y + .14, lump_(at * pores.x + 3.)) * keep_(pace_(at * pores.x));
     high_ = (tone_ - .5) + (fine_ - .5) * .4 - crack_ * cracks.z - pore_ * pores.z;
@@ -136,7 +140,7 @@ const COLOR_STEP = /* glsl */`#include <color_fragment>
     diffuseColor.rgb = mix(diffuseColor.rgb, crackInk, clamp(crack_ * veins, 0., 1.) * (1. - slab_));
     diffuseColor.rgb = mix(diffuseColor.rgb, stainInk * mix(.55, 1.3, fine_), stain_);
     // Se deshace en polvo por donde es más floja, no toda a la vez.
-    if (worn > 0. && lump_(at * 7. + 2.) * .6 + lump_(at * 19.) * .4 < worn * 1.2 - .1) discard;
+    if (worn > 0. && lump_(at * crumb * 7. + 2.) * .6 + lump_(at * crumb * 19.) * .4 < worn * 1.2 - .1) discard;
   }`
 
 const NORMAL_STEP = /* glsl */`#include <normal_fragment_maps>
@@ -192,6 +196,8 @@ export interface MatterOptions {
   readonly burn?: string
   /** Tela o hierba al viento: cuánto, cuántas ondas, qué deprisa y si sube (`y`) o sale hacia un lado (`x`). */
   readonly sway?: readonly [much: number, waves: number, fast: number, from: 'x' | 'y']
+  /** Las copias van en fila y el dibujo sigue de una a otra: cuánto separa a cada una, a lo largo de X. */
+  readonly chain?: number
   /** Cambia un punto de la receta para esta pieza. */
   readonly tweak?: Partial<Recipe>
 }
@@ -199,22 +205,23 @@ export interface MatterKnobs { readonly heat: IUniform<number>; readonly worn: I
 export type MatterMaterial = MeshStandardMaterial & { userData: { knobs: MatterKnobs } }
 
 const OFF = new Vector4(0, 1, 0, 0)
-export const matterMaterial = (matter: Matter, rim: string, { along = 'x', floor, veinsBurn = 0, embers = false, burn, sway, tweak }: MatterOptions = {}): MatterMaterial => {
+export const matterMaterial = (matter: Matter, rim: string, { along = 'x', floor, veinsBurn = 0, embers = false, burn, sway, chain, tweak }: MatterOptions = {}): MatterMaterial => {
   const recipe: Recipe = { ...MATTER[matter], ...tweak }
-  const { grain: [gx, gy, gz], cracks, pores, stain, rough: [smooth, rough], metal = 0, shine = 0.3, own = 0.28, through = 0, rim: edge = 0.12, clear = 0, flow = [0, 0, 0] } = recipe
+  const { grain: [gx, gy, gz], cracks, pores, stain, rough: [smooth, rough], metal = 0, shine = 0.3, own = 0.28, through = 0, rim: edge = 0.12, clear = 0, flow = [0, 0, 0], streak = [1, 1, 1] } = recipe
   const material = new MeshStandardMaterial({ vertexColors: true, transparent: clear > 0, side: DoubleSide, roughness: 1, metalness: metal }) as MatterMaterial
   // Three dibuja dos veces lo translúcido de dos caras, con un programa para cada una: serían dos tirones más.
   material.forceSinglePass = true
   const uniforms = {
     rimColor: { value: new Color(rim) }, grain: { value: along === 'y' ? new Vector3(gy, gx, gz) : along === 'z' ? new Vector3(gy, gz, gx) : new Vector3(gx, gy, gz) },
-    tone: { value: recipe.tone }, relief: { value: recipe.relief },
+    streak: { value: new Vector3(...streak) }, tone: { value: recipe.tone }, relief: { value: recipe.relief },
     cracks: { value: cracks ? new Vector4(cracks[0], cracks[1], cracks[2], 1) : OFF }, crackInk: { value: new Color(cracks?.[3] ?? '#000000') }, veins: { value: cracks?.[4] ?? 0 },
     pores: { value: pores ? new Vector4(pores[0], pores[1], pores[2], 1) : OFF },
     stain: { value: stain ? new Vector4(stain[1], stain[2], stain[3], 0) : OFF }, stainInk: { value: new Color(stain?.[0] ?? '#000000') },
     gloss: { value: new Vector4(smooth, rough, metal, shine) }, own: { value: new Vector4(own, through, edge, veinsBurn) },
-    heat: { value: 0 }, worn: { value: 0 }, clock: { value: 0 }, clear: { value: clear }, burning: { value: embers ? 1 : 0 },
+    heat: { value: 0 }, worn: { value: 0 }, crumb: { value: recipe.crumb ?? 1 }, clock: { value: 0 }, clear: { value: clear }, burning: { value: embers ? 1 : 0 },
     burnInk: { value: burn ? new Color(burn).multiplyScalar(1.7) : new Color(1.9, 0.235, 0.014) }, flow: { value: new Vector3(...flow) },
     floorOn: { value: floor === 'slab' ? 1 : floor === 'chip' ? 2 : 0 }, floorMap: { value: plain as Texture }, floorUv: { value: new Matrix3() }, floorTint: { value: new Color(BARE_FLOOR.tint) }, floorGlow: { value: new Color(0, 0, 0) },
+    apart: { value: chain === undefined ? new Vector3(1.37, 0.61, 0.93) : new Vector3(-chain, 0, 0) },
     sway: { value: sway ? new Vector4(sway[0], sway[1], sway[2], sway[3] === 'y' ? 1 : 0) : new Vector4() },
   }
   material.userData.knobs = {
@@ -224,7 +231,7 @@ export const matterMaterial = (matter: Matter, rim: string, { along = 'x', floor
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec3 laid; varying vec3 vBody, vLaid, vCell; varying float vMirror; uniform vec4 sway; uniform float clock;\nfloat wind_(vec3 p) { return mix(p.x, p.y, sway.w) * sway.y - clock * sway.z + p.y * .9 * (1. - sway.w); }')
+      .replace('#include <common>', '#include <common>\nattribute vec3 laid; varying vec3 vBody, vLaid, vCell; varying float vMirror; uniform vec4 sway; uniform vec3 apart; uniform float clock;\nfloat wind_(vec3 p) { return mix(p.x, p.y, sway.w) * sway.y - clock * sway.z + p.y * .9 * (1. - sway.w); }')
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         if (sway.x > 0.) { float a = wind_(position), far_ = abs(mix(position.x, position.y, sway.w)); objectNormal.x -= (1. - sway.w) * objectNormal.z * sway.x * far_ * sway.y * (cos(a) + cos(a * 2.3 + 1.)); }`)
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -241,7 +248,7 @@ export const matterMaterial = (matter: Matter, rim: string, { along = 'x', floor
         vBody = position; vMirror = 1.;
         #ifdef USE_INSTANCING
           vMirror = determinant(mat3(instanceMatrix)) < 0. ? -1. : 1.;
-          vBody += float(gl_InstanceID) * vec3(1.37, .61, .93);
+          vBody += float(gl_InstanceID) * apart;
         #endif
         if (sway.x > 0.) { float a = wind_(position), far_ = abs(mix(position.x, position.y, sway.w)); transformed += mix(vec3(0., 0., 1.), vec3(1., 0., .4), sway.w) * (sin(a) + .45 * sin(a * 2.3 + 1.)) * sway.x * far_; }`)
     shader.fragmentShader = shader.fragmentShader
@@ -339,7 +346,9 @@ const veilFragment = /* glsl */`
       float d = length(vAt * 2. - 1.);
       a *= pow(smoothstep(1., 0., d), 1.6);
     } else if (bite > 0.) {
-      float n = noise(vAt * grain + drift * time) * .62 + noise(vAt * grain * 2.1 - drift * time * .6 + 4.) * .38;
+      // Cada copia muerde por otro sitio: ocho franjas de nieve con el mismo dibujo se leían como una reja.
+      vec2 at = vAt * grain + vWhich * vec2(3.7, 1.9);
+      float n = noise(at + drift * time) * .62 + noise(at * 2.1 - drift * time * .6 + 4.) * .38;
       a *= mix(1., smoothstep(.30, .66, n), bite);
     }
     a *= smoothstep(reveal, reveal - .12, vAt.x);

@@ -9,10 +9,12 @@ import { arrivalRehearsal } from './ArrivalScene'
 import { attackKindFor, gripFor, jawFor, type AttackKind } from './attackStyle'
 import { looseFeatherModel, shankModel, thighModel, toeModels, wingModel } from './birdModels'
 import { elementWarmup, peopleWarmup } from './ElementStrike'
+import { spectacleOf } from './emblematicSpells'
 import { assignedEffect } from './elements'
 import { JAW_LOOK, jawModel } from './jawModels'
 import { REFLECTING_WATER } from './materials/reflectionSkip'
 import { pawFor, pawModels, pincerModels, shellFor } from './pawModels'
+import { spectacleRehearsal } from './SpellSpectacle'
 import { mattersOf } from './strikeMatters'
 import { glowTexture } from './textures'
 import {
@@ -136,10 +138,12 @@ export const strikeWarmup = (sourceIds: readonly string[]): readonly Recipe[] =>
   const peoples = [...new Set(sourceIds.map((id) => sourceOf(id)?.faction).filter((people) => people !== undefined))]
   // Con qué llegan a la mesa: cada pieza por su lado, que una rueda entera son varios milisegundos.
   const arrivals = peoples.flatMap(arrivalRehearsal)
+  const spectacles = sourceIds.flatMap((id) => { const spell = spectacleOf(id); return spell ? spectacleRehearsal(spell) : [] })
   // Primero los cuerpos, que son los que más tardan.
   return [
     ...bodily,
     ...arrivals,
+    ...spectacles,
     () => elementWarmup(mattersOf(sourceIds, (id) => CARD_BY_ID[id], sourceOf)),
     () => peopleWarmup(peoples),
     sparks,

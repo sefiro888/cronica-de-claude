@@ -110,6 +110,8 @@ import { LavaRiver } from './LavaRiver'
 import { MaterialEnvironment } from './MaterialEnvironment'
 import { ARRIVAL_LANDING, arrivalMotion, arrivalStart } from './arrivalMotion'
 import { arrivalCue, Arrivals, poseBody } from './ArrivalScene'
+import { spectacleOf } from './emblematicSpells'
+import { SpellSpectacles } from './SpellSpectacle'
 import { FACTION_BY_ID } from '../game/factions'
 import { scenarioMaterialForFloor } from './scenarioEnvironments'
 import { useVisualTimers } from './useVisualTimers'
@@ -1585,6 +1587,8 @@ function CameraRig({ event, reducedMotion, flip, intensity = 1 }: { event?: Anim
   const direction = useRef(new Vector3(0, 0, -1))
   const base = useRef(new Vector3())
   const captured = useRef(false)
+  // Lo que barre la mesa entera retumba mientras pasa, flojo y seguido: un solo empujón se leía como un golpe.
+  const rumble = useRef<{ readonly at: number; readonly durationMs: number; readonly most: number } | null>(null)
   useEffect(() => {
     if (!event) return
     const kick = (magnitude: number) => {
@@ -1599,8 +1603,10 @@ function CameraRig({ event, reducedMotion, flip, intensity = 1 }: { event?: Anim
         direction.current.set((boardX(to.x) - boardX(from.x)) * flip, 0, (boardZ(to.y) - boardZ(from.y)) * flip).normalize()
       } else direction.current.set(0, 0, -flip)
     }
+    if (event.type === 'spell' && spectacleOf(event.cast?.sourceId)) rumble.current = { at: performance.now(), durationMs: event.durationMs * 1.1, most: 0.024 * intensity }
     if (event.type === 'victory') {
       shakeStart.current = -10
+      rumble.current = null
       captured.current = false
     } else if (event.type === 'nexus-damage') kick(0.14)
     else if (event.type === 'destroy') kick(0.11)
@@ -1611,8 +1617,9 @@ function CameraRig({ event, reducedMotion, flip, intensity = 1 }: { event?: Anim
   }, [event, flip, intensity])
   useFrame(({ camera }) => {
     if (reducedMotion) return
-    const since = (performance.now() - shakeStart.current) / 1000
-    if (since > 0.55) {
+    const now = performance.now(), since = (now - shakeStart.current) / 1000, far = rumble.current ? (now - rumble.current.at) / rumble.current.durationMs : 1
+    if (far >= 1) rumble.current = null
+    if (since > 0.55 && !rumble.current) {
       if (captured.current) camera.position.copy(base.current)
       captured.current = false
       return
@@ -1622,12 +1629,13 @@ function CameraRig({ event, reducedMotion, flip, intensity = 1 }: { event?: Anim
       captured.current = true
     }
     // Muelle amortiguado: un primer empujón fuerte y dos rebotes que se apagan.
-    const envelope = Math.exp(-since * 7.5) * shakeMagnitude.current
+    const envelope = since > 0.55 ? 0 : Math.exp(-since * 7.5) * shakeMagnitude.current
     const along = Math.sin(since * 40) * envelope
     const vertical = Math.sin(since * 31 + 1.2) * envelope * 0.55
+    const beat = now / 1000, roll = rumble.current ? rumble.current.most * Math.sin(Math.PI * far) : 0
     camera.position.set(
-      base.current.x + direction.current.x * along,
-      base.current.y + vertical,
+      base.current.x + direction.current.x * along + roll * (Math.sin(beat * 29) + 0.6 * Math.sin(beat * 47 + 1)),
+      base.current.y + vertical + roll * 0.7 * (Math.sin(beat * 37 + 2) + 0.5 * Math.sin(beat * 61)),
       base.current.z + direction.current.z * along,
     )
   }, -0.6)
@@ -2263,6 +2271,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
       <Arrivals event={props.activeEvent} board={props.state.board} localPlayerId={props.localPlayerId}
+        elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
+      <SpellSpectacles event={props.activeEvent} impact={props.castImpact} board={props.state.board} localPlayerId={props.localPlayerId}
         elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {!props.photoMode && <ThreatArrows focus={props.threatFocus} board={props.state.board} nexusZ={nexusWorldZ} reducedMotion={props.reducedMotion} />}

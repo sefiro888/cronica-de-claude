@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { CARD_BY_ID, FACTION_IDS } from '../game'
-import { EMBLEMATIC_SPELLS, emblematicSpell } from './emblematicSpells'
+import { EMBLEMATIC_SPELLS, emblematicSpell, SPECTACLE_SPELLS } from './emblematicSpells'
 import { NEXUS_FORMS, nexusWear } from './nexusForms'
 
 describe('identidad de facción en batalla', () => {
-  it('asigna escenas emblemáticas a las veintiocho facciones', () => {
-    const factions = new Set<string>(['jade', 'marea', 'fimbul'])
-    for (const [id, design] of Object.entries(EMBLEMATIC_SPELLS)) {
+  it('los treinta pueblos tienen su hechizo estrella', () => {
+    const factions = new Set<string>()
+    for (const [id, design] of Object.entries({ ...EMBLEMATIC_SPELLS, ...SPECTACLE_SPELLS })) {
       expect(CARD_BY_ID[id]).toMatchObject({ faction: design.faction, type: 'instant' })
       expect(factions.has(design.faction)).toBe(false)
       factions.add(design.faction)

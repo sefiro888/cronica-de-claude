@@ -10,8 +10,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas. Las cifras de los 30 pueblos, en [las notas de enero](historia/NOTAS-2027-01.md) |
 | Mejorar los efectos que marque | Claude | Hechos los dos que ha votado (flecha y garra de ave). Leer si hay votos nuevos en la página y rehacer solo esos |
 | Nombres largos de carta | Libre | En dos líneas pisan el borde de la cinta en algunos marcos (Corsarios y parecidos), sobre todo en la Galería. Ya pasaba antes |
-| Hechizo estrella de Fimbul, Jade y Marea | Claude | En marcha: una ventisca, un dragón de agua y una ola que barren la mesa entera (`spectacles.ts`) |
-| Primer clic, restos y archivo de las reglas | Claude | Del análisis: `clic`, `restos` y `motor`, en ese orden |
+| Primer clic, restos y archivo de las reglas | Claude | Del análisis: `clic`, `restos` y `motor`, en ese orden. Pistas, en [las notas de enero](historia/NOTAS-2027-01.md) |
 | Hechizos contra enemigos, índice en Ajustes, nombres y textos | Claude | Los números 10, 20 y 26 que pidió: `ajenos`, `ajustes` y `textos` del análisis |
 | Remontar el tráiler | Claude | Partida de verdad, vuelo por los tableros y los clips que traiga. Cambiar «Veintiocho pueblos» por treinta |
 | Clips del tráiler | El propietario, con Gemini | 26 encargos en [su página](https://claude.ai/artifact/LgiKAy5xg8bkcANJ3sGoAw) e imágenes en `tools/local/gemini/tanda-2/`. Siguen valiendo `6-barco` y `7-carga` |
@@ -28,4 +27,4 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Sala real entre dos ordenadores | Nadie la ha probado con las reglas nuevas |
 | Ideas H1–H30 e I1–I30 | [Lista](IDEAS-FUTURAS-2026-12-25.md). Hechas H11, H12, H21, I3, I6, I7, I12 e I14; las demás, sin elegir |
 | Cien ideas del 1 de enero | Se las pasó Claude por el chat. Se apuntan solo las que elija |
-| Publicar el arreglo del invitado | Todo lo del 1 de enero ya está publicado. Falta subir que el invitado de una sala pueda sacar a su comandante. Falta solo su permiso |
+| Publicar lo nuevo | En local y a falta de su permiso: que el invitado de una sala pueda sacar a su comandante, las entradas de los treinta pueblos y los tres hechizos que barren la mesa |

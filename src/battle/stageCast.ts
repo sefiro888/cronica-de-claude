@@ -16,11 +16,12 @@ const PIT_NEXT = -1
 /** Grueso de la losa que atraviesa un hueco. */
 const SLAB_THICK = 0.10
 
-const settle = <T extends Mesh>(mesh: T, order: number, shade = false): T => {
+const settle = <T extends Mesh>(mesh: T, order: number, shade: SolidPart['shade'] = false): T => {
   mesh.visible = false
   mesh.frustumCulled = false
   mesh.renderOrder = order
-  mesh.castShadow = mesh.receiveShadow = shade
+  mesh.castShadow = shade === true
+  mesh.receiveShadow = shade !== false
   mesh.raycast = () => undefined
   return mesh
 }
@@ -40,7 +41,7 @@ const actorOf = (part: Part, rim: string): Actor => {
       const material = matterMaterial('granite', rim, { floor: 'slab', embers: true }), shards = part.shards()
       return { kind: part.kind, part, material, shards, meshes: shards.map(({ geometry }) => settle(new InstancedMesh(geometry, material, 1), 0, true)) }
     }
-    default: { const material = matterMaterial(part.matter, rim, part.made); return { kind: part.kind, part, material, mesh: settle(new InstancedMesh(part.model(), material, part.count), material.transparent ? 4 : 0, part.shade !== false) } }
+    default: { const material = matterMaterial(part.matter, rim, part.made); return { kind: part.kind, part, material, mesh: settle(new InstancedMesh(part.model(), material, part.count), material.transparent ? 4 : 0, part.shade ?? true) } }
   }
 }
 /** Las piezas de una escena, listas para dibujarse. `rim` es la luz del pueblo en los cantos. */
@@ -117,7 +118,7 @@ export const stage = (cast: readonly Actor[], t: number, now: SetCue) => {
         worn.value = gone
         clock.value = t
         // La sombra no se deshace con la pieza: se quita cuando ya queda poco de ella.
-        mesh.castShadow = actor.part.shade !== false && gone < 0.5
+        mesh.castShadow = (actor.part.shade ?? true) === true && gone < 0.5
         if (gone >= 1) break
       } else {
         actor.material.uniforms.time!.value = t

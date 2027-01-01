@@ -84,8 +84,8 @@ export interface SolidPart extends PartBase {
   readonly matter: Matter; readonly made?: MatterOptions
   /** Cuánto arde y cuánto se ha deshecho en polvo, de 0 a 1. */
   readonly heat?: Curve; readonly worn?: Curve
-  /** Lo diminuto no echa sombra: costaba un dibujo más y no se veía. */
-  readonly shade?: boolean
+  /** Lo diminuto no echa sombra: costaba un dibujo más y no se veía. `catch` la recibe sin echarla: lo que cubre la mesa. */
+  readonly shade?: boolean | 'catch'
 }
 export interface VeilPart extends PartBase { readonly kind: 'veil'; readonly model: () => BufferGeometry; readonly place: Choreography; readonly look: VeilLook; readonly order: number; readonly reveal?: Curve }
 /** La losa de la casilla, rota en trozos (ver arrivalFloor.ts). */
@@ -216,7 +216,7 @@ interface Debris {
   readonly reach?: number; readonly leap?: number; readonly rest?: number
   /** Cuándo empieza a irse y de dónde sale todo. */
   readonly gone?: number; readonly from?: readonly [x: number, y: number, z: number]
-  readonly matter?: Matter; readonly made?: MatterOptions; readonly heat?: Curve; readonly shade?: boolean
+  readonly matter?: Matter; readonly made?: MatterOptions; readonly heat?: Curve; readonly shade?: SolidPart['shade']
   /** Hacia qué lado sale más. */
   readonly lean?: readonly [x: number, z: number]
 }

@@ -1,4 +1,5 @@
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, REFILL_EFFECT, type AnimationEvent } from '../game'
+import { spectacleOf } from './emblematicSpells'
 import { endsExchange, paceScale, type PresentationPace } from './presentation'
 
 /**
@@ -7,6 +8,8 @@ import { endsExchange, paceScale, type PresentationPace } from './presentation'
  * efectos usan el mismo factor (ver EventEffects) para no desincronizarse.
  */
 export const SPELL_CAST_STRETCH = 1.8
+/** Lo que cruza la mesa de lado a lado necesita el doble: en 0,75 s una ola de nueve metros pasaba como un parpadeo. */
+const SPECTACLE_STRETCH = 2
 export const OBSTACLE_CONTACT = .43
 /**
  * Un disparo recorre varias casillas y deja algo en el suelo: en los 570 ms de
@@ -23,6 +26,9 @@ const strikeStretch = (event: AnimationEvent): number => {
   if (event.type === 'attack') return (card?.range ?? 1) > 1 ? RANGED_STRETCH : 1
   return card?.type === 'structure' && event.from && !event.retaliation ? STRUCTURE_STRIKE_STRETCH : 1
 }
+
+const castStretch = (event: AnimationEvent): number =>
+  event.type !== 'spell' || !event.cast ? 1 : SPELL_CAST_STRETCH * (spectacleOf(event.cast.sourceId) ? SPECTACLE_STRETCH : 1)
 
 /** La contabilidad pasa rápido; golpes e invocaciones conservan su recorrido. */
 const EVENT_PACE: Readonly<Partial<Record<AnimationEvent['type'], number>>> = {
@@ -52,7 +58,7 @@ export const eventDuration = (
   preferences: { readonly animationSpeed: number; readonly reducedMotion: boolean; readonly presentationPace?: PresentationPace },
 ): number => preferences.reducedMotion
   ? 40
-  : Math.max(event.type !== 'draw' ? 70 : event.effectId === REFILL_EFFECT ? 190 : 280, event.durationMs * (EVENT_PACE[event.type] ?? 1) * (event.type === 'spell' && event.cast ? SPELL_CAST_STRETCH : 1) * strikeStretch(event) * paceScale(preferences.presentationPace, event.type)
+  : Math.max(event.type !== 'draw' ? 70 : event.effectId === REFILL_EFFECT ? 190 : 280, event.durationMs * (EVENT_PACE[event.type] ?? 1) * castStretch(event) * strikeStretch(event) * paceScale(preferences.presentationPace, event.type)
     / Math.max(0.25, preferences.animationSpeed))
 
 /**

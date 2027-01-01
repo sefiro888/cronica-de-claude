@@ -50,6 +50,8 @@ export type SoundCue =
   | 'attack-lightning' | 'attack-fire' | 'attack-frost' | 'attack-water' | 'attack-poison' | 'attack-light' | 'attack-shadow'
   | 'attack-arcane' | 'attack-sand' | 'attack-wind' | 'attack-nature' | 'attack-song' | 'attack-spore' | 'attack-smoke'
   | 'attack-spear' | 'attack-net' | 'attack-bomb' | 'attack-rock'
+  // Los conjuros que barren la mesa (ver battle/spectacles.ts): suenan lo que dura su escena.
+  | 'spectacle-tide' | 'spectacle-river' | 'spectacle-winter'
   // F45: cada palabra clave que actúa suena a lo que hace.
   | 'trait-pierce'
   | 'trait-lifelink'
@@ -311,6 +313,38 @@ export const voicesForCue = (cue: SoundCue): readonly Voice[] => {
       return [
         { wave: 'noise', freq: 3400, toFreq: 1500, at: 0, duration: 0.46, gain: 0.42, q: 0.9, attack: 0.1 },
         { wave: 'noise', freq: 6200, toFreq: 3800, at: 0.1, duration: 0.34, gain: 0.16, q: 2.4, attack: 0.08 },
+      ]
+    case 'spectacle-tide':
+      // La ola: un rugido que se acerca, el siseo de la cresta y el golpe al romper.
+      return [
+        { wave: 'sine', freq: 44, toFreq: 31, at: 0, duration: 1.7, gain: 0.7, attack: 0.6 },
+        { wave: 'noise', freq: 150, toFreq: 640, at: 0, duration: 1.5, gain: 0.95, q: 0.6, attack: 0.9 },
+        { wave: 'noise', freq: 1700, toFreq: 3600, at: 0.3, duration: 1.25, gain: 0.36, q: 0.7, attack: 0.7 },
+        { wave: 'noise', freq: 950, toFreq: 190, at: 1.36, duration: 0.95, gain: 1, q: 0.5, attack: 0.02 },
+        { wave: 'noise', freq: 4300, toFreq: 900, at: 1.40, duration: 0.9, gain: 0.5, q: 0.6, attack: 0.03 },
+        { wave: 'sine', freq: 74, toFreq: 33, at: 1.36, duration: 0.5, gain: 0.85 },
+      ]
+    case 'spectacle-river':
+      // El río que se sale, lo que gruñe dentro y su zambullida.
+      return [
+        { wave: 'noise', freq: 130, toFreq: 430, at: 0, duration: 1.8, gain: 0.95, q: 0.6, attack: 0.45 },
+        { wave: 'noise', freq: 720, toFreq: 1500, at: 0.15, duration: 1.5, gain: 0.34, q: 1.5, attack: 0.5 },
+        { wave: 'sawtooth', freq: 58, toFreq: 92, at: 0.25, duration: 0.6, gain: 0.36, attack: 0.16 },
+        { wave: 'sawtooth', freq: 88, toFreq: 51, at: 0.72, duration: 0.75, gain: 0.34, attack: 0.10 },
+        { wave: 'noise', freq: 360, toFreq: 190, at: 0.3, duration: 1.1, gain: 0.5, q: 2.6, attack: 0.25 },
+        { wave: 'noise', freq: 1700, toFreq: 300, at: 1.45, duration: 0.8, gain: 0.8, q: 0.6, attack: 0.02 },
+      ]
+    case 'spectacle-winter':
+      // El viento aúlla subiendo y bajando, y el hielo revienta la piedra a su paso.
+      return [
+        { wave: 'noise', freq: 95, toFreq: 150, at: 0, duration: 1.8, gain: 0.85, q: 0.7, attack: 0.5 },
+        { wave: 'noise', freq: 430, toFreq: 1180, at: 0, duration: 1.05, gain: 0.95, q: 9, attack: 0.5 },
+        { wave: 'noise', freq: 1180, toFreq: 500, at: 0.75, duration: 1.25, gain: 0.95, q: 9, attack: 0.4 },
+        { wave: 'noise', freq: 3100, toFreq: 5200, at: 0, duration: 1.7, gain: 0.32, q: 0.8, attack: 0.4 },
+        ...[0.34, 0.52, 0.68, 0.87, 1.05].flatMap((at, i): readonly Voice[] => [
+          { wave: 'noise', freq: 5800 - i * 420, toFreq: 2000, at, duration: 0.1, gain: 0.5, q: 2 },
+          { wave: 'sine', freq: 2500 - i * 170, toFreq: 1850 - i * 90, at: at + 0.01, duration: 0.2, gain: 0.13 },
+        ]),
       ]
     case 'attack-wind':
       // Viento: silbido que pasa de largo.
@@ -839,7 +873,8 @@ export const subscribeSoundCaptions = (listener: CaptionListener): (() => void) 
   return () => captionListeners.delete(listener)
 }
 
-export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0): void {
+/** `stretch` alarga la señal entera: lo que suena mientras dura una escena va con el ritmo que tenga elegido quien juega. */
+export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0, stretch = 1): void {
   const caption = SOUND_CAPTION_LABELS[cue]
   if (caption) {
     for (const listener of captionListeners) listener(caption)
@@ -867,7 +902,8 @@ export function playSynthCue(cue: SoundCue, faction?: FactionId, pan = 0): void 
   if (sampled && (cue === 'victory' || cue === 'defeat')) return
   const level = sampled ? 0.22 : 1
   for (const voice of factionVoices(voicesForCue(cue), faction)) {
-    renderVoice(active, detune === 1 ? voice : { ...voice, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, level, output)
+    const timed = stretch === 1 ? voice : { ...voice, at: voice.at * stretch, duration: voice.duration * stretch, attack: voice.attack && voice.attack * stretch }
+    renderVoice(active, detune === 1 ? timed : { ...timed, freq: voice.freq * detune, toFreq: voice.toFreq && voice.toFreq * detune }, startAt, level, output)
   }
 }
 

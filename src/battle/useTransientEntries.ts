@@ -6,9 +6,9 @@ import { useVisualTimers } from './useVisualTimers'
 export function useTransientEntries<T extends { readonly id: string }>(lifetimeMs: number) {
   const [entries, setEntries] = useState<readonly T[]>([])
   const schedule = useVisualTimers()
-  const append = useCallback((entry: T) => {
-    schedule(() => setEntries((current) => [...current, entry]), 0)
-    schedule(() => setEntries((current) => current.filter((item) => item.id !== entry.id)), lifetimeMs)
+  const append = useCallback((entry: T, waitMs = 0) => {
+    schedule(() => setEntries((current) => [...current, entry]), waitMs)
+    schedule(() => setEntries((current) => current.filter((item) => item.id !== entry.id)), waitMs + lifetimeMs)
   }, [lifetimeMs, schedule])
   return { entries, append } as const
 }

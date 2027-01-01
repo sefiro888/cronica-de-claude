@@ -23,7 +23,7 @@ aquí solo lo que siga importando.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
 - **Efectos:** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Cada pueblo entra en la mesa con su
-  propia escena. Para verlos: `/efectos` en desarrollo.
+  propia escena y tiene su hechizo estrella; tres barren la mesa entera. Para verlos: `/efectos` en desarrollo.
 - **Letra:** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
 - **Habilidades con nombre:** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
@@ -91,6 +91,22 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 1 de enero de 2027, Claude: los tres hechizos que barren la mesa (guardado en local, sin publicar)
+
+- **Por qué:** lo marcó en el análisis: Fimbul, Jade y Marea no tenían su momento grande. Ya lo tienen los treinta pueblos. Vio los vídeos y le gustaron.
+- **Qué se ve:** «Marea Viva» levanta una ola que cruza la mesa y rompe al fondo; «Inundación del Río» trae un torrente de barro con un dragón que pasa
+  enroscándose por cada enemigo herido; «Invierno de Fimbul», una ventisca que deja nieve y hielo y se deshiela a manchas. Salen del lado de quien los
+  lanza, duran el doble que un hechizo normal, la cámara retumba flojo y cada uno tiene su sonido. Las cartas no cambian.
+- **Dónde está:** la lista, en `SPECTACLE_SPELLS` (`emblematicSpells.ts`); qué sale y cuándo, en `spectacles.ts`; las formas, en `spectacleModels.ts`;
+  `SpellSpectacle.tsx` lo pinta con las mismas piezas que las entradas. Para añadir otro: su línea en la lista y su escena en `SPECTACLES`.
+- **Con «Reducir movimiento»** no sale la escena: se queda el sello quieto de siempre.
+- **De paso:** el grito de las raras y míticas («¡La ceniza recordará mi nombre!») tapaba la entrada y su segunda línea quedaba bajo las cifras; ahora espera a
+  que la criatura aterrice y sale por encima de la carta (`Epitaphs.tsx`). Y la columna de
+  luz del Nexo, que sobre la nieve se veía como una franja de bordes duros, se apaga por los cantos.
+- **Grabar vídeos del juego:** hay muestras en `tools/local/muestras/` (no va a Git): los tres hechizos y las entradas.
+- **Comprobado:** fotos desde los dos lados, como invitado, y a 1920×1080, 1366×768 y 975×810; 4.379 unitarias bien y 12 omitidas, tipos y estilo. Falta la
+  batería de navegador, que se pasa al acabar todo lo pedido.
+
 ### 1 de enero de 2027, Claude: cada pueblo entra en la mesa a su manera (guardado en local, sin publicar)
 
 - **Por qué:** lo marcó en el análisis y luego pidió entradas «muy realistas y bien trabajadas», «espectaculares». Antes había cuatro gestos para los treinta.
@@ -154,47 +170,3 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 - El ascenso de rango y la caída de la némesis tampoco se repiten al volver de ver el golpe.
 - **Comprobado:** 4.232 unitarias bien y 12 omitidas, estilo, y en el navegador final, Liga, copa, Torre, series (contra la IA y entre dos), vídeo, repetición y
   partida entera. Fotos a los tres tamaños de victoria, derrota, rendición y «Muy grande».
-
-### 1 de enero de 2027, Claude: los puntos que eligió del análisis (publicado)
-
-- **Eligió diez:** cifras que no se pisen, quitar la letra N/S, mazo fuera de las casillas, última carta, daño que se pierde, letra más grande, primera
-  partida sin muro de texto, páginas más cortas, nombres para habilidades repetidas y la serie en sala (ya estaba). Lo que no marcó no se toca.
-- **Cifras de la mesa** (`StatChip`, `cardInLabel` en `Board3D.tsx`): van en las esquinas de arriba de cada carta, lo único que ninguna vecina tapa.
-  Estallido = Ataque, corazón = Vida, escudo = Resistencia; anillo dorado las tuyas y rojo las suyas. En mesa llena solo se añaden los estados con número
-  y el trofeo. Fuera la letra N/S. Tapan las esquinas del dibujo: enseñárselo.
-- **Mazo** (`deckPlace.ts`): mira dónde cae la esquina del tablero; si cabe, a su lado, y si no, delante, junto a la Esencia. El encuadre salió de
-  `Board3D` a `cameraFraming.ts`, sin Three, sin mover la cámara (lo vigila su prueba).
-- **Última carta** (`useEmptyHand`): la mano espera dos segundos antes de plegarse. De paso, el estallido de la Esencia se borraba a los 0,9 s de los 1,9
-  que dura, y con la mano plegada se quedaba colgado y estallaba tarde al abrirla.
-- **Daño que se pierde** (`emptyNexus.ts`, `nexus-immune`): la regla no cambia. En la mano la carta pone «Nexo vacío: 0» en vez de «LISTA», el panel dice
-  cuánto se perdería y, si se juega, lo cuentan el rótulo y la crónica. Al apuntar con Perforar se prometía «+3 al Nexo» aunque no llegara: corregido.
-  Una carta nueva que dañe el Nexo rival y no avise hace fallar `emptyNexus.test.ts`. La pasiva de Malachar no avisa: saltaría en cada ataque.
-- **Letra más grande:** el menú iba a 9 px y el ajuste no movía nada. Ahora se sube en un solo sitio, al compilar, y así alcanza también a lo que se haga
-  después. Con más letra no cabía todo, así que se recolocó: panel del comandante (el poder único se ve sin desplazar; la explicación, plegada en «Cómo actúa
-  el comandante»; el botón es «Elegir comandante»), menú, retratos de pueblos, parte de choque y chapas de los Nexos. Con «Muy grande», «Finalizar turno»
-  quedaba debajo de la mano: ahora se desplazan las previsiones. Lo vigila `e2e/letra-legible.spec.ts`.
-  En el duelo, la placa de habilidad creció y se cortaba a 1366×768 cuando caían las dos: la carta le cede sitio (`--outcome-room`, `CombatDuel.module.css`).
-- **Primera partida** (`FirstSteps.tsx`, `firstStepsCast.ts`): en vez de 503 palabras, tres dibujos en movimiento (pon una fuente, saca una criatura, ataca)
-  hechos con las cartas reales de su mano, y el botón siempre a la vista. Sale después de la presentación, no encima. Las reglas completas (`HowToPlay`)
-  se abren desde ahí o con «?», y también tienen el botón fijo abajo.
-- **Páginas más cortas** (`Drawers`, `Pager`, `BackToTop`): en su ventana, Inicio pasa de 10 pantallas a 4,7, el Álbum de 9 a 3,6 y la Galería de 11 a 4,7. Lo que
-  no se mira a diario va plegado en puertas que se abren de una en una, la Galería va por páginas y hay un botón «Arriba». Un enlace como
-  `/album#pasaporte` abre el suyo. Lo vigila `e2e/paginas-cortas.spec.ts`.
-- **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
-
-### 1 de enero de 2027, Claude: análisis a fondo del juego entero, terminado
-
-- **Dónde está:** página privada «Análisis del juego» de la cuenta de Claude del propietario (https://claude.ai/artifact/Poz7JCf7kcXhoFGV5kF9qt).
-  Doce partes con nota y 46 puntos con «Hazlo / Ahora no» (fuera ya la serie con un amigo, que está hecha). Sus respuestas quedan en la colección `elecciones` de esa página (`v`: `si` o `no`) y
-  Claude las lee con `db_list`. **Marcó diez y están hechos; los demás se quedan como están hasta que los marque.**
-- **Lo que yo haría primero de lo que queda:** que quepa en la web, copia de seguridad del progreso, Liga y Torre con las reglas nuevas, turno del
-  rival más corto, equilibrio y niveles del rival.
-- **Pistas para quien lo haga (comprobadas en el código):**
-  - **Tamaño:** la web ocupa 991 MB y GitHub Pages admite 1.000 (`art-full` 460, `art` 188, vídeos 110). Con más compresión se ahorran unos 150.
-  - **Reglas viejas:** `createMatch` va sin `commanderTrial` en `BattlePage.tsx:629` (Liga) y `:697` (Torre), `league/simulate.ts:20`,
-    `tutorialLessons.ts:71` y `:257`, y `learning/sampleMatch.ts:88`. Escaramuza y multijugador sí lo llevan.
-  - **Daño al Nexo vacío:** quitar esa inmunidad no vale: Sombra pasaba de ganar el 72 % al 90 %. Ya se avisa del daño que se pierde.
-  - **«Reducir movimiento»** del juego no llega a 58 hojas de estilo, que solo miran el de Windows.
-  - **Primer clic:** medio segundo parado al construir el sonido (`getEngine`, `services/audio.ts:653`).
-  - **Ilustradores inventados** en 34 cartas: `ARTIST_CREDITS` (`cards.ts:50`).
-- **Único cambio en el juego:** la ficha de una carta se está quieta con «Reducir movimiento» (`CardInspector`). Por moverse fallaba `game-flow`.
