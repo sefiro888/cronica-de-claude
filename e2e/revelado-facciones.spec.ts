@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('las 28 escenas del revelado compilan y pintan', async ({ page }) => {
+test('las 30 escenas del revelado compilan y pintan', async ({ page }) => {
   await page.goto('/creditos')
   const result = await page.evaluate(async () => {
     // Las sirve Vite en desarrollo; la ruta va en una variable para que
@@ -29,6 +29,6 @@ test('las 28 escenas del revelado compilan y pintan', async ({ page }) => {
     }
     return { total: factions.length, blank }
   })
-  expect(result.total).toBe(28)
+  expect(result.total).toBe(30)
   expect(result.blank).toEqual([])
 })
