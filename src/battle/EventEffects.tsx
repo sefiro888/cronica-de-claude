@@ -31,6 +31,7 @@ import { SpellChoreography } from './SpellChoreography'
 import { spellChoreography } from './spellScene'
 import type { CastImpact } from './castImpact'
 import { ARRIVAL_LANDING } from './arrivalMotion'
+import { arrivalPeople } from './ArrivalScene'
 import { ImpactDebris, materialOf } from './ImpactDebris'
 import { CommanderPulse, EssenceStream, ForcedPushWake, GuardDeflection, UniqueArrival } from './BattleAccents'
 import {
@@ -440,20 +441,26 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
     case 'summon':
       return event.to ? (
         <>
-          <SummonRitual cell={event.to} tone={tone} timing={timing} faction={event.faction} />
-          {/* Estela de la mano al tablero (V4): un rastro del color de la
-              facción sale del lado de quien invoca y llega a la casilla. */}
-          {!reducedMotion && event.actorId && NEXUS_POSITION[`${event.actorId}-nexus`] && (
-            <AttackTrail from={NEXUS_POSITION[`${event.actorId}-nexus`]!} to={[boardX(event.to.x), boardZ(event.to.y)]}
-              tone={tone} faction={event.faction} durationMs={event.durationMs * 0.5} melee={false} spell />
-          )}
-          <LandingShock cell={event.to} tone={tone} timing={timing} heavy={Boolean(event.cast) || card?.rarity === 'mythic'} />
-          {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="summon" durationMs={event.durationMs} />}
-          {card && !reducedMotion && (
+          {/* Las unidades llegan con la escena de su pueblo (ver ArrivalScene.tsx),
+              que necesita el suelo despejado. Este círculo de siempre queda para lo
+              que se construye y para el aura que avisa de quien viene detrás. */}
+          {(reducedMotion || !arrivalPeople(event, event.cardId)) && <>
+            <SummonRitual cell={event.to} tone={tone} timing={timing} faction={event.faction} />
+            {/* Estela de la mano al tablero (V4): un rastro del color de la
+                facción sale del lado de quien invoca y llega a la casilla. */}
+            {!reducedMotion && event.actorId && NEXUS_POSITION[`${event.actorId}-nexus`] && (
+              <AttackTrail from={NEXUS_POSITION[`${event.actorId}-nexus`]!} to={[boardX(event.to.x), boardZ(event.to.y)]}
+                tone={tone} faction={event.faction} durationMs={event.durationMs * 0.5} melee={false} spell />
+            )}
+            <LandingShock cell={event.to} tone={tone} timing={timing} heavy={Boolean(event.cast) || card?.rarity === 'mythic'} />
+            {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="summon" durationMs={event.durationMs} />}
+          </>}
+          {/* La rareza y el Impulso de una unidad van dentro de su escena. */}
+          {card && !reducedMotion && !arrivalPeople(event, event.cardId) && <>
             <RarityArrival at={[boardX(event.to.x), boardZ(event.to.y)]} rarity={card.rarity} tone={tone} durationMs={event.durationMs} landing={ARRIVAL_LANDING} />
-          )}
-          {card?.unique && !reducedMotion && <UniqueArrival at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />}
-          {card?.keywords.includes('impulse') && !reducedMotion && <HasteRing at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs * 0.7} />}
+            {card.unique && <UniqueArrival at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />}
+            {card.keywords.includes('impulse') && <HasteRing at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs * 0.7} />}
+          </>}
         </>
       ) : null
     case 'attack': {

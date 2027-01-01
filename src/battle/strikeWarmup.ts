@@ -5,6 +5,7 @@ import {
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, commanderCardId, type CardDefinition, type MatchState } from '../game'
 import { archeryFor, arrowOf, bowOf, helixModel, ringModel, shockModel, spearFor, spearOf } from './archery'
 import { bladeCoat, bladeFor, bladeModel, crushFor, crushModel, toolCoat } from './armoury'
+import { arrivalRehearsal } from './ArrivalScene'
 import { attackKindFor, gripFor, jawFor, type AttackKind } from './attackStyle'
 import { looseFeatherModel, shankModel, thighModel, toeModels, wingModel } from './birdModels'
 import { elementWarmup, peopleWarmup } from './ElementStrike'
@@ -132,10 +133,13 @@ export const strikeWarmup = (sourceIds: readonly string[]): readonly Recipe[] =>
     ]
     for (const kind of kinds) for (const part of partsOf(kind, source)) bodily.push(() => part().map(pieceFor))
   }
-  const peoples = sourceIds.map((id) => sourceOf(id)?.faction).filter((people) => people !== undefined)
+  const peoples = [...new Set(sourceIds.map((id) => sourceOf(id)?.faction).filter((people) => people !== undefined))]
+  // Con qué llegan a la mesa: cada pieza por su lado, que una rueda entera son varios milisegundos.
+  const arrivals = peoples.flatMap(arrivalRehearsal)
   // Primero los cuerpos, que son los que más tardan.
   return [
     ...bodily,
+    ...arrivals,
     () => elementWarmup(mattersOf(sourceIds, (id) => CARD_BY_ID[id], sourceOf)),
     () => peopleWarmup(peoples),
     sparks,

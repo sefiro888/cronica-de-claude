@@ -5,6 +5,7 @@ import { withBase } from '../utils/assets'
 import { resolveScenario } from './scenarioForFaction'
 import { SCENARIO_ENVIRONMENTS } from './scenarioEnvironments'
 import { isFactionStage } from './scenarios/factionStages'
+import { SMOKE_ATLAS } from './arrivalMatter'
 import { groundModelsFor } from './ground/groundModels'
 import { nexusModelPath } from './nexus/nexusPaths'
 import { obstacleModelPath } from './terrain/obstacleModels'
@@ -89,6 +90,8 @@ export function preloadBattleAssets(deck: DeckDefinition, scenario: ScenarioId, 
       art.push(...selected.cards.filter(({ cardId }) => CARD_BY_ID[cardId]?.type !== 'mana').slice(0, 5)
         .map(({ cardId }) => CARD_BY_ID[cardId]?.art.webp))
     }
+    // El humo y el polvo con los que llega cada criatura: sin él, la primera entrada salía sin una sola bocanada.
+    warmImage(SMOKE_ATLAS)
     art.forEach(warmImage)
   }
   // La selección debe responder de inmediato; se calientan imágenes en tiempo ocioso.

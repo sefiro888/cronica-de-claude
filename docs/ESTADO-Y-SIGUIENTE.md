@@ -22,8 +22,8 @@ aquí solo lo que siga importando.
   y Sombra 72; abajo Proscritos 25, Goblins 27 y Corsarios 29. Sin ajustar. Las mediciones de diciembre iban sin comandante: ya no valen.
 - Duelo por internet: Supabase gratuito, proyecto `cronica-de-claude`. Se pausa tras una semana sin uso.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
-- **Efectos:** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Para verlos:
-  `/efectos` en desarrollo.
+- **Efectos:** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Cada pueblo entra en la mesa con su
+  propia escena. Para verlos: `/efectos` en desarrollo.
 - **Letra:** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
 - **Habilidades con nombre:** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
@@ -56,6 +56,8 @@ aquí solo lo que siga importando.
 
 ### Escenarios 3D
 
+- **La mesa aclara lo muy brillante** (revelado ACES): un naranja de lava con algo de verde sale color crema. Bajar el verde, no el brillo.
+- **Por las juntas de las losas se ve lo que hay debajo:** lo que suba del suelo fuera de su casilla se recorta en `arrivalMatter.ts` (`vCell`).
 - **Cámara** en `y 6,7, z 8,8`, muy en picado: casi no hay cielo. Lo que queda más allá de `z ≈ -11` no se
   ve. El decorado visible está entre 6 y 12 de fondo y por debajo de 4 de alto. Hacer la cuenta antes de colocar.
 - El tablero es cuadrado: un anillo de decorado va por fuera de 5,2. Nunca en círculo completo (tapa al jugador).
@@ -88,6 +90,32 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 `BoardDrift.tsx` y `terrain/`. El eco de audio, por debajo de 0,5.
 
 ## Notas recientes (la más nueva arriba)
+
+### 1 de enero de 2027, Claude: cada pueblo entra en la mesa a su manera (guardado en local, sin publicar)
+
+- **Por qué:** lo marcó en el análisis y luego pidió entradas «muy realistas y bien trabajadas», «espectaculares». Antes había cuatro gestos para los treinta.
+- **Qué se ve:** la losa revienta y la carta sube de la lava (Furia), baja con alas y vidriera (Orden), el dragón abre el pergamino (Jade), el barco la
+  descuelga de un cabo (Corsarios)… Vale para unidades y comandantes, vengan de tu lado o del rival. Mítica, rara e Impulso suman lo suyo **dentro** de la
+  escena. Las estructuras siguen construyéndose como antes. La partida no espera: las losas se cierran mientras ya se juega (`ARRIVAL_END`).
+- **Dónde está:** `arrivalMotion.ts` mueve la carta; `arrivalSets.ts`, qué sale y cuándo (una entrada por pueblo); `arrivalModels.ts`, `arrivalShapes.ts` y
+  `arrivalVeils.ts`, las formas; `arrivalMatter.ts`, los materiales (piedra, agua, hielo, madera, fuego); `arrivalFloor.ts`, la losa que se rompe con su propio
+  dibujo; `arrivalStage.ts`, las ayudas para montar; `stageCast.ts` y `ArrivalScene.tsx` lo pintan. El humo es `humo-atlas-v1.webp` (300 KB), que se
+  rehace con `node tools/efectos/hornear-humo.mjs`.
+- **Verlas:** en `/efectos`, `window.efectos.llegadas(lista, duración)`.
+- **Ritmo:** en Normal la entrada dura 0,75 s (antes 0,44) y en Cinemático, 1,05.
+- **Comprobado:** fotos en la mesa de los treinta pueblos, a los tres tamaños, desde los dos lados y en la orilla; 131 pruebas propias (ninguna entrada se
+  parece a otra, todas se recogen y ninguna pasa de 52 dibujos). Fluidez igual que la publicada: mismos parones en la misma partida. 4.366 unitarias bien y 12 omitidas.
+  Falta la batería de navegador, que se pasa al acabar todo lo pedido.
+
+### 1 de enero de 2027, Claude: encargos del tráiler entregados, y lo que ha pedido después
+
+- **Orden que dio:** hechizo estrella de Fimbul, Jade y Marea; el primer clic que se atasca; tirar restos; partir el archivo de las reglas. Y de la lista del
+  chat: hechizos contra enemigos que no dejen apuntar a los tuyos, índice en Ajustes, y dos nombres repetidos y 24 textos largos. Cada uno, al acabar:
+  commit local y marca en la colección `hechos` del análisis con `web: false`.
+- **Tráiler** (la presentación de inicio): quiere más vídeo y menos imagen fija, pueblos que aún no salen, los tableros y una muestra de cómo se juega. Hay 26
+  encargos para Gemini con su imagen en `tools/local/gemini/tanda-2/` (no va a Git) y en [una página suya para copiarlos](https://claude.ai/artifact/LgiKAy5xg8bkcANJ3sGoAw).
+  La partida y el vuelo por los tableros los graba Claude del propio juego. Montaje: `tools/intro/clips.py`, `PLANOS` en `montaje.mjs` y `codifica.py`.
+  El rótulo dice «Veintiocho pueblos» y ya son treinta.
 
 ### 1 de enero de 2027, Claude: publicado todo, y el invitado ya puede sacar a su comandante (el arreglo, en local)
 
@@ -153,32 +181,6 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   no se mira a diario va plegado en puertas que se abren de una en una, la Galería va por páginas y hay un botón «Arriba». Un enlace como
   `/album#pasaporte` abre el suyo. Lo vigila `e2e/paginas-cortas.spec.ts`.
 - **Comprobado:** `e2e/mesa-ordenada.spec.ts` a los tres tamaños, pruebas de mazo, mano, avisos, frente y comandante, y fotos de cuatro mesas llenas.
-
-### 1 de enero de 2027, Claude: la flecha, la lanza y las garras, rehechas (publicado)
-
-- **Por qué:** en la auditoría el propietario marcó «Mejorar» en «Garra de ave» y «Flecha». Un águila arañaba con una zarpa de oso, y la flecha era un
-  palito pálido que se perdía sobre el mármol.
-- **Flechas y lanzas** (`archery.ts`, `ArrowStrike`, `Flight`): el arco se tensa entero y suelta. Cada pueblo tiene su arco, su flecha o su lanza, sacados de
-  su ilustración (15 arcos y 11 lanzas). La de Brahma llega en llamas, la de Fimbul se hace escarcha y «Lluvia de Flechas» cae del cielo.
-- **Garras:** las aves se lanzan en picado con alas y garfios y tiran de la carta (`birdModels.ts`, `TalonStrike`). Las fieras llevan su propio pelaje, el
-  cangrejo cierra la pinza, la mantis corta con dos guadañas y los caballos cocean (`pawModels.ts`, `WeaponStrikes`).
-- **Con qué araña cada carta:** `gripFor` en `attackStyle.ts` (zarpa, garra o pinza). Un arquero o una fiera nuevos usan lo de su pueblo si no se les da nada.
-- **Sin tirones:** los modelos se construyen a trocitos al abrir la partida; de golpe paraban la mesa 140 ms (`strikeWarmup.ts` da ahora recetas).
-- **Va igual de rápido que lo publicado** (misma partida en las dos versiones, 975×810, sus dos gráficas): 50–57 imágenes por segundo en reposo, 45–50 en el
-  turno del rival y 37–45 durante los golpes, con los mismos parones. Lo que baja en los golpes ya bajaba antes: es el duelo en grande.
-- **Comprobado:** fotos a 1366×768, 975×810 y 1920×1080, en duelo, en la mesa y con contragolpe; pruebas de golpes y las de efectos en el navegador.
-  Después, 4.195 unitarias (12 omitidas), compilación, estilo y la batería entera de navegador: 339 bien y 251 saltadas (dos fallaban por la propia prueba).
-- **Vídeos del antes y el después:** 40 nuevos, subidos a la página de efectos con su permiso. Lo votado sigue abajo como «antes».
-
-### 1 de enero de 2027, Claude: la serie de tres mazos, también entre dos personas (publicado)
-
-- Era la mitad que faltaba de H12. En la sala, si los dos marcan «Serie de tres mazos»: cada uno elige tres, prohíbe uno del otro (no se ve hasta que han
-  prohibido los dos) y dice con cuál sale. Al acabar cada partida se elige el siguiente en el propio resumen; con la serie ganada se puede abrir otra.
-- **Dónde:** lo que se pacta, en `multiplayer/lobby.ts` (`trioStep`, `agreeTrio`); la cuenta, en `store/duel.ts` (`trio`, `deckId`); quién se sienta con
-  qué, en `useNetworkSync.ts` (`seatDeck`: el anfitrión no deja jugar uno prohibido o ya ganado). Pantallas: `TrioRoom`, `DuelAftermath` y `TrioSeats`.
-- **La sala ya se prueba sola:** `e2e/helpers/localRooms.ts` es un servidor de salas de mentira y `e2e/serie-en-sala.spec.ts` junta dos navegadores en él,
-  sin internet ni gastar el Supabase gratuito. Sirve para probar cualquier otra cosa de la sala.
-- **Comprobado:** 66 unitarias de sala y series, y las tres de navegador de series. Sigue faltando una partida real entre dos ordenadores.
 
 ### 1 de enero de 2027, Claude: análisis a fondo del juego entero, terminado
 

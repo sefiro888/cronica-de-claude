@@ -22,7 +22,9 @@ export const PACE_LABELS: Readonly<Record<PresentationPace, { readonly name: str
  * golpe a 380 ms se leía como un parpadeo y no se sabía quién pegó a quién.
  * La contabilidad (robos, fuentes) no se toca para que el turno no se haga
  * pesado entre jugadas. La invocación sube a ×2,4 (~1 s) porque ahora es una
- * caída con aterrizaje: con ×1,35 la pieza tocaba suelo en un parpadeo.
+ * caída con aterrizaje: con ×1,35 la pieza tocaba suelo en un parpadeo. En
+ * Normal se queda en ×1,7 (~0,75 s): sin estirarla no daba tiempo a ver cómo
+ * llega cada pueblo.
  */
 const PACE_SCALE: Readonly<Record<PresentationPace, Partial<Record<AnimationEvent['type'], number>>>> = {
   cinematic: {
@@ -31,7 +33,7 @@ const PACE_SCALE: Readonly<Record<PresentationPace, Partial<Record<AnimationEven
   },
   // El propietario pidió un choque carta contra carta más lento (diciembre
   // de 2026): también en Normal el golpe se estira para poder seguirlo.
-  normal: { attack: 1.5, damage: 1.3, destroy: 1.45, 'nexus-damage': 1.5 },
+  normal: { attack: 1.5, damage: 1.3, destroy: 1.45, 'nexus-damage': 1.5, summon: 1.7 },
   fast: { attack: 0.75, damage: 0.75, destroy: 0.75, spell: 0.75, summon: 0.75, move: 0.8 },
 }
 

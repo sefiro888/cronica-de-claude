@@ -108,7 +108,8 @@ import { TraitFlourishes, type TraitFx } from './TraitFlourish'
 import { FactionFrame, type Standards } from './FactionFrame'
 import { LavaRiver } from './LavaRiver'
 import { MaterialEnvironment } from './MaterialEnvironment'
-import { ARRIVAL_LANDING, arrivalMotion } from './arrivalMotion'
+import { ARRIVAL_LANDING, arrivalMotion, arrivalStart } from './arrivalMotion'
+import { arrivalCue, Arrivals, poseBody } from './ArrivalScene'
 import { FACTION_BY_ID } from '../game/factions'
 import { scenarioMaterialForFloor } from './scenarioEnvironments'
 import { useVisualTimers } from './useVisualTimers'
@@ -972,10 +973,9 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   const presentation = useRef<Group>(null)
   const arrivalGroup = useRef<Group>(null)
   const label = useRef<HTMLDivElement>(null)
-  const arrivingSince = useRef<number | null>(null)
-  useEffect(() => {
-    arrivingSince.current = arrival && !reducedMotion ? performance.now() : null
-  }, [arrival, reducedMotion])
+  const heading = useRef<Group>(null)
+  // Quien juega de invitado ve la mesa del revés: sus propias piezas son las de 'ai'.
+  const approach = useMemo(() => arrivalCue(piece.position, mine, mine !== (piece.owner === 'player')), [piece.position, piece.owner, mine])
   const underglow = useRef<Mesh>(null)
   /** Lupa: al pasar el ratón la carta crece y se adelanta hacia la cámara. */
   const lupa = useRef<Group>(null)
@@ -1065,8 +1065,8 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
     if (livingArt) LIVING_ART_TIME.value = clock.elapsedTime
     const node = group.current
     if (!node) return
-    const pose = arrival && arrivingSince.current !== null && !reducedMotion && card
-      ? arrivalMotion(card.faction, Math.min(1, (performance.now() - arrivingSince.current) / Math.max(1, arrival.durationMs)), card.type === 'structure')
+    const pose = arrival && !reducedMotion && card
+      ? arrivalMotion(card.faction, Math.min(1, (performance.now() - arrivalStart(arrival.id)) / Math.max(1, arrival.durationMs)), card.type === 'structure', approach)
       : undefined
     const visible = reducedMotion || (!waiting && (pose?.visible ?? !arrival))
     if (presentation.current) presentation.current.visible = visible
@@ -1081,17 +1081,23 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       // F35: sin llegada en curso manda el gesto de reposo de su especie. Una
       // agotada, congelada o que se está leyendo de cerca se queda quieta.
       const idle = pose || reducedMotion || spent || frozen || hovered || hop.current ? STILL : idlePose(idleKind, clock.elapsedTime, idlePhase)
-      const rest = pose ? 1 : 1 - Math.exp(-delta * 7)
       const body = arrivalGroup.current
-      body.position.y = pose ? pose.height : MathUtils.lerp(body.position.y, idle.rise, rest)
-      if (pose) body.scale.setScalar(pose.scale)
-      else body.scale.set(1, MathUtils.lerp(body.scale.y, idle.stretch, rest), 1)
-      body.rotation.set(
-        pose ? pose.lean : MathUtils.lerp(body.rotation.x, idle.lean, rest),
-        pose ? pose.turn : MathUtils.lerp(body.rotation.y, idle.turn, rest),
-        pose ? 0 : MathUtils.lerp(body.rotation.z, idle.roll, rest),
-      )
+      if (pose && body.parent) {
+        // Mientras llega mira a la cámara sin amortiguar y desde fuera de su propio
+        // giro: si no, la carta deshacía las vueltas que le da su gesto.
+        const local = body.parent.worldToLocal(localCamera.copy(camera.position))
+        const angle = Math.atan2(local.x, local.z)
+        poseBody(body, pose, angle)
+        if (facing.current) facing.current.rotation.y = angle
+      } else {
+        const rest = 1 - Math.exp(-delta * 7)
+        body.position.set(0, MathUtils.lerp(body.position.y, idle.rise, rest), 0)
+        body.scale.set(1, MathUtils.lerp(body.scale.y, idle.stretch, rest), 1)
+        body.rotation.set(MathUtils.lerp(body.rotation.x, idle.lean, rest), MathUtils.lerp(body.rotation.y, idle.turn, rest), MathUtils.lerp(body.rotation.z, idle.roll, rest))
+      }
     }
+    // Hacia dónde mira y de quién es se dicen cuando ya está en su sitio.
+    if (heading.current) heading.current.visible = !pose || pose.labelOpacity > 0
     const speed = 8
     const lift = selected ? 0.3 : hovered ? 0.22 : 0.15
     const path = hop.current
@@ -1147,7 +1153,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
     // grupo exterior, el desplazamiento del golpe giraría con él y saldría
     // disparado en la dirección equivocada.
     const face = facing.current
-    if (face && face.parent) {
+    if (face && face.parent && !pose) {
       const local = face.parent.worldToLocal(localCamera.copy(camera.position))
       const wanted = Math.atan2(local.x, local.z)
       // Camino más corto: sin esto, cruzar ±PI da una vuelta entera de más.
@@ -1161,10 +1167,12 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
     if (contactShadow.current) {
       // La sombra vive en el mundo, fuera del giro y la elevación de la carta:
       // así tampoco se inclina al agotarse ni acompaña la embestida.
-      contactShadow.current.position.set(node.position.x, 0.103 + cellElevation, node.position.z + 0.04)
+      // La sigue si llega de lado, y no se ve mientras esté bajo tierra.
+      const stray = pose ? arrivalGroup.current?.position : undefined
+      contactShadow.current.position.set(node.position.x + (stray?.x ?? 0), 0.103 + cellElevation, node.position.z + 0.04 + (stray?.z ?? 0))
       const height = Math.max(0, node.position.y - cellElevation - 0.15 + (pose?.height ?? 0))
-      contactShadow.current.scale.setScalar(1 + height * 0.6)
-      ;(contactShadow.current.material as MeshBasicMaterial).opacity = 0.72 / (1 + height * 2)
+      contactShadow.current.scale.setScalar((1 + height * 0.6) * (pose?.scale ?? 1))
+      ;(contactShadow.current.material as MeshBasicMaterial).opacity = 0.72 / (1 + height * 2) * (pose ? MathUtils.clamp(1 + pose.height * 3, 0, 1) : 1)
     }
     if (plinth.current) {
       plinth.current.position.set(node.position.x, 0.15 + cellElevation, node.position.z)
@@ -1205,10 +1213,12 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       material.opacity = targetable && !reducedMotion ? 0.65 + Math.sin(clock.elapsedTime * 5.2) * 0.3
         : dying ? 0.5 + Math.sin(clock.elapsedTime * 4) * 0.35
         : empowered && !reducedMotion ? Math.max(base, 0.55 + Math.sin(clock.elapsedTime * 1.6) * 0.2) : base
+      if (pose) material.opacity *= pose.labelOpacity
     }
     if (readyRing.current) {
       const material = readyRing.current.material as MeshBasicMaterial
-      material.opacity = reducedMotion ? 0.32 : 0.24 + (Math.sin(clock.elapsedTime * 2.1) + 1) * 0.09
+      // Mientras la carta viene de camino no hay nadie en la casilla: el aro la esperaba en el suelo.
+      material.opacity = (reducedMotion ? 0.32 : 0.24 + (Math.sin(clock.elapsedTime * 2.1) + 1) * 0.09) * (pose?.labelOpacity ?? 1)
     }
     // Aturdida: chispas dando vueltas por encima, la señal de siempre para
     // «esta no va a poder pegar». Giran despacio y suben y bajan un poco.
@@ -1320,7 +1330,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
   // atacarla. No toca la carta, que se ve tal cual.
   return (
     <group ref={presentation} visible={reducedMotion || (!waiting && !arrival)}>
-      {card.type === 'unit' && <group position={[target.x, .13 + cellElevation, target.z]} rotation={[0, -Math.atan2(FACING_VECTORS[facingOf(piece)].y, FACING_VECTORS[facingOf(piece)].x), 0]}>
+      {card.type === 'unit' && <group ref={heading} position={[target.x, .13 + cellElevation, target.z]} rotation={[0, -Math.atan2(FACING_VECTORS[facingOf(piece)].y, FACING_VECTORS[facingOf(piece)].x), 0]}>
         <mesh position={[.46, 0, 0]} rotation={[0, 0, -Math.PI / 2]} raycast={() => null}>
           <coneGeometry args={[.09, .2, 3]} />
           <meshBasicMaterial color={mine ? '#ffe4a0' : '#ff827a'} side={DoubleSide} depthWrite={false} toneMapped={false} />
@@ -2252,6 +2262,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <FinalSnapshot active={terminal && !props.onFrame} won={props.state.winner === props.localPlayerId} delayMs={props.reducedMotion ? 200 : 1100} />
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
+      <Arrivals event={props.activeEvent} board={props.state.board} localPlayerId={props.localPlayerId}
+        elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {!props.photoMode && <ThreatArrows focus={props.threatFocus} board={props.state.board} nexusZ={nexusWorldZ} reducedMotion={props.reducedMotion} />}
       {!props.photoMode && <BoardLinks reach={props.reachFocus} supports={props.supports} board={props.state.board} nexusZ={nexusWorldZ} reducedMotion={props.reducedMotion} />}

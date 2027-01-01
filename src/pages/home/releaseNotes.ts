@@ -9,6 +9,10 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { date: '1 de enero de 2027', title: 'Cada pueblo entra a su manera', items: [
+    'Las criaturas de los treinta pueblos llegan a la mesa con su propia escena: la losa se abre y sube la lava, la raíz brota, el corsario baja de un cabo y el dragón de Jade despliega el pergamino.',
+    'Las míticas, las raras y las que tienen Impulso se notan desde que aparecen. Las estructuras se siguen construyendo hilada a hilada.',
+  ] },
   { date: '1 de enero de 2027', title: 'Se lee mejor y se entiende antes', items: [
     'Las cifras de cada carta van en sus esquinas de arriba, donde ninguna vecina las tapa: estallido para el Ataque, corazón para la Vida y escudo para las estructuras.',
     'El golpe final se ve una sola vez. Después, el resultado va por partes: lo mejor de la partida, lo que te llevas, lo nuevo y cómo fue.',
