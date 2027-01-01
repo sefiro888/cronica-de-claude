@@ -774,7 +774,7 @@
 .tagSeal { grid-row: 1 / span 2; }
 .tag .role { font-size: clamp(13px, 1.15vw, 18px); letter-spacing: .12em; }
 /* En una sola línea: «Infrecuente» bajaba a la segunda y la placa la cortaba. */
-.tag .owner { grid-column: 2; font-size: 9px; white-space: nowrap; letter-spacing: .01em; text-transform: none; }
+.tag .owner { grid-column: 2; font-size: min(calc(12px * var(--text-scale, 1)), max(12px, 1vw)); white-space: nowrap; letter-spacing: .01em; text-transform: none; }
 /* Si la placa es más ancha que la carta, crece hacia el centro: hacia fuera tapaba el panel de contexto. */
 .fighter[data-role='attacker'] .tag { justify-self: start; }
 .fighter[data-role='defender'] .tag { justify-self: end; }
@@ -783,6 +783,8 @@
 .outcome { display: flex; min-height: 36px; align-content: start; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; max-width: 100%; }
 .outcome > [data-family]:first-child:has(b) { width: 100%; }
 .outcome > [data-family] { max-width: 100%; }
+/* Es una sola palabra: con la letra muy grande se partía en «¡Contraataqu / e!». */
+.outcome > [data-keyword='contraataque'] { max-width: none; white-space: nowrap; }
 /* Quien dispara no embiste: retrocede al soltar. */
 .duel[data-ranged] .fighter[data-phase='clash'][data-role='attacker'] .cardWrap { animation: recoilRelease calc(var(--strike-loose, 200ms) / .42) ease-out both; }
 .duel[data-static], .duel[data-static] * { animation: none !important; transition: none !important; }
@@ -797,22 +799,24 @@
    al abrir la mano, así que la carta cede espacio antes que el resultado. */
 @media (min-width: 761px) {
   .duel { align-items: flex-start; padding-block: 8px; }
-  .duel:has(.outcome > :nth-child(2)) { --outcome-room: 24px; }
+  .duel:has(.outcome > :nth-child(2)) { --outcome-room: calc(184px * var(--text-scale, 1) - 160px); }
   /* Con tres avisos, 42px dejaba la placa de habilidad cortada 13px a
-     1366 × 768 (la e2e del remate solo pasaba si medía a mitad de animación). */
-  .duel:has(.outcome > :nth-child(3)) { --outcome-room: 62px; }
-  .duel:has(.outcome > :nth-child(4)) { --outcome-room: 90px; }
+     1366 × 768 (la e2e del remate solo pasaba si medía a mitad de animación).
+     Con la letra de 12 px como mínimo la placa pasó de 42 a 60 px de alto y
+     volvía a cortarse: el hueco crece con ella y, el doble de rápido que la
+     letra, con el ajuste del jugador, porque crecen a la vez marcador y placa. */
+  .duel:has(.outcome > :nth-child(3)) { --outcome-room: calc(240px * var(--text-scale, 1) - 160px); }
+  .duel:has(.outcome > :nth-child(4)) { --outcome-room: calc(268px * var(--text-scale, 1) - 160px); }
   .fighter {
     --pedestal-top: clamp(58px, calc((100cqh - 450px) * .32), 145px);
     grid-template: 47px auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
     margin-top: var(--pedestal-top);
     max-height: calc(100% - var(--pedestal-top));
   }
-  .fighter[data-rarity] .cardWrap > article { --card-width: min(13vw, 12rem, max(6rem, calc((100cqh - 252px - var(--outcome-room, 0px)) * .6667))); }
-  /* Al menos una placa entera (42 px más el relleno): con las cifras más
-     grandes del marcador (11 dic.) la fila bajaba a 43 px y la placa de
-     habilidad quedaba cortada 2 px a 1366 × 768. */
-  .fighter .traits { min-height: 50px; overflow: auto; padding: 3px; scrollbar-width: thin; pointer-events: auto; }
+  .fighter[data-rarity] .cardWrap > article { --card-width: min(13vw, 12rem, max(96px, calc((100cqh - 252px - var(--outcome-room, 0px)) * .6667))); }
+  /* Al menos una placa entera (60 px más el relleno): con menos, el marcador
+     de arriba se queda la fila y la habilidad sale partida a 1366 × 768. */
+  .fighter .traits { min-height: calc(68px * var(--text-scale, 1)); overflow: auto; padding: 3px; scrollbar-width: thin; pointer-events: auto; }
 }
 /* En la ventana estrecha el parte de combate llega hasta media carta: el aviso ocupa el hueco que queda a su izquierda. */
 @media (min-width: 761px) and (max-width: 1179px) { .skip { justify-self: start; max-width: 92px; padding-inline: 6px; border-radius: 9px; text-align: center; letter-spacing: 0; } }
@@ -891,8 +895,9 @@
 .deathSkull { width: 38px; height: 38px; animation: skullPulse 1.2s 900ms ease-in-out infinite alternate; }
 .deathSkull svg { width: 24px; height: 24px; }
 @keyframes skullPulse { to { box-shadow: 0 0 24px #ff4b3b, 0 0 4px #fff; } }
-.deathWords strong { font-size: 22px; letter-spacing: .12em; }
-.deathWords small { font: 700 13px/1.15 var(--display); color: #ffe0d6; max-width: 17em; }
+/* Con «Muy grande» el sello pasaba por debajo del parte de choque: la letra crece solo hasta donde cabe la columna. */
+.deathWords strong { font-size: min(calc(22px * var(--text-scale, 1)), max(22px, 1.62vw)); letter-spacing: .12em; }
+.deathWords small { font: 700 13px/1.15 var(--display); font-size: min(calc(13px * var(--text-scale, 1)), max(13px, 1.1vw)); color: #ffe0d6; max-width: 17em; }
 @media (prefers-reduced-motion: reduce) { .tickerOld, .ticker[data-lethal], .deathSkull { animation: none; } }
 :global([data-reduced-motion]) .tickerOld, :global([data-reduced-motion]) .ticker[data-lethal], :global([data-reduced-motion]) .deathSkull { animation: none; }
 .duel[data-reading] { pointer-events: auto; cursor: var(--cursor-press, pointer); }
