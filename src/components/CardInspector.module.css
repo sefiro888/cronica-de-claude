@@ -133,3 +133,6 @@
   .scroll { overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) { .backdrop, .scroll > *, .fullArtwork { animation: none; } .toolIcon { transition: none; } }
+/* El ajuste del juego vale igual que el de Windows: sin esto las reglas subían 16 px al abrir y el ratón se salía de la palabra que se quería leer. */
+.backdrop[data-reduced-motion], .backdrop[data-reduced-motion] .scroll > *, .backdrop[data-reduced-motion] .fullArtwork { animation: none; }
+.backdrop[data-reduced-motion] .toolIcon { transition: none; }

@@ -144,6 +144,7 @@ export function CardInspector({
   const { onPrevious, onNext } = navigation ?? {};
   const favoriteCards = usePreferences((s) => s.favoriteCards);
   const toggleFavoriteCard = usePreferences((s) => s.toggleFavoriteCard);
+  const reducedMotion = usePreferences((s) => s.reducedMotion);
   // El mundo de fondo y la descarga también llevan la lámina elegida.
   useCollection((s) => (card ? s.artVariants[card.id] : undefined));
   const isFavorite = card ? favoriteCards.includes(card.id) : false;
@@ -227,7 +228,7 @@ export function CardInspector({
   });
 
   return (
-    <div className={styles.backdrop} style={{ '--inspection-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties}>
+    <div className={styles.backdrop} data-reduced-motion={reducedMotion || undefined} style={{ '--inspection-accent': FACTION_BY_ID[card.faction].accentColor } as CSSProperties}>
       <InspectorWorld key={card.faction} card={card} />
       <div
         className={[styles.dialog, className].filter(Boolean).join(' ')}
