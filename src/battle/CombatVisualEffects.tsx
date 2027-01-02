@@ -81,26 +81,6 @@ export function PierceBeam({ from, nexus, tone, durationMs }: {
   )
 }
 
-/** B6 · Destello previo de aviso sobre el defensor cuando va a contraatacar. */
-export function CounterWarnFlash({ at, durationMs }: { readonly at: readonly [number, number]; readonly durationMs: number }) {
-  const clock = useEffectClock(durationMs)
-  const ring = useRef<Mesh>(null)
-  useFrame(() => {
-    const t = clock()
-    if (!ring.current) return
-    const p = clamp01(t / 0.45)
-    ring.current.visible = p > 0 && p < 1
-    ring.current.scale.setScalar(0.55 + p * 0.8)
-    ;(ring.current.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * p) * 0.85
-  })
-  return (
-    <mesh ref={ring} visible={false} position={[at[0], 0.14, at[1]]} rotation={[-Math.PI / 2, 0, 0]}>
-      <ringGeometry args={[0.38, 0.48, 28]} />
-      <meshBasicMaterial color="#ffe08a" transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-    </mesh>
-  )
-}
-
 /** B15 · Esquirlas cristalinas al romper Barrera o escudo de energía. */
 export function BarrierShatter({ at, durationMs }: { readonly at: readonly [number, number]; readonly durationMs: number }) {
   const clock = useEffectClock(durationMs)
@@ -232,7 +212,7 @@ export function ContagionSpores({ at, durationMs }: { readonly at: readonly [num
     group.current?.children.forEach((child, i) => {
       const a = seeds[i]! + t * 3.2
       child.visible = t < 1
-      child.position.set(Math.cos(a) * (0.28 + t * 0.2), 0.25 + t * 0.9, Math.sin(a) * (0.28 + t * 0.2))
+      child.position.set(Math.cos(a) * (0.28 + t * 0.2), 0.9 + t * 0.55, Math.sin(a) * (0.28 + t * 0.2))
       child.scale.setScalar(Math.max(0.01, (1 - t) * 0.9))
     })
   })

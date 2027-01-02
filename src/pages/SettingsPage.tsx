@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { DIFFICULTY_OPTIONS, usePreferences, type AiDifficulty, type BindableAction, type EffectsIntensity, type GraphicsQuality, type HintDelay, type ScenarioId, type UiTextScale } from '../store/preferences'
 import styles from './SettingsPage.module.css'
 import { BackupSection } from './settings/BackupSection'
+import { OfflineSection } from './settings/OfflineSection'
 import { PadSection } from './settings/PadSection'
 import { PlayersSection } from './settings/PlayersSection'
 import { OptionalRulesSection } from './settings/OptionalRulesSection'
@@ -262,6 +263,7 @@ export function SettingsPage() {
         </section>
         <PadSection />
         <PlayersSection />
+        <OfflineSection />
         <BackupSection />
       </div>
       </div>

@@ -25,4 +25,4 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Sala real entre dos ordenadores | Nadie la ha probado con las reglas nuevas |
 | Ideas H1–H30 e I1–I30 | [Lista](IDEAS-FUTURAS-2026-12-25.md). Hechas H11, H12, H21, I3, I6, I7, I12 e I14; las demás, sin elegir |
 | Cien ideas del 1 de enero | Se las pasó Claude por el chat. Se apuntan solo las que elija |
-| Publicar lo nuevo | En local y a falta de su permiso: que el invitado de una sala pueda sacar a su comandante, las entradas de los treinta pueblos los tres hechizos que barren la mesa, los 25 efectos rehechos, el primer clic sin parón, el índice de Ajustes y los nombres y textos de cartas |
+| Publicar lo nuevo | En local y a falta de su permiso: que el invitado de una sala pueda sacar a su comandante, las entradas de los treinta pueblos, los tres hechizos que barren la mesa, los 25 efectos rehechos, el primer clic sin parón, el índice de Ajustes y los nombres y textos de cartas |

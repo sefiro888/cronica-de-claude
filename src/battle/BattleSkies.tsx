@@ -4,7 +4,7 @@ import { AdditiveBlending, BufferGeometry, Color, DoubleSide, Float32BufferAttri
 import type { AmbientLight, Group, HemisphereLight, WebGLRenderer, Mesh, MeshBasicMaterial, Points, PointsMaterial } from 'three'
 import type { AnimationEvent } from '../game'
 import type { GraphicsQuality, ScenarioId } from '../store/preferences'
-import { creatureKind, damageKind } from './creatureFx'
+import { creatureKind } from './creatureFx'
 import { gridToWorldX, gridToWorldZ } from './grid/gridCoordinates'
 import { useBattleStrain } from './scenarios/BattleClimate'
 import { glowTexture, rainTexture, type BoardTileStyle } from './textures'
@@ -233,7 +233,7 @@ interface Scar {
   readonly id: string
   readonly x: number
   readonly z: number
-  readonly kind: 'burn' | 'frost' | 'crater' | 'stain' | 'ooze' | 'step'
+  readonly kind: 'frost' | 'crater' | 'stain' | 'ooze' | 'step'
   readonly turn: number
   readonly rotation: number
 }
@@ -243,7 +243,6 @@ const SCAR_TURNS = 4
 const SCAR_LIMIT = 40
 
 const SCAR_LOOK: Readonly<Record<Scar['kind'], { readonly color: string; readonly size: number; readonly glow?: boolean }>> = {
-  burn: { color: '#1a0f08', size: 0.95 },
   frost: { color: '#bfeaff', size: 0.9, glow: true },
   crater: { color: '#2a221a', size: 1.05 },
   stain: { color: '#4a0f0c', size: 0.7 },
@@ -255,9 +254,10 @@ const SCAR_LOOK: Readonly<Record<Scar['kind'], { readonly color: string; readonl
 let scarId = 0
 
 /**
- * Marcas que la batalla deja en las losas: quemaduras del fuego, escarcha
- * del hielo, cráteres de los mazazos y manchas donde cayó una criatura. Se
- * borran poco a poco en unos turnos para no ensuciar el tablero para siempre.
+ * Marcas que la batalla deja en las losas: escarcha donde se congela y manchas
+ * donde cayó una criatura. Se borran poco a poco en unos turnos para no ensuciar
+ * el tablero para siempre. Un golpe no marca: que a la carta le apareciera algo
+ * a los pies se confundía con una entrada (2 ene.).
  */
 function BattleScars({ event, turn }: { event?: AnimationEvent; turn: number }) {
   const [scars, setScars] = useState<readonly Scar[]>([])
@@ -268,9 +268,6 @@ function BattleScars({ event, turn }: { event?: AnimationEvent; turn: number }) 
     const at = event.type === 'move' && event.from ? event.from : event.to
     if (event.type === 'move' && event.from) {
       kind = 'step'
-    } else if (event.type === 'damage') {
-      const damage = damageKind(event)
-      kind = damage === 'fire' ? 'burn' : damage === 'ice' ? 'frost' : damage === 'poison' ? 'ooze' : (event.amount ?? 0) >= 4 ? 'crater' : undefined
     } else if (event.type === 'destroy') {
       const creature = creatureKind(event.cardId)
       kind = creature === 'flesh' ? 'stain' : creature === 'plant' ? 'ooze' : 'crater'

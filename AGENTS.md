@@ -86,6 +86,7 @@ Los cambios se suben **solo** a `origin` (`sefiro888/cronica-de-claude`). El rep
 - En el Atlas, los treinta pueblos ocupan un espacio parecido (31 dic.).
 - No publicar cambios nuevos sin que él lo autorice (31 dic.). Se guarda en local y se le pregunta.
 - Cada ataque y hechizo se ve como lo que es: el rayo, rayo; el fuego, fuego (1 ene.). Y cada pueblo lleva su propia versión: el fuego de Furia no es el de los Genios.
+- Al recibir un golpe no sale nada del suelo: se confunde con la entrada de una carta. Lo que luce es la cifra con su símbolo (2 ene.).
 - El golpe final se ve una sola vez: nada se repite solo antes de la pantalla de resultado (1 ene.). Para volver a verlo, su botón.
 - Ningún ataque a cualquier distancia (el alcance máximo hoy es 3).
 - No equilibrar abaratando criaturas: se arregla el mazo o la IA.

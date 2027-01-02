@@ -39,7 +39,6 @@ import {
   BarrierShatter,
   ChallengeFrostSpark,
   ContagionSpores,
-  CounterWarnFlash,
   DuelLink,
   GraveSmoke,
   HasteRing,
@@ -513,11 +512,11 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       // disparo se ve aquí y el estallido espera a que llegue.
       const shot = reducedMotion ? undefined : structureShot(event)
       // Lo que le pasa a la carta (arder, helarse, astillarse) sale en `Moments.tsx`,
-      // que no se corta al acabar el suceso. Aquí queda la firma del pueblo que pega.
+      // que no se corta al acabar el suceso. La firma del pueblo (aro en la losa y
+      // motas que suben) salía también aquí y es la misma de la entrada: un golpe se
+      // confundía con una carta recién llegada (2 ene.).
       const burst = (
         <>
-        {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="hit" durationMs={event.durationMs} />}
-        {!reducedMotion && event.retaliation && <CounterWarnFlash at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {!reducedMotion && (event.effectId?.includes('plaga') || event.effectId?.includes('infect')) && <ContagionSpores at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {/* Contraataque visible (V26): quien defiende responde con lo suyo, el mismo
             mordisco o tajo con que atacaría. Toca casi al empezar porque el daño ya está puesto. */}

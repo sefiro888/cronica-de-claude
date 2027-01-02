@@ -6,7 +6,7 @@ import type { FactionId } from '../game'
 import { glowTexture, type GlowTint } from './textures'
 
 /**
- * Firma de cada facción: al invocar, al golpear y al morir sale su motivo
+ * Firma de cada facción: al invocar y al morir (nunca al recibir un golpe) sale su motivo
  * propio, encima de los efectos generales. Así una partida de Plaga contra
  * Olimpo no se parece a una de Forja contra Marea aunque las cartas hagan lo
  * mismo: esporas verdes frente a chispas doradas, agua frente a yunque.
@@ -57,12 +57,12 @@ export const FACTION_MOTIF: Readonly<Record<FactionId, Motif>> = {
   licantropos: { color: '#8a5ad8', accent: '#d8c2ff', texture: 'shadow', motion: 'swirl', glow: true },
 }
 
-const COUNT: Readonly<Record<'summon' | 'hit' | 'death', number>> = { summon: 14, hit: 9, death: 18 }
+const COUNT: Readonly<Record<'summon' | 'death', number>> = { summon: 14, death: 18 }
 
 export function FactionSignature({ at, faction, mode, durationMs }: {
   at: readonly [number, number]
   faction?: FactionId
-  mode: 'summon' | 'hit' | 'death'
+  mode: 'summon' | 'death'
   durationMs: number
 }) {
   const motif = faction ? FACTION_MOTIF[faction] : undefined

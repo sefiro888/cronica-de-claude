@@ -1,6 +1,6 @@
 import * as prop from './arrivalModels'
 import { into, lerp, out, ramp, soft, spring, swell } from './arrivalMotion'
-import { around, chance, cloud, dust, flash, hold, lamp, scatter, solid, sparks, spread, TAU, veil, wave, type Part } from './arrivalStage'
+import { around, chance, cloud, dust, flash, hold, lamp, scatter, solid, sparks, spread, TAU, veil, type Part } from './arrivalStage'
 import * as v from './arrivalVeils'
 import * as m from './momentModels'
 
@@ -37,7 +37,7 @@ type Spot3 = readonly [x: number, y: number, z: number]
 
 // --- Guardia -----------------------------------------------------------------
 
-/** Tres escudos que se plantan hombro con hombro, paran el golpe y aguantan. */
+/** Tres escudos que se cierran hombro con hombro, paran el golpe y aguantan. Llegan por el aire: saliendo de la losa parecía que entraba una carta. */
 const guard = ({ dx, dz, duel }: TraitCue): readonly Part[] => {
   // Siempre algo de cara a quien mira: de perfil, el muro era una raya.
   const face = Math.atan2(-dx, Math.max(-dz, 0) + 0.80), c = Math.cos(face), s = Math.sin(face), big = duel ? 1.06 : 1.22
@@ -48,23 +48,20 @@ const guard = ({ dx, dz, duel }: TraitCue): readonly Part[] => {
     // El golpe lo empuja hacia atrás y el que está detrás aprieta el hombro.
     const back = (0.15 - 0.05 * Math.abs(side)) * swell(t, GUARD_HIT, GUARD_HIT + 0.26) + 0.012 * Math.sin(t * 90) * (1 - ramp(t, GUARD_HIT, GUARD_HIT + 0.3)) * (t > GUARD_HIT ? 1 : 0)
     const along = side * 0.43 * big, deep = -0.12 * Math.abs(side) - back
-    return [[mid[0] + along * c + deep * s, lerp(-1.05 * big, 0.01, up), mid[2] - along * s + deep * c], face + side * 0.34, up]
+    return [[mid[0] + along * c + deep * s, lerp(0.62, 0.01, Math.min(1, up)), mid[2] - along * s + deep * c], face + side * 0.34, up]
   }
   const front = (out_: number, y: number): Spot3 => [mid[0] + out_ * s, y, mid[2] + out_ * c]
   const plates = (model: () => ReturnType<typeof m.shieldModel>, matter: 'steel' | 'gold') => solid(model, matter, (t, i, p) => {
     const [[x, y, z], yaw, up] = stand(t, i)
-    if (up > 0.02) p.at(x, y, z).turn(yaw, -0.05 + 0.10 * swell(t, GUARD_HIT, GUARD_HIT + 0.22)).size(big * (i ? 0.92 : 1))
+    if (up > 0.02) p.at(x, y, z).turn(yaw, -0.05 + 0.10 * swell(t, GUARD_HIT, GUARD_HIT + 0.22)).size(big * (i ? 0.92 : 1) * (0.4 + 0.6 * up))
   }, { count: 3, made: { along: 'y', tweak: { own: 0.42, tone: 0.16, rim: 0.34 } } })
   return [
     plates(m.shieldModel, 'steel'),
     plates(m.shieldRimModel, 'gold'),
-    // Al clavarse levantan polvo, uno detrás de otro.
-    ...[0, 1, 2].map((i) => dust(['#a89878', '#86795f', '#cbbfa6'], { count: 6, at: 0.10 + i * 0.05, reach: 0.34, alpha: 0.8, size: 0.50, x: mid[0] + [0, -1, 1][i]! * 0.43 * c, z: mid[2] - [0, -1, 1][i]! * 0.43 * s })),
     // La luz de la orden recorre el muro cuando recibe.
     veil(m.honeyVeil, { solid: 0.55 }, (t, _i, p) => { const [x, , z] = front(0.06, 0); p.at(x, MID * big, z).turn(face, -0.05).size(1.25 * big, 1.1 * big, 1).ink('#5f9cff').fade(1.5 * (1 - soft(ramp(t, GUARD_HIT + 0.06, GUARD_HIT + 0.5)))) }, { order: 8, reveal: (t) => (t < GUARD_HIT ? 0 : ramp(t, GUARD_HIT, GUARD_HIT + 0.20) * 1.25) }),
     veil(m.burstVeil, { solid: 0.7 }, (t, i, p) => { const u = ramp(t, GUARD_HIT, GUARD_HIT + 0.26 + i * 0.05), [x, , z] = front(0.24 + i * 0.03, 0); if (u > 0 && u < 1) p.at(x, MID * big, z).face(0.3 + i * 0.6).size((i ? 0.5 : 0.86) * (0.45 + 0.8 * out(u))).fade((i ? 2.6 : 1.7) * (1 - u)) }, { count: 2, order: 9 }),
     sparks({ count: 62, from: GUARD_HIT, until: GUARD_HIT + 0.05, life: 0.62, inks: ['#fff6dc', '#ffc860', '#ff9228'], alpha: 2.4, solid: 0.55, start: (i) => front(0.22, MID * big + spread(i, 1) * 0.10), go: (i) => { const a = spread(i, 2) * 1.5, far = 0.5 + 0.9 * chance(i, 3); return [(s * Math.cos(a) + c * Math.sin(a)) * far, 0.25 + 1.1 * chance(i, 4), (c * Math.cos(a) - s * Math.sin(a)) * far * 0.8] }, pull: 1.9, wide: 0.018, long: 0.070, order: 9 }),
-    wave('#8fb8ff', { at: GUARD_HIT, reach: 1.1, alpha: 0.8, count: 2 }),
     lamp('#7fb0ff', 2.8, (t) => 0.5 * hold(t, 0.05, 0.25, 0.9, 1.4) + (t > GUARD_HIT ? 1.8 * Math.pow(1 - ramp(t, GUARD_HIT, GUARD_HIT + 0.5), 2) : 0)),
   ]
 }
@@ -94,7 +91,6 @@ const shield = ({ dx, dz }: TraitCue): readonly Part[] => {
     veil(m.coldBurstVeil, { solid: 0.6 }, (t, i, p) => { const at = i ? BREAK : 0.02, u = ramp(t, at, at + 0.30), [x, y, z] = world(0, MID, 0.50); if (u > 0 && u < 1) p.at(x, y, z).face(i * 0.8).size((i ? 1.15 : 0.62) * (0.45 + 0.8 * out(u))).ink(i ? '#8fe0ff' : '#ffffff').fade(2.0 * Math.pow(1 - u, 1.2)) }, { count: 2, order: 9 }),
     scatter(prop.iceShardModel, 20, { at: BREAK, size: 0.40, reach: 0.95, leap: 1.10, rest: 0.05, gone: 1.35, from: [0.26, 0.45, 0.30], lean: [-dx * 0.5, 0.3], matter: 'crystal', made: { tweak: { clear: 0.6, own: 0.5 } }, shade: false }),
     sparks({ count: 54, from: BREAK, until: BREAK + 0.05, life: 0.70, inks: ['#ffffff', '#9fe6ff', '#4cb8ff'], alpha: 2.1, solid: 0.5, start: (i) => { const [x, y] = CELLS[i % CELLS.length]!; return world(x, MID + y, 0.34) }, go: (i) => { const [x, y] = CELLS[i % CELLS.length]!, k = 1.1 + 1.3 * chance(i, 7); return world(x * k * 1.6, y * k * 1.2 + 0.25, 0.4 * chance(i, 8)) }, pull: 0.9, wide: 0.018, long: 0.046, order: 9 }),
-    wave('#8fdcff', { at: 0.02, reach: 1.0, alpha: 0.8 }),
     lamp('#7fd8ff', 2.6, (t) => 1.3 * hold(t, 0, 0.05, 0.10, 0.32) + (t > BREAK ? 1.9 * Math.pow(1 - ramp(t, BREAK, BREAK + 0.5), 2) : 0)),
   ]
 }

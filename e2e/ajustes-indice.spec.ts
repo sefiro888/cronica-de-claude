@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const PARTS = ['Sonido', 'Gráficos', 'Reglas', 'Ritmo', 'Mando', 'Jugadores', 'Copia'] as const
+const PARTS = ['Sonido', 'Gráficos', 'Reglas', 'Ritmo', 'Mando', 'Jugadores', 'Sin internet', 'Copia'] as const
 
 /** Ajustes son ochenta opciones en siete pantallas: el índice tiene que llevar a cada parte y no perderse de vista. */
 for (const [width, height] of [[1920, 1080], [1366, 768], [975, 810]] as const) {

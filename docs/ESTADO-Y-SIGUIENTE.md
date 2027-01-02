@@ -24,6 +24,8 @@ aquí solo lo que siga importando.
   El proyecto «proyecto nexo» es de otro juego: no tocarlo.
 - **Efectos:** cada ataque y hechizo se ve como lo que es, con la versión de su pueblo, en la mesa y en grande. Cada pueblo entra en la mesa con su
   propia escena y tiene su hechizo estrella; tres barren la mesa entera. Para verlos: `/efectos` en desarrollo.
+- **Golpes:** nada brota de la losa. Sale la cifra con un sello que dibuja lo que ha pegado (espada, zarpa, cuernos, bala, rayo…), pintados en `damageArt.ts`.
+- **Sin internet:** Ajustes → «Jugar sin internet» guarda el juego entero en el aparato (379 MB) para jugar contra la IA sin conexión.
 - **Letra:** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
 - **Habilidades con nombre:** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
@@ -54,6 +56,9 @@ aquí solo lo que siga importando.
 - No liberar una geometría compartida a mitad de carga: hace desaparecer objetos.
 - Las pruebas de navegador pueden fallar por lentitud con la batería entera: repetir en solitario. Si fallan igual, probar con un servidor recién
   arrancado: tras editar código, importar `/src/store/match.ts` a secas abre otra partida, no la de la pantalla (usar `matchStoreUrl`).
+
+- **Sin conexión, un archivo que falte rompe la partida entera** (el fondo del escenario lanza un error). Una carpeta nueva en `public/assets` tiene que
+  entrar en `KEPT` (`vite/offlineList.ts`); lo vigila su prueba. Para comprobarlo de verdad: compilar y cortar la red, porque en desarrollo no hay trabajador.
 
 ### Escenarios 3D
 
@@ -92,13 +97,26 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 2 de enero de 2027, Claude: los golpes ya no levantan el suelo, cifras nuevas y jugar sin internet
+
+- **Golpes (lo pidió él):** al recibir daño salían de la losa polvo, grietas, charcos, cristales, un cráter y el mismo aro de pueblo que al entrar una
+  carta, y parecía que llegaba otra. Fuera todo eso: lo que pasa, pasa sobre la carta (`hitScenes.ts`, `matterScenes.ts`, `traitScenes.ts`). La firma del
+  pueblo (`FactionSignature`) queda solo para entrar y morir, y `BattleScars` ya no marca la losa con un golpe.
+- **Cifra y símbolo:** se pintan en lienzo (`damageArt.ts`): 29 sellos de esmalte con el arma o el elemento que se ha visto pegar y una cifra de metal a
+  juego. La de antes, con letra de la página, salía negra en el veneno y borrosa en el hielo. El contraataque sale al costado de su carta para no montarse
+  con el golpe. Para verlos juntos: `node tools/local/hoja-sellos.mjs salida.png` con el servidor en 4191.
+- **Sin internet:** se iba de viaje en avión y quería jugar en la tablet. Sin conexión, abrir un escenario nunca visto rompía la partida. Ahora hay un
+  botón en Ajustes que lo guarda todo (`OfflineSection.tsx`, `offlineCopy.ts`, `vite/offlineList.ts`), y la letra propia también se guarda al instalar.
+  Probado cortando la red: portada, siete páginas y cuatro partidas sin un solo archivo que falte. En una tablet de verdad no se ha probado, y «solo para
+  PC» sigue en pie: no se adapta nada a pantallas táctiles.
+
 ### 2 de enero de 2027, Claude: hechizos contra enemigos, índice en Ajustes y cartas más claras (guardado en local, sin publicar)
 
 Son los números 10, 20 y 26 que pidió.
 
 - **Hechizos:** once decían «una unidad enemiga» y dejaban señalar a una tuya (diez que congelan y «Cazadores tras la Niebla»). Ya solo se iluminan las
   enemigas. En los datos, `freeze` lleva ahora `target: 'enemy-piece'`. «Prisión Glacial» dice «una unidad» a secas y sigue valiendo para todas.
-- **Ajustes:** índice fijo a la izquierda con sus siete partes (`SettingsIndex.tsx`). Marca en cuál estás y baja hasta la que pulses.
+- **Ajustes:** índice fijo a la izquierda con sus partes (`SettingsIndex.tsx`). Marca en cuál estás y baja hasta la que pulses.
 - **Nombres:** el «Portador del Gran Escudo» de los Minotauros pasa a ser «Portaescudo del Laberinto», y la «Esencia de Ámbar» de Kalevala, «Esencia de los
   Lagos». Los números internos no cambian: los mazos y colecciones guardados siguen valiendo.
 - **Textos:** 24 cartas pasaban de 200 letras (23 licántropos y «La estrella que cae»). Dicen lo mismo en unas 130–180.

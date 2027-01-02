@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePreferences } from '../../store/preferences'
 import styles from '../SettingsPage.module.css'
 
-/** Las siete partes de Ajustes, en el orden en que salen. */
+/** Las ocho partes de Ajustes, en el orden en que salen. */
 export const SETTINGS_SECTIONS = [
   { id: 'sonido', label: 'Sonido' },
   { id: 'graficos', label: 'Gráficos' },
@@ -10,6 +10,7 @@ export const SETTINGS_SECTIONS = [
   { id: 'ritmo', label: 'Ritmo' },
   { id: 'mando', label: 'Mando' },
   { id: 'jugadores', label: 'Jugadores' },
+  { id: 'viaje', label: 'Sin internet' },
   { id: 'copia', label: 'Copia' },
 ] as const
 
@@ -28,7 +29,7 @@ const currentSection = (picked: string): string => {
   }, SETTINGS_SECTIONS[0].id as string)
 }
 
-/** Índice fijo al lado: son ochenta opciones en siete pantallas de alto y había que bajar a ciegas. */
+/** Índice fijo al lado: son ochenta opciones en ocho pantallas de alto y había que bajar a ciegas. */
 export function SettingsIndex() {
   const reducedMotion = usePreferences((state) => state.reducedMotion)
   const [current, setCurrent] = useState<string>(SETTINGS_SECTIONS[0].id)

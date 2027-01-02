@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { generatedPages } from './vite/generatedPages.ts'
+import { KEPT, offlineList } from './vite/offlineList.ts'
 import { readableText } from './vite/readableText.ts'
 
 /** Fecha y commit de la compilación: con ellos se sabe qué versión tenía delante quien manda un informe. */
@@ -20,6 +21,7 @@ export default defineConfig({
   plugins: [
     react(),
     generatedPages(),
+    offlineList(),
     VitePWA({
       registerType: 'autoUpdate',
       // El icono de commander ya sirve de logo; el manifest usa rutas
@@ -44,34 +46,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // El "shell" de la app (JS/CSS/HTML) se precachea al instalar. El arte
-        // de las 90 cartas y el GLB del escenario NO se precachean de
-        // entrada (sumarían varios MB a la instalación); en su lugar se
-        // cachean bajo demanda la primera vez que se ven (runtimeCaching más
-        // abajo), así que tras jugar unas partidas el offline es cada vez
-        // más completo sin penalizar la primera visita.
-        globPatterns: ['**/*.{js,css,html}'],
-        runtimeCaching: [
-          {
-            // Las miniaturas aparte: con su propio cupo caben todas las cartas del juego.
-            urlPattern: /\/assets\/cards\/art-mini\/.*\.webp$/,
-            handler: 'CacheFirst',
-            options: { cacheName: 'game-mini', expiration: { maxEntries: 2500, maxAgeSeconds: 60 * 60 * 24 * 90 } },
-          },
-          {
-            urlPattern: /\/assets\/cards\/(?:art|frames|variantes)\/.*\.(webp|svg|png)$/,
-            handler: 'CacheFirst',
-            options: { cacheName: 'game-art', expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 } },
-          },
-          {
-            // El campo entero (F55): sin obstáculos, suelos ni sonidos, una
-            // partida sin conexión se jugaba sobre un tablero a medio hacer.
-            // El vídeo de apertura no entra: pesa cien megas y se pide a trozos.
-            urlPattern: /\/assets\/(?:scenarios|terrain|obstacles|nexus|basis|interface|commanders|territorios|essences|factions|icons|audio)\/.*\.(webp|svg|png|jpg|glb|ktx2|wasm|js|ogg|mp3|json)$/,
-            handler: 'CacheFirst',
-            options: { cacheName: 'game-field', expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 90 } },
-          },
-        ],
+        // El esqueleto (código, estilos y letra) se guarda al instalar. Las láminas
+        // y el campo no: se guardan según se ven, o todos de golpe desde Ajustes →
+        // «Jugar sin internet». La letra faltaba aquí y sin conexión salía otra.
+        globPatterns: ['**/*.{js,css,html,woff2,wasm}', 'offline.json'],
+        runtimeCaching: KEPT.map(({ cacheName, urlPattern, maxEntries }) => ({
+          urlPattern,
+          handler: 'CacheFirst' as const,
+          // Sin `ignoreVary`, lo guardado al pedirlo de una forma no valía al pedirlo de otra: el fondo estaba en el aparato y el tablero no lo encontraba.
+          options: { cacheName, matchOptions: { ignoreVary: true }, expiration: { maxEntries, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+        })),
       },
     }),
   ],

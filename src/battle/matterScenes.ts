@@ -1,7 +1,7 @@
 import type { FactionId } from '../game'
 import * as prop from './arrivalModels'
 import { into, lerp, out, ramp, soft, spring, swell } from './arrivalMotion'
-import { around, chance, cloud, flames, flash, hold, lamp, litCard, solid, sparks, spread, TAU, veil, wave, type Part } from './arrivalStage'
+import { around, chance, cloud, flames, flash, hold, lamp, litCard, solid, sparks, spread, TAU, veil, type Part } from './arrivalStage'
 import * as v from './arrivalVeils'
 import type { ElementKind } from './elements'
 
@@ -54,7 +54,7 @@ const GRAINS = ['#fff0c8', '#8a5c26', '#e8c184', '#6e4518', '#d9a860']
 
 /**
  * Una tormenta en miniatura: el aire arrastra la arena a ras, llega como un muro
- * revuelto, gira alrededor de la carta arañándola y deja un montón a sus pies.
+ * revuelto, gira alrededor de la carta arañándola y se va.
  */
 const sand = (cue: MatterCue): readonly Part[] => {
   const { at, tilt, run, side, jet } = pathOf(cue), { weight: w, duel, light, dx, dz } = cue, hit = jet ? MATTER_HIT : 0.06, half = light ? 0.5 : 1
@@ -76,19 +76,18 @@ const sand = (cue: MatterCue): readonly Part[] => {
     // Llega y revienta contra la carta: se abre a los lados y sube por encima.
     cloud('dust', { count: many(20), from: hit, until: hit + 0.18, life: 0.46, size: [0.20, 0.70 + 0.3 * w], inks: SANDS, alpha: 0.62, order: 8, start: (i) => [spread(i, 21) * 0.34, 0.12 + 0.80 * chance(i, 22), 0.20], go: (i) => { const a = (i / many(20)) * TAU; return [Math.cos(a) * 0.72 + dx * 0.20, 0.10 + 0.42 * Math.max(0, Math.sin(a)), 0.10 + dz * 0.20] } }),
     sparks({ count: many(150), from: hit - 0.02, until: hit + 0.34, life: 0.62, inks: GRAINS, alpha: 1.5, solid: 0.95, start: (i) => [spread(i, 23) * 0.36, 0.15 + 0.85 * chance(i, 24), 0.20], go: (i) => [-dx * (0.25 + 0.55 * chance(i, 25)) + spread(i, 26) * 0.75, 0.30 + 0.85 * chance(i, 27), 0.25 * spread(i, 28) - dz * 0.3], pull: 1.9, wide: 0.020, long: 0.032, order: 9 }),
-    // El remolino que la envuelve; por detrás pasa tapado por ella.
-    veil(v.vortexVeil, { solid: 0.92, grain: [6, 20], drift: [3.6, 0.6], bite: 1 }, (t, i, p) => {
-      const grown = out(ramp(t, hit - 0.04, hit + 0.22)), loose = ramp(t, hit + 0.34, hit + 0.72), wide = (i ? 0.50 : 0.66) * (0.5 + 0.5 * grown) * (1 + 0.5 * loose)
-      if (grown > 0.02 && loose < 1) p.at(0, 0.02, 0.02).turn(-t * (i ? 15 : 21) + i * 2).size(wide, (i ? 0.72 : 0.60) * grown, wide * 0.9).fade(0.80 * (1 - loose) * grown)
-    }, { count: 2, order: 6 }),
-    // El montón que le queda en los pies, con sus rizos, y que el aire se va llevando.
-    solid(prop.duneModel, 'sand', (t, _i, p) => { const k = spring(ramp(t, hit + 0.04, hit + 0.34)); if (k > 0.02) p.at(-dx * 0.05, duel ? -0.03 : 0, 0.10).turn(dx < 0 ? Math.PI * 0.9 : 0.1).size(0.62 * k * (1 + 0.15 * w), 0.78 * k * (1 - 0.35 * soft(ramp(t, 1.1, 1.5))), 0.34 * k).ink('#d2a468') }, { worn: (t) => ramp(t, 1.16, 1.54), shade: !duel }),
+    // En la mesa, ni remolino desde la losa ni montón a los pies: un golpe no puede parecer una carta que entra (2 ene.).
+    ...(duel ? [
+      // El remolino que la envuelve; por detrás pasa tapado por ella.
+      veil(v.vortexVeil, { solid: 0.92, grain: [6, 20], drift: [3.6, 0.6], bite: 1 }, (t, i, p) => {
+        const grown = out(ramp(t, hit - 0.04, hit + 0.22)), loose = ramp(t, hit + 0.34, hit + 0.72), wide = (i ? 0.50 : 0.66) * (0.5 + 0.5 * grown) * (1 + 0.5 * loose)
+        if (grown > 0.02 && loose < 1) p.at(0, 0.02, 0.02).turn(-t * (i ? 15 : 21) + i * 2).size(wide, (i ? 0.72 : 0.60) * grown, wide * 0.9).fade(0.80 * (1 - loose) * grown)
+      }, { count: 2, order: 6 }),
+      // El montón que le queda en los pies, con sus rizos, y que el aire se va llevando.
+      solid(prop.duneModel, 'sand', (t, _i, p) => { const k = spring(ramp(t, hit + 0.04, hit + 0.34)); if (k > 0.02) p.at(-dx * 0.05, -0.03, 0.10).turn(dx < 0 ? Math.PI * 0.9 : 0.1).size(0.62 * k * (1 + 0.15 * w), 0.78 * k * (1 - 0.35 * soft(ramp(t, 1.1, 1.5))), 0.34 * k).ink('#d2a468') }, { worn: (t) => ramp(t, 1.16, 1.54), shade: false }),
+    ] : []),
     sparks({ count: many(54), from: hit + 0.30, until: 1.34, life: 0.30, inks: GRAINS, alpha: 1, solid: 0.95, start: (i) => [spread(i, 31) * 0.46, 0.04 + 0.26 * chance(i, 32), 0.22], go: (i) => [dx * (0.3 + 0.4 * chance(i, 33)) + 0.1, 0.05 + 0.12 * chance(i, 34), 0.05], pull: 0.15, wide: 0.017, long: 0.030, order: 8 }),
-    ...(duel ? [] : [
-      // En la losa, una lengua de arena desde donde salió.
-      veil(v.sandVeil, { solid: 0.95, grain: [9, 5], drift: [0.3, 0.5], bite: 0.6 }, (t, i, p) => { const u = i / 4, when = 0.10 + u * 0.5, [x, , z] = at(u); p.at(x * 0.96, 0.010 + i * 0.001, z).turn(i * 1.9).size(lerp(0.34, 0.66, u) * out(ramp(t, when, when + 0.25))).fade(1.0 * ramp(t, when, when + 0.1) * (1 - soft(ramp(t, 1.0, 1.5)))) }, { count: jet ? 5 : 1, order: 3 }),
-      lamp('#ffd694', 2.6, (t) => 0.7 * hold(t, hit - 0.1, hit + 0.1, hit + 0.4, 1.3)),
-    ]),
+    ...(duel ? [] : [lamp('#ffd694', 2.6, (t) => 0.7 * hold(t, hit - 0.1, hit + 0.1, hit + 0.4, 1.3))]),
     litCard('#ffdca0', 'above', (t) => 0.7 * hold(t, hit - 0.05, hit + 0.1, hit + 0.4, 1.3)),
   ]
 }
@@ -136,9 +135,7 @@ const voidFire = (cue: MatterCue): readonly Part[] => {
     flash(SHUT - 0.02, 1.35, '#e6c8ff', { y: 0.60, alpha: 1.6 }),
     sparks({ count: many(44), from: SHUT, until: SHUT + 0.03, life: 0.36, inks: ['#ffffff', ...COLD], alpha: 2.2, solid: 0.35, start: () => [0, 0.60, 0.16], go: (i) => { const a = i * 2.39996, k = 0.35 + 0.6 * chance(i, 60); return [Math.cos(a) * k, Math.sin(a) * k * 0.9, 0.1] }, wide: 0.014, long: 0.050, order: 9 }),
     ...(duel ? [] : [
-      veil(v.scorchVeil, { solid: 1, grain: [7, 7], bite: 0.5 }, (t, _i, p) => p.at(0, 0.011, 0.02).turn(0.9).size(0.56 + 0.14 * w).fade(0.95 * ramp(t, hit, hit + 0.1) * (1 - soft(ramp(t, 1.05, 1.55)))), { order: 3 }),
       lamp('#8a3cff', 3.4, (t) => (2.0 + 0.4 * Math.sin(t * 67)) * hold(t, hit - 0.12, hit + 0.06, SHUT - 0.2, SHUT + 0.2)),
-      wave('#9a4cff', { at: SHUT, reach: 1.2, alpha: 1.0 }),
     ]),
     litCard('#a24cff', 'below', (t) => (2.2 + 0.5 * Math.sin(t * 63)) * hold(t, hit - 0.02, hit + 0.08, SHUT - 0.25, SHUT + 0.1)),
   ]

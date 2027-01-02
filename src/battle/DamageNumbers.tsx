@@ -1,46 +1,25 @@
 import { Html } from '@react-three/drei'
-import { memo, useEffect } from 'react'
+import { memo, useEffect, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import type { AnimationEvent } from '../game'
 import { gridToWorldX, gridToWorldZ, NEXUS_WORLD } from './grid/gridCoordinates'
 import styles from './DamageNumbers.module.css'
 import { useTransientEntries } from './useTransientEntries'
-import { CRITICAL_DAMAGE, damageKind, type DamageKind } from './creatureFx'
+import { CRITICAL_DAMAGE } from './creatureFx'
+import { damageMark, damagePicture, drawnSize, type DamageFace } from './damageArt'
 import { periodicEffect, protectionEffect } from './resolvedEffects'
 import { EMPTY_NEXUS_LABEL } from './ui/battleHints'
 
-interface FloatingNumber {
+interface FloatingNumber extends DamageFace {
   readonly id: string
   readonly x: number
   readonly y: number
   readonly z: number
-  readonly value: number
-  readonly color: 'damage' | 'heal' | 'shield'
   /** Tamaño relativo del número, creciente con la cantidad (ver `scaleFor`). */
   readonly scale: number
-  /** Tipo de daño: cada uno con su color, icono y forma de subir. */
-  readonly kind: DamageKind
-  readonly critical: boolean
-  readonly caption?: string
-  readonly absorbed?: boolean
   /** Frase en vez de cifra: un golpe que se pierde no quita ni pone. */
-  readonly text?: string
+  readonly phrase?: boolean
 }
-
-/**
- * Dibujo delante de la cifra, para no confundir una quemadura con una
- * congelación. Eran emojis y cada equipo los pintaba a su manera, siempre con
- * aire de mensaje de móvil; estos llevan la tinta y el canto de la cifra.
- */
-const KIND_SHAPE: Readonly<Partial<Record<DamageKind, string>>> = {
-  fire: 'M12.6 1.5c.5 3.4-1.3 5-2.9 6.9C8 10.3 6.3 12.3 6.3 15.3c0 4 2.8 7.2 6 7.2s6-2.9 6-6.9c0-2.6-1.1-4.7-2.3-6.3-.1 1.7-.7 2.9-1.8 3.6.6-3.9-.1-8.1-1.6-11.4Zm-.3 19.2c-1.7 0-2.9-1.4-2.9-3.1 0-1.8 1.4-2.9 2.5-4.5.9 1.5 3.2 2.5 3.2 4.7 0 1.7-1.2 2.9-2.8 2.9Z',
-  ice: 'M11 1h2v4.3l2.7-2.7 1.4 1.4L13 8.1v2.2l1.9-1.1 1.1-5.6 1.9.4-.7 3.7 3.7-2.2 1 1.8-3.7 2.1 3.6 1.2-.6 1.9-5.4-1.7L14 12l1.8 1.2 5.4-1.7.6 1.9-3.6 1.2 3.7 2.1-1 1.8-3.7-2.2.7 3.7-1.9.4-1.1-5.6L13 13.7v2.2l4.1 4.1-1.4 1.4-2.7-2.7V23h-2v-4.3l-2.7 2.7-1.4-1.4 4.1-4.1v-2.2l-1.9 1.1L8 20.4l-1.9-.4.7-3.7-3.7 2.2-1-1.8 3.7-2.1-3.6-1.2.6-1.9 5.4 1.7L10 12l-1.8-1.2-5.4 1.7-.6-1.9 3.6-1.2-3.7-2.1 1-1.8 3.7 2.2L6.1 4 8 3.6l1.1 5.6 1.9 1.1V8.1L6.9 4l1.4-1.4L11 5.3V1Z',
-  poison: 'M12 1.5C9 6.5 5.5 10.3 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.3 15 6.5 12 1.5ZM9.4 13.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm5.2 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM10 17.9h4v1.8h-4v-1.8Z',
-  shadow: 'M15.5 1.8A10.5 10.5 0 1 0 22 17.6 9 9 0 0 1 15.5 1.8ZM17.8 5l.9 2.3L21 8.2l-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z',
-  arcane: 'M12 .8l2.3 7.7L22 11l-7.7 2.5L12 23.2l-2.3-9.7L2 11l7.7-2.5L12 .8ZM19.5 2l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM4.8 15.8l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9Z',
-}
-/** Escudo: lo que se ha parado y lo que no ha hecho nada. */
-const SHIELD_SHAPE = 'M12 1.5 20.5 4.5V11c0 5.3-3.4 9.3-8.5 11.5C6.9 20.3 3.5 16.3 3.5 11V4.5L12 1.5Zm0 2.6L6 6.2V11c0 3.9 2.3 6.9 6 8.8V4.1Z'
 
 /**
  * Escala continua según la cantidad: antes solo los golpes de 4+ se veían
@@ -49,18 +28,27 @@ const SHIELD_SHAPE = 'M12 1.5 20.5 4.5V11c0 5.3-3.4 9.3-8.5 11.5C6.9 20.3 3.5 16
  * la versión de siempre. Ahora todo golpe crece un poco, y uno grande de
  * verdad destaca mucho más.
  */
-const scaleFor = (amount: number): number => Math.min(2.1, 1 + amount * 0.16)
+const scaleFor = (amount: number): number => Math.min(1.5, 0.94 + amount * 0.1)
 
 /** Cuánto dura la subida del número, en milisegundos. Debe casar con el CSS. */
-const FLOAT_MS = 1200
+const FLOAT_MS = 1300
 /**
  * La cifra apoya aquí el pie y crece hacia arriba. Centrada, la altura que
  * libraba la chapa de vida con un golpe grande dejaba los pequeños flotando
  * lejos de su carta.
  */
-const SPAWN_HEIGHT = 1.52
+const SPAWN_HEIGHT = 1.36
 /** Sobre un Nexo sale más abajo: a la altura de las fichas, el del rival nacía fuera de la pantalla. */
 const NEXUS_SPAWN_HEIGHT = 0.62
+/**
+ * La cifra del contraataque sale al costado de su carta. Los dos combatientes
+ * están pegados: encima, la del que va delante caía justo sobre la del otro y
+ * se leía «−3−4» como si fuera un solo golpe.
+ */
+const BESIDE = 1.18
+const BESIDE_HEIGHT = 0.34
+/** Desde esta columna hacia fuera, al otro costado: la cifra se salía de la mesa. */
+const RIGHTMOST_X = 2.2
 
 let nextId = 0
 
@@ -84,10 +72,38 @@ let nextId = 0
  */
 const numberDrift = (id: string): number => ([...id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 100003, 7) % 53) - 26
 
-const figureOf = ({ text, absorbed, color, value }: FloatingNumber): string => text ?? `${absorbed ? '' : color === 'damage' ? '−' : '+'}${value}`
+/** Cuántas esquirlas saltan del sello al estamparse. */
+const MOTES = [0, 1, 2, 3, 4, 5, 6, 7] as const
 
-function KindMark({ shape }: { shape?: string }) {
-  return shape ? <svg className={styles.kindIcon} viewBox="0 0 24 24" aria-hidden="true"><path d={shape} /></svg> : null
+/** Un lienzo ya pintado, puesto en su sitio: el mismo dibujo puede estar en varias cifras a la vez, así que cada una lleva su copia. */
+function Painted({ source, className }: { source: HTMLCanvasElement; className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useLayoutEffect(() => { if (source.width && source.height) ref.current?.getContext('2d')?.drawImage(source, 0, 0) }, [source])
+  const { wide, high } = drawnSize(source)
+  return <canvas ref={ref} className={className} width={source.width} height={source.height} style={{ width: wide, height: high }} />
+}
+
+/**
+ * El sello se estampa, la cifra cae a su lado con un destello que la recorre y
+ * las dos suben despacio hasta apagarse. Se usa también en el laboratorio.
+ */
+export function DamageFigure({ face, drift = 0, scale = 1, still = false }: { face: DamageFace; drift?: number; scale?: number; still?: boolean }) {
+  const picture = damagePicture(face), { inks } = picture
+  return (
+    <div className={styles.number} data-testid="cifra" data-mark={face.mark} data-figure={face.text} data-critical={face.critical || undefined} data-reduced-motion={still || undefined}
+      style={{ '--num-scale': scale, '--num-drift': `${drift}px`, '--ink': inks.ink, '--top': inks.top } as CSSProperties} aria-hidden="true">
+      <div className={styles.row}>
+        <div className={styles.seal}>
+          <Painted source={picture.flare} className={styles.flare} />
+          {!still && MOTES.map((mote) => <i key={mote} className={styles.mote} style={{ '--turn': `${mote * 45 + (mote % 2) * 17}deg`, '--far': `${34 + (mote * 13) % 22}px` } as CSSProperties} />)}
+          <div className={styles.stamp}><Painted source={picture.disc} /><Painted source={picture.symbol} className={styles.symbol} /></div>
+        </div>
+        <div className={styles.figure}><Painted source={picture.figure} /><Painted source={picture.glare} className={styles.glare} /></div>
+      </div>
+      {/* Debajo y montado en la cifra: encima se lo comía la cabecera de la mesa. */}
+      {picture.label && <Painted source={picture.label} className={styles.label} />}
+    </div>
+  )
 }
 
 export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion = false }: { event?: AnimationEvent; reducedMotion?: boolean }) {
@@ -111,19 +127,18 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
       : event.to && [gridToWorldX(event.to.x), gridToWorldZ(event.to.y)] as const
     if (!position) return
     const protection = event.type === 'shield' ? protectionEffect(event) : undefined
+    const critical = event.type !== 'shield' && !lost && value >= CRITICAL_DAMAGE, saved = Boolean(protection) || lost || nothing, beside = Boolean(event.retaliation) && !onNexus
     const entry: FloatingNumber = {
       id: `num-${nextId++}`,
-      x: position[0],
-      y: onNexus ? NEXUS_SPAWN_HEIGHT : SPAWN_HEIGHT,
+      x: position[0] + (beside ? (position[0] > RIGHTMOST_X ? -BESIDE : BESIDE) : 0),
+      y: onNexus ? NEXUS_SPAWN_HEIGHT : beside ? BESIDE_HEIGHT : SPAWN_HEIGHT,
       z: position[1],
-      value,
-      color: protection === 'vitality' ? 'heal' : protection || lost || nothing ? 'shield' : 'damage',
-      scale: lost || nothing ? 1 : scaleFor(value) * (value >= CRITICAL_DAMAGE ? 1.25 : 1),
-      kind: event.type === 'shield' || lost || nothing ? 'physical' : damageKind(event),
-      critical: event.type !== 'shield' && !lost && value >= CRITICAL_DAMAGE,
-      text: lost ? EMPTY_NEXUS_LABEL : nothing ? 'Sin daño' : undefined,
-      absorbed: protection === 'absorb' || nothing,
-      caption: protection === 'absorb' ? 'Bloqueado' : protection === 'grant' ? 'Escudo' : protection === 'vitality' ? 'Aura vital' : periodicEffect(event) ?? (event.retaliation && event.type === 'damage' ? 'Contraataque' : undefined),
+      mark: protection === 'vitality' ? 'heal' : saved ? 'shield' : damageMark(event),
+      text: lost ? EMPTY_NEXUS_LABEL : nothing ? 'Sin daño' : `${protection === 'absorb' ? '' : saved ? '+' : '−'}${value}`,
+      phrase: lost || nothing,
+      scale: lost || nothing ? 0.95 : scaleFor(value) * (critical ? 1.06 : 1),
+      critical,
+      label: critical ? '¡Crítico!' : protection === 'absorb' ? 'Bloqueado' : protection === 'grant' ? 'Escudo' : protection === 'vitality' ? 'Aura vital' : periodicEffect(event) ?? (event.retaliation && event.type === 'damage' ? 'Contraataque' : undefined),
     }
     append(entry)
   }, [event, append])
@@ -131,15 +146,9 @@ export const DamageNumbers = memo(function DamageNumbers({ event, reducedMotion 
   return (
     <group>
       {numbers.map((num) => (
-        <Html key={num.id} center position={[num.x, num.y, num.z]} distanceFactor={8} zIndexRange={[16, 0]}>
-          <div className={styles.number} data-color={num.color} data-kind={num.kind} data-critical={num.critical || undefined} data-lost={num.text ? true : undefined} data-reduced-motion={reducedMotion || undefined} style={{ '--num-scale': num.scale, '--num-drift': `${numberDrift(num.id)}px` } as CSSProperties}>
-            {num.critical && <span className={styles.critLabel}>¡Crítico!</span>}
-            {num.caption && <span className={styles.effectCaption}>{num.caption}</span>}
-            <span className={styles.figure}>
-              <KindMark shape={num.absorbed ? SHIELD_SHAPE : KIND_SHAPE[num.kind]} />
-              <span className={styles.digits} data-text={figureOf(num)}>{figureOf(num)}</span>
-            </span>
-          </div>
+        // Por delante de todos los rótulos: la chapa de un comandante cruzaba el sello por la mitad.
+        <Html key={num.id} center position={[num.x, num.y, num.z]} distanceFactor={8} zIndexRange={[28, 24]}>
+          <DamageFigure face={num} drift={num.phrase ? 0 : numberDrift(num.id)} scale={num.scale} still={reducedMotion} />
         </Html>
       ))}
     </group>

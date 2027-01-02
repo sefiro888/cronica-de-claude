@@ -1,0 +1,9 @@
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+.row > button { margin-top: 0; }
+.row .state, .state.state { margin: 0; color: #c9c3b6; font-size: 13px; }
+.state strong { color: #9fe0a8; }
+.bar { flex: 0 1 260px; height: 10px; appearance: none; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: #191b24; }
+.bar::-webkit-progress-bar { background: #191b24; }
+.bar::-webkit-progress-value { background: linear-gradient(90deg, #a5782f, #f0d18b); }
+.bar::-moz-progress-bar { background: #d8b15c; }
+.notice { margin: 14px 0 0; color: #ffb9a0; font-size: 13px; }
