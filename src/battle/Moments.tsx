@@ -16,6 +16,8 @@ import { STRUCTURE_STRIKE_LEAD } from './eventTiming'
 import { gridToWorldX, gridToWorldZ, NEXUS_WORLD, nexusWorldZ } from './grid/gridCoordinates'
 import { HIT_KINDS, HIT_RIM, hitParts, type HitKind } from './hitScenes'
 import { bodiesOf, castOf, dismiss, orient, rehearsalOf, stage } from './stageCast'
+import { isElement, type StrikeMatter } from './elements'
+import { MATTER_RIM, matterParts, matterSceneOf, type MatterKind } from './matterScenes'
 import { structureShot } from './strikeMatters'
 import { justArrived, type TraitFx } from './traitFx'
 import { IMPULSE_STOP, TRAIT_RIM, traitParts, type TraitKind } from './traitScenes'
@@ -59,7 +61,7 @@ export function Moment({ id, parts, rim, durationMs, at, angle, size = 1 }: Mome
 }
 
 /** Una escena mira siempre a la cámara: hacia dónde girarla y hacia dónde queda en ella un rumbo de la mesa. */
-const lookFrom = ({ position }: Camera, x: number, z: number, wx: number, wz: number) => {
+export const lookFrom = ({ position }: Camera, x: number, z: number, wx: number, wz: number) => {
   const angle = Math.atan2(position.x - x, position.z - z), c = Math.cos(angle), s = Math.sin(angle), long = Math.hypot(wx, wz)
   return { angle, far: long, dx: (wx * c - wz * s) / (long || 1), dz: (wx * s + wz * c) / (long || 1) }
 }
@@ -71,7 +73,7 @@ const HIT_MS = 820
 /** Cuánto se hace esperar cada golpe para caer con lo que lo da. */
 const COUNTER_LEAD = 0.22
 /** Un cuarto más que la ficha: por dentro de su silueta, el fuego se lo comía la ilustración. */
-const HIT_SIZE = 1.12
+export const HIT_SIZE = 1.12
 
 /** Lo que hay que tener listo antes del primer golpe, pieza a pieza. Lo que salta depende de quien lo recibe. */
 export const hitRehearsal = (bodies: Iterable<CreatureKind>): readonly (() => readonly Object3D[])[] => {
@@ -96,14 +98,21 @@ export function HitMoments({ event, elevationAt, reducedMotion }: {
     if (reducedMotion || event?.type !== 'damage' || !event.to) return
     const { to, from } = event, x = gridToWorldX(to.x), z = gridToWorldZ(to.y)
     const { angle, dx, dz } = lookFrom(view().camera, x, z, from ? x - gridToWorldX(from.x) : 0, from ? z - gridToWorldZ(from.y) : 0)
-    const kind = hitKindOf(event)
+    const kind = hitKindOf(event), cold = kind === 'fire' && (event.faction ?? CARD_BY_ID[event.cardId ?? '']?.faction) === 'void'
     const wait = structureShot(event) ? event.durationMs * STRUCTURE_STRIKE_LEAD : event.retaliation ? event.durationMs * COUNTER_LEAD : 0
     append({
-      id: `golpe-${event.id}`, rim: HIT_RIM[kind], durationMs: HIT_MS, angle, size: HIT_SIZE, at: [x, 0.15 - FOOT + (ground.current?.(to) ?? 0), z],
-      parts: hitParts(kind, { dx, dz, weight: hitWeight(event.amount), body: creatureKind(event.targetCardId) }),
+      id: `golpe-${event.id}`, rim: cold ? MATTER_RIM['void-fire'] : HIT_RIM[kind], durationMs: HIT_MS, angle, size: HIT_SIZE, at: [x, 0.15 - FOOT + (ground.current?.(to) ?? 0), z],
+      parts: hitParts(kind, { dx, dz, weight: hitWeight(event.amount), body: creatureKind(event.targetCardId), cold }),
     }, wait)
   }, [event, reducedMotion, append, view])
   return <>{entries.map((entry) => <Moment key={entry.id} {...entry} />)}</>
+}
+
+/** La arena y el fuego del Vacío, para estas cartas y comandantes (ver MatterStrike.tsx). */
+export const matterRehearsal = (sources: Iterable<readonly [people: FactionId, elements: readonly StrikeMatter[]]>): readonly (() => readonly Object3D[])[] => {
+  const kinds = new Set<MatterKind>()
+  for (const [people, elements] of sources) for (const element of elements) { const kind = isElement(element) ? matterSceneOf(element, people) : undefined; if (kind) kinds.add(kind) }
+  return [...kinds].flatMap((kind) => rehearsalOf(matterParts(kind, { dx: 0, dz: -1, far: 2, way: 'jet', weight: 1, duel: false, light: false })))
 }
 
 // --- Habilidades -------------------------------------------------------------

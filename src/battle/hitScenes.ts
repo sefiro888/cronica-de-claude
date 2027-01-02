@@ -23,6 +23,8 @@ export interface HitCue {
   readonly weight: number
   /** De qué está hecho quien lo recibe: eso es lo que salta. */
   readonly body: CreatureKind
+  /** El fuego del Vacío no es naranja: quema igual, en violeta. */
+  readonly cold?: boolean
 }
 
 /** Dónde pega: en mitad de la carta y por delante de su cara. */
@@ -78,15 +80,16 @@ const physical = (cue: HitCue): readonly Part[] => {
 
 /** La carta prende: una bola que revienta, llamas que le suben por delante y por detrás, y el tizne que queda. */
 const fire = (cue: HitCue): readonly Part[] => {
-  const w = cue.weight
+  const w = cue.weight, { cold } = cue, glow = cold ? '#8a3cff' : '#ff8a2c'
   return [
-    cloud('smoke', { count: 9, from: 0, until: 0.03, life: 0.60, size: [0.28, 0.78 + 0.25 * w], inks: ['#3a322c', '#241e1a', '#4c4238'], alpha: 0.95, burns: true, start: (i) => [spread(i, 1) * 0.14, AT.y - 0.12 + spread(i, 2) * 0.18, 0.12], go: (i) => { const a = (i / 9) * TAU; return [Math.cos(a) * 0.42 + cue.dx * 0.25, 0.30 + 0.34 * Math.sin(a) + 0.25 * chance(i, 3), 0.06] }, order: 7 }),
-    flames({ count: Math.round(30 + 12 * w), from: 0, until: 0.72, life: 0.34, size: 0.46 + 0.12 * w, alpha: 1.15, rise: 0.20, start: (i) => { const back = i % 3 === 0; return [spread(i, 11) * 0.36, back ? 0.24 + 0.55 * chance(i, 12) : 0.03 + 0.20 * chance(i, 12), back ? -0.16 : 0.18 + 0.06 * chance(i, 13)] } }),
-    sparks({ count: Math.round(46 + 26 * w), from: 0, until: 0.55, life: 0.78, inks: ['#ffdf8a', '#ff9a2c', '#ff5a14'], alpha: 2.3, start: (i) => [spread(i, 14) * 0.34, 0.15 + 0.5 * chance(i, 15), 0.16], go: (i) => [spread(i, 16) * 0.55 + cue.dx * 0.35, 0.75 + 0.95 * chance(i, 17), spread(i, 18) * 0.3], pull: -0.15, wide: 0.014, long: 0.018, order: 9 }),
+    cloud('smoke', { count: 9, from: 0, until: 0.03, life: 0.60, size: [0.28, 0.78 + 0.25 * w], inks: cold ? ['#1a0f2a', '#0d0716', '#2c1a46'] : ['#3a322c', '#241e1a', '#4c4238'], alpha: 0.95, burns: !cold, start: (i) => [spread(i, 1) * 0.14, AT.y - 0.12 + spread(i, 2) * 0.18, 0.12], go: (i) => { const a = (i / 9) * TAU; return [Math.cos(a) * 0.42 + cue.dx * 0.25, 0.30 + 0.34 * Math.sin(a) + 0.25 * chance(i, 3), 0.06] }, order: 7 }),
+    flames({ count: Math.round(30 + 12 * w), from: 0, until: 0.72, life: 0.34, size: 0.46 + 0.12 * w, alpha: 1.15, rise: 0.20, cold, start: (i) => { const back = i % 3 === 0; return [spread(i, 11) * 0.36, back ? 0.24 + 0.55 * chance(i, 12) : 0.03 + 0.20 * chance(i, 12), back ? -0.16 : 0.18 + 0.06 * chance(i, 13)] } }),
+    sparks({ count: Math.round(46 + 26 * w), from: 0, until: 0.55, life: 0.78, inks: cold ? ['#f4e2ff', '#c07aff', '#7a2cf0'] : ['#ffdf8a', '#ff9a2c', '#ff5a14'], alpha: 2.3, start: (i) => [spread(i, 14) * 0.34, 0.15 + 0.5 * chance(i, 15), 0.16], go: (i) => [spread(i, 16) * 0.55 + cue.dx * 0.35, 0.75 + 0.95 * chance(i, 17), spread(i, 18) * 0.3], pull: -0.15, wide: 0.014, long: 0.018, order: 9 }),
     veil(v.scorchVeil, { solid: 1, grain: [7, 7], bite: 0.5 }, (t, _i, p) => p.at(0, 0.011, 0.02).turn(0.5).size(0.50 + 0.16 * w).fade(0.95 * ramp(t, 0.02, 0.10) * (1 - soft(ramp(t, 1.05, 1.6)))), { order: 3 }),
-    veil(v.crackVeil, { solid: 0, grain: [5, 3], drift: [-1.4, 0], bite: 0.35 }, (t, _i, p) => p.at(0, 0.014, 0.02).turn(1.1).size(0.52 + 0.2 * w).fade(1.9 * ramp(t, 0, 0.05) * (1 - ramp(t, 0.55, 1.15))), { order: 3, reveal: (t) => ramp(t, 0, 0.13) * 1.2 }),
-    lamp('#ff8a2c', 3.0, (t) => (2.6 + 0.5 * Math.sin(t * 71) + 0.3 * Math.sin(t * 117)) * ramp(t, 0, 0.04) * (1 - soft(ramp(t, 0.55, 1.2)))),
-    litCard('#ff7a20', 'below', (t) => (2.6 + 0.5 * Math.sin(t * 63)) * ramp(t, 0, 0.05) * (1 - soft(ramp(t, 0.5, 1.1)))),
+    // Las brasas de las grietas son rojas de suyo: en el fuego frío no salen.
+    veil(v.crackVeil, { solid: 0, grain: [5, 3], drift: [-1.4, 0], bite: 0.35 }, (t, _i, p) => p.at(0, 0.014, 0.02).turn(1.1).size(0.52 + 0.2 * w).fade((cold ? 0 : 1.9) * ramp(t, 0, 0.05) * (1 - ramp(t, 0.55, 1.15))), { order: 3, reveal: (t) => ramp(t, 0, 0.13) * 1.2 }),
+    lamp(glow, 3.0, (t) => (2.6 + 0.5 * Math.sin(t * 71) + 0.3 * Math.sin(t * 117)) * ramp(t, 0, 0.04) * (1 - soft(ramp(t, 0.55, 1.2)))),
+    litCard(cold ? glow : '#ff7a20', 'below', (t) => (2.6 + 0.5 * Math.sin(t * 63)) * ramp(t, 0, 0.05) * (1 - soft(ramp(t, 0.5, 1.1)))),
   ]
 }
 

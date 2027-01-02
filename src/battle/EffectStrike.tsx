@@ -3,10 +3,11 @@ import { ArrowVolley } from './ArrowStrike'
 import { BarbVolley, GunShot, SpearThrow, type StyleProps } from './AttackStyles'
 import type { FactionId } from '../game'
 import { ELEMENT_LOOK, HIT } from './elementShaders'
-import { ElementStrike, PeopleLayer, StrikePeople, type StrikeShape } from './ElementStrike'
+import { PeopleLayer, StrikePeople, type StrikeShape } from './ElementStrike'
 import { isElement, type StrikeEffect } from './elements'
 import { bladeFor } from './armoury'
 import { pawFor } from './pawModels'
+import { MatterStrike } from './MatterStrike'
 import { BombThrow, NetThrow, RockThrow } from './ThrownStrikes'
 import { ClawStrike, SlashStrike } from './WeaponStrikes'
 
@@ -33,7 +34,7 @@ export function EffectStrike({ people, ...strike }: EffectStrikeProps) {
 }
 
 function PlainStrike({ effect, shape = 'travel', delay, people, sourceId = '', ...style }: EffectStrikeProps) {
-  if (isElement(effect)) return <ElementStrike element={effect} shape={shape} delay={delay} {...style} />
+  if (isElement(effect)) return <MatterStrike element={effect} shape={shape} delay={delay} {...style} />
   const source = people && { id: sourceId, faction: people }
   switch (effect) {
     case 'slash': return <SlashStrike blade={bladeFor(source)} hitAt={HIT} {...style} />

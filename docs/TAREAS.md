@@ -8,7 +8,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Tarea | Quién | Notas |
 | --- | --- | --- |
 | Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas. Las cifras de los 30 pueblos, en [las notas de enero](historia/NOTAS-2027-01.md) |
-| Mejorar los efectos que marque | Claude | En marcha: de los 25 que ha marcado están los siete daños, las siete habilidades y los nueve hechizos (en local). Faltan la arena y el fuego del Vacío. «Que impresione verlo no por tamaño sino por estética». Flecha y garra de ave ya están |
+| Mejorar los efectos que marque | Claude | Hechos los 25 que marcó y, antes, la flecha y la garra de ave (en local). Se le enseñó el vídeo de antes y ahora el 2 de enero: falta que diga qué le parece. «Que impresione verlo no por tamaño sino por estética» |
 | Nombres largos de carta | Libre | En dos líneas pisan el borde de la cinta en algunos marcos (Corsarios y parecidos), sobre todo en la Galería. Ya pasaba antes |
 | Primer clic, restos y archivo de las reglas | Claude | Del análisis: `clic`, `restos` y `motor`, en ese orden. Pistas, en [las notas de enero](historia/NOTAS-2027-01.md) |
 | Hechizos contra enemigos, índice en Ajustes, nombres y textos | Claude | Los números 10, 20 y 26 que pidió: `ajenos`, `ajustes` y `textos` del análisis |

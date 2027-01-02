@@ -10,7 +10,7 @@ import { EventEffects } from '../../battle/EventEffects'
 import type { CastImpact } from '../../battle/castImpact'
 import { SPECTACLE_SPELLS, type SpectacleId } from '../../battle/emblematicSpells'
 import { FIREWORK_SPELL } from '../../battle/aidFx'
-import { AidMoments, aidRehearsal, HitMoments, hitRehearsal, traitRehearsal } from '../../battle/Moments'
+import { AidMoments, aidRehearsal, HitMoments, hitRehearsal, matterRehearsal, traitRehearsal } from '../../battle/Moments'
 import { spectacleRehearsal, SpellSpectacles } from '../../battle/SpellSpectacle'
 import { useTraitFx } from '../../battle/traitFx'
 import { spotlightFor, type CombatExchange, type Spotlight } from '../../battle/presentation'
@@ -106,7 +106,7 @@ function Everything() {
   const gl = useThree((state) => state.gl)
   const keepers = useMemo(() => {
     const peoples = FACTIONS.map((faction) => faction.id)
-    return [...elementWarmup([...ELEMENTS, ...BLOW_MARKS]), ...peopleWarmup(peoples), ...peoples.flatMap(arrivalRehearsal).flatMap((make) => make()), ...aidRehearsal(peoples, [FIREWORK_SPELL]).flatMap((make) => make()), ...hitRehearsal(['flesh', 'machine', 'crystal', 'stone', 'plant', 'spirit', 'goblin']).flatMap((make) => make()), ...traitRehearsal(Object.keys(CARD_BY_ID)).flatMap((make) => make()), ...(Object.keys(SPECTACLE_SPELLS) as SpectacleId[]).flatMap(spectacleRehearsal).flatMap((make) => make())]
+    return [...elementWarmup([...ELEMENTS, ...BLOW_MARKS]), ...peopleWarmup(peoples), ...peoples.flatMap(arrivalRehearsal).flatMap((make) => make()), ...matterRehearsal([['duna', ['sand']], ['void', ['fire']]]).flatMap((make) => make()), ...aidRehearsal(peoples, [FIREWORK_SPELL]).flatMap((make) => make()), ...hitRehearsal(['flesh', 'machine', 'crystal', 'stone', 'plant', 'spirit', 'goblin']).flatMap((make) => make()), ...traitRehearsal(Object.keys(CARD_BY_ID)).flatMap((make) => make()), ...(Object.keys(SPECTACLE_SPELLS) as SpectacleId[]).flatMap(spectacleRehearsal).flatMap((make) => make())]
       .map((keeper) => { const copy = keeper.clone(); copy.frustumCulled = false; return copy })
   }, [])
   const frames = useRef(0)

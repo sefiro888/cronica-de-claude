@@ -23,7 +23,7 @@ export const BLOW_MARKS = ['slash', 'claw', 'talon', 'bite', 'pierce', 'crush', 
 export type BlowMark = (typeof BLOW_MARKS)[number]
 /** Todo lo que se dibuja con sus propios programas: elementos y marcas de golpe. */
 export type StrikeMatter = ElementKind | BlowMark
-export const isElement = (effect: StrikeEffect): effect is ElementKind => (ELEMENTS as readonly string[]).includes(effect)
+export const isElement = (effect: StrikeEffect | StrikeMatter): effect is ElementKind => (ELEMENTS as readonly string[]).includes(effect)
 
 /** Unidades a distancia, hechizos, estructuras y comandantes (por su poder) que dañan o frenan a alguien. */
 const ASSIGNED: Readonly<Record<StrikeEffect, string>> = {

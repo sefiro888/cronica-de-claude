@@ -160,15 +160,23 @@ export const cloud = (puff: Exclude<Puff, 'flame'>, { count, from, until, life, 
   }, { count: count * layers, order })
 }
 /** Llamas: nacen pegadas a lo que arde, se estiran hacia arriba y se rompen en puntas. */
-export const flames = ({ count, from, until, life = 0.30, size, start, alpha = 1.1, rise = 0.16, ink = '#ffffff', order = 7 }: {
+export const flames = ({ count, from, until, life = 0.30, size, start, aim, alpha = 1.1, rise = 0.16, ink = '#ffffff', cold, order = 7 }: {
   readonly count: number; readonly from: number; readonly until: number; readonly life?: number; readonly size: number
-  readonly start: Cloud['start']; readonly alpha?: number; readonly rise?: number; readonly ink?: string; readonly order?: number
-}): VeilPart => veil(light.puffVeil, { solid: 0.30, puff: 'flame', thick: alpha }, (t, i, p, cue) => {
+  readonly start?: Cloud['start']; readonly alpha?: number; readonly rise?: number; readonly ink?: string; readonly cold?: boolean; readonly order?: number
+  /** Las que van lanzadas: por dónde van a cada edad, hacia dónde apunta la lengua y cuánto ha crecido. */
+  readonly aim?: (i: number, age: number) => { readonly spot: readonly [number, number, number]; readonly face: number; readonly size: number }
+}): VeilPart => veil(light.puffVeil, { solid: cold ? 0.62 : 0.30, puff: 'flame', thick: alpha, cold }, (t, i, p, cue) => {
   const birth = lerp(from, until, count > 1 ? i / (count - 1) : 0), age = (t - birth) / (life * (0.6 + 0.8 * chance(i, 91)))
   if (age <= 0 || age >= 1) return
-  const [x, y, z] = start(i, cue, birth), big = size * (0.55 + 0.90 * chance(i, 94)), tall = big * (0.80 + 0.90 * out(age))
+  const big = size * (0.55 + 0.90 * chance(i, 94)), lit = alpha * Math.min(1, age * 5) * Math.pow(1 - age, 0.75) * closing(t)
+  if (aim) {
+    const { spot: [x, y, z], face, size: grown } = aim(i, age)
+    p.at(x, y, z).face(face + 0.07 * Math.sin(t * 23 + i)).size(big * grown * (0.60 + 0.20 * age) * pairs(i), big * grown * 1.25, 1).ink(ink).fade(lit)
+    return
+  }
+  const [x, y, z] = start?.(i, cue, birth) ?? [0, 0, 0], tall = big * (0.80 + 0.90 * out(age))
   // Mira a la cámara pero arde hacia arriba: el pie se queda donde está y crece la punta.
-  p.at(x + 0.03 * Math.sin(t * 31 + i * 2.1), y + tall * 0.40 + rise * age, z).face(spread(i, 92) * 0.16 + 0.07 * Math.sin(t * 23 + i)).size(big * (0.66 + 0.22 * age) * pairs(i), tall, 1).ink(ink).fade(alpha * Math.min(1, age * 5) * Math.pow(1 - age, 0.75) * closing(t))
+  p.at(x + 0.03 * Math.sin(t * 31 + i * 2.1), y + tall * 0.40 + rise * age, z).face(spread(i, 92) * 0.16 + 0.07 * Math.sin(t * 23 + i)).size(big * (0.66 + 0.22 * age) * pairs(i), tall, 1).ink(ink).fade(lit)
 }, { count, order })
 
 interface Sparks extends Omit<Cloud, 'size' | 'burns'> {

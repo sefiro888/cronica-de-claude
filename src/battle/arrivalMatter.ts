@@ -292,6 +292,8 @@ export interface VeilLook {
   readonly puff?: true | Puff
   /** Solo en bocanadas: nacen ardiendo y se quedan en humo. */
   readonly burns?: boolean
+  /** Solo en llamas: arden en violeta y con la punta negra. Tiñendo las de siempre salían marrones, que su rojo no se quita multiplicando. */
+  readonly cold?: boolean
   /** Solo en bocanadas: su opacidad recién nacida. Lo que baje de ahí es edad, y con la edad se abren en jirones en vez de transparentarse. */
   readonly thick?: number
   /** Luz que cae sobre lo que hay debajo: aclara su dibujo en vez de taparlo, como una luz de verdad. */
@@ -312,7 +314,7 @@ const veilVertex = /* glsl */`
 /** Un solo programa para toda la luz, el humo y la tinta de los treinta pueblos: cada uno propio habría sido otro tirón la primera vez. */
 const veilFragment = /* glsl */`
   varying vec4 vInk; varying vec2 vAt; varying float vWhich, vHigh;
-  uniform float time, bite, solid, puff, reveal, burns, thick, lights; uniform vec2 grain, drift, sheet; uniform sampler2D smoke;
+  uniform float time, bite, solid, puff, reveal, burns, thick, lights, cold; uniform vec2 grain, drift, sheet; uniform sampler2D smoke;
   float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float noise(vec2 p) {
     vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -329,7 +331,7 @@ const veilFragment = /* glsl */`
       if (flame) {
         // Del rojo oscuro de las puntas al amarillo del corazón. Con más verde en las puntas parecían palomitas.
         float f = clamp((s.r - (1. - life) * .62) / (1. - (1. - life) * .30), 0., 1.);
-        ink *= vec3(3.6 * pow(f, 1.5), 2.2 * pow(f, 3.1), .62 * pow(f, 6.5));
+        ink *= mix(vec3(3.6 * pow(f, 1.5), 2.2 * pow(f, 3.1), .62 * pow(f, 6.5)), vec3(1.25 * pow(f, 2.3) + .03 * f, 1.15 * pow(f, 5.6), 3.3 * pow(f, 1.7) + .05 * f), cold);
         a = smoothstep(.03, .42, f) * min(1., thick) * smoothstep(-.02, .06, vHigh);
       } else {
         float cut = (1. - life) * .66;
@@ -361,13 +363,13 @@ const veilFragment = /* glsl */`
     gl_FragColor = vec4(gl_FragColor.rgb * a, min(a, 1.) * solid);
   }`
 
-export const veilMaterial = ({ solid, grain = [1, 1], drift = [0, 0], bite = 0, puff, burns = false, thick = 1, lights = false }: VeilLook) => new ShaderMaterial({
+export const veilMaterial = ({ solid, grain = [1, 1], drift = [0, 0], bite = 0, puff, burns = false, cold = false, thick = 1, lights = false }: VeilLook) => new ShaderMaterial({
   vertexShader: veilVertex, fragmentShader: veilFragment, transparent: true, premultipliedAlpha: true, depthWrite: false, side: DoubleSide,
   // Multiplicar por lo que ya hay pintado: el dibujo de la losa se aclara y no se pierde.
   ...(lights ? { blending: CustomBlending, blendEquation: AddEquation, blendSrc: DstColorFactor, blendDst: OneFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneFactor } : { blending: NormalBlending }),
   uniforms: {
     time: { value: 0 }, reveal: { value: 2 }, solid: { value: solid }, bite: { value: bite }, puff: { value: typeof puff === 'string' ? 2 : puff ? 1 : 0 },
-    burns: { value: burns ? 1 : 0 }, thick: { value: thick }, lights: { value: lights ? 1 : 0 }, sheet: { value: new Vector2(...(typeof puff === 'string' ? SHEET[puff] : [0, 1])) }, smoke: { value: smokeAtlas() },
+    burns: { value: burns ? 1 : 0 }, cold: { value: cold ? 1 : 0 }, thick: { value: thick }, lights: { value: lights ? 1 : 0 }, sheet: { value: new Vector2(...(typeof puff === 'string' ? SHEET[puff] : [0, 1])) }, smoke: { value: smokeAtlas() },
     grain: { value: new Vector2(...grain) }, drift: { value: new Vector2(...drift) },
   },
 })

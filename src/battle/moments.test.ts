@@ -8,6 +8,7 @@ import { Place, type Part, type SetCue } from './arrivalStage'
 import type { CastImpact } from './castImpact'
 import { damageKind } from './creatureFx'
 import { HIT_KINDS, hitParts } from './hitScenes'
+import { MATTER_KINDS, matterParts } from './matterScenes'
 import { hitKindOf, hitWeight } from './Moments'
 import type { CombatExchange } from './presentation'
 import { placed } from './stageCast'
@@ -30,6 +31,7 @@ const scenes: [name: string, casts: Casts, reach: number, most: number][] = ([
   ['peaje', WAYS.map(([dx, dz]) => tollParts({ dx, dz, far: ACROSS }))],
   ['empujón', [1, 3, ACROSS].flatMap((far) => WAYS.map(([dx, dz]) => shoveParts({ dx, dz, far })))],
   ['resaca', [undertowParts()]],
+  ...MATTER_KINDS.map((kind) => [`materia: ${kind}`, (['jet', 'sky', 'burst'] as const).flatMap((way) => [true, false].flatMap((duel) => WAYS.map(([dx, dz]) => matterParts(kind, { dx, dz, far: way === 'burst' ? 0 : ACROSS, way, weight: 1, duel, light: false })))), undefined, 820] as const),
   ...HIT_KINDS.map((kind) => [`golpe: ${kind}`, WAYS.flatMap(([dx, dz]) => [0, 1].map((weight) => hitParts(kind, { dx, dz, weight, body: 'flesh' })))] as const),
   ...TRAIT_KINDS.map((kind) => [`habilidad: ${kind}`, WAYS.flatMap(([dx, dz]) => [traitParts(kind, { dx, dz, far: 2, duel: false }), traitParts(kind, { dx, dz, far: 3, duel: true })])] as const),
 ] as readonly (readonly [string, Casts, number?, number?])[]).map(([name, casts, reach = ACROSS + 2, most = 560]) => [name, casts, reach, most])

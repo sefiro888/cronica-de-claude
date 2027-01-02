@@ -91,6 +91,15 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 2 de enero de 2027, Claude: la arena y el fuego del Vacío; con esto, los 25 efectos marcados (guardado en local, sin publicar)
+
+- **Qué:** la arena era confeti dorado y el fuego del Vacío, humo violeta. Ahora la arena es una tormenta que barre, envuelve la carta y deja un montón a sus
+  pies; y el fuego, lenguas violetas que abren una grieta con estrellas que se lo traga todo. La quemadura que deja en la mesa también es violeta.
+- **Dónde:** `matterScenes.ts` (qué se ve) y `MatterStrike.tsx` (cuándo y dónde: mesa o cartas grandes). Lo que no tiene escena sigue con `ElementStrike`.
+  El encuadre sobre las cartas grandes es `DuelFrame.tsx`, compartido con las habilidades.
+- **Vídeo de los 25, antes y ahora:** `tools/local/muestras/efectos-antes-y-ahora.mp4` (no va a Git). Se le ha enseñado el 2 de enero.
+- Probado: vistos también en tableros oscuros, `src/battle` entero (645 pruebas), tipos y lint. Falta la batería del navegador.
+
 ### 2 de enero de 2027, Claude: los nueve hechizos marcados, rehechos (guardado en local, sin publicar)
 
 - **Qué:** curar, proteger, dar fuerza, poner en marcha, esconder en la niebla y robar; y los cohetes, el peaje contra el Nexo y el empujón del

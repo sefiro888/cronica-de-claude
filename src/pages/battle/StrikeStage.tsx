@@ -1,27 +1,24 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { type BufferGeometry, MeshBasicMaterial, type OrthographicCamera } from 'three'
-import { underlitVeil } from '../../battle/arrivalVeils'
+import type { OrthographicCamera } from 'three'
 import { AttackStrike } from '../../battle/AttackStrike'
 import { attackKindFor, attackWeight } from '../../battle/attackStyle'
+import { CARD_UNITS, DUEL_SIZE, DuelFrame, STRIKE_HEIGHT } from '../../battle/DuelFrame'
 import { EffectStrike } from '../../battle/EffectStrike'
-import { isElement } from '../../battle/elements'
+import { isElement, type StrikeEffect, type StrikeMatter } from '../../battle/elements'
 import { PeopleLayer, StrikePlane } from '../../battle/ElementStrike'
 import { Moment } from '../../battle/Moments'
 import type { CombatExchange, CombatSide, Spotlight } from '../../battle/presentation'
-import { castStrike, duelStrike, type CastStrike } from '../../battle/strikeMatters'
+import { MATTER_TAIL } from '../../battle/MatterStrike'
+import { matterSceneOf } from '../../battle/matterScenes'
+import { castStrike, duelStrike, mattersOfAttack, type CastStrike } from '../../battle/strikeMatters'
 import { rehearse, SHADER_CHECKS, strikeWarmup } from '../../battle/strikeWarmup'
 import type { TraitFx } from '../../battle/traitFx'
 import { TRAIT_RIM, traitParts } from '../../battle/traitScenes'
-import { once } from '../../battle/weaponModels'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '../../game'
 import { useThreshold } from '../../layout/thresholdStore'
 import styles from './StrikeStage.module.css'
 
-/** Alto de una carta en unidades de la escena: en la mesa una ficha mide eso y los dibujos están hechos a esa medida. */
-const CARD_UNITS = 1.3
-/** Altura a la que salen y llegan los golpes (ver buildStrike). */
-const STRIKE_HEIGHT = 0.78
 /** Ritmo de la respuesta: se reconoce igual y no alarga el duelo. */
 const COUNTER_MS = 560
 
@@ -129,29 +126,18 @@ function StageBlow({ blow, aim }: { readonly blow: Blow; readonly aim: Aim }) {
 const TRAIT_DEPTH = -5
 /** Menos la lanza de Perforar, que llega cuando el golpe todavía tapa la carta: detrás no se veía salir. */
 const PIERCE_DEPTH = 4
-/** Un poco desde arriba, como en la mesa: de frente, un muro plantado en el suelo no pisaba nada. */
-const TRAIT_TILT = 0.35
-/** La ficha de la escena, así inclinada, mide esto de alto; y su mitad queda a esta altura. */
-const TRAIT_TALL = 1.09, TRAIT_HALF = 0.495
-/** No se ve: solo tapa lo que pasa por detrás, como si la carta de la pantalla tuviera cuerpo. */
-const cardShade = once(() => new MeshBasicMaterial({ colorWrite: false }))
-const shadeForm = (): BufferGeometry => underlitVeil()
-
 function StageTrait({ fx, aim }: { readonly fx: TraitFx; readonly aim: Aim }) {
-  const half = aim.length / aim.unit / 2, size = CARD_UNITS / TRAIT_TALL, here = fx.on === 'attacker' ? -1 : 1
+  const half = aim.length / aim.unit / 2, here = fx.on === 'attacker' ? -1 : 1
   const parts = useMemo(() => {
     // Guardia y Escudo miran por dónde les viene el golpe; Perforar sigue de largo; las demás van hacia la otra carta.
     const on = fx.kind === 'guard' || fx.kind === 'shield' || fx.kind === 'pierce' ? here : -here
-    return traitParts(fx.kind, { dx: on, dz: 0, far: fx.kind === 'pierce' ? 2.4 : (half * 2) / size, duel: true })
+    return traitParts(fx.kind, { dx: on, dz: 0, far: fx.kind === 'pierce' ? 2.4 : (half * 2) / DUEL_SIZE, duel: true })
     // Se decide al empezar: si cambia el tamaño de la ventana, la escena no vuelve a montarse.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fx.id])
-  return <group position={[here * half, STRIKE_HEIGHT, fx.kind === 'pierce' ? PIERCE_DEPTH : TRAIT_DEPTH]} rotation={[0, 0, -aim.roll]}>
-    <group position={[0, -TRAIT_HALF * size, 0]} rotation={[TRAIT_TILT, 0, 0]} scale={size}>
-      {fx.kind !== 'pierce' && <mesh geometry={shadeForm()} material={cardShade()} renderOrder={-9} position={[0, 0, -0.03]} frustumCulled={false} />}
-      <Moment id={fx.id} parts={parts} rim={TRAIT_RIM[fx.kind]} durationMs={fx.durationMs} at={[0, 0, 0]} angle={0} />
-    </group>
-  </group>
+  return <DuelFrame x={here * half} depth={fx.kind === 'pierce' ? PIERCE_DEPTH : TRAIT_DEPTH} roll={-aim.roll} solid={fx.kind !== 'pierce'}>
+    <Moment id={fx.id} parts={parts} rim={TRAIT_RIM[fx.kind]} durationMs={fx.durationMs} at={[0, 0, 0]} angle={0} />
+  </DuelFrame>
 }
 
 /** Lo que hace la carta lanzada, hecho de lo que es y con la firma de su pueblo. */
@@ -165,6 +151,9 @@ function StageCast({ cast, people, aim }: { readonly cast: CastStrike; readonly 
   if (effect && (cast.aimed || isElement(effect))) return <EffectStrike effect={effect} people={people} sourceId={cast.sourceId} tone={FACTION_BY_ID[people].accentColor} shape={cast.aimed ? 'travel' : 'burst'} {...style} />
   return <PeopleLayer people={people} shape={cast.aimed ? 'travel' : 'burst'} {...style} />
 }
+
+/** Lo que tiene cuerpo tarda más en irse que un dibujo: sin esperarlo, la arena desaparecía de golpe. */
+const tailOf = (effect: StrikeEffect | StrikeMatter | undefined, people: FactionId) => effect && isElement(effect) && matterSceneOf(effect, people) ? MATTER_TAIL : 1
 
 const cardOf = (side: CombatSide | undefined) => (side?.cardId ? CARD_BY_ID[side.cardId] : undefined)
 const NOTHING: readonly never[] = []
@@ -229,7 +218,7 @@ export function StrikeStage({ exchange, traits = NOTHING, spotlight, shake, lowQ
     if (!blows.length) return
     const ends = Math.max(...blows.map((blow) => {
       const melee = (blow.card.range ?? 1) <= 1
-      return blow.waitMs + duelStrike(attackKindFor(blow.card, melee), blow.strikeMs, { melee, finisher: blow.finisher }).totalMs
+      return blow.waitMs + duelStrike(attackKindFor(blow.card, melee), blow.strikeMs, { melee, finisher: blow.finisher }).totalMs * tailOf(mattersOfAttack(blow.card, melee)[0], blow.card.faction)
     }))
     const timer = window.setTimeout(() => setBlows(NOTHING), ends + 120)
     return () => window.clearTimeout(timer)
@@ -245,7 +234,7 @@ export function StrikeStage({ exchange, traits = NOTHING, spotlight, shake, lowQ
         setAim(next)
         setCast({ strike, people: spotlight.card.faction, key: spotlight.eventId })
       }, strike.startMs),
-      window.setTimeout(() => setCast(undefined), strike.startMs + strike.totalMs + 80),
+      window.setTimeout(() => setCast(undefined), strike.startMs + strike.totalMs * tailOf(strike.effect, spotlight.card.faction) + 80),
     ]
     return () => { timers.forEach((timer) => window.clearTimeout(timer)); setCast(undefined) }
   }, [spotlight])

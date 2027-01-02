@@ -9,6 +9,7 @@ import { EffectStrike } from './EffectStrike'
 import { BLOWS, type BlowKind, type StrikeEffect } from './elements'
 import { ELEMENT_LOOK } from './elementShaders'
 import { ElementStrike, PeopleLayer, StrikePeople } from './ElementStrike'
+import { MatterStrike } from './MatterStrike'
 import { TalonStrike } from './TalonStrike'
 import { hoofTint, mantisTint, pawFor, shellFor } from './pawModels'
 import { ClawStrike, CrushStrike, PincerStrike, SlashStrike } from './WeaponStrikes'
@@ -35,7 +36,7 @@ export function AttackStrike({ card, melee, faction = card?.faction, hitAt = MEL
   const signature = { from, to, durationMs, weight }
   const breath = kind === 'breath' ? breathElementFor(card) : undefined
   return <StrikePeople.Provider value={faction}>
-    {breath ? <ElementStrike element={breath} shape="breath" {...style} />
+    {breath ? <MatterStrike element={breath} shape="breath" {...style} />
       : kind === 'spectral' ? <ElementStrike element="spirit" {...style} />
         : <Blow card={card} kind={kind as BlowKind} hitAt={hitAt} {...style} />}
     {/* La firma de un ánima llega con el golpe: por el camino taparía la cara. La de un ave, cuando suelta: tapaba la garra. */}
