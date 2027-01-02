@@ -9,7 +9,11 @@
 export interface OfflineFile { readonly url: string; readonly bytes: number }
 
 const AT_ONCE = 8
-const TRIES = 3
+const TRIES = 4
+/** Entre intento e intento. Con miles de archivos seguidos, GitHub contesta alguna vez 503: repetir al momento se encontraba lo mismo. */
+const PAUSE_MS = 700
+/** Lo que se espera al trabajador. Con una recarga forzada no llega nunca, y entonces se dice que recargue. */
+const PATIENCE_MS = 15_000
 
 /** La lista que deja la compilación. Sin trabajador (en desarrollo, o un navegador que no lo admite) no hay dónde guardar. */
 export const loadOfflineFiles = async (base = import.meta.env.BASE_URL): Promise<readonly OfflineFile[] | undefined> => {
@@ -36,15 +40,30 @@ const fetchFile = async (url: string, signal: AbortSignal): Promise<void> => {
       return
     } catch (error) {
       if (signal.aborted || tries >= TRIES) throw error
+      await new Promise((resolve) => { setTimeout(resolve, PAUSE_MS * tries) })
     }
   }
 }
 
+/**
+ * Espera a que el trabajador atienda esta página. El primer día se abre antes de
+ * que exista, y que esté `ready` no basta: aún se está poniendo en marcha y lo
+ * bajado entonces no lo guardaría nadie. En local iba tan seguido que no se veía;
+ * en la web publicada, el primer intento se cortaba siempre.
+ */
+const attended = async (): Promise<void> => {
+  const workers = navigator.serviceWorker
+  await workers.ready
+  if (workers.controller) return
+  await new Promise<void>((resolve, reject) => {
+    const late = setTimeout(() => { reject(new Error('sin trabajador')) }, PATIENCE_MS)
+    workers.addEventListener('controllerchange', () => { clearTimeout(late); resolve() }, { once: true })
+  })
+}
+
 /** Baja lo que falte, de ocho en ocho. Si se corta, lo guardado se queda y la próxima vez sigue desde ahí. */
 export const saveOffline = async (files: readonly OfflineFile[], onSaved: (bytes: number) => void, signal: AbortSignal): Promise<void> => {
-  // El primer día la página se abre antes de que su trabajador la atienda: lo bajado entonces no lo guardaría nadie.
-  await navigator.serviceWorker.ready
-  if (!navigator.serviceWorker.controller) throw new Error('sin trabajador')
+  await attended()
   // Pide al navegador que no lo borre si anda justo de sitio. Que diga que no, no impide guardarlo.
   await navigator.storage?.persist?.().catch(() => false)
   const queue = [...files]

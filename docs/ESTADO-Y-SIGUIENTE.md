@@ -109,6 +109,8 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   botón en Ajustes que lo guarda todo (`OfflineSection.tsx`, `offlineCopy.ts`, `vite/offlineList.ts`), y la letra propia también se guarda al instalar.
   Probado cortando la red: portada, siete páginas y cuatro partidas sin un solo archivo que falte. En una tablet de verdad no se ha probado, y «solo para
   PC» sigue en pie: no se adapta nada a pantallas táctiles.
+- **Visto en la web ya publicada:** en la primera visita el guardado se cortaba siempre (empezaba antes de que el trabajador atendiera la página; en
+  local iba tan seguido que no se notaba). Ahora espera y reintenta. Esto se prueba en la web de verdad, no solo en `dist`.
 - **Un tirón menos:** el primer golpe en grande pedía un programa a la gráfica en mitad del choque; ya entra en el ensayo (`duelShadeWarmup`).
 - Probado, con todo lo de las notas de hoy junto: 4.501 pruebas unitarias, tipos, estilo, compilación (987,5 MB, el límite es 1.000), la batería
   entera del navegador y una partida real por internet con revancha. Queda que él diga qué le parecen los golpes nuevos.
