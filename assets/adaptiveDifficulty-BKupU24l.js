@@ -1,0 +1,1 @@
+var e=[`easy`,`normal`,`hard`,`master`],t=5,n=3,r=(r,i)=>{let a=i.filter(e=>e.mode!==`pvp`).sort((e,t)=>t.finishedAt-e.finishedAt).slice(0,t);if(a.length<n)return r;let o=a.filter(e=>e.won).length/a.length,s=o>=.8?1:o<=.2?-1:0;return e[Math.max(0,Math.min(e.length-1,e.indexOf(r)+s))]};export{r as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./Texture-DmHbyFFd.js";import{t}from"./Gltf-DBvoojAP.js";export{t as useGLTF,e as useTexture};

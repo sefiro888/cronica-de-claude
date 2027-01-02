@@ -1,0 +1,2 @@
+Voces de criatura sintetizadas para Crónicas del Nexo con
+tools/audio/criaturas.py. No contienen grabaciones de terceros.

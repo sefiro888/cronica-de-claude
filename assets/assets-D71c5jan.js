@@ -1,0 +1,1 @@
+var e=new Map,t=t=>{e=t},n=t=>{let n=e.get(t)??t;return n.startsWith(`/`)?`/cronica-de-claude/`+n.slice(1):n},r=t=>n((e.get(t)??t).replace(`/cards/art/`,`/cards/art-mini/`));export{t as n,n as r,r as t};

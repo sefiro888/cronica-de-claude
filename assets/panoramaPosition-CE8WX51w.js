@@ -1,0 +1,1 @@
+function e(e,t){t.getWorldPosition(e.position),e.parent?.worldToLocal(e.position)}export{e as t};

@@ -1,0 +1,1 @@
+import{h as e,v as t}from"./store-D4af3snW.js";var n=[{id:`nexo`,name:`Nexo`,image:`/assets/interface/dorso-nexo-v1.webp`},...Object.keys(e).map(n=>({id:n,name:e[n].name,image:`/assets/interface/dorso-${n}-v1.webp`,mark:t(n,`dorso`),season:n}))],r=(e,t)=>n.find(n=>n.id===e&&(!n.mark||t.includes(n.mark)));export{r as n,n as t};

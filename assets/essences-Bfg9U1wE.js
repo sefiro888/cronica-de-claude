@@ -1,0 +1,1 @@
+var e=e=>`/assets/essences/${e}.webp`,t=e=>`/assets/essences/grande/${e}.webp`;export{t as n,e as t};
