@@ -36,7 +36,7 @@ async function run() {
         transform(code, id) {
           const path = id.replaceAll('\\', '/')
           if (path.endsWith('/game/index.ts')) return code + "\nimport { deriveSeed } from './random';\n" + guest
-          if (path.endsWith('/game/engine.ts')) return code + '\nexport { maximumPieceHealth };'
+          if (path.endsWith('/game/engine.ts')) return code + "\nexport { maximumPieceHealth } from './rules/status';"
         },
       }],
     })

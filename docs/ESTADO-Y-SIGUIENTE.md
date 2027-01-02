@@ -27,6 +27,7 @@ aquí solo lo que siga importando.
 - **Letra:** ninguna de la interfaz baja de 12 px, y «Tamaño de texto de la interfaz» agranda de verdad el menú, las páginas y la batalla.
 - **Habilidades con nombre:** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
+- **Código de las reglas:** `src/game/engine.ts` es la puerta; cada tema vive en `src/game/rules/`.
 - Último publicado: `2420d203` (1 de enero, con su permiso). Lo que falte: `git log origin/main..HEAD`.
 
 ## Pendientes que no están en TAREAS o conviene recordar
@@ -91,6 +92,29 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 2 de enero de 2027, Claude: hechizos contra enemigos, índice en Ajustes y cartas más claras (guardado en local, sin publicar)
+
+Son los números 10, 20 y 26 que pidió.
+
+- **Hechizos:** once decían «una unidad enemiga» y dejaban señalar a una tuya (diez que congelan y «Cazadores tras la Niebla»). Ya solo se iluminan las
+  enemigas. En los datos, `freeze` lleva ahora `target: 'enemy-piece'`. «Prisión Glacial» dice «una unidad» a secas y sigue valiendo para todas.
+- **Ajustes:** índice fijo a la izquierda con sus siete partes (`SettingsIndex.tsx`). Marca en cuál estás y baja hasta la que pulses.
+- **Nombres:** el «Portador del Gran Escudo» de los Minotauros pasa a ser «Portaescudo del Laberinto», y la «Esencia de Ámbar» de Kalevala, «Esencia de los
+  Lagos». Los números internos no cambian: los mazos y colecciones guardados siguen valiendo.
+- **Textos:** 24 cartas pasaban de 200 letras (23 licántropos y «La estrella que cae»). Dicen lo mismo en unas 130–180.
+- Probado: las 4.490 pruebas unitarias salvo tres «fotos» de lectura que guardaban los nombres y textos viejos, ya al día y repetidas; tipos, estilo y el
+  índice a los tres tamaños. Falta la batería entera del navegador.
+- `cardClarity.test.ts` vigila las tres cosas para las cartas que vengan, y `e2e/ajustes-indice.spec.ts`, el índice.
+
+### 2 de enero de 2027, Claude: las reglas del juego, en piezas (guardado en local, sin publicar)
+
+- `src/game/engine.ts` tenía 6.200 líneas. Ahora es solo la puerta (46 líneas, con la lista de qué hay en cada sitio) y las reglas están en 22 archivos por
+  temas dentro de `src/game/rules/`: daño, combate, hechizos, turno… **No cambia nada de lo que hace:** el código se movió tal cual.
+- **Cómo se ha comprobado:** 924 partidas enteras (unas 174.000 jugadas, todas las cartas, las reglas opcionales y los ocho tableros) jugadas con el
+  archivo viejo y con el nuevo: idénticas paso a paso.
+- **Norma al tocarlas:** cada pieza se apoya solo en las de abajo. Lo vigila `rules/layers.test.ts`; si falla, la función va en otra pieza, no se añade la
+  flecha al revés. Desde fuera de `rules/` se sigue pidiendo todo a `engine.ts`.
+
 ### 2 de enero de 2027, Claude: el primer clic y los restos (guardado en local, sin publicar)
 
 - **Primer clic:** el juego se paraba casi medio segundo al tocar algo por primera vez, aunque estuviera en silencio. Era el navegador encendiendo los
@@ -145,55 +169,3 @@ blender -b -P tools/intro/templo.py -- umbral <salida>`, unos 8 s por fotograma)
 Los cristales de Esencia de la mesa eran
 conos lisos: ahora son gemas talladas de 36 caras con luz por dentro (`essenceGem.ts`). Las motas del aire y la lluvia se veían como cuadraditos:
 llevan un dibujo redondo y suave. Probado: pruebas de mesa, tipos y lint; visto en Fimbul, Vacío, Olimpo y Ciudadela. **En local, sin publicar.**
-
-### 1 de enero de 2027, Claude: los tres hechizos que barren la mesa (guardado en local, sin publicar)
-
-- **Por qué:** lo marcó en el análisis: Fimbul, Jade y Marea no tenían su momento grande. Ya lo tienen los treinta pueblos. Vio los vídeos y le gustaron.
-- **Qué se ve:** «Marea Viva» levanta una ola que cruza la mesa y rompe al fondo; «Inundación del Río» trae un torrente de barro con un dragón que pasa
-  enroscándose por cada enemigo herido; «Invierno de Fimbul», una ventisca que deja nieve y hielo y se deshiela a manchas. Salen del lado de quien los
-  lanza, duran el doble que un hechizo normal, la cámara retumba flojo y cada uno tiene su sonido. Las cartas no cambian.
-- **Dónde está:** la lista, en `SPECTACLE_SPELLS` (`emblematicSpells.ts`); qué sale y cuándo, en `spectacles.ts`; las formas, en `spectacleModels.ts`;
-  `SpellSpectacle.tsx` lo pinta con las mismas piezas que las entradas. Para añadir otro: su línea en la lista y su escena en `SPECTACLES`.
-- **Con «Reducir movimiento»** no sale la escena: se queda el sello quieto de siempre.
-- **De paso:** el grito de las raras y míticas («¡La ceniza recordará mi nombre!») tapaba la entrada y su segunda línea quedaba bajo las cifras; ahora espera a
-  que la criatura aterrice y sale por encima de la carta (`Epitaphs.tsx`). Y la columna de
-  luz del Nexo, que sobre la nieve se veía como una franja de bordes duros, se apaga por los cantos.
-- **Grabar vídeos del juego:** hay muestras en `tools/local/muestras/` (no va a Git): los tres hechizos y las entradas.
-- **Comprobado:** fotos desde los dos lados, como invitado, y a 1920×1080, 1366×768 y 975×810; 4.379 unitarias bien y 12 omitidas, tipos y estilo. Falta la
-  batería de navegador, que se pasa al acabar todo lo pedido.
-
-### 1 de enero de 2027, Claude: cada pueblo entra en la mesa a su manera (guardado en local, sin publicar)
-
-- **Por qué:** lo marcó en el análisis y luego pidió entradas «muy realistas y bien trabajadas», «espectaculares». Antes había cuatro gestos para los treinta.
-- **Qué se ve:** la losa revienta y la carta sube de la lava (Furia), baja con alas y vidriera (Orden), el dragón abre el pergamino (Jade), el barco la
-  descuelga de un cabo (Corsarios)… Vale para unidades y comandantes, vengan de tu lado o del rival. Mítica, rara e Impulso suman lo suyo **dentro** de la
-  escena. Las estructuras siguen construyéndose como antes. La partida no espera: las losas se cierran mientras ya se juega (`ARRIVAL_END`).
-- **Dónde está:** `arrivalMotion.ts` mueve la carta; `arrivalSets.ts`, qué sale y cuándo (una entrada por pueblo); `arrivalModels.ts`, `arrivalShapes.ts` y
-  `arrivalVeils.ts`, las formas; `arrivalMatter.ts`, los materiales (piedra, agua, hielo, madera, fuego); `arrivalFloor.ts`, la losa que se rompe con su propio
-  dibujo; `arrivalStage.ts`, las ayudas para montar; `stageCast.ts` y `ArrivalScene.tsx` lo pintan. El humo es `humo-atlas-v1.webp` (300 KB), que se
-  rehace con `node tools/efectos/hornear-humo.mjs`.
-- **Verlas:** en `/efectos`, `window.efectos.llegadas(lista, duración)`.
-- **Ritmo:** en Normal la entrada dura 0,75 s (antes 0,44) y en Cinemático, 1,05.
-- **Comprobado:** fotos en la mesa de los treinta pueblos, a los tres tamaños, desde los dos lados y en la orilla; 131 pruebas propias (ninguna entrada se
-  parece a otra, todas se recogen y ninguna pasa de 52 dibujos). Fluidez igual que la publicada: mismos parones en la misma partida. 4.366 unitarias bien y 12 omitidas.
-  Falta la batería de navegador, que se pasa al acabar todo lo pedido.
-
-### 1 de enero de 2027, Claude: encargos del tráiler entregados, y lo que ha pedido después
-
-- **Orden que dio:** hechizo estrella de Fimbul, Jade y Marea; el primer clic que se atasca; tirar restos; partir el archivo de las reglas. Y de la lista del
-  chat: hechizos contra enemigos que no dejen apuntar a los tuyos, índice en Ajustes, y dos nombres repetidos y 24 textos largos. Cada uno, al acabar:
-  commit local y marca en la colección `hechos` del análisis con `web: false`.
-- **Tráiler** (la presentación de inicio): quiere más vídeo y menos imagen fija, pueblos que aún no salen, los tableros y una muestra de cómo se juega. Hay 26
-  encargos para Gemini con su imagen en `tools/local/gemini/tanda-2/` (no va a Git) y en [una página suya para copiarlos](https://claude.ai/artifact/LgiKAy5xg8bkcANJ3sGoAw).
-  La partida y el vuelo por los tableros los graba Claude del propio juego. Montaje: `tools/intro/clips.py`, `PLANOS` en `montaje.mjs` y `codifica.py`.
-  El rótulo dice «Veintiocho pueblos» y ya son treinta.
-
-### 1 de enero de 2027, Claude: publicado todo, y el invitado ya puede sacar a su comandante (el arreglo, en local)
-
-- **Publicado `2420d203`** con su permiso («publícalo ya, que para jugar online necesito que esté subido»). Comprobada la web: versión nueva y sin fallos.
-- **El fallo:** en una sala, quien entraba como invitado no podía sacar ni guardar a su comandante: el anfitrión contestaba «El tipo de acción recibido no es
-  válido». Las jugadas admitidas estaban en dos listas y solo una lo tenía. Ahora salen del esquema (`GUEST_ACTION_TYPES` en `guestIntent.ts`), y
-  `useNetworkSync.test.tsx` no compila si el motor aprende una jugada y nadie le da paso.
-- **Comprobado** con Supabase de verdad (`RUN_LIVE_PVP=1`, `e2e/multiplayer-match-live.spec.ts`): partida entera de dos navegadores, 80 jugadas, recarga y
-  revancha. La batería normal salta esa prueba: pasarla siempre que cambie una jugada o la sala.
-- **El análisis** lleva ahora la marca «Realizado»: se apunta en la colección `hechos` de la página (`{ fecha, queda, web }`), sin volver a subirla.

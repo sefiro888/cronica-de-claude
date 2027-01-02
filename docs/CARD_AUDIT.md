@@ -9,7 +9,7 @@ nuevas en el futuro.
 
 1. Localiza la carta en `src/game/cards.ts`: anota su `id`, el texto de
    `rules` y su array `effects` (kind + parámetros).
-2. Busca en `src/game/engine.ts` dónde se interpreta ese `kind` de efecto
+2. Busca en `src/game/rules/` (la puerta, `src/game/engine.ts`, dice qué hay en cada pieza) dónde se interpreta ese `kind` de efecto
    (o el `passive.id` concreto si es un pasivo) para entender exactamente
    qué hace el motor.
 3. Escribe un test en `src/game/engine.test.ts` (mecánicas generales) o

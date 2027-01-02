@@ -8,7 +8,7 @@ import { NEW_POOL_CARDS } from './newPoolCards';
 import type { BoardPiece, CardDefinition, GameAction, MatchState, ResourceState } from './types';
 
 /** El motor, tal cual está escrito: sirve para saber qué efectos pasivos resuelve de verdad. */
-const ENGINE_SOURCE = readdirSync(__dirname)
+const ENGINE_SOURCE = [...readdirSync(__dirname), ...readdirSync(join(__dirname, 'rules')).map((file) => join('rules', file))]
   .filter((file) => file.endsWith('.ts') && !file.includes('test') && !/cards\.ts$/i.test(file))
   .map((file) => readFileSync(join(__dirname, file), 'utf8')).join('\n');
 

@@ -50,7 +50,7 @@ describe('Mejora 254 · todo efecto declarado tiene quien lo aplique', () => {
   it('cada efecto pasivo se consulta en el motor, por su nombre o por el de la carta', () => {
     const dir = join(__dirname);
     const declarations = new Set(['cards.ts', 'decks.ts', 'expansionCards.ts']);
-    const source = readdirSync(dir)
+    const source = [...readdirSync(dir), ...readdirSync(join(dir, 'rules')).map((file) => join('rules', file))]
       .filter((file) => file.endsWith('.ts') && !file.includes('.test.') && !declarations.has(file))
       .map((file) => readFileSync(join(dir, file), 'utf8'))
       .join('\n');

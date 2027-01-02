@@ -65,7 +65,7 @@ Esto es intencional, no una carencia:
 
 > Nota técnica: al no introducir ningún `CardEffect` ni passive nuevos, cada
 > carta de este dosier debe poder escribirse solo con lo que ya soporta
-> `src/game/engine.ts`. La columna «motor» de cada ficha lo confirma carta a
+> `src/game/rules/`. La columna «motor» de cada ficha lo confirma carta a
 > carta.
 
 ---
