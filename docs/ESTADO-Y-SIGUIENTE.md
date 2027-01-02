@@ -91,6 +91,16 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 2 de enero de 2027, Claude: los nueve hechizos marcados, rehechos (guardado en local, sin publicar)
+
+- **Qué:** curar, proteger, dar fuerza, poner en marcha, esconder en la niebla y robar; y los cohetes, el peaje contra el Nexo y el empujón del
+  agua. Antes eran una columna blanca y unos aros, iguales para todos. Cada pueblo pone lo suyo: hojas, monedas, peces, escudos, losas con runas.
+- **Dónde:** dibujos en `aidScenes.ts`; qué sale y sobre quién, leído de lo que la carta cambió de verdad, en `aidFx.ts`; se monta en `AidMoments`
+  (`Moments.tsx`). Lo usan 275 conjuros y poderes. Los emblemáticos y los que barren la mesa siguen con lo suyo: no los marcó.
+- **También:** la carta que empuja la Marea viaja con su ola (antes ya estaba en el sitio nuevo cuando la ola salía) y las que se roban salen del
+  Nexo con el dorso de su propio mazo (`deckBack.ts`). Borrado `SpellStyles.tsx`, que era lo viejo.
+- Probado: vídeo de los nueve, `src/battle` entero (639 pruebas), tipos y lint. Falta la batería del navegador.
+
 ### 2 de enero de 2027, Claude: golpes y habilidades, rehechos (guardado en local, sin publicar)
 
 - **Por qué:** los marcó «mejorar» en la página de efectos: «que impresione verlo no por tamaño si no por estética».

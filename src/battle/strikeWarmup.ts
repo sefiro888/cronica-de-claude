@@ -14,7 +14,7 @@ import { spectacleOf } from './emblematicSpells'
 import { assignedEffect } from './elements'
 import { JAW_LOOK, jawModel } from './jawModels'
 import { REFLECTING_WATER } from './materials/reflectionSkip'
-import { hitRehearsal, traitRehearsal } from './Moments'
+import { aidRehearsal, hitRehearsal, traitRehearsal } from './Moments'
 import { pawFor, pawModels, pincerModels, shellFor } from './pawModels'
 import { spectacleRehearsal } from './SpellSpectacle'
 import { mattersOf } from './strikeMatters'
@@ -143,6 +143,7 @@ export const strikeWarmup = (sourceIds: readonly string[]): readonly Recipe[] =>
   // Lo que les pasa a las cartas al recibir: cada una suelta lo suyo.
   const hits = hitRehearsal(sourceIds.filter((id) => CARD_BY_ID[id]).map(creatureKind))
   const traits = traitRehearsal(sourceIds)
+  const aids = aidRehearsal(peoples, sourceIds)
   const spectacles = sourceIds.flatMap((id) => { const spell = spectacleOf(id); return spell ? spectacleRehearsal(spell) : [] })
   // Primero los cuerpos, que son los que más tardan.
   return [
@@ -151,6 +152,7 @@ export const strikeWarmup = (sourceIds: readonly string[]): readonly Recipe[] =>
     ...traits,
     ...arrivals,
     ...spectacles,
+    ...aids,
     () => elementWarmup(mattersOf(sourceIds, (id) => CARD_BY_ID[id], sourceOf)),
     () => peopleWarmup(peoples),
     sparks,

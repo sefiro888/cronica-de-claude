@@ -107,10 +107,10 @@ import type { TraitFx } from './traitFx'
 import { FactionFrame, type Standards } from './FactionFrame'
 import { LavaRiver } from './LavaRiver'
 import { MaterialEnvironment } from './MaterialEnvironment'
-import { ARRIVAL_LANDING, arrivalMotion, arrivalStart } from './arrivalMotion'
+import { ARRIVAL_LANDING, arrivalMotion, arrivalStart, ramp, soft } from './arrivalMotion'
 import { arrivalCue, Arrivals, poseBody } from './ArrivalScene'
 import { spectacleOf } from './emblematicSpells'
-import { HitMoments, ImpulseMoments, TraitMoments } from './Moments'
+import { AidMoments, HitMoments, ImpulseMoments, TraitMoments } from './Moments'
 import { SpellSpectacles } from './SpellSpectacle'
 import { FACTION_BY_ID } from '../game/factions'
 import { scenarioMaterialForFloor } from './scenarioEnvironments'
@@ -888,6 +888,8 @@ interface HopPath {
   readonly cells: readonly Position[]
   index: number
   segmentStart: number
+  /** La lleva una ola: lo que dura el viaje entero, sin saltos. */
+  readonly washedMs?: number
 }
 
 /** Icono de cada veredicto de la previsión. */
@@ -956,7 +958,7 @@ const GLARE_MS = 1100
 /** Cuánto dura el bamboleo de las vecinas al aterrizar una carta pesada. */
 const TREMOR_MS = 700
 
-const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, attack, selected, targetable, pointed, ready, active, mine, crowded, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; attack: number; selected: boolean; targetable: boolean; pointed: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean }) {
+const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tremorDelayMs = 0, outcome, trophy = false, deploying = false, piece, boardLayout, turn, attack, selected, targetable, pointed, ready, active, mine, crowded, onPiece, onInspect, onHover, previewLines, reducedMotion, impulse, impact, arrival, waiting, washedMs }: { glareKey?: string; glareX?: number; tremorKey?: string; tremorDelayMs?: number; outcome?: 'cheer' | 'kneel'; trophy?: boolean; deploying?: boolean; piece: BoardPiece; boardLayout?: MatchState['boardLayout']; turn: number; attack: number; selected: boolean; targetable: boolean; pointed: boolean; ready: boolean; active: boolean; mine: boolean; crowded: boolean; onPiece: (pieceId: string) => void; onInspect?: (cardId: string, pieceId?: string) => void; onHover?: (pieceId?: string) => void; previewLines?: readonly PreviewVerdict[]; reducedMotion: boolean; impulse?: Impulse; impact?: AnimationEvent; arrival?: AnimationEvent; waiting: boolean; washedMs?: number }) {
   const baseCard = CARD_BY_ID[piece.cardId]
   const card = baseCard && lycanDefinition(piece, baseCard)
   const factionFrame = cardFrameFor(card?.faction)
@@ -999,6 +1001,8 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
    * a una, con un pequeño arco por salto, en vez de una sola línea continua.
    */
   const prevGridPos = useRef(piece.position)
+  // Solo el sitio de salida: si la posición cambiaba con la casilla, la ficha aparecía un instante en el destino antes de echar a andar.
+  const [born] = useState<[number, number, number]>(() => [target.x, 0.15 + cellElevation, target.z])
   const hop = useRef<HopPath | null>(null)
   /** Grupo intermedio del golpe: se desplaza sobre la posición de la casilla,
       sin tocarla — el amortiguado de `group` la persigue cada fotograma y
@@ -1029,7 +1033,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       y += dy
       cells.push({ x, y })
     }
-    hop.current = { cells, index: 0, segmentStart: performance.now() }
+    hop.current = { cells, index: 0, segmentStart: performance.now(), washedMs }
     // Depende de x/y sueltos, no del objeto `piece.position`: MatchState es
     // inmutable, así que solo cambia de referencia cuando de verdad cambia el
     // valor, pero depender del objeto entero perdería la comparación
@@ -1114,6 +1118,17 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       hop.current = null
       impulseRun.current = null
       node.position.set(target.x, lift + cellElevation, target.z)
+    } else if (path?.washedMs) {
+      // La lleva el agua: va a la vez que su ola (ver `shoveParts`), flotando y recostada, sin los saltos de quien anda.
+      const from = path.cells[0]!, to = path.cells[path.cells.length - 1]!
+      const u = (performance.now() - path.segmentStart) / path.washedMs, gone = soft(ramp(u, 0.04, 1)), afloat = Math.sin(Math.PI * gone)
+      const runX = boardX(to.x) - boardX(from.x), runZ = boardZ(to.y) - boardZ(from.y), run = Math.max(0.001, Math.hypot(runX, runZ))
+      node.position.x = boardX(from.x) + runX * gone
+      node.position.z = boardZ(from.y) + runZ * gone
+      leanX = (runZ / run) * 0.34 * afloat
+      leanZ = (-(runX / run) * 0.34 + 0.07 * Math.sin(u * 15)) * afloat
+      node.position.y = MathUtils.damp(node.position.y, lift + cellElevation + 0.13 * afloat, speed, delta)
+      if (u >= 1) hop.current = null
     } else if (path && path.index < path.cells.length - 1) {
       const elapsed = performance.now() - path.segmentStart
       const progress = Math.min(1, elapsed / HOP_STEP_MS)
@@ -1361,7 +1376,7 @@ const BoardCard = memo(function BoardCard({ glareKey, glareX = 0, tremorKey, tre
       )}
     <group
       ref={group}
-      position={[target.x, 0.15 + cellElevation, target.z]}
+      position={born}
       onClick={(event: ThreeEvent<MouseEvent>) => {
         // Al colocar una carta desde la mano ninguna ficha es objetivo: el
         // clic sobre una carta de pie que tapa una casilla válida sigue hasta
@@ -1810,6 +1825,9 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
   // Quién golpea al Nexo y desde dónde: de ahí entra el impacto en el escudo.
   const striker = activeEvent?.type === 'nexus-damage' ? props.state.board.find((piece) => piece.instanceId === activeEvent.actorId)?.position : undefined
   const strikerAt = useMemo(() => striker && gridToWorld(striker), [striker])
+  // A un rival velado no se le enseña el dorso: diría de qué pueblo es.
+  const ownDeck = COMMANDER_BY_ID[props.state.players.player.commanderId]?.faction, rivalDeck = props.rivalVeiled ? undefined : COMMANDER_BY_ID[props.state.players.ai.commanderId]?.faction
+  const decks = useMemo(() => ({ player: ownDeck, ai: rivalDeck }), [ownDeck, rivalDeck])
   const winnerFaction = props.state.winner ? COMMANDER_BY_ID[props.state.players[props.state.winner].commanderId]?.faction : undefined
   // Ganar por el centro no derriba ningún Nexo: el emblema se alza sobre lo conquistado.
   const victoryAt = victory?.effectId === 'center-victory' ? [0, 0] as const : victory?.targetId ? NEXUS_WORLD[victory.targetId] : undefined
@@ -1963,6 +1981,16 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
   const terminal = Boolean(props.state.winner) && !props.activeEvent && (props.pendingEvents?.length ?? 0) === 0
   // La ficha espera el lanzamiento en su casilla de origen durante el primer plano de la carta.
   const spellOrigins = new Map(props.waitingSpell?.pieces.flatMap(({ instanceId, movedFrom }) => movedFrom ? [[instanceId, movedFrom] as const] : []))
+  // Lo mismo con lo que mueve un hechizo: la ficha ya estaba en su sitio nuevo cuando llegaba la ola que se la llevaba.
+  for (const { type, effectId, actorId, from, to, pushedRoutes } of props.pendingEvents ?? EMPTY_EVENTS) {
+    if (type !== 'move' || !from || !to || (effectId !== 'forced-push' && effectId !== 'card-slide')) continue
+    for (const route of pushedRoutes ?? [{ from, to }]) {
+      const moved = props.state.board.find((piece) => actorId ? piece.instanceId === actorId : piece.position.x === route.to.x && piece.position.y === route.to.y)
+      if (moved && !spellOrigins.has(moved.instanceId)) spellOrigins.set(moved.instanceId, route.from)
+    }
+  }
+  const wave = props.activeEvent?.effectId === 'forced-push' ? props.activeEvent : undefined
+  const washed = new Set(wave?.pushedRoutes?.map(({ to }) => cellKey(to)) ?? (wave?.to ? [cellKey(wave.to)] : []))
   return (
     <>
       {/* Todo el contenido jugable gira 180° cuando el invitado ('ai') mira la
@@ -2158,6 +2186,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
             boardLayout={props.state.boardLayout}
             deploying={props.cellIntent === 'deploy' && props.validCells.length > 0}
             piece={spellOrigins.has(piece.instanceId) ? { ...piece, position: spellOrigins.get(piece.instanceId)! } : piece}
+            washedMs={washed.has(cellKey(piece.position)) ? wave?.durationMs : undefined}
             turn={props.state.turn}
             attack={currentAttack(props.state, piece)}
             selected={piece.instanceId === props.selectedPieceId}
@@ -2272,6 +2301,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
       <HitMoments event={props.activeEvent} elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
+      <AidMoments event={props.activeEvent} impact={props.castImpact} decks={decks} localPlayerId={props.localPlayerId} elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
       <Arrivals event={props.activeEvent} board={props.state.board} localPlayerId={props.localPlayerId}
         elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
       <SpellSpectacles event={props.activeEvent} impact={props.castImpact} board={props.state.board} localPlayerId={props.localPlayerId}

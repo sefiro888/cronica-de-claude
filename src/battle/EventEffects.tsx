@@ -23,8 +23,7 @@ import { STRUCTURE_STRIKE_LEAD } from './eventTiming'
 import { DeathFlourish } from './CreatureReactions'
 import { StepRipple } from './BattleSkies'
 import { RarityArrival } from './RarityArrival'
-import { Blessing, DrawCards, HealingLight, PushWave } from './SpellStyles'
-import { spellKindFor } from './spellStyle'
+import { aidsOf, drawnBy, FIREWORK_SPELL, pulledBy, tollOf } from './aidFx'
 import { FactionSignature } from './FactionSignature'
 import { PowerEmblem } from './PowerEmblem'
 import { emblematicSpell, spectacleOf } from './emblematicSpells'
@@ -34,7 +33,7 @@ import type { CastImpact } from './castImpact'
 import { ARRIVAL_LANDING } from './arrivalMotion'
 import { arrivalPeople } from './ArrivalScene'
 import { ImpactDebris, materialOf } from './ImpactDebris'
-import { CommanderPulse, EssenceStream, ForcedPushWake, GuardDeflection, UniqueArrival } from './BattleAccents'
+import { CommanderPulse, EssenceStream, GuardDeflection, UniqueArrival } from './BattleAccents'
 import {
   AreaWaveRing,
   BarrierShatter,
@@ -475,51 +474,26 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       const to: readonly [number, number] | undefined = event.to
         ? [boardX(event.to.x), boardZ(event.to.y)]
         : event.targetId ? NEXUS_POSITION[event.targetId] : undefined
-      if (to && (event.effectId === 'nexo-curacion' || event.effectId === 'vinculo-vital')) {
-        return <>
-          <HealingLight from={from ?? to} targets={[to]} tone="#a6ffbe" durationMs={event.durationMs} />
-          {event.effectId === 'vinculo-vital' && from && <EssenceStream from={from} to={to} durationMs={event.durationMs} />}
-        </>
-      }
+      // La cura de un Nexo y la del Vínculo vital tienen su escena en Moments.tsx.
+      if (event.effectId === 'nexo-curacion' || event.effectId === 'vinculo-vital') return null
       // Los que barren la mesa traen su propia escena (ver SpellSpectacle.tsx): un golpe suelto encima sobraba.
       if (spectacleOf(event.cast?.sourceId)) return null
-      // Cada hechizo con su propia animación (ver spellStyle.ts). Los
-      // objetivos salen de lo que la carta cambió de verdad en el tablero.
+      // Los objetivos salen de lo que la carta cambió de verdad en el tablero. Lo que ayuda, roba o empuja está en Moments.tsx.
       if (event.cast && from) {
         const scene = spellChoreography(event, impact)
-        const aimed = scene?.sites.map(({ at }) => at) ?? []
         const castMs = event.durationMs
-        const kind = spellKindFor(event.cast.sourceId, event.cast.kind)
         // Lo que hace daño o frena cae sobre cada pieza que de verdad lo sufrió,
         // hecho de lo que es la carta. Uno tras otro: a la vez, un barrido de
         // ocho objetivos era un fogonazo único y no se distinguía nada.
         const effect = assignedEffect(event.cast.sourceId)
         const people = event.faction ?? CARD_BY_ID[event.cast.sourceId]?.faction ?? COMMANDER_BY_ID[event.cast.sourceId]?.faction
-        const struck = scene?.sites.filter((site) => site.tone === 'harm' || site.tone === 'control') ?? []
-        const strikes = effect && event.cast.sourceId !== 'fuegos-de-artificio' && !(scene?.routes.length && kind === 'push')
+        const struck = scene?.sites.filter((site) => (site.tone === 'harm' || site.tone === 'control') && !(site.nexus && tollOf(event, impact))) ?? []
+        const strikes = effect && event.cast.sourceId !== FIREWORK_SPELL && !pulledBy(event, impact).length
           ? struck.map(({ at }, index) => <EffectStrike key={at.join(',')} effect={effect} people={people} sourceId={event.cast!.sourceId} from={from} to={at} tone={tone} durationMs={castMs}
               weight={struck.length > 1 ? 0.35 : 0.75} shape={fallsFromSky(effect, struck.length) ? 'sky' : 'travel'} delay={Math.min(0.3, index * 0.06)} />)
           : []
-        if (emblematicSpell(event.cast.sourceId) || event.cast.sourceId === 'fuegos-de-artificio' || scene?.routes.length && kind === 'push') return <>{strikes}</>
-        const props = { from, targets: aimed, tone, durationMs: castMs }
-        // Curar, robar o mejorar se ve además del golpe; los otros ya son el golpe.
-        const support = kind === 'heal' || kind === 'draw' || kind === 'blessing' || kind === 'push'
-        if (strikes.length && !support) return <>{strikes}</>
-        const helped = strikes.length ? { ...props, targets: scene!.sites.filter((site) => !struck.includes(site)).map(({ at }) => at) } : props
-        if (strikes.length && helped.targets.length === 0) return <>{strikes}</>
-        switch (kind) {
-          // Curación con hilos de luz (V42): además de la columna, un hilo une
-          // a quien cura con cada aliado sanado (como mucho cuatro).
-          case 'heal': return <>
-            {strikes}
-            <HealingLight {...helped} />
-            {helped.targets.slice(0, 4).map((target) => <EssenceStream key={target.join(',')} from={from} to={target} durationMs={castMs} />)}
-          </>
-          case 'draw': return <>{strikes}<DrawCards {...helped} /></>
-          case 'blessing': return <>{strikes}<Blessing {...helped} /></>
-          case 'push': return <>{strikes}<PushWave {...helped} /></>
-          default: break
-        }
+        // Curar, proteger, robar, los cohetes y el empujón del agua salen en Moments.tsx.
+        if (strikes.length || effect || emblematicSpell(event.cast.sourceId) || drawnBy(event) || aidsOf(event, impact).length) return <>{strikes}</>
       }
       // El viaje anuncia el lanzamiento; el impacto pertenece al evento de
       // daño ya resuelto, evitando que la víctima estalle antes del proyectil.
@@ -569,15 +543,6 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       return event.to && !reducedMotion
         ? <>
           <StepRipple at={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} durationMs={event.durationMs} />
-          {event.effectId === 'forced-push' && (event.pushedRoutes ?? (event.from ? [{ from: event.from, to: event.to }] : [])).map((route) =>
-            <ForcedPushWake key={`${route.from.x},${route.from.y}`} from={[boardX(route.from.x), boardZ(route.from.y)]}
-              to={[boardX(route.to.x), boardZ(route.to.y)]} durationMs={event.durationMs} />)}
-          {/* Retroceso (V17): al frenar, la ficha derrapa (polvo alargado a
-              medio tramo final) y salta un chispazo donde se detiene. */}
-          {event.effectId === 'forced-push' && (event.pushedRoutes ?? (event.from ? [{ from: event.from, to: event.to }] : [])).map((route) => <group key={`freno-${route.to.x},${route.to.y}`}>
-            <StepRipple at={[boardX(route.to.x) * 0.75 + boardX(route.from.x) * 0.25, boardZ(route.to.y) * 0.75 + boardZ(route.from.y) * 0.25]} tone="#bfa57a" durationMs={event.durationMs * 0.9} />
-            <ImpactBurst cell={[boardX(route.to.x), boardZ(route.to.y)]} tone="#ffb35c" timing={timing} />
-          </group>)}
         </>
         : null
     case 'shield':

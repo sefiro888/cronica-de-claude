@@ -9,7 +9,8 @@ import { elementWarmup, peopleWarmup } from '../../battle/ElementStrike'
 import { EventEffects } from '../../battle/EventEffects'
 import type { CastImpact } from '../../battle/castImpact'
 import { SPECTACLE_SPELLS, type SpectacleId } from '../../battle/emblematicSpells'
-import { HitMoments, hitRehearsal, traitRehearsal } from '../../battle/Moments'
+import { FIREWORK_SPELL } from '../../battle/aidFx'
+import { AidMoments, aidRehearsal, HitMoments, hitRehearsal, traitRehearsal } from '../../battle/Moments'
 import { spectacleRehearsal, SpellSpectacles } from '../../battle/SpellSpectacle'
 import { useTraitFx } from '../../battle/traitFx'
 import { spotlightFor, type CombatExchange, type Spotlight } from '../../battle/presentation'
@@ -105,7 +106,7 @@ function Everything() {
   const gl = useThree((state) => state.gl)
   const keepers = useMemo(() => {
     const peoples = FACTIONS.map((faction) => faction.id)
-    return [...elementWarmup([...ELEMENTS, ...BLOW_MARKS]), ...peopleWarmup(peoples), ...peoples.flatMap(arrivalRehearsal).flatMap((make) => make()), ...hitRehearsal(['flesh', 'machine', 'crystal', 'stone', 'plant', 'spirit', 'goblin']).flatMap((make) => make()), ...traitRehearsal(Object.keys(CARD_BY_ID)).flatMap((make) => make()), ...(Object.keys(SPECTACLE_SPELLS) as SpectacleId[]).flatMap(spectacleRehearsal).flatMap((make) => make())]
+    return [...elementWarmup([...ELEMENTS, ...BLOW_MARKS]), ...peopleWarmup(peoples), ...peoples.flatMap(arrivalRehearsal).flatMap((make) => make()), ...aidRehearsal(peoples, [FIREWORK_SPELL]).flatMap((make) => make()), ...hitRehearsal(['flesh', 'machine', 'crystal', 'stone', 'plant', 'spirit', 'goblin']).flatMap((make) => make()), ...traitRehearsal(Object.keys(CARD_BY_ID)).flatMap((make) => make()), ...(Object.keys(SPECTACLE_SPELLS) as SpectacleId[]).flatMap(spectacleRehearsal).flatMap((make) => make())]
       .map((keeper) => { const copy = keeper.clone(); copy.frustumCulled = false; return copy })
   }, [])
   const frames = useRef(0)
@@ -117,6 +118,7 @@ function Everything() {
 }
 
 const NO_PIECES: MatchState['board'] = []
+const DECKS = { player: 'fury', ai: 'arcane' } as const
 export function EffectsLab() {
   const [scene, setScene] = useState<Scene>({ id: 0 })
   const [sources, setSources] = useState<readonly string[]>()
@@ -164,6 +166,7 @@ export function EffectsLab() {
         {scene.all && <Everything />}
         {scene.event && <EventEffects key={scene.id} event={scene.event} impact={scene.impact} reducedMotion={false} />}
         <HitMoments event={scene.event} reducedMotion={false} />
+        <AidMoments event={scene.event} impact={scene.impact} decks={DECKS} localPlayerId="player" reducedMotion={false} />
         <SpellSpectacles event={scene.event} impact={scene.impact} board={NO_PIECES} localPlayerId="player" reducedMotion={false} />
       </Canvas>}
       <div data-strike-frame="duel" style={{ position: 'absolute', inset: '70px 0 120px' }}>
