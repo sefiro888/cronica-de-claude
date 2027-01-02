@@ -93,7 +93,7 @@ export type CardEffect =
   | { readonly kind: 'heal-unit'; readonly amount: number; readonly nexusRunoThreshold?: number }
   | { readonly kind: 'grant-petardazo-all' }
   | { readonly kind: 'damage-all-enemies'; readonly amount: number; readonly scorch?: boolean; readonly includeAllies?: boolean }
-  | { readonly kind: 'freeze'; readonly duration: number; readonly trigger?: 'entry' | 'attack'; readonly aim?: 'choose' }
+  | { readonly kind: 'freeze'; readonly duration: number; readonly target?: 'enemy-piece'; readonly trigger?: 'entry' | 'attack'; readonly aim?: 'choose' }
   /** Aturde a la unidad señalada: no podrá atacar en su próximo turno, pero sí moverse. */
   /** Al entrar en juego va a la enemiga con más Ataque, salvo que `aim` deje elegirla. */
   | { readonly kind: 'stun'; readonly aim?: 'choose' }

@@ -119,7 +119,7 @@ Las huellas de Enciso · estructura 5
   «Tus unidades que empiezan su turno adyacentes a esta tienen +1 de Movimiento.»
 
 La estrella que cae · estructura 6
-  «Al entrar, empieza La Extinción con una cuenta atrás de 4 turnos. Si ya hay una cuenta atrás en marcha, la adelanta 1 turno. Si la empezó esta estructura y la destruyen antes de llegar a cero, la cuenta atrás se detiene.»
+  «Al entrar, empieza La Extinción: cuenta atrás de 4 turnos. Si ya hay una en marcha, la adelanta 1. Si la empezó esta estructura y la destruyen antes de llegar a cero, se detiene.»
 
 Cría de cazador · 1/1
   «Manada: +1 de Ataque contra una unidad adyacente a otro Cazador aliado.»

@@ -99,7 +99,7 @@ Piedra de ofrendas · estructura 4
   comienzo, comienzo+ → tu.runo +1
 
 El Sampo · estructura 6
-  «Al comienzo de tu turno, ganas 1 de Esencia de Ámbar adicional y 1 contador de Runo. Cuando esta estructura es destruida, robas 3 cartas y ganas 3 contadores de Runo.»
+  «Al comienzo de tu turno, ganas 1 de Esencia de los Lagos adicional y 1 contador de Runo. Cuando esta estructura es destruida, robas 3 cartas y ganas 3 contadores de Runo.»
   comienzo, comienzo+ → tu.runo +1, tu.esencia +1
   muere, muere+ → aliada.ataque +1, otra.ataque +1, tu.mano +3, tu.mazo -3, tu.runo +3, tu.estructuras en mano +1
 

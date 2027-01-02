@@ -92,7 +92,7 @@ describe('Mejora 41 · Minotauros según su dosier', () => {
     expect(shield(after, after.board.find((unit) => unit.cardId === 'minotauros-defensor-de-las-puertas')!.instanceId)).toBe(1);
   });
 
-  it('Portador del Gran Escudo da escudo 1 a otra aliada adyacente', () => {
+  it('Portaescudo del Laberinto da escudo 1 a otra aliada adyacente', () => {
     const state = table('minotauros-portador-del-gran-escudo', [piece('aliada', BRAWLER, 'player', 3, 6)]);
     expect(shield(choose(deployAt(state, deployCell(state, { x: 3, y: 6 })), { pieceId: 'aliada' }), 'aliada')).toBe(1);
   });

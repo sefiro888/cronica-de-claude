@@ -1087,7 +1087,8 @@
     "effects": [
       {
         "kind": "freeze",
-        "duration": 2
+        "duration": 2,
+        "target": "enemy-piece"
       },
       {
         "kind": "draw",
@@ -2512,7 +2513,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
+    "rules": "Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
     "flavor": "La primera sombra llegó antes que el primer aullido.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -2568,7 +2569,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "rules": "Guardia. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
     "flavor": "Su rebaño reconoce ambas formas de volver a casa.",
     "keywords": [
       "guard"
@@ -2626,7 +2627,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 2 Movimiento.",
+    "rules": "Perforar. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 5 Ataque, 2 Movimiento.",
     "flavor": "El hierro cede antes de que termine la noche.",
     "keywords": [
       "pierce"
@@ -2684,7 +2685,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "rules": "Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
     "flavor": "El bosque distingue un hacha de una garra.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -2740,7 +2741,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "rules": "Impulso. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
     "flavor": "Los tejados aprendieron a escuchar su prisa.",
     "keywords": [
       "impulse"
@@ -2798,7 +2799,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Al entrar, cura 2 a tu Nexo. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "rules": "Al entrar, cura 2 a tu Nexo. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
     "flavor": "Conoce una raíz para cada dolor y ninguna para el suyo.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -2859,7 +2860,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
+    "rules": "Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
     "flavor": "Siempre deja hilo de más para lo que viene después.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -2915,7 +2916,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Al entrar, escruta 1. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "rules": "Al entrar, escruta 1. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
     "flavor": "La última luz del valle cuelga de su mano.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -2976,7 +2977,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Al entrar, escruta 1. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "rules": "Al entrar, escruta 1. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
     "flavor": "Abrió el cepo cuando reconoció su propia huella.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -3037,7 +3038,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 2 Movimiento.",
+    "rules": "Guardia. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 6 Ataque, 2 Movimiento.",
     "flavor": "La rueda se detuvo al oír crujir sus hombros.",
     "keywords": [
       "guard"
@@ -3095,7 +3096,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "rules": "Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
     "flavor": "Ninguna puerta las ha visto entrar solas.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -3151,7 +3152,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "rules": "Guardia. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
     "flavor": "Cada eslabón sostiene una oración distinta.",
     "keywords": [
       "guard"
@@ -3209,7 +3210,7 @@
         "licantropos": 2
       }
     },
-    "rules": "Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
+    "rules": "Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
     "flavor": "En su mesa queda un sitio para quien regrese cambiado.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",
@@ -3265,7 +3266,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
+    "rules": "Impulso. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
     "flavor": "Su aullido tarda demasiado en encontrar respuesta.",
     "keywords": [
       "impulse"
@@ -3323,7 +3324,7 @@
         "licantropos": 2
       }
     },
-    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 7 Ataque, 3 Movimiento.",
+    "rules": "Perforar. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 7 Ataque, 3 Movimiento.",
     "flavor": "El valle era joven cuando dejó allí su primera huella.",
     "keywords": [
       "pierce"
@@ -4469,7 +4470,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "rules": "Guardia. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
     "flavor": "La campana marca el instante de su cambio.",
     "keywords": [
       "guard"
@@ -4527,7 +4528,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "rules": "Perforar. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
     "flavor": "El hierro nunca aprende a resistirse.",
     "keywords": [
       "pierce"
@@ -4585,7 +4586,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
+    "rules": "Guardia. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 3 Ataque, 3 Movimiento.",
     "flavor": "El estuario guarda sus dos reflejos.",
     "keywords": [
       "guard"
@@ -4643,7 +4644,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Aturdir. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "rules": "Aturdir. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
     "flavor": "La red quedó vacía al amanecer.",
     "keywords": [
       "stun"
@@ -4701,7 +4702,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "rules": "Guardia. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
     "flavor": "La puerta conoce las dos voces.",
     "keywords": [
       "guard"
@@ -4759,7 +4760,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "rules": "Impulso. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
     "flavor": "La noticia llegó antes que el puente cayera.",
     "keywords": [
       "impulse"
@@ -4817,7 +4818,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Vínculo vital. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "rules": "Vínculo vital. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
     "flavor": "El barro cubre todas sus huellas.",
     "keywords": [
       "lifelink"
@@ -4875,7 +4876,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 2 Movimiento.",
+    "rules": "Perforar. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 6 Ataque, 2 Movimiento.",
     "flavor": "La escarcha afila sus garras.",
     "keywords": [
       "pierce"
@@ -4933,7 +4934,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Aturdir. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
+    "rules": "Aturdir. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 2 Movimiento.",
     "flavor": "Las raíces hablan incluso bajo tierra.",
     "keywords": [
       "stun"
@@ -4991,7 +4992,7 @@
         "licantropos": 2
       }
     },
-    "rules": "Perforar. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 7 Ataque, 3 Movimiento.",
+    "rules": "Perforar. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 7 Ataque, 3 Movimiento.",
     "flavor": "La garganta devuelve un solo aullido.",
     "keywords": [
       "pierce"
@@ -5049,7 +5050,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Guardia. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
+    "rules": "Guardia. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 5 Ataque, 3 Movimiento.",
     "flavor": "Cada nicho vigila al siguiente.",
     "keywords": [
       "guard"
@@ -5107,7 +5108,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Impulso. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
+    "rules": "Impulso. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 6 Ataque, 3 Movimiento.",
     "flavor": "La tormenta siempre llega detrás de él.",
     "keywords": [
       "impulse"
@@ -5215,7 +5216,7 @@
         "licantropos": 1
       }
     },
-    "rules": "Al entrar, escruta 1. Transformación: al comienzo de tu turno, con la mitad de tu Vida máxima o menos adopta la forma bestial; por encima vuelve a la humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
+    "rules": "Al entrar, escruta 1. Transformación: al empezar tu turno, con media Vida o menos se vuelve bestia; con más, humana. No cura ni recupera acciones. Bestia: 4 Ataque, 3 Movimiento.",
     "flavor": "La bruma oculta el rostro, jamás los pasos.",
     "keywords": [],
     "set": "NEX-30 · La Manada de la Luna",

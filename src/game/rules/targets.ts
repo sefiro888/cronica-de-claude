@@ -96,7 +96,8 @@ export const cardTargetRejectionReason = (
   if (isCommander(piece) && commanderForbiddenTarget(card)) return 'El comandante no se puede destruir, sacrificar, copiar, hundir ni cambiar de dueño o de carta.';
   if (card.faction === 'colosos') {
     if (card.id === 'bajo-los-helechos' && (piece.owner !== playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Selecciona una unidad aliada.';
-    if (['la-caza-en-manada', 'el-ambar-que-atrapa', 'el-mosasaurio-emerge'].includes(card.id)
+    // Por lo que hace y no por su nombre: «Cazadores tras la Niebla» caza igual que «La Caza en Manada» y se había quedado fuera.
+    if (card.effects.some((effect) => effect.kind === 'passive' && ['colosos-pack-hunt', 'colosos-amber-lock', 'colosos-edge-kill'].includes(effect.id))
       && (piece.owner === playerId || pieceDefinition(piece)?.type !== 'unit')) return 'Selecciona una unidad enemiga.';
     if (card.id === 'el-mosasaurio-emerge' && ![0, BOARD_SIZE - 1].includes(piece.position.x)
       && ![0, BOARD_SIZE - 1].includes(piece.position.y)) return 'El objetivo debe estar en una casilla del borde.';
@@ -121,8 +122,8 @@ export const cardTargetRejectionReason = (
   if (pushes && (piece.owner === playerId || pieceDefinition(piece)?.type !== 'unit')) {
     return 'Solo puede apuntar a una unidad enemiga.';
   }
-  const damage = card.effects.find((effect) => effect.kind === 'damage');
-  if (damage?.kind === 'damage' && damage.target === 'enemy-piece' && piece.owner === playerId) {
+  // «Una unidad enemiga» ilumina solo enemigas: congelar admitía cualquiera y un clic de más dejaba quieta a una tuya.
+  if (piece.owner === playerId && card.effects.some((effect) => (effect.kind === 'damage' || effect.kind === 'freeze') && effect.target === 'enemy-piece')) {
     return 'Solo puede apuntar a una ficha enemiga.';
   }
   if ((card.id === 'lluvia-ceniza' || card.effects.some((effect) => effect.kind === 'freeze')) && pieceDefinition(piece)?.type !== 'unit') {

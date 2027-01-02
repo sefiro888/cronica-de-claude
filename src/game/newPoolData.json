@@ -883,7 +883,8 @@
     "effects": [
       {
         "kind": "freeze",
-        "duration": 1
+        "duration": 1,
+        "target": "enemy-piece"
       },
       {
         "kind": "draw",
@@ -7063,7 +7064,8 @@
     "effects": [
       {
         "kind": "freeze",
-        "duration": 1
+        "duration": 1,
+        "target": "enemy-piece"
       },
       {
         "kind": "scry",
@@ -17652,7 +17654,8 @@
     "effects": [
       {
         "kind": "freeze",
-        "duration": 1
+        "duration": 1,
+        "target": "enemy-piece"
       },
       {
         "kind": "scry",

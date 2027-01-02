@@ -64,7 +64,7 @@ export const CardEffectSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('heal-unit'), amount: z.number().int().positive(), nexusRunoThreshold: z.number().int().nonnegative().optional() }),
   z.object({ kind: z.literal('grant-petardazo-all') }),
   z.object({ kind: z.literal('damage-all-enemies'), amount: z.number().int().positive(), scorch: z.boolean().optional(), includeAllies: z.boolean().optional() }),
-  z.object({ kind: z.literal('freeze'), duration: z.number().int().positive(), trigger: z.enum(['entry', 'attack']).optional(), aim: z.literal('choose').optional() }),
+  z.object({ kind: z.literal('freeze'), duration: z.number().int().positive(), target: z.literal('enemy-piece').optional(), trigger: z.enum(['entry', 'attack']).optional(), aim: z.literal('choose').optional() }),
   z.object({ kind: z.literal('stun'), aim: z.literal('choose').optional() }),
   z.object({ kind: z.literal('grant-keyword'), keyword: z.enum(KEYWORDS), permanent: z.literal(true).optional() }),
   z.object({ kind: z.literal('draw'), amount: z.number().int().positive() }),

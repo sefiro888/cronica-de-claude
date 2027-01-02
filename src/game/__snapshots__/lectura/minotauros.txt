@@ -14,7 +14,7 @@ Defensor de las Puertas · 2/5
   «Guardia. Al entrar, gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → yo.shielded +1
 
-Portador del Gran Escudo · 2/4
+Portaescudo del Laberinto · 2/4
   «Amparo: al entrar en juego, otra unidad aliada adyacente gana escudo 1.»
   entra, entra+, entra entre moribundas, entra entre moribundas+ → elige ally-shield +1, aliada.shielded +1
 

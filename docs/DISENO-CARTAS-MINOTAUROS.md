@@ -23,7 +23,7 @@ Avance parcial: el motor registra una Carga tras un movimiento propio recto de a
 | Juez de los Desafíos | Infrecuente | 2G+1L | 2/4 | 1 | 2 | Al entrar, una unidad aliada gana escudo 2. | «El honor necesita testigos». |
 | Lancero del Corredor | Común | 1G+1L | 3/2 | 2 | 2 | Carga: +1 Ataque durante el ataque. | «Una línea libre es una invitación». |
 | Defensor de las Puertas | Infrecuente | 2G+1L | 2/5 | 1 | 1 | Guardián. Al entrar, gana escudo 1. | «La salida está detrás de él». |
-| Portador del Gran Escudo | Infrecuente | 2G+1L | 2/4 | 1 | 2 | Al entrar, otra unidad aliada adyacente gana escudo 1. | «Un escudo puede proteger dos historias». |
+| Portaescudo del Laberinto | Infrecuente | 2G+1L | 2/4 | 1 | 2 | Al entrar, otra unidad aliada adyacente gana escudo 1. | «Un escudo puede proteger dos historias». |
 | Caminante del Laberinto | Común | 1G+1L | 2/3 | 1 | 3 | Impulso. | «Conoce hasta las vueltas olvidadas». |
 | Heredero del Asta Rota | Rara | 2G+1L | 3/3 | 1 | 2 | Al recibir daño y sobrevivir por primera vez cada turno, gana +1/+1 permanente. | «Una derrota no decide una vida». |
 | Vigía de la Arena | Común | 1L | 1/3 | 2 | 2 | Al entrar, escruta 1. | «Desde lo alto ve comenzar los desafíos». |

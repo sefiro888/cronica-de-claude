@@ -433,7 +433,7 @@
     "rarity": "mythic",
     "generic": 2,
     "amber": 2,
-    "rules": "Al entrar, empieza La Extinción con una cuenta atrás de 4 turnos. Si ya hay una cuenta atrás en marcha, la adelanta 1 turno. Si la empezó esta estructura y la destruyen antes de llegar a cero, la cuenta atrás se detiene.",
+    "rules": "Al entrar, empieza La Extinción: cuenta atrás de 4 turnos. Si ya hay una en marcha, la adelanta 1. Si la empezó esta estructura y la destruyen antes de llegar a cero, se detiene.",
     "flavor": "Todos miraron arriba. Fue la última vez que lo hicieron juntos.",
     "collectorNumber": 624,
     "resistance": 6

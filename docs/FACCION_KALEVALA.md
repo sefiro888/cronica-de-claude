@@ -200,8 +200,8 @@ no aprovecha la ventana, la unidad vuelve.
 ### 4.1 Fuente
 
 #### `fuente-kalevala`
-- **Nombre**: Esencia de Ámbar · **Tipo**: Esencia — Fuente · **Rareza**: Común
-- **Coste**: 0 · **Reglas**: Agota esta fuente: genera 1 de Esencia de Ámbar.
+- **Nombre**: Esencia de los Lagos · **Tipo**: Esencia — Fuente · **Rareza**: Común
+- **Coste**: 0 · **Reglas**: Agota esta fuente: genera 1 de Esencia de los Lagos.
 - **Sabor**: «Resina de un árbol que ya no existe. Dentro hay un mosquito que vio el bosque antiguo.»
 - **Prompt**: *Primerísimo plano de varios trozos de ámbar en bruno sobre musgo húmedo y corteza de abedul, con la luz baja del sol atravesándolos por detrás y volviéndolos naranjas y transparentes. En el más grande se distingue un insecto atrapado. Gotas de agua en el musgo. Sin figuras. Paleta Kalevala.*
 
@@ -405,7 +405,7 @@ no aprovecha la ventana, la unidad vuelve.
 
 #### `el-sampo`
 - **Tipo**: Estructura — Prodigio · **Rareza**: Mítica · **Coste**: 2 gen + 2 ámbar · **Resistencia**: 6
-- **Reglas**: Al comienzo de tu turno, ganas 1 de Esencia de Ámbar adicional y 1 contador de Runo. Cuando esta estructura es destruida, robas 3 cartas y ganas 3 contadores de Runo.
+- **Reglas**: Al comienzo de tu turno, ganas 1 de Esencia de los Lagos adicional y 1 contador de Runo. Cuando esta estructura es destruida, robas 3 cartas y ganas 3 contadores de Runo.
 - **Sabor**: «Molía harina, sal y oro, cada cosa por un lado. Cuando se rompió, los pedazos siguieron moliendo.»
 - **Prompt**: *Un artefacto enorme de cobre, bronce y madera tallada, a medio camino entre un molino y un reloj imposible, con tres canaletas por las que caen sin parar tres chorros distintos —grano dorado, sal blanca y monedas de oro— formando montones en el suelo de una casa de troncos. Engranajes de madera girando solos, motivos geométricos tallados por todas partes. Luz ámbar desde dentro del propio aparato. Sin figuras. Fascinante y absurdo. Paleta Kalevala.*
 

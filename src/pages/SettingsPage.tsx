@@ -15,6 +15,7 @@ import { downloadCrashReport } from '../services/crashReport'
 import { EFFECTS_OPTIONS, HINT_DELAYS, QUALITY_OPTIONS, SPEED_OPTIONS, VOLUME_CHANNELS } from './settings/options'
 import { PerfLogPanel } from './settings/PerfLogPanel'
 import { RivalMemory } from './settings/RivalMemory'
+import { SettingsIndex } from './settings/SettingsIndex'
 import { Toggle } from './settings/Toggle'
 
 /** Mejora 77: atajos que se pueden cambiar, con su nombre visible. */
@@ -44,8 +45,10 @@ export function SettingsPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}><small>Preferencias locales</small><h1>Ajustes</h1><p>Los cambios se guardan automáticamente en este dispositivo.</p></header>
+      <div className={styles.body}>
+      <SettingsIndex />
       <div className={styles.panel}>
-        <section className={styles.section}>
+        <section id="sonido" className={styles.section}>
           <h2>Sonido</h2><p>Todo el audio se sintetiza en el momento: los efectos de combate y el ambiente del lugar donde peleas —viento y campanillas en la Ciudadela, goteo en el Santuario, brasas en la Caldera—. «Música» controla solo ese fondo; a cero, silencio.</p>
           {VOLUME_CHANNELS.map(([key, label]) => (
             <div className={styles.control} key={key}>
@@ -70,7 +73,7 @@ export function SettingsPage() {
           </div>
           <Toggle label="Silenciar todo" hint="Conserva tus niveles de mezcla." pressed={settings.muted} onChange={settings.setMuted} />
         </section>
-        <section className={styles.section}>
+        <section id="graficos" className={styles.section}>
           <h2>Gráficos</h2><p>El campo de batalla se adapta a tu equipo sin perder legibilidad.</p>
           <div className={styles.control}>
             <label htmlFor="scenario">Escenario de batalla</label>
@@ -147,7 +150,7 @@ export function SettingsPage() {
           </div>
         </section>
         <OptionalRulesSection />
-        <section className={styles.section}>
+        <section id="ritmo" className={styles.section}>
           <h2>Accesibilidad y ritmo</h2><p>Ajusta la presentación sin alterar las reglas.</p>
           <label className={styles.toggleRow}><span><strong>Aviso de Nexo en peligro</strong><small>Elige la intensidad del aviso cuando queda poca Vida.</small></span><select className={styles.select} value={settings.nexusWarning} onChange={(event) => settings.setNexusWarning(event.target.value as 'off' | 'subtle' | 'pulse')}><option value="off">Desactivado</option><option value="subtle">Sutil y fijo</option><option value="pulse">Pulso suave</option></select></label>
           <Toggle label="Presentación al abrir" hint={<>El vídeo de apertura, una vez por visita. <button type="button" className={styles.inlineAction} onClick={() => useOpening.getState().play()}>Verla ahora</button></>} pressed={settings.openingCinematic} onChange={settings.setOpeningCinematic} />
@@ -260,6 +263,7 @@ export function SettingsPage() {
         <PadSection />
         <PlayersSection />
         <BackupSection />
+      </div>
       </div>
     </div>
   )

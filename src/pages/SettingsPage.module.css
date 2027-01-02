@@ -1,8 +1,15 @@
-.page { max-width: 920px; margin: 0 auto; padding: 70px 32px 110px; }
+.page { max-width: 1080px; margin: 0 auto; padding: 70px 32px 110px; }
 .header small { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; }
 .header h1 { margin: 9px 0 8px; font-family: var(--display); font-size: 48px; font-weight: 500; }
 .header p { margin: 0; color: var(--muted); }
-.panel { margin-top: 38px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); }
+.body { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: start; gap: 28px; margin-top: 38px; }
+/* Índice fijo: se queda a la vista mientras pasan las opciones. */
+.index { position: sticky; top: 124px; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+.index button { min-height: 38px; margin-left: -1px; padding: 6px 0 6px 16px; border: 0; border-left: 2px solid transparent; background: none; color: #a9a498; font: 500 15px var(--display); text-align: left; cursor: var(--cursor-press, pointer); transition: color .2s, border-color .2s; }
+.index button:hover { color: var(--ivory); }
+.index button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.index button[aria-current] { border-left-color: var(--gold-bright); color: var(--gold-bright); }
+.panel { min-width: 0; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); }
 .section { padding: 28px 32px; border-bottom: 1px solid var(--line); }
 .section:last-child { border-bottom: 0; }
 .section h2 { margin: 0 0 5px; font-family: var(--display); font-size: 22px; font-weight: 500; }
@@ -83,7 +90,7 @@
 .memory > summary { cursor: var(--cursor-press, pointer); font-weight: 600; }
 .memory p, .memory ul { margin: 8px 0; }
 .memory ul { padding-left: 20px; }
-.section[id] { scroll-margin-top: 100px; }
+.section[id] { scroll-margin-top: 100px; outline: none; }
 .ruleGroup + .ruleGroup { margin-top: 26px; }
 .ruleGroup h3 { margin: 0; color: #e8cd85; font: 600 15px var(--display); }
 .ruleGroup .toggleRow { gap: 24px; }
