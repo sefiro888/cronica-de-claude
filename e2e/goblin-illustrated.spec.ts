@@ -25,7 +25,8 @@ for (const [width, height] of [[1920, 1080], [1366, 768]]) {
 
 test('una partida guardada en el prototipo ilustrado vuelve al tablero 3D', async ({ page }) => {
   const goblins = STARTER_DECKS.find((deck) => deck.faction === 'goblins')!
-  const match = createMatch(goblins, STARTER_DECKS[1]!, 91, { boardLayout: 'goblin-illustrated' })
+  // Ese tablero ya no existe en las reglas: se guarda como lo dejaría una partida de entonces, con su abismo.
+  const match = { ...createMatch(goblins, STARTER_DECKS[1]!, 91), boardLayout: 'goblin-illustrated', terrain: [{ kind: 'water', position: { x: 7, y: 1 } }] }
   await page.addInitScript((saved) => {
     localStorage.setItem('cronicas-nexo-howto-visto', '1')
     localStorage.setItem('cronicas-nexo-preferences', JSON.stringify({ state: {

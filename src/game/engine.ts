@@ -42,7 +42,7 @@ import {
 } from './secondCommanders';
 import { HEALTH_AURAS, continuousHealthBonus, dischargeLine, formationActive, hasDischarge, hasFormation } from './tercios';
 import { HEAD_START_PREFIX, payMana, planManaPayment, restoreMana } from './mana';
-import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateGoblinIllustratedTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, goblinRouteConnected, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
+import { COVER_REDUCTION, generateCorsairTerrain, generateDwarvenTerrain, generateMyceliumTerrain, generateNewFactionTerrain, generateTerrain, givesCover, isBlocked, NEW_FACTION_ROUTE_ROWS, terrainAt } from './terrain';
 import { ELEMENTS } from './types';
 import type { ManaCost } from './types';
 import { balancedShuffle } from './deckOrder';
@@ -256,7 +256,7 @@ export const createMatch = (
       : setup.boardLayout === 'dwarven-gate' ? generateDwarvenTerrain()
       : setup.boardLayout === 'mycelium-crossroads' ? generateMyceliumTerrain()
       : setup.boardLayout && setup.boardLayout in NEW_FACTION_ROUTE_ROWS ? generateNewFactionTerrain(setup.boardLayout as keyof typeof NEW_FACTION_ROUTE_ROWS)
-      : setup.boardLayout === 'goblin-illustrated' ? generateGoblinIllustratedTerrain() : generateTerrain(seed),
+      : generateTerrain(seed),
     animations: [],
     contributions: {},
     startedAtTurn: 1,
@@ -414,20 +414,16 @@ const pathIsClear = (
   const dy = Math.sign(to.y - from.y);
   let x = from.x + dx;
   let y = from.y + dy;
-  let previous = from;
   while (x !== to.x || y !== to.y) {
-    if (!allowWater && state.boardLayout === 'goblin-illustrated' && !goblinRouteConnected(previous, { x, y })) return false;
     if (state.board.some((piece) => piece.instanceId !== ignoredPieceId && piece.position.x === x && piece.position.y === y && piece.owner !== passAllyOwner)) {
       return false;
     }
     // Las ruinas son parte del mapa: tapan el paso y cortan la línea de tiro
     // igual que lo haría una unidad plantada en medio.
     if (isBlocked(state, { x, y }) && (!allowWater || terrainAt(state, { x, y }) !== 'water')) return false;
-    previous = { x, y };
     x += dx;
     y += dy;
   }
-  if (!allowWater && state.boardLayout === 'goblin-illustrated' && !goblinRouteConnected(previous, to)) return false;
   return true;
 };
 
@@ -494,7 +490,6 @@ const adjacentEnemyGuards = (state: MatchState, attacker: BoardPiece): Set<strin
   for (const piece of state.board) {
     if (piece.owner === attacker.owner) continue;
     if (distance(piece.position, attacker.position) === 1
-      && (state.boardLayout !== 'goblin-illustrated' || goblinRouteConnected(piece.position, attacker.position))
       && hasGuard(state, piece)) {
       guards.add(piece.instanceId);
     }
@@ -844,9 +839,6 @@ const canAttackPiece = (state: MatchState, attacker: BoardPiece, defender: Board
   // Guardia: si hay Guardias enemigos adyacentes, el objetivo debe ser uno de ellos (salvo incorpóreos).
   if (guards.size > 0 && !guards.has(defender.instanceId) && !ignoresGuards(definition)) return false;
   const targetDistance = distance(attacker.position, defender.position);
-  // Un golpe cuerpo a cuerpo no atraviesa el hueco entre cubierta y puente.
-  if (state.boardLayout === 'goblin-illustrated' && range === 1 && targetDistance === 1
-    && !hasKeyword(attacker, 'flying') && !goblinRouteConnected(attacker.position, defender.position)) return false;
   // Forja — la Artillera de Riel no dispara a bocajarro: tiene alcance MÍNIMO
   // además de máximo, que es lo que la obliga a mantener las distancias.
   const minRange = definition.effects.find(

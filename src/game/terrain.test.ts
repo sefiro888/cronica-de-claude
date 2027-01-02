@@ -3,7 +3,7 @@ import { BOARD_SIZE } from './board';
 import { CARD_BY_ID } from './cards';
 import { STARTER_DECKS } from './decks';
 import { applyAction, createMatch, getValidAttacks, getValidDeploymentPositions, getValidMoves } from './engine';
-import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, MYCELIUM_CROSSROADS_ROWS, NEW_FACTION_ROUTE_ROWS, dwarvenCellElevation, generateNewFactionTerrain, generateTerrain, goblinRouteConnected, isCorsairWater, isDwarvenVoid, isGoblinVoid, isMyceliumChasm, mirrorPosition, terrainAt } from './terrain';
+import { CORSAIR_HARBOR_ROWS, DWARVEN_GATE_ROWS, MYCELIUM_CROSSROADS_ROWS, NEW_FACTION_ROUTE_ROWS, dwarvenCellElevation, generateNewFactionTerrain, generateTerrain, isCorsairWater, isDwarvenVoid, isMyceliumChasm, mirrorPosition, terrainAt } from './terrain';
 import type { BoardPiece, MatchState, PlayerId, Position, TerrainTile } from './types';
 
 const pieza = (instanceId: string, cardId: string, owner: PlayerId, position: Position): BoardPiece => {
@@ -206,38 +206,6 @@ describe('Cruces del Micelio jugable', () => {
     expect(getValidMoves(crossing, 'cruce')).toContainEqual({ x: 5, y: 3 });
     const flyer = { ...base, board: [pieza('ave', 'fenix-pavesa', 'player', { x: 1, y: 2 })] };
     expect(getValidMoves(flyer, 'ave')).toContainEqual({ x: 3, y: 2 });
-  });
-});
-
-describe('desguace goblin ilustrado', () => {
-  const stage = () => createMatch(STARTER_DECKS[0]!, STARTER_DECKS[1]!, 4242, { boardLayout: 'goblin-illustrated' });
-
-  it('despliega varias cartas en ambas plataformas y deja libre la escalera', () => {
-    const state = stage();
-    expect(getValidDeploymentPositions(state, 'player')).toHaveLength(6);
-    expect(getValidDeploymentPositions(state, 'ai')).toHaveLength(6);
-    expect(state.terrain.filter((tile) => tile.kind === 'rubble')).toHaveLength(2);
-    expect(state.terrain.filter((tile) => tile.kind === 'cover')).toHaveLength(2);
-    expect(state.terrain.filter((tile) => tile.kind !== 'water').every((tile) => !isGoblinVoid(tile.position))).toBe(true);
-    expect(goblinRouteConnected({ x: 5, y: 1 }, { x: 6, y: 1 })).toBe(true);
-    expect(goblinRouteConnected({ x: 5, y: 6 }, { x: 6, y: 6 })).toBe(true);
-    expect(goblinRouteConnected({ x: 5, y: 3 }, { x: 6, y: 3 })).toBe(false);
-  });
-
-  it('permite bajar al puente por la escalera y evita el salto sobre el abismo', () => {
-    const base = { ...stage(), turn: 3 };
-    const stairs = { ...base, board: [pieza('stairs', 'sabueso-brasa', 'player', { x: 5, y: 1 })] };
-    const gap = { ...base, board: [pieza('gap', 'sabueso-brasa', 'player', { x: 5, y: 3 })] };
-    expect(getValidMoves(stairs, 'stairs')).toContainEqual({ x: 6, y: 1 });
-    expect(getValidMoves(gap, 'gap')).not.toContainEqual({ x: 6, y: 3 });
-  });
-
-  it('no permite golpear cuerpo a cuerpo a través del hueco', () => {
-    const state = { ...stage(), turn: 3, board: [
-      pieza('atacante', 'sabueso-brasa', 'player', { x: 5, y: 3 }),
-      pieza('defensor', 'centinela-cristal', 'ai', { x: 6, y: 3 }),
-    ] };
-    expect(getValidAttacks(state, 'atacante').pieceIds).not.toContain('defensor');
   });
 });
 

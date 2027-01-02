@@ -15,7 +15,7 @@ import type { BoardLayoutId, BoardPiece, MatchState, PlayerId, Position } from '
  * turnos (el campo es simétrico).
  */
 const LAYOUTS: readonly BoardLayoutId[] = ['standard', 'corsair-harbor', 'dwarven-gate', 'mycelium-crossroads',
-  'centaur-steppe', 'minotaur-maze', 'orc-bastion', 'colossus-valley', 'goblin-illustrated']
+  'centaur-steppe', 'minotaur-maze', 'orc-bastion', 'colossus-valley']
 const RUNNER = 'sabueso-brasa'
 const key = (position: Position) => `${position.x},${position.y}`
 

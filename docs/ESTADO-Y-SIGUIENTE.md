@@ -91,6 +91,16 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 2 de enero de 2027, Claude: el primer clic y los restos (guardado en local, sin publicar)
+
+- **Primer clic:** el juego se paraba casi medio segundo al tocar algo por primera vez, aunque estuviera en silencio. Era el navegador encendiendo los
+  altavoces. Ahora, en silencio no se enciende nada, y con sonido se hace mientras carga y sin parar la imagen (`prepareAudio` en `audio.ts`). Medido:
+  de 640 a 125 ms. Quien necesite el motor de sonido desde React, que use `whenAudioReady`: pedirlo directamente vuelve a parar la pantalla.
+- **Restos:** borrados el tablero pintado de Goblins (dibujo y reglas), la imagen de prueba del Sabueso (2,5 MB), la lámina de ese tablero (1,8 MB) y los
+  estilos que nadie usaba en ocho pantallas. Las dos imágenes están guardadas en `tools/local/retirado/`. Una partida vieja de aquel tablero sigue
+  abriéndose en el normal.
+- Probado: 4.467 pruebas bien y 12 omitidas, tipos y lint. Falta la batería del navegador.
+
 ### 2 de enero de 2027, Claude: la arena y el fuego del Vacío; con esto, los 25 efectos marcados (guardado en local, sin publicar)
 
 - **Qué:** la arena era confeti dorado y el fuego del Vacío, humo violeta. Ahora la arena es una tormenta que barre, envuelve la carta y deja un montón a sus

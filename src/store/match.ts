@@ -344,8 +344,9 @@ export const restorePersistedMatch = <T extends Pick<MatchStore, 'match' | typeo
   return { ...current, ...saved, match: match ? restoreThreeDimensionalBoard(match) : current.match }
 }
 
+/** En noviembre hubo un tablero de prueba pintado, ya borrado: una partida guardada en él sigue en el normal. */
 const restoreThreeDimensionalBoard = (match: MatchState): MatchState => {
-  if (match.boardLayout !== 'goblin-illustrated') return match
+  if ((match.boardLayout as string) !== 'goblin-illustrated') return match
   const occupied = new Set(match.board.map(({ position }) => `${position.x},${position.y}`))
   return {
     ...match,

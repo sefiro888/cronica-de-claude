@@ -58,7 +58,6 @@
 .deckBanner[data-active="true"] { border: 2px solid var(--accent); box-shadow: 0 0 0 1px #000, 0 0 26px color-mix(in srgb, var(--accent) 65%, transparent), 0 12px 30px rgba(0, 0, 0, .55); transform: translateY(-3px); }
 .deckBanner[data-active="true"] img { filter: saturate(1.1) brightness(.95); }
 .deckBanner:focus-visible { outline: 2px solid #fff1b8; outline-offset: 3px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.08); }
 .stat { padding: 14px 7px; text-align: center; border-right: 1px solid rgba(255,255,255,.08); }
 .stat:last-child { border-right: 0; }
 .stat strong { display: block; font-family: var(--display); font-size: 21px; color: var(--gold-bright); }

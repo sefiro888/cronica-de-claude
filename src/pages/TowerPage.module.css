@@ -204,8 +204,6 @@
   margin: 0;
   max-width: 410px;
 }
-.deckSigil,
-.deckText,
 .rules {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

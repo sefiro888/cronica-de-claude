@@ -203,34 +203,6 @@ export const generateNewFactionTerrain = (layout: NewFactionRoute): readonly Ter
   ];
 };
 
-/** La ilustración goblin: cubierta de seis casillas, puente lateral y
- * plataforma del engranaje. Los puntos vacíos son el abismo de la cueva. */
-export const GOBLIN_ILLUSTRATED_ROWS = [
-  '######..',
-  '#######.',
-  '########',
-  '########',
-  '########',
-  '########',
-  '#######.',
-  '######..',
-] as const;
-
-export const isGoblinVoid = (position: Position): boolean =>
-  GOBLIN_ILLUSTRATED_ROWS[position.y]?.[position.x] === '.';
-
-export const generateGoblinIllustratedTerrain = (): readonly TerrainTile[] =>
-  routeTerrain(GOBLIN_ILLUSTRATED_ROWS, { x: 2, y: 2 }, { x: 3, y: 3 });
-
-/** El abismo separa ambas rutas salvo en las escaleras. */
-export const goblinRouteConnected = (from: Position, to: Position): boolean => {
-  if (Math.abs(from.x - to.x) + Math.abs(from.y - to.y) !== 1) return false;
-  if (isGoblinVoid(from) || isGoblinVoid(to)) return false;
-  if (Math.min(from.x, to.x) === 5 && Math.max(from.x, to.x) === 6) return from.y === 1 || from.y === 6;
-  if (Math.min(from.x, to.x) === 6 && Math.max(from.x, to.x) === 7) return from.y === 3 || from.y === 4;
-  return true;
-};
-
 /** Qué terreno hay en una casilla, si hay alguno. */
 export const terrainAt = (state: MatchState, position: Position): TerrainKind | undefined =>
   state.terrain.find((tile) => tile.position.x === position.x && tile.position.y === position.y)?.kind;

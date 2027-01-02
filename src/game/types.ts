@@ -715,7 +715,7 @@ export interface AnimationEvent {
 }
 
 export type BoardLayoutId = 'standard' | 'corsair-harbor' | 'dwarven-gate' | 'mycelium-crossroads'
-  | 'centaur-steppe' | 'minotaur-maze' | 'orc-bastion' | 'colossus-valley' | 'goblin-illustrated';
+  | 'centaur-steppe' | 'minotaur-maze' | 'orc-bastion' | 'colossus-valley';
 
 /** Recuerdo local de la IA; nunca contiene cartas de la mano ni del mazo. */
 export interface AiMemory {

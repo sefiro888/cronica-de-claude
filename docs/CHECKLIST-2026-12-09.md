@@ -314,7 +314,7 @@ Aventuras y Laboratorio se borraron del juego el 9 de diciembre. De los modos pe
 250. 🟢 V100 · Calidad automática — hecho: además de bajar la resolución, avisa la primera vez «Resolución reducida para mantener la fluidez»
 
 ## Rescatable: existe en el proyecto pero no se usa
-251. ⛔ Tablero ilustrado de Goblins (`IllustratedGoblinBoard`): prototipo pausado por el propietario el 29 de noviembre; se conserva para decidir si se retoma
+251. ⛔ Tablero ilustrado de Goblins: descartado y borrado el 2 de enero de 2027, a petición del propietario (punto «Restos que se pueden tirar» del análisis). Está en el historial de Git antes de esa fecha, y su lámina, también en `tools/local/retirado/`
 252. 🟢 Borradas el 11 dic. (unas 990 líneas) · 14 texturas procedurales de escenario en `textures.ts` (amanecer, lava, agua nocturna, desierto, bosque, aurora, costa, forja…): sustituidas por arte WebP, no merece la pena rescatarlas; se pueden borrar
 
 ## Ideas a futuro (preguntar antes)
