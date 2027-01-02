@@ -30,7 +30,7 @@ test('los números de daño caducan aunque el director ya haya terminado el even
   // prueba de aparición aunque la siguiente orden llegue tras su extinción.
   await page.evaluate(() => {
     const observer = new MutationObserver(() => {
-      if (!document.querySelector('[data-color="damage"]')) return
+      if (!document.querySelector('[data-testid="cifra"]')) return
       document.documentElement.dataset.damageSeen = 'true'
       observer.disconnect()
     })
@@ -41,6 +41,6 @@ test('los números de daño caducan aunque el director ya haya terminado el even
   await page.keyboard.press('ArrowUp')
   await page.keyboard.press('Enter')
   await expect(page.locator('html')).toHaveAttribute('data-damage-seen', 'true', { timeout: 12000 })
-  await expect(page.locator('[data-color="damage"]')).toHaveCount(0, { timeout: 10000 })
+  await expect(page.locator('[data-testid="cifra"]')).toHaveCount(0, { timeout: 10000 })
   expect(errors).toEqual([])
 })

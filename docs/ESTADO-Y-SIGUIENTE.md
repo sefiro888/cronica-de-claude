@@ -30,7 +30,7 @@ aquí solo lo que siga importando.
 - **Habilidades con nombre:** 29, además de las palabras clave. Se buscan en el Glosario y se filtran en la Galería.
 - **Comandantes:** si se atacan entre ellos, +2 los dos. **Con Licántropos en la mesa**, cada seis turnos hay Luna llena.
 - **Código de las reglas:** `src/game/engine.ts` es la puerta; cada tema vive en `src/game/rules/`.
-- Último publicado: `2420d203` (1 de enero, con su permiso). Lo que falte: `git log origin/main..HEAD`.
+- Último publicado: 2 de enero de 2027, con su permiso, todo lo de las notas de abajo. Lo que falte: `git log origin/main..HEAD`.
 
 ## Pendientes que no están en TAREAS o conviene recordar
 
@@ -97,7 +97,7 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
-### 2 de enero de 2027, Claude: los golpes ya no levantan el suelo, cifras nuevas y jugar sin internet
+### 2 de enero de 2027, Claude: los golpes ya no levantan el suelo, cifras nuevas y jugar sin internet (publicado el 2 de enero)
 
 - **Golpes (lo pidió él):** al recibir daño salían de la losa polvo, grietas, charcos, cristales, un cráter y el mismo aro de pueblo que al entrar una
   carta, y parecía que llegaba otra. Fuera todo eso: lo que pasa, pasa sobre la carta (`hitScenes.ts`, `matterScenes.ts`, `traitScenes.ts`). La firma del
@@ -109,8 +109,11 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
   botón en Ajustes que lo guarda todo (`OfflineSection.tsx`, `offlineCopy.ts`, `vite/offlineList.ts`), y la letra propia también se guarda al instalar.
   Probado cortando la red: portada, siete páginas y cuatro partidas sin un solo archivo que falte. En una tablet de verdad no se ha probado, y «solo para
   PC» sigue en pie: no se adapta nada a pantallas táctiles.
+- **Un tirón menos:** el primer golpe en grande pedía un programa a la gráfica en mitad del choque; ya entra en el ensayo (`duelShadeWarmup`).
+- Probado, con todo lo de las notas de hoy junto: 4.501 pruebas unitarias, tipos, estilo, compilación (987,5 MB, el límite es 1.000), la batería
+  entera del navegador y una partida real por internet con revancha. Queda que él diga qué le parecen los golpes nuevos.
 
-### 2 de enero de 2027, Claude: hechizos contra enemigos, índice en Ajustes y cartas más claras (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: hechizos contra enemigos, índice en Ajustes y cartas más claras (publicado el 2 de enero)
 
 Son los números 10, 20 y 26 que pidió.
 
@@ -121,10 +124,10 @@ Son los números 10, 20 y 26 que pidió.
   Lagos». Los números internos no cambian: los mazos y colecciones guardados siguen valiendo.
 - **Textos:** 24 cartas pasaban de 200 letras (23 licántropos y «La estrella que cae»). Dicen lo mismo en unas 130–180.
 - Probado: las 4.490 pruebas unitarias salvo tres «fotos» de lectura que guardaban los nombres y textos viejos, ya al día y repetidas; tipos, estilo y el
-  índice a los tres tamaños. Falta la batería entera del navegador.
+  índice a los tres tamaños.
 - `cardClarity.test.ts` vigila las tres cosas para las cartas que vengan, y `e2e/ajustes-indice.spec.ts`, el índice.
 
-### 2 de enero de 2027, Claude: las reglas del juego, en piezas (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: las reglas del juego, en piezas (publicado el 2 de enero)
 
 - `src/game/engine.ts` tenía 6.200 líneas. Ahora es solo la puerta (46 líneas, con la lista de qué hay en cada sitio) y las reglas están en 22 archivos por
   temas dentro de `src/game/rules/`: daño, combate, hechizos, turno… **No cambia nada de lo que hace:** el código se movió tal cual.
@@ -133,7 +136,7 @@ Son los números 10, 20 y 26 que pidió.
 - **Norma al tocarlas:** cada pieza se apoya solo en las de abajo. Lo vigila `rules/layers.test.ts`; si falla, la función va en otra pieza, no se añade la
   flecha al revés. Desde fuera de `rules/` se sigue pidiendo todo a `engine.ts`.
 
-### 2 de enero de 2027, Claude: el primer clic y los restos (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: el primer clic y los restos (publicado el 2 de enero)
 
 - **Primer clic:** el juego se paraba casi medio segundo al tocar algo por primera vez, aunque estuviera en silencio. Era el navegador encendiendo los
   altavoces. Ahora, en silencio no se enciende nada, y con sonido se hace mientras carga y sin parar la imagen (`prepareAudio` en `audio.ts`). Medido:
@@ -141,18 +144,18 @@ Son los números 10, 20 y 26 que pidió.
 - **Restos:** borrados el tablero pintado de Goblins (dibujo y reglas), la imagen de prueba del Sabueso (2,5 MB), la lámina de ese tablero (1,8 MB) y los
   estilos que nadie usaba en ocho pantallas. Las dos imágenes están guardadas en `tools/local/retirado/`. Una partida vieja de aquel tablero sigue
   abriéndose en el normal.
-- Probado: 4.467 pruebas bien y 12 omitidas, tipos y lint. Falta la batería del navegador.
+- Probado: 4.467 pruebas bien y 12 omitidas, tipos y lint.
 
-### 2 de enero de 2027, Claude: la arena y el fuego del Vacío; con esto, los 25 efectos marcados (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: la arena y el fuego del Vacío; con esto, los 25 efectos marcados (publicado el 2 de enero)
 
 - **Qué:** la arena era confeti dorado y el fuego del Vacío, humo violeta. Ahora la arena es una tormenta que barre, envuelve la carta y deja un montón a sus
   pies; y el fuego, lenguas violetas que abren una grieta con estrellas que se lo traga todo. La quemadura que deja en la mesa también es violeta.
 - **Dónde:** `matterScenes.ts` (qué se ve) y `MatterStrike.tsx` (cuándo y dónde: mesa o cartas grandes). Lo que no tiene escena sigue con `ElementStrike`.
   El encuadre sobre las cartas grandes es `DuelFrame.tsx`, compartido con las habilidades.
 - **Vídeo de los 25, antes y ahora:** `tools/local/muestras/efectos-antes-y-ahora.mp4` (no va a Git). Se le ha enseñado el 2 de enero.
-- Probado: vistos también en tableros oscuros, `src/battle` entero (645 pruebas), tipos y lint. Falta la batería del navegador.
+- Probado: vistos también en tableros oscuros, `src/battle` entero (645 pruebas), tipos y lint.
 
-### 2 de enero de 2027, Claude: los nueve hechizos marcados, rehechos (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: los nueve hechizos marcados, rehechos (publicado el 2 de enero)
 
 - **Qué:** curar, proteger, dar fuerza, poner en marcha, esconder en la niebla y robar; y los cohetes, el peaje contra el Nexo y el empujón del
   agua. Antes eran una columna blanca y unos aros, iguales para todos. Cada pueblo pone lo suyo: hojas, monedas, peces, escudos, losas con runas.
@@ -160,9 +163,9 @@ Son los números 10, 20 y 26 que pidió.
   (`Moments.tsx`). Lo usan 275 conjuros y poderes. Los emblemáticos y los que barren la mesa siguen con lo suyo: no los marcó.
 - **También:** la carta que empuja la Marea viaja con su ola (antes ya estaba en el sitio nuevo cuando la ola salía) y las que se roban salen del
   Nexo con el dorso de su propio mazo (`deckBack.ts`). Borrado `SpellStyles.tsx`, que era lo viejo.
-- Probado: vídeo de los nueve, `src/battle` entero (639 pruebas), tipos y lint. Falta la batería del navegador.
+- Probado: vídeo de los nueve, `src/battle` entero (639 pruebas), tipos y lint.
 
-### 2 de enero de 2027, Claude: golpes y habilidades, rehechos (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: golpes y habilidades, rehechos (publicado el 2 de enero)
 
 - **Por qué:** los marcó «mejorar» en la página de efectos: «que impresione verlo no por tamaño si no por estética».
 - **Golpes:** físico, fuego, hielo, veneno, sombra, arcano y el que no hace daño tienen su escena (`hitScenes.ts`), con cifras de metal y un
@@ -170,9 +173,9 @@ Son los números 10, 20 y 26 que pidió.
 - **Habilidades:** Perforar, Vínculo, Aturdir, Guardia, Escudo, Golpe veloz e Impulso (`traitScenes.ts`). Se ven en grande sobre las cartas del
   duelo (`StrikeStage`) y a la vez en la mesa. Golpe veloz solo sale el turno en que la carta entra, que es cuando sirve.
 - **Cómo:** `Moments.tsx` monta estas escenas cortas con las piezas de las entradas y fuera de la cola de sucesos; `traitFx.ts` decide cuáles salen.
-- Probado: vídeo de las catorce, pruebas nuevas (`moments.test.ts`), tipos y lint. Falta la batería del navegador y el resto de los 25 efectos.
+- Probado: vídeo de las catorce, pruebas nuevas (`moments.test.ts`), tipos y lint.
 
-### 2 de enero de 2027, Claude: el tráiler, aparcado con un borrador hecho (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: el tráiler, aparcado con un borrador hecho (publicado el 2 de enero)
 
 Lo pide el propietario: gastaba mucho y él tiene que preparar más vídeos. Le mandé una muestra de 1 min 36 s con música
 nueva (`tools/local/muestras/trailer-muestra-2-enero.mp4`). **No seguir hasta que deje sus vídeos** en
@@ -182,8 +185,8 @@ blender -b -P tools/intro/templo.py -- umbral <salida>`, unos 8 s por fotograma)
 (`node tools/intro/montaje.mjs tools/local/cine`), pasarlo a los dos tamaños (`codifica.py`) y cambiar
 `public/assets/intro/nexo-1080.mp4` y `nexo-ligera.mp4`. El guion de la muestra es `tools/local/cine/guion-muestra.json`.
 
-### 2 de enero de 2027, Claude: las gemas de Esencia parecen piedras (guardado en local, sin publicar)
+### 2 de enero de 2027, Claude: las gemas de Esencia parecen piedras (publicado el 2 de enero)
 
 Los cristales de Esencia de la mesa eran
 conos lisos: ahora son gemas talladas de 36 caras con luz por dentro (`essenceGem.ts`). Las motas del aire y la lluvia se veían como cuadraditos:
-llevan un dibujo redondo y suave. Probado: pruebas de mesa, tipos y lint; visto en Fimbul, Vacío, Olimpo y Ciudadela. **En local, sin publicar.**
+llevan un dibujo redondo y suave. Probado: pruebas de mesa, tipos y lint; visto en Fimbul, Vacío, Olimpo y Ciudadela.

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { type BufferGeometry, MeshBasicMaterial } from 'three'
+import { type BufferGeometry, Mesh, MeshBasicMaterial } from 'three'
 import { underlitVeil } from './arrivalVeils'
 import { once } from './weaponModels'
 
@@ -16,6 +16,9 @@ export const DUEL_SIZE = CARD_UNITS / TALL
 /** No se ve: solo tapa lo que pasa por detrás, como si la carta de la pantalla tuviera cuerpo. */
 const shade = once(() => new MeshBasicMaterial({ colorWrite: false }))
 const shadeForm = (): BufferGeometry => underlitVeil()
+
+/** Para el ensayo de antes de la partida: es un programa más y se pedía en mitad del primer golpe. Diminuto, porque aunque no se vea tapa. */
+export const duelShadeWarmup = once(() => { const witness = new Mesh(shadeForm(), shade()); witness.scale.setScalar(1e-4); return witness })
 
 /** Pone una escena de la mesa sobre una de las cartas grandes del duelo. `roll` es lo que gira la cámara cuando las dos no están a la misma altura. */
 export function DuelFrame({ x, depth, roll, solid = true, children }: { readonly x: number; readonly depth: number; readonly roll: number; readonly solid?: boolean; readonly children: ReactNode }) {

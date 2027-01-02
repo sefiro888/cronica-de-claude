@@ -8,7 +8,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Tarea | Quién | Notas |
 | --- | --- | --- |
 | Ajustar el equilibrio | Claude, con su visto bueno | Medido el 1 de enero con el comandante en la mesa: 14 de 30 dentro. Empezar por Kalevala (81 %) y Proscritos (25 %); mirar antes mazo e IA. No abaratar criaturas. Las cifras de los 30 pueblos, en [las notas de enero](historia/NOTAS-2027-01.md) |
-| Mejorar los efectos que marque | Claude | Hechos los 25 que marcó y, antes, la flecha y la garra de ave (en local). Se le enseñó el vídeo de antes y ahora el 2 de enero: falta que diga qué le parece. «Que impresione verlo no por tamaño sino por estética» |
+| Mejorar los efectos que marque | Claude | Hechos los 25 que marcó y, antes, la flecha y la garra de ave (publicados). Se le enseñó el vídeo de antes y ahora el 2 de enero: falta que diga qué le parece. «Que impresione verlo no por tamaño sino por estética» |
 | Nombres largos de carta | Libre | En dos líneas pisan el borde de la cinta en algunos marcos (Corsarios y parecidos), sobre todo en la Galería. Ya pasaba antes |
 | Remontar el tráiler | Aparcado | Hay un borrador entero. No seguir hasta que el propietario deje sus vídeos; cómo retomarlo, en las notas del 2 de enero |
 | Clips del tráiler | El propietario, con Gemini | 26 encargos en [su página](https://claude.ai/artifact/LgiKAy5xg8bkcANJ3sGoAw) e imágenes en `tools/local/gemini/tanda-2/`. Siguen valiendo `6-barco` y `7-carga` |
@@ -17,7 +17,7 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 
 | Qué | Detalle |
 | --- | --- |
-| Elegir más del análisis | Página privada «Análisis del juego»: las quince que marcó de 47 y las tres que pidió por número están hechas (en local). Lo que no marque se queda como está |
+| Elegir más del análisis | Página privada «Análisis del juego»: las quince que marcó de 47 y las tres que pidió por número están hechas y publicadas. Lo que no marque se queda como está |
 | Nombres de habilidades | Los elegí yo, que diga cuáles cambia: Alforja, Amparo, Arenga, Asedio, Augurio, Bálsamo, Bravura, Brío, Cepo, Cicatrices, Clarividencia, Coraza, Crianza, Empellón, Finta, Guarnición, Hostigar, Inamovible, Lastre, Legado, Maniobra, Planos, Puntería, Púas, Rapiña, Reparar, Saña, Sustento y Trueque |
 | Votar los efectos | Página «Efectos del juego»: 552 vídeos con «Bien / Mejorar». La compartió él por enlace: no cambiarla sin su permiso |
 | Liga y Torre con las reglas nuevas | Hoy van sin comandante en la mesa ni límite de seis criaturas. ¿Las quiere como la escaramuza? |
@@ -25,4 +25,4 @@ Una tarea, un dueño. Al terminarla se borra de aquí y se cuenta en
 | Sala real entre dos ordenadores | Nadie la ha probado con las reglas nuevas |
 | Ideas H1–H30 e I1–I30 | [Lista](IDEAS-FUTURAS-2026-12-25.md). Hechas H11, H12, H21, I3, I6, I7, I12 e I14; las demás, sin elegir |
 | Cien ideas del 1 de enero | Se las pasó Claude por el chat. Se apuntan solo las que elija |
-| Publicar lo nuevo | En local y a falta de su permiso: que el invitado de una sala pueda sacar a su comandante, las entradas de los treinta pueblos, los tres hechizos que barren la mesa, los 25 efectos rehechos, el primer clic sin parón, el índice de Ajustes y los nombres y textos de cartas |
+| Golpes y cifras nuevas | Publicados el 2 de enero: que diga si le gustan. Y si en la tablet se juega bien sin internet |

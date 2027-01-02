@@ -9,6 +9,7 @@ import { arrivalRehearsal } from './ArrivalScene'
 import { attackKindFor, gripFor, jawFor, type AttackKind } from './attackStyle'
 import { looseFeatherModel, shankModel, thighModel, toeModels, wingModel } from './birdModels'
 import { creatureKind } from './creatureFx'
+import { duelShadeWarmup } from './DuelFrame'
 import { elementWarmup, peopleWarmup } from './ElementStrike'
 import { spectacleOf } from './emblematicSpells'
 import { assignedEffect } from './elements'
@@ -101,7 +102,7 @@ const sparks = once((): readonly Object3D[] => {
   const glow = { map: glowTexture('gold'), transparent: true }
   return [
     new Sprite(keep(new SpriteMaterial(glow))), new Mesh(panel, keep(new MeshBasicMaterial(glow))),
-    new Mesh(panel, keep(new MeshBasicMaterial({ transparent: true }))), new Mesh(streakModel(), painted()),
+    new Mesh(panel, keep(new MeshBasicMaterial({ transparent: true }))), new Mesh(streakModel(), painted()), duelShadeWarmup(),
   ]
 })
 

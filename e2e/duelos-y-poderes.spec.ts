@@ -212,7 +212,7 @@ test('el duelo contra el Nexo conserva su Vida de apertura y muestra su pérdida
 const spellCases = [
   { card: 'fuegos-de-artificio', faction: 'jade', source: 'fuente-jade', width: 1920, height: 1080, targets: 1, routes: 0, fireworks: true },
   { card: 'resaca-subita', faction: 'marea', source: 'fuente-marea', width: 1366, height: 768, targets: 1, routes: 1, fireworks: false },
-  { card: 'invierno-de-fimbul', faction: 'fimbul', source: 'fuente-fimbul', width: 1366, height: 768, targets: 2, routes: 0, fireworks: false },
+  { card: 'invierno-de-fimbul', faction: 'fimbul', source: 'fuente-fimbul', width: 1366, height: 768, targets: 2, routes: 0, fireworks: false, giant: true },
   { card: 'tormenta-de-arena', faction: 'duna', source: 'fuente-duna', width: 1920, height: 1080, targets: 2, routes: 0, fireworks: false, design: 'Vendaval de la necrópolis' },
   { card: 'rayo-del-olimpo', faction: 'olimpo', source: 'fuente-olimpo', width: 1366, height: 768, targets: 1, routes: 0, fireworks: false, design: 'Ramas del trueno' },
   { card: 'chispazo', faction: 'goblins', source: 'fuente-goblin', width: 1366, height: 768, targets: 1, routes: 0, fireworks: false, design: 'Mecha de Bromuro' },
@@ -257,7 +257,9 @@ for (const sample of spellCases) {
       const chosen = await send(page, module, { type: 'choose-spark', playerId: 'player', face: face!, target: face === 'cara' ? target : undefined })
       expect(chosen.ok, chosen.message).toBe(true)
     }
-    const capture = await page.evaluate(async (url) => {
+    // Los tres que barren la mesa traen escena propia (SpellSpectacle.tsx).
+    const scene = 'giant' in sample ? 'conjuro-gigante' : 'coreografia-hechizo'
+    const capture = await page.evaluate(async ({ url, scene }) => {
       const { _roots } = await import(/* @vite-ignore */ url) as {
         _roots: ReadonlyMap<HTMLCanvasElement, { store: { getState: () => RootState } }>
       }
@@ -267,7 +269,7 @@ for (const sample of spellCases) {
       return new Promise<{ data: Record<string, unknown>; emblem?: Record<string, unknown>; screenshot: string }>((resolve, reject) => {
         const expires = performance.now() + 15000
         const frame = () => {
-          const spell = state.scene.getObjectByName('coreografia-hechizo')
+          const spell = state.scene.getObjectByName(scene)
           if (spell) {
             // Se congela solo la muestra de la prueba, para capturar el mismo instante con cualquier GPU.
             spell.traverse((object) => {
@@ -282,8 +284,9 @@ for (const sample of spellCases) {
         }
         requestAnimationFrame(frame)
       })
-    }, url)
-    expect(capture.data).toMatchObject({ faction: sample.faction, targets: face === 'cruz' ? 2 : sample.targets, routes: sample.routes, fireworks: sample.fireworks })
+    }, { url, scene })
+    if ('giant' in sample) expect(capture.data).toMatchObject({ spell: sample.card })
+    else expect(capture.data).toMatchObject({ faction: sample.faction, targets: face === 'cruz' ? 2 : sample.targets, routes: sample.routes, fireworks: sample.fireworks })
     if ('design' in sample) expect(capture.emblem).toMatchObject({ name: sample.design, faction: sample.faction, ...(face ? { face } : {}) })
     expect(shaderErrors).toEqual([])
     const folder = 'tools/captures/coreografia-hechizos'

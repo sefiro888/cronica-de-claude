@@ -82,7 +82,7 @@ for (const [width, height] of [[1920, 1080], [1366, 768]] as const) {
         await page.clock.runFor(100)
         await page.clock.fastForward(500)
         await page.clock.runFor(17)
-        const number = await page.locator('[data-color="damage"]').boundingBox()
+        const number = await page.locator('[data-testid="cifra"]').boundingBox()
         const label = await page.locator('[class*="labelInner"]').filter({ hasText: targetCard.name }).boundingBox()
         expect(number).not.toBeNull()
         expect(label).not.toBeNull()

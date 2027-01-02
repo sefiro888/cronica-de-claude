@@ -112,7 +112,8 @@ export function HitMoments({ event, elevationAt, reducedMotion }: {
 export const matterRehearsal = (sources: Iterable<readonly [people: FactionId, elements: readonly StrikeMatter[]]>): readonly (() => readonly Object3D[])[] => {
   const kinds = new Set<MatterKind>()
   for (const [people, elements] of sources) for (const element of elements) { const kind = isElement(element) ? matterSceneOf(element, people) : undefined; if (kind) kinds.add(kind) }
-  return [...kinds].flatMap((kind) => rehearsalOf(matterParts(kind, { dx: 0, dz: -1, far: 2, way: 'jet', weight: 1, duel: false, light: false })))
+  // En grande lleva además lo que en la mesa no sale del suelo.
+  return [...kinds].flatMap((kind) => [false, true].flatMap((duel) => rehearsalOf(matterParts(kind, { dx: 0, dz: -1, far: 2, way: 'jet', weight: 1, duel, light: false }))))
 }
 
 // --- Habilidades -------------------------------------------------------------
