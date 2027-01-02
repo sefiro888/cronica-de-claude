@@ -50,7 +50,7 @@ def despertar():
     brasas(220, ((-6, 6), (-6, 6), (.2, 6)), seg, tam=(.005, .016)); rueda(seg)
 
 def sala():
-    """4 · La onda corre por el suelo y despiertan los veintiocho mundos."""
+    """4 · La onda corre por el suelo y despiertan los treinta mundos."""
     seg = 4.8; T = templo(); g = lambda t: 30 + 1.1 * t; anillos(T, seg, g); trozos(T, seg, lambda t: 1.9 + .1 * t, g); anima(seg, (T.cristal, 'rotation_euler', lambda t: Euler((.03, .02, g(t) * .3))))
     camara(seg, lambda t: vlerp((-.6, -6.2, 1.15), (2.2, -15.2, 4.2), ss5(-.35, 5.2, t)), lambda t: vlerp((0, 0, 3.3), (0, 2.5, 4.9), ss(0, 4.8, t)), lambda t: lerp(20, 21, t / seg), 4., sacude=lambda t: .06 * golpe(t, .02, 2.2))
     f = lambda t: 5 + 16 * math.exp(-t * 2.6); anima_onda(seg, 'cristal', f); anima_onda(seg, 'runas', lambda t: 4.); anima_onda(seg, 'onda', lambda t: 2 + 11.5 * t); anima_onda(seg, 'candil', lambda t: .1 + 1.1 * ss(1.1, 3., t)); anima_onda(seg, 'cielo', lambda t: .2 + 1. * ss(.6, 3., t)); anima(seg, (T.luzc.data, 'energy', lambda t: 420 * f(t)))
@@ -63,7 +63,7 @@ def umbral():
     """5 · Embestida de cámara contra un portal. UMBRAL = nombre de la ilustración."""
     nombre = os.environ['UMBRAL']; vivos = {}; d = sorted(glob.glob(os.path.join(CINE, 'vivo', nombre, '*.jpg')))
     if d: vivos[nombre] = (d[0], len(d))
-    seg = .8; T = templo(vivos=vivos); i = PORTALES.index(nombre); a = 2 * PI * i / 28; c = Vector((math.cos(a), math.sin(a), 0)); l = Vector((-math.sin(a), math.cos(a), 0)); s = 1 if i % 2 else -1; g = lambda t: 40 + 1.1 * t; anillos(T, seg, g); trozos(T, seg, lambda t: 2.2, g)
+    seg = .8; T = templo(vivos=vivos); i = PORTALES.index(nombre); a = 2 * PI * i / N; c = Vector((math.cos(a), math.sin(a), 0)); l = Vector((-math.sin(a), math.cos(a), 0)); s = 1 if i % 2 else -1; g = lambda t: 40 + 1.1 * t; anillos(T, seg, g); trozos(T, seg, lambda t: 2.2, g)
     camara(seg, lambda t: c * lerp(9.6, R_SALA - 1.75, max(0, t / seg) ** 2.1) + l * s * lerp(2.6, 0, ss(0, .75, t)) + Vector((0, 0, lerp(1.35, 2.62, ss(0, .8, t)))), lambda t: c * R_SALA + Vector((0, 0, 2.62)), 26, 5., alabeo=lambda t: s * .16 * (1 - ss(0, .75, t)), pulso=.004)
     for b, v, o in T.portal: v.outputs[0].default_value = 1.6 if abs(b - a) > .01 else 1.25
     anima_onda(seg, 'cristal', lambda t: 6.); anima_onda(seg, 'runas', lambda t: 4.); anima_onda(seg, 'onda', lambda t: 30.); [anima_onda(seg, n_, lambda t: .8) for n_ in ('candil', 'cielo')]; T.luzc.data.energy = 2600; brasas(160, ((min(0, c.x * 19), max(1, c.x * 19)), (min(0, c.y * 19), max(1, c.y * 19)), (.2, 6)), seg, tam=(.006, .016)); rueda(seg)

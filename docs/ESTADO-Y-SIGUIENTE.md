@@ -91,7 +91,19 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
-**2 de enero · Claude · Las gemas de Esencia parecen piedras y las motas son redondas.** Los cristales de Esencia de la mesa eran
+### 2 de enero de 2027, Claude: el tráiler, aparcado con un borrador hecho (guardado en local, sin publicar)
+
+Lo pide el propietario: gastaba mucho y él tiene que preparar más vídeos. Le mandé una muestra de 1 min 36 s con música
+nueva (`tools/local/muestras/trailer-muestra-2-enero.mp4`). **No seguir hasta que deje sus vídeos** en
+`tools/local/gemini/tanda-2/`. Para retomarlo está casi todo hecho en `tools/local/cine/` (no se guarda en Git): tomas del
+juego, portada, sala, clips y `musica.wav`. Faltan los cuatro portales entre tableros (`UMBRAL=<ilustración> CINE=<cine>
+blender -b -P tools/intro/templo.py -- umbral <salida>`, unos 8 s por fotograma), sus vídeos, montar
+(`node tools/intro/montaje.mjs tools/local/cine`), pasarlo a los dos tamaños (`codifica.py`) y cambiar
+`public/assets/intro/nexo-1080.mp4` y `nexo-ligera.mp4`. El guion de la muestra es `tools/local/cine/guion-muestra.json`.
+
+### 2 de enero de 2027, Claude: las gemas de Esencia parecen piedras (guardado en local, sin publicar)
+
+Los cristales de Esencia de la mesa eran
 conos lisos: ahora son gemas talladas de 36 caras con luz por dentro (`essenceGem.ts`). Las motas del aire y la lluvia se veían como cuadraditos:
 llevan un dibujo redondo y suave. Probado: pruebas de mesa, tipos y lint; visto en Fimbul, Vacío, Olimpo y Ciudadela. **En local, sin publicar.**
 

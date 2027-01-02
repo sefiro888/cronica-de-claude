@@ -17,28 +17,35 @@ const de = +opt('de', 0), a = +opt('a', 96), paso = +opt('paso', 1), escala = +o
 /** Cada plano: segundo en que entra, carpeta de fotogramas, color del fogonazo, fuerza del corte (0 = limpio) y, si hacen falta, fotograma inicial y contraste (más de 1 oscurece los medios sin apagar los blancos). */
 export const PLANOS = [
   [0, 'tomas/g-nexo', [1, .75, .4], 0], [9.6, '3d/sala', [.6, .75, 1], .7],
-  [14.4, '3d/umbral-aliento-de-la-montana-despierta', [1, .5, .2], .8], [15.2, 'tomas/volcan', [1, .45, .15], 1],
-  [16.8, '3d/umbral-el-contraataque-del-invierno', [.6, .8, 1], .7], [17.6, 'tomas/ventisca', [.7, .88, 1], 1],
-  [19.2, '3d/umbral-sentencia-de-luz-y-arena', [1, .8, .45], .7], [20, 'tomas/arena', [1, .82, .5], 1],
-  [21.6, '3d/umbral-puente-de-raices-y-aurora', [.35, 1, .7], .7], [22.4, 'tomas/aurora', [.4, 1, .75], 1],
-  [24, 'tomas/g-serpiente', [.4, .9, 1], 1], [28.8, 'tomas/corsario', [.7, .85, 1], .9], [31.2, 'tomas/grulla', [1, .6, .3], .9],
-  [33.6, 'tomas/g-mamut', [1, .5, .2], 1], [38.4, 'tomas/ballena', [.75, .45, 1], .6], [40.8, 'tomas/coral', [.5, 1, .95], 1], [43.2, 'tomas/g-jormun', [.7, .82, .95], .7],
-  [48, 'tomas/brasa', [1, .55, .2], .9], [49.2, 'tomas/alba', [1, .85, .55], .9], [50.4, 'tomas/hongos', [.4, .9, 1], .9], [51.6, 'tomas/toro', [1, .85, .6], 1],
+  // Cuatro tableros: la mesa ya se ve viva dentro del portal y la cámara entra en ella. Por eso el segundo corte es flojo: no es un corte, se cruza el cristal.
+  [14.4, '3d/umbral-el-que-vuelve-de-la-pila', [1, .5, .2], .8], [15.2, 'tomas/j-orcos', [1, .45, .15], .5],
+  [16.8, '3d/umbral-licantropos-soberano-del-eclipse', [.6, .8, 1], .7], [17.6, 'tomas/j-licantropos', [.75, .86, 1], .5],
+  [19.2, '3d/umbral-murcielago-del-ocaso-ofrendado', [1, .8, .45], .7], [20, 'tomas/j-sol', [1, .82, .45], .5],
+  [21.6, '3d/umbral-genios-palacio-flotante', [.5, .6, 1], .7], [22.4, 'tomas/j-genios', [.65, .45, 1], .5],
+  [24, 'tomas/g-serpiente', [.4, .9, 1], 1], [28.8, 'tomas/j-colosos', [1, .75, .4], .9], [31.2, 'tomas/j-minotauros', [1, .5, .25], .9],
+  [33.6, 'tomas/g-mamut', [1, .5, .2], 1], [38.4, 'tomas/j-jade', [.45, 1, .7], .6], [43.2, 'tomas/g-jormun', [.7, .82, .95], .7],
+  // Los duelos entran cuatro décimas antes del compás para que lo que caiga en él sea el golpe y no el corte.
+  [47.6, 'tomas/j-fauces', [1, .5, .2], .35], [48.8, 'tomas/j-flecha', [1, .8, .45], .35], [50, 'tomas/j-aliento', [.6, .88, 1], .35], [51.2, 'tomas/j-martillo', [1, .65, .3], .35],
   [52.8, 'tomas/g-toro', [.8, .7, 1], 1], [55.2, 'tomas/g-fenrir', [.75, .88, 1], .7], [57.6, 'tomas/g-bestia', [.45, 1, .75], .7],
-  [62.4, 'tomas/g-sobre', [.5, .7, 1], 0], [69.6, '3d/losa', [1, .85, .6], .9],
-  [72, 'tomas/picas', [1, .6, .35], 1], [73.2, 'tomas/oso', [.7, .88, 1], .9], [74.4, 'tomas/orco', [1, .55, .2], .9], [75.6, 'tomas/antorchas', [1, .85, .5], .45, 0, 1.75], [76.8, 'tomas/g-asedio', [1, .6, .3], 1],
+  [62.4, 'tomas/g-sobre', [.5, .7, 1], 0],
+  // La partida: una sola mesa y cortes casi limpios, que se siga la jugada.
+  [69.6, 'tomas/j-invoca', [1, .85, .6], .6], [72, 'tomas/j-mueve', [1, .85, .6], .2], [73.2, 'tomas/j-hechizo', [1, .88, .5], .2], [75.6, 'tomas/j-nexo', [1, .85, .5], .25],
+  [76.8, 'tomas/g-asedio', [1, .6, .3], 1], [81, 'tomas/j-estallido', [.75, .5, 1], .35],
   [84, '3d/vortice', [1, .9, .65], 1.2], [88.8, '3d/titulo', [.6, .78, 1], 1.4],
 ]
-/** Golpes que no coinciden con un corte: estalla el Nexo, un relámpago, los ojos de la Serpiente del Mundo, el salto de la bestia, el sobre se rasga, caen las dos cartas, el puño del coloso, la segunda línea del título. */
-export const GOLPES = [[8.4, .7, [.5, .72, 1]], [26, .25, [.7, .9, 1]], [46.5, .4, [1, .85, .5]], [61.4, .35, [.4, 1, .75]], [65.45, .7, [1, .85, .55]], [69.96, .9, [1, .6, .3]], [71.04, .9, [.7, .8, 1]], [78.95, .4, [1, .7, .35]], [91.4, .4, [.5, .74, 1]]]
+/** Golpes que no coinciden con un corte: estalla el Nexo; aterrizan las seis criaturas; un relámpago; rompe la ola de Jade; los ojos de la Serpiente del Mundo; los cuatro duelos; el salto de la bestia; el sobre se rasga; en la partida, la invocación, el hechizo y el golpe al Nexo; el puño del coloso; revienta el Nexo rival; la segunda línea del título. */
+export const GOLPES = [[8.4, .7, [.5, .72, 1]],
+  [16.2, .5, [1, .5, .2]], [18.6, .45, [.78, .88, 1]], [21, .5, [1, .82, .4]], [23.4, .45, [.65, .45, 1]], [26, .25, [.7, .9, 1]], [30, .6, [1, .78, .4]], [32.4, .6, [1, .55, .3]], [40.8, .5, [.5, 1, .75]],
+  [46.5, .4, [1, .85, .5]], [48, .6, [1, .5, .2]], [49.2, .5, [1, .8, .45]], [50.4, .5, [.6, .88, 1]], [51.6, .7, [1, .65, .3]], [61.4, .35, [.4, 1, .75]], [65.45, .7, [1, .85, .55]],
+  [70.8, .45, [1, .85, .55]], [75, .3, [1, .88, .5]], [76.2, .4, [1, .8, .45]], [78.95, .4, [1, .7, .35]], [81.6, 1, [.75, .5, 1]], [91.4, .4, [.5, .74, 1]]]
 /** Rótulos. g: grande y centrado · p: abajo a la izquierda, nombre y, encima en pequeño, la facción. El sexto dato es la altura, si no vale la de siempre; el séptimo, una banda de sombra detrás, para fondos con mucho detalle. */
 export const ROTULOS = [
-  ['g', 5.7, 8.25, 'Un solo Nexo'], ['g', 11.2, 14.2, 'Veintiocho pueblos'],
-  ['p', 15.4, 16.78, 'Furia'], ['p', 17.8, 19.18, 'Fimbul'], ['p', 20.2, 21.58, 'Duna'], ['p', 22.6, 23.98, 'Kalevala'],
-  ['p', 24.4, 28.6, 'Anguila del Pozo Salado', 'Marea'], ['p', 29.15, 31.16, 'Corsario de las Mil Tormentas', 'Corsarios de la Niebla'], ['p', 31.55, 33.56, 'Grulla del Tercer Amanecer', 'Samsara'],
-  ['p', 34, 38.2, 'Mamut de Ceniza Ardiente', 'Furia'], ['p', 38.75, 40.76, 'Ballena Cósmica', 'Vacío'], ['p', 41.15, 43.16, 'Gigante de Coral', 'Campeones del Alba'],
-  ['p', 43.7, 47.8, 'Serpiente del Mundo', 'Fimbul'], ['p', 55.5, 57.56, 'Lobo de Fenrir', 'Fimbul'], ['p', 57.95, 61.3, 'La Bestia de los Eslabones', 'Proscritos del Grillete'],
-  ['g', 66.2, 69.2, 'Descubre'], ['g', 70.15, 71.95, 'Invoca', '', 100], ['g', 77.2, 81.6, 'Conquista'], ['g', 85, 88.3, 'Más de mil trescientas cartas', '', undefined, .74],
+  ['g', 5.7, 8.25, 'Un solo Nexo'], ['g', 11.2, 14.2, 'Treinta pueblos'],
+  ['p', 15.4, 16.78, 'Orcos'], ['p', 17.8, 19.18, 'Licántropos'], ['p', 20.2, 21.58, 'Quinto Sol'], ['p', 22.6, 23.98, 'Genios'],
+  ['p', 24.4, 28.6, 'Anguila del Pozo Salado', 'Marea'], ['p', 29.15, 31.16, 'Tiranosaurio Rex', 'La Era de los Colosos'], ['p', 31.55, 33.56, 'Titán de los Pasajes', 'Reyes Minotauro'],
+  ['p', 34, 38.2, 'Mamut de Ceniza Ardiente', 'Furia'], ['p', 38.8, 43.1, 'Inundación del Río', 'Jade'],
+  ['p', 43.7, 47.4, 'Serpiente del Mundo', 'Fimbul'], ['p', 55.5, 57.56, 'Lobo de Fenrir', 'Fimbul'], ['p', 57.95, 61.3, 'La Bestia de los Eslabones', 'Proscritos del Grillete'],
+  ['g', 66.2, 69.2, 'Descubre'], ['g', 69.95, 71.9, 'Invoca', '', 300], ['g', 77.2, 80.9, 'Conquista'], ['g', 85, 88.3, 'Más de mil cuatrocientas cartas', '', undefined, .74],
 ]
 
 /** Negros: [empieza a caer, ya es negro, empieza a volver, ya se ve]. */
@@ -93,7 +100,7 @@ function rotulo(R,t,C){const[tipo,t0,t1,txt,sobre,alto=812]=R,k=W/1920,x=t-t0,s=
   if(sobre){T2.font='700 28px Cinzel';T2.letterSpacing='9px';T2.globalAlpha=e2*s;T2.shadowColor='rgba(0,0,0,.95)';T2.shadowBlur=10*k;T2.fillStyle=tinte(C,.42,1);T2.fillText(sobre.toUpperCase(),X+2,y-58);T2.shadowColor='transparent'}
   const lar=(w+90)*suave(.1,.8,x),g=T2.createLinearGradient(X,0,X+w+90,0);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,tinte(C,.6,0));T2.globalAlpha=e*s;T2.fillStyle=g;T2.fillRect(X,y+tam*.74,lar,2)}
  T2.restore();gl.bindTexture(gl.TEXTURE_2D,texT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,T2.canvas);gl.generateMipmap(gl.TEXTURE_2D);return x/(t1-t0)}
-const PU={furia:'fury',vacío:'void','corsarios de la niebla':'corsarios','campeones del alba':'alba','proscritos del grillete':'grillete'},pueblo=q=>PU[q=q.toLowerCase()]??q
+const PU={furia:'fury',licántropos:'licantropos','quinto sol':'sol','la era de los colosos':'colosos','reyes minotauro':'minotauros','proscritos del grillete':'grillete'},pueblo=q=>PU[q=q.toLowerCase()]??q
 const faltan=new Set()
 window.monta=async(M)=>{W=1920*M.k;H=1080*M.k;c.width=W;c.height=H;texE=mk(W,H);texR=mk(W,H);texG=mk(W>>1,H>>1,true);texT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);for(const q of new Set(M.R.filter(r=>r[0]==='p').map(r=>pueblo(r[4]||r[3])))){const i=new Image;i.src='/esencias/'+q+'.png';await i.decode();ES[q]=i}await document.fonts.load('700 60px Cinzel','Á');const img=async(i,t,tex)=>{const[t0,dir,,,desde=0]=M.P[i],n=desde+Math.max(0,Math.round((t-t0)*30)),L=M.F[dir]??[];if(!L.length){if(!faltan.has(dir)){faltan.add(dir);console.log('falta',dir)}gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([30,30,60,255]));return}await carga('/'+dir+'/'+L[Math.min(n,L.length-1)],tex)}
 const FUND=.10

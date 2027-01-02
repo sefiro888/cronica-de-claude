@@ -23,10 +23,12 @@ rnd = random.Random(28)
 PORTALES = ['aliento-de-la-montana-despierta', 'el-que-vuelve-de-la-pila', 'la-salida-que-se-abre', 'grulla-del-tercer-amanecer', 'ensamblaje-a-la-tercera-chispa',
             'grieta-de-la-forja', 'sentencia-de-luz-y-arena', 'murcielago-del-ocaso-ofrendado', 'la-cupula-de-la-tercera-guardia', 'amanecer-en-la-herida-del-cielo',
             'hoguera-que-no-se-apaga', 'corona-demasiado-pesada', 'torre-del-ingenio-torcido', 'santuario-de-la-savia-antigua', 'el-cielo-antes-del-silencio',
-            'nube-de-las-tres-esporas', 'oszar-el-que-abrio-sin-permiso', 'puente-de-raices-y-aurora', 'ren-y-el-muro-de-agua', 'la-ola-que-devuelve-el-juramento',
-            'corsarios-observatorio-de-las-rocas', 'el-contraataque-del-invierno', 'medusa-de-nieve-estelar', 'titan-de-los-tres-caminos', 'medusa-del-vacio-entre-portales',
+            'nube-de-las-tres-esporas', 'oszar-el-que-abrio-sin-permiso', 'puente-de-raices-y-aurora', 'ren-y-el-muro-de-agua', 'la-ola-que-devuelve-el-juramento', 'licantropos-soberano-del-eclipse',
+            'corsarios-observatorio-de-las-rocas', 'el-contraataque-del-invierno', 'medusa-de-nieve-estelar', 'titan-de-los-tres-caminos', 'medusa-del-vacio-entre-portales', 'genios-palacio-flotante',
             'ultima-savia-robada', 'elefante-de-la-senda-hundida', 'picas-a-traves-de-la-niebla']
-R_SALA = 19.0
+N = len(PORTALES)
+# La sala crece con los pueblos: con treinta portales en el radio de veintiocho, los marcos se montaban sobre los pilares.
+R_SALA = 19.0 * N / 28
 
 # ── utilidades de tiempo ────────────────────────────────────────────────────
 def lim(x, a=0., b=1.): return max(a, min(b, x))
@@ -269,18 +271,18 @@ def templo(portales=True, cristal=True, vivos={}):
     bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=128, radius=34); obj(bm, 'suelo', T.marmol)
     # Incrustaciones del suelo: aros, radios hacia cada portal y una estrella.
     for r, w in ((4.35, .10), (4.62, .035), (7.4, .05), (7.62, .13), (12.0, .05), (12.3, .05), (15.6, .12), (15.95, .04)): torno('aro', T.veta, [(r, .0), (r + w, .0), (r + w, .012), (r, .012)], 256)
-    for i in range(28):
-        a = 2 * PI * i / 28; L0, L1 = (4.7, 15.6) if i % 2 == 0 else (7.8, 15.6); c = Vector((math.cos(a), math.sin(a), 0))
+    for i in range(N):
+        a = 2 * PI * i / N; L0, L1 = (4.7, 15.6) if i % 2 == 0 else (7.8, 15.6); c = Vector((math.cos(a), math.sin(a), 0))
         caja('radio', T.veta, (L1 - L0, .05 if i % 2 else .09, .012), c * (L0 + L1) / 2 + Vector((0, 0, .006)), (0, 0, a), 0)
         for d in (-1, 1):
-            p = c * 12.15; q_ = Vector((math.cos(a + d * PI / 28), math.sin(a + d * PI / 28), 0)) * 7.55; m_ = (p + q_) / 2; v = p - q_; caja('rombo', T.veta, (v.length, .035, .012), m_ + Vector((0, 0, .006)), (0, 0, math.atan2(v.y, v.x)), 0)
+            p = c * 12.15; q_ = Vector((math.cos(a + d * PI / N), math.sin(a + d * PI / N), 0)) * 7.55; m_ = (p + q_) / 2; v = p - q_; caja('rombo', T.veta, (v.length, .035, .012), m_ + Vector((0, 0, .006)), (0, 0, math.atan2(v.y, v.x)), 0)
     # Estrado de tres gradas con filo de oro.
     for r, z in ((4.1, .22), (3.4, .44), (2.7, .66)):
         torno('grada', T.negra, [(0.01, z - .22), (r, z - .22), (r, z - .03), (r - .03, z), (0.01, z)], 160); torno('filo', T.oro, [(r - .02, z - .075), (r + .022, z - .075), (r + .022, z - .035), (r - .02, z - .035)], 200)
     for r, w in ((2.15, .07), (2.28, .025), (1.25, .05)): torno('aro', T.veta, [(r, .66), (r + w, .66), (r + w, .674), (r, .674)], 200)
     q = random.Random(5)
-    for i in range(28):
-        a = 2 * PI * i / 28; o = glifo(q, T.veta, None); o.location = (1.72 * math.cos(a), 1.72 * math.sin(a), .66); o.rotation_euler = (0, 0, a - PI / 2); o.scale = (.20, .20, .12)
+    for i in range(N):
+        a = 2 * PI * i / N; o = glifo(q, T.veta, None); o.location = (1.72 * math.cos(a), 1.72 * math.sin(a), .66); o.rotation_euler = (0, 0, a - PI / 2); o.scale = (.20, .20, .12)
     T.z = 3.05
     if cristal:
         mc, mn = mat_cristal(), mat_nucleo(); T.cristal = bpy.data.objects.new('cristal', None); S.collection.objects.link(T.cristal); T.cristal.location = (0, 0, T.z)
@@ -302,10 +304,10 @@ def templo(portales=True, cristal=True, vivos={}):
         for x, y, r in ((0, 0, .26), (-.27, .05, .12), (.27, .05, .12), (0, -.27, .12)): torno('fuste', T.negra, [(.01, 0), (r, 0), (r, 10.5), (.01, 10.5)], 24, K).location = (x, y, 0)
         for z, r in ((.0, .55), (.45, .46), (6.1, .44), (10.3, .50)): torno('toro', T.oro if z > 5 else T.negra, [(.01, z), (r, z), (r + .05, z + .09), (r, z + .2), (.01, z + .2)], 32, K)
         # Nervios que se cierran hacia el óculo.
-        for u in (0,): barre('nervio', T.negra, [(0, 10.4), (.4, 12.6), (1.8, 15.2), (4.6, 17.4), (8.6, 18.9), (14.6, 19.6)], [(-.16, -.16), (-.16, .16), (.16, .16), (.16, -.16)], K).rotation_euler = (0, 0, -PI / 2)
+        for u in (0,): barre('nervio', T.negra, [(x * (R_SALA - 4.4) / 14.6, z) for x, z in ((0, 10.4), (.4, 12.6), (1.8, 15.2), (4.6, 17.4), (8.6, 18.9), (14.6, 19.6))], [(-.16, -.16), (-.16, .16), (.16, .16), (.16, -.16)], K).rotation_euler = (0, 0, -PI / 2)
         for i, nombre in enumerate(PORTALES):
-            a = 2 * PI * i / 28; c = Vector((math.cos(a), math.sin(a), 0))
-            for col, r, d in ((C, R_SALA, 0), (K, R_SALA - .35, PI / 28)):
+            a = 2 * PI * i / N; c = Vector((math.cos(a), math.sin(a), 0))
+            for col, r, d in ((C, R_SALA, 0), (K, R_SALA - .35, PI / N)):
                 e = bpy.data.objects.new('inst', None); e.instance_type = 'COLLECTION'; e.instance_collection = col; S.collection.objects.link(e); b = a + d; e.location = Vector((math.cos(b), math.sin(b), 0)) * r; e.rotation_euler = (0, 0, b - PI / 2)
             m, v = mat_portal(i, *(vivos.get(nombre) or (os.path.join(ARTE, nombre + '.webp'),))); o = vidriera('vid', w, h, m); o.location = c * (R_SALA + .12); o.rotation_euler = (0, 0, a - PI / 2); T.portal.append((a, v, o))
         bm = bmesh.new(); bmesh.ops.create_cone(bm, segments=64, radius1=R_SALA + .5, radius2=R_SALA + .5, depth=24); o = obj(bm, 'muro', T.negra); o.location = (0, 0, 12)
