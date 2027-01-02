@@ -5,6 +5,7 @@ import type { InstancedMesh } from 'three'
 import type { GraphicsQuality } from '../../store/preferences'
 import { SCENARIO_ENVIRONMENTS, type SceneId } from '../scenarioEnvironments'
 import { SCENARIO_PRESENTATION } from '../scenarioPresentation'
+import { glowTexture } from '../textures'
 
 /** Toda la vida ambiental queda fuera de la cuadrícula y de sus Nexos. Los
  * fragmentos son instancias pequeñas, no más geometría alta frente a la cámara. */
@@ -62,7 +63,8 @@ export function ScenarioBorderLife({ scenario, quality, reducedMotion }: { scena
       <meshStandardMaterial color={family === 'leaves' ? '#4e6542' : family === 'embers' ? '#695445' : '#677279'} roughness={.87} metalness={.08} emissive={accent} emissiveIntensity={crystal ? .08 : .025} />
     </instancedMesh>
     {quality !== 'low' && <points geometry={motes} raycast={() => null}>
-      <pointsMaterial color={family === 'snow' || family === 'spray' ? '#b9d9de' : accent} size={family === 'leaves' ? .05 : .034} transparent opacity={family === 'embers' ? .44 : .3} depthWrite={false} sizeAttenuation />
+      {/* Con dibujo redondo y suave: sin él, cada mota era un cuadradito de bordes duros. */}
+      <pointsMaterial map={glowTexture('mist')} color={family === 'snow' || family === 'spray' ? '#b9d9de' : accent} size={family === 'leaves' ? .12 : .085} transparent opacity={family === 'embers' ? .44 : .3} depthWrite={false} sizeAttenuation />
     </points>}
   </group>
 }

@@ -4,6 +4,7 @@ import { AdditiveBlending, Color, DoubleSide, Euler, Matrix4, Quaternion, Vector
 import { FACTION_BY_ID } from '../game/factions'
 import type { PlayerId, ResourceState } from '../game/types'
 import { BURST_STYLE, type BurstStyle } from './essenceBurst'
+import { essenceGem, essenceGlass } from './essenceGem'
 import { NEXUS_WORLD } from './grid/gridCoordinates'
 
 /**
@@ -24,6 +25,10 @@ import { NEXUS_WORLD } from './grid/gridCoordinates'
 export const MAX_CRYSTALS = 12
 const RADIUS = 1.05
 const SPREAD = Math.PI * .78
+/** Medio ancho y media altura de la gema encendida; gastada, se queda más baja. Con 0,09 de ancho, las seis de un lado se tocaban. */
+const WIDE = .066
+const TALL = .18
+const SPENT_TALL = .12
 /** Duración del estallido al gastar y del rebote al recargar, en segundos. */
 export const BURST_SECONDS = 1.35
 const RECHARGE_SECONDS = .5
@@ -212,11 +217,11 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
         if (pop > 0) {
           position.set(x, .32, z)
           euler.set(0, since * 14 + index, 0)
-          scale.set(.09 * pop, .18 * pop, .09 * pop)
+          scale.set(WIDE * pop, TALL * pop, WIDE * pop)
         } else {
           position.set(x, .1, z)
           euler.set(.5, index, .35)
-          scale.set(.09, .12, .09).multiplyScalar(Math.min(1, (since - .3) / .4))
+          scale.set(WIDE, SPENT_TALL, WIDE).multiplyScalar(Math.min(1, (since - .3) / .4))
         }
         rotation.setFromEuler(euler)
         target.setMatrixAt(index, matrix.compose(position, rotation, scale))
@@ -258,7 +263,7 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
       position.set(x, lit ? .32 + Math.sin(t * 1.4 + index) * .04 + bounce * .12 : .1, z)
       euler.set(lit ? 0 : .5, lit ? t * .9 + index : index, lit ? 0 : .35)
       rotation.setFromEuler(euler)
-      scale.set(.09, lit ? .18 : .12, .09).multiplyScalar(1 + bounce)
+      scale.set(WIDE, lit ? TALL : SPENT_TALL, WIDE).multiplyScalar(1 + bounce)
       target.setMatrixAt(index, matrix.compose(position, rotation, scale))
     })
     target.instanceMatrix.needsUpdate = true
@@ -274,10 +279,7 @@ export function EssenceCrystals({ owner, resources, reducedMotion }: { owner: Pl
   })
 
   return <>
-    <instancedMesh ref={mesh} name={`cristales-esencia-${owner}`} args={[undefined, undefined, MAX_CRYSTALS]} frustumCulled={false}>
-      <octahedronGeometry args={[1, 0]} />
-      <meshBasicMaterial toneMapped={false} transparent opacity={.92} />
-    </instancedMesh>
+    <instancedMesh ref={mesh} name={`cristales-esencia-${owner}`} args={[essenceGem(), essenceGlass(), MAX_CRYSTALS]} frustumCulled={false} />
     <instancedMesh ref={shards} name={`esquirlas-esencia-${owner}`} args={[undefined, undefined, MAX_CRYSTALS * SHARDS_PER_CRYSTAL]}
       frustumCulled={false} raycast={() => null}>
       <tetrahedronGeometry args={[1, 0]} />

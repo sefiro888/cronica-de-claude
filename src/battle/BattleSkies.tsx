@@ -7,7 +7,7 @@ import type { GraphicsQuality, ScenarioId } from '../store/preferences'
 import { creatureKind, damageKind } from './creatureFx'
 import { gridToWorldX, gridToWorldZ } from './grid/gridCoordinates'
 import { useBattleStrain } from './scenarios/BattleClimate'
-import { glowTexture, type BoardTileStyle } from './textures'
+import { glowTexture, rainTexture, type BoardTileStyle } from './textures'
 
 /**
  * Lo que rodea al combate: clima, luz de tensión, criaturas lejanas y las
@@ -146,9 +146,10 @@ function Weather({ style, scenario, quality, reducedMotion, event }: { style: Sk
   return (
     <points ref={points} geometry={geometry} frustumCulled={false}>
       <pointsMaterial
-        map={look.streak ? undefined : glowTexture(look.glow ? 'ember' : 'gold')}
+        map={look.streak ? rainTexture() : glowTexture(look.glow ? 'ember' : 'gold')}
         color={look.color}
-        size={look.streak ? look.size * 0.9 : look.size}
+        // El trazo de la gota ocupa una franja estrecha del punto: a su tamaño de mota no se vería.
+        size={look.streak ? look.size * 10 : look.size}
         sizeAttenuation
         transparent
         opacity={0.6}

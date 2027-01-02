@@ -91,6 +91,10 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+**2 de enero · Claude · Las gemas de Esencia parecen piedras y las motas son redondas.** Los cristales de Esencia de la mesa eran
+conos lisos: ahora son gemas talladas de 36 caras con luz por dentro (`essenceGem.ts`). Las motas del aire y la lluvia se veían como cuadraditos:
+llevan un dibujo redondo y suave. Probado: pruebas de mesa, tipos y lint; visto en Fimbul, Vacío, Olimpo y Ciudadela. **En local, sin publicar.**
+
 ### 1 de enero de 2027, Claude: los tres hechizos que barren la mesa (guardado en local, sin publicar)
 
 - **Por qué:** lo marcó en el análisis: Fimbul, Jade y Marea no tenían su momento grande. Ya lo tienen los treinta pueblos. Vio los vídeos y le gustaron.

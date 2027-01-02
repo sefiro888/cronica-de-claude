@@ -72,6 +72,7 @@ Los cambios se suben **solo** a `origin` (`sefiro888/cronica-de-claude`). El rep
 
 ## Decisiones vigentes del propietario
 
+- Quiere sacar el juego a finales de enero de 2027 (1 ene.).
 - Solo PC. Sin traducción al inglés. Sin facción Enjambre.
 - El juego se cierra en 30 pueblos: los dos últimos, Licántropos y Genios, ya están hechos (31 dic.).
 - La cámara y el tamaño del tablero se quedan como están: se probó ampliarlo y no lo quiso (29 dic.).

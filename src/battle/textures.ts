@@ -211,7 +211,7 @@ export const cloudTexture = (): CanvasTexture => {
 
 /** Halo radial suave para llamas, brasas y auras. */
 /** Tonos disponibles para `glowTexture`: uno por facción (más el genérico "gold" de Orden). */
-export type GlowTint = 'ember' | 'arcane' | 'gold' | 'nature' | 'shadow' | 'void';
+export type GlowTint = 'ember' | 'arcane' | 'gold' | 'nature' | 'shadow' | 'void' | 'mist';
 
 /** Tres paradas de degradado radial (centro, medio, borde) por cada tinte, en `rgba()`. */
 const GLOW_COLORS: Readonly<Record<GlowTint, readonly [string, string, string]>> = {
@@ -224,6 +224,8 @@ const GLOW_COLORS: Readonly<Record<GlowTint, readonly [string, string, string]>>
   shadow: ['rgba(232, 210, 245, 0.9)', 'rgba(141, 81, 170, 0.55)', 'rgba(38, 29, 45, 0)'],
   // Vacío: magenta vivo, a juego con su acento (#c775ff) — más luminoso que Sombra para distinguirlas.
   void: ['rgba(245, 220, 255, 0.95)', 'rgba(199, 117, 255, 0.6)', 'rgba(89, 50, 125, 0)'],
+  // Sin tinte: para lo que ya trae su color, que con los otros salía amarillento.
+  mist: ['rgba(255, 255, 255, 0.95)', 'rgba(255, 255, 255, 0.45)', 'rgba(255, 255, 255, 0)'],
 };
 
 export const glowTexture = (tint: GlowTint): CanvasTexture => {
@@ -240,6 +242,22 @@ export const glowTexture = (tint: GlowTint): CanvasTexture => {
   context.fillStyle = gradient;
   context.fillRect(0, 0, size, size);
   return finishTexture(key, canvas);
+};
+
+/** Gota de lluvia estirada por la caída: un trazo fino de arriba abajo que ocupa solo el centro del punto. */
+export const rainTexture = (): CanvasTexture => {
+  const cached = cache.get('rain');
+  if (cached) return cached;
+  const size = 128;
+  const [canvas, context] = makeCanvas(size);
+  const fall = context.createLinearGradient(0, 4, 0, size - 4);
+  fall.addColorStop(0, 'rgba(255, 255, 255, 0)');
+  fall.addColorStop(0.72, 'rgba(255, 255, 255, 0.75)');
+  fall.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  context.filter = 'blur(1px)';
+  context.fillStyle = fall;
+  context.fillRect(size / 2 - 2, 4, 4, size - 8);
+  return finishTexture('rain', canvas);
 };
 
 /**
