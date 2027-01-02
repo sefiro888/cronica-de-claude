@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { isNightSound } from './nightSound'
-import { currentMusicTheme, resumeAudio, setAudioMix, setBattleTension, startAmbientMusic, stopAmbientMusic, stopBattleTension, type MusicTheme } from './audio'
+import { currentMusicTheme, prepareAudio, resumeAudio, setAudioMix, setBattleTension, startAmbientMusic, stopAmbientMusic, stopBattleTension, whenAudioReady, type MusicTheme } from './audio'
 import { usePreferences, type ScenarioId } from '../store/preferences'
 import type { FactionId } from '../game/types'
 
@@ -40,6 +40,9 @@ export const useAudioMix = (): void => {
     setAudioMix({ master: masterVolume, music: musicVolume, effects: effectsVolume, muted, night })
   }, [masterVolume, musicVolume, effectsVolume, muted, night])
 
+  // Con sonido, el motor se monta mientras carga el juego; en silencio, ni se monta.
+  useEffect(() => { if (!muted) void prepareAudio() }, [muted])
+
   useEffect(() => {
     const wake = () => resumeAudio()
     window.addEventListener('pointerdown', wake, { once: true })
@@ -76,14 +79,17 @@ export const useSoundtrack = (theme: MusicTheme, enabled: boolean, faction?: Fac
       stopMine()
       return undefined
     }
-    startAmbientMusic(theme, faction, scenario)
+    const play = () => startAmbientMusic(theme, faction, scenario)
+    let forget = whenAudioReady(play)
     const onVisibility = () => {
+      forget()
       if (document.hidden && !background) stopMine()
-      else startAmbientMusic(theme, faction, scenario)
+      else forget = whenAudioReady(play)
     }
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       document.removeEventListener('visibilitychange', onVisibility)
+      forget()
       stopMine()
     }
   }, [theme, audible, faction, scenario, background])
@@ -102,8 +108,7 @@ export const useBattleTension = (level: number, enabled: boolean): void => {
       stopBattleTension()
       return undefined
     }
-    setBattleTension(level)
-    return undefined
+    return whenAudioReady(() => setBattleTension(level))
   }, [level, audible])
   useEffect(() => () => stopBattleTension(), [])
 }

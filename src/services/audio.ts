@@ -678,6 +678,12 @@ const buildImpulse = (context: AudioContext, seconds = 1.6, decay = 3): AudioBuf
   return impulse
 }
 
+/** En cuanto el navegador tenga un hueco; donde no sepa avisar, en el siguiente turno. */
+const whenIdle = (work: () => void): void => {
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(work, { timeout: 1200 })
+  else window.setTimeout(work, 0)
+}
+
 /**
  * Un ÚNICO AudioContext para toda la sesión. La versión anterior creaba uno por
  * sonido: los navegadores limitan cuántos contextos simultáneos admiten (Chrome
@@ -714,8 +720,9 @@ const getEngine = (): Engine | null => {
     const reverb = context.createGain()
     reverb.gain.value = 0.22
     const convolver = context.createConvolver()
-    convolver.buffer = buildImpulse(context)
     reverb.connect(convolver).connect(master)
+    // El eco son 150.000 cuentas: en un rato libre, que lo primero que suene no lo echa de menos.
+    whenIdle(() => { convolver.buffer = buildImpulse(context) })
 
     engine = { context, sfx, music, out: output, duck, reverb, bass, limiter, output }
     applyMix()
@@ -724,6 +731,44 @@ const getEngine = (): Engine | null => {
   } catch {
     return null
   }
+}
+
+/** Un archivo de sonido vacío: cabecera WAV y una sola muestra a cero. */
+const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='
+
+/**
+ * Que el navegador encienda los altavoces por su cuenta. El primer
+ * `new AudioContext()` de la sesión espera parado a que el sistema le conteste:
+ * 400–490 ms con la pantalla congelada, justo en el primer clic. Una etiqueta de
+ * audio pide lo mismo sin esperar a nadie, y detrás de ella el contexto sale en
+ * unos 50 ms (medido el 2 ene. 2027; elegir la frecuencia, `sinkId: none` o un
+ * contexto fuera de línea no ahorraban nada).
+ */
+const warmSpeakers = async (): Promise<void> => {
+  if (typeof Audio !== 'function') return
+  const silence = new Audio(SILENCE)
+  silence.muted = true
+  // Hay navegadores que no contestan nunca si no dejan sonar: no se les espera más de la cuenta.
+  await Promise.race([Promise.resolve(silence.play()).catch(() => undefined), new Promise<void>((resolve) => { window.setTimeout(resolve, 1500) })])
+}
+
+let preparing: Promise<void> | null = null
+
+/** Deja el motor montado sin parar la pantalla. Se puede llamar las veces que haga falta. */
+export const prepareAudio = (): Promise<void> => {
+  if (engine || typeof window === 'undefined' || !window.AudioContext) return Promise.resolve()
+  preparing ??= warmSpeakers().catch(() => undefined)
+    .then(() => new Promise<void>((resolve) => { whenIdle(() => { getEngine(); resolve() }) }))
+    .finally(() => { preparing = null })
+  return preparing
+}
+
+/** Hace `work` cuando el motor esté montado: ya mismo si lo está. Devuelve cómo arrepentirse. */
+export const whenAudioReady = (work: () => void): (() => void) => {
+  let wanted = true
+  if (engine) work()
+  else void prepareAudio().then(() => { if (wanted) work() })
+  return () => { wanted = false }
 }
 
 const applyMix = (): void => {
@@ -785,8 +830,10 @@ export const tapAudio = (): { readonly stream: MediaStream; readonly close: () =
  * real del usuario. Llamar a esto desde cualquier clic lo despierta.
  */
 export const resumeAudio = (): void => {
-  const active = getEngine()
-  if (active && active.context.state === 'suspended') void active.context.resume()
+  // En silencio no hay nada que despertar, y montar el motor cuesta: se hará si algún día se quita.
+  if (mix.muted) return
+  // Si todavía se está montando, se espera: pedirlo aquí volvería a parar la pantalla en el primer clic.
+  whenAudioReady(() => { if (engine?.context.state === 'suspended') void engine.context.resume() })
 }
 
 const renderVoice = (active: Engine, voice: Voice, startAt: number, level: number, output: AudioNode = active.sfx): void => {
@@ -2013,6 +2060,7 @@ export const __resetAudioForTests = (): void => {
     ambience = null
   }
   engine = null
+  preparing = null
   mix = { master: 0.75, effects: 0.7, music: 0.35, muted: false, night: false }
 }
 
