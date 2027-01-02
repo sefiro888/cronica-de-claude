@@ -1,4 +1,6 @@
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, type AnimationEvent, type FactionId } from '../game'
+import { assignedEffect, type StrikeMatter } from './elements'
+import { mattersOfAttack, mattersOfEffect } from './strikeMatters'
 
 /**
  * De qué está hecha una criatura, para que al recibir un golpe o morir
@@ -49,14 +51,26 @@ const FACTION_DAMAGE: Partial<Record<FactionId, DamageKind>> = {
   arcane: 'arcane', olimpo: 'arcane',
 }
 
-export const damageKind = (event: Pick<AnimationEvent, 'effectId' | 'faction'>): DamageKind => {
+const MATTER_DAMAGE: Partial<Record<StrikeMatter, DamageKind>> = {
+  fire: 'fire', frost: 'ice', water: 'ice', poison: 'poison', spore: 'poison', shadow: 'shadow', spirit: 'shadow', arcane: 'arcane', lightning: 'arcane',
+}
+/** Lo que de verdad se ve cuando pega esta carta: una lanza de Olimpo es una lanza, aunque el pueblo sea del rayo. */
+const cardDamage = (cardId: string | undefined, retaliation: boolean | undefined): DamageKind | undefined => {
+  const card = cardId ? CARD_BY_ID[cardId] : undefined
+  if (!cardId || !card) return undefined
+  const effect = assignedEffect(cardId)
+  const matters = card.type === 'unit' ? mattersOfAttack(card, retaliation || (card.range ?? 1) <= 1) : effect ? mattersOfEffect(effect, card) : []
+  return matters.map((matter) => MATTER_DAMAGE[matter]).find(Boolean) ?? 'physical'
+}
+
+export const damageKind = (event: Pick<AnimationEvent, 'effectId' | 'faction' | 'cardId' | 'retaliation'>): DamageKind => {
   const effect = (event.effectId ?? '').toLowerCase()
   if (/fire|burn|ember|scorch|flame|petardazo|lava|caldera|abras/.test(effect)) return 'fire'
   if (/frost|ice|freeze|snow|hielo|congel/.test(effect)) return 'ice'
   if (/poison|plague|contagi|infect|venom|toxic/.test(effect)) return 'poison'
   if (/shadow|void|curse|necro|sombra|maldic/.test(effect)) return 'shadow'
   if (/arcane|lightning|spark|bolt|rayo|arcan/.test(effect)) return 'arcane'
-  return (event.faction && FACTION_DAMAGE[event.faction]) || 'physical'
+  return cardDamage(event.cardId, event.retaliation) ?? ((event.faction && FACTION_DAMAGE[event.faction]) || 'physical')
 }
 
 /** Un golpe de 5 o más es crítico: se ve en oro y más grande. */

@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, NormalBlending } from 'three'
 import type { Group, PointLight, Sprite } from 'three'
-import { creatureKind, SPILL_COLORS, type CreatureKind } from './creatureFx'
+import { creatureKind, SPILL_COLORS } from './creatureFx'
 import { glowTexture } from './textures'
 
 /**
@@ -18,56 +18,6 @@ function useClock(durationMs: number) {
     if (start.current === null) start.current = performance.now()
     return clamp01((performance.now() - start.current) / Math.max(1, durationMs))
   }
-}
-
-/** Textura y mezcla según lo que salta: la niebla y las gotas no brillan. */
-const LOOK: Readonly<Record<CreatureKind, { readonly texture: Parameters<typeof glowTexture>[0]; readonly glow: boolean; readonly gravity: number }>> = {
-  flesh: { texture: 'shadow', glow: false, gravity: 2.4 },
-  plant: { texture: 'nature', glow: false, gravity: 0.6 },
-  machine: { texture: 'ember', glow: true, gravity: 2.8 },
-  spirit: { texture: 'arcane', glow: true, gravity: -0.6 },
-  stone: { texture: 'shadow', glow: false, gravity: 2.6 },
-  crystal: { texture: 'arcane', glow: true, gravity: 2 },
-  goblin: { texture: 'ember', glow: true, gravity: 1.6 },
-}
-
-/** Lo que salta del golpe: gotas, hojas, chispas, niebla o esquirlas. */
-export function HitSpill({ at, cardId, durationMs, amount }: {
-  at: readonly [number, number]; cardId?: string; durationMs: number; amount: number
-}) {
-  const kind = creatureKind(cardId)
-  const look = LOOK[kind]
-  const [main, light] = SPILL_COLORS[kind]
-  const clock = useClock(Math.max(500, durationMs * 1.6))
-  const group = useRef<Group>(null)
-  const count = Math.min(22, 7 + amount * 3)
-  const seeds = useMemo(() => Array.from({ length: count }, (_, i) => {
-    const a = i * 2.39996
-    return { x: Math.cos(a), z: Math.sin(a), up: 0.6 + (i % 4) * 0.35, reach: 0.35 + (i % 5) * 0.12, size: 0.05 + (i % 3) * 0.035, spin: i % 2 ? 1 : -1 }
-  }), [count])
-  useFrame(() => {
-    const t = clock()
-    group.current?.children.forEach((child, i) => {
-      const s = seeds[i]!
-      child.visible = t < 1
-      // Las hojas planean en espiral; el resto sale disparado y cae.
-      const flutter = kind === 'plant' ? Math.sin(t * 9 * s.spin + i) * 0.12 : 0
-      child.position.set(s.x * s.reach * t + flutter, 0.7 + s.up * t - look.gravity * t * t * 0.5, s.z * s.reach * t)
-      child.scale.setScalar(s.size * (kind === 'spirit' ? 1 + t * 3 : 1 - t * 0.4))
-      ;(child as Sprite).material.opacity = (1 - t) * (kind === 'spirit' ? 0.6 : 0.95)
-      ;(child as Sprite).material.rotation = t * 6 * s.spin
-    })
-  })
-  return (
-    <group ref={group} position={[at[0], 0, at[1]]}>
-      {seeds.map((_, i) => (
-        <sprite key={i}>
-          <spriteMaterial map={glowTexture(look.texture)} color={i % 3 === 0 ? light : main} transparent
-            blending={look.glow ? AdditiveBlending : NormalBlending} depthWrite={false} />
-        </sprite>
-      ))}
-    </group>
-  )
 }
 
 /**

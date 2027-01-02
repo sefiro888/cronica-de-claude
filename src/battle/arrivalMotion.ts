@@ -233,8 +233,8 @@ export const arrivalStart = (eventId: string): number => {
   if (at === undefined) {
     at = performance.now()
     starts.set(eventId, at)
-    // Solo hacen falta las últimas: una partida larga dejaría cientos.
-    if (starts.size > 24) starts.delete(starts.keys().next().value!)
+    // Solo hacen falta las últimas: una partida larga dejaría cientos. Con 24, un conjuro sobre media mesa echaba a escenas todavía vivas y volvían a empezar.
+    if (starts.size > 96) starts.delete(starts.keys().next().value!)
   }
   return at
 }

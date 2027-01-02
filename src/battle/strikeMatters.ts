@@ -1,4 +1,4 @@
-import type { CardDefinition } from '../game'
+import { BATTLE_CARD_BY_ID as CARD_BY_ID, type AnimationEvent, type CardDefinition } from '../game'
 import { archeryFor, spearFor } from './archery'
 import { attackKindFor, blowFor, breathElementFor, gripFor, type AttackKind } from './attackStyle'
 import { assignedEffect, type BlowMark, type ElementKind, type StrikeEffect, type StrikeMatter } from './elements'
@@ -10,7 +10,7 @@ const LEFT_BY: Readonly<Record<Exclude<StrikeEffect, ElementKind>, readonly Stri
   slash: ['slash'], claw: ['claw'], arrow: ['pierce'], spear: ['pierce', 'sand'], barbs: ['pierce'], net: ['sand'],
   shot: ['pierce', 'smoke'], bomb: ['fire', 'smoke'], rock: ['crush', 'smoke'],
 }
-const mattersOfEffect = (effect: StrikeEffect, source?: Pick<CardDefinition, 'id' | 'faction'>): readonly StrikeMatter[] => {
+export const mattersOfEffect = (effect: StrikeEffect, source?: Pick<CardDefinition, 'id' | 'faction'>): readonly StrikeMatter[] => {
   // La punta de hielo de Fimbul se hace añicos y la flecha de Brahma llega ardiendo.
   const temper = effect === 'arrow' ? archeryFor(source).temper : effect === 'spear' ? spearFor(source).temper : undefined
   const left = effect in LEFT_BY ? LEFT_BY[effect as keyof typeof LEFT_BY] : [effect as ElementKind]
@@ -44,6 +44,10 @@ export const mattersOf = (sourceIds: Iterable<string>, cardOf: (id: string) => C
   }
   return [...found]
 }
+
+/** Una torre dispara al empezar el turno sin suceso de ataque propio: con qué, si este daño viene de una. */
+export const structureShot = ({ cardId, from, to, retaliation }: Pick<AnimationEvent, 'cardId' | 'from' | 'to' | 'retaliation'>): StrikeEffect | undefined =>
+  cardId && from && to && !retaliation && CARD_BY_ID[cardId]?.type === 'structure' && (from.x !== to.x || from.y !== to.y) ? assignedEffect(cardId) : undefined
 
 /** Cuándo suelta lo suyo quien dispara, dentro del golpe: el arco se tensa antes y la mecha tarda en prender. */
 export const looseAt = (kind: AttackKind): number => kind === 'shot' ? 0.44 : kind === 'arrow' ? 0.35 : kind === 'spear' ? 0.31 : kind === 'barbs' ? 0.27 : LAUNCH

@@ -9,7 +9,9 @@ import { elementWarmup, peopleWarmup } from '../../battle/ElementStrike'
 import { EventEffects } from '../../battle/EventEffects'
 import type { CastImpact } from '../../battle/castImpact'
 import { SPECTACLE_SPELLS, type SpectacleId } from '../../battle/emblematicSpells'
+import { HitMoments, hitRehearsal, traitRehearsal } from '../../battle/Moments'
 import { spectacleRehearsal, SpellSpectacles } from '../../battle/SpellSpectacle'
+import { useTraitFx } from '../../battle/traitFx'
 import { spotlightFor, type CombatExchange, type Spotlight } from '../../battle/presentation'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, COMMANDER_BY_ID, COMMANDERS, FACTIONS, type AnimationEvent, type MatchState } from '../../game'
 import { gridToWorldX as boardX, gridToWorldZ as boardZ, TILE_SIZE } from '../../battle/grid/gridCoordinates'
@@ -103,7 +105,7 @@ function Everything() {
   const gl = useThree((state) => state.gl)
   const keepers = useMemo(() => {
     const peoples = FACTIONS.map((faction) => faction.id)
-    return [...elementWarmup([...ELEMENTS, ...BLOW_MARKS]), ...peopleWarmup(peoples), ...peoples.flatMap(arrivalRehearsal).flatMap((make) => make()), ...(Object.keys(SPECTACLE_SPELLS) as SpectacleId[]).flatMap(spectacleRehearsal).flatMap((make) => make())]
+    return [...elementWarmup([...ELEMENTS, ...BLOW_MARKS]), ...peopleWarmup(peoples), ...peoples.flatMap(arrivalRehearsal).flatMap((make) => make()), ...hitRehearsal(['flesh', 'machine', 'crystal', 'stone', 'plant', 'spirit', 'goblin']).flatMap((make) => make()), ...traitRehearsal(Object.keys(CARD_BY_ID)).flatMap((make) => make()), ...(Object.keys(SPECTACLE_SPELLS) as SpectacleId[]).flatMap(spectacleRehearsal).flatMap((make) => make())]
       .map((keeper) => { const copy = keeper.clone(); copy.frustumCulled = false; return copy })
   }, [])
   const frames = useRef(0)
@@ -143,6 +145,7 @@ export function EffectsLab() {
     document.body.dataset.efectos = 'listo'
     return () => { window.efectos = undefined }
   }, [])
+  const traits = useTraitFx(scene.exchange, 1)
   const [first, second] = COMMANDERS
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 500, background: '#2c3340' }}>
@@ -160,11 +163,12 @@ export function EffectsLab() {
         {scene.arrivals?.list.map((arriving, index) => <Arrival key={`${scene.id}-${index}`} id={`lab-${scene.id}-${index}`} {...arriving} durationMs={scene.arrivals!.durationMs} />)}
         {scene.all && <Everything />}
         {scene.event && <EventEffects key={scene.id} event={scene.event} impact={scene.impact} reducedMotion={false} />}
+        <HitMoments event={scene.event} reducedMotion={false} />
         <SpellSpectacles event={scene.event} impact={scene.impact} board={NO_PIECES} localPlayerId="player" reducedMotion={false} />
       </Canvas>}
       <div data-strike-frame="duel" style={{ position: 'absolute', inset: '70px 0 120px' }}>
         {scene.exchange && <CombatDuel exchange={scene.exchange} me="player" commanderIds={{ player: first!.id, ai: second!.id }} nexusHealth={{ player: 25, ai: 25 }} holding={false} reducedMotion={false} onSkip={() => undefined} />}
-        <StrikeStage exchange={scene.exchange} spotlight={scene.spotlight} lowQuality={false} sources={sources} />
+        <StrikeStage exchange={scene.exchange} traits={traits} spotlight={scene.spotlight} lowQuality={false} sources={sources} />
       </div>
       {scene.spotlight && <CastSpotlight key={scene.id} spotlight={scene.spotlight} me="player" reducedMotion={false} onDismiss={() => undefined} />}
     </div>

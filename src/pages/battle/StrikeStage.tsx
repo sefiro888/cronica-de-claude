@@ -1,14 +1,19 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { OrthographicCamera } from 'three'
+import { type BufferGeometry, MeshBasicMaterial, type OrthographicCamera } from 'three'
+import { underlitVeil } from '../../battle/arrivalVeils'
 import { AttackStrike } from '../../battle/AttackStrike'
 import { attackKindFor, attackWeight } from '../../battle/attackStyle'
 import { EffectStrike } from '../../battle/EffectStrike'
 import { isElement } from '../../battle/elements'
 import { PeopleLayer, StrikePlane } from '../../battle/ElementStrike'
+import { Moment } from '../../battle/Moments'
 import type { CombatExchange, CombatSide, Spotlight } from '../../battle/presentation'
 import { castStrike, duelStrike, type CastStrike } from '../../battle/strikeMatters'
 import { rehearse, SHADER_CHECKS, strikeWarmup } from '../../battle/strikeWarmup'
+import type { TraitFx } from '../../battle/traitFx'
+import { TRAIT_RIM, traitParts } from '../../battle/traitScenes'
+import { once } from '../../battle/weaponModels'
 import { BATTLE_CARD_BY_ID as CARD_BY_ID, FACTION_BY_ID, type CardDefinition, type FactionId } from '../../game'
 import { useThreshold } from '../../layout/thresholdStore'
 import styles from './StrikeStage.module.css'
@@ -120,6 +125,35 @@ function StageBlow({ blow, aim }: { readonly blow: Blow; readonly aim: Aim }) {
     tone={FACTION_BY_ID[blow.card.faction].accentColor} durationMs={clock.totalMs} hitAt={clock.hitAt} weight={attackWeight(blow.card.attack)} />
 }
 
+/** Las habilidades van al fondo del lienzo: la cámara es plana, así que no cambian de tamaño y el golpe siempre queda por delante. */
+const TRAIT_DEPTH = -5
+/** Menos la lanza de Perforar, que llega cuando el golpe todavía tapa la carta: detrás no se veía salir. */
+const PIERCE_DEPTH = 4
+/** Un poco desde arriba, como en la mesa: de frente, un muro plantado en el suelo no pisaba nada. */
+const TRAIT_TILT = 0.35
+/** La ficha de la escena, así inclinada, mide esto de alto; y su mitad queda a esta altura. */
+const TRAIT_TALL = 1.09, TRAIT_HALF = 0.495
+/** No se ve: solo tapa lo que pasa por detrás, como si la carta de la pantalla tuviera cuerpo. */
+const cardShade = once(() => new MeshBasicMaterial({ colorWrite: false }))
+const shadeForm = (): BufferGeometry => underlitVeil()
+
+function StageTrait({ fx, aim }: { readonly fx: TraitFx; readonly aim: Aim }) {
+  const half = aim.length / aim.unit / 2, size = CARD_UNITS / TRAIT_TALL, here = fx.on === 'attacker' ? -1 : 1
+  const parts = useMemo(() => {
+    // Guardia y Escudo miran por dónde les viene el golpe; Perforar sigue de largo; las demás van hacia la otra carta.
+    const on = fx.kind === 'guard' || fx.kind === 'shield' || fx.kind === 'pierce' ? here : -here
+    return traitParts(fx.kind, { dx: on, dz: 0, far: fx.kind === 'pierce' ? 2.4 : (half * 2) / size, duel: true })
+    // Se decide al empezar: si cambia el tamaño de la ventana, la escena no vuelve a montarse.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fx.id])
+  return <group position={[here * half, STRIKE_HEIGHT, fx.kind === 'pierce' ? PIERCE_DEPTH : TRAIT_DEPTH]} rotation={[0, 0, -aim.roll]}>
+    <group position={[0, -TRAIT_HALF * size, 0]} rotation={[TRAIT_TILT, 0, 0]} scale={size}>
+      {fx.kind !== 'pierce' && <mesh geometry={shadeForm()} material={cardShade()} renderOrder={-9} position={[0, 0, -0.03]} frustumCulled={false} />}
+      <Moment id={fx.id} parts={parts} rim={TRAIT_RIM[fx.kind]} durationMs={fx.durationMs} at={[0, 0, 0]} angle={0} />
+    </group>
+  </group>
+}
+
 /** Lo que hace la carta lanzada, hecho de lo que es y con la firma de su pueblo. */
 function StageCast({ cast, people, aim }: { readonly cast: CastStrike; readonly people: FactionId; readonly aim: Aim }) {
   const half = aim.length / aim.unit / 2
@@ -137,6 +171,8 @@ const NOTHING: readonly never[] = []
 
 interface StrikeStageProps {
   readonly exchange?: CombatExchange
+  /** Habilidades que están actuando en este duelo (ver traitFx.ts). */
+  readonly traits?: readonly TraitFx[]
   /** Carta o poder que se está presentando (ver CastSpotlight). */
   readonly spotlight?: Spotlight
   /** Sacudida del tablero: las cartas grandes tiemblan con él y el golpe tiene que ir pegado a ellas. */
@@ -161,7 +197,7 @@ const MAX_PIXELS = 2.6e6
  * Se queda montado toda la partida y solo dibuja mientras hay golpe: crear un
  * contexto gráfico en cada duelo tardaba más que el propio golpe.
  */
-export function StrikeStage({ exchange, spotlight, shake, lowQuality, sources = NOTHING }: StrikeStageProps) {
+export function StrikeStage({ exchange, traits = NOTHING, spotlight, shake, lowQuality, sources = NOTHING }: StrikeStageProps) {
   const tableShown = useThreshold((state) => state.ready)
   const host = useRef<HTMLDivElement>(null)
   const [aim, setAim] = useState<Aim>()
@@ -215,7 +251,9 @@ export function StrikeStage({ exchange, spotlight, shake, lowQuality, sources = 
   }, [spotlight])
 
   const density = useMemo(() => lowQuality ? 1 : Math.max(1, Math.min(window.devicePixelRatio, 1.5, Math.sqrt(MAX_PIXELS / (window.innerWidth * window.innerHeight)))), [lowQuality])
-  const drawing = blows.length > 0 || cast !== undefined
+  // Solo mientras sus dos cartas siguen delante: al cerrarse el duelo, la sangre se quedaba flotando sobre la mesa.
+  const acting = traits.filter((fx) => fx.exchange.key === key)
+  const drawing = blows.length > 0 || cast !== undefined || acting.length > 0
   return (
     <div ref={host} className={styles.stage} data-scope={spotlight ? 'cast' : undefined} data-on={drawing || undefined} data-people={cast?.people ?? blows[0]?.card.faction} data-shake={shake} data-testid="strike-stage" aria-hidden="true">
       <Canvas orthographic frameloop={drawing ? 'always' : 'demand'} dpr={density} gl={{ alpha: true, antialias: !lowQuality, debug: SHADER_CHECKS }} camera={{ position: [0, STRIKE_HEIGHT, 12], zoom: 200 }}>
@@ -227,6 +265,7 @@ export function StrikeStage({ exchange, spotlight, shake, lowQuality, sources = 
         {aim && <StageCamera aim={aim} />}
         {aim && <StrikePlane.Provider value="wall">
           {blows.map((blow) => <StageBlow key={blow.key} blow={blow} aim={aim} />)}
+          {acting.map((fx) => <StageTrait key={fx.id} fx={fx} aim={aim} />)}
           {cast && <StageCast key={cast.key} cast={cast.strike} people={cast.people} aim={aim} />}
         </StrikePlane.Provider>}
       </Canvas>

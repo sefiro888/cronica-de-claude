@@ -234,7 +234,7 @@ export const FallenPieces = memo(function FallenPieces({
     }
     for (const piece of board) map.set(piece.instanceId, piece)
     if (nuevas.length === 0) return undefined
-    // Diferido con setTimeout(0): mismo patrón que DamageNumbers y RecentHits,
+    // Diferido con setTimeout(0): mismo patrón que DamageNumbers,
     // para no encadenar renders síncronos desde el cuerpo del efecto.
     schedule(() => setFallen((current) => [...current, ...nuevas]), 0)
   }, [board, event, pendingEvents, localPlayerId, schedule])

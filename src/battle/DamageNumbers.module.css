@@ -1,12 +1,21 @@
 .number {
   --num-scale: 1;
+  /* Tres tintas por daño: la luz de arriba, el color y el fondo de la letra. */
+  --top: #ffe3d8;
+  --ink: #ff5a44;
+  --low: #b3150c;
+  --glow: rgba(255, 70, 40, .55);
+  position: relative;
+  /* La caja se centra en su punto: así el pie queda quieto sea cual sea el tamaño. */
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 100%;
   font-family: var(--display);
   font-weight: 900;
-  font-size: calc(20px * var(--num-scale));
-  letter-spacing: 0.08em;
-  -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.55);
-  paint-order: stroke fill;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 0, 0, 0.7);
+  font-size: calc(23px * var(--num-scale));
+  line-height: 1;
+  color: var(--ink);
   pointer-events: none;
   white-space: nowrap;
   will-change: transform, opacity;
@@ -19,6 +28,21 @@
      grande destaque de verdad sobre uno pequeño. */
   animation: floatUp 1200ms cubic-bezier(.2, .9, .2, 1) forwards;
 }
+.figure { display: inline-flex; align-items: center; gap: .1em; filter: drop-shadow(0 .06em .05em rgba(0, 0, 0, .55)) drop-shadow(0 0 .5em var(--glow)); }
+/* Letra de metal: la de debajo es el canto oscuro y la copia de encima lleva el
+   degradado. En una sola letra, el canto se comía el color. */
+.digits { position: relative; letter-spacing: .01em; color: #1c0c08; -webkit-text-stroke: .2em #1c0c08; paint-order: stroke fill; stroke-linejoin: round; }
+.digits::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  background: linear-gradient(180deg, #fff 6%, var(--top) 26%, var(--ink) 56%, var(--low) 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.kindIcon { fill-rule: evenodd; width: .84em; height: .84em; overflow: visible; fill: var(--ink); stroke: #1c0c08; stroke-width: 3.4; stroke-linejoin: round; paint-order: stroke fill; }
 /* Cifras con física (V23): saltan, describen un arco hacia un lado
    (--num-drift), rebotan y caen con gravedad mientras se apagan. */
 @keyframes floatUp {
@@ -37,53 +61,37 @@
 @media (prefers-reduced-motion: reduce) {
   .number { animation: fadeOnly 1200ms ease-out forwards; }
 }
-.number[data-color='damage'] {
-  color: #ff6b5b;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 80, 60, 0.75);
-}
-.number[data-color='heal'] {
-  color: #6cd79e;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(108, 215, 158, 0.6);
-}
-.number[data-color='shield'] {
-  color: #79c8ff;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(121, 200, 255, 0.7);
-}
+.number[data-color='heal'] { --top: #eafff0; --ink: #4fd08a; --low: #0e7a46; --glow: rgba(90, 220, 150, .5); }
+.number[data-color='shield'] { --top: #f2faff; --ink: #7cc4f2; --low: #2a68a8; --glow: rgba(120, 200, 255, .5); }
 
 /* «Nexo vacío: 0» es una frase y no una cifra: no salta, se queda quieta para que dé tiempo a leerla. */
-.number[data-lost] { color: #d9ecff; font-size: 17px; letter-spacing: .02em; animation-name: lostHold; }
+.number[data-lost] { --ink: #c4dcf2; font-size: 17px; animation-name: lostHold; }
 @keyframes lostHold {
   0% { transform: translateY(8px) scale(.8); opacity: 0; }
   14%, 74% { transform: none; opacity: 1; }
   100% { transform: translateY(-10px); opacity: 0; }
 }
 
-/* Tipo de daño: color, icono y forma de subir propios. */
-.kindIcon { margin-right: 3px; font-size: 0.7em; vertical-align: 0.12em; -webkit-text-stroke: 0; }
-.number[data-kind='fire'] { color: #ff9a3a; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 120, 30, 0.9); }
-.number[data-kind='ice'] { color: #aeeaff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(140, 220, 255, 0.9); animation-name: floatUpIce; }
-.number[data-kind='poison'] { color: #a6e05a; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(150, 220, 80, 0.85); animation-name: floatUpDrip; }
-.number[data-kind='shadow'] { color: #c9a2ff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(150, 90, 255, 0.85); }
-.number[data-kind='arcane'] { color: #8fdcff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(110, 200, 255, 0.95); animation-name: floatUpZap; }
+/* Tipo de daño: tinta y forma de subir propias. */
+.number[data-kind='fire'] { --top: #fff0b0; --ink: #ff9420; --low: #c42c04; --glow: rgba(255, 110, 20, .7); }
+.number[data-kind='ice'] { --top: #ffffff; --ink: #7fd2f8; --low: #2470b8; --glow: rgba(110, 200, 255, .65); animation-name: floatUpIce; }
+.number[data-kind='poison'] { --top: #f2ffb8; --ink: #96d828; --low: #3c7408; --glow: rgba(140, 220, 40, .6); animation-name: floatUpDrip; }
+.number[data-kind='shadow'] { --top: #f2e4ff; --ink: #b07cff; --low: #4a1e9c; --glow: rgba(140, 80, 255, .7); }
+.number[data-kind='arcane'] { --top: #ffffff; --ink: #74a8ff; --low: #2440c4; --glow: rgba(90, 150, 255, .7); animation-name: floatUpZap; }
 /* Crítico: oro, más grande, con rótulo encima. */
-.number[data-critical] {
-  display: grid;
-  justify-items: center;
-  color: #ffe27a;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 200, 60, 1), 0 0 40px rgba(255, 140, 40, 0.8);
-  animation-name: floatUpCrit;
-}
+.number[data-critical] { --top: #fffbe0; --ink: #ffc93a; --low: #c86a06; --glow: rgba(255, 180, 40, .95); animation-name: floatUpCrit; }
 .critLabel {
   color: #fff;
   font-size: 0.42em;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .8);
 }
 @keyframes floatUpIce {
   0% { transform: translateY(6px) scale(.6) rotate(-8deg); opacity: 0; }
   18% { transform: translateY(0) scale(1.1) rotate(0); opacity: 1; }
-  70% { opacity: 1; transform: translateY(-14px); }
+  /* Sin el «blur(0)» aquí, el desenfoque del final empezaba con la cifra y no se leía. */
+  70% { opacity: 1; transform: translateY(-14px); filter: blur(0); }
   100% { transform: translateY(-30px); opacity: 0; filter: blur(2px); }
 }
 @keyframes floatUpDrip {
@@ -113,4 +121,4 @@
 @media (prefers-reduced-motion: reduce) {
   .number { animation: fadeOnly 1200ms ease-out forwards !important; }
 }
-.effectCaption { display: block; color: inherit; font: 800 .42em/1.2 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; -webkit-text-stroke: 0; }
+.effectCaption { display: block; color: inherit; font: 800 .42em/1.2 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .8); }

@@ -56,14 +56,20 @@ const gemGlass = (): MeshStandardMaterial => {
       .replace('#include <common>', '#include <common>\nvarying float vTall;')
       // El color de dentro de una gema es más hondo que el de su brillo: con el mismo, el ámbar salía color mantequilla.
       .replace('#include <color_fragment>', /* glsl */`#include <color_fragment>
-        vec3 deep_ = mix(vColor.rgb, vColor.rgb * vColor.rgb, .8);
+        // Al precalentar la mesa la gema todavía no tiene color por copia: sin esta salida, el programa no compilaba.
+        #if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
+          vec3 tint_ = vColor.rgb;
+        #else
+          vec3 tint_ = vec3(.5);
+        #endif
+        vec3 deep_ = mix(tint_, tint_ * tint_, .8);
         diffuseColor.rgb = deep_ * .30;`)
       .replace('#include <emissivemap_fragment>', /* glsl */`#include <emissivemap_fragment>
         float face_ = clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
         // Una ventana de luz arriba a la izquierda, como en el resto de la mesa: sin ella las caras no se distinguen.
         float lit_ = clamp(dot(normal, normalize(vec3(-.52, .62, .58))), 0., 1.);
         totalEmissiveRadiance += deep_ * (.05 + .50 * lit_ * lit_ * lit_ + .62 * face_ * face_ * smoothstep(.5, -.9, vTall));
-        totalEmissiveRadiance += vColor.rgb * pow(1. - face_, 3.) * .38;`)
+        totalEmissiveRadiance += tint_ * pow(1. - face_, 3.) * .38;`)
   }
   glass.customProgramCacheKey = () => 'gema-esencia'
   return glass

@@ -10,6 +10,7 @@ import {
   gridToWorldZ as boardZ,
   NEXUS_WORLD as NEXUS_POSITION,
 } from './grid/gridCoordinates'
+import { structureShot } from './strikeMatters'
 import { glowTexture, type GlowTint } from './textures'
 import { RitualSeal } from './RitualSeal'
 import { AttackTrail } from './AttackTrail'
@@ -19,7 +20,7 @@ import { EffectStrike } from './EffectStrike'
 import { ELEMENT_LOOK } from './elementShaders'
 import { assignedEffect, fallsFromSky, isElement } from './elements'
 import { STRUCTURE_STRIKE_LEAD } from './eventTiming'
-import { DeathFlourish, HitSpill } from './CreatureReactions'
+import { DeathFlourish } from './CreatureReactions'
 import { StepRipple } from './BattleSkies'
 import { RarityArrival } from './RarityArrival'
 import { Blessing, DrawCards, HealingLight, PushWave } from './SpellStyles'
@@ -36,12 +37,10 @@ import { ImpactDebris, materialOf } from './ImpactDebris'
 import { CommanderPulse, EssenceStream, ForcedPushWake, GuardDeflection, UniqueArrival } from './BattleAccents'
 import {
   AreaWaveRing,
-  ArmorDome,
   BarrierShatter,
   ChallengeFrostSpark,
   ContagionSpores,
   CounterWarnFlash,
-  DeflectSpark,
   DuelLink,
   GraveSmoke,
   HasteRing,
@@ -240,7 +239,7 @@ function LandingShock({ cell, tone, timing, heavy }: { cell: Position; tone: str
  * Estallido de impacto: anillo expansivo, chispas y golpe de luz.
  *
  * `power` (0-1) escala la intensidad de forma continua según la cantidad de
- * daño (ver `powerFor` en el switch de abajo) — antes era un booleano `big`
+ * daño — antes era un booleano `big`
  * que solo distinguía "4 de daño o más" del resto, así que la inmensa
  * mayoría de los golpes (la mayoría de las unidades pegan 1-3) se veían
  * SIEMPRE con la versión mínima, indistinguible entre un rasguño y un golpe
@@ -404,22 +403,6 @@ interface EventEffectsProps {
   readonly impact?: CastImpact
 }
 
-/**
- * Traduce un AnimationEvent ya resuelto por el motor en su efecto visual.
- * Nunca decide reglas: solo representa lo que el motor ya decidió.
- */
-/** Intensidad continua (0-1) del destello de impacto según el daño real repartido. */
-const powerFor = (amount?: number): number => Math.max(0, Math.min(1, ((amount ?? 0) - 1) / 5))
-
-/**
- * Plus de espectáculo por rareza de quien golpea. El propietario pidió que
- * cada rareza se sintiera distinta en cualquier acción: un golpe de una
- * mítica tiene que estallar más que el de una común aunque haga el mismo
- * daño. Se suma a la potencia por cantidad, que sigue mandando.
- */
-const RARITY_POWER: Readonly<Record<string, number>> = { common: 0, uncommon: 0.15, rare: 0.4, mythic: 0.75 }
-const rarityPower = (cardId?: string): number => RARITY_POWER[cardId ? CARD_BY_ID[cardId]?.rarity ?? 'common' : 'common'] ?? 0
-
 /** Monta su contenido pasado un rato, con el reloj de la escena para que una pausa no lo adelante. */
 function After({ ms, children }: { readonly ms: number; readonly children: ReactNode }) {
   const start = useRef<number | null>(null)
@@ -432,6 +415,10 @@ function After({ ms, children }: { readonly ms: number; readonly children: React
   return due ? <>{children}</> : null
 }
 
+/**
+ * Traduce un AnimationEvent ya resuelto por el motor en su efecto visual.
+ * Nunca decide reglas: solo representa lo que el motor ya decidió.
+ */
 function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
   const timing: TimedProps = { durationMs: event.durationMs, reducedMotion }
   const factionTone = toneOf(event.effectId, event.faction ?? (event.cast?.kind === 'power' ? COMMANDER_BY_ID[event.cast.sourceId]?.faction : undefined))
@@ -550,17 +537,12 @@ function EventBody({ event, reducedMotion, impact }: EventEffectsProps) {
       const tone = effect && isElement(effect) && !event.retaliation ? ELEMENT_LOOK[effect].mid : factionTone
       // Una torre dispara al empezar el turno sin suceso de ataque propio: su
       // disparo se ve aquí y el estallido espera a que llegue.
-      const shot = !reducedMotion && effect && card?.type === 'structure' && event.from && !event.retaliation
-        && (event.from.x !== event.to.x || event.from.y !== event.to.y) ? effect : undefined
+      const shot = reducedMotion ? undefined : structureShot(event)
+      // Lo que le pasa a la carta (arder, helarse, astillarse) sale en `Moments.tsx`,
+      // que no se corta al acabar el suceso. Aquí queda la firma del pueblo que pega.
       const burst = (
         <>
-        <ImpactBurst cell={[boardX(event.to.x), boardZ(event.to.y)]} tone={tone} timing={timing} power={Math.min(1.6, powerFor(event.amount) + rarityPower(event.cardId))} />
-        {!reducedMotion && <ImpactDebris at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} />}
         {!reducedMotion && <FactionSignature at={[boardX(event.to.x), boardZ(event.to.y)]} faction={event.faction} mode="hit" durationMs={event.durationMs} />}
-        {!reducedMotion && <HitSpill at={[boardX(event.to.x), boardZ(event.to.y)]} cardId={event.targetCardId} durationMs={event.durationMs} amount={event.amount ?? 1} />}
-        {!reducedMotion && CARD_BY_ID[event.targetCardId ?? '']?.keywords.includes('guard') && <GuardDeflection at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
-        {!reducedMotion && CARD_BY_ID[event.targetCardId ?? '']?.keywords.includes('guard') && <ArmorDome at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
-        {!reducedMotion && (event.amount ?? 0) === 0 && <DeflectSpark at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {!reducedMotion && event.retaliation && <CounterWarnFlash at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {!reducedMotion && (event.effectId?.includes('plaga') || event.effectId?.includes('infect')) && <ContagionSpores at={[boardX(event.to.x), boardZ(event.to.y)]} durationMs={event.durationMs} />}
         {/* Contraataque visible (V26): quien defiende responde con lo suyo, el mismo

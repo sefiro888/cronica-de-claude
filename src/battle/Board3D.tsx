@@ -37,7 +37,6 @@ import { ImpactMarks } from './ImpactMarks'
 import { Epitaphs } from './Epitaphs'
 import type { CastImpact } from './castImpact'
 import { FallenPieces } from './FallenPieces'
-import { RecentHits } from './RecentHits'
 import { CameraHotkeys } from './CameraHotkeys'
 import { TurnTint } from './TurnTint'
 import { KillStreak } from './KillStreak'
@@ -104,13 +103,14 @@ import { BattleSkies } from './BattleSkies'
 import type { PreviewVerdict } from './ui/battleHints'
 import { ThreatArrows, type ThreatFocus } from './ThreatOverlay'
 import { BoardLinks, type ReachFocus, type SupportFocus } from './BoardLinks'
-import { TraitFlourishes, type TraitFx } from './TraitFlourish'
+import type { TraitFx } from './traitFx'
 import { FactionFrame, type Standards } from './FactionFrame'
 import { LavaRiver } from './LavaRiver'
 import { MaterialEnvironment } from './MaterialEnvironment'
 import { ARRIVAL_LANDING, arrivalMotion, arrivalStart } from './arrivalMotion'
 import { arrivalCue, Arrivals, poseBody } from './ArrivalScene'
 import { spectacleOf } from './emblematicSpells'
+import { HitMoments, ImpulseMoments, TraitMoments } from './Moments'
 import { SpellSpectacles } from './SpellSpectacle'
 import { FACTION_BY_ID } from '../game/factions'
 import { scenarioMaterialForFloor } from './scenarioEnvironments'
@@ -174,6 +174,7 @@ const BestiaryRavine = lazy(() =>
   import('./scenarios/BestiaryRavine').then((m) => ({ default: m.BestiaryRavine })),
 )
 
+const NO_TRAITS: readonly TraitFx[] = []
 interface Board3DProps {
   displayedNexusHealth?: Readonly<Record<PlayerId, number>>
   nexusMaxHealth?: Readonly<Record<PlayerId, number>>
@@ -2270,6 +2271,7 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <FinalSnapshot active={terminal && !props.onFrame} won={props.state.winner === props.localPlayerId} delayMs={props.reducedMotion ? 200 : 1100} />
       <DamageNumbers event={props.activeEvent} reducedMotion={props.reducedMotion} />
       <ImpactMarks event={props.activeEvent} impact={props.castImpact} reducedMotion={props.reducedMotion} />
+      <HitMoments event={props.activeEvent} elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
       <Arrivals event={props.activeEvent} board={props.state.board} localPlayerId={props.localPlayerId}
         elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
       <SpellSpectacles event={props.activeEvent} impact={props.castImpact} board={props.state.board} localPlayerId={props.localPlayerId}
@@ -2277,8 +2279,8 @@ function Scene(props: Board3DProps & { onBuilt: () => void }) {
       <Epitaphs event={props.activeEvent} reducedMotion={props.reducedMotion} />
       {!props.photoMode && <ThreatArrows focus={props.threatFocus} board={props.state.board} nexusZ={nexusWorldZ} reducedMotion={props.reducedMotion} />}
       {!props.photoMode && <BoardLinks reach={props.reachFocus} supports={props.supports} board={props.state.board} nexusZ={nexusWorldZ} reducedMotion={props.reducedMotion} />}
-      <TraitFlourishes effects={props.traitFx ?? []} reducedMotion={props.reducedMotion} />
-      <RecentHits event={props.activeEvent} reducedMotion={props.reducedMotion} />
+      <TraitMoments effects={props.traitFx ?? NO_TRAITS} elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
+      <ImpulseMoments event={props.activeEvent} board={props.state.board} turn={props.state.turn} elevationAt={props.state.boardLayout === 'dwarven-gate' ? dwarvenCellElevation : undefined} reducedMotion={props.reducedMotion} />
       </group>
       <ShadowScheduler busy={Boolean(props.activeEvent) || Boolean(props.dragging) || (props.pendingEvents?.length ?? 0) > 0} />
       <CameraRig event={props.activeEvent} reducedMotion={props.reducedMotion} flip={props.localPlayerId === 'ai' ? -1 : 1} intensity={props.effectsIntensity} />

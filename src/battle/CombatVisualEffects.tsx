@@ -101,34 +101,6 @@ export function CounterWarnFlash({ at, durationMs }: { readonly at: readonly [nu
   )
 }
 
-/** B11 · Chispas de desvío metálico cuando la Armadura reduce un golpe a 0. */
-export function DeflectSpark({ at, durationMs }: { readonly at: readonly [number, number]; readonly durationMs: number }) {
-  const clock = useEffectClock(durationMs)
-  const group = useRef<Group>(null)
-  const angles = useMemo(() => [-0.9, -0.35, 0.35, 0.9, 1.5, -1.5], [])
-  useFrame(() => {
-    const t = clock()
-    group.current?.children.forEach((child, index) => {
-      const a = angles[index]!
-      const p = clamp01(t / 0.7)
-      child.visible = p > 0 && p < 1
-      child.position.set(Math.cos(a) * p * 0.65, 0.55 + Math.sin(Math.PI * p) * 0.35, Math.sin(a) * p * 0.65)
-      child.rotation.set(p * 4, a, p * 3)
-      ;(child as Mesh).scale.setScalar(1 - p * 0.7)
-    })
-  })
-  return (
-    <group ref={group} position={[at[0], 0.1, at[1]]}>
-      {angles.map((_, index) => (
-        <mesh key={index} visible={false}>
-          <boxGeometry args={[0.04, 0.04, 0.14]} />
-          <meshBasicMaterial color="#d8e4f0" transparent opacity={0.9} blending={AdditiveBlending} depthWrite={false} />
-        </mesh>
-      ))}
-    </group>
-  )
-}
-
 /** B15 · Esquirlas cristalinas al romper Barrera o escudo de energía. */
 export function BarrierShatter({ at, durationMs }: { readonly at: readonly [number, number]; readonly durationMs: number }) {
   const clock = useEffectClock(durationMs)
@@ -384,26 +356,6 @@ export function GraveSmoke({ at, tone, durationMs }: {
         </mesh>
       ))}
     </group>
-  )
-}
-
-/** B14 · Cúpula hexagonal al bloquear daño con Armadura. */
-export function ArmorDome({ at, durationMs }: { readonly at: readonly [number, number]; readonly durationMs: number }) {
-  const clock = useEffectClock(durationMs)
-  const dome = useRef<Mesh>(null)
-  useFrame(() => {
-    const t = clock()
-    if (!dome.current) return
-    const p = clamp01(t / 0.7)
-    dome.current.visible = p > 0 && p < 1
-    dome.current.scale.setScalar(0.8 + p * 0.35)
-    ;(dome.current.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * p) * 0.65
-  })
-  return (
-    <mesh ref={dome} visible={false} position={[at[0], 0.62, at[1]]}>
-      <icosahedronGeometry args={[0.62, 0]} />
-      <meshBasicMaterial color="#b8dcff" wireframe transparent opacity={0} blending={AdditiveBlending} depthWrite={false} />
-    </mesh>
   )
 }
 

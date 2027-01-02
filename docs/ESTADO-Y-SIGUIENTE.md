@@ -91,6 +91,16 @@ de `data.test.ts`, `alt-commanders.test.ts`, `engine.test.ts` y `balance-sim.tes
 
 ## Notas recientes (la más nueva arriba)
 
+### 2 de enero de 2027, Claude: golpes y habilidades, rehechos (guardado en local, sin publicar)
+
+- **Por qué:** los marcó «mejorar» en la página de efectos: «que impresione verlo no por tamaño si no por estética».
+- **Golpes:** físico, fuego, hielo, veneno, sombra, arcano y el que no hace daño tienen su escena (`hitScenes.ts`), con cifras de metal y un
+  dibujo por tipo. El color lo decide **la carta que pega**, no su pueblo (`damageKind`).
+- **Habilidades:** Perforar, Vínculo, Aturdir, Guardia, Escudo, Golpe veloz e Impulso (`traitScenes.ts`). Se ven en grande sobre las cartas del
+  duelo (`StrikeStage`) y a la vez en la mesa. Golpe veloz solo sale el turno en que la carta entra, que es cuando sirve.
+- **Cómo:** `Moments.tsx` monta estas escenas cortas con las piezas de las entradas y fuera de la cola de sucesos; `traitFx.ts` decide cuáles salen.
+- Probado: vídeo de las catorce, pruebas nuevas (`moments.test.ts`), tipos y lint. Falta la batería del navegador y el resto de los 25 efectos.
+
 ### 2 de enero de 2027, Claude: el tráiler, aparcado con un borrador hecho (guardado en local, sin publicar)
 
 Lo pide el propietario: gastaba mucho y él tiene que preparar más vídeos. Le mandé una muestra de 1 min 36 s con música
@@ -158,31 +168,3 @@ llevan un dibujo redondo y suave. Probado: pruebas de mesa, tipos y lint; visto 
 - **Comprobado** con Supabase de verdad (`RUN_LIVE_PVP=1`, `e2e/multiplayer-match-live.spec.ts`): partida entera de dos navegadores, 80 jugadas, recarga y
   revancha. La batería normal salta esa prueba: pasarla siempre que cambie una jugada o la sala.
 - **El análisis** lleva ahora la marca «Realizado»: se apunta en la colección `hechos` de la página (`{ fecha, queda, web }`), sin volver a subirla.
-
-### 1 de enero de 2027, Claude: las habilidades repetidas ya tienen nombre, y el Glosario vuelve a leerse (publicado)
-
-- **29 nombres** para reglas que se repetían en cartas de varios pueblos: «Coraza: la primera vez que recibe daño cada turno, lo reduce en 1». Los llevan 325
-  de las 1.082 unidades y estructuras; los hechizos, no. **Ninguna regla cambia:** solo se escribe el nombre delante (las lecturas de cartas lo confirman).
-  Los elegí yo; la lista está en TAREAS esperando su visto bueno.
-- **Cambiar un nombre:** solo en `src/game/namedAbilities.ts`. De ahí salen el texto de la carta, su explicación, el Glosario y el filtro de la Galería
-  («Cualquier habilidad»). Su prueba avisa si el nombre ya se usa en otro texto, porque el Glosario lo subrayaría donde no toca.
-- **El Glosario estaba roto:** las combinaciones se quedaban con todo el alto y de la lista de términos asomaban 20 px. Ahora va a dos columnas y con
-  buscador. Escribir en un campo ya no dispara los atajos de la mesa: la «e» de «escudo» acababa el turno (`utils/isTyping.ts`).
-- **Ficha de la carta a 975 px:** los botones de debajo ya no se pisan; el cambio de forma de los Licántropos va aparte, como pastilla.
-- **Reserva de Esencia:** con la letra nueva, su aviso («Fuente del turno utilizada») quedaba cortado por abajo, y del todo con «Muy grande». La barra de la
-  mano mide siempre 210 o 180 px: si se añade algo ahí, medirlo con las tres letras (`letra-legible.spec.ts`).
-- **Comprobado:** 4.239 unitarias bien y 12 omitidas, tipos, estilo y la batería de navegador entera. En la mesa llena, «Infectada» y «Maldita» se ven solo
-  con su sello de color: la prueba que buscaba el rótulo está al día.
-
-### 1 de enero de 2027, Claude: el golpe final, una vez; y la pantalla de resultado, ordenada (publicado)
-
-- **Por qué:** el propietario mandó una captura del final: «eso hay que mejorarlo» y «no debe haber repetición del final».
-- **El golpe final** se repetía por dos motivos. El comandante caído sigue en la mesa con 0 de Vida, y lo que quedaba de la jugada lo volvía a golpear: cada
-  golpe daba otra victoria y hundía otra vez el Nexo. Después se repetía sola la mejor jugada. Del golpe al resultado: antes 22 segundos, ahora 10.
-  En `engine.ts` la victoria solo la da `declareVictory`, y una vez; con la partida ganada nadie recibe daño, y `endAtVictory` corta lo que venga detrás.
-  Lo vigilan `oneVictory.test.ts` y `e2e/golpe-final.spec.ts`. Para volver a verlo está su botón.
-- **La pantalla final** (`ResultAccount.tsx`) va por apartados: lo mejor de la partida, lo que te llevas, lo nuevo y cómo fue. Antes el reto salía tres veces
-  y cada logro, dos. `resultLedger.ts` reúne sobres, misiones y logros para que cada cosa se nombre una vez: un premio nuevo se añade ahí, no en la pantalla.
-- El ascenso de rango y la caída de la némesis tampoco se repiten al volver de ver el golpe.
-- **Comprobado:** 4.232 unitarias bien y 12 omitidas, estilo, y en el navegador final, Liga, copa, Torre, series (contra la IA y entre dos), vídeo, repetición y
-  partida entera. Fotos a los tres tamaños de victoria, derrota, rendición y «Muy grande».
